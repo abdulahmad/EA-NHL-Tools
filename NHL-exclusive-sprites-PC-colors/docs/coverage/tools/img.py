@@ -39,7 +39,7 @@ for g in names+['ALL ANIMATION GROUPS']:
     for x,w,m in ((x2,x3-x2,'gen'),(x3,W-x3-10,'pc')):
         cell(x,y,w,sub[sub['mode']==m])
     y+=rowh
-d.text((12,y+8),'OK = every frame has art in this mode.  PART = some frames missing or only a weak look-alike.',font=fb(14),fill=(0,0,0))
-d.text((12,y+30),'GAP = none.  Counts are unique frames (engine + frame number). n/a = empty slots, SNES fonts/rink.',font=fb(14),fill=(0,0,0))
+d.text((12,y+8),'OK = every frame has art.  PART = some frames only have 95 PC\'s redrawn, different-pose frame.',font=fb(14),fill=(0,0,0))
+d.text((12,y+30),'Counts are per group (a frame in two groups counts twice). SNES fonts/rink (50) left out.',font=fb(14),fill=(0,0,0))
 d.text((12,y+52),'Genesis mode = 94G palette (line 2 = team).  PC mode = 95 PC zone indices 144-191.',font=fb(14),fill=(0,0,0))
 im=im.crop((0,0,W,y+80)); im.save(out); print(im.size)

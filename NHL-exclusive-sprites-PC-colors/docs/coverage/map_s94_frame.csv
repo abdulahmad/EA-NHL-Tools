@@ -363,9 +363,9 @@ s94_frame,category,label,spa,genesis_status,genesis_source,pc_status,pc_source,s
 362,player,wallleft+1,SPAwallleft SPAwallright,covered,94G native frame 378,covered,PC native frame 377,,,,
 363,player,wallleft+1,SPAwallleft SPAwallright,covered,94G native frame 379,covered,PC native frame 378,,,,
 364,player,wallleft+1,SPAwallleft SPAwallright,covered,94G native frame 380,covered,PC native frame 379,,,,
-365,player,wallleft+1,SPAwallleft SPAwallright,covered,94G native frame 381,covered,"via 94G rendered_uncertain94_pc_zones (hybrid, PC zones)",,,,
-366,player,wallleft+1,SPAwallleft SPAwallright,covered,94G native frame 382,covered,"via 94G rendered_uncertain94_pc_zones (hybrid, PC zones)",,,,
-367,player,wallleft+1,SPAwallleft SPAwallright,covered,94G native frame 383,covered,"via 94G rendered_uncertain94_pc_zones (hybrid, PC zones)",,,,
+365,player,wallleft+1,SPAwallleft SPAwallright,covered,94G native frame 381,partial,"via 94G not an exclusive: nearest 95 PC redraw is frame 136 (different pose, score 0.594); not rendered",,,,
+366,player,wallleft+1,SPAwallleft SPAwallright,covered,94G native frame 382,partial,"via 94G not an exclusive: nearest 95 PC redraw is frame 1015 (different pose, score 0.592); not rendered",,,,
+367,player,wallleft+1,SPAwallleft SPAwallright,covered,94G native frame 383,partial,"via 94G not an exclusive: nearest 95 PC redraw is frame 111 (different pose, score 0.544); not rendered",,,,
 368,player,wallleft+1,SPAwallleft SPAwallright,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),snes_to_pc/out/all/pack/s94_368_tiles.bin,snes_to_pc/out/all/frames/s94_368_sprites_org.bin,ppv_banks/XSNS.PPV,0368
 369,nonplayer,Pen,,n/a,SNES-only UI/font/rink sprite (code-drawn),n/a,SNES-only UI/font/rink sprite (code-drawn),,,,
 370,goalie,gwallleft+1,SPAgwallleft SPAgwallright,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),snes_to_pc/out/all/pack/s94_370_tiles.bin,snes_to_pc/out/all/frames/s94_370_sprites_org.bin,ppv_banks/XSNS.PPV,0370

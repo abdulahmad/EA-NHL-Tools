@@ -379,9 +379,9 @@ g94_frame,category,label,spa,pc_class,pc_best,pc_mirrored,pc_score,pc_mode_statu
 378,player,wallleft+1,SPAwallleft SPAwallright,match,377.0,False,0.818,covered,PC native frame 377,,,
 379,player,wallleft+1,SPAwallleft SPAwallright,match,378.0,False,0.8,covered,PC native frame 378,,,
 380,player,wallleft+1,SPAwallleft SPAwallright,match,379.0,False,0.84,covered,PC native frame 379,,,
-381,player,wallleft+1,SPAwallleft SPAwallright,none,136.0,False,0.594,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_381_idx.png,ppv_banks/X94G.PPV,0381
-382,player,wallleft+1,SPAwallleft SPAwallright,none,1015.0,True,0.592,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_382_idx.png,ppv_banks/X94G.PPV,0382
-383,player,wallleft+1,SPAwallleft SPAwallright,none,111.0,True,0.544,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_383_idx.png,ppv_banks/X94G.PPV,0383
+381,player,wallleft+1,SPAwallleft SPAwallright,none,136.0,False,0.594,partial,"not an exclusive: nearest 95 PC redraw is frame 136 (different pose, score 0.594); not rendered",,,
+382,player,wallleft+1,SPAwallleft SPAwallright,none,1015.0,True,0.592,partial,"not an exclusive: nearest 95 PC redraw is frame 1015 (different pose, score 0.592); not rendered",,,
+383,player,wallleft+1,SPAwallleft SPAwallright,none,111.0,True,0.544,partial,"not an exclusive: nearest 95 PC redraw is frame 111 (different pose, score 0.544); not rendered",,,
 384,nonplayer,arrow,,none,1063.0,False,0.52,covered,PC native redraw of this slot (visual review),,,
 385,nonplayer,arrow,,none,566.0,False,0.52,covered,PC native redraw of this slot (visual review),,,
 386,nonplayer,arrow,,none,567.0,True,0.512,covered,PC native redraw of this slot (visual review),,,
@@ -537,30 +537,30 @@ g94_frame,category,label,spa,pc_class,pc_best,pc_mirrored,pc_score,pc_mode_statu
 536,goalie,gglovel2,SPAgglovel2,match,535.0,False,0.756,covered,PC native frame 535,,,
 537,goalie,gglovel2,SPAgglovel2,match,536.0,False,0.76,covered,PC native frame 536,,,
 538,goalie,gglovel2,SPAgglovel2,match,537.0,False,0.76,covered,PC native frame 537,,,
-539,goalie,gready,SPAgready,ambiguous,406.0,False,0.758,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_539_idx.png,ppv_banks/X94G.PPV,0539
+539,goalie,gready,SPAgready,ambiguous,406.0,False,0.758,partial,"not an exclusive: nearest 95 PC redraw is frame 406 (different pose, score 0.758); not rendered",,,
 540,goalie,gready,SPAgready,match,406.0,False,0.804,covered,PC native frame 406,,,
-541,goalie,gready,SPAgready,ambiguous,406.0,False,0.772,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_541_idx.png,ppv_banks/X94G.PPV,0541
-542,goalie,gready,SPAgready,ambiguous,409.0,False,0.735,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_542_idx.png,ppv_banks/X94G.PPV,0542
-543,goalie,gready,SPAgready,ambiguous,409.0,False,0.779,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_543_idx.png,ppv_banks/X94G.PPV,0543
-544,goalie,gready,SPAgready,ambiguous,409.0,False,0.752,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_544_idx.png,ppv_banks/X94G.PPV,0544
-545,goalie,gready,SPAgready,ambiguous,1058.0,False,0.759,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_545_idx.png,ppv_banks/X94G.PPV,0545
-546,goalie,gready,SPAgready,ambiguous,1058.0,False,0.764,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_546_idx.png,ppv_banks/X94G.PPV,0546
-547,goalie,gready,SPAgready,ambiguous,1058.0,False,0.752,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_547_idx.png,ppv_banks/X94G.PPV,0547
-548,goalie,gready,SPAgready,ambiguous,415.0,False,0.712,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_548_idx.png,ppv_banks/X94G.PPV,0548
-549,goalie,gready,SPAgready,ambiguous,415.0,False,0.71,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_549_idx.png,ppv_banks/X94G.PPV,0549
-550,goalie,gready,SPAgready,ambiguous,415.0,False,0.698,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_550_idx.png,ppv_banks/X94G.PPV,0550
-551,goalie,gready,SPAgready,ambiguous,418.0,False,0.712,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_551_idx.png,ppv_banks/X94G.PPV,0551
-552,goalie,gready,SPAgready,ambiguous,418.0,False,0.722,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_552_idx.png,ppv_banks/X94G.PPV,0552
-553,goalie,gready,SPAgready,ambiguous,418.0,False,0.721,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_553_idx.png,ppv_banks/X94G.PPV,0553
-554,goalie,gready,SPAgready,ambiguous,421.0,False,0.668,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_554_idx.png,ppv_banks/X94G.PPV,0554
-555,goalie,gready,SPAgready,ambiguous,421.0,False,0.711,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_555_idx.png,ppv_banks/X94G.PPV,0555
-556,goalie,gready,SPAgready,ambiguous,421.0,False,0.667,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_556_idx.png,ppv_banks/X94G.PPV,0556
-557,goalie,gready,SPAgready,ambiguous,424.0,False,0.705,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_557_idx.png,ppv_banks/X94G.PPV,0557
-558,goalie,gready,SPAgready,ambiguous,424.0,False,0.689,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_558_idx.png,ppv_banks/X94G.PPV,0558
-559,goalie,gready,SPAgready,ambiguous,69.0,False,0.653,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_559_idx.png,ppv_banks/X94G.PPV,0559
-560,goalie,gready,SPAgready,ambiguous,427.0,False,0.754,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_560_idx.png,ppv_banks/X94G.PPV,0560
-561,goalie,gready,SPAgready,ambiguous,427.0,False,0.752,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_561_idx.png,ppv_banks/X94G.PPV,0561
-562,goalie,gready,SPAgready,ambiguous,427.0,False,0.738,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_562_idx.png,ppv_banks/X94G.PPV,0562
+541,goalie,gready,SPAgready,ambiguous,406.0,False,0.772,partial,"not an exclusive: nearest 95 PC redraw is frame 406 (different pose, score 0.772); not rendered",,,
+542,goalie,gready,SPAgready,ambiguous,409.0,False,0.735,partial,"not an exclusive: nearest 95 PC redraw is frame 409 (different pose, score 0.735); not rendered",,,
+543,goalie,gready,SPAgready,ambiguous,409.0,False,0.779,partial,"not an exclusive: nearest 95 PC redraw is frame 409 (different pose, score 0.779); not rendered",,,
+544,goalie,gready,SPAgready,ambiguous,409.0,False,0.752,partial,"not an exclusive: nearest 95 PC redraw is frame 409 (different pose, score 0.752); not rendered",,,
+545,goalie,gready,SPAgready,ambiguous,1058.0,False,0.759,partial,"not an exclusive: nearest 95 PC redraw is frame 1058 (different pose, score 0.759); not rendered",,,
+546,goalie,gready,SPAgready,ambiguous,1058.0,False,0.764,partial,"not an exclusive: nearest 95 PC redraw is frame 1058 (different pose, score 0.764); not rendered",,,
+547,goalie,gready,SPAgready,ambiguous,1058.0,False,0.752,partial,"not an exclusive: nearest 95 PC redraw is frame 1058 (different pose, score 0.752); not rendered",,,
+548,goalie,gready,SPAgready,ambiguous,415.0,False,0.712,partial,"not an exclusive: nearest 95 PC redraw is frame 415 (different pose, score 0.712); not rendered",,,
+549,goalie,gready,SPAgready,ambiguous,415.0,False,0.71,partial,"not an exclusive: nearest 95 PC redraw is frame 415 (different pose, score 0.71); not rendered",,,
+550,goalie,gready,SPAgready,ambiguous,415.0,False,0.698,partial,"not an exclusive: nearest 95 PC redraw is frame 415 (different pose, score 0.698); not rendered",,,
+551,goalie,gready,SPAgready,ambiguous,418.0,False,0.712,partial,"not an exclusive: nearest 95 PC redraw is frame 418 (different pose, score 0.712); not rendered",,,
+552,goalie,gready,SPAgready,ambiguous,418.0,False,0.722,partial,"not an exclusive: nearest 95 PC redraw is frame 418 (different pose, score 0.722); not rendered",,,
+553,goalie,gready,SPAgready,ambiguous,418.0,False,0.721,partial,"not an exclusive: nearest 95 PC redraw is frame 418 (different pose, score 0.721); not rendered",,,
+554,goalie,gready,SPAgready,ambiguous,421.0,False,0.668,partial,"not an exclusive: nearest 95 PC redraw is frame 421 (different pose, score 0.668); not rendered",,,
+555,goalie,gready,SPAgready,ambiguous,421.0,False,0.711,partial,"not an exclusive: nearest 95 PC redraw is frame 421 (different pose, score 0.711); not rendered",,,
+556,goalie,gready,SPAgready,ambiguous,421.0,False,0.667,partial,"not an exclusive: nearest 95 PC redraw is frame 421 (different pose, score 0.667); not rendered",,,
+557,goalie,gready,SPAgready,ambiguous,424.0,False,0.705,partial,"not an exclusive: nearest 95 PC redraw is frame 424 (different pose, score 0.705); not rendered",,,
+558,goalie,gready,SPAgready,ambiguous,424.0,False,0.689,partial,"not an exclusive: nearest 95 PC redraw is frame 424 (different pose, score 0.689); not rendered",,,
+559,goalie,gready,SPAgready,ambiguous,69.0,False,0.653,partial,"not an exclusive: nearest 95 PC redraw is frame 69 (different pose, score 0.653); not rendered",,,
+560,goalie,gready,SPAgready,ambiguous,427.0,False,0.754,partial,"not an exclusive: nearest 95 PC redraw is frame 427 (different pose, score 0.754); not rendered",,,
+561,goalie,gready,SPAgready,ambiguous,427.0,False,0.752,partial,"not an exclusive: nearest 95 PC redraw is frame 427 (different pose, score 0.752); not rendered",,,
+562,goalie,gready,SPAgready,ambiguous,427.0,False,0.738,partial,"not an exclusive: nearest 95 PC redraw is frame 427 (different pose, score 0.738); not rendered",,,
 563,nonplayer,siren,SPAsiren,ambiguous,560.0,True,0.705,covered,PC native redraw of this slot (visual review),,,
 564,nonplayer,siren,SPAsiren,ambiguous,556.0,False,0.733,covered,PC native redraw of this slot (visual review),,,
 565,nonplayer,siren,SPAsiren,match,556.0,False,0.898,covered,PC native frame 556,,,
@@ -656,34 +656,34 @@ g94_frame,category,label,spa,pc_class,pc_best,pc_mirrored,pc_score,pc_mode_statu
 655,nonplayer,bglass,SPAbglass,ambiguous,644.0,True,0.66,covered,PC native redraw of this slot (visual review),,,
 656,nonplayer,bglass,SPAbglass,ambiguous,644.0,False,0.689,covered,PC native redraw of this slot (visual review),,,
 657,nonplayer,bglass,SPAbglass,none,644.0,True,0.609,covered,PC native redraw of this slot (visual review),,,
-658,goalie,ghighr,SPAghighr,ambiguous,407.0,False,0.694,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_658_idx.png,ppv_banks/X94G.PPV,0658
+658,goalie,ghighr,SPAghighr,ambiguous,407.0,False,0.694,partial,"not an exclusive: nearest 95 PC redraw is frame 407 (different pose, score 0.694); not rendered",,,
 659,goalie,ghighl,SPAghighl,none,407.0,False,0.619,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_659_idx.png,ppv_banks/X94G.PPV,0659
-660,goalie,ghighr,SPAghighr,ambiguous,410.0,False,0.652,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_660_idx.png,ppv_banks/X94G.PPV,0660
-661,goalie,ghighl,SPAghighl,ambiguous,1031.0,False,0.651,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_661_idx.png,ppv_banks/X94G.PPV,0661
-662,goalie,ghighr,SPAghighr,ambiguous,412.0,False,0.624,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_662_idx.png,ppv_banks/X94G.PPV,0662
+660,goalie,ghighr,SPAghighr,ambiguous,410.0,False,0.652,partial,"not an exclusive: nearest 95 PC redraw is frame 410 (different pose, score 0.652); not rendered",,,
+661,goalie,ghighl,SPAghighl,ambiguous,1031.0,False,0.651,partial,"not an exclusive: nearest 95 PC redraw is frame 1031 (different pose, score 0.651); not rendered",,,
+662,goalie,ghighr,SPAghighr,ambiguous,412.0,False,0.624,partial,"not an exclusive: nearest 95 PC redraw is frame 412 (different pose, score 0.624); not rendered",,,
 663,goalie,ghighl,SPAghighl,none,687.0,False,0.648,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_663_idx.png,ppv_banks/X94G.PPV,0663
 664,goalie,ghighr,SPAghighr,none,994.0,True,0.564,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_664_idx.png,ppv_banks/X94G.PPV,0664
 665,goalie,ghighl,SPAghighl,none,486.0,True,0.605,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_665_idx.png,ppv_banks/X94G.PPV,0665
 666,goalie,ghighr,SPAghighr,none,429.0,False,0.589,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_666_idx.png,ppv_banks/X94G.PPV,0666
 667,goalie,ghighl,SPAghighl,none,366.0,False,0.607,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_667_idx.png,ppv_banks/X94G.PPV,0667
-668,goalie,ghighr,SPAghighr,ambiguous,422.0,False,0.676,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_668_idx.png,ppv_banks/X94G.PPV,0668
+668,goalie,ghighr,SPAghighr,ambiguous,422.0,False,0.676,partial,"not an exclusive: nearest 95 PC redraw is frame 422 (different pose, score 0.676); not rendered",,,
 669,goalie,ghighl,SPAghighl,none,454.0,False,0.58,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_669_idx.png,ppv_banks/X94G.PPV,0669
 670,goalie,ghighr,SPAghighr,none,425.0,False,0.632,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_670_idx.png,ppv_banks/X94G.PPV,0670
 671,goalie,ghighl,SPAghighl,none,679.0,True,0.603,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_671_idx.png,ppv_banks/X94G.PPV,0671
-672,goalie,ghighr,SPAghighr,ambiguous,428.0,False,0.692,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_672_idx.png,ppv_banks/X94G.PPV,0672
+672,goalie,ghighr,SPAghighr,ambiguous,428.0,False,0.692,partial,"not an exclusive: nearest 95 PC redraw is frame 428 (different pose, score 0.692); not rendered",,,
 673,goalie,ghighl,SPAghighl,none,410.0,True,0.649,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_673_idx.png,ppv_banks/X94G.PPV,0673
-674,goalie,gstick2r,SPAgstick2r,ambiguous,488.0,False,0.699,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_674_idx.png,ppv_banks/X94G.PPV,0674
-675,goalie,gstick2r,SPAgstick2r,ambiguous,446.0,False,0.734,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_675_idx.png,ppv_banks/X94G.PPV,0675
-676,goalie,gstick2l,SPAgstick2l,ambiguous,0.0,False,0.692,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_676_idx.png,ppv_banks/X94G.PPV,0676
+674,goalie,gstick2r,SPAgstick2r,ambiguous,488.0,False,0.699,partial,"not an exclusive: nearest 95 PC redraw is frame 488 (different pose, score 0.699); not rendered",,,
+675,goalie,gstick2r,SPAgstick2r,ambiguous,446.0,False,0.734,partial,"not an exclusive: nearest 95 PC redraw is frame 446 (different pose, score 0.734); not rendered",,,
+676,goalie,gstick2l,SPAgstick2l,ambiguous,0.0,False,0.692,partial,"not an exclusive: nearest 95 PC redraw is frame 0 (different pose, score 0.692); not rendered",,,
 677,goalie,gstick2l,SPAgstick2l,none,994.0,False,0.634,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_677_idx.png,ppv_banks/X94G.PPV,0677
 678,goalie,gstick2r,SPAgstick2r,none,492.0,False,0.643,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_678_idx.png,ppv_banks/X94G.PPV,0678
-679,goalie,gstick2r,SPAgstick2r,ambiguous,448.0,False,0.696,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_679_idx.png,ppv_banks/X94G.PPV,0679
+679,goalie,gstick2r,SPAgstick2r,ambiguous,448.0,False,0.696,partial,"not an exclusive: nearest 95 PC redraw is frame 448 (different pose, score 0.696); not rendered",,,
 680,goalie,gstick2l,SPAgstick2l,none,1104.0,False,0.64,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_680_idx.png,ppv_banks/X94G.PPV,0680
 681,goalie,gstick2l,SPAgstick2l,none,446.0,False,0.635,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_681_idx.png,ppv_banks/X94G.PPV,0681
 682,goalie,gstick2r,SPAgstick2r,none,58.0,False,0.6,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_682_idx.png,ppv_banks/X94G.PPV,0682
 683,goalie,gstick2r,SPAgstick2r,none,77.0,True,0.615,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_683_idx.png,ppv_banks/X94G.PPV,0683
 684,goalie,gstick2l,SPAgstick2l,none,66.0,True,0.6,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_684_idx.png,ppv_banks/X94G.PPV,0684
-685,goalie,gstick2l,SPAgstick2l,ambiguous,460.0,False,0.675,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_685_idx.png,ppv_banks/X94G.PPV,0685
+685,goalie,gstick2l,SPAgstick2l,ambiguous,460.0,False,0.675,partial,"not an exclusive: nearest 95 PC redraw is frame 460 (different pose, score 0.675); not rendered",,,
 686,goalie,gstick2r,SPAgstick2r,none,500.0,False,0.636,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_686_idx.png,ppv_banks/X94G.PPV,0686
 687,goalie,gstick2r,SPAgstick2r,none,1104.0,False,0.602,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_687_idx.png,ppv_banks/X94G.PPV,0687
 688,goalie,gstick2l,SPAgstick2l,none,514.0,True,0.611,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_688_idx.png,ppv_banks/X94G.PPV,0688
@@ -697,44 +697,44 @@ g94_frame,category,label,spa,pc_class,pc_best,pc_mirrored,pc_score,pc_mode_statu
 696,goalie,gstick2l,SPAgstick2l,none,679.0,True,0.625,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_696_idx.png,ppv_banks/X94G.PPV,0696
 697,goalie,gstick2l,SPAgstick2l,none,487.0,False,0.613,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_697_idx.png,ppv_banks/X94G.PPV,0697
 698,goalie,gstick2r,SPAgstick2r,none,67.0,False,0.616,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_698_idx.png,ppv_banks/X94G.PPV,0698
-699,goalie,gstick2r,SPAgstick2r,ambiguous,460.0,True,0.676,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_699_idx.png,ppv_banks/X94G.PPV,0699
+699,goalie,gstick2r,SPAgstick2r,ambiguous,460.0,True,0.676,partial,"not an exclusive: nearest 95 PC redraw is frame 460 (different pose, score 0.676); not rendered",,,
 700,goalie,gstick2l,SPAgstick2l,none,78.0,False,0.604,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_700_idx.png,ppv_banks/X94G.PPV,0700
 701,goalie,gstick2l,SPAgstick2l,none,25.0,False,0.593,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_701_idx.png,ppv_banks/X94G.PPV,0701
-702,goalie,gstick2r,SPAgstick2r,ambiguous,1104.0,True,0.657,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_702_idx.png,ppv_banks/X94G.PPV,0702
-703,goalie,gstick2r,SPAgstick2r,ambiguous,460.0,True,0.682,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_703_idx.png,ppv_banks/X94G.PPV,0703
-704,goalie,gstick2l,SPAgstick2l,ambiguous,514.0,False,0.706,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_704_idx.png,ppv_banks/X94G.PPV,0704
+702,goalie,gstick2r,SPAgstick2r,ambiguous,1104.0,True,0.657,partial,"not an exclusive: nearest 95 PC redraw is frame 1104 (different pose, score 0.657); not rendered",,,
+703,goalie,gstick2r,SPAgstick2r,ambiguous,460.0,True,0.682,partial,"not an exclusive: nearest 95 PC redraw is frame 460 (different pose, score 0.682); not rendered",,,
+704,goalie,gstick2l,SPAgstick2l,ambiguous,514.0,False,0.706,partial,"not an exclusive: nearest 95 PC redraw is frame 514 (different pose, score 0.706); not rendered",,,
 705,goalie,gstick2l,SPAgstick2l,none,422.0,True,0.607,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_705_idx.png,ppv_banks/X94G.PPV,0705
 706,goalie,gslamtop,SPAgslamtop,none,431.0,False,0.612,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_706_idx.png,ppv_banks/X94G.PPV,0706
 707,goalie,gslamtop,SPAgslamtop,none,904.0,True,0.635,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_707_idx.png,ppv_banks/X94G.PPV,0707
 708,goalie,gslamtop,SPAgslamtop,none,305.0,False,0.619,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_708_idx.png,ppv_banks/X94G.PPV,0708
-709,goalie,gslamtop,SPAgslamtop,ambiguous,0.0,False,0.667,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_709_idx.png,ppv_banks/X94G.PPV,0709
+709,goalie,gslamtop,SPAgslamtop,ambiguous,0.0,False,0.667,partial,"not an exclusive: nearest 95 PC redraw is frame 0 (different pose, score 0.667); not rendered",,,
 710,goalie,gslambot,SPAgslambot,none,994.0,False,0.621,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_710_idx.png,ppv_banks/X94G.PPV,0710
 711,goalie,gslambot,SPAgslambot,none,722.0,False,0.568,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_711_idx.png,ppv_banks/X94G.PPV,0711
 712,goalie,gslambot,SPAgslambot,none,670.0,True,0.597,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_712_idx.png,ppv_banks/X94G.PPV,0712
 713,goalie,gslambot,SPAgslambot,none,801.0,False,0.58,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_713_idx.png,ppv_banks/X94G.PPV,0713
 714,player,slambot,,none,101.0,True,0.642,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_714_idx.png,ppv_banks/X94G.PPV,0714
 715,player,slambot,,match,141.0,False,0.83,covered,PC native frame 141,,,
-716,player,slambot,,ambiguous,599.0,False,0.654,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_716_idx.png,ppv_banks/X94G.PPV,0716
-717,player,slambot,,ambiguous,98.0,False,0.653,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_717_idx.png,ppv_banks/X94G.PPV,0717
+716,player,slambot,,ambiguous,599.0,False,0.654,partial,"not an exclusive: nearest 95 PC redraw is frame 599 (different pose, score 0.654); not rendered",,,
+717,player,slambot,,ambiguous,98.0,False,0.653,partial,"not an exclusive: nearest 95 PC redraw is frame 98 (different pose, score 0.653); not rendered",,,
 718,player,slambot,,match,99.0,False,0.812,covered,PC native frame 99,,,
-719,player,slambot,,ambiguous,100.0,False,0.68,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_719_idx.png,ppv_banks/X94G.PPV,0719
-720,player,slambot,,ambiguous,144.0,False,0.736,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_720_idx.png,ppv_banks/X94G.PPV,0720
+719,player,slambot,,ambiguous,100.0,False,0.68,partial,"not an exclusive: nearest 95 PC redraw is frame 100 (different pose, score 0.68); not rendered",,,
+720,player,slambot,,ambiguous,144.0,False,0.736,partial,"not an exclusive: nearest 95 PC redraw is frame 144 (different pose, score 0.736); not rendered",,,
 721,player,slambot,,match,105.0,False,0.7,covered,PC native frame 105,,,
-722,player,slambot,,ambiguous,106.0,False,0.673,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_722_idx.png,ppv_banks/X94G.PPV,0722
-723,player,slambot,,ambiguous,67.0,True,0.692,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_723_idx.png,ppv_banks/X94G.PPV,0723
-724,player,slambot,,ambiguous,110.0,False,0.669,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_724_idx.png,ppv_banks/X94G.PPV,0724
-725,player,slambot,,ambiguous,112.0,False,0.705,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_725_idx.png,ppv_banks/X94G.PPV,0725
-726,player,slambot,,ambiguous,116.0,False,0.624,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_726_idx.png,ppv_banks/X94G.PPV,0726
+722,player,slambot,,ambiguous,106.0,False,0.673,partial,"not an exclusive: nearest 95 PC redraw is frame 106 (different pose, score 0.673); not rendered",,,
+723,player,slambot,,ambiguous,67.0,True,0.692,partial,"not an exclusive: nearest 95 PC redraw is frame 67 (different pose, score 0.692); not rendered",,,
+724,player,slambot,,ambiguous,110.0,False,0.669,partial,"not an exclusive: nearest 95 PC redraw is frame 110 (different pose, score 0.669); not rendered",,,
+725,player,slambot,,ambiguous,112.0,False,0.705,partial,"not an exclusive: nearest 95 PC redraw is frame 112 (different pose, score 0.705); not rendered",,,
+726,player,slambot,,ambiguous,116.0,False,0.624,partial,"not an exclusive: nearest 95 PC redraw is frame 116 (different pose, score 0.624); not rendered",,,
 727,player,slambot,,match,117.0,False,0.745,covered,PC native frame 117,,,
 728,player,slambot,,none,591.0,False,0.59,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_728_idx.png,ppv_banks/X94G.PPV,0728
-729,player,slambot,,ambiguous,540.0,False,0.671,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_729_idx.png,ppv_banks/X94G.PPV,0729
+729,player,slambot,,ambiguous,540.0,False,0.671,partial,"not an exclusive: nearest 95 PC redraw is frame 540 (different pose, score 0.671); not rendered",,,
 730,player,slambot,,none,361.0,False,0.62,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_730_idx.png,ppv_banks/X94G.PPV,0730
 731,player,slambot,,none,161.0,True,0.641,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_731_idx.png,ppv_banks/X94G.PPV,0731
 732,player,slambot,,none,152.0,False,0.611,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_732_idx.png,ppv_banks/X94G.PPV,0732
-733,player,slambot,,ambiguous,129.0,False,0.656,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_733_idx.png,ppv_banks/X94G.PPV,0733
-734,player,slambot,,ambiguous,131.0,False,0.692,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_734_idx.png,ppv_banks/X94G.PPV,0734
+733,player,slambot,,ambiguous,129.0,False,0.656,partial,"not an exclusive: nearest 95 PC redraw is frame 129 (different pose, score 0.656); not rendered",,,
+734,player,slambot,,ambiguous,131.0,False,0.692,partial,"not an exclusive: nearest 95 PC redraw is frame 131 (different pose, score 0.692); not rendered",,,
 735,player,slambot,,none,155.0,False,0.64,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_735_idx.png,ppv_banks/X94G.PPV,0735
-736,player,slambot,,ambiguous,135.0,False,0.716,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_736_idx.png,ppv_banks/X94G.PPV,0736
+736,player,slambot,,ambiguous,135.0,False,0.716,partial,"not an exclusive: nearest 95 PC redraw is frame 135 (different pose, score 0.716); not rendered",,,
 737,player,slambot,,none,247.0,False,0.586,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_737_idx.png,ppv_banks/X94G.PPV,0737
 738,player,boardfront,SPAboardfront,none,519.0,True,0.626,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_738_idx.png,ppv_banks/X94G.PPV,0738
 739,player,boardfront,SPAboardfront,none,995.0,False,0.619,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_739_idx.png,ppv_banks/X94G.PPV,0739
@@ -743,19 +743,19 @@ g94_frame,category,label,spa,pc_class,pc_best,pc_mirrored,pc_score,pc_mode_statu
 742,player,boardfront,SPAboardfront,none,590.0,False,0.597,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_742_idx.png,ppv_banks/X94G.PPV,0742
 743,player,boardfront,SPAboardfront,none,1095.0,False,0.556,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_743_idx.png,ppv_banks/X94G.PPV,0743
 744,player,boardfront,SPAboardfront,none,315.0,False,0.616,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_744_idx.png,ppv_banks/X94G.PPV,0744
-745,player,boardfront,SPAboardfront,ambiguous,315.0,False,0.744,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_745_idx.png,ppv_banks/X94G.PPV,0745
-746,player,boardfront,SPAboardfront,ambiguous,613.0,False,0.706,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_746_idx.png,ppv_banks/X94G.PPV,0746
+745,player,boardfront,SPAboardfront,ambiguous,315.0,False,0.744,partial,"not an exclusive: nearest 95 PC redraw is frame 315 (different pose, score 0.744); not rendered",,,
+746,player,boardfront,SPAboardfront,ambiguous,613.0,False,0.706,partial,"not an exclusive: nearest 95 PC redraw is frame 613 (different pose, score 0.706); not rendered",,,
 747,player,boardfront,SPAboardfront,none,1072.0,True,0.537,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_747_idx.png,ppv_banks/X94G.PPV,0747
 748,player,boardfront,SPAboardfront,none,320.0,False,0.563,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_748_idx.png,ppv_banks/X94G.PPV,0748
 749,player,boardfront,SPAboardfront,none,629.0,False,0.54,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_749_idx.png,ppv_banks/X94G.PPV,0749
 750,player,boardfront,SPAboardfront,none,590.0,True,0.597,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_750_idx.png,ppv_banks/X94G.PPV,0750
 751,player,boardfront,SPAboardfront,none,1095.0,True,0.556,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_751_idx.png,ppv_banks/X94G.PPV,0751
 752,player,boardfront,SPAboardfront,none,315.0,True,0.616,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_752_idx.png,ppv_banks/X94G.PPV,0752
-753,player,boardfront,SPAboardfront,ambiguous,331.0,False,0.745,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_753_idx.png,ppv_banks/X94G.PPV,0753
-754,player,boardright,SPAboardright,ambiguous,258.0,True,0.668,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_754_idx.png,ppv_banks/X94G.PPV,0754
-755,player,boardright,SPAboardright,ambiguous,142.0,True,0.655,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_755_idx.png,ppv_banks/X94G.PPV,0755
-756,player,boardright,SPAboardright,ambiguous,307.0,False,0.697,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_756_idx.png,ppv_banks/X94G.PPV,0756
-757,player,boardright,SPAboardright,ambiguous,307.0,False,0.668,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_757_idx.png,ppv_banks/X94G.PPV,0757
+753,player,boardfront,SPAboardfront,ambiguous,331.0,False,0.745,partial,"not an exclusive: nearest 95 PC redraw is frame 331 (different pose, score 0.745); not rendered",,,
+754,player,boardright,SPAboardright,ambiguous,258.0,True,0.668,partial,"not an exclusive: nearest 95 PC redraw is frame 258 (different pose, score 0.668); not rendered",,,
+755,player,boardright,SPAboardright,ambiguous,142.0,True,0.655,partial,"not an exclusive: nearest 95 PC redraw is frame 142 (different pose, score 0.655); not rendered",,,
+756,player,boardright,SPAboardright,ambiguous,307.0,False,0.697,partial,"not an exclusive: nearest 95 PC redraw is frame 307 (different pose, score 0.697); not rendered",,,
+757,player,boardright,SPAboardright,ambiguous,307.0,False,0.668,partial,"not an exclusive: nearest 95 PC redraw is frame 307 (different pose, score 0.668); not rendered",,,
 758,player,benchcheckr+1,SPAbenchcheckr SPAboardright,none,2.0,False,0.613,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_758_idx.png,ppv_banks/X94G.PPV,0758
 759,player,boardright,SPAboardright,none,142.0,True,0.631,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_759_idx.png,ppv_banks/X94G.PPV,0759
 760,player,boardright,SPAboardright,none,162.0,False,0.573,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_760_idx.png,ppv_banks/X94G.PPV,0760
@@ -769,13 +769,13 @@ g94_frame,category,label,spa,pc_class,pc_best,pc_mirrored,pc_score,pc_mode_statu
 768,player,boardright,SPAboardright,none,946.0,True,0.617,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_768_idx.png,ppv_banks/X94G.PPV,0768
 769,player,benchcheckl+2,SPAbenchcheckl SPAbenchcheckr SPAboardright,none,937.0,False,0.572,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_769_idx.png,ppv_banks/X94G.PPV,0769
 770,player,boardback,SPAboardback,none,184.0,False,0.64,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_770_idx.png,ppv_banks/X94G.PPV,0770
-771,player,boardback,SPAboardback,ambiguous,305.0,False,0.663,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_771_idx.png,ppv_banks/X94G.PPV,0771
-772,player,boardback,SPAboardback,ambiguous,307.0,False,0.697,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_772_idx.png,ppv_banks/X94G.PPV,0772
-773,player,boardback,SPAboardback,ambiguous,307.0,False,0.668,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_773_idx.png,ppv_banks/X94G.PPV,0773
+771,player,boardback,SPAboardback,ambiguous,305.0,False,0.663,partial,"not an exclusive: nearest 95 PC redraw is frame 305 (different pose, score 0.663); not rendered",,,
+772,player,boardback,SPAboardback,ambiguous,307.0,False,0.697,partial,"not an exclusive: nearest 95 PC redraw is frame 307 (different pose, score 0.697); not rendered",,,
+773,player,boardback,SPAboardback,ambiguous,307.0,False,0.668,partial,"not an exclusive: nearest 95 PC redraw is frame 307 (different pose, score 0.668); not rendered",,,
 774,player,boardback,SPAboardback,none,332.0,True,0.606,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_774_idx.png,ppv_banks/X94G.PPV,0774
 775,player,boardback,SPAboardback,none,1082.0,True,0.583,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_775_idx.png,ppv_banks/X94G.PPV,0775
 776,player,boardback,SPAboardback,none,315.0,False,0.616,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_776_idx.png,ppv_banks/X94G.PPV,0776
-777,player,boardback,SPAboardback,ambiguous,315.0,False,0.744,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_777_idx.png,ppv_banks/X94G.PPV,0777
+777,player,boardback,SPAboardback,ambiguous,315.0,False,0.744,partial,"not an exclusive: nearest 95 PC redraw is frame 315 (different pose, score 0.744); not rendered",,,
 778,player,boardback,SPAboardback,none,1129.0,True,0.58,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_778_idx.png,ppv_banks/X94G.PPV,0778
 779,player,boardback,SPAboardback,none,445.0,False,0.535,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_779_idx.png,ppv_banks/X94G.PPV,0779
 780,player,boardback,SPAboardback,none,245.0,False,0.535,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_780_idx.png,ppv_banks/X94G.PPV,0780
@@ -783,11 +783,11 @@ g94_frame,category,label,spa,pc_class,pc_best,pc_mirrored,pc_score,pc_mode_statu
 782,player,boardback,SPAboardback,none,332.0,False,0.6,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_782_idx.png,ppv_banks/X94G.PPV,0782
 783,player,boardback,SPAboardback,none,1082.0,False,0.583,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_783_idx.png,ppv_banks/X94G.PPV,0783
 784,player,boardback,SPAboardback,none,315.0,True,0.616,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_784_idx.png,ppv_banks/X94G.PPV,0784
-785,player,boardback,SPAboardback,ambiguous,331.0,False,0.745,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_785_idx.png,ppv_banks/X94G.PPV,0785
-786,player,boardleft,SPAboardleft,ambiguous,258.0,False,0.669,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_786_idx.png,ppv_banks/X94G.PPV,0786
-787,player,boardleft,SPAboardleft,ambiguous,142.0,False,0.655,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_787_idx.png,ppv_banks/X94G.PPV,0787
-788,player,boardleft,SPAboardleft,ambiguous,307.0,False,0.697,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_788_idx.png,ppv_banks/X94G.PPV,0788
-789,player,boardleft,SPAboardleft,ambiguous,307.0,False,0.668,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_789_idx.png,ppv_banks/X94G.PPV,0789
+785,player,boardback,SPAboardback,ambiguous,331.0,False,0.745,partial,"not an exclusive: nearest 95 PC redraw is frame 331 (different pose, score 0.745); not rendered",,,
+786,player,boardleft,SPAboardleft,ambiguous,258.0,False,0.669,partial,"not an exclusive: nearest 95 PC redraw is frame 258 (different pose, score 0.669); not rendered",,,
+787,player,boardleft,SPAboardleft,ambiguous,142.0,False,0.655,partial,"not an exclusive: nearest 95 PC redraw is frame 142 (different pose, score 0.655); not rendered",,,
+788,player,boardleft,SPAboardleft,ambiguous,307.0,False,0.697,partial,"not an exclusive: nearest 95 PC redraw is frame 307 (different pose, score 0.697); not rendered",,,
+789,player,boardleft,SPAboardleft,ambiguous,307.0,False,0.668,partial,"not an exclusive: nearest 95 PC redraw is frame 307 (different pose, score 0.668); not rendered",,,
 790,player,benchcheckl+1,SPAbenchcheckl SPAboardleft,none,248.0,True,0.61,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_790_idx.png,ppv_banks/X94G.PPV,0790
 791,player,boardleft,SPAboardleft,none,248.0,True,0.573,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_791_idx.png,ppv_banks/X94G.PPV,0791
 792,player,benchcheckl+2,SPAbenchcheckl SPAbenchcheckr SPAboardleft,none,946.0,False,0.619,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_792_idx.png,ppv_banks/X94G.PPV,0792
@@ -800,7 +800,7 @@ g94_frame,category,label,spa,pc_class,pc_best,pc_mirrored,pc_score,pc_mode_statu
 799,player,boardleft,SPAboardleft,none,142.0,False,0.631,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_799_idx.png,ppv_banks/X94G.PPV,0799
 800,player,benchcheckl+2,SPAbenchcheckl SPAbenchcheckr SPAboardleft,none,946.0,True,0.617,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_800_idx.png,ppv_banks/X94G.PPV,0800
 801,player,boardleft,SPAboardleft,none,937.0,False,0.572,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_801_idx.png,ppv_banks/X94G.PPV,0801
-802,player,benchcheckl,SPAbenchcheckl,ambiguous,2.0,True,0.681,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_802_idx.png,ppv_banks/X94G.PPV,0802
+802,player,benchcheckl,SPAbenchcheckl,ambiguous,2.0,True,0.681,partial,"not an exclusive: nearest 95 PC redraw is frame 2 (different pose, score 0.681); not rendered",,,
 803,player,benchcheckl,SPAbenchcheckl,none,521.0,True,0.588,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_803_idx.png,ppv_banks/X94G.PPV,0803
 804,player,benchcheckl,SPAbenchcheckl,none,1122.0,False,0.506,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_804_idx.png,ppv_banks/X94G.PPV,0804
 805,player,benchcheckl,SPAbenchcheckl,none,529.0,False,0.588,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_805_idx.png,ppv_banks/X94G.PPV,0805
@@ -814,7 +814,7 @@ g94_frame,category,label,spa,pc_class,pc_best,pc_mirrored,pc_score,pc_mode_statu
 813,player,benchcheckl,SPAbenchcheckl,none,457.0,False,0.54,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_813_idx.png,ppv_banks/X94G.PPV,0813
 814,player,benchcheckl,SPAbenchcheckl,none,110.0,True,0.621,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_814_idx.png,ppv_banks/X94G.PPV,0814
 815,player,benchcheckl,SPAbenchcheckl,none,521.0,True,0.587,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_815_idx.png,ppv_banks/X94G.PPV,0815
-816,player,benchcheckr,SPAbenchcheckr,ambiguous,65.0,False,0.685,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",rendered_uncertain94_pc_zones/idx/g94_816_idx.png,ppv_banks/X94G.PPV,0816
+816,player,benchcheckr,SPAbenchcheckr,ambiguous,65.0,False,0.685,partial,"not an exclusive: nearest 95 PC redraw is frame 65 (different pose, score 0.685); not rendered",,,
 817,player,benchcheckr,SPAbenchcheckr,none,521.0,False,0.588,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_817_idx.png,ppv_banks/X94G.PPV,0817
 818,player,benchcheckr,SPAbenchcheckr,none,1122.0,True,0.506,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_818_idx.png,ppv_banks/X94G.PPV,0818
 819,player,benchcheckr,SPAbenchcheckr,none,529.0,True,0.593,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",rendered_final3l_pc_locs/94g/idx/g94_819_idx.png,ppv_banks/X94G.PPV,0819

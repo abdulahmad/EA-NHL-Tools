@@ -87,30 +87,30 @@ SPAgready,G94,419,pc,covered,PC native frame 418,native,Goalie (95 PC set)
 SPAgready,G94,422,pc,covered,PC native frame 421,native,Goalie (95 PC set)
 SPAgready,G94,425,pc,covered,PC native frame 424,native,Goalie (95 PC set)
 SPAgready,G94,428,pc,covered,PC native frame 427,native,Goalie (95 PC set)
-SPAgready,G94,539,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
+SPAgready,G94,539,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 406 (different pose, score 0.758); not rendered",,Goalie (95 PC set)
 SPAgready,G94,540,pc,covered,PC native frame 406,native,Goalie (95 PC set)
-SPAgready,G94,541,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,542,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,543,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,544,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,545,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,546,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,547,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,548,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,549,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,550,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,551,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,552,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,553,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,554,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,555,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,556,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,557,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,558,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,559,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,560,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,561,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
-SPAgready,G94,562,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),Goalie (95 PC set)
+SPAgready,G94,541,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 406 (different pose, score 0.772); not rendered",,Goalie (95 PC set)
+SPAgready,G94,542,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 409 (different pose, score 0.735); not rendered",,Goalie (95 PC set)
+SPAgready,G94,543,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 409 (different pose, score 0.779); not rendered",,Goalie (95 PC set)
+SPAgready,G94,544,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 409 (different pose, score 0.752); not rendered",,Goalie (95 PC set)
+SPAgready,G94,545,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 1058 (different pose, score 0.759); not rendered",,Goalie (95 PC set)
+SPAgready,G94,546,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 1058 (different pose, score 0.764); not rendered",,Goalie (95 PC set)
+SPAgready,G94,547,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 1058 (different pose, score 0.752); not rendered",,Goalie (95 PC set)
+SPAgready,G94,548,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 415 (different pose, score 0.712); not rendered",,Goalie (95 PC set)
+SPAgready,G94,549,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 415 (different pose, score 0.71); not rendered",,Goalie (95 PC set)
+SPAgready,G94,550,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 415 (different pose, score 0.698); not rendered",,Goalie (95 PC set)
+SPAgready,G94,551,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 418 (different pose, score 0.712); not rendered",,Goalie (95 PC set)
+SPAgready,G94,552,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 418 (different pose, score 0.722); not rendered",,Goalie (95 PC set)
+SPAgready,G94,553,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 418 (different pose, score 0.721); not rendered",,Goalie (95 PC set)
+SPAgready,G94,554,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 421 (different pose, score 0.668); not rendered",,Goalie (95 PC set)
+SPAgready,G94,555,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 421 (different pose, score 0.711); not rendered",,Goalie (95 PC set)
+SPAgready,G94,556,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 421 (different pose, score 0.667); not rendered",,Goalie (95 PC set)
+SPAgready,G94,557,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 424 (different pose, score 0.705); not rendered",,Goalie (95 PC set)
+SPAgready,G94,558,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 424 (different pose, score 0.689); not rendered",,Goalie (95 PC set)
+SPAgready,G94,559,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 69 (different pose, score 0.653); not rendered",,Goalie (95 PC set)
+SPAgready,G94,560,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 427 (different pose, score 0.754); not rendered",,Goalie (95 PC set)
+SPAgready,G94,561,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 427 (different pose, score 0.752); not rendered",,Goalie (95 PC set)
+SPAgready,G94,562,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 427 (different pose, score 0.738); not rendered",,Goalie (95 PC set)
 SPAgready,G93,407,gen,covered,94G native frame 407,native,Goalie (95 PC set)
 SPAgready,G93,410,gen,covered,94G native frame 410,native,Goalie (95 PC set)
 SPAgready,G93,413,gen,covered,94G native frame 413,native,Goalie (95 PC set)
@@ -5156,9 +5156,9 @@ SPAwallright,G94,377,pc,covered,PC native frame 376,native,"Boards, wall, bench 
 SPAwallright,G94,378,pc,covered,PC native frame 377,native,"Boards, wall, bench checks (94)"
 SPAwallright,G94,379,pc,covered,PC native frame 378,native,"Boards, wall, bench checks (94)"
 SPAwallright,G94,380,pc,covered,PC native frame 379,native,"Boards, wall, bench checks (94)"
-SPAwallright,G94,381,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAwallright,G94,382,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAwallright,G94,383,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAwallright,G94,381,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 136 (different pose, score 0.594); not rendered",,"Boards, wall, bench checks (94)"
+SPAwallright,G94,382,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 1015 (different pose, score 0.592); not rendered",,"Boards, wall, bench checks (94)"
+SPAwallright,G94,383,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 111 (different pose, score 0.544); not rendered",,"Boards, wall, bench checks (94)"
 SPAwallright,G93,377,gen,covered,94G native frame 377,native,"Boards, wall, bench checks (94)"
 SPAwallright,G93,378,gen,covered,94G native frame 378,native,"Boards, wall, bench checks (94)"
 SPAwallright,G93,379,gen,covered,94G native frame 379,native,"Boards, wall, bench checks (94)"
@@ -5170,9 +5170,9 @@ SPAwallright,G93,377,pc,covered,PC native frame 376,native,"Boards, wall, bench 
 SPAwallright,G93,378,pc,covered,PC native frame 377,native,"Boards, wall, bench checks (94)"
 SPAwallright,G93,379,pc,covered,PC native frame 378,native,"Boards, wall, bench checks (94)"
 SPAwallright,G93,380,pc,covered,PC native frame 379,native,"Boards, wall, bench checks (94)"
-SPAwallright,G93,381,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAwallright,G93,382,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAwallright,G93,383,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAwallright,G93,381,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 136 (different pose, score 0.594); not rendered",,"Boards, wall, bench checks (94)"
+SPAwallright,G93,382,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 1015 (different pose, score 0.592); not rendered",,"Boards, wall, bench checks (94)"
+SPAwallright,G93,383,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 111 (different pose, score 0.544); not rendered",,"Boards, wall, bench checks (94)"
 SPAwallright,S94,361,gen,covered,94G native frame 377,native,"Boards, wall, bench checks (94)"
 SPAwallright,S94,362,gen,covered,94G native frame 378,native,"Boards, wall, bench checks (94)"
 SPAwallright,S94,363,gen,covered,94G native frame 379,native,"Boards, wall, bench checks (94)"
@@ -5185,9 +5185,9 @@ SPAwallright,S94,361,pc,covered,PC native frame 376,native,"Boards, wall, bench 
 SPAwallright,S94,362,pc,covered,PC native frame 377,native,"Boards, wall, bench checks (94)"
 SPAwallright,S94,363,pc,covered,PC native frame 378,native,"Boards, wall, bench checks (94)"
 SPAwallright,S94,364,pc,covered,PC native frame 379,native,"Boards, wall, bench checks (94)"
-SPAwallright,S94,365,pc,covered,"via 94G rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAwallright,S94,366,pc,covered,"via 94G rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAwallright,S94,367,pc,covered,"via 94G rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAwallright,S94,365,pc,partial,"via 94G not an exclusive: nearest 95 PC redraw is frame 136 (different pose, score 0.594); not rendered",,"Boards, wall, bench checks (94)"
+SPAwallright,S94,366,pc,partial,"via 94G not an exclusive: nearest 95 PC redraw is frame 1015 (different pose, score 0.592); not rendered",,"Boards, wall, bench checks (94)"
+SPAwallright,S94,367,pc,partial,"via 94G not an exclusive: nearest 95 PC redraw is frame 111 (different pose, score 0.544); not rendered",,"Boards, wall, bench checks (94)"
 SPAwallright,S94,368,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),auto (may be a redraw of a frame we have),"Boards, wall, bench checks (94)"
 SPAwallleft,PC,376,gen,covered,94G native frame 377,native,"Boards, wall, bench checks (94)"
 SPAwallleft,PC,377,gen,covered,94G native frame 378,native,"Boards, wall, bench checks (94)"
@@ -5214,9 +5214,9 @@ SPAwallleft,G94,377,pc,covered,PC native frame 376,native,"Boards, wall, bench c
 SPAwallleft,G94,378,pc,covered,PC native frame 377,native,"Boards, wall, bench checks (94)"
 SPAwallleft,G94,379,pc,covered,PC native frame 378,native,"Boards, wall, bench checks (94)"
 SPAwallleft,G94,380,pc,covered,PC native frame 379,native,"Boards, wall, bench checks (94)"
-SPAwallleft,G94,381,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAwallleft,G94,382,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAwallleft,G94,383,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAwallleft,G94,381,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 136 (different pose, score 0.594); not rendered",,"Boards, wall, bench checks (94)"
+SPAwallleft,G94,382,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 1015 (different pose, score 0.592); not rendered",,"Boards, wall, bench checks (94)"
+SPAwallleft,G94,383,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 111 (different pose, score 0.544); not rendered",,"Boards, wall, bench checks (94)"
 SPAwallleft,G93,377,gen,covered,94G native frame 377,native,"Boards, wall, bench checks (94)"
 SPAwallleft,G93,378,gen,covered,94G native frame 378,native,"Boards, wall, bench checks (94)"
 SPAwallleft,G93,379,gen,covered,94G native frame 379,native,"Boards, wall, bench checks (94)"
@@ -5228,9 +5228,9 @@ SPAwallleft,G93,377,pc,covered,PC native frame 376,native,"Boards, wall, bench c
 SPAwallleft,G93,378,pc,covered,PC native frame 377,native,"Boards, wall, bench checks (94)"
 SPAwallleft,G93,379,pc,covered,PC native frame 378,native,"Boards, wall, bench checks (94)"
 SPAwallleft,G93,380,pc,covered,PC native frame 379,native,"Boards, wall, bench checks (94)"
-SPAwallleft,G93,381,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAwallleft,G93,382,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAwallleft,G93,383,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAwallleft,G93,381,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 136 (different pose, score 0.594); not rendered",,"Boards, wall, bench checks (94)"
+SPAwallleft,G93,382,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 1015 (different pose, score 0.592); not rendered",,"Boards, wall, bench checks (94)"
+SPAwallleft,G93,383,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 111 (different pose, score 0.544); not rendered",,"Boards, wall, bench checks (94)"
 SPAwallleft,S94,361,gen,covered,94G native frame 377,native,"Boards, wall, bench checks (94)"
 SPAwallleft,S94,362,gen,covered,94G native frame 378,native,"Boards, wall, bench checks (94)"
 SPAwallleft,S94,363,gen,covered,94G native frame 379,native,"Boards, wall, bench checks (94)"
@@ -5243,9 +5243,9 @@ SPAwallleft,S94,361,pc,covered,PC native frame 376,native,"Boards, wall, bench c
 SPAwallleft,S94,362,pc,covered,PC native frame 377,native,"Boards, wall, bench checks (94)"
 SPAwallleft,S94,363,pc,covered,PC native frame 378,native,"Boards, wall, bench checks (94)"
 SPAwallleft,S94,364,pc,covered,PC native frame 379,native,"Boards, wall, bench checks (94)"
-SPAwallleft,S94,365,pc,covered,"via 94G rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAwallleft,S94,366,pc,covered,"via 94G rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAwallleft,S94,367,pc,covered,"via 94G rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAwallleft,S94,365,pc,partial,"via 94G not an exclusive: nearest 95 PC redraw is frame 136 (different pose, score 0.594); not rendered",,"Boards, wall, bench checks (94)"
+SPAwallleft,S94,366,pc,partial,"via 94G not an exclusive: nearest 95 PC redraw is frame 1015 (different pose, score 0.592); not rendered",,"Boards, wall, bench checks (94)"
+SPAwallleft,S94,367,pc,partial,"via 94G not an exclusive: nearest 95 PC redraw is frame 111 (different pose, score 0.544); not rendered",,"Boards, wall, bench checks (94)"
 SPAwallleft,S94,368,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),auto (may be a redraw of a frame we have),"Boards, wall, bench checks (94)"
 SPAfaceoff,PC,361,gen,covered,pc_to_genesis_backport/idx (backport),auto,Faceoff
 SPAfaceoff,PC,362,gen,covered,pc_to_genesis_backport/idx (backport),auto (unusual PC zones),Faceoff
@@ -7452,13 +7452,13 @@ SPAboardback,G94,339,pc,covered,PC native frame 338,native,"Boards, wall, bench 
 SPAboardback,G94,341,pc,covered,PC native frame 340,native,"Boards, wall, bench checks (94)"
 SPAboardback,G94,343,pc,covered,PC native frame 342,native,"Boards, wall, bench checks (94)"
 SPAboardback,G94,770,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAboardback,G94,771,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAboardback,G94,772,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAboardback,G94,773,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAboardback,G94,771,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 305 (different pose, score 0.663); not rendered",,"Boards, wall, bench checks (94)"
+SPAboardback,G94,772,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 307 (different pose, score 0.697); not rendered",,"Boards, wall, bench checks (94)"
+SPAboardback,G94,773,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 307 (different pose, score 0.668); not rendered",,"Boards, wall, bench checks (94)"
 SPAboardback,G94,774,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardback,G94,775,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardback,G94,776,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAboardback,G94,777,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAboardback,G94,777,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 315 (different pose, score 0.744); not rendered",,"Boards, wall, bench checks (94)"
 SPAboardback,G94,778,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardback,G94,779,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardback,G94,780,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
@@ -7466,7 +7466,7 @@ SPAboardback,G94,781,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)
 SPAboardback,G94,782,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardback,G94,783,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardback,G94,784,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAboardback,G94,785,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAboardback,G94,785,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 331 (different pose, score 0.745); not rendered",,"Boards, wall, bench checks (94)"
 SPAboardback,S94,292,gen,covered,94G native frame 284,native,"Boards, wall, bench checks (94)"
 SPAboardback,S94,308,gen,covered,94G native frame 300,native,"Boards, wall, bench checks (94)"
 SPAboardback,S94,316,gen,covered,94G native frame 308,native,"Boards, wall, bench checks (94)"
@@ -7592,15 +7592,15 @@ SPAboardfront,G94,741,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones
 SPAboardfront,G94,742,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardfront,G94,743,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardfront,G94,744,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAboardfront,G94,745,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAboardfront,G94,746,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAboardfront,G94,745,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 315 (different pose, score 0.744); not rendered",,"Boards, wall, bench checks (94)"
+SPAboardfront,G94,746,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 613 (different pose, score 0.706); not rendered",,"Boards, wall, bench checks (94)"
 SPAboardfront,G94,747,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardfront,G94,748,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardfront,G94,749,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardfront,G94,750,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardfront,G94,751,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardfront,G94,752,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAboardfront,G94,753,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAboardfront,G94,753,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 331 (different pose, score 0.745); not rendered",,"Boards, wall, bench checks (94)"
 SPAboardfront,S94,324,gen,covered,94G native frame 316,native,"Boards, wall, bench checks (94)"
 SPAboardfront,S94,332,gen,covered,94G native frame 324,native,"Boards, wall, bench checks (94)"
 SPAboardfront,S94,340,gen,covered,94G native frame 332,native,"Boards, wall, bench checks (94)"
@@ -7717,10 +7717,10 @@ SPAboardright,G94,337,pc,covered,PC native frame 908,native,"Boards, wall, bench
 SPAboardright,G94,339,pc,covered,PC native frame 338,native,"Boards, wall, bench checks (94)"
 SPAboardright,G94,341,pc,covered,PC native frame 340,native,"Boards, wall, bench checks (94)"
 SPAboardright,G94,343,pc,covered,PC native frame 342,native,"Boards, wall, bench checks (94)"
-SPAboardright,G94,754,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAboardright,G94,755,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAboardright,G94,756,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAboardright,G94,757,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAboardright,G94,754,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 258 (different pose, score 0.668); not rendered",,"Boards, wall, bench checks (94)"
+SPAboardright,G94,755,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 142 (different pose, score 0.655); not rendered",,"Boards, wall, bench checks (94)"
+SPAboardright,G94,756,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 307 (different pose, score 0.697); not rendered",,"Boards, wall, bench checks (94)"
+SPAboardright,G94,757,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 307 (different pose, score 0.668); not rendered",,"Boards, wall, bench checks (94)"
 SPAboardright,G94,758,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardright,G94,759,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardright,G94,760,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
@@ -7851,10 +7851,10 @@ SPAboardleft,G94,337,pc,covered,PC native frame 908,native,"Boards, wall, bench 
 SPAboardleft,G94,339,pc,covered,PC native frame 338,native,"Boards, wall, bench checks (94)"
 SPAboardleft,G94,341,pc,covered,PC native frame 340,native,"Boards, wall, bench checks (94)"
 SPAboardleft,G94,343,pc,covered,PC native frame 342,native,"Boards, wall, bench checks (94)"
-SPAboardleft,G94,786,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAboardleft,G94,787,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAboardleft,G94,788,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAboardleft,G94,789,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAboardleft,G94,786,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 258 (different pose, score 0.669); not rendered",,"Boards, wall, bench checks (94)"
+SPAboardleft,G94,787,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 142 (different pose, score 0.655); not rendered",,"Boards, wall, bench checks (94)"
+SPAboardleft,G94,788,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 307 (different pose, score 0.697); not rendered",,"Boards, wall, bench checks (94)"
+SPAboardleft,G94,789,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 307 (different pose, score 0.668); not rendered",,"Boards, wall, bench checks (94)"
 SPAboardleft,G94,790,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardleft,G94,791,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAboardleft,G94,792,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
@@ -7979,7 +7979,7 @@ SPAbenchcheckr,G94,766,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zone
 SPAbenchcheckr,G94,769,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAbenchcheckr,G94,792,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAbenchcheckr,G94,800,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAbenchcheckr,G94,816,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAbenchcheckr,G94,816,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 65 (different pose, score 0.685); not rendered",,"Boards, wall, bench checks (94)"
 SPAbenchcheckr,G94,817,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAbenchcheckr,G94,818,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAbenchcheckr,G94,819,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
@@ -8091,7 +8091,7 @@ SPAbenchcheckl,G94,790,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zone
 SPAbenchcheckl,G94,792,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAbenchcheckl,G94,798,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAbenchcheckl,G94,800,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
-SPAbenchcheckl,G94,802,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
+SPAbenchcheckl,G94,802,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 2 (different pose, score 0.681); not rendered",,"Boards, wall, bench checks (94)"
 SPAbenchcheckl,G94,803,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAbenchcheckl,G94,804,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
 SPAbenchcheckl,G94,805,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Boards, wall, bench checks (94)"
@@ -8936,7 +8936,7 @@ SPAghighl,G94,669,gen,covered,94G native (player ROM),native,"Goalie 94G-only (h
 SPAghighl,G94,671,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
 SPAghighl,G94,673,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
 SPAghighl,G94,659,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
-SPAghighl,G94,661,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
+SPAghighl,G94,661,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 1031 (different pose, score 0.651); not rendered",,"Goalie 94G-only (high, slam, stick2)"
 SPAghighl,G94,663,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAghighl,G94,665,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAghighl,G94,667,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
@@ -8951,14 +8951,14 @@ SPAghighr,G94,666,gen,covered,94G native (player ROM),native,"Goalie 94G-only (h
 SPAghighr,G94,668,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
 SPAghighr,G94,670,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
 SPAghighr,G94,672,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
-SPAghighr,G94,658,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
-SPAghighr,G94,660,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
-SPAghighr,G94,662,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
+SPAghighr,G94,658,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 407 (different pose, score 0.694); not rendered",,"Goalie 94G-only (high, slam, stick2)"
+SPAghighr,G94,660,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 410 (different pose, score 0.652); not rendered",,"Goalie 94G-only (high, slam, stick2)"
+SPAghighr,G94,662,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 412 (different pose, score 0.624); not rendered",,"Goalie 94G-only (high, slam, stick2)"
 SPAghighr,G94,664,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAghighr,G94,666,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
-SPAghighr,G94,668,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
+SPAghighr,G94,668,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 422 (different pose, score 0.676); not rendered",,"Goalie 94G-only (high, slam, stick2)"
 SPAghighr,G94,670,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
-SPAghighr,G94,672,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
+SPAghighr,G94,672,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 428 (different pose, score 0.692); not rendered",,"Goalie 94G-only (high, slam, stick2)"
 SPAgslambot,G94,407,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
 SPAgslambot,G94,410,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
 SPAgslambot,G94,413,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
@@ -9008,7 +9008,7 @@ SPAgslamtop,G94,431,pc,covered,PC native frame 430,native,"Goalie 94G-only (high
 SPAgslamtop,G94,706,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAgslamtop,G94,707,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAgslamtop,G94,708,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
-SPAgslamtop,G94,709,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
+SPAgslamtop,G94,709,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 0 (different pose, score 0.667); not rendered",,"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,676,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,677,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,680,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
@@ -9025,12 +9025,12 @@ SPAgstick2l,G94,700,gen,covered,94G native (player ROM),native,"Goalie 94G-only 
 SPAgstick2l,G94,701,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,704,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,705,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
-SPAgstick2l,G94,676,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
+SPAgstick2l,G94,676,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 0 (different pose, score 0.692); not rendered",,"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,677,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,680,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,681,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,684,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
-SPAgstick2l,G94,685,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
+SPAgstick2l,G94,685,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 460 (different pose, score 0.675); not rendered",,"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,688,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,689,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,692,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
@@ -9039,7 +9039,7 @@ SPAgstick2l,G94,696,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)"
 SPAgstick2l,G94,697,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,700,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,701,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
-SPAgstick2l,G94,704,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
+SPAgstick2l,G94,704,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 514 (different pose, score 0.706); not rendered",,"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2l,G94,705,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2r,G94,674,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2r,G94,675,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
@@ -9057,10 +9057,10 @@ SPAgstick2r,G94,698,gen,covered,94G native (player ROM),native,"Goalie 94G-only 
 SPAgstick2r,G94,699,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2r,G94,702,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2r,G94,703,gen,covered,94G native (player ROM),native,"Goalie 94G-only (high, slam, stick2)"
-SPAgstick2r,G94,674,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
-SPAgstick2r,G94,675,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
+SPAgstick2r,G94,674,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 488 (different pose, score 0.699); not rendered",,"Goalie 94G-only (high, slam, stick2)"
+SPAgstick2r,G94,675,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 446 (different pose, score 0.734); not rendered",,"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2r,G94,678,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
-SPAgstick2r,G94,679,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
+SPAgstick2r,G94,679,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 448 (different pose, score 0.696); not rendered",,"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2r,G94,682,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2r,G94,683,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2r,G94,686,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
@@ -9070,9 +9070,9 @@ SPAgstick2r,G94,691,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)"
 SPAgstick2r,G94,694,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2r,G94,695,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
 SPAgstick2r,G94,698,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
-SPAgstick2r,G94,699,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
-SPAgstick2r,G94,702,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
-SPAgstick2r,G94,703,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto (goalie: older model),"Goalie 94G-only (high, slam, stick2)"
+SPAgstick2r,G94,699,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 460 (different pose, score 0.676); not rendered",,"Goalie 94G-only (high, slam, stick2)"
+SPAgstick2r,G94,702,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 1104 (different pose, score 0.657); not rendered",,"Goalie 94G-only (high, slam, stick2)"
+SPAgstick2r,G94,703,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 460 (different pose, score 0.682); not rendered",,"Goalie 94G-only (high, slam, stick2)"
 SPAinjuryfall,G94,273,gen,covered,94G native (player ROM),native,Falls and injuries
 SPAinjuryfall,G94,274,gen,covered,94G native (player ROM),native,Falls and injuries
 SPAinjuryfall,G94,275,gen,covered,94G native (player ROM),native,Falls and injuries
@@ -9937,27 +9937,27 @@ SPAunused3,S94,173,pc,covered,PC native frame 172,native,94S unused slots
 (no SPA: drawn by code),G94,406,pc,covered,PC native frame 405,native,"Drawn by code (pads, fonts, logos...)"
 (no SPA: drawn by code),G94,714,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
 (no SPA: drawn by code),G94,715,pc,covered,PC native frame 141,native,"Drawn by code (pads, fonts, logos...)"
-(no SPA: drawn by code),G94,716,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
-(no SPA: drawn by code),G94,717,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
+(no SPA: drawn by code),G94,716,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 599 (different pose, score 0.654); not rendered",,"Drawn by code (pads, fonts, logos...)"
+(no SPA: drawn by code),G94,717,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 98 (different pose, score 0.653); not rendered",,"Drawn by code (pads, fonts, logos...)"
 (no SPA: drawn by code),G94,718,pc,covered,PC native frame 99,native,"Drawn by code (pads, fonts, logos...)"
-(no SPA: drawn by code),G94,719,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
-(no SPA: drawn by code),G94,720,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
+(no SPA: drawn by code),G94,719,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 100 (different pose, score 0.68); not rendered",,"Drawn by code (pads, fonts, logos...)"
+(no SPA: drawn by code),G94,720,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 144 (different pose, score 0.736); not rendered",,"Drawn by code (pads, fonts, logos...)"
 (no SPA: drawn by code),G94,721,pc,covered,PC native frame 105,native,"Drawn by code (pads, fonts, logos...)"
-(no SPA: drawn by code),G94,722,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
-(no SPA: drawn by code),G94,723,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
-(no SPA: drawn by code),G94,724,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
-(no SPA: drawn by code),G94,725,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
-(no SPA: drawn by code),G94,726,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
+(no SPA: drawn by code),G94,722,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 106 (different pose, score 0.673); not rendered",,"Drawn by code (pads, fonts, logos...)"
+(no SPA: drawn by code),G94,723,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 67 (different pose, score 0.692); not rendered",,"Drawn by code (pads, fonts, logos...)"
+(no SPA: drawn by code),G94,724,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 110 (different pose, score 0.669); not rendered",,"Drawn by code (pads, fonts, logos...)"
+(no SPA: drawn by code),G94,725,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 112 (different pose, score 0.705); not rendered",,"Drawn by code (pads, fonts, logos...)"
+(no SPA: drawn by code),G94,726,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 116 (different pose, score 0.624); not rendered",,"Drawn by code (pads, fonts, logos...)"
 (no SPA: drawn by code),G94,727,pc,covered,PC native frame 117,native,"Drawn by code (pads, fonts, logos...)"
 (no SPA: drawn by code),G94,728,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
-(no SPA: drawn by code),G94,729,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
+(no SPA: drawn by code),G94,729,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 540 (different pose, score 0.671); not rendered",,"Drawn by code (pads, fonts, logos...)"
 (no SPA: drawn by code),G94,730,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
 (no SPA: drawn by code),G94,731,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
 (no SPA: drawn by code),G94,732,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
-(no SPA: drawn by code),G94,733,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
-(no SPA: drawn by code),G94,734,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
+(no SPA: drawn by code),G94,733,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 129 (different pose, score 0.656); not rendered",,"Drawn by code (pads, fonts, logos...)"
+(no SPA: drawn by code),G94,734,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 131 (different pose, score 0.692); not rendered",,"Drawn by code (pads, fonts, logos...)"
 (no SPA: drawn by code),G94,735,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
-(no SPA: drawn by code),G94,736,pc,covered,"rendered_uncertain94_pc_zones (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
+(no SPA: drawn by code),G94,736,pc,partial,"not an exclusive: nearest 95 PC redraw is frame 135 (different pose, score 0.716); not rendered",,"Drawn by code (pads, fonts, logos...)"
 (no SPA: drawn by code),G94,737,pc,covered,"rendered_final3l_pc_locs/94g (hybrid, PC zones)",auto,"Drawn by code (pads, fonts, logos...)"
 (no SPA: drawn by code),G94,838,pc,covered,PC native redraw of this slot (visual review),native,"Drawn by code (pads, fonts, logos...)"
 (no SPA: drawn by code),G94,839,pc,covered,PC native redraw of this slot (visual review),native,"Drawn by code (pads, fonts, logos...)"

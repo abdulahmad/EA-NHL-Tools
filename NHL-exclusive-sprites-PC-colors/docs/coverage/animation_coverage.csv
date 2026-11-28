@@ -1,5 +1,5 @@
 spa,in_pc,in_g94,in_g93,in_s94,PC_gen_n,PC_gen_covered,PC_gen_partial,PC_gen_missing,PC_gen_n/a,PC_pc_n,PC_pc_covered,PC_pc_partial,PC_pc_missing,PC_pc_n/a,G94_gen_n,G94_gen_covered,G94_gen_partial,G94_gen_missing,G94_gen_n/a,G94_pc_n,G94_pc_covered,G94_pc_partial,G94_pc_missing,G94_pc_n/a,G93_gen_n,G93_gen_covered,G93_gen_partial,G93_gen_missing,G93_gen_n/a,G93_pc_n,G93_pc_covered,G93_pc_partial,G93_pc_missing,G93_pc_n/a,S94_gen_n,S94_gen_covered,S94_gen_partial,S94_gen_missing,S94_gen_n/a,S94_pc_n,S94_pc_covered,S94_pc_partial,S94_pc_missing,S94_pc_n/a,group
-SPAgready,True,True,True,True,24,24,0,0,0,24,24,0,0,0,32,32,0,0,0,32,32,0,0,0,24,24,0,0,0,24,24,0,0,0,24,24,0,0,0,24,24,0,0,0,Goalie (95 PC set)
+SPAgready,True,True,True,True,24,24,0,0,0,24,24,0,0,0,32,32,0,0,0,32,9,23,0,0,24,24,0,0,0,24,24,0,0,0,24,24,0,0,0,24,24,0,0,0,Goalie (95 PC set)
 SPAgready2,True,True,True,True,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,Goalie (95 PC set)
 SPAgglover,True,True,True,True,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,Goalie (95 PC set)
 SPAgglovel,True,True,True,True,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,8,8,0,0,0,Goalie (95 PC set)
@@ -37,8 +37,8 @@ SPAfallfwd,True,True,True,True,40,40,0,0,0,40,40,0,0,0,40,40,0,0,0,40,40,0,0,0,4
 SPAfallback,True,True,True,True,40,40,0,0,0,40,40,0,0,0,40,40,0,0,0,40,40,0,0,0,40,40,0,0,0,40,40,0,0,0,40,40,0,0,0,40,40,0,0,0,Falls and injuries
 SPAcelebrate,True,True,True,True,16,16,0,0,0,16,16,0,0,0,16,16,0,0,0,16,16,0,0,0,16,16,0,0,0,16,16,0,0,0,24,24,0,0,0,24,24,0,0,0,"Goals, cup, anthem, crowd"
 SPApump,True,True,True,True,16,16,0,0,0,16,16,0,0,0,16,16,0,0,0,16,16,0,0,0,16,16,0,0,0,16,16,0,0,0,16,16,0,0,0,16,16,0,0,0,"Goals, cup, anthem, crowd"
-SPAwallright,True,True,True,True,7,7,0,0,0,7,7,0,0,0,7,7,0,0,0,7,7,0,0,0,7,7,0,0,0,7,7,0,0,0,8,8,0,0,0,8,8,0,0,0,"Boards, wall, bench checks (94)"
-SPAwallleft,True,True,True,True,7,7,0,0,0,7,7,0,0,0,7,7,0,0,0,7,7,0,0,0,7,7,0,0,0,7,7,0,0,0,8,8,0,0,0,8,8,0,0,0,"Boards, wall, bench checks (94)"
+SPAwallright,True,True,True,True,7,7,0,0,0,7,7,0,0,0,7,7,0,0,0,7,4,3,0,0,7,7,0,0,0,7,4,3,0,0,8,8,0,0,0,8,5,3,0,0,"Boards, wall, bench checks (94)"
+SPAwallleft,True,True,True,True,7,7,0,0,0,7,7,0,0,0,7,7,0,0,0,7,4,3,0,0,7,7,0,0,0,7,4,3,0,0,8,8,0,0,0,8,5,3,0,0,"Boards, wall, bench checks (94)"
 SPAfaceoff,True,True,True,True,6,6,0,0,0,6,6,0,0,0,6,6,0,0,0,6,6,0,0,0,6,6,0,0,0,6,6,0,0,0,6,6,0,0,0,6,6,0,0,0,Faceoff
 SPAfaceoffr,True,True,True,True,2,2,0,0,0,2,2,0,0,0,2,2,0,0,0,2,2,0,0,0,2,2,0,0,0,2,2,0,0,0,2,2,0,0,0,2,2,0,0,0,Faceoff
 SPAsiren,True,True,True,True,14,14,0,0,0,14,14,0,0,0,14,14,0,0,0,14,14,0,0,0,14,14,0,0,0,14,14,0,0,0,14,14,0,0,0,14,14,0,0,0,"Goals, cup, anthem, crowd"
@@ -95,12 +95,12 @@ SPAgvcup,True,False,False,False,2,2,0,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 SPAclap,True,False,False,False,3,3,0,0,0,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"Goals, cup, anthem, crowd"
 SPAstansk,True,False,False,False,2,2,0,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"Goals, cup, anthem, crowd"
 SPAcrosscheck,True,True,False,True,16,16,0,0,0,16,16,0,0,0,8,8,0,0,0,8,8,0,0,0,0,0,0,0,0,0,0,0,0,0,16,16,0,0,0,16,16,0,0,0,"Checks (hip, shoulder, cross)"
-SPAboardback,True,True,False,True,23,23,0,0,0,23,23,0,0,0,24,24,0,0,0,24,24,0,0,0,0,0,0,0,0,0,0,0,0,0,20,20,0,0,0,20,20,0,0,0,"Boards, wall, bench checks (94)"
-SPAboardfront,True,True,False,True,23,23,0,0,0,23,23,0,0,0,24,24,0,0,0,24,24,0,0,0,0,0,0,0,0,0,0,0,0,0,19,19,0,0,0,19,19,0,0,0,"Boards, wall, bench checks (94)"
-SPAboardright,True,True,False,True,23,23,0,0,0,23,23,0,0,0,24,24,0,0,0,24,24,0,0,0,0,0,0,0,0,0,0,0,0,0,20,20,0,0,0,20,20,0,0,0,"Boards, wall, bench checks (94)"
-SPAboardleft,True,True,False,True,23,23,0,0,0,23,23,0,0,0,24,24,0,0,0,24,24,0,0,0,0,0,0,0,0,0,0,0,0,0,20,20,0,0,0,20,20,0,0,0,"Boards, wall, bench checks (94)"
-SPAbenchcheckr,True,True,False,True,19,19,0,0,0,19,19,0,0,0,24,24,0,0,0,24,24,0,0,0,0,0,0,0,0,0,0,0,0,0,13,13,0,0,0,13,13,0,0,0,"Boards, wall, bench checks (94)"
-SPAbenchcheckl,True,True,False,True,19,19,0,0,0,19,19,0,0,0,24,24,0,0,0,24,24,0,0,0,0,0,0,0,0,0,0,0,0,0,13,13,0,0,0,13,13,0,0,0,"Boards, wall, bench checks (94)"
+SPAboardback,True,True,False,True,23,23,0,0,0,23,23,0,0,0,24,24,0,0,0,24,19,5,0,0,0,0,0,0,0,0,0,0,0,0,20,20,0,0,0,20,20,0,0,0,"Boards, wall, bench checks (94)"
+SPAboardfront,True,True,False,True,23,23,0,0,0,23,23,0,0,0,24,24,0,0,0,24,21,3,0,0,0,0,0,0,0,0,0,0,0,0,19,19,0,0,0,19,19,0,0,0,"Boards, wall, bench checks (94)"
+SPAboardright,True,True,False,True,23,23,0,0,0,23,23,0,0,0,24,24,0,0,0,24,20,4,0,0,0,0,0,0,0,0,0,0,0,0,20,20,0,0,0,20,20,0,0,0,"Boards, wall, bench checks (94)"
+SPAboardleft,True,True,False,True,23,23,0,0,0,23,23,0,0,0,24,24,0,0,0,24,20,4,0,0,0,0,0,0,0,0,0,0,0,0,20,20,0,0,0,20,20,0,0,0,"Boards, wall, bench checks (94)"
+SPAbenchcheckr,True,True,False,True,19,19,0,0,0,19,19,0,0,0,24,24,0,0,0,24,23,1,0,0,0,0,0,0,0,0,0,0,0,0,13,13,0,0,0,13,13,0,0,0,"Boards, wall, bench checks (94)"
+SPAbenchcheckl,True,True,False,True,19,19,0,0,0,19,19,0,0,0,24,24,0,0,0,24,23,1,0,0,0,0,0,0,0,0,0,0,0,0,13,13,0,0,0,13,13,0,0,0,"Boards, wall, bench checks (94)"
 SPArefpenshot,True,False,False,False,3,3,0,0,0,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Referee
 SPAgoaliepoke,True,False,False,False,16,16,0,0,0,16,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Goalie (95 PC set)
 SPAgoalieknee,True,False,False,False,26,26,0,0,0,26,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Goalie (95 PC set)
@@ -118,12 +118,12 @@ SPAblockfront,True,False,False,False,15,15,0,0,0,15,15,0,0,0,0,0,0,0,0,0,0,0,0,0
 SPAblockknee,True,False,False,False,16,16,0,0,0,16,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Goalie (95 PC set)
 SPArefelbow,True,False,False,False,4,4,0,0,0,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Referee
 SPArefhistick,True,False,False,False,4,4,0,0,0,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Referee
-SPAghighl,False,True,False,False,0,0,0,0,0,0,0,0,0,0,8,8,0,0,0,8,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"Goalie 94G-only (high, slam, stick2)"
-SPAghighr,False,True,False,False,0,0,0,0,0,0,0,0,0,0,8,8,0,0,0,8,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"Goalie 94G-only (high, slam, stick2)"
+SPAghighl,False,True,False,False,0,0,0,0,0,0,0,0,0,0,8,8,0,0,0,8,7,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"Goalie 94G-only (high, slam, stick2)"
+SPAghighr,False,True,False,False,0,0,0,0,0,0,0,0,0,0,8,8,0,0,0,8,3,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"Goalie 94G-only (high, slam, stick2)"
 SPAgslambot,False,True,False,False,0,0,0,0,0,0,0,0,0,0,12,12,0,0,0,12,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"Goalie 94G-only (high, slam, stick2)"
-SPAgslamtop,False,True,False,False,0,0,0,0,0,0,0,0,0,0,13,13,0,0,0,13,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"Goalie 94G-only (high, slam, stick2)"
-SPAgstick2l,False,True,False,False,0,0,0,0,0,0,0,0,0,0,16,16,0,0,0,16,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"Goalie 94G-only (high, slam, stick2)"
-SPAgstick2r,False,True,False,False,0,0,0,0,0,0,0,0,0,0,16,16,0,0,0,16,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"Goalie 94G-only (high, slam, stick2)"
+SPAgslamtop,False,True,False,False,0,0,0,0,0,0,0,0,0,0,13,13,0,0,0,13,12,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"Goalie 94G-only (high, slam, stick2)"
+SPAgstick2l,False,True,False,False,0,0,0,0,0,0,0,0,0,0,16,16,0,0,0,16,13,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"Goalie 94G-only (high, slam, stick2)"
+SPAgstick2r,False,True,False,False,0,0,0,0,0,0,0,0,0,0,16,16,0,0,0,16,10,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"Goalie 94G-only (high, slam, stick2)"
 SPAinjuryfall,False,True,False,False,0,0,0,0,0,0,0,0,0,0,6,6,0,0,0,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Falls and injuries
 SPAffall,False,False,True,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,3,0,0,0,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,Fights and blood (93G)
 SPAfgrab,False,False,True,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,0,0,0,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,Fights and blood (93G)
@@ -146,4 +146,4 @@ SPApump2,False,False,False,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 SPAunused1,False,False,False,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,10,0,0,0,10,10,0,0,0,94S unused slots
 SPAunused2,False,False,False,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,10,0,0,0,10,10,0,0,0,94S unused slots
 SPAunused3,False,False,False,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,1,1,0,0,0,94S unused slots
-(no SPA: drawn by code),True,True,True,True,20,20,0,0,0,20,20,0,0,0,45,45,0,0,0,45,45,0,0,0,14,14,0,0,0,14,14,0,0,0,120,71,0,0,49,120,71,0,0,49,"Drawn by code (pads, fonts, logos...)"
+(no SPA: drawn by code),True,True,True,True,20,20,0,0,0,20,20,0,0,0,45,45,0,0,0,45,32,13,0,0,14,14,0,0,0,14,14,0,0,0,120,71,0,0,49,120,71,0,0,49,"Drawn by code (pads, fonts, logos...)"

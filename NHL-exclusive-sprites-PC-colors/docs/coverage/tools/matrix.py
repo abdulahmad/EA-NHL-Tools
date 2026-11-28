@@ -31,6 +31,7 @@ def pcmode(game,f,depth=0):
         if r.PC_class=='match': return 'covered',f'PC native frame {int(r.PC_best)-1}'+(' (mirrored)' if r.PC_mirror else '')
         if f in R94: return 'covered','rendered_final3l_pc_locs/94g (hybrid, PC zones)' if f in EX94 else 'rendered_uncertain94_pc_zones (hybrid, PC zones)'
         if f in RES94: return 'covered','PC native redraw of this slot (visual review)'
+        if f in UNC94 and pd.notna(r.PC_best): return 'partial',f'not an exclusive: nearest 95 PC redraw is frame {int(r.PC_best)-1} (different pose, score {r.PC_score}); not rendered'
         return ('partial' if r.PC_class=='ambiguous' else 'missing'), f'PC best {int(r.PC_best)-1 if pd.notna(r.PC_best) else "-"} score {r.PC_score}'
     if game in('G93','G92'):
         if game=='G92': 
@@ -44,9 +45,11 @@ def pcmode(game,f,depth=0):
         if r.G94_class=='match' and depth<3:
             st,src=pcmode('G94',int(r.G94_best),depth+1)
             if st=='covered': return st,'via 94G '+src
+            if st=='partial': return st,'via 94G '+src
         if r.G93_class=='match' and depth<3:
             st,src=pcmode('G93',int(r.G93_best),depth+1)
             if st=='covered': return st,'via 93G '+src
+            if st=='partial': return st,'via 93G '+src
         if f in SN: return 'covered','snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones)'
         if r['category']=='nonplayer': return 'n/a','SNES-only UI/font/rink sprite (code-drawn)'
         return ('partial' if r.PC_class=='ambiguous' else 'missing'), f'PC best {r.PC_best} score {r.PC_score}'

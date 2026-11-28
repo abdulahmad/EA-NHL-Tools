@@ -29,7 +29,7 @@ allt=[];res={}
 D94='/workspace/g94-to-pc-zones/v5/final3l/all94_pc_zones/'
 man=pd.read_csv(D94+'manifest.csv')
 EXC=pd.read_csv('/workspace/wt-exclusive/NHL-exclusive-sprites-PC-colors/exclusive_frames.csv')
-KEEP=set(EXC[EXC.section.isin(['94G only','uncertain'])].frame)
+KEEP=set(EXC[EXC.section=='94G only'].frame)
 man=man[man.g94.isin(KEEP)]; items=[]
 for r in man.itertuples():
     n=r.g94; a=idx(D94+f'idx/g94_{n}_idx.png'); g=g94(n)

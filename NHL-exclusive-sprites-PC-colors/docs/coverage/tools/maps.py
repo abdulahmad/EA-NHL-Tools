@@ -20,7 +20,7 @@ for k,r in S['G94'].iterrows():
     if r['empty']: rows.append(dict(g94_frame=k,pc_mode_source='empty slot')); continue
     st,src=M.pcmode('G94',k)
     d=dict(g94_frame=k,category=r.category,label=r.label,spa=r.spa,pc_class=r.PC_class,pc_best=int(r.PC_best)-1 if pd.notna(r.PC_best) else '',pc_mirrored=bool(r.PC_mirror) if pd.notna(r.PC_best) else '',pc_score=r.PC_score,
-      pc_mode_status=st,pc_mode_source=src,pc_zone_render_of_94g_art=(f'rendered_final3l_pc_locs/94g/idx/g94_{k}_idx.png' if k in M.EX94 else f'rendered_uncertain94_pc_zones/idx/g94_{k}_idx.png') if (k in M.EX94 or k in M.UNC94) else '',ppv_bank='ppv_banks/X94G.PPV' if (k in M.EX94 or k in M.UNC94) else '',ppv_tag='%04d'%k if (k in M.EX94 or k in M.UNC94) else '')
+      pc_mode_status=st,pc_mode_source=src,pc_zone_render_of_94g_art=f'rendered_final3l_pc_locs/94g/idx/g94_{k}_idx.png' if k in M.EX94 else '',ppv_bank='ppv_banks/X94G.PPV' if k in M.EX94 else '',ppv_tag='%04d'%k if k in M.EX94 else '')
     rows.append(d)
 pd.DataFrame(rows).to_csv(OUT+'map_g94_frame_to_pc.csv',index=False)
 # SNES
