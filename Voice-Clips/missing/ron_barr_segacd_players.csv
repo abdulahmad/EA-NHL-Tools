@@ -1,0 +1,1225 @@
+set,team,slot,number,player,status,clip
+1993-94 Opening Night,ANH,C,20,Bob Corkum,needs a write-up,1993-94/ANHC.PCM
+1993-94 Opening Night,ANH,LW,18,Garry Valk,needs a write-up,1993-94/ANHLW.PCM
+1993-94 Opening Night,ANH,RW,25,Terry Yake,"has one (the C paragraph: the port must pick by player, not by slot)",1993-94/ANHRW.PCM
+1993-94 Opening Night,ANH,LD,23,Bill Houlder,needs a write-up,1993-94/ANHLD.PCM
+1993-94 Opening Night,ANH,RD,6,Sean Hill,needs a write-up,1993-94/ANHRD.PCM
+1993-94 Opening Night,ANH,G,1,Ron Tugnutt,needs a write-up,1993-94/ANHG.PCM
+1993-94 Opening Night,BOS,C,12,Adam Oates,has one (same slot),1993-94/BOSC.PCM
+1993-94 Opening Night,BOS,LW,21,Ted Donato,needs a write-up,1993-94/BOSLW.PCM
+1993-94 Opening Night,BOS,RW,8,Cam Neely,has one (same slot),1993-94/BOSRW.PCM
+1993-94 Opening Night,BOS,LD,77,Ray Bourque,"has one (the RD paragraph: the port must pick by player, not by slot)",1993-94/BOSLD.PCM
+1993-94 Opening Night,BOS,RD,26,Glen Wesley,needs a write-up,1993-94/BOSRD.PCM
+1993-94 Opening Night,BOS,G,30,Jon Casey,needs a write-up,1993-94/BOSG.PCM
+1993-94 Opening Night,BUF,C,10,Dale Hawerchuk,"has one (the LW paragraph: the port must pick by player, not by slot)",1993-94/BUFC.PCM
+1993-94 Opening Night,BUF,LW,13,Yuri Khmylev,needs a write-up,1993-94/BUFLW.PCM
+1993-94 Opening Night,BUF,RW,89,Alexander Mogilny,has one (same slot),1993-94/BUFRW.PCM
+1993-94 Opening Night,BUF,LD,8,Doug Bodger,has one (same slot),1993-94/BUFLD.PCM
+1993-94 Opening Night,BUF,RD,42,Richard Smehlik,needs a write-up,1993-94/BUFRD.PCM
+1993-94 Opening Night,BUF,G,31,Grant Fuhr,has one (same slot),1993-94/BUFG.PCM
+1993-94 Opening Night,CGY,C,25,Joe Nieuwendyk,has one (same slot),1993-94/CGYC.PCM
+1993-94 Opening Night,CGY,LW,10,Gary Roberts,has one (same slot),1993-94/CGYLW.PCM
+1993-94 Opening Night,CGY,RW,14,Theo Fleury,has one (same slot),1993-94/CGYRW.PCM
+1993-94 Opening Night,CGY,LD,2,Al MacInnis,has one (same slot),1993-94/CGYLD.PCM
+1993-94 Opening Night,CGY,RD,20,Gary Suter,"has one (the LW paragraph: the port must pick by player, not by slot)",1993-94/CGYRD.PCM
+1993-94 Opening Night,CGY,G,30,Mike Vernon,has one (same slot),1993-94/CGYG.PCM
+1993-94 Opening Night,CHI,C,27,Jeremy Roenick,has one (same slot),1993-94/CHIC.PCM
+1993-94 Opening Night,CHI,LW,17,Joe Murphy,needs a write-up,1993-94/CHILW.PCM
+1993-94 Opening Night,CHI,RW,10,Brian Noonan,needs a write-up,1993-94/CHIRW.PCM
+1993-94 Opening Night,CHI,LD,7,Chris Chelios,has one (same slot),1993-94/CHILD.PCM
+1993-94 Opening Night,CHI,RD,2,Eric Weinrich,has one with HFD (it may name that team),1993-94/CHIRD.PCM
+1993-94 Opening Night,CHI,G,30,Ed Belfour,has one (same slot),1993-94/CHIG.PCM
+1993-94 Opening Night,DAL,C,9,Mike Modano,has one (same slot),1993-94/DALC.PCM
+1993-94 Opening Night,DAL,LW,15,Dave Gagner,needs a write-up,1993-94/DALLW.PCM
+1993-94 Opening Night,DAL,RW,26,Russ Courtnall,has one (same slot),1993-94/DALRW.PCM
+1993-94 Opening Night,DAL,LD,14,Paul Cavallini,needs a write-up,1993-94/DALLD.PCM
+1993-94 Opening Night,DAL,RD,12,Grant Ledyard,needs a write-up,1993-94/DALRD.PCM
+1993-94 Opening Night,DAL,G,35,Andy Moog,has one with BOS (it may name that team),1993-94/DALG.PCM
+1993-94 Opening Night,DET,C,91,Sergei Fedorov,"has one (the LW paragraph: the port must pick by player, not by slot)",1993-94/DETC.PCM
+1993-94 Opening Night,DET,LW,19,Steve Yzerman,"has one (the C paragraph: the port must pick by player, not by slot)",1993-94/DETLW.PCM
+1993-94 Opening Night,DET,RW,26,Ray Sheppard,needs a write-up,1993-94/DETRW.PCM
+1993-94 Opening Night,DET,LD,77,Paul Coffey,has one (same slot),1993-94/DETLD.PCM
+1993-94 Opening Night,DET,RD,5,Nicklas Lidstrom,needs a write-up,1993-94/DETRD.PCM
+1993-94 Opening Night,DET,G,32,Tim Cheveldae,has one (same slot),1993-94/DETG.PCM
+1993-94 Opening Night,EDM,C,39,Doug Weight,has one (same slot),1993-94/EDMC.PCM
+1993-94 Opening Night,EDM,LW,9,Shayne Corson,has one (same slot),1993-94/EDMLW.PCM
+1993-94 Opening Night,EDM,RW,8,Zdeno Ciger,needs a write-up,1993-94/EDMRW.PCM
+1993-94 Opening Night,EDM,LD,21,Igor Kravchuk,has one (same slot),1993-94/EDMLD.PCM
+1993-94 Opening Night,EDM,RD,10,Ilja Byakin,needs a write-up,1993-94/EDMRD.PCM
+1993-94 Opening Night,EDM,G,30,Bill Ranford,has one (same slot),1993-94/EDMG.PCM
+1993-94 Opening Night,FLA,C,26,Jesse Belanger,needs a write-up,1993-94/FLAC.PCM
+1993-94 Opening Night,FLA,LW,19,Andrei Lomakin,has one (same slot),1993-94/FLALW.PCM
+1993-94 Opening Night,FLA,RW,27,Scott Mellanby,has one (same slot),1993-94/FLARW.PCM
+1993-94 Opening Night,FLA,LD,5,Gord Murphy,has one (same slot),1993-94/FLALD.PCM
+1993-94 Opening Night,FLA,RD,7,Brian Benning,"has one (the C paragraph: the port must pick by player, not by slot)",1993-94/FLARD.PCM
+1993-94 Opening Night,FLA,G,34,John Vanbiesbrouck,has one (same slot),1993-94/FLAG.PCM
+1993-94 Opening Night,HFD,C,21,Andrew Cassels,has one (same slot),1993-94/HFDC.PCM
+1993-94 Opening Night,HFD,LW,8,Geoff Sanderson,has one (same slot),1993-94/HFDLW.PCM
+1993-94 Opening Night,HFD,RW,16,Pat Verbeek,has one (same slot),1993-94/HFDRW.PCM
+1993-94 Opening Night,HFD,LD,3,Zarley Zalapski,has one (same slot),1993-94/HFDLD.PCM
+1993-94 Opening Night,HFD,RD,44,Chris Pronger,needs a write-up,1993-94/HFDRD.PCM
+1993-94 Opening Night,HFD,G,40,Frank Pietrangelo,needs a write-up,1993-94/HFDG.PCM
+1993-94 Opening Night,LA,C,99,Wayne Gretzky,has one (same slot),1993-94/LAC.PCM
+1993-94 Opening Night,LA,LW,20,Luc Robitaille,has one with ASW (it may name that team),1993-94/LALW.PCM
+1993-94 Opening Night,LA,RW,17,Jari Kurri,needs a write-up,1993-94/LARW.PCM
+1993-94 Opening Night,LA,LD,4,Rob Blake,has one (same slot),1993-94/LALD.PCM
+1993-94 Opening Night,LA,RD,2,Alexei Zhitnik,needs a write-up,1993-94/LARD.PCM
+1993-94 Opening Night,LA,G,32,Kelly Hrudey,has one (same slot),1993-94/LAG.PCM
+1993-94 Opening Night,MTL,C,11,Kirk Muller,has one (same slot),1993-94/MTLC.PCM
+1993-94 Opening Night,MTL,LW,25,Vincent Damphousse,has one (same slot),1993-94/MTLLW.PCM
+1993-94 Opening Night,MTL,RW,23,Brian Bellows,has one (same slot),1993-94/MTLRW.PCM
+1993-94 Opening Night,MTL,LD,27,Mathieu Schneider,has one (same slot),1993-94/MTLLD.PCM
+1993-94 Opening Night,MTL,RD,24,Lyle Odelein,needs a write-up,1993-94/MTLRD.PCM
+1993-94 Opening Night,MTL,G,33,Patrick Roy,has one (same slot),1993-94/MTLG.PCM
+1993-94 Opening Night,NJ,C,11,Jim Dowd,needs a write-up,1993-94/NJC.PCM
+1993-94 Opening Night,NJ,LW,15,John MacLean,needs a write-up,1993-94/NJLW.PCM
+1993-94 Opening Night,NJ,RW,44,Stephane Richer,"has one (the LW paragraph: the port must pick by player, not by slot)",1993-94/NJRW.PCM
+1993-94 Opening Night,NJ,LD,4,Scott Stevens,has one (same slot),1993-94/NJLD.PCM
+1993-94 Opening Night,NJ,RD,27,Scott Niedermayer,has one (same slot),1993-94/NJRD.PCM
+1993-94 Opening Night,NJ,G,30,Martin Brodeur,needs a write-up,1993-94/NJG.PCM
+1993-94 Opening Night,NYI,C,77,Pierre Turgeon,has one (same slot),1993-94/NYIC.PCM
+1993-94 Opening Night,NYI,LW,27,Derek King,needs a write-up,1993-94/NYILW.PCM
+1993-94 Opening Night,NYI,RW,32,Steve Thomas,"has one (the LW paragraph: the port must pick by player, not by slot)",1993-94/NYIRW.PCM
+1993-94 Opening Night,NYI,LD,23,Vladimir Malakhov,needs a write-up,1993-94/NYILD.PCM
+1993-94 Opening Night,NYI,RD,28,Tom Kurvers,needs a write-up,1993-94/NYIRD.PCM
+1993-94 Opening Night,NYI,G,72,Ron Hextall,has one with QUE (it may name that team),1993-94/NYIG.PCM
+1993-94 Opening Night,NYR,C,11,Mark Messier,has one (same slot),1993-94/NYRC.PCM
+1993-94 Opening Night,NYR,LW,9,Adam Graves,needs a write-up,1993-94/NYRLW.PCM
+1993-94 Opening Night,NYR,RW,28,Steve Larmer,needs a write-up,1993-94/NYRRW.PCM
+1993-94 Opening Night,NYR,LD,21,Sergei Zubov,needs a write-up,1993-94/NYRLD.PCM
+1993-94 Opening Night,NYR,RD,2,Brian Leetch,has one (same slot),1993-94/NYRRD.PCM
+1993-94 Opening Night,NYR,G,35,Mike Richter,has one (same slot),1993-94/NYRG.PCM
+1993-94 Opening Night,OTW,C,19,Alexei Yashin,needs a write-up,1993-94/OTWC.PCM
+1993-94 Opening Night,OTW,LW,17,Dave McLlwain,needs a write-up,1993-94/OTWLW.PCM
+1993-94 Opening Night,OTW,RW,26,Bob Kudelski,has one (same slot),1993-94/OTWRW.PCM
+1993-94 Opening Night,OTW,LD,22,Norm Maciver,"has one (the RD paragraph: the port must pick by player, not by slot)",1993-94/OTWLD.PCM
+1993-94 Opening Night,OTW,RD,4,Brad Shaw,"has one (the LD paragraph: the port must pick by player, not by slot)",1993-94/OTWRD.PCM
+1993-94 Opening Night,OTW,G,1,Craig Billington,needs a write-up,1993-94/OTWG.PCM
+1993-94 Opening Night,PHI,C,88,Eric Lindros,has one (same slot),1993-94/PHIC.PCM
+1993-94 Opening Night,PHI,LW,17,Rod Brind'Amour,has one (same slot),1993-94/PHILW.PCM
+1993-94 Opening Night,PHI,RW,19,Mikael Renberg,needs a write-up,1993-94/PHIRW.PCM
+1993-94 Opening Night,PHI,LD,3,Garry Galley,"has one (the RD paragraph: the port must pick by player, not by slot)",1993-94/PHILD.PCM
+1993-94 Opening Night,PHI,RD,29,Yves Racine,needs a write-up,1993-94/PHIRD.PCM
+1993-94 Opening Night,PHI,G,33,Dominic Roussel,needs a write-up,1993-94/PHIG.PCM
+1993-94 Opening Night,PIT,C,66,Mario Lemieux,has one (same slot),1993-94/PITC.PCM
+1993-94 Opening Night,PIT,LW,25,Kevin Stevens,has one (same slot),1993-94/PITLW.PCM
+1993-94 Opening Night,PIT,RW,68,Jaromir Jagr,has one (same slot),1993-94/PITRW.PCM
+1993-94 Opening Night,PIT,LD,55,Larry Murphy,has one (same slot),1993-94/PITLD.PCM
+1993-94 Opening Night,PIT,RD,33,Marty McSorley,has one with LA (it may name that team),1993-94/PITRD.PCM
+1993-94 Opening Night,PIT,G,35,Tom Barrasso,has one (same slot),1993-94/PITG.PCM
+1993-94 Opening Night,QUE,C,19,Joe Sakic,"has one (the LW paragraph: the port must pick by player, not by slot)",1993-94/QUEC.PCM
+1993-94 Opening Night,QUE,LW,31,Valeri Kamensky,needs a write-up,1993-94/QUELW.PCM
+1993-94 Opening Night,QUE,RW,48,Scott Young,needs a write-up,1993-94/QUERW.PCM
+1993-94 Opening Night,QUE,LD,5,Alexei Gusarov,needs a write-up,1993-94/QUELD.PCM
+1993-94 Opening Night,QUE,RD,7,Curtis Leschyshyn,"has one (the LD paragraph: the port must pick by player, not by slot)",1993-94/QUERD.PCM
+1993-94 Opening Night,QUE,G,35,Stephane Fiset,needs a write-up,1993-94/QUEG.PCM
+1993-94 Opening Night,SJ,C,7,Igor Larionov,needs a write-up,1993-94/SJC.PCM
+1993-94 Opening Night,SJ,LW,10,Johan Garpenlov,has one (same slot),1993-94/SJLW.PCM
+1993-94 Opening Night,SJ,RW,24,Sergei Makarov,needs a write-up,1993-94/SJRW.PCM
+1993-94 Opening Night,SJ,LD,6,Sandis Ozolins,needs a write-up,1993-94/SJLD.PCM
+1993-94 Opening Night,SJ,RD,8,Jeff Norton,needs a write-up,1993-94/SJRD.PCM
+1993-94 Opening Night,SJ,G,32,Arturs Irbe,has one (same slot),1993-94/SJG.PCM
+1993-94 Opening Night,STL,C,15,Craig Janney,has one (same slot),1993-94/STLC.PCM
+1993-94 Opening Night,STL,LW,19,Brendan Shanahan,has one (same slot),1993-94/STLLW.PCM
+1993-94 Opening Night,STL,RW,16,Brett Hull,has one (same slot),1993-94/STLRW.PCM
+1993-94 Opening Night,STL,LD,21,Jeff Brown,"has one (the RD paragraph: the port must pick by player, not by slot)",1993-94/STLLD.PCM
+1993-94 Opening Night,STL,RD,28,Steve Duchesne,has one with QUE (it may name that team),1993-94/STLRD.PCM
+1993-94 Opening Night,STL,G,31,Curtis Joseph,has one (same slot),1993-94/STLG.PCM
+1993-94 Opening Night,TB,C,19,Brian Bradley,has one (same slot),1993-94/TBC.PCM
+1993-94 Opening Night,TB,LW,14,John Tucker,needs a write-up,1993-94/TBLW.PCM
+1993-94 Opening Night,TB,RW,85,Petr Klima,has one with EDM (it may name that team),1993-94/TBRW.PCM
+1993-94 Opening Night,TB,LD,22,Shawn Chambers,needs a write-up,1993-94/TBLD.PCM
+1993-94 Opening Night,TB,RD,44,Roman Hamrlik,has one (same slot),1993-94/TBRD.PCM
+1993-94 Opening Night,TB,G,93,Daren Puppa,needs a write-up,1993-94/TBG.PCM
+1993-94 Opening Night,TOR,C,93,Doug Gilmour,has one (same slot),1993-94/TORC.PCM
+1993-94 Opening Night,TOR,LW,17,Wendel Clark,needs a write-up,1993-94/TORLW.PCM
+1993-94 Opening Night,TOR,RW,14,Dave Andreychuk,"has one (the LW paragraph: the port must pick by player, not by slot)",1993-94/TORRW.PCM
+1993-94 Opening Night,TOR,LD,4,Dave Ellett,has one (same slot),1993-94/TORLD.PCM
+1993-94 Opening Night,TOR,RD,23,Todd Gill,has one (same slot),1993-94/TORRD.PCM
+1993-94 Opening Night,TOR,G,29,Felix Potvin,has one (same slot),1993-94/TORG.PCM
+1993-94 Opening Night,VAN,C,7,Cliff Ronning,has one (same slot),1993-94/VANC.PCM
+1993-94 Opening Night,VAN,LW,14,Geoff Courtnall,has one (same slot),1993-94/VANLW.PCM
+1993-94 Opening Night,VAN,RW,10,Pavel Bure,has one (same slot),1993-94/VANRW.PCM
+1993-94 Opening Night,VAN,LD,21,Jyrki Lumme,"has one (the RD paragraph: the port must pick by player, not by slot)",1993-94/VANLD.PCM
+1993-94 Opening Night,VAN,RD,24,Jiri Slegr,needs a write-up,1993-94/VANRD.PCM
+1993-94 Opening Night,VAN,G,1,Kirk McLean,has one (same slot),1993-94/VANG.PCM
+1993-94 Opening Night,WSH,C,17,Mike Ridley,has one (same slot),1993-94/WSHC.PCM
+1993-94 Opening Night,WSH,LW,20,Michal Pivonka,needs a write-up,1993-94/WSHLW.PCM
+1993-94 Opening Night,WSH,RW,8,Dmitri Khristich,needs a write-up,1993-94/WSHRW.PCM
+1993-94 Opening Night,WSH,LD,34,Al Iafrate,has one (same slot),1993-94/WSHLD.PCM
+1993-94 Opening Night,WSH,RD,3,Sylvain Cote,needs a write-up,1993-94/WSHRD.PCM
+1993-94 Opening Night,WSH,G,33,Don Beaupre,has one (same slot),1993-94/WSHG.PCM
+1993-94 Opening Night,WPG,C,10,Alexei Zhamnov,has one (same slot),1993-94/WPGC.PCM
+1993-94 Opening Night,WPG,LW,7,Keith Tkachuk,needs a write-up,1993-94/WPGLW.PCM
+1993-94 Opening Night,WPG,RW,13,Teemu Selanne,has one (same slot),1993-94/WPGRW.PCM
+1993-94 Opening Night,WPG,LD,2,Boris Mironov,needs a write-up,1993-94/WPGLD.PCM
+1993-94 Opening Night,WPG,RD,27,Teppo Numminen,"has one (the LD paragraph: the port must pick by player, not by slot)",1993-94/WPGRD.PCM
+1993-94 Opening Night,WPG,G,35,Bob Essensa,has one (same slot),1993-94/WPGG.PCM
+1993-94 Opening Night,ASE,C,88,Eric Lindros,needs a write-up,1993-94/ASEC.PCM
+1993-94 Opening Night,ASE,LW,9,Adam Graves,has one (same slot),1993-94/ASELW.PCM
+1993-94 Opening Night,ASE,RW,89,Alexander Mogilny,has one (same slot),1993-94/ASERW.PCM
+1993-94 Opening Night,ASE,LD,77,Ray Bourque,has one (same slot),1993-94/ASELD.PCM
+1993-94 Opening Night,ASE,RD,2,Brian Leetch,has one with NYR (it may name that team),1993-94/ASERD.PCM
+1993-94 Opening Night,ASE,G,33,Patrick Roy,has one (same slot),1993-94/ASEG.PCM
+1993-94 Opening Night,ASW,C,99,Wayne Gretzky,needs a write-up,1993-94/ASWC.PCM
+1993-94 Opening Night,ASW,LW,19,Brendan Shanahan,has one with STL (it may name that team),1993-94/ASWLW.PCM
+1993-94 Opening Night,ASW,RW,10,Pavel Bure,has one with VAN (it may name that team),1993-94/ASWRW.PCM
+1993-94 Opening Night,ASW,LD,2,Al MacInnis,has one with CGY (it may name that team),1993-94/ASWLD.PCM
+1993-94 Opening Night,ASW,RD,77,Paul Coffey,has one (same slot),1993-94/ASWRD.PCM
+1993-94 Opening Night,ASW,G,29,Felix Potvin,needs a write-up,1993-94/ASWG.PCM
+1993-94 Trade Deadline,ANH,C,20,Bob Corkum,needs a write-up,1993-94/ANHC.PCM
+1993-94 Trade Deadline,ANH,LW,18,Garry Valk,needs a write-up,1993-94/ANHLW.PCM
+1993-94 Trade Deadline,ANH,RW,25,Terry Yake,"has one (the C paragraph: the port must pick by player, not by slot)",1993-94/ANHRW.PCM
+1993-94 Trade Deadline,ANH,LD,23,Bill Houlder,needs a write-up,1993-94/ANHLD.PCM
+1993-94 Trade Deadline,ANH,RD,6,Sean Hill,needs a write-up,1993-94/ANHRD.PCM
+1993-94 Trade Deadline,ANH,G,31,Guy Hebert,has one (same slot),1993-94/ANHG.PCM
+1993-94 Trade Deadline,BOS,C,12,Adam Oates,has one (same slot),1993-94/BOSC.PCM
+1993-94 Trade Deadline,BOS,LW,21,Ted Donato,needs a write-up,1993-94/BOSLW.PCM
+1993-94 Trade Deadline,BOS,RW,8,Cam Neely,has one (same slot),1993-94/BOSRW.PCM
+1993-94 Trade Deadline,BOS,LD,77,Ray Bourque,"has one (the RD paragraph: the port must pick by player, not by slot)",1993-94/BOSLD.PCM
+1993-94 Trade Deadline,BOS,RD,43,Al Iafrate,needs a write-up,1993-94/BOSRD.PCM
+1993-94 Trade Deadline,BOS,G,30,Jon Casey,needs a write-up,1993-94/BOSG.PCM
+1993-94 Trade Deadline,BUF,C,10,Dale Hawerchuk,"has one (the LW paragraph: the port must pick by player, not by slot)",1993-94/BUFC.PCM
+1993-94 Trade Deadline,BUF,LW,13,Yuri Khmylev,needs a write-up,1993-94/BUFLW.PCM
+1993-94 Trade Deadline,BUF,RW,89,Alexander Mogilny,has one (same slot),1993-94/BUFRW.PCM
+1993-94 Trade Deadline,BUF,LD,8,Doug Bodger,has one (same slot),1993-94/BUFLD.PCM
+1993-94 Trade Deadline,BUF,RD,42,Richard Smehlik,needs a write-up,1993-94/BUFRD.PCM
+1993-94 Trade Deadline,BUF,G,39,Dominik Hasek,needs a write-up,1993-94/BUFG.PCM
+1993-94 Trade Deadline,CGY,C,25,Joe Nieuwendyk,has one (same slot),1993-94/CGYC.PCM
+1993-94 Trade Deadline,CGY,LW,10,Gary Roberts,has one (same slot),1993-94/CGYLW.PCM
+1993-94 Trade Deadline,CGY,RW,14,Theo Fleury,has one (same slot),1993-94/CGYRW.PCM
+1993-94 Trade Deadline,CGY,LD,2,Al MacInnis,has one (same slot),1993-94/CGYLD.PCM
+1993-94 Trade Deadline,CGY,RD,33,Zarley Zalapski,needs a write-up,1993-94/CGYRD.PCM
+1993-94 Trade Deadline,CGY,G,30,Mike Vernon,has one (same slot),1993-94/CGYG.PCM
+1993-94 Trade Deadline,CHI,C,27,Jeremy Roenick,has one (same slot),1993-94/CHIC.PCM
+1993-94 Trade Deadline,CHI,LW,17,Joe Murphy,needs a write-up,1993-94/CHILW.PCM
+1993-94 Trade Deadline,CHI,RW,33,Dirk Graham,needs a write-up,1993-94/CHIRW.PCM
+1993-94 Trade Deadline,CHI,LD,7,Chris Chelios,has one (same slot),1993-94/CHILD.PCM
+1993-94 Trade Deadline,CHI,RD,2,Eric Weinrich,has one with HFD (it may name that team),1993-94/CHIRD.PCM
+1993-94 Trade Deadline,CHI,G,31,Jeff Hackett,needs a write-up,1993-94/CHIG.PCM
+1993-94 Trade Deadline,DAL,C,9,Mike Modano,has one (same slot),1993-94/DALC.PCM
+1993-94 Trade Deadline,DAL,LW,15,Dave Gagner,needs a write-up,1993-94/DALLW.PCM
+1993-94 Trade Deadline,DAL,RW,26,Russ Courtnall,has one (same slot),1993-94/DALRW.PCM
+1993-94 Trade Deadline,DAL,LD,14,Paul Cavallini,needs a write-up,1993-94/DALLD.PCM
+1993-94 Trade Deadline,DAL,RD,12,Grant Ledyard,needs a write-up,1993-94/DALRD.PCM
+1993-94 Trade Deadline,DAL,G,35,Andy Moog,has one with BOS (it may name that team),1993-94/DALG.PCM
+1993-94 Trade Deadline,DET,C,91,Sergei Fedorov,"has one (the LW paragraph: the port must pick by player, not by slot)",1993-94/DETC.PCM
+1993-94 Trade Deadline,DET,LW,19,Steve Yzerman,"has one (the C paragraph: the port must pick by player, not by slot)",1993-94/DETLW.PCM
+1993-94 Trade Deadline,DET,RW,26,Ray Sheppard,needs a write-up,1993-94/DETRW.PCM
+1993-94 Trade Deadline,DET,LD,77,Paul Coffey,has one (same slot),1993-94/DETLD.PCM
+1993-94 Trade Deadline,DET,RD,5,Nicklas Lidstrom,needs a write-up,1993-94/DETRD.PCM
+1993-94 Trade Deadline,DET,G,30,Chris Osgood,needs a write-up,1993-94/DETG.PCM
+1993-94 Trade Deadline,EDM,C,39,Doug Weight,has one (same slot),1993-94/EDMC.PCM
+1993-94 Trade Deadline,EDM,LW,9,Shayne Corson,has one (same slot),1993-94/EDMLW.PCM
+1993-94 Trade Deadline,EDM,RW,8,Zdeno Ciger,needs a write-up,1993-94/EDMRW.PCM
+1993-94 Trade Deadline,EDM,LD,21,Igor Kravchuk,has one (same slot),1993-94/EDMLD.PCM
+1993-94 Trade Deadline,EDM,RD,10,Ilja Byakin,needs a write-up,1993-94/EDMRD.PCM
+1993-94 Trade Deadline,EDM,G,31,Fred Brathwaite,needs a write-up,1993-94/EDMG.PCM
+1993-94 Trade Deadline,FLA,C,26,Jesse Belanger,needs a write-up,1993-94/FLAC.PCM
+1993-94 Trade Deadline,FLA,LW,19,Andrei Lomakin,has one (same slot),1993-94/FLALW.PCM
+1993-94 Trade Deadline,FLA,RW,27,Scott Mellanby,has one (same slot),1993-94/FLARW.PCM
+1993-94 Trade Deadline,FLA,LD,5,Gord Murphy,has one (same slot),1993-94/FLALD.PCM
+1993-94 Trade Deadline,FLA,RD,7,Brian Benning,"has one (the C paragraph: the port must pick by player, not by slot)",1993-94/FLARD.PCM
+1993-94 Trade Deadline,FLA,G,34,John Vanbiesbrouck,has one (same slot),1993-94/FLAG.PCM
+1993-94 Trade Deadline,HFD,C,21,Andrew Cassels,has one (same slot),1993-94/HFDC.PCM
+1993-94 Trade Deadline,HFD,LW,8,Geoff Sanderson,has one (same slot),1993-94/HFDLW.PCM
+1993-94 Trade Deadline,HFD,RW,16,Pat Verbeek,has one (same slot),1993-94/HFDRW.PCM
+1993-94 Trade Deadline,HFD,LD,44,Chris Pronger,needs a write-up,1993-94/HFDLD.PCM
+1993-94 Trade Deadline,HFD,RD,6,Adam Burt,needs a write-up,1993-94/HFDRD.PCM
+1993-94 Trade Deadline,HFD,G,1,Sean Burke,has one (same slot),1993-94/HFDG.PCM
+1993-94 Trade Deadline,LA,C,99,Wayne Gretzky,has one (same slot),1993-94/LAC.PCM
+1993-94 Trade Deadline,LA,LW,20,Luc Robitaille,has one with ASW (it may name that team),1993-94/LALW.PCM
+1993-94 Trade Deadline,LA,RW,17,Jari Kurri,needs a write-up,1993-94/LARW.PCM
+1993-94 Trade Deadline,LA,LD,4,Rob Blake,has one (same slot),1993-94/LALD.PCM
+1993-94 Trade Deadline,LA,RD,2,Alexei Zhitnik,needs a write-up,1993-94/LARD.PCM
+1993-94 Trade Deadline,LA,G,32,Kelly Hrudey,has one (same slot),1993-94/LAG.PCM
+1993-94 Trade Deadline,MTL,C,11,Kirk Muller,has one (same slot),1993-94/MTLC.PCM
+1993-94 Trade Deadline,MTL,LW,25,Vincent Damphousse,has one (same slot),1993-94/MTLLW.PCM
+1993-94 Trade Deadline,MTL,RW,23,Brian Bellows,has one (same slot),1993-94/MTLRW.PCM
+1993-94 Trade Deadline,MTL,LD,27,Mathieu Schneider,has one (same slot),1993-94/MTLLD.PCM
+1993-94 Trade Deadline,MTL,RD,24,Lyle Odelein,needs a write-up,1993-94/MTLRD.PCM
+1993-94 Trade Deadline,MTL,G,33,Patrick Roy,has one (same slot),1993-94/MTLG.PCM
+1993-94 Trade Deadline,NJ,C,11,Jim Dowd,needs a write-up,1993-94/NJC.PCM
+1993-94 Trade Deadline,NJ,LW,15,John MacLean,needs a write-up,1993-94/NJLW.PCM
+1993-94 Trade Deadline,NJ,RW,44,Stephane Richer,"has one (the LW paragraph: the port must pick by player, not by slot)",1993-94/NJRW.PCM
+1993-94 Trade Deadline,NJ,LD,4,Scott Stevens,has one (same slot),1993-94/NJLD.PCM
+1993-94 Trade Deadline,NJ,RD,27,Scott Niedermayer,has one (same slot),1993-94/NJRD.PCM
+1993-94 Trade Deadline,NJ,G,30,Martin Brodeur,needs a write-up,1993-94/NJG.PCM
+1993-94 Trade Deadline,NYI,C,77,Pierre Turgeon,has one (same slot),1993-94/NYIC.PCM
+1993-94 Trade Deadline,NYI,LW,27,Derek King,needs a write-up,1993-94/NYILW.PCM
+1993-94 Trade Deadline,NYI,RW,32,Steve Thomas,"has one (the LW paragraph: the port must pick by player, not by slot)",1993-94/NYIRW.PCM
+1993-94 Trade Deadline,NYI,LD,23,Vladimir Malakhov,needs a write-up,1993-94/NYILD.PCM
+1993-94 Trade Deadline,NYI,RD,28,Tom Kurvers,needs a write-up,1993-94/NYIRD.PCM
+1993-94 Trade Deadline,NYI,G,72,Ron Hextall,has one with QUE (it may name that team),1993-94/NYIG.PCM
+1993-94 Trade Deadline,NYR,C,11,Mark Messier,has one (same slot),1993-94/NYRC.PCM
+1993-94 Trade Deadline,NYR,LW,9,Adam Graves,needs a write-up,1993-94/NYRLW.PCM
+1993-94 Trade Deadline,NYR,RW,28,Steve Larmer,needs a write-up,1993-94/NYRRW.PCM
+1993-94 Trade Deadline,NYR,LD,21,Sergei Zubov,needs a write-up,1993-94/NYRLD.PCM
+1993-94 Trade Deadline,NYR,RD,2,Brian Leetch,has one (same slot),1993-94/NYRRD.PCM
+1993-94 Trade Deadline,NYR,G,35,Mike Richter,has one (same slot),1993-94/NYRG.PCM
+1993-94 Trade Deadline,OTW,C,19,Alexei Yashin,needs a write-up,1993-94/OTWC.PCM
+1993-94 Trade Deadline,OTW,LW,17,Dave McLlwain,needs a write-up,1993-94/OTWLW.PCM
+1993-94 Trade Deadline,OTW,RW,61,Sylvain Turgeon,"has one (the LW paragraph: the port must pick by player, not by slot)",1993-94/OTWRW.PCM
+1993-94 Trade Deadline,OTW,LD,22,Norm Maciver,"has one (the RD paragraph: the port must pick by player, not by slot)",1993-94/OTWLD.PCM
+1993-94 Trade Deadline,OTW,RD,4,Brad Shaw,"has one (the LD paragraph: the port must pick by player, not by slot)",1993-94/OTWRD.PCM
+1993-94 Trade Deadline,OTW,G,1,Craig Billington,needs a write-up,1993-94/OTWG.PCM
+1993-94 Trade Deadline,PHI,C,88,Eric Lindros,has one (same slot),1993-94/PHIC.PCM
+1993-94 Trade Deadline,PHI,LW,17,Rod Brind'Amour,has one (same slot),1993-94/PHILW.PCM
+1993-94 Trade Deadline,PHI,RW,19,Mikael Renberg,needs a write-up,1993-94/PHIRW.PCM
+1993-94 Trade Deadline,PHI,LD,3,Garry Galley,"has one (the RD paragraph: the port must pick by player, not by slot)",1993-94/PHILD.PCM
+1993-94 Trade Deadline,PHI,RD,29,Yves Racine,needs a write-up,1993-94/PHIRD.PCM
+1993-94 Trade Deadline,PHI,G,30,Tommy Soderstrom,has one (same slot),1993-94/PHIG.PCM
+1993-94 Trade Deadline,PIT,C,66,Mario Lemieux,has one (same slot),1993-94/PITC.PCM
+1993-94 Trade Deadline,PIT,LW,25,Kevin Stevens,has one (same slot),1993-94/PITLW.PCM
+1993-94 Trade Deadline,PIT,RW,68,Jaromir Jagr,has one (same slot),1993-94/PITRW.PCM
+1993-94 Trade Deadline,PIT,LD,55,Larry Murphy,has one (same slot),1993-94/PITLD.PCM
+1993-94 Trade Deadline,PIT,RD,5,Ulf Samuelsson,has one (same slot),1993-94/PITRD.PCM
+1993-94 Trade Deadline,PIT,G,35,Tom Barrasso,has one (same slot),1993-94/PITG.PCM
+1993-94 Trade Deadline,QUE,C,19,Joe Sakic,"has one (the LW paragraph: the port must pick by player, not by slot)",1993-94/QUEC.PCM
+1993-94 Trade Deadline,QUE,LW,31,Valeri Kamensky,needs a write-up,1993-94/QUELW.PCM
+1993-94 Trade Deadline,QUE,RW,48,Scott Young,needs a write-up,1993-94/QUERW.PCM
+1993-94 Trade Deadline,QUE,LD,27,Brad Werenka,needs a write-up,1993-94/QUELD.PCM
+1993-94 Trade Deadline,QUE,RD,5,Alexei Gusarov,needs a write-up,1993-94/QUERD.PCM
+1993-94 Trade Deadline,QUE,G,35,Stephane Fiset,needs a write-up,1993-94/QUEG.PCM
+1993-94 Trade Deadline,SJ,C,7,Igor Larionov,needs a write-up,1993-94/SJC.PCM
+1993-94 Trade Deadline,SJ,LW,10,Johan Garpenlov,has one (same slot),1993-94/SJLW.PCM
+1993-94 Trade Deadline,SJ,RW,24,Sergei Makarov,needs a write-up,1993-94/SJRW.PCM
+1993-94 Trade Deadline,SJ,LD,6,Sandis Ozolins,needs a write-up,1993-94/SJLD.PCM
+1993-94 Trade Deadline,SJ,RD,8,Jeff Norton,needs a write-up,1993-94/SJRD.PCM
+1993-94 Trade Deadline,SJ,G,32,Arturs Irbe,has one (same slot),1993-94/SJG.PCM
+1993-94 Trade Deadline,STL,C,15,Craig Janney,has one (same slot),1993-94/STLC.PCM
+1993-94 Trade Deadline,STL,LW,19,Brendan Shanahan,has one (same slot),1993-94/STLLW.PCM
+1993-94 Trade Deadline,STL,RW,16,Brett Hull,has one (same slot),1993-94/STLRW.PCM
+1993-94 Trade Deadline,STL,LD,28,Steve Duchesne,has one with QUE (it may name that team),1993-94/STLLD.PCM
+1993-94 Trade Deadline,STL,RD,6,Phil Housley,has one with WPG (it may name that team),1993-94/STLRD.PCM
+1993-94 Trade Deadline,STL,G,31,Curtis Joseph,has one (same slot),1993-94/STLG.PCM
+1993-94 Trade Deadline,TB,C,19,Brian Bradley,has one (same slot),1993-94/TBC.PCM
+1993-94 Trade Deadline,TB,LW,14,John Tucker,needs a write-up,1993-94/TBLW.PCM
+1993-94 Trade Deadline,TB,RW,85,Petr Klima,has one with EDM (it may name that team),1993-94/TBRW.PCM
+1993-94 Trade Deadline,TB,LD,22,Shawn Chambers,needs a write-up,1993-94/TBLD.PCM
+1993-94 Trade Deadline,TB,RD,23,Chris Joseph,"has one (the RW paragraph: the port must pick by player, not by slot)",1993-94/TBRD.PCM
+1993-94 Trade Deadline,TB,G,93,Daren Puppa,needs a write-up,1993-94/TBG.PCM
+1993-94 Trade Deadline,TOR,C,93,Doug Gilmour,has one (same slot),1993-94/TORC.PCM
+1993-94 Trade Deadline,TOR,LW,17,Wendel Clark,needs a write-up,1993-94/TORLW.PCM
+1993-94 Trade Deadline,TOR,RW,14,Dave Andreychuk,"has one (the LW paragraph: the port must pick by player, not by slot)",1993-94/TORRW.PCM
+1993-94 Trade Deadline,TOR,LD,4,Dave Ellett,has one (same slot),1993-94/TORLD.PCM
+1993-94 Trade Deadline,TOR,RD,23,Todd Gill,has one (same slot),1993-94/TORRD.PCM
+1993-94 Trade Deadline,TOR,G,1,Damian Rhodes,needs a write-up,1993-94/TORG.PCM
+1993-94 Trade Deadline,VAN,C,7,Cliff Ronning,has one (same slot),1993-94/VANC.PCM
+1993-94 Trade Deadline,VAN,LW,14,Geoff Courtnall,has one (same slot),1993-94/VANLW.PCM
+1993-94 Trade Deadline,VAN,RW,10,Pavel Bure,has one (same slot),1993-94/VANRW.PCM
+1993-94 Trade Deadline,VAN,LD,21,Jyrki Lumme,"has one (the RD paragraph: the port must pick by player, not by slot)",1993-94/VANLD.PCM
+1993-94 Trade Deadline,VAN,RD,24,Jiri Slegr,needs a write-up,1993-94/VANRD.PCM
+1993-94 Trade Deadline,VAN,G,1,Kirk McLean,has one (same slot),1993-94/VANG.PCM
+1993-94 Trade Deadline,WSH,C,90,Joe Juneau,needs a write-up,1993-94/WSHC.PCM
+1993-94 Trade Deadline,WSH,LW,20,Michal Pivonka,needs a write-up,1993-94/WSHLW.PCM
+1993-94 Trade Deadline,WSH,RW,8,Dmitri Khristich,needs a write-up,1993-94/WSHRW.PCM
+1993-94 Trade Deadline,WSH,LD,3,Sylvain Cote,needs a write-up,1993-94/WSHLD.PCM
+1993-94 Trade Deadline,WSH,RD,4,Kevin Hatcher,has one (same slot),1993-94/WSHRD.PCM
+1993-94 Trade Deadline,WSH,G,33,Don Beaupre,has one (same slot),1993-94/WSHG.PCM
+1993-94 Trade Deadline,WPG,C,10,Alexei Zhamnov,has one (same slot),1993-94/WPGC.PCM
+1993-94 Trade Deadline,WPG,LW,7,Keith Tkachuk,needs a write-up,1993-94/WPGLW.PCM
+1993-94 Trade Deadline,WPG,RW,13,Teemu Selanne,has one (same slot),1993-94/WPGRW.PCM
+1993-94 Trade Deadline,WPG,LD,27,Teppo Numminen,has one (same slot),1993-94/WPGLD.PCM
+1993-94 Trade Deadline,WPG,RD,0,Stephane Quintal,needs a write-up,1993-94/WPGRD.PCM
+1993-94 Trade Deadline,WPG,G,29,Tim Cheveldae,has one with DET (it may name that team),1993-94/WPGG.PCM
+1993-94 Trade Deadline,ASE,C,88,Eric Lindros,needs a write-up,1993-94/ASEC.PCM
+1993-94 Trade Deadline,ASE,LW,9,Adam Graves,has one (same slot),1993-94/ASELW.PCM
+1993-94 Trade Deadline,ASE,RW,89,Alexander Mogilny,has one (same slot),1993-94/ASERW.PCM
+1993-94 Trade Deadline,ASE,LD,77,Ray Bourque,has one (same slot),1993-94/ASELD.PCM
+1993-94 Trade Deadline,ASE,RD,2,Brian Leetch,has one with NYR (it may name that team),1993-94/ASERD.PCM
+1993-94 Trade Deadline,ASE,G,33,Patrick Roy,has one (same slot),1993-94/ASEG.PCM
+1993-94 Trade Deadline,ASW,C,99,Wayne Gretzky,needs a write-up,1993-94/ASWC.PCM
+1993-94 Trade Deadline,ASW,LW,19,Brendan Shanahan,has one with STL (it may name that team),1993-94/ASWLW.PCM
+1993-94 Trade Deadline,ASW,RW,10,Pavel Bure,has one with VAN (it may name that team),1993-94/ASWRW.PCM
+1993-94 Trade Deadline,ASW,LD,2,Al MacInnis,has one with CGY (it may name that team),1993-94/ASWLD.PCM
+1993-94 Trade Deadline,ASW,RD,77,Paul Coffey,has one (same slot),1993-94/ASWRD.PCM
+1993-94 Trade Deadline,ASW,G,29,Felix Potvin,needs a write-up,1993-94/ASWG.PCM
+2025-26 Opening Night,ANA,C,23,Mason McTavish,needs a write-up,OPE/ANAC.PCM
+2025-26 Opening Night,ANA,LW,61,Cutter Gauthier,needs a write-up,OPE/ANALW.PCM
+2025-26 Opening Night,ANA,RW,64,Mikael Granlund,needs a write-up,OPE/ANARW.PCM
+2025-26 Opening Night,ANA,LD,2,Jackson LaCombe,needs a write-up,OPE/ANALD.PCM
+2025-26 Opening Night,ANA,RD,7,Radko Gudas,needs a write-up,OPE/ANARD.PCM
+2025-26 Opening Night,ANA,G,1,Lukas Dostal,needs a write-up,OPE/ANAG.PCM
+2025-26 Opening Night,BOS,C,18,Pavel Zacha,needs a write-up,OPE/BOSC.PCM
+2025-26 Opening Night,BOS,LW,88,David Pastrnak,needs a write-up,OPE/BOSLW.PCM
+2025-26 Opening Night,BOS,RW,39,Morgan Geekie,needs a write-up,OPE/BOSRW.PCM
+2025-26 Opening Night,BOS,LD,91,Nikita Zadorov,needs a write-up,OPE/BOSLD.PCM
+2025-26 Opening Night,BOS,RD,73,Charlie McAvoy,needs a write-up,OPE/BOSRD.PCM
+2025-26 Opening Night,BOS,G,1,Jeremy Swayman,needs a write-up,OPE/BOSG.PCM
+2025-26 Opening Night,BUF,C,72,Tage Thompson,needs a write-up,OPE/BUFC.PCM
+2025-26 Opening Night,BUF,LW,89,Alex Tuch,needs a write-up,OPE/BUFLW.PCM
+2025-26 Opening Night,BUF,RW,9,Josh Norris,needs a write-up,OPE/BUFRW.PCM
+2025-26 Opening Night,BUF,LD,26,Rasmus Dahlin,needs a write-up,OPE/BUFLD.PCM
+2025-26 Opening Night,BUF,RD,4,Bowen Byram,needs a write-up,OPE/BUFRD.PCM
+2025-26 Opening Night,BUF,G,34,Alex Lyon,needs a write-up,OPE/BUFG.PCM
+2025-26 Opening Night,CGY,C,91,Nazem Kadri,needs a write-up,OPE/CGYC.PCM
+2025-26 Opening Night,CGY,LW,86,Joel Farabee,needs a write-up,OPE/CGYLW.PCM
+2025-26 Opening Night,CGY,RW,27,Matt Coronato,needs a write-up,OPE/CGYRW.PCM
+2025-26 Opening Night,CGY,LD,4,Rasmus Andersson,needs a write-up,OPE/CGYLD.PCM
+2025-26 Opening Night,CGY,RD,52,MacKenzie Weegar,needs a write-up,OPE/CGYRD.PCM
+2025-26 Opening Night,CGY,G,32,Dustin Wolf,needs a write-up,OPE/CGYG.PCM
+2025-26 Opening Night,CAR,C,20,Sebastian Aho,needs a write-up,OPE/CARC.PCM
+2025-26 Opening Night,CAR,LW,27,Nikolaj Ehlers,needs a write-up,OPE/CARLW.PCM
+2025-26 Opening Night,CAR,RW,24,Seth Jarvis,needs a write-up,OPE/CARRW.PCM
+2025-26 Opening Night,CAR,LD,19,K'Andre Miller,needs a write-up,OPE/CARLD.PCM
+2025-26 Opening Night,CAR,RD,26,Sean Walker,needs a write-up,OPE/CARRD.PCM
+2025-26 Opening Night,CAR,G,31,Frederik Andersen,needs a write-up,OPE/CARG.PCM
+2025-26 Opening Night,CHI,C,98,Connor Bedard,needs a write-up,OPE/CHIC.PCM
+2025-26 Opening Night,CHI,LW,91,Frank Nazar,needs a write-up,OPE/CHILW.PCM
+2025-26 Opening Night,CHI,RW,86,Teuvo Teravainen,needs a write-up,OPE/CHIRW.PCM
+2025-26 Opening Night,CHI,LD,72,Alex Vlasic,needs a write-up,OPE/CHILD.PCM
+2025-26 Opening Night,CHI,RD,6,Sam Rinzel,needs a write-up,OPE/CHIRD.PCM
+2025-26 Opening Night,CHI,G,30,Spencer Knight,needs a write-up,OPE/CHIG.PCM
+2025-26 Opening Night,COL,C,29,Nathan MacKinnon,needs a write-up,OPE/COLC.PCM
+2025-26 Opening Night,COL,LW,62,Artturi Lehkonen,needs a write-up,OPE/COLLW.PCM
+2025-26 Opening Night,COL,RW,11,Brock Nelson,needs a write-up,OPE/COLRW.PCM
+2025-26 Opening Night,COL,LD,7,Devon Toews,needs a write-up,OPE/COLLD.PCM
+2025-26 Opening Night,COL,RD,8,Cale Makar,needs a write-up,OPE/COLRD.PCM
+2025-26 Opening Night,COL,G,41,Scott Wedgewood,needs a write-up,OPE/COLG.PCM
+2025-26 Opening Night,CBJ,C,23,Sean Monahan,needs a write-up,OPE/CBJC.PCM
+2025-26 Opening Night,CBJ,LW,86,Kirill Marchenko,needs a write-up,OPE/CBJLW.PCM
+2025-26 Opening Night,CBJ,RW,38,Boone Jenner,needs a write-up,OPE/CBJRW.PCM
+2025-26 Opening Night,CBJ,LD,8,Zach Werenski,needs a write-up,OPE/CBJLD.PCM
+2025-26 Opening Night,CBJ,RD,9,Ivan Provorov,needs a write-up,OPE/CBJRD.PCM
+2025-26 Opening Night,CBJ,G,73,Jet Greaves,needs a write-up,OPE/CBJG.PCM
+2025-26 Opening Night,DAL,C,53,Wyatt Johnston,needs a write-up,OPE/DALC.PCM
+2025-26 Opening Night,DAL,LW,96,Mikko Rantanen,needs a write-up,OPE/DALLW.PCM
+2025-26 Opening Night,DAL,RW,24,Roope Hintz,needs a write-up,OPE/DALRW.PCM
+2025-26 Opening Night,DAL,LD,4,Miro Heiskanen,needs a write-up,OPE/DALLD.PCM
+2025-26 Opening Night,DAL,RD,23,Esa Lindell,needs a write-up,OPE/DALRD.PCM
+2025-26 Opening Night,DAL,G,29,Jake Oettinger,needs a write-up,OPE/DALG.PCM
+2025-26 Opening Night,DET,C,71,Dylan Larkin,needs a write-up,OPE/DETC.PCM
+2025-26 Opening Night,DET,LW,93,Alex DeBrincat,needs a write-up,OPE/DETLW.PCM
+2025-26 Opening Night,DET,RW,88,Patrick Kane,needs a write-up,OPE/DETRW.PCM
+2025-26 Opening Night,DET,LD,77,Simon Edvinsson,needs a write-up,OPE/DETLD.PCM
+2025-26 Opening Night,DET,RD,53,Moritz Seider,needs a write-up,OPE/DETRD.PCM
+2025-26 Opening Night,DET,G,39,Cam Talbot,needs a write-up,OPE/DETG.PCM
+2025-26 Opening Night,EDM,C,97,Connor McDavid,needs a write-up,OPE/EDMC.PCM
+2025-26 Opening Night,EDM,LW,29,Leon Draisaitl,needs a write-up,OPE/EDMLW.PCM
+2025-26 Opening Night,EDM,RW,93,Ryan Nugent-Hopkins,needs a write-up,OPE/EDMRW.PCM
+2025-26 Opening Night,EDM,LD,25,Darnell Nurse,needs a write-up,OPE/EDMLD.PCM
+2025-26 Opening Night,EDM,RD,2,Evan Bouchard,needs a write-up,OPE/EDMRD.PCM
+2025-26 Opening Night,EDM,G,74,Stuart Skinner,needs a write-up,OPE/EDMG.PCM
+2025-26 Opening Night,FLA,C,13,Sam Reinhart,needs a write-up,OPE/FLAC.PCM
+2025-26 Opening Night,FLA,LW,63,Brad Marchand,needs a write-up,OPE/FLALW.PCM
+2025-26 Opening Night,FLA,RW,9,Sam Bennett,needs a write-up,OPE/FLARW.PCM
+2025-26 Opening Night,FLA,LD,42,Gustav Forsling,needs a write-up,OPE/FLALD.PCM
+2025-26 Opening Night,FLA,RD,5,Aaron Ekblad,needs a write-up,OPE/FLARD.PCM
+2025-26 Opening Night,FLA,G,72,Sergei Bobrovsky,needs a write-up,OPE/FLAG.PCM
+2025-26 Opening Night,LAK,C,24,Phillip Danault,needs a write-up,OPE/LAKC.PCM
+2025-26 Opening Night,LAK,LW,9,Adrian Kempe,needs a write-up,OPE/LAKLW.PCM
+2025-26 Opening Night,LAK,RW,55,Quinton Byfield,needs a write-up,OPE/LAKRW.PCM
+2025-26 Opening Night,LAK,LD,44,Mikey Anderson,needs a write-up,OPE/LAKLD.PCM
+2025-26 Opening Night,LAK,RD,8,Drew Doughty,needs a write-up,OPE/LAKRD.PCM
+2025-26 Opening Night,LAK,G,35,Darcy Kuemper,needs a write-up,OPE/LAKG.PCM
+2025-26 Opening Night,MIN,C,14,Joel Eriksson Ek,needs a write-up,OPE/MINC.PCM
+2025-26 Opening Night,MIN,LW,12,Matt Boldy,needs a write-up,OPE/MINLW.PCM
+2025-26 Opening Night,MIN,RW,97,Kirill Kaprizov,needs a write-up,OPE/MINRW.PCM
+2025-26 Opening Night,MIN,LD,8,Zeev Buium,needs a write-up,OPE/MINLD.PCM
+2025-26 Opening Night,MIN,RD,7,Brock Faber,needs a write-up,OPE/MINRD.PCM
+2025-26 Opening Night,MIN,G,32,Filip Gustavsson,needs a write-up,OPE/MING.PCM
+2025-26 Opening Night,MTL,C,14,Nick Suzuki,needs a write-up,OPE/MTLC.PCM
+2025-26 Opening Night,MTL,LW,20,Juraj Slafkovsky,needs a write-up,OPE/MTLLW.PCM
+2025-26 Opening Night,MTL,RW,13,Cole Caufield,needs a write-up,OPE/MTLRW.PCM
+2025-26 Opening Night,MTL,LD,8,Mike Matheson,needs a write-up,OPE/MTLLD.PCM
+2025-26 Opening Night,MTL,RD,53,Noah Dobson,needs a write-up,OPE/MTLRD.PCM
+2025-26 Opening Night,MTL,G,35,Samuel Montembeault,needs a write-up,OPE/MTLG.PCM
+2025-26 Opening Night,NYI,C,13,Mathew Barzal,needs a write-up,OPE/NYIC.PCM
+2025-26 Opening Night,NYI,LW,14,Bo Horvat,needs a write-up,OPE/NYILW.PCM
+2025-26 Opening Night,NYI,RW,21,Kyle Palmieri,needs a write-up,OPE/NYIRW.PCM
+2025-26 Opening Night,NYI,LD,48,Matthew Schaefer,needs a write-up,OPE/NYILD.PCM
+2025-26 Opening Night,NYI,RD,77,Tony DeAngelo,needs a write-up,OPE/NYIRD.PCM
+2025-26 Opening Night,NYI,G,30,Ilya Sorokin,needs a write-up,OPE/NYIG.PCM
+2025-26 Opening Night,NYR,C,93,Mika Zibanejad,needs a write-up,OPE/NYRC.PCM
+2025-26 Opening Night,NYR,LW,10,Artemi Panarin,needs a write-up,OPE/NYRLW.PCM
+2025-26 Opening Night,NYR,RW,8,J.T. Miller,needs a write-up,OPE/NYRRW.PCM
+2025-26 Opening Night,NYR,LD,44,Vladislav Gavrikov,needs a write-up,OPE/NYRLD.PCM
+2025-26 Opening Night,NYR,RD,23,Adam Fox,needs a write-up,OPE/NYRRD.PCM
+2025-26 Opening Night,NYR,G,31,Igor Shesterkin,needs a write-up,OPE/NYRG.PCM
+2025-26 Opening Night,NSH,C,90,Ryan O'Reilly,needs a write-up,OPE/NSHC.PCM
+2025-26 Opening Night,NSH,LW,9,Filip Forsberg,needs a write-up,OPE/NSHLW.PCM
+2025-26 Opening Night,NSH,RW,91,Steven Stamkos,needs a write-up,OPE/NSHRW.PCM
+2025-26 Opening Night,NSH,LD,59,Roman Josi,needs a write-up,OPE/NSHLD.PCM
+2025-26 Opening Night,NSH,RD,76,Brady Skjei,needs a write-up,OPE/NSHRD.PCM
+2025-26 Opening Night,NSH,G,74,Juuse Saros,needs a write-up,OPE/NSHG.PCM
+2025-26 Opening Night,NJD,C,86,Jack Hughes,needs a write-up,OPE/NJDC.PCM
+2025-26 Opening Night,NJD,LW,13,Nico Hischier,needs a write-up,OPE/NJDLW.PCM
+2025-26 Opening Night,NJD,RW,91,Dawson Mercer,needs a write-up,OPE/NJDRW.PCM
+2025-26 Opening Night,NJD,LD,43,Luke Hughes,needs a write-up,OPE/NJDLD.PCM
+2025-26 Opening Night,NJD,RD,22,Brett Pesce,needs a write-up,OPE/NJDRD.PCM
+2025-26 Opening Night,NJD,G,25,Jacob Markstrom,needs a write-up,OPE/NJDG.PCM
+2025-26 Opening Night,OTT,C,18,Tim Stutzle,needs a write-up,OPE/OTTC.PCM
+2025-26 Opening Night,OTT,LW,12,Shane Pinto,needs a write-up,OPE/OTTLW.PCM
+2025-26 Opening Night,OTT,RW,71,Ridly Greig,needs a write-up,OPE/OTTRW.PCM
+2025-26 Opening Night,OTT,LD,85,Jake Sanderson,needs a write-up,OPE/OTTLD.PCM
+2025-26 Opening Night,OTT,RD,72,Thomas Chabot,needs a write-up,OPE/OTTRD.PCM
+2025-26 Opening Night,OTT,G,35,Linus Ullmark,needs a write-up,OPE/OTTG.PCM
+2025-26 Opening Night,PHI,C,14,Sean Couturier,needs a write-up,OPE/PHIC.PCM
+2025-26 Opening Night,PHI,LW,22,Christian Dvorak,needs a write-up,OPE/PHILW.PCM
+2025-26 Opening Night,PHI,RW,11,Travis Konecny,needs a write-up,OPE/PHIRW.PCM
+2025-26 Opening Night,PHI,LD,6,Travis Sanheim,needs a write-up,OPE/PHILD.PCM
+2025-26 Opening Night,PHI,RD,9,Jamie Drysdale,needs a write-up,OPE/PHIRD.PCM
+2025-26 Opening Night,PHI,G,80,Dan Vladar,needs a write-up,OPE/PHIG.PCM
+2025-26 Opening Night,PIT,C,87,Sidney Crosby,needs a write-up,OPE/PITC.PCM
+2025-26 Opening Night,PIT,LW,17,Bryan Rust,needs a write-up,OPE/PITLW.PCM
+2025-26 Opening Night,PIT,RW,67,Rickard Rakell,needs a write-up,OPE/PITRW.PCM
+2025-26 Opening Night,PIT,LD,5,Ryan Shea,needs a write-up,OPE/PITLD.PCM
+2025-26 Opening Night,PIT,RD,58,Kris Letang,needs a write-up,OPE/PITRD.PCM
+2025-26 Opening Night,PIT,G,37,Arturs Silovs,needs a write-up,OPE/PITG.PCM
+2025-26 Opening Night,SJS,C,71,Macklin Celebrini,needs a write-up,OPE/SJSC.PCM
+2025-26 Opening Night,SJS,LW,72,William Eklund,needs a write-up,OPE/SJSLW.PCM
+2025-26 Opening Night,SJS,RW,96,Philipp Kurashev,needs a write-up,OPE/SJSRW.PCM
+2025-26 Opening Night,SJS,LD,9,Dmitry Orlov,needs a write-up,OPE/SJSLD.PCM
+2025-26 Opening Night,SJS,RD,37,Timothy Liljegren,needs a write-up,OPE/SJSRD.PCM
+2025-26 Opening Night,SJS,G,33,Alex Nedeljkovic,needs a write-up,OPE/SJSG.PCM
+2025-26 Opening Night,SEA,C,9,Chandler Stephenson,needs a write-up,OPE/SEAC.PCM
+2025-26 Opening Night,SEA,LW,7,Jordan Eberle,needs a write-up,OPE/SEALW.PCM
+2025-26 Opening Night,SEA,RW,10,Matty Beniers,needs a write-up,OPE/SEARW.PCM
+2025-26 Opening Night,SEA,LD,62,Brandon Montour,needs a write-up,OPE/SEALD.PCM
+2025-26 Opening Night,SEA,RD,6,Adam Larsson,needs a write-up,OPE/SEARD.PCM
+2025-26 Opening Night,SEA,G,35,Joey Daccord,needs a write-up,OPE/SEAG.PCM
+2025-26 Opening Night,STL,C,18,Robert Thomas,needs a write-up,OPE/STLC.PCM
+2025-26 Opening Night,STL,LW,81,Dylan Holloway,needs a write-up,OPE/STLLW.PCM
+2025-26 Opening Night,STL,RW,22,Pius Suter,needs a write-up,OPE/STLRW.PCM
+2025-26 Opening Night,STL,LD,17,Cam Fowler,needs a write-up,OPE/STLLD.PCM
+2025-26 Opening Night,STL,RD,72,Justin Faulk,needs a write-up,OPE/STLRD.PCM
+2025-26 Opening Night,STL,G,50,Jordan Binnington,needs a write-up,OPE/STLG.PCM
+2025-26 Opening Night,TBL,C,59,Jake Guentzel,needs a write-up,OPE/TBLC.PCM
+2025-26 Opening Night,TBL,LW,86,Nikita Kucherov,needs a write-up,OPE/TBLLW.PCM
+2025-26 Opening Night,TBL,RW,21,Brayden Point,needs a write-up,OPE/TBLRW.PCM
+2025-26 Opening Night,TBL,LD,77,Victor Hedman,needs a write-up,OPE/TBLLD.PCM
+2025-26 Opening Night,TBL,RD,90,J.J. Moser,needs a write-up,OPE/TBLRD.PCM
+2025-26 Opening Night,TBL,G,88,Andrei Vasilevskiy,needs a write-up,OPE/TBLG.PCM
+2025-26 Opening Night,TOR,C,34,Auston Matthews,needs a write-up,OPE/TORC.PCM
+2025-26 Opening Night,TOR,LW,23,Matthew Knies,needs a write-up,OPE/TORLW.PCM
+2025-26 Opening Night,TOR,RW,88,William Nylander,needs a write-up,OPE/TORRW.PCM
+2025-26 Opening Night,TOR,LD,22,Jake McCabe,needs a write-up,OPE/TORLD.PCM
+2025-26 Opening Night,TOR,RD,44,Morgan Rielly,needs a write-up,OPE/TORRD.PCM
+2025-26 Opening Night,TOR,G,41,Anthony Stolarz,needs a write-up,OPE/TORG.PCM
+2025-26 Opening Night,UTA,C,92,Logan Cooley,needs a write-up,OPE/UTAC.PCM
+2025-26 Opening Night,UTA,LW,9,Clayton Keller,needs a write-up,OPE/UTALW.PCM
+2025-26 Opening Night,UTA,RW,11,Dylan Guenther,needs a write-up,OPE/UTARW.PCM
+2025-26 Opening Night,UTA,LD,98,Mikhail Sergachev,needs a write-up,OPE/UTALD.PCM
+2025-26 Opening Night,UTA,RD,88,Nate Schmidt,needs a write-up,OPE/UTARD.PCM
+2025-26 Opening Night,UTA,G,70,Karel Vejmelka,needs a write-up,OPE/UTAG.PCM
+2025-26 Opening Night,VAN,C,72,Filip Chytil,needs a write-up,OPE/VANC.PCM
+2025-26 Opening Night,VAN,LW,8,Conor Garland,needs a write-up,OPE/VANLW.PCM
+2025-26 Opening Night,VAN,RW,6,Brock Boeser,needs a write-up,OPE/VANRW.PCM
+2025-26 Opening Night,VAN,LD,43,Quinn Hughes,needs a write-up,OPE/VANLD.PCM
+2025-26 Opening Night,VAN,RD,17,Filip Hronek,needs a write-up,OPE/VANRD.PCM
+2025-26 Opening Night,VAN,G,35,Thatcher Demko,needs a write-up,OPE/VANG.PCM
+2025-26 Opening Night,VGK,C,9,Jack Eichel,needs a write-up,OPE/VGKC.PCM
+2025-26 Opening Night,VGK,LW,93,Mitch Marner,needs a write-up,OPE/VGKLW.PCM
+2025-26 Opening Night,VGK,RW,61,Mark Stone,needs a write-up,OPE/VGKRW.PCM
+2025-26 Opening Night,VGK,LD,15,Noah Hanifin,needs a write-up,OPE/VGKLD.PCM
+2025-26 Opening Night,VGK,RD,27,Shea Theodore,needs a write-up,OPE/VGKRD.PCM
+2025-26 Opening Night,VGK,G,33,Adin Hill,needs a write-up,OPE/VGKG.PCM
+2025-26 Opening Night,WSH,C,80,Pierre-Luc Dubois,needs a write-up,OPE/WSHC.PCM
+2025-26 Opening Night,WSH,LW,21,Aliaksei Protas,needs a write-up,OPE/WSHLW.PCM
+2025-26 Opening Night,WSH,RW,43,Tom Wilson,needs a write-up,OPE/WSHRW.PCM
+2025-26 Opening Night,WSH,LD,6,Jakob Chychrun,needs a write-up,OPE/WSHLD.PCM
+2025-26 Opening Night,WSH,RD,74,John Carlson,needs a write-up,OPE/WSHRD.PCM
+2025-26 Opening Night,WSH,G,48,Logan Thompson,needs a write-up,OPE/WSHG.PCM
+2025-26 Opening Night,WPG,C,55,Mark Scheifele,needs a write-up,OPE/WPGC.PCM
+2025-26 Opening Night,WPG,LW,81,Kyle Connor,needs a write-up,OPE/WPGLW.PCM
+2025-26 Opening Night,WPG,RW,13,Gabriel Vilardi,needs a write-up,OPE/WPGRW.PCM
+2025-26 Opening Night,WPG,LD,44,Josh Morrissey,needs a write-up,OPE/WPGLD.PCM
+2025-26 Opening Night,WPG,RD,4,Neal Pionk,needs a write-up,OPE/WPGRD.PCM
+2025-26 Opening Night,WPG,G,37,Connor Hellebuyck,needs a write-up,OPE/WPGG.PCM
+2025-26 Trade Deadline,ANA,C,64,Mikael Granlund,needs a write-up,DEA/ANAC.PCM
+2025-26 Trade Deadline,ANA,LW,45,Beckett Sennecke,needs a write-up,DEA/ANALW.PCM
+2025-26 Trade Deadline,ANA,RW,91,Leo Carlsson,needs a write-up,DEA/ANARW.PCM
+2025-26 Trade Deadline,ANA,LD,2,Jackson LaCombe,needs a write-up,DEA/ANALD.PCM
+2025-26 Trade Deadline,ANA,RD,65,Jacob Trouba,needs a write-up,DEA/ANARD.PCM
+2025-26 Trade Deadline,ANA,G,1,Lukas Dostal,needs a write-up,DEA/ANAG.PCM
+2025-26 Trade Deadline,BOS,C,28,Elias Lindholm,needs a write-up,DEA/BOSC.PCM
+2025-26 Trade Deadline,BOS,LW,88,David Pastrnak,needs a write-up,DEA/BOSLW.PCM
+2025-26 Trade Deadline,BOS,RW,39,Morgan Geekie,needs a write-up,DEA/BOSRW.PCM
+2025-26 Trade Deadline,BOS,LD,27,Hampus Lindholm,needs a write-up,DEA/BOSLD.PCM
+2025-26 Trade Deadline,BOS,RD,73,Charlie McAvoy,needs a write-up,DEA/BOSRD.PCM
+2025-26 Trade Deadline,BOS,G,1,Jeremy Swayman,needs a write-up,DEA/BOSG.PCM
+2025-26 Trade Deadline,BUF,C,71,Ryan McLeod,needs a write-up,DEA/BUFC.PCM
+2025-26 Trade Deadline,BUF,LW,89,Alex Tuch,needs a write-up,DEA/BUFLW.PCM
+2025-26 Trade Deadline,BUF,RW,72,Tage Thompson,needs a write-up,DEA/BUFRW.PCM
+2025-26 Trade Deadline,BUF,LD,25,Owen Power,needs a write-up,DEA/BUFLD.PCM
+2025-26 Trade Deadline,BUF,RD,23,Mattias Samuelsson,needs a write-up,DEA/BUFRD.PCM
+2025-26 Trade Deadline,BUF,G,34,Alex Lyon,needs a write-up,DEA/BUFG.PCM
+2025-26 Trade Deadline,CGY,C,11,Mikael Backlund,needs a write-up,DEA/CGYC.PCM
+2025-26 Trade Deadline,CGY,LW,20,Blake Coleman,needs a write-up,DEA/CGYLW.PCM
+2025-26 Trade Deadline,CGY,RW,86,Joel Farabee,needs a write-up,DEA/CGYRW.PCM
+2025-26 Trade Deadline,CGY,LD,7,Kevin Bahl,needs a write-up,DEA/CGYLD.PCM
+2025-26 Trade Deadline,CGY,RD,3,Olli Maatta,needs a write-up,DEA/CGYRD.PCM
+2025-26 Trade Deadline,CGY,G,32,Dustin Wolf,needs a write-up,DEA/CGYG.PCM
+2025-26 Trade Deadline,CAR,C,20,Sebastian Aho,needs a write-up,DEA/CARC.PCM
+2025-26 Trade Deadline,CAR,LW,24,Seth Jarvis,needs a write-up,DEA/CARLW.PCM
+2025-26 Trade Deadline,CAR,RW,37,Andrei Svechnikov,needs a write-up,DEA/CARRW.PCM
+2025-26 Trade Deadline,CAR,LD,19,K'Andre Miller,needs a write-up,DEA/CARLD.PCM
+2025-26 Trade Deadline,CAR,RD,26,Sean Walker,needs a write-up,DEA/CARRD.PCM
+2025-26 Trade Deadline,CAR,G,32,Brandon Bussi,needs a write-up,DEA/CARG.PCM
+2025-26 Trade Deadline,CHI,C,98,Connor Bedard,needs a write-up,DEA/CHIC.PCM
+2025-26 Trade Deadline,CHI,LW,20,Ryan Greene,needs a write-up,DEA/CHILW.PCM
+2025-26 Trade Deadline,CHI,RW,91,Frank Nazar,needs a write-up,DEA/CHIRW.PCM
+2025-26 Trade Deadline,CHI,LD,72,Alex Vlasic,needs a write-up,DEA/CHILD.PCM
+2025-26 Trade Deadline,CHI,RD,6,Sam Rinzel,needs a write-up,DEA/CHIRD.PCM
+2025-26 Trade Deadline,CHI,G,40,Arvid Soderblom,needs a write-up,DEA/CHIG.PCM
+2025-26 Trade Deadline,COL,C,88,Martin Necas,needs a write-up,DEA/COLC.PCM
+2025-26 Trade Deadline,COL,LW,11,Brock Nelson,needs a write-up,DEA/COLLW.PCM
+2025-26 Trade Deadline,COL,RW,91,Nazem Kadri,needs a write-up,DEA/COLRW.PCM
+2025-26 Trade Deadline,COL,LD,7,Devon Toews,needs a write-up,DEA/COLLD.PCM
+2025-26 Trade Deadline,COL,RD,8,Cale Makar,needs a write-up,DEA/COLRD.PCM
+2025-26 Trade Deadline,COL,G,41,Scott Wedgewood,needs a write-up,DEA/COLG.PCM
+2025-26 Trade Deadline,CBJ,C,19,Adam Fantilli,needs a write-up,DEA/CBJC.PCM
+2025-26 Trade Deadline,CBJ,LW,17,Mason Marchment,needs a write-up,DEA/CBJLW.PCM
+2025-26 Trade Deadline,CBJ,RW,86,Kirill Marchenko,needs a write-up,DEA/CBJRW.PCM
+2025-26 Trade Deadline,CBJ,LD,8,Zach Werenski,needs a write-up,DEA/CBJLD.PCM
+2025-26 Trade Deadline,CBJ,RD,9,Ivan Provorov,needs a write-up,DEA/CBJRD.PCM
+2025-26 Trade Deadline,CBJ,G,90,Elvis Merzlikins,needs a write-up,DEA/CBJG.PCM
+2025-26 Trade Deadline,DAL,C,53,Wyatt Johnston,needs a write-up,DEA/DALC.PCM
+2025-26 Trade Deadline,DAL,LW,21,Jason Robertson,needs a write-up,DEA/DALLW.PCM
+2025-26 Trade Deadline,DAL,RW,22,Mavrik Bourque,needs a write-up,DEA/DALRW.PCM
+2025-26 Trade Deadline,DAL,LD,4,Miro Heiskanen,needs a write-up,DEA/DALLD.PCM
+2025-26 Trade Deadline,DAL,RD,23,Esa Lindell,needs a write-up,DEA/DALRD.PCM
+2025-26 Trade Deadline,DAL,G,29,Jake Oettinger,needs a write-up,DEA/DALG.PCM
+2025-26 Trade Deadline,DET,C,93,Alex DeBrincat,needs a write-up,DEA/DETC.PCM
+2025-26 Trade Deadline,DET,LW,23,Lucas Raymond,needs a write-up,DEA/DETLW.PCM
+2025-26 Trade Deadline,DET,RW,88,Patrick Kane,needs a write-up,DEA/DETRW.PCM
+2025-26 Trade Deadline,DET,LD,77,Simon Edvinsson,needs a write-up,DEA/DETLD.PCM
+2025-26 Trade Deadline,DET,RD,53,Moritz Seider,needs a write-up,DEA/DETRD.PCM
+2025-26 Trade Deadline,DET,G,36,John Gibson,needs a write-up,DEA/DETG.PCM
+2025-26 Trade Deadline,EDM,C,97,Connor McDavid,needs a write-up,DEA/EDMC.PCM
+2025-26 Trade Deadline,EDM,LW,18,Zach Hyman,needs a write-up,DEA/EDMLW.PCM
+2025-26 Trade Deadline,EDM,RW,29,Leon Draisaitl,needs a write-up,DEA/EDMRW.PCM
+2025-26 Trade Deadline,EDM,LD,2,Evan Bouchard,needs a write-up,DEA/EDMLD.PCM
+2025-26 Trade Deadline,EDM,RD,5,Connor Murphy,needs a write-up,DEA/EDMRD.PCM
+2025-26 Trade Deadline,EDM,G,39,Connor Ingram,needs a write-up,DEA/EDMG.PCM
+2025-26 Trade Deadline,FLA,C,15,Anton Lundell,needs a write-up,DEA/FLAC.PCM
+2025-26 Trade Deadline,FLA,LW,13,Sam Reinhart,needs a write-up,DEA/FLALW.PCM
+2025-26 Trade Deadline,FLA,RW,23,Carter Verhaeghe,needs a write-up,DEA/FLARW.PCM
+2025-26 Trade Deadline,FLA,LD,42,Gustav Forsling,needs a write-up,DEA/FLALD.PCM
+2025-26 Trade Deadline,FLA,RD,5,Aaron Ekblad,needs a write-up,DEA/FLARD.PCM
+2025-26 Trade Deadline,FLA,G,40,Daniil Tarasov,needs a write-up,DEA/FLAG.PCM
+2025-26 Trade Deadline,LAK,C,14,Alex Laferriere,needs a write-up,DEA/LAKC.PCM
+2025-26 Trade Deadline,LAK,LW,10,Artemi Panarin,needs a write-up,DEA/LAKLW.PCM
+2025-26 Trade Deadline,LAK,RW,55,Quinton Byfield,needs a write-up,DEA/LAKRW.PCM
+2025-26 Trade Deadline,LAK,LD,44,Mikey Anderson,needs a write-up,DEA/LAKLD.PCM
+2025-26 Trade Deadline,LAK,RD,8,Drew Doughty,needs a write-up,DEA/LAKRD.PCM
+2025-26 Trade Deadline,LAK,G,35,Darcy Kuemper,needs a write-up,DEA/LAKG.PCM
+2025-26 Trade Deadline,MIN,C,14,Joel Eriksson Ek,needs a write-up,DEA/MINC.PCM
+2025-26 Trade Deadline,MIN,LW,97,Kirill Kaprizov,needs a write-up,DEA/MINLW.PCM
+2025-26 Trade Deadline,MIN,RW,12,Matt Boldy,needs a write-up,DEA/MINRW.PCM
+2025-26 Trade Deadline,MIN,LD,43,Quinn Hughes,needs a write-up,DEA/MINLD.PCM
+2025-26 Trade Deadline,MIN,RD,7,Brock Faber,needs a write-up,DEA/MINRD.PCM
+2025-26 Trade Deadline,MIN,G,30,Jesper Wallstedt,needs a write-up,DEA/MING.PCM
+2025-26 Trade Deadline,MTL,C,14,Nick Suzuki,needs a write-up,DEA/MTLC.PCM
+2025-26 Trade Deadline,MTL,LW,20,Juraj Slafkovsky,needs a write-up,DEA/MTLLW.PCM
+2025-26 Trade Deadline,MTL,RW,71,Jake Evans,needs a write-up,DEA/MTLRW.PCM
+2025-26 Trade Deadline,MTL,LD,8,Mike Matheson,needs a write-up,DEA/MTLLD.PCM
+2025-26 Trade Deadline,MTL,RD,21,Kaiden Guhle,needs a write-up,DEA/MTLRD.PCM
+2025-26 Trade Deadline,MTL,G,75,Jakub Dobes,needs a write-up,DEA/MTLG.PCM
+2025-26 Trade Deadline,NYI,C,13,Mathew Barzal,needs a write-up,DEA/NYIC.PCM
+2025-26 Trade Deadline,NYI,LW,14,Bo Horvat,needs a write-up,DEA/NYILW.PCM
+2025-26 Trade Deadline,NYI,RW,92,Simon Holmstrom,needs a write-up,DEA/NYIRW.PCM
+2025-26 Trade Deadline,NYI,LD,48,Matthew Schaefer,needs a write-up,DEA/NYILD.PCM
+2025-26 Trade Deadline,NYI,RD,3,Adam Pelech,needs a write-up,DEA/NYIRD.PCM
+2025-26 Trade Deadline,NYI,G,30,Ilya Sorokin,needs a write-up,DEA/NYIG.PCM
+2025-26 Trade Deadline,NYR,C,16,Vincent Trocheck,needs a write-up,DEA/NYRC.PCM
+2025-26 Trade Deadline,NYR,LW,93,Mika Zibanejad,needs a write-up,DEA/NYRLW.PCM
+2025-26 Trade Deadline,NYR,RW,94,Gabe Perreault,needs a write-up,DEA/NYRRW.PCM
+2025-26 Trade Deadline,NYR,LD,44,Vladislav Gavrikov,needs a write-up,DEA/NYRLD.PCM
+2025-26 Trade Deadline,NYR,RD,23,Adam Fox,needs a write-up,DEA/NYRRD.PCM
+2025-26 Trade Deadline,NYR,G,32,Jonathan Quick,needs a write-up,DEA/NYRG.PCM
+2025-26 Trade Deadline,NSH,C,90,Ryan O'Reilly,needs a write-up,DEA/NSHC.PCM
+2025-26 Trade Deadline,NSH,LW,9,Filip Forsberg,needs a write-up,DEA/NSHLW.PCM
+2025-26 Trade Deadline,NSH,RW,91,Steven Stamkos,needs a write-up,DEA/NSHRW.PCM
+2025-26 Trade Deadline,NSH,LD,59,Roman Josi,needs a write-up,DEA/NSHLD.PCM
+2025-26 Trade Deadline,NSH,RD,76,Brady Skjei,needs a write-up,DEA/NSHRD.PCM
+2025-26 Trade Deadline,NSH,G,74,Juuse Saros,needs a write-up,DEA/NSHG.PCM
+2025-26 Trade Deadline,NJD,C,86,Jack Hughes,needs a write-up,DEA/NJDC.PCM
+2025-26 Trade Deadline,NJD,LW,13,Nico Hischier,needs a write-up,DEA/NJDLW.PCM
+2025-26 Trade Deadline,NJD,RW,16,Connor Brown,needs a write-up,DEA/NJDRW.PCM
+2025-26 Trade Deadline,NJD,LD,43,Luke Hughes,needs a write-up,DEA/NJDLD.PCM
+2025-26 Trade Deadline,NJD,RD,7,Dougie Hamilton,needs a write-up,DEA/NJDRD.PCM
+2025-26 Trade Deadline,NJD,G,25,Jacob Markstrom,needs a write-up,DEA/NJDG.PCM
+2025-26 Trade Deadline,OTT,C,18,Tim Stutzle,needs a write-up,DEA/OTTC.PCM
+2025-26 Trade Deadline,OTT,LW,12,Shane Pinto,needs a write-up,DEA/OTTLW.PCM
+2025-26 Trade Deadline,OTT,RW,71,Ridly Greig,needs a write-up,DEA/OTTRW.PCM
+2025-26 Trade Deadline,OTT,LD,72,Thomas Chabot,needs a write-up,DEA/OTTLD.PCM
+2025-26 Trade Deadline,OTT,RD,2,Artem Zub,needs a write-up,DEA/OTTRD.PCM
+2025-26 Trade Deadline,OTT,G,35,Linus Ullmark,needs a write-up,DEA/OTTG.PCM
+2025-26 Trade Deadline,PHI,C,22,Christian Dvorak,needs a write-up,DEA/PHIC.PCM
+2025-26 Trade Deadline,PHI,LW,11,Travis Konecny,needs a write-up,DEA/PHILW.PCM
+2025-26 Trade Deadline,PHI,RW,46,Trevor Zegras,needs a write-up,DEA/PHIRW.PCM
+2025-26 Trade Deadline,PHI,LD,8,Cam York,needs a write-up,DEA/PHILD.PCM
+2025-26 Trade Deadline,PHI,RD,6,Travis Sanheim,needs a write-up,DEA/PHIRD.PCM
+2025-26 Trade Deadline,PHI,G,80,Dan Vladar,needs a write-up,DEA/PHIG.PCM
+2025-26 Trade Deadline,PIT,C,17,Bryan Rust,needs a write-up,DEA/PITC.PCM
+2025-26 Trade Deadline,PIT,LW,59,Egor Chinakhov,needs a write-up,DEA/PITLW.PCM
+2025-26 Trade Deadline,PIT,RW,67,Rickard Rakell,needs a write-up,DEA/PITRW.PCM
+2025-26 Trade Deadline,PIT,LD,65,Erik Karlsson,needs a write-up,DEA/PITLD.PCM
+2025-26 Trade Deadline,PIT,RD,58,Kris Letang,needs a write-up,DEA/PITRD.PCM
+2025-26 Trade Deadline,PIT,G,74,Stuart Skinner,needs a write-up,DEA/PITG.PCM
+2025-26 Trade Deadline,SJS,C,71,Macklin Celebrini,needs a write-up,DEA/SJSC.PCM
+2025-26 Trade Deadline,SJS,LW,2,Will Smith,needs a write-up,DEA/SJSLW.PCM
+2025-26 Trade Deadline,SJS,RW,21,Alexander Wennberg,needs a write-up,DEA/SJSRW.PCM
+2025-26 Trade Deadline,SJS,LD,9,Dmitry Orlov,needs a write-up,DEA/SJSLD.PCM
+2025-26 Trade Deadline,SJS,RD,38,Mario Ferraro,needs a write-up,DEA/SJSRD.PCM
+2025-26 Trade Deadline,SJS,G,30,Yaroslav Askarov,needs a write-up,DEA/SJSG.PCM
+2025-26 Trade Deadline,SEA,C,9,Chandler Stephenson,needs a write-up,DEA/SEAC.PCM
+2025-26 Trade Deadline,SEA,LW,7,Jordan Eberle,needs a write-up,DEA/SEALW.PCM
+2025-26 Trade Deadline,SEA,RW,10,Matty Beniers,needs a write-up,DEA/SEARW.PCM
+2025-26 Trade Deadline,SEA,LD,55,Ryan Lindgren,needs a write-up,DEA/SEALD.PCM
+2025-26 Trade Deadline,SEA,RD,62,Brandon Montour,needs a write-up,DEA/SEARD.PCM
+2025-26 Trade Deadline,SEA,G,35,Joey Daccord,needs a write-up,DEA/SEAG.PCM
+2025-26 Trade Deadline,STL,C,18,Robert Thomas,needs a write-up,DEA/STLC.PCM
+2025-26 Trade Deadline,STL,LW,81,Dylan Holloway,needs a write-up,DEA/STLLW.PCM
+2025-26 Trade Deadline,STL,RW,21,Jimmy Snuggerud,needs a write-up,DEA/STLRW.PCM
+2025-26 Trade Deadline,STL,LD,6,Philip Broberg,needs a write-up,DEA/STLLD.PCM
+2025-26 Trade Deadline,STL,RD,23,Logan Mailloux,needs a write-up,DEA/STLRD.PCM
+2025-26 Trade Deadline,STL,G,30,Joel Hofer,needs a write-up,DEA/STLG.PCM
+2025-26 Trade Deadline,TBL,C,59,Jake Guentzel,needs a write-up,DEA/TBLC.PCM
+2025-26 Trade Deadline,TBL,LW,38,Brandon Hagel,needs a write-up,DEA/TBLLW.PCM
+2025-26 Trade Deadline,TBL,RW,86,Nikita Kucherov,needs a write-up,DEA/TBLRW.PCM
+2025-26 Trade Deadline,TBL,LD,90,J.J. Moser,needs a write-up,DEA/TBLLD.PCM
+2025-26 Trade Deadline,TBL,RD,43,Darren Raddysh,needs a write-up,DEA/TBLRD.PCM
+2025-26 Trade Deadline,TBL,G,88,Andrei Vasilevskiy,needs a write-up,DEA/TBLG.PCM
+2025-26 Trade Deadline,TOR,C,91,John Tavares,needs a write-up,DEA/TORC.PCM
+2025-26 Trade Deadline,TOR,LW,23,Matthew Knies,needs a write-up,DEA/TORLW.PCM
+2025-26 Trade Deadline,TOR,RW,88,William Nylander,needs a write-up,DEA/TORRW.PCM
+2025-26 Trade Deadline,TOR,LD,95,Oliver Ekman-Larsson,needs a write-up,DEA/TORLD.PCM
+2025-26 Trade Deadline,TOR,RD,22,Jake McCabe,needs a write-up,DEA/TORRD.PCM
+2025-26 Trade Deadline,TOR,G,60,Joseph Woll,needs a write-up,DEA/TORG.PCM
+2025-26 Trade Deadline,UTA,C,8,Nick Schmaltz,needs a write-up,DEA/UTAC.PCM
+2025-26 Trade Deadline,UTA,LW,9,Clayton Keller,needs a write-up,DEA/UTALW.PCM
+2025-26 Trade Deadline,UTA,RW,11,Dylan Guenther,needs a write-up,DEA/UTARW.PCM
+2025-26 Trade Deadline,UTA,LD,88,Nate Schmidt,needs a write-up,DEA/UTALD.PCM
+2025-26 Trade Deadline,UTA,RD,50,Sean Durzi,needs a write-up,DEA/UTARD.PCM
+2025-26 Trade Deadline,UTA,G,70,Karel Vejmelka,needs a write-up,DEA/UTAG.PCM
+2025-26 Trade Deadline,VAN,C,53,Teddy Blueger,needs a write-up,DEA/VANC.PCM
+2025-26 Trade Deadline,VAN,LW,6,Brock Boeser,needs a write-up,DEA/VANLW.PCM
+2025-26 Trade Deadline,VAN,RW,40,Elias Pettersson,needs a write-up,DEA/VANRW.PCM
+2025-26 Trade Deadline,VAN,LD,29,Marcus Pettersson,needs a write-up,DEA/VANLD.PCM
+2025-26 Trade Deadline,VAN,RD,17,Filip Hronek,needs a write-up,DEA/VANRD.PCM
+2025-26 Trade Deadline,VAN,G,32,Kevin Lankinen,needs a write-up,DEA/VANG.PCM
+2025-26 Trade Deadline,VGK,C,9,Jack Eichel,needs a write-up,DEA/VGKC.PCM
+2025-26 Trade Deadline,VGK,LW,93,Mitch Marner,needs a write-up,DEA/VGKLW.PCM
+2025-26 Trade Deadline,VGK,RW,61,Mark Stone,needs a write-up,DEA/VGKRW.PCM
+2025-26 Trade Deadline,VGK,LD,27,Shea Theodore,needs a write-up,DEA/VGKLD.PCM
+2025-26 Trade Deadline,VGK,RD,3,Brayden McNabb,needs a write-up,DEA/VGKRD.PCM
+2025-26 Trade Deadline,VGK,G,33,Adin Hill,needs a write-up,DEA/VGKG.PCM
+2025-26 Trade Deadline,WSH,C,17,Dylan Strome,needs a write-up,DEA/WSHC.PCM
+2025-26 Trade Deadline,WSH,LW,21,Aliaksei Protas,needs a write-up,DEA/WSHLW.PCM
+2025-26 Trade Deadline,WSH,RW,43,Tom Wilson,needs a write-up,DEA/WSHRW.PCM
+2025-26 Trade Deadline,WSH,LD,6,Jakob Chychrun,needs a write-up,DEA/WSHLD.PCM
+2025-26 Trade Deadline,WSH,RD,38,Rasmus Sandin,needs a write-up,DEA/WSHRD.PCM
+2025-26 Trade Deadline,WSH,G,48,Logan Thompson,needs a write-up,DEA/WSHG.PCM
+2025-26 Trade Deadline,WPG,C,55,Mark Scheifele,needs a write-up,DEA/WPGC.PCM
+2025-26 Trade Deadline,WPG,LW,81,Kyle Connor,needs a write-up,DEA/WPGLW.PCM
+2025-26 Trade Deadline,WPG,RW,13,Gabriel Vilardi,needs a write-up,DEA/WPGRW.PCM
+2025-26 Trade Deadline,WPG,LD,44,Josh Morrissey,needs a write-up,DEA/WPGLD.PCM
+2025-26 Trade Deadline,WPG,RD,2,Dylan DeMelo,needs a write-up,DEA/WPGRD.PCM
+2025-26 Trade Deadline,WPG,G,37,Connor Hellebuyck,needs a write-up,DEA/WPGG.PCM
+Current,ANA,C,64,Mikael Granlund,needs a write-up,CUR/ANAC.PCM
+Current,ANA,LW,61,Cutter Gauthier,needs a write-up,CUR/ANALW.PCM
+Current,ANA,RW,45,Beckett Sennecke,needs a write-up,CUR/ANARW.PCM
+Current,ANA,LD,2,Jackson LaCombe,needs a write-up,CUR/ANALD.PCM
+Current,ANA,RD,67,Tristan Luneau,needs a write-up,CUR/ANARD.PCM
+Current,ANA,G,31,Laurent Brossoit,needs a write-up,CUR/ANAG.PCM
+Current,BOS,C,18,Pavel Zacha,needs a write-up,CUR/BOSC.PCM
+Current,BOS,LW,10,JJ Peterka,needs a write-up,CUR/BOSLW.PCM
+Current,BOS,RW,28,Elias Lindholm,needs a write-up,CUR/BOSRW.PCM
+Current,BOS,LD,27,Hampus Lindholm,needs a write-up,CUR/BOSLD.PCM
+Current,BOS,RD,73,Charlie McAvoy,needs a write-up,CUR/BOSRD.PCM
+Current,BOS,G,1,Jeremy Swayman,needs a write-up,CUR/BOSG.PCM
+Current,BUF,C,72,Tage Thompson,needs a write-up,CUR/BUFC.PCM
+Current,BUF,LW,6,Zach Benson,needs a write-up,CUR/BUFLW.PCM
+Current,BUF,RW,22,Jack Quinn,needs a write-up,CUR/BUFRW.PCM
+Current,BUF,LD,26,Rasmus Dahlin,needs a write-up,CUR/BUFLD.PCM
+Current,BUF,RD,25,Owen Power,needs a write-up,CUR/BUFRD.PCM
+Current,BUF,G,1,Ukko-Pekka Luukkonen,needs a write-up,CUR/BUFG.PCM
+Current,CGY,C,17,Yegor Sharangovich,needs a write-up,CUR/CGYC.PCM
+Current,CGY,LW,27,Matt Coronato,needs a write-up,CUR/CGYLW.PCM
+Current,CGY,RW,11,Mikael Backlund,needs a write-up,CUR/CGYRW.PCM
+Current,CGY,LD,55,Jake Middleton,needs a write-up,CUR/CGYLD.PCM
+Current,CGY,RD,28,Zach Whitecloud,needs a write-up,CUR/CGYRD.PCM
+Current,CGY,G,1,Devin Cooley,needs a write-up,CUR/CGYG.PCM
+Current,CAR,C,20,Sebastian Aho,needs a write-up,CUR/CARC.PCM
+Current,CAR,LW,53,Jackson Blake,needs a write-up,CUR/CARLW.PCM
+Current,CAR,RW,22,Logan Stankoven,needs a write-up,CUR/CARRW.PCM
+Current,CAR,LD,74,Jaccob Slavin,needs a write-up,CUR/CARLD.PCM
+Current,CAR,RD,8,Juuso Valimaki,needs a write-up,CUR/CARRD.PCM
+Current,CAR,G,32,Brandon Bussi,needs a write-up,CUR/CARG.PCM
+Current,CHI,C,91,Frank Nazar,needs a write-up,CUR/CHIC.PCM
+Current,CHI,LW,88,Patrick Kane,needs a write-up,CUR/CHILW.PCM
+Current,CHI,RW,80,Roman Kantserov,needs a write-up,CUR/CHIRW.PCM
+Current,CHI,LD,72,Alex Vlasic,needs a write-up,CUR/CHILD.PCM
+Current,CHI,RD,28,Ian Cole,needs a write-up,CUR/CHIRD.PCM
+Current,CHI,G,30,Spencer Knight,needs a write-up,CUR/CHIG.PCM
+Current,COL,C,11,Brock Nelson,needs a write-up,CUR/COLC.PCM
+Current,COL,LW,62,Artturi Lehkonen,needs a write-up,CUR/COLLW.PCM
+Current,COL,RW,91,Nazem Kadri,needs a write-up,CUR/COLRW.PCM
+Current,COL,LD,7,Devon Toews,needs a write-up,CUR/COLLD.PCM
+Current,COL,RD,8,Cale Makar,needs a write-up,CUR/COLRD.PCM
+Current,COL,G,39,Mackenzie Blackwood,needs a write-up,CUR/COLG.PCM
+Current,CBJ,C,19,Adam Fantilli,needs a write-up,CUR/CBJC.PCM
+Current,CBJ,LW,3,Charlie Coyle,needs a write-up,CUR/CBJLW.PCM
+Current,CBJ,RW,91,Kent Johnson,needs a write-up,CUR/CBJRW.PCM
+Current,CBJ,LD,8,Zach Werenski,needs a write-up,CUR/CBJLD.PCM
+Current,CBJ,RD,9,Ivan Provorov,needs a write-up,CUR/CBJRD.PCM
+Current,CBJ,G,33,Cam Talbot,needs a write-up,CUR/CBJG.PCM
+Current,DAL,C,53,Wyatt Johnston,needs a write-up,CUR/DALC.PCM
+Current,DAL,LW,21,Jason Robertson,needs a write-up,CUR/DALLW.PCM
+Current,DAL,RW,96,Mikko Rantanen,needs a write-up,CUR/DALRW.PCM
+Current,DAL,LD,4,Miro Heiskanen,needs a write-up,CUR/DALLD.PCM
+Current,DAL,RD,55,Thomas Harley,needs a write-up,CUR/DALRD.PCM
+Current,DAL,G,29,Jake Oettinger,needs a write-up,CUR/DALG.PCM
+Current,DET,C,18,Andrew Copp,needs a write-up,CUR/DETC.PCM
+Current,DET,LW,23,Lucas Raymond,needs a write-up,CUR/DETLW.PCM
+Current,DET,RW,93,Alex DeBrincat,needs a write-up,CUR/DETRW.PCM
+Current,DET,LD,53,Moritz Seider,needs a write-up,CUR/DETLD.PCM
+Current,DET,RD,72,Justin Faulk,needs a write-up,CUR/DETRD.PCM
+Current,DET,G,36,John Gibson,needs a write-up,CUR/DETG.PCM
+Current,EDM,C,29,Leon Draisaitl,needs a write-up,CUR/EDMC.PCM
+Current,EDM,LW,97,Connor McDavid,needs a write-up,CUR/EDMLW.PCM
+Current,EDM,RW,93,Ryan Nugent-Hopkins,needs a write-up,CUR/EDMRW.PCM
+Current,EDM,LD,6,Ryan Shea,needs a write-up,CUR/EDMLD.PCM
+Current,EDM,RD,2,Evan Bouchard,needs a write-up,CUR/EDMRD.PCM
+Current,EDM,G,35,Tristan Jarry,needs a write-up,CUR/EDMG.PCM
+Current,FLA,C,13,Sam Reinhart,needs a write-up,CUR/FLAC.PCM
+Current,FLA,LW,16,Aleksander Barkov,needs a write-up,CUR/FLALW.PCM
+Current,FLA,RW,23,Carter Verhaeghe,needs a write-up,CUR/FLARW.PCM
+Current,FLA,LD,42,Gustav Forsling,needs a write-up,CUR/FLALD.PCM
+Current,FLA,RD,3,Seth Jones,needs a write-up,CUR/FLARD.PCM
+Current,FLA,G,25,Jacob Markstrom,needs a write-up,CUR/FLAG.PCM
+Current,LAK,C,14,Alex Laferriere,needs a write-up,CUR/LAKC.PCM
+Current,LAK,LW,55,Quinton Byfield,needs a write-up,CUR/LAKLW.PCM
+Current,LAK,RW,9,Adrian Kempe,needs a write-up,CUR/LAKRW.PCM
+Current,LAK,LD,44,Mikey Anderson,needs a write-up,CUR/LAKLD.PCM
+Current,LAK,RD,8,Drew Doughty,needs a write-up,CUR/LAKRD.PCM
+Current,LAK,G,35,Darcy Kuemper,needs a write-up,CUR/LAKG.PCM
+Current,MIN,C,14,Joel Eriksson Ek,needs a write-up,CUR/MINC.PCM
+Current,MIN,LW,97,Kirill Kaprizov,needs a write-up,CUR/MINLW.PCM
+Current,MIN,RW,12,Matt Boldy,needs a write-up,CUR/MINRW.PCM
+Current,MIN,LD,25,Jonas Brodin,needs a write-up,CUR/MINLD.PCM
+Current,MIN,RD,7,Brock Faber,needs a write-up,CUR/MINRD.PCM
+Current,MIN,G,30,Jesper Wallstedt,needs a write-up,CUR/MING.PCM
+Current,MTL,C,14,Nick Suzuki,needs a write-up,CUR/MTLC.PCM
+Current,MTL,LW,20,Juraj Slafkovsky,needs a write-up,CUR/MTLLW.PCM
+Current,MTL,RW,89,Dylan Larkin,needs a write-up,CUR/MTLRW.PCM
+Current,MTL,LD,48,Lane Hutson,needs a write-up,CUR/MTLLD.PCM
+Current,MTL,RD,53,Noah Dobson,needs a write-up,CUR/MTLRD.PCM
+Current,MTL,G,32,Jacob Fowler,needs a write-up,CUR/MTLG.PCM
+Current,NYI,C,14,Bo Horvat,needs a write-up,CUR/NYIC.PCM
+Current,NYI,LW,13,Mathew Barzal,needs a write-up,CUR/NYILW.PCM
+Current,NYI,RW,92,Simon Holmstrom,needs a write-up,CUR/NYIRW.PCM
+Current,NYI,LD,48,Matthew Schaefer,needs a write-up,CUR/NYILD.PCM
+Current,NYI,RD,8,Logan Stanley,needs a write-up,CUR/NYIRD.PCM
+Current,NYI,G,30,Ilya Sorokin,needs a write-up,CUR/NYIG.PCM
+Current,NYR,C,10,J.T. Miller,needs a write-up,CUR/NYRC.PCM
+Current,NYR,LW,13,Alexis Lafreniere,needs a write-up,CUR/NYRLW.PCM
+Current,NYR,RW,93,Mika Zibanejad,needs a write-up,CUR/NYRRW.PCM
+Current,NYR,LD,23,Adam Fox,needs a write-up,CUR/NYRLD.PCM
+Current,NYR,RD,5,Sean Durzi,needs a write-up,CUR/NYRRD.PCM
+Current,NYR,G,33,Dylan Garand,needs a write-up,CUR/NYRG.PCM
+Current,NSH,C,90,Ryan O'Reilly,needs a write-up,CUR/NSHC.PCM
+Current,NSH,LW,9,Filip Forsberg,needs a write-up,CUR/NSHLW.PCM
+Current,NSH,RW,91,Steven Stamkos,needs a write-up,CUR/NSHRW.PCM
+Current,NSH,LD,59,Roman Josi,needs a write-up,CUR/NSHLD.PCM
+Current,NSH,RD,76,Brady Skjei,needs a write-up,CUR/NSHRD.PCM
+Current,NSH,G,74,Juuse Saros,needs a write-up,CUR/NSHG.PCM
+Current,NJD,C,86,Jack Hughes,needs a write-up,CUR/NJDC.PCM
+Current,NJD,LW,16,Connor Brown,needs a write-up,CUR/NJDLW.PCM
+Current,NJD,RW,28,Timo Meier,needs a write-up,CUR/NJDRW.PCM
+Current,NJD,LD,43,Luke Hughes,needs a write-up,CUR/NJDLD.PCM
+Current,NJD,RD,22,Brett Pesce,needs a write-up,CUR/NJDRD.PCM
+Current,NJD,G,37,Connor Hellebuyck,needs a write-up,CUR/NJDG.PCM
+Current,OTT,C,12,Shane Pinto,needs a write-up,CUR/OTTC.PCM
+Current,OTT,LW,18,Tim Stutzle,needs a write-up,CUR/OTTLW.PCM
+Current,OTT,RW,24,Dylan Cozens,needs a write-up,CUR/OTTRW.PCM
+Current,OTT,LD,85,Jake Sanderson,needs a write-up,CUR/OTTLD.PCM
+Current,OTT,RD,72,Thomas Chabot,needs a write-up,CUR/OTTRD.PCM
+Current,OTT,G,35,Linus Ullmark,needs a write-up,CUR/OTTG.PCM
+Current,PHI,C,22,Christian Dvorak,needs a write-up,CUR/PHIC.PCM
+Current,PHI,LW,71,Tyson Foerster,needs a write-up,CUR/PHILW.PCM
+Current,PHI,RW,11,Travis Konecny,needs a write-up,CUR/PHIRW.PCM
+Current,PHI,LD,6,Travis Sanheim,needs a write-up,CUR/PHILD.PCM
+Current,PHI,RD,55,Rasmus Ristolainen,needs a write-up,CUR/PHIRD.PCM
+Current,PHI,G,80,Dan Vladar,needs a write-up,CUR/PHIG.PCM
+Current,PIT,C,71,Evgeni Malkin,needs a write-up,CUR/PITC.PCM
+Current,PIT,LW,67,Rickard Rakell,needs a write-up,CUR/PITLW.PCM
+Current,PIT,RW,87,Sidney Crosby,needs a write-up,CUR/PITRW.PCM
+Current,PIT,LD,65,Erik Karlsson,needs a write-up,CUR/PITLD.PCM
+Current,PIT,RD,58,Kris Letang,needs a write-up,CUR/PITRD.PCM
+Current,PIT,G,37,Arturs Silovs,needs a write-up,CUR/PITG.PCM
+Current,SJS,C,71,Macklin Celebrini,needs a write-up,CUR/SJSC.PCM
+Current,SJS,LW,41,Ivar Stenberg,needs a write-up,CUR/SJSLW.PCM
+Current,SJS,RW,21,Alexander Wennberg,needs a write-up,CUR/SJSRW.PCM
+Current,SJS,LD,25,Darnell Nurse,needs a write-up,CUR/SJSLD.PCM
+Current,SJS,RD,48,Eric Pohlkamp,needs a write-up,CUR/SJSRD.PCM
+Current,SJS,G,30,Yaroslav Askarov,needs a write-up,CUR/SJSG.PCM
+Current,SEA,C,10,Matty Beniers,needs a write-up,CUR/SEAC.PCM
+Current,SEA,LW,9,Chandler Stephenson,needs a write-up,CUR/SEALW.PCM
+Current,SEA,RW,89,Frederick Gaudreau,needs a write-up,CUR/SEARW.PCM
+Current,SEA,LD,41,Ryker Evans,needs a write-up,CUR/SEALD.PCM
+Current,SEA,RD,62,Brandon Montour,needs a write-up,CUR/SEARD.PCM
+Current,SEA,G,35,Joey Daccord,needs a write-up,CUR/SEAG.PCM
+Current,STL,C,18,Robert Thomas,needs a write-up,CUR/STLC.PCM
+Current,STL,LW,81,Dylan Holloway,needs a write-up,CUR/STLLW.PCM
+Current,STL,RW,21,Jimmy Snuggerud,needs a write-up,CUR/STLRW.PCM
+Current,STL,LD,6,Philip Broberg,needs a write-up,CUR/STLLD.PCM
+Current,STL,RD,55,Colton Parayko,needs a write-up,CUR/STLRD.PCM
+Current,STL,G,30,Joel Hofer,needs a write-up,CUR/STLG.PCM
+Current,TBL,C,59,Jake Guentzel,needs a write-up,CUR/TBLC.PCM
+Current,TBL,LW,38,Brandon Hagel,needs a write-up,CUR/TBLLW.PCM
+Current,TBL,RW,86,Nikita Kucherov,needs a write-up,CUR/TBLRW.PCM
+Current,TBL,LD,74,John Carlson,needs a write-up,CUR/TBLLD.PCM
+Current,TBL,RD,81,Erik Cernak,needs a write-up,CUR/TBLRD.PCM
+Current,TBL,G,35,Dennis Hildeby,needs a write-up,CUR/TBLG.PCM
+Current,TOR,C,34,Auston Matthews,needs a write-up,CUR/TORC.PCM
+Current,TOR,LW,88,William Nylander,needs a write-up,CUR/TORLW.PCM
+Current,TOR,RW,53,Easton Cowan,needs a write-up,CUR/TORRW.PCM
+Current,TOR,LD,22,Jake McCabe,needs a write-up,CUR/TORLD.PCM
+Current,TOR,RD,43,Darren Raddysh,needs a write-up,CUR/TORRD.PCM
+Current,TOR,G,41,Anthony Stolarz,needs a write-up,CUR/TORG.PCM
+Current,UTA,C,16,Vincent Trocheck,needs a write-up,CUR/UTAC.PCM
+Current,UTA,LW,92,Logan Cooley,needs a write-up,CUR/UTALW.PCM
+Current,UTA,RW,9,Clayton Keller,needs a write-up,CUR/UTARW.PCM
+Current,UTA,LD,98,Mikhail Sergachev,needs a write-up,CUR/UTALD.PCM
+Current,UTA,RD,52,MacKenzie Weegar,needs a write-up,CUR/UTARD.PCM
+Current,UTA,G,70,Karel Vejmelka,needs a write-up,CUR/UTAG.PCM
+Current,VAN,C,23,Marco Rossi,needs a write-up,CUR/VANC.PCM
+Current,VAN,LW,74,Jake DeBrusk,needs a write-up,CUR/VANLW.PCM
+Current,VAN,RW,6,Brock Boeser,needs a write-up,CUR/VANRW.PCM
+Current,VAN,LD,8,Zeev Buium,needs a write-up,CUR/VANLD.PCM
+Current,VAN,RD,17,Filip Hronek,needs a write-up,CUR/VANRD.PCM
+Current,VAN,G,31,Leevi Merilainen,needs a write-up,CUR/VANG.PCM
+Current,VGK,C,9,Jack Eichel,needs a write-up,CUR/VGKC.PCM
+Current,VGK,LW,93,Mitch Marner,needs a write-up,CUR/VGKLW.PCM
+Current,VGK,RW,71,William Karlsson,needs a write-up,CUR/VGKRW.PCM
+Current,VGK,LD,27,Shea Theodore,needs a write-up,CUR/VGKLD.PCM
+Current,VGK,RD,3,Brayden McNabb,needs a write-up,CUR/VGKRD.PCM
+Current,VGK,G,79,Carter Hart,needs a write-up,CUR/VGKG.PCM
+Current,WSH,C,89,Alex Tuch,needs a write-up,CUR/WSHC.PCM
+Current,WSH,LW,21,Aliaksei Protas,needs a write-up,CUR/WSHLW.PCM
+Current,WSH,RW,43,Tom Wilson,needs a write-up,CUR/WSHRW.PCM
+Current,WSH,LD,6,Jakob Chychrun,needs a write-up,CUR/WSHLD.PCM
+Current,WSH,RD,3,Matt Roy,needs a write-up,CUR/WSHRD.PCM
+Current,WSH,G,48,Logan Thompson,needs a write-up,CUR/WSHG.PCM
+Current,WPG,C,55,Mark Scheifele,needs a write-up,CUR/WPGC.PCM
+Current,WPG,LW,81,Kyle Connor,needs a write-up,CUR/WPGLW.PCM
+Current,WPG,RW,13,Gabriel Vilardi,needs a write-up,CUR/WPGRW.PCM
+Current,WPG,LD,44,Josh Morrissey,needs a write-up,CUR/WPGLD.PCM
+Current,WPG,RD,54,Dylan Samberg,needs a write-up,CUR/WPGRD.PCM
+Current,WPG,G,74,Stuart Skinner,needs a write-up,CUR/WPGG.PCM
+2026 Olympics,CAN,D,6,Travis Sanheim,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN6.PCM
+2026 Olympics,CAN,D,7,Devon Toews,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN7.PCM
+2026 Olympics,CAN,D,8,Cale Makar,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN8.PCM
+2026 Olympics,CAN,F,9,Sam Bennett,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN9.PCM
+2026 Olympics,CAN,F,10,Nick Suzuki,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN10.PCM
+2026 Olympics,CAN,F,13,Sam Reinhart,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN13.PCM
+2026 Olympics,CAN,F,14,Bo Horvat,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN14.PCM
+2026 Olympics,CAN,F,17,Macklin Celebrini,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN17.PCM
+2026 Olympics,CAN,D,20,Thomas Harley,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN20.PCM
+2026 Olympics,CAN,F,24,Seth Jarvis,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN24.PCM
+2026 Olympics,CAN,D,27,Shea Theodore,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN27.PCM
+2026 Olympics,CAN,F,29,Nathan MacKinnon,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN29.PCM
+2026 Olympics,CAN,G,35,Darcy Kuemper,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN35.PCM
+2026 Olympics,CAN,F,38,Brandon Hagel,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN38.PCM
+2026 Olympics,CAN,F,43,Tom Wilson,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN43.PCM
+2026 Olympics,CAN,D,44,Josh Morrissey,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN44.PCM
+2026 Olympics,CAN,G,48,Logan Thompson,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN48.PCM
+2026 Olympics,CAN,G,50,Jordan Binnington,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN50.PCM
+2026 Olympics,CAN,D,55,Colton Parayko,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN55.PCM
+2026 Olympics,CAN,F,61,Mark Stone,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN61.PCM
+2026 Olympics,CAN,F,63,Brad Marchand,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN63.PCM
+2026 Olympics,CAN,F,87,Sidney Crosby,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN87.PCM
+2026 Olympics,CAN,D,89,Drew Doughty,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN89.PCM
+2026 Olympics,CAN,F,93,Mitch Marner,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN93.PCM
+2026 Olympics,CAN,F,97,Connor McDavid,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN97.PCM
+2026 Olympics,CAN,COACH,,Jon Cooper,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CAN.PCM
+2026 Olympics,USA,G,1,Jeremy Swayman,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA1.PCM
+2026 Olympics,USA,D,2,Jackson LaCombe,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA2.PCM
+2026 Olympics,USA,F,7,Brady Tkachuk,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA7.PCM
+2026 Olympics,USA,D,8,Zach Werenski,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA8.PCM
+2026 Olympics,USA,F,9,Jack Eichel,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA9.PCM
+2026 Olympics,USA,F,10,J. T. Miller,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA10.PCM
+2026 Olympics,USA,F,12,Matt Boldy,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA12.PCM
+2026 Olympics,USA,D,14,Brock Faber,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA14.PCM
+2026 Olympics,USA,D,15,Noah Hanifin,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA15.PCM
+2026 Olympics,USA,F,16,Vincent Trocheck,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA16.PCM
+2026 Olympics,USA,F,19,Matthew Tkachuk,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA19.PCM
+2026 Olympics,USA,F,21,Dylan Larkin,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA21.PCM
+2026 Olympics,USA,D,25,Charlie McAvoy,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA25.PCM
+2026 Olympics,USA,F,29,Brock Nelson,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA29.PCM
+2026 Olympics,USA,G,30,Jake Oettinger,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA30.PCM
+2026 Olympics,USA,F,34,Auston Matthews,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA34.PCM
+2026 Olympics,USA,G,37,Connor Hellebuyck,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA37.PCM
+2026 Olympics,USA,D,43,Quinn Hughes,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA43.PCM
+2026 Olympics,USA,F,59,Jake Guentzel,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA59.PCM
+2026 Olympics,USA,F,72,Tage Thompson,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA72.PCM
+2026 Olympics,USA,D,74,Jaccob Slavin,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA74.PCM
+2026 Olympics,USA,F,81,Kyle Connor,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA81.PCM
+2026 Olympics,USA,D,85,Jake Sanderson,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA85.PCM
+2026 Olympics,USA,F,86,Jack Hughes,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA86.PCM
+2026 Olympics,USA,F,91,Clayton Keller,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA91.PCM
+2026 Olympics,USA,COACH,,Mike Sullivan,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/USA.PCM
+2026 Olympics,SWE,D,3,Oliver Ekman-Larsson,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE3.PCM
+2026 Olympics,SWE,D,4,Rasmus Andersson,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE4.PCM
+2026 Olympics,SWE,D,6,Philip Broberg,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE6.PCM
+2026 Olympics,SWE,F,9,Filip Forsberg,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE9.PCM
+2026 Olympics,SWE,F,10,Alexander Wennberg,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE10.PCM
+2026 Olympics,SWE,F,14,Joel Eriksson Ek,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE14.PCM
+2026 Olympics,SWE,F,19,Adrian Kempe,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE19.PCM
+2026 Olympics,SWE,F,23,Lucas Raymond,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE23.PCM
+2026 Olympics,SWE,G,25,Jacob Markström,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE25.PCM
+2026 Olympics,SWE,D,26,Rasmus Dahlin,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE26.PCM
+2026 Olympics,SWE,D,27,Hampus Lindholm,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE27.PCM
+2026 Olympics,SWE,F,28,Elias Lindholm,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE28.PCM
+2026 Olympics,SWE,F,29,Pontus Holmberg,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE29.PCM
+2026 Olympics,SWE,G,30,Jesper Wallstedt,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE30.PCM
+2026 Olympics,SWE,G,32,Filip Gustavsson,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE32.PCM
+2026 Olympics,SWE,F,40,Elias Pettersson,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE40.PCM
+2026 Olympics,SWE,D,42,Gustav Forsling,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE42.PCM
+2026 Olympics,SWE,F,63,Jesper Bratt,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE63.PCM
+2026 Olympics,SWE,D,65,Erik Karlsson,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE65.PCM
+2026 Olympics,SWE,F,67,Rickard Rakell,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE67.PCM
+2026 Olympics,SWE,D,77,Victor Hedman,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE77.PCM
+2026 Olympics,SWE,F,88,William Nylander,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE88.PCM
+2026 Olympics,SWE,F,90,Marcus Johansson,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE90.PCM
+2026 Olympics,SWE,F,92,Gabriel Landeskog,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE92.PCM
+2026 Olympics,SWE,F,93,Mika Zibanejad,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE93.PCM
+2026 Olympics,SWE,COACH,,Sam Hallam,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SWE.PCM
+2026 Olympics,FIN,D,3,Olli Määttä,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN3.PCM
+2026 Olympics,FIN,D,4,Mikko Lehtonen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN4.PCM
+2026 Olympics,FIN,D,10,Henri Jokiharju,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN10.PCM
+2026 Olympics,FIN,F,15,Anton Lundell,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN15.PCM
+2026 Olympics,FIN,F,20,Sebastian Aho,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN20.PCM
+2026 Olympics,FIN,D,23,Esa Lindell,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN23.PCM
+2026 Olympics,FIN,F,24,Roope Hintz,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN24.PCM
+2026 Olympics,FIN,F,27,Eetu Luostarinen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN27.PCM
+2026 Olympics,FIN,F,28,Eeli Tolvanen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN28.PCM
+2026 Olympics,FIN,G,32,Kevin Lankinen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN32.PCM
+2026 Olympics,FIN,D,33,Nikolas Matinpalo,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN33.PCM
+2026 Olympics,FIN,F,40,Joel Armia,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN40.PCM
+2026 Olympics,FIN,D,41,Miro Heiskanen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN41.PCM
+2026 Olympics,FIN,D,55,Rasmus Ristolainen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN55.PCM
+2026 Olympics,FIN,F,56,Erik Haula,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN56.PCM
+2026 Olympics,FIN,F,62,Artturi Lehkonen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN62.PCM
+2026 Olympics,FIN,F,64,Mikael Granlund,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN64.PCM
+2026 Olympics,FIN,G,70,Joonas Korpisalo,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN70.PCM
+2026 Olympics,FIN,G,74,Juuse Saros,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN74.PCM
+2026 Olympics,FIN,D,77,Niko Mikkola,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN77.PCM
+2026 Olympics,FIN,F,84,Kaapo Kakko,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN84.PCM
+2026 Olympics,FIN,F,86,Teuvo Teräväinen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN86.PCM
+2026 Olympics,FIN,F,91,Oliver Kapanen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN91.PCM
+2026 Olympics,FIN,F,94,Joel Kiviranta,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN94.PCM
+2026 Olympics,FIN,F,96,Mikko Rantanen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN96.PCM
+2026 Olympics,FIN,COACH,,Antti Pennanen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FIN.PCM
+2026 Olympics,CZE,G,1,Lukáš Dostál,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE1.PCM
+2026 Olympics,CZE,D,3,Radko Gudas,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE3.PCM
+2026 Olympics,CZE,D,6,Michal Kempný,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE6.PCM
+2026 Olympics,CZE,D,7,David Špaček,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE7.PCM
+2026 Olympics,CZE,F,10,Roman Červenka,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE10.PCM
+2026 Olympics,CZE,F,12,Radek Faksa,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE12.PCM
+2026 Olympics,CZE,F,14,Filip Chlapík,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE14.PCM
+2026 Olympics,CZE,D,17,Filip Hronek,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE17.PCM
+2026 Olympics,CZE,F,18,Ondřej Palát,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE18.PCM
+2026 Olympics,CZE,F,19,Jakub Flek,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE19.PCM
+2026 Olympics,CZE,F,23,Lukáš Sedlák,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE23.PCM
+2026 Olympics,CZE,D,26,Jiří Ticháček,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE26.PCM
+2026 Olympics,CZE,D,44,Jan Rutta,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE44.PCM
+2026 Olympics,CZE,F,48,Tomáš Hertl,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE48.PCM
+2026 Olympics,CZE,G,50,Karel Vejmelka,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE50.PCM
+2026 Olympics,CZE,D,51,Radim Šimek,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE51.PCM
+2026 Olympics,CZE,F,64,David Kämpf,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE64.PCM
+2026 Olympics,CZE,G,80,Daniel Vladař,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE80.PCM
+2026 Olympics,CZE,F,73,Ondřej Kaše,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE73.PCM
+2026 Olympics,CZE,F,81,Dominik Kubalík,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE81.PCM
+2026 Olympics,CZE,D,84,Tomáš Kundrátek,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE84.PCM
+2026 Olympics,CZE,F,88,David Pastrňák,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE88.PCM
+2026 Olympics,CZE,F,93,Matěj Stránský,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE93.PCM
+2026 Olympics,CZE,F,96,David Tomášek,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE96.PCM
+2026 Olympics,CZE,F,98,Martin Nečas,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE98.PCM
+2026 Olympics,CZE,COACH,,Radim Rulík,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/CZE.PCM
+2026 Olympics,SUI,F,8,Simon Knak,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI8.PCM
+2026 Olympics,SUI,F,9,Damien Riat,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI9.PCM
+2026 Olympics,SUI,F,13,Nico Hischier,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI13.PCM
+2026 Olympics,SUI,D,14,Dean Kukan,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI14.PCM
+2026 Olympics,SUI,F,17,Ken Jäger,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI17.PCM
+2026 Olympics,SUI,G,20,Reto Berra,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI20.PCM
+2026 Olympics,SUI,F,21,Kevin Fiala,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI21.PCM
+2026 Olympics,SUI,F,22,Nino Niederreiter,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI22.PCM
+2026 Olympics,SUI,F,23,Philipp Kurashev,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI23.PCM
+2026 Olympics,SUI,F,28,Timo Meier,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI28.PCM
+2026 Olympics,SUI,G,40,Akira Schmid,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI40.PCM
+2026 Olympics,SUI,D,43,Andrea Glauser,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI43.PCM
+2026 Olympics,SUI,F,44,Pius Suter,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI44.PCM
+2026 Olympics,SUI,D,45,Michael Fora,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI45.PCM
+2026 Olympics,SUI,D,54,Christian Marti,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI54.PCM
+2026 Olympics,SUI,D,56,Tim Berni,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI56.PCM
+2026 Olympics,SUI,F,62,Denis Malgin,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI62.PCM
+2026 Olympics,SUI,G,63,Leonardo Genoni,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI63.PCM
+2026 Olympics,SUI,D,71,Jonas Siegenthaler,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI71.PCM
+2026 Olympics,SUI,F,73,Sandro Schmid,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI73.PCM
+2026 Olympics,SUI,F,79,Calvin Thürkauf,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI79.PCM
+2026 Olympics,SUI,F,85,Sven Andrighetto,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI85.PCM
+2026 Olympics,SUI,D,86,J.J. Moser,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI86.PCM
+2026 Olympics,SUI,F,88,Christoph Bertschy,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI88.PCM
+2026 Olympics,SUI,D,90,Roman Josi,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI90.PCM
+2026 Olympics,SUI,COACH,,Patrick Fischer,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SUI.PCM
+2026 Olympics,GER,D,6,Kai Wissmann,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER6.PCM
+2026 Olympics,GER,F,8,Tobias Rieder,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER8.PCM
+2026 Olympics,GER,D,9,Leon Gawanke,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER9.PCM
+2026 Olympics,GER,D,11,Korbinian Geibel,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER11.PCM
+2026 Olympics,GER,F,18,Tim Stützle,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER18.PCM
+2026 Olympics,GER,F,19,Wojciech Stachowiak,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER19.PCM
+2026 Olympics,GER,F,29,Leon Draisaitl,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER29.PCM
+2026 Olympics,GER,G,30,Philipp Grubauer,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER30.PCM
+2026 Olympics,GER,G,35,Mathias Niederberger,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER35.PCM
+2026 Olympics,GER,G,37,Maximilian Franzreb,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER37.PCM
+2026 Olympics,GER,D,38,Fabio Wagner,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER38.PCM
+2026 Olympics,GER,F,40,Alexander Ehl,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER40.PCM
+2026 Olympics,GER,D,41,Jonas Müller,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER41.PCM
+2026 Olympics,GER,F,44,Josh Samanski,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER44.PCM
+2026 Olympics,GER,D,49,Lukas Kälble,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER49.PCM
+2026 Olympics,GER,D,53,Moritz Seider,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER53.PCM
+2026 Olympics,GER,F,62,Parker Tuomie,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER62.PCM
+2026 Olympics,GER,F,65,Marc Michaelis,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER65.PCM
+2026 Olympics,GER,F,72,Dominik Kahun,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER72.PCM
+2026 Olympics,GER,F,73,Lukas Reichel,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER73.PCM
+2026 Olympics,GER,F,74,Justin Schütz,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER74.PCM
+2026 Olympics,GER,F,77,JJ Peterka,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER77.PCM
+2026 Olympics,GER,F,78,Nico Sturm,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER78.PCM
+2026 Olympics,GER,D,91,Moritz Müller,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER91.PCM
+2026 Olympics,GER,F,95,Frederik Tiffels,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER95.PCM
+2026 Olympics,GER,COACH,,Harold Kreis,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/GER.PCM
+2026 Olympics,SVK,F,6,Lukáš Cingel,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK6.PCM
+2026 Olympics,SVK,F,8,Oliver Okuliar,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK8.PCM
+2026 Olympics,SVK,F,11,Miloš Kelemen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK11.PCM
+2026 Olympics,SVK,D,14,Peter Čerešňák,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK14.PCM
+2026 Olympics,SVK,F,15,Dalibor Dvorský,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK15.PCM
+2026 Olympics,SVK,D,17,Šimon Nemec,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK17.PCM
+2026 Olympics,SVK,F,20,Juraj Slafkovský,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK20.PCM
+2026 Olympics,SVK,F,21,Adam Ružička,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK21.PCM
+2026 Olympics,SVK,F,23,Adam Liška,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK23.PCM
+2026 Olympics,SVK,D,28,Martin Gernát,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK28.PCM
+2026 Olympics,SVK,D,29,Michal Ivan,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK29.PCM
+2026 Olympics,SVK,G,30,Adam Gajan,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK30.PCM
+2026 Olympics,SVK,G,31,Samuel Hlavaj,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK31.PCM
+2026 Olympics,SVK,G,33,Stanislav Škorvánek,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK33.PCM
+2026 Olympics,SVK,F,34,Peter Cehlárik,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK34.PCM
+2026 Olympics,SVK,D,42,Martin Fehérváry,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK42.PCM
+2026 Olympics,SVK,F,49,Samuel Takáč,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK49.PCM
+2026 Olympics,SVK,D,52,Martin Marinčin,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK52.PCM
+2026 Olympics,SVK,D,64,Patrik Koch,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK64.PCM
+2026 Olympics,SVK,F,76,Martin Pospíšil,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK76.PCM
+2026 Olympics,SVK,F,79,Libor Hudáček,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK79.PCM
+2026 Olympics,SVK,D,81,Erik Černák,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK81.PCM
+2026 Olympics,SVK,F,84,Pavol Regenda,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK84.PCM
+2026 Olympics,SVK,F,90,Tomáš Tatar,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK90.PCM
+2026 Olympics,SVK,F,91,Matúš Sukeľ,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK91.PCM
+2026 Olympics,SVK,COACH,,Vladimír Országh,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/SVK.PCM
+2026 Olympics,LAT,D,3,Alberts Šmits,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT3.PCM
+2026 Olympics,LAT,F,9,Renārs Krastenbergs,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT9.PCM
+2026 Olympics,LAT,F,11,Dans Ločmelis,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT11.PCM
+2026 Olympics,LAT,F,13,Rihards Bukarts,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT13.PCM
+2026 Olympics,LAT,F,16,Kaspars Daugaviņš,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT16.PCM
+2026 Olympics,LAT,F,17,Mārtiņš Dzierkals,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT17.PCM
+2026 Olympics,LAT,F,21,Rūdolfs Balcers,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT21.PCM
+2026 Olympics,LAT,F,22,Sandis Vilmanis,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT22.PCM
+2026 Olympics,LAT,F,23,Teodors Bļugers,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT23.PCM
+2026 Olympics,LAT,D,26,Uvis Balinskis,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT26.PCM
+2026 Olympics,LAT,D,27,Oskars Cibuļskis,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT27.PCM
+2026 Olympics,LAT,F,28,Zemgus Girgensons,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT28.PCM
+2026 Olympics,LAT,D,29,Ralfs Freibergs,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT29.PCM
+2026 Olympics,LAT,G,30,Elvis Merzļikins,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT30.PCM
+2026 Olympics,LAT,G,31,Artūrs Šilovs,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT31.PCM
+2026 Olympics,LAT,F,34,Eduards Tralmaks,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT34.PCM
+2026 Olympics,LAT,F,43,Anrī Ravinskis,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT43.PCM
+2026 Olympics,LAT,G,50,Kristers Gudļevskis,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT50.PCM
+2026 Olympics,LAT,D,55,Roberts Mamčics,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT55.PCM
+2026 Olympics,LAT,F,71,Roberts Bukarts,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT71.PCM
+2026 Olympics,LAT,D,72,Jānis Jaks,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT72.PCM
+2026 Olympics,LAT,D,77,Kristaps Zīle,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT77.PCM
+2026 Olympics,LAT,D,94,Kristiāns Rubīns,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT94.PCM
+2026 Olympics,LAT,F,95,Oskars Batņa,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT95.PCM
+2026 Olympics,LAT,F,97,Haralds Egle,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT97.PCM
+2026 Olympics,LAT,COACH,,Harijs Vītoliņš,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/LAT.PCM
+2026 Olympics,DEN,D,3,Malte Setkov,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN3.PCM
+2026 Olympics,DEN,F,9,Frederik Storm,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN9.PCM
+2026 Olympics,DEN,F,11,Alexander True,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN11.PCM
+2026 Olympics,DEN,F,12,Oscar Mølgaard,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN12.PCM
+2026 Olympics,DEN,D,15,Matias Lassen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN15.PCM
+2026 Olympics,DEN,F,17,Nicklas Jensen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN17.PCM
+2026 Olympics,DEN,F,20,Lars Eller,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN20.PCM
+2026 Olympics,DEN,D,22,Markus Lauridsen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN22.PCM
+2026 Olympics,DEN,F,24,Nikolaj Ehlers,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN24.PCM
+2026 Olympics,DEN,D,25,Oliver Lauridsen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN25.PCM
+2026 Olympics,DEN,F,27,Oliver Bjorkstrand,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN27.PCM
+2026 Olympics,DEN,F,29,Mikkel Aagaard,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN29.PCM
+2026 Olympics,DEN,G,30,Mads Søgaard,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN30.PCM
+2026 Olympics,DEN,G,31,Frederik Andersen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN31.PCM
+2026 Olympics,DEN,F,38,Morten Poulsen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN38.PCM
+2026 Olympics,DEN,D,40,Anders Koch,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN40.PCM
+2026 Olympics,DEN,D,41,Jesper Jensen Aabo,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN41.PCM
+2026 Olympics,DEN,D,42,Phillip Bruggisser,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN42.PCM
+2026 Olympics,DEN,D,48,Nicholas B. Jensen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN48.PCM
+2026 Olympics,DEN,F,50,Mathias Bau,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN50.PCM
+2026 Olympics,DEN,F,63,Patrick Russell,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN63.PCM
+2026 Olympics,DEN,F,65,Christian Wejse,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN65.PCM
+2026 Olympics,DEN,G,80,Frederik Dichow,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN80.PCM
+2026 Olympics,DEN,F,86,Joachim Blichfeld,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN86.PCM
+2026 Olympics,DEN,F,95,Nick Olesen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN95.PCM
+2026 Olympics,DEN,COACH,,Mikael Gath,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/DEN.PCM
+2026 Olympics,ITA,D,6,Jason Seed,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA6.PCM
+2026 Olympics,ITA,F,7,Alessandro Segafredo,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA7.PCM
+2026 Olympics,ITA,F,9,Daniel Mantenuto,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA9.PCM
+2026 Olympics,ITA,F,10,Dustin Gazley,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA10.PCM
+2026 Olympics,ITA,F,11,Marco Zanetti,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA11.PCM
+2026 Olympics,ITA,F,13,Matt Bradley,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA13.PCM
+2026 Olympics,ITA,F,18,Nick Saracino,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA18.PCM
+2026 Olympics,ITA,F,19,Alex Petan,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA19.PCM
+2026 Olympics,ITA,G,20,Damian Clara,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA20.PCM
+2026 Olympics,ITA,D,21,Daniel Glira,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA21.PCM
+2026 Olympics,ITA,F,22,Diego Kostner,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA22.PCM
+2026 Olympics,ITA,F,23,Giovanni Morini,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA23.PCM
+2026 Olympics,ITA,D,27,Thomas Larkin,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA27.PCM
+2026 Olympics,ITA,F,34,Tommy Purdeller,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA34.PCM
+2026 Olympics,ITA,G,35,Davide Fadani,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA35.PCM
+2026 Olympics,ITA,F,36,Cristiano DiGiacinto,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA36.PCM
+2026 Olympics,ITA,D,37,Phil Pietroniro,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA37.PCM
+2026 Olympics,ITA,D,53,Alex Trivellato,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA53.PCM
+2026 Olympics,ITA,D,55,Luca Zanatta,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA55.PCM
+2026 Olympics,ITA,G,59,Gianluca Vallini,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA59.PCM
+2026 Olympics,ITA,F,67,Mats Frycklund,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA67.PCM
+2026 Olympics,ITA,D,77,Gregory di Tomaso,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA77.PCM
+2026 Olympics,ITA,F,88,Tommaso de Luca,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA88.PCM
+2026 Olympics,ITA,D,90,Dylan di Perna,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA90.PCM
+2026 Olympics,ITA,F,93,Luca Frigo,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA93.PCM
+2026 Olympics,ITA,COACH,,Jukka Jalonen,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/ITA.PCM
+2026 Olympics,FRA,F,3,Charles Bertrand,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA3.PCM
+2026 Olympics,FRA,D,5,Enzo Guebey,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA5.PCM
+2026 Olympics,FRA,D,7,Pierre Crinon,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA7.PCM
+2026 Olympics,FRA,D,8,Hugo Gallet,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA8.PCM
+2026 Olympics,FRA,F,14,Stéphane Da Costa,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA14.PCM
+2026 Olympics,FRA,D,18,Yohann Auvitu,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA18.PCM
+2026 Olympics,FRA,D,19,Enzo Cantagallo,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA19.PCM
+2026 Olympics,FRA,F,24,Justin Addamo,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA24.PCM
+2026 Olympics,FRA,F,25,Nicolas Ritz,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA25.PCM
+2026 Olympics,FRA,D,27,Jules Boscq,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA27.PCM
+2026 Olympics,FRA,F,29,Louis Boudon,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA29.PCM
+2026 Olympics,FRA,G,30,Antoine Keller,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA30.PCM
+2026 Olympics,FRA,G,33,Julian Junca,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA33.PCM
+2026 Olympics,FRA,G,36,Martin Neckar,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA36.PCM
+2026 Olympics,FRA,F,41,Pierre-Édouard Bellemare,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA41.PCM
+2026 Olympics,FRA,D,62,Florian Chakiachvili,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA62.PCM
+2026 Olympics,FRA,F,72,Jordann Perret,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA72.PCM
+2026 Olympics,FRA,D,74,Thomas Thiry,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA74.PCM
+2026 Olympics,FRA,F,77,Sacha Treille,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA77.PCM
+2026 Olympics,FRA,F,78,Dylan Fabre,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA78.PCM
+2026 Olympics,FRA,F,81,Anthony Rech,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA81.PCM
+2026 Olympics,FRA,F,85,Alexandre Texier,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA85.PCM
+2026 Olympics,FRA,F,90,Aurélien Dair,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA90.PCM
+2026 Olympics,FRA,F,91,Floran Douay,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA91.PCM
+2026 Olympics,FRA,F,95,Kévin Bozon,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA95.PCM
+2026 Olympics,FRA,COACH,,Yorick Treille,needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players),OLY/FRA.PCM

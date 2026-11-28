@@ -1,0 +1,76 @@
+sets,team,clip,say,used in,why
+modern sets,ANA,ANA.RNK,Honda Center in Anaheim,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,ANA,ANA.AWA,the Anaheim Ducks,"the away team, mid sentence",95 PC's clips may say 'Mighty Ducks' (the name until 2006); the team is now the Anaheim Ducks
+modern sets,ANA,ANA.HOM,the Anaheim Ducks,"the home team, ends the sentence (falling)",95 PC's clips may say 'Mighty Ducks' (the name until 2006); the team is now the Anaheim Ducks
+modern sets,BOS,BOS.RNK,TD Garden in Boston,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,BUF,BUF.RNK,KeyBank Center in Buffalo,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,CAR,CAR.RNK,Lenovo Center in Raleigh,where the game is: 'take you now to ___ highlights',new team
+modern sets,CAR,CAR.AWA,the Carolina Hurricanes,"the away team, mid sentence",new team
+modern sets,CAR,CAR.HOM,the Carolina Hurricanes,"the home team, ends the sentence (falling)",new team
+modern sets,CBJ,CBJ.RNK,Nationwide Arena in Columbus,where the game is: 'take you now to ___ highlights',new team
+modern sets,CBJ,CBJ.AWA,the Columbus Blue Jackets,"the away team, mid sentence",new team
+modern sets,CBJ,CBJ.HOM,the Columbus Blue Jackets,"the home team, ends the sentence (falling)",new team
+modern sets,CGY,CGY.RNK,Scotiabank Saddledome in Calgary,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,CHI,CHI.RNK,United Center in Chicago,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,COL,COL.RNK,Ball Arena in Denver,where the game is: 'take you now to ___ highlights',new team
+modern sets,COL,COL.AWA,the Colorado Avalanche,"the away team, mid sentence",new team
+modern sets,COL,COL.HOM,the Colorado Avalanche,"the home team, ends the sentence (falling)",new team
+modern sets,DAL,DAL.RNK,American Airlines Center in Dallas,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,DET,DET.RNK,Little Caesars Arena in Detroit,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,EDM,EDM.RNK,Rogers Place in Edmonton,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,FLA,FLA.RNK,Amerant Bank Arena in Sunrise,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,LAK,LAK.RNK,Crypto.com Arena in Los Angeles,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,MIN,MIN.RNK,Grand Casino Arena in Saint Paul,where the game is: 'take you now to ___ highlights',new team
+modern sets,MIN,MIN.AWA,the Minnesota Wild,"the away team, mid sentence",new team
+modern sets,MIN,MIN.HOM,the Minnesota Wild,"the home team, ends the sentence (falling)",new team
+modern sets,MTL,MTL.RNK,Centre Bell in Montreal,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,NJD,NJD.RNK,Prudential Center in Newark,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,NSH,NSH.RNK,Bridgestone Arena in Nashville,where the game is: 'take you now to ___ highlights',new team
+modern sets,NSH,NSH.AWA,the Nashville Predators,"the away team, mid sentence",new team
+modern sets,NSH,NSH.HOM,the Nashville Predators,"the home team, ends the sentence (falling)",new team
+modern sets,NYI,NYI.RNK,UBS Arena in Elmont,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,NYR,NYR.RNK,Madison Square Garden in New York,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,OTT,OTT.RNK,Canadian Tire Centre in Ottawa,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,PHI,PHI.RNK,Xfinity Mobile Arena in Philadelphia,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,PIT,PIT.RNK,PPG Paints Arena in Pittsburgh,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,SEA,SEA.RNK,Climate Pledge Arena in Seattle,where the game is: 'take you now to ___ highlights',new team
+modern sets,SEA,SEA.AWA,the Seattle Kraken,"the away team, mid sentence",new team
+modern sets,SEA,SEA.HOM,the Seattle Kraken,"the home team, ends the sentence (falling)",new team
+modern sets,SJS,SJS.RNK,SAP Center at San Jose,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,STL,STL.RNK,Enterprise Center in St. Louis,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,TBL,TBL.RNK,Benchmark International Arena in Tampa,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,TOR,TOR.RNK,Scotiabank Arena in Toronto,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,UTA,UTA.RNK,Delta Center in Salt Lake City,where the game is: 'take you now to ___ highlights',new team
+modern sets,UTA,UTA.AWA,the Utah Mammoth,"the away team, mid sentence",new team
+modern sets,UTA,UTA.HOM,the Utah Mammoth,"the home team, ends the sentence (falling)",new team
+modern sets,VAN,VAN.RNK,Rogers Arena in Vancouver,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,VGK,VGK.RNK,T-Mobile Arena in Vegas,where the game is: 'take you now to ___ highlights',new team
+modern sets,VGK,VGK.AWA,the Vegas Golden Knights,"the away team, mid sentence",new team
+modern sets,VGK,VGK.HOM,the Vegas Golden Knights,"the home team, ends the sentence (falling)",new team
+modern sets,WPG,WPG.RNK,Canada Life Centre in Winnipeg,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+modern sets,WSH,WSH.RNK,Capital One Arena in Washington,where the game is: 'take you now to ___ highlights',the arena changed since 1994 (the old clip names the old rink: check by ear)
+2026 Olympics,-,OLY.RNK,Milano Santagiulia Ice Hockey Arena in Milan,where the game is,neutral site: one clip for every game
+2026 Olympics,CAN,CAN.AWA,Team Canada,"the away team, mid sentence",new team
+2026 Olympics,CAN,CAN.HOM,Team Canada,"the home team, ends the sentence",new team
+2026 Olympics,CZE,CZE.AWA,Team Czechia,"the away team, mid sentence",new team
+2026 Olympics,CZE,CZE.HOM,Team Czechia,"the home team, ends the sentence",new team
+2026 Olympics,DEN,DEN.AWA,Team Denmark,"the away team, mid sentence",new team
+2026 Olympics,DEN,DEN.HOM,Team Denmark,"the home team, ends the sentence",new team
+2026 Olympics,FIN,FIN.AWA,Team Finland,"the away team, mid sentence",new team
+2026 Olympics,FIN,FIN.HOM,Team Finland,"the home team, ends the sentence",new team
+2026 Olympics,FRA,FRA.AWA,Team France,"the away team, mid sentence",new team
+2026 Olympics,FRA,FRA.HOM,Team France,"the home team, ends the sentence",new team
+2026 Olympics,GER,GER.AWA,Team Germany,"the away team, mid sentence",new team
+2026 Olympics,GER,GER.HOM,Team Germany,"the home team, ends the sentence",new team
+2026 Olympics,ITA,ITA.AWA,Team Italy,"the away team, mid sentence",new team
+2026 Olympics,ITA,ITA.HOM,Team Italy,"the home team, ends the sentence",new team
+2026 Olympics,LAT,LAT.AWA,Team Latvia,"the away team, mid sentence",new team
+2026 Olympics,LAT,LAT.HOM,Team Latvia,"the home team, ends the sentence",new team
+2026 Olympics,SUI,SUI.AWA,Team Switzerland,"the away team, mid sentence",new team
+2026 Olympics,SUI,SUI.HOM,Team Switzerland,"the home team, ends the sentence",new team
+2026 Olympics,SVK,SVK.AWA,Team Slovakia,"the away team, mid sentence",new team
+2026 Olympics,SVK,SVK.HOM,Team Slovakia,"the home team, ends the sentence",new team
+2026 Olympics,SWE,SWE.AWA,Team Sweden,"the away team, mid sentence",new team
+2026 Olympics,SWE,SWE.HOM,Team Sweden,"the home team, ends the sentence",new team
+2026 Olympics,USA,USA.AWA,the United States,"the away team, mid sentence",new team
+2026 Olympics,USA,USA.HOM,the United States,"the home team, ends the sentence",new team
