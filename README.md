@@ -54,6 +54,8 @@ Note that this suite of tools have only been tested on a windows machine. Some o
 
 `TIL-To-BMP` - WIP Converts NHL95 PC TIL/MAP format to .BMP (centre ice logos)
 
+`Voice-Clips` - The voice clips the NHL 94 Genesis C port's mods need (95 PC rink announcer, Ron Barr's 95 PC highlights and Sega CD scouting report) for the 1993-94, 2025-26 and Olympic rosters: lists of the words to record, the clip formats, a reference-WAV exporter for your own game files and a prompt for a sound-alike voice generator
+
 `VIV-To-WAV` - Converts NHL95 PC `.VIV` files to `.WAV` (menu & rink announcer sound)
 
 ## Release Notes
