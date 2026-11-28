@@ -28,8 +28,7 @@ No game files are in this folder. Frame images are drawn from the games for refe
 | `snes_to_pc/` | the 393 SNES-exclusive 94 frames converted to Genesis style and to 95 PC zones: code, findings, sample and check sheets, and `out/all/` with all 343 player/goalie/celebration conversions and contact sheets |
 | `pc_to_genesis_backport/` | the 95 PC frames that 94 Genesis does not have, backported to 94G Genesis colours: models, index PNGs, previews, sheets, validation, tile packs |
 | `g95_g96_expansion_test/` | a small test expanding 12 95 Genesis and 12 96 Genesis sprites to 95 PC colour zones |
-| `rendered_uncertain94_pc_zones/` | the 73 94G frames whose 95 PC counterpart is a different pose, in 95 PC zones (they had no PC-mode art) |
-| `ppv_banks/` | PC-zone frames (94G exclusives, 93G fights and blood, SNES exclusives) as 95 PC picture banks with origins |
+| `ppv_banks/` | PC-zone frames (the 129 94G exclusives, 93G fights and blood, SNES exclusives) as 95 PC picture banks with origins |
 | `docs/` | `COVERAGE.md`: every animation x Genesis sprite mode / PC sprite mode, what was fixed and what is left; `coverage/`: the matrix, frame maps, before and after images, and the scripts |
 | `tools/` | Python scripts (`pip install numpy pandas pillow scipy psd-tools`) |
 | `PALETTE95.md` | the sprite palette vs the game palette, the colour mapping between them (home and away), which indices stay the same for every team, and the blood index |
