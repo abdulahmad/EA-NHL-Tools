@@ -1,0 +1,119 @@
+{
+ "OLY/GER91.PCM": {
+  "player": "Moritz Müller",
+  "text": "Moritz had 3 goals and 13 points in 52 games for Kölner Haie in the DEL last season. He was born in Frankfurt, Germany in 1986. He stands 6 foot 2 and shoots left. Use Moritz as a steady stay-at-home defender and keep his shifts simple.",
+  "facts": {
+   "season": "2024-25",
+   "league": "DEL",
+   "team": "Kölner Haie",
+   "gp": 52,
+   "g": 3,
+   "a": 10,
+   "p": 13,
+   "born": "1986-11-19",
+   "birthplace": "Frankfurt am Main",
+   "height_cm": "187-188",
+   "shoots": "L"
+  },
+  "sources": [
+   "https://www.eliteprospects.com/team/128/kolner-haie/stats/2024-2025",
+   "https://en.wikipedia.org/wiki/Moritz_M%C3%BCller",
+   "https://www.eishockey.net/moritz-mueller",
+   "https://www.haie.de/spieler/moritz-mueller/"
+  ]
+ },
+ "OLY/DEN50.PCM": {
+  "player": "Mathias Bau",
+  "text": "Mathias had 33 goals and 70 points in 45 games for Herning Blue Fox in the Metal Ligaen last season. He had 95 points counting the playoffs, a Danish league record. He was born in Glostrup, Denmark in 1993. He stands 6 foot 7 and shoots left. Park Mathias in front of the net: he is a big target and he scores.",
+  "facts": {
+   "season": "2024-25",
+   "league": "Metal Ligaen",
+   "team": "Herning Blue Fox",
+   "gp": 45,
+   "g": 33,
+   "a": 37,
+   "p": 70,
+   "playoffs_p": 25,
+   "total_p": 95,
+   "born": "1993-07-03",
+   "birthplace": "Glostrup",
+   "height_cm": "200-201",
+   "shoots": "L"
+  },
+  "sources": [
+   "https://metalligaen.dk/nyheder/95-point-i-alt-mathias-bau-endte-ogsa-som-topscorer-i-slutspillet/",
+   "https://www.hockeydb.com/ihdb/stats/pdisplay.php?pid=209503",
+   "https://www.eliteprospects.com/player/32609/mathias-bau-hansen",
+   "https://en.wikipedia.org/wiki/Mathias_Bau_Hansen"
+  ]
+ },
+ "OLY/ITA13.PCM": {
+  "player": "Matt Bradley",
+  "text": "Matt had 16 goals and 41 points in 48 games for HC Bolzano in the ICEHL last season. Montreal drafted him in the fifth round in 2015. He was born in Vancouver in 1997. He is six feet tall and shoots right. Matt is a goal-scoring center: put him on your second line and feed him in the slot.",
+  "facts": {
+   "season": "2024-25",
+   "league": "ICEHL",
+   "team": "HC Bolzano",
+   "gp": 48,
+   "g": 16,
+   "a": 25,
+   "p": 41,
+   "draft": "Montreal 2015 round 5 pick 131",
+   "born": "1997-01-22",
+   "birthplace": "Vancouver",
+   "height_in": 72,
+   "shoots": "R"
+  },
+  "sources": [
+   "https://www.hockeydb.com/ihdb/stats/leagues/seasons/teams/0070802025.html",
+   "https://en.wikipedia.org/wiki/Matt_Bradley_(ice_hockey,_born_1997)",
+   "https://puckpedia.com/player/matthew-bradley",
+   "https://milanocortina2026.coni.it/en/italia-team/team/scheda_atleta/2719:Matthew_James__BRADLEY.html"
+  ]
+ },
+ "OLY/ITA67.PCM": {
+  "player": "Mats Frycklund",
+  "text": "Mats had 13 goals and 29 points in 44 games for HC Pustertal in the ICEHL last season. He was born in Västerås, Sweden in 1993. He stands 6 foot 2 and shoots left. Mats had 75 penalty minutes: use him on a checking line and keep him out of the box.",
+  "facts": {
+   "season": "2024-25",
+   "league": "ICEHL",
+   "team": "HC Pustertal",
+   "gp": 44,
+   "g": 13,
+   "a": 16,
+   "p": 29,
+   "pim": 75,
+   "born": "1993-05-04",
+   "birthplace": "Västerås",
+   "height_cm": 189,
+   "shoots": "L",
+   "legal_name": "Mikael Frycklund"
+  },
+  "sources": [
+   "https://www.eliteprospects.com/player/29266/mikael-frycklund",
+   "https://www.quanthockey.com/icehl/en/nationality/italian-icehl-players-2024-25-stats.html",
+   "https://sv.wikipedia.org/wiki/Mikael_Frycklund"
+  ]
+ },
+ "OLY/ITA77.PCM": {
+  "player": "Gregory di Tomaso",
+  "text": "Gregory had 3 points in 5 games for Italy at the 2025 World Championship Division One A. He was born in Toronto in 1996. He stands 6 foot 1 and shoots right. Gregory plays defence: put him on the right side and let him make the first pass out of your zone.",
+  "facts": {
+   "season": "2024-25",
+   "event": "2025 IIHF World Championship Division I Group A",
+   "gp": 5,
+   "g": 1,
+   "a": 2,
+   "p": 3,
+   "born": "1996-03-12",
+   "birthplace": "Toronto",
+   "height_cm": 185,
+   "shoots": "R"
+  },
+  "sources": [
+   "https://www.iihf.com/en/events/2025/wmia/teams/roster/61462/italy",
+   "https://www.eliteprospects.com/player/205489/greg-ditomaso/print",
+   "https://www.hockeydb.com/ihdb/stats/leagues/seasons/teams/0076462025.html"
+  ]
+ }
+}
