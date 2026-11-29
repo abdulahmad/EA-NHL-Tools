@@ -1,0 +1,19 @@
+{
+ "pairs": 397,
+ "note": "PC origin (xoff,yoff) mapped through the silhouette alignment minus real 94G origin (-x0,-y0), non-mirrored pairs with IoU>=0.97",
+ "err_x": {
+  "-2": 2,
+  "-1": 3,
+  "0": 385,
+  "1": 4,
+  "4": 1,
+  "5": 2
+ },
+ "err_y": {
+  "-7": 2,
+  "-5": 1,
+  "-1": 2,
+  "0": 388,
+  "1": 4
+ }
+}
