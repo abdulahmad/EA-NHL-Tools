@@ -3,7 +3,33 @@ import pandas as pd, json, re, os, sys, collections
 CEN='/workspace/preview_v2/platform_unique/v2/frames_matrix.csv'
 REPO='/workspace/wt-exclusive/NHL-exclusive-sprites-PC-colors/'
 d=pd.read_csv(CEN,low_memory=False)
+
 S={s:d[d.set==s].set_index('frame') for s in ['G92','G93','G94','S94','PC']}
+# Overlay SPA membership and labels from the tables themselves (not the nearest-SPF heuristic).
+LAB=json.load(open('/workspace/coverage/spa_labels.json'))
+def _lab(game,f):
+    key='PC' if game=='PC' else game
+    if key=='PC':
+        # PC census frame is 1-based key; labels are 0-based
+        return LAB['PC']['labels'].get(str(f-1))
+    return LAB.get(key,{}).get('labels',{}).get(str(f))
+for game,df in list(S.items()):
+    if game=='G92':
+        continue
+    spa_col=[]; lab_col=[]
+    for f in df.index:
+        L=_lab(game,f)
+        if not L:
+            spa_col.append(df.at[f,'spa'] if 'spa' in df.columns else ''); lab_col.append(df.at[f,'label'] if 'label' in df.columns else ''); continue
+        if L['kind']=='spa':
+            spa_col.append(' '.join(L['spas']))
+        elif L['kind']=='code':
+            spa_col.append('')
+        else:
+            spa_col.append('')
+        lab_col.append(L['label'])
+    df=df.copy(); df['spa']=spa_col; df['label']=lab_col; S[game]=df
+
 pcspa=json.load(open('/workspace/coverage/pc_spa_frames.json')); pcspa.pop('SPAlist',None)
 ex=pd.read_csv(REPO+'exclusive_frames.csv')
 EX94=set(ex[ex.section=='94G only'].frame); EX93=set(ex[ex.section=='93 only'].frame)
@@ -90,7 +116,7 @@ def frames_of(game,spa):
 def build():
     names=list(pcspa)
     for g in ['G94','G93','S94']:
-        for n in sorted(set(S[g].spa.dropna().str.split().explode())):
+        for n in sorted({x for x in S[g].spa.fillna('').str.split().explode() if isinstance(x,str) and x.startswith('SPA')}):
             if n not in names: names.append(n)
     rows=[]; frs=[]
     for n in names:
@@ -105,20 +131,24 @@ def build():
                 rec[f'{g}_{mode}_n']=len(fl)
                 for k in('covered','partial','missing','n/a'): rec[f'{g}_{mode}_{k}']=cnt[k]
         rows.append(rec)
-    # frames no SPA names (code-drawn: pads, arrows, fonts, crowd, logos ...)
-    n='(no SPA: drawn by code)'
-    rec=dict(spa=n,in_pc=True,in_g94=True,in_g93=True,in_s94=True)
-    for g in ['PC','G94','G93','S94']:
-        x=S[g]; m=(x.spa.fillna('')=='')&(~x['empty'])
-        fl=sorted(x.index[m])
-        for mode,fn in (('gen',genmode),('pc',pcmode)):
-            cnt=collections.Counter()
-            for f in fl:
-                st,src=fn(g,f); cnt[st]+=1
-                frs.append(dict(spa=n,engine=g,frame=f if g!='PC' else f-1,mode=mode,status=st,source=src))
-            rec[f'{g}_{mode}_n']=len(fl)
-            for k in('covered','partial','missing','n/a'): rec[f'{g}_{mode}_{k}']=cnt[k]
-    rows.append(rec)
+    # frames no SPA table references: split code-set vs truly unused
+    def _kind(g,f):
+        L=_lab(g,f)
+        return L['kind'] if L else 'unused'
+    for n, want in (('(code-drawn)', 'code'), ('(unused)', 'unused')):
+        rec=dict(spa=n,in_pc=True,in_g94=True,in_g93=True,in_s94=True)
+        for g in ['PC','G94','G93','S94']:
+            x=S[g]
+            fl=[f for f in x.index if (not bool(x.at[f,'empty'])) and _kind(g,f)==want]
+            for mode,fn in (('gen',genmode),('pc',pcmode)):
+                cnt=collections.Counter()
+                for f in fl:
+                    st,src=fn(g,f); cnt[st]+=1
+                    frs.append(dict(spa=n,engine=g,frame=f if g!='PC' else f-1,mode=mode,status=st,source=src,
+                                    label=_lab(g,f)['label'] if _lab(g,f) else ''))
+                rec[f'{g}_{mode}_n']=len(fl)
+                for k in('covered','partial','missing','n/a'): rec[f'{g}_{mode}_{k}']=cnt[k]
+        rows.append(rec)
     return pd.DataFrame(rows),pd.DataFrame(frs)
 if __name__=='__main__':
     tag=sys.argv[1] if len(sys.argv)>1 else 'before'

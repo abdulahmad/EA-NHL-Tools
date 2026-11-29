@@ -12,9 +12,10 @@ G={
 'Referee':'refglide refskate refturnl refturnr refstop reffallback armupglide armupskate armupturnl armupturnr armupstop refpickup refpointgoa refdrop reffowait refrough refcharge refslash refxcheck refhook reftrip refinterfer refhold refabuseoff refbehind refpenshot refelbow refhistick refanthem1 refanthem2',
 'Fights and blood (93G)':'ffall fgrab fheld fhigh fhith fhitl fight finjury flow',
 '94S unused slots':'unused1 unused2 unused3',
-'Drawn by code (pads, fonts, logos...)':'(no : drawn by code)',
+'Drawn by code (pads, fonts, arrows, logos...)':'(code-drawn)',
+'Unused (no SPA, no code write)':'(unused)',
 }
 M={}
 for k,v in G.items():
-    for n in v.split(): M['SPA'+n if not n.startswith('(') else '(no SPA: drawn by code)']=k
+    for n in v.split(): M[n if n.startswith('(') else 'SPA'+n]=k
 def group(spa): return M.get(spa,'??')

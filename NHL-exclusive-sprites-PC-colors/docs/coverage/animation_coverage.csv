@@ -146,4 +146,5 @@ SPApump2,False,False,False,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 SPAunused1,False,False,False,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,10,0,0,0,10,10,0,0,0,94S unused slots
 SPAunused2,False,False,False,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,10,0,0,0,10,10,0,0,0,94S unused slots
 SPAunused3,False,False,False,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,1,1,0,0,0,94S unused slots
-(no SPA: drawn by code),True,True,True,True,20,20,0,0,0,20,20,0,0,0,45,45,0,0,0,45,32,13,0,0,14,14,0,0,0,14,14,0,0,0,120,71,0,0,49,120,71,0,0,49,"Drawn by code (pads, fonts, logos...)"
+(code-drawn),True,True,True,True,0,0,0,0,0,0,0,0,0,0,21,21,0,0,0,21,21,0,0,0,14,14,0,0,0,14,14,0,0,0,120,71,0,0,49,120,71,0,0,49,"Drawn by code (pads, fonts, arrows, logos...)"
+(unused),True,True,True,True,20,20,0,0,0,20,20,0,0,0,24,24,0,0,0,24,11,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"Unused (no SPA, no code write)"

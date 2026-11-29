@@ -14,9 +14,9 @@ Unique frames (50 SNES fonts, rink pieces and bench strips are left out as n/a):
 | Genesis sprite mode | 3,529 | **3,529** | 0 |
 | PC sprite mode | 3,529 | **3,450** | **79** |
 
-The 79 partial frames in PC mode are **not exclusives**: they are 73 94G frames (gready 23, slambot 13, boards 16, goalie high/stick/slam 16, wall 3, bench 2) where 95 PC redrew the animation with a different pose, plus 3 93G and 3 94S frames that point to the same wall frames. They are out of scope: PC mode uses the nearest 95 PC redraw (its frame number and score are in `frame_coverage.csv` and `map_g94_frame_to_pc.csv`, column `pc_mode_source`). No art was made for them.
+The 79 partial frames in PC mode are **not exclusives**: they are 73 94G frames (gready 23, unused 13, boards 16, goalie high/stick/slam 16, wall 3, bench 2) where 95 PC redrew the animation with a different pose, plus 3 93G and 3 94S frames that point to the same wall frames. They are out of scope: PC mode uses the nearest 95 PC redraw (its frame number and score are in `frame_coverage.csv` and `map_g94_frame_to_pc.csv`, column `pc_mode_source`). No art was made for them.
 
-Per animation group (a frame used by two groups counts in both; total 3,775 in Genesis mode, 3,696 of 3,775 in PC mode):
+Per animation group (a frame used by two groups counts in both):
 
 | animation group | frames | Genesis mode covered | native / auto / flagged | PC mode covered | native / auto / flagged |
 |---|---|---|---|---|---|
@@ -33,9 +33,14 @@ Per animation group (a frame used by two groups counts in both; total 3,775 in G
 | Referee | 223 | 223/223 | 8 / 215 / 74 | 223/223 | 223 / 0 / 0 |
 | Fights and blood (93G) | 23 | 23/23 | 23 / 0 / 0 | 23/23 | 0 / 23 / 0 |
 | 94S unused slots | 17 | 17/17 | 6 / 11 / 6 | 17/17 | 6 / 11 / 6 |
-| Drawn by code (pads, fonts, logos...) | 150 | 150/150 | 126 / 24 / 12 | 137/150 | 113 / 24 / 23 |
+| Drawn by code (pads, fonts, arrows, logos...) | 106 | 106/106 | 90 / 16 / 10 | 106/106 | 89 / 17 / 10 |
+| Unused (no SPA, no code write) | 44 | 44/44 | 36 / 8 / 2 | 31/44 | 24 / 7 / 13 |
 
 "native" = the game's own art in that mode. "auto" = made by our models and tools. "flagged" = auto-converted and weaker (goalie, weak look-alike, unusual zones, may be a redraw) or only a different-pose redraw: see `frame_coverage.csv` column `quality`.
+
+
+## Frame labels
+Each frame is labelled by the SPA tables that actually list it (`docs/coverage/tools/parse_spa_labels.py`, read from `frames94.asm`, `frames93.asm`, `frames94s.asm` and 95 PC `frames.asm`). Frames no SPA table lists, but that a direct write in the game's source sets (arrows, pads, stars, gloves, fonts, hats, the cup overlay, nets), are `code:…`. Frames neither a table nor a write uses are `unused`. The old labels followed the nearest preceding SPF symbol, which is why the unused skater frames 714–737 (and the pad-3/pad-4 arrows and stars 838–845) were called `slambot`, and why 381–383 were called `wallleft+1` even though `SPAwallleft` / `SPAwallright` use them (`SPFPen` = 377). `SPAgslamtop` / `SPAgslambot` are the goalie post-goal stick slam, frames 706–713 only (`SPFslamtop` = 708, `SPFslambot` = 712). Boards start at 738.
 
 ## What was added this round
 | gap | fix | where |
@@ -56,5 +61,6 @@ Per animation group (a frame used by two groups counts in both; total 3,775 in G
 
 ## How it was built
 - 95 PC animations: every `SPA*` sequence in `src/data/engine/frames.asm` of NHL95PC (119 sequences, 1,113 distinct frames). 94G, 93G and 94S animations and their frames: the `spa` column of the platform census (`frames_matrix.csv`, D165). 28 SPAs exist only in a Genesis or SNES engine.
+- Frame labels and SPA membership come from the animation tables and from direct `#SPF…` / frame writes in source (not from the nearest preceding SPF symbol).
 - Per frame and mode, the source is resolved in this order. Genesis mode: 94G frame -> 94G native; 95 PC frame -> matched 94G frame, else backport, else same-slot redraw; 93G -> matched 94G, else 93G native; 94S -> matched 94G/93G/95 PC, else Genesis-style conversion. PC mode: 95 PC frame -> native; 94G/93G/94S frame -> matched 95 PC frame, else rendered PC-zone exclusive, else (the 79) the nearest 95 PC redraw, marked partial. "Matched" = census class `match` (silhouette score 0.80, or 0.70 with sequence support, 0.75 or 0.62 for SNES).
 - Files: `animation_coverage.csv`, `frame_coverage.csv` (one row per frame, engine and mode: status, source, quality), `coverage_before.png` (before this round's hotspot and bank work; the frame counts are the same because the 73 non-exclusive frames are not rendered), `coverage_after.png`.

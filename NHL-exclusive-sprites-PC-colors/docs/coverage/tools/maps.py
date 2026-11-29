@@ -44,7 +44,7 @@ pd.DataFrame(rows).to_csv(OUT+'map_g93_frame.csv',index=False)
 sp={}
 for n in M.pcspa: sp.setdefault(n,{})['PC_0based']=M.pcspa[n]
 for g in ['G94','G93','S94']:
-    for n in sorted(set(S[g].spa.dropna().str.split().explode())):
+    for n in sorted({x for x in S[g].spa.fillna('').str.split().explode() if isinstance(x,str) and x.startswith('SPA')}):
         sp.setdefault(n,{})[g+'_1based']=[int(f) for f in M.frames_of(g,n)]
 json.dump(sp,open(OUT+'spa_frame_lists.json','w'),indent=0)
 print({k:len(v) for k,v in sp.items() if k in ('SPAghighl','SPAfight','SPAgbutterfly')})
