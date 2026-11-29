@@ -35,12 +35,12 @@ ex=pd.read_csv(REPO+'exclusive_frames.csv')
 EX94=set(ex[ex.section=='94G only'].frame); EX93=set(ex[ex.section=='93 only'].frame)
 UNC94=set(ex[ex.section=='uncertain'].frame)
 RES94=set(ex[ex.section.str.contains('resolved')].frame)   # 94G frame whose same-slot PC frame is a redraw
-bk=pd.read_csv('/workspace/g94-to-pc-zones/v5/backport/out/manifest.csv'); BK=set(bk.census_key)  # PC census keys (pc+1)
+bk=pd.read_csv(REPO+'pc_to_genesis_backport/manifest.csv'); BK=set(bk.census_key)  # PC census keys (pc+1)
 RESPC=set()
 for r in ex[ex.section.str.contains('resolved')].itertuples():
     m=re.search(r'PC (\d+)',str(r.note))
     if m: RESPC.add(int(m.group(1))+1)
-snm=pd.read_csv('/workspace/snes-to-pc/out/all/manifest.csv'); SN=set(snm.frame)
+snm=pd.read_csv(REPO+'snes_to_pc/out/all/manifest.csv'); SN=set(snm.frame)
 def load_extra():
     p='/workspace/coverage/extra_rendered.json'
     return json.load(open(p)) if os.path.exists(p) else {'g94':[], 'hot':False}

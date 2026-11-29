@@ -1,11 +1,13 @@
-import pandas as pd, sys, json
-sys.path.insert(0,'/workspace/coverage')
+import pandas as pd, sys, json, os
+sys.path.insert(0,os.path.dirname(__file__))
 import groups
 tag=sys.argv[1]
 F=pd.read_csv(f'frame_coverage_{tag}.csv',keep_default_na=False)
-bk=pd.read_csv('/workspace/g94-to-pc-zones/v5/backport/out/manifest.csv').set_index('census_key')
-sn=pd.read_csv('/workspace/snes-to-pc/out/all/manifest.csv').set_index('frame')
-a94=pd.read_csv('/workspace/g94-to-pc-zones/v5/final3l/all94_pc_zones/manifest.csv').set_index('g94')
+REPO=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..','..'))
+bk=pd.read_csv(os.path.join(REPO,'pc_to_genesis_backport','manifest.csv')).set_index('census_key')
+sn=pd.read_csv(os.path.join(REPO,'snes_to_pc','out','all','manifest.csv')).set_index('frame')
+a94=pd.read_csv(os.path.join(REPO,'rendered_final3l_pc_locs','manifest.csv'))
+a94=a94[a94.game=='94G'].set_index('frame')
 NOTPLAYER_S={429,430,431,432,225,226,227,228,229,232}
 import re
 def q(r):

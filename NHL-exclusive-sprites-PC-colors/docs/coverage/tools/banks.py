@@ -25,14 +25,14 @@ def bank(name,items):
         ok&=ppv95.encode_pic(p['hdr'],p['w'],p['h'],p['pixels'])==p['raw']
     return tbl,bool(ok)
 allt=[];res={}
-# 94G: all non-empty frames in PC zones
-D94='/workspace/g94-to-pc-zones/v5/final3l/all94_pc_zones/'
-man=pd.read_csv(D94+'manifest.csv')
-EXC=pd.read_csv('/workspace/wt-exclusive/NHL-exclusive-sprites-PC-colors/exclusive_frames.csv')
-KEEP=set(EXC[EXC.section=='94G only'].frame)
-man=man[man.g94.isin(KEEP)]; items=[]
-for r in man.itertuples():
-    n=r.g94; a=idx(D94+f'idx/g94_{n}_idx.png'); g=g94(n)
+# 94G: the 129 exclusives in PC zones (committed rendered_final3l_pc_locs/94g)
+REPO=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..','..'))
+D94=os.path.join(REPO,'rendered_final3l_pc_locs','94g')+'/'
+EXC=pd.read_csv(os.path.join(REPO,'exclusive_frames.csv'))
+KEEP=list(EXC[EXC.section=='94G only'].frame)  # already sorted, same order as the old 813-frame manifest filter
+items=[]
+for n in KEEP:
+    a=idx(D94+f'idx/g94_{n}_idx.png'); g=g94(n)
     assert a.shape==(g['H'],g['W']),(n,a.shape,g)
     cr=CEN[(CEN.set=='G94')&(CEN.frame==n)].iloc[0]; ref=int(cr.PC_best)-1 if pd.notna(cr.PC_best) else 0
     items.append((n,a,-g['x0'],-g['y0'],ref))
