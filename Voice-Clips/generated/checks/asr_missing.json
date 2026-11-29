@@ -1,0 +1,967 @@
+{
+ "CUR/ANAX1.PCM": {
+  "wer": 0.054,
+  "names_not_heard": [],
+  "hyp": "Alex has scored 250 goals and 572 points in 1,032 games over 14 NHL seasons. Last season he had 15 goals and 33 points in 82 games. He has two Stanley Cups in 20 and 21. His best year was 22-23 with 64 points. Use Alex on your second line where he can chip in."
+ },
+ "CUR/ANAX2.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [
+   "LaCombe"
+  ],
+  "hyp": "Ian has 13 points in 70 NHL games over two seasons. Last season he had 4 goals and 12 points in 67 games. Anaheim drafted him in the third round in 2020. He was born in Salt Lake City in 2002. Keep Ian at home and let Jackson-LaCamede join the rush.",
+  "cfg": -1
+ },
+ "CUR/ANAX3.PCM": {
+  "wer": 0.057,
+  "names_not_heard": [],
+  "hyp": "Lucas brings five NHL seasons and 72 career wins in 177 games to the crease. Last season he played 56 NHL games and stopped 88.8% of the shots. His goals against average was 3.10. Keep the play in front of Lucas simple, clear the rebounds and block the point shots."
+ },
+ "CUR/BOSX1.PCM": {
+  "wer": 0.075,
+  "names_not_heard": [],
+  "hyp": "Conner brings eight NHL seasons and 83 points in 434 games to the lineup. Last season he had two goals and six points in 50 games. Phoenix drafted him in the fifth round in 2013. He has played for three NHL teams. Keep Conner at home and let Hampus Lindholm join the rush."
+ },
+ "CUR/BOSX2.PCM": {
+  "wer": 0.057,
+  "names_not_heard": [],
+  "hyp": "Morgan has 227 points in 414 NHL games over 7 seasons. Last season he had 39 goals in 68 points in 81 games. 12 of his 39 goals in 25-26 came on the power play. Morgan scores the big ones, with 6 winners last season, double shift him late in the third."
+ },
+ "CUR/BUFX1.PCM": {
+  "wer": 0.02,
+  "names_not_heard": [],
+  "hyp": "Jiri has scored 18 goals in 29 points in 75 games over three NHL seasons. Buffalo drafted him in the first round in 2022. The season before he had 46 points in 62 games. Jiri put up 45 points in 57 games. Use him on your second power play unit."
+ },
+ "CUR/BUFX2.PCM": {
+  "wer": 0.018,
+  "names_not_heard": [],
+  "hyp": "Josh brings three NHL seasons and 80 points in 144 games to the lineup last season He had 25 goals and 52 points in 82 games nine of his 25 goals and 25 26 came on the power play Arizona drafted him in the second round in 2021 give Josh regular shifts and keep it simple"
+ },
+ "CUR/BUFX3.PCM": {
+  "wer": 0.04,
+  "names_not_heard": [],
+  "hyp": "Matias brings six NHL seasons and 84 points in 290 games to the lineup. Last season he had 13 goals and 41 points in 78 games. Buffalo drafted him in the second round in 2018. Let Matias carry the puck and look for the late man, he had 28 assists."
+ },
+ "CUR/CARX1.PCM": {
+  "wer": 0.06,
+  "names_not_heard": [],
+  "hyp": "Andre brings eight NHL seasons and 434 points in 557 games to the lineup. Last season he had 31 goals in 70 points in 79 games. He won the Stanley Cup in 26. When you get a man advantage, get the puck to Andre. He had 29 power play points."
+ },
+ "CUR/CARX2.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [],
+  "hyp": "Jalen brings six NHL seasons and 75 points in 335 games to the lineup. Last season he had two goals and 17 points in 72 games. He won the Stanley Cup in 26. He was born in Ypsilanti in 1996. Jalen is at his best moving bodies out from in front of your net."
+ },
+ "CUR/CARX3.PCM": {
+  "wer": 0.039,
+  "names_not_heard": [],
+  "hyp": "Pyotr brings five NHL seasons and 71 career wins in 125 games to the crease. He won the Stanley Cup in 26. The season before, he played 15 games and stopped 92.1 percent. He has 11 career and HL shutouts. Bring Pyotr along slowly and keep a veteran ready behind him."
+ },
+ "CUR/CARX4.PCM": {
+  "wer": 0.04,
+  "names_not_heard": [],
+  "hyp": "William has scored 69 goals and 136 points in 526 games over 10 NHL seasons. Last season he had 7 goals and 18 points in 70 games. He has 2 Stanley Cups in 23 and 26. Use William on your checking line to wear down the other team's top players."
+ },
+ "CUR/CBJX1.PCM": {
+  "wer": 0.05,
+  "names_not_heard": [],
+  "hyp": "Damen has scored 81 goals and 348 points in 855 games over 12 NHL seasons. Last season he had 8 goals and 32 points in 71 games. His best year was 21-22 with 46 points. New Jersey drafted him in the second round in 2012. He was plus 18 last season. Trust Damen to protect a one goal lead."
+ },
+ "CUR/CBJX2.PCM": {
+  "wer": 0.094,
+  "names_not_heard": [],
+  "hyp": "Jett has played 76 NHL games and goal over 4 seasons with 36 wins. Last season he played 55 NHL games and stopped 90.8% of the shots. His goals against average was 2.60. He started 53 games last season so you can play Jett every night without a drop off."
+ },
+ "CUR/CBJX3.PCM": {
+  "wer": 0.056,
+  "names_not_heard": [],
+  "hyp": "Valerie has 357 points in 627 NHL games over 11 seasons. Last season he had 17 goals and 49 points in 72 games. He won the Stanley Cup in 22. His best year was 23-24 with 53 points. Let Valerie carry the puck and look for the late man, he had 32 assists."
+ },
+ "CUR/CGYX1.PCM": {
+  "wer": 0.038,
+  "names_not_heard": [],
+  "hyp": "Dustin has played 128 NHL games in goal over 4 seasons with 60 wins. Last season he played 57 NHL games and stopped 89.9% of the shots. His goals against average was 3.01. Keep the play in front of Dustin simple, clear the rebounds and block the point shots."
+ },
+ "CUR/CHIX1.PCM": {
+  "wer": 0.037,
+  "names_not_heard": [],
+  "hyp": "Anton has played 12 NHL games so far. Last season he had 20 goals and 28 points in 43 games for Jurgardens IF in the SHL. Chicago drafted him in the first round in 2025. He was born in Trangsun, Sweden in 2007. Use Anton in a depth role and keep his shifts short."
+ },
+ "CUR/CHIX2.PCM": {
+  "wer": 0.069,
+  "names_not_heard": [],
+  "hyp": "Ryan brings 9 NHL seasons and 257 points in 565 games to the lineup. Last season he had 15 goals and 30 points in 82 games, his best 4-25 with 62 points. Boston drafted him in the second round in 2014. Use Ryan on your checking line to wear down the other team's top players."
+ },
+ "CUR/CHIX3.PCM": {
+  "wer": 0.08,
+  "names_not_heard": [],
+  "hyp": "Sam has scored four goals in 19 points in 63 games over two NHL seasons. Last season he had four goals in 14 points in 54 games. Chicago drafted him in the first round in 2022. Use Sam to clear the crease and make the safe play up the boards."
+ },
+ "CUR/COLX1.PCM": {
+  "wer": 0.038,
+  "names_not_heard": [],
+  "hyp": "Brett has 137 points in 663 NHL games over 12 seasons. Last season he had one goal and 12 points in 83 games. Calgary drafted him in the fourth round in 2012. He has played for five NHL teams. Use Brett to clear the crease and make the safe play up the boards."
+ },
+ "CUR/COLX2.PCM": {
+  "wer": 0.037,
+  "names_not_heard": [],
+  "hyp": "Scott has played 199 NHL games in goal over 8 seasons with 93 wins. Last season he played 45 NHL games and stopped 92.1% of the shots. He won the Jennings Trophy in 26. With a save percentage like his, Scott can steal a game, lean on him when you are outshot."
+ },
+ "CUR/COLX3.PCM": {
+  "wer": 0.094,
+  "names_not_heard": [
+   "J.",
+   "Univ.",
+   "T.J."
+  ],
+  "hyp": "TJ had 22 goals and 57 points in 40 games for University of Michigan in the NCAA last season. The season before, he had 38 points in 36 games. He was born in Hamilton in 2001. Give TJ offensive minutes and let him use the skill that got him 57 points.",
+  "cfg": -1
+ },
+ "CUR/DALX1.PCM": {
+  "wer": 0.02,
+  "names_not_heard": [],
+  "hyp": "Esa has 249 points in 766 NHL games over 11 seasons. Last season he had 6 goals and 32 points in 82 games. Dallas drafted him in the third round in 2012. Esa had 26 assists from the blue line, let him make the first pass out of your zone."
+ },
+ "CUR/DALX2.PCM": {
+  "wer": 0.04,
+  "names_not_heard": [],
+  "hyp": "Sam has 175 points in 491 NHL games over 8 seasons. Last season he had 12 goals and 33 points in 73 games. Anaheim drafted him in the first round in 2016. He has played for 3 NHL teams. Use Sam on your second line where he can chip in."
+ },
+ "CUR/DETX1.PCM": {
+  "wer": 0.057,
+  "names_not_heard": [],
+  "hyp": "Ben has 185 points in 805 NHL games over 13 seasons. Last season he had 5 goals in 15 points in 82 games. Atlanta drafted him in the fourth round in 2009. He has played for 4 NHL teams. Ben is at his best moving bodies out from in front of your net."
+ },
+ "CUR/DETX2.PCM": {
+  "wer": 0.058,
+  "names_not_heard": [],
+  "hyp": "Daniel brings five NHL seasons and 32 career wins in 98 games to the crease. Last season he played 33 NHL games and stopped 89.5% of the shots. His goals against average was 3.05. Help Daniel out with a tight defensive system and keep the shooters to the outside."
+ },
+ "CUR/EDMX1.PCM": {
+  "wer": 0.052,
+  "names_not_heard": [],
+  "hyp": "Devin brings three NHL seasons and 17 career wins in 39 games to the crease. Last season he played 52 games for Rochester Americans in the AHL and stopped 90.4% of the shots. Florida drafted him in the seventh round in 2020. Devin comes in from the AHL, give him a few starts to settle in.",
+  "cfg": 1
+ },
+ "CUR/EDMX2.PCM": {
+  "wer": 0.052,
+  "names_not_heard": [],
+  "hyp": "Matias brings 15 NHL seasons and 401 points in 966 games to the lineup. Last season he had 6 goals and 41 points in 82 games, his best year was 23-24 with 45 points. Nashville drafted him in the fourth round in 2009. He was plus 32 last season, trust Matias to protect a one goal lead."
+ },
+ "CUR/EDMX3.PCM": {
+  "wer": 0.0,
+  "names_not_heard": [],
+  "hyp": "Vasily brings five NHL seasons and 96 points in 301 games to the lineup. Last season he had 19 goals and 37 points in 82 games. Vancouver drafted him in the first round in 2019. He was born in Moscow, Russia in 2001. Give Vasily regular shifts and keep it simple."
+ },
+ "CUR/FLAX1.PCM": {
+  "wer": 0.057,
+  "names_not_heard": [],
+  "hyp": "Aaron has 406 points in 804 NHL games over 12 seasons. Last season he had 4 goals in 26 points in 72 games. He has 2 Stanley Cups in 24 and 25 and won the Calder Trophy as top rookie in 15. Use Aaron on your second line where he can chip in."
+ },
+ "CUR/LAKX1.PCM": {
+  "wer": 0.056,
+  "names_not_heard": [],
+  "hyp": "Anton has played 226 NHL games and goal over 11 seasons with 90 wins. Last season he played 36 NHL games and stopped 91.0% of the shots. His goals against average was 2.57. He has 11 career NHL shutouts. Keep the shots to the outside and Anton will make the saves."
+ },
+ "CUR/LAKX2.PCM": {
+  "wer": 0.057,
+  "names_not_heard": [],
+  "hyp": "Artemi has scored 330 goals in 954 points in 830 games over 11 NHL seasons. Last season he had 28 goals in 84 points in 78 games. He won the Calder Trophy as top rookie in 16. A passer first, Artemi had 56 assists, put a shooter like Quinton Byfield on his wing."
+ },
+ "CUR/MTLX1.PCM": {
+  "wer": 0.017,
+  "names_not_heard": [],
+  "hyp": "Alex has scored 70 goals and 151 points in 338 games over 6 NHL seasons. Last season he had 13 goals and 25 points in 42 games. He won the Stanley Cup in 22. Colorado drafted him in the first round in 2019. Don't waste Alex's shot from the boards, set him up in close where he finishes."
+ },
+ "CUR/MTLX2.PCM": {
+  "wer": 0.018,
+  "names_not_heard": [],
+  "hyp": "David has played two NHL games so far. Last season he had 5 goals and 24 points in 57 games for Laval Rocket in the AHL. Montreal drafted him in the first round in 2023. The season before he had 5 points in 10 games. Use David in a depth role and keep his shifts short."
+ },
+ "CUR/MTLX3.PCM": {
+  "wer": 0.0,
+  "names_not_heard": [],
+  "hyp": "Jake has 152 points in 418 NHL games over seven seasons. Last season he had 12 goals and 24 points in 68 games. Montreal drafted him in the seventh round in 2014. He was born in Toronto in 1996. Put Jake on the ice to kill time and finish his checks."
+ },
+ "CUR/MTLX4.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [],
+  "hyp": "Jakub brings two NHL seasons and 36 career wins in 59 games to the crease. Last season he played 43 NHL games and stopped 90.1% of the shots, his goals against average was 2.78. At 6 foot 4, Jakub takes away the top of the net, make the shooters go low."
+ },
+ "CUR/NSHX1.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [],
+  "hyp": "Adam brings two NHL seasons and 21 points in 81 games to the lineup. Last season he had one goal and 16 points in 58 games. Nashville drafted him in the fourth round in 2020. He was born in Stockholm, Sweden in 2000. Keep Adam at home and let Roman Josi join the rush."
+ },
+ "CUR/NSHX2.PCM": {
+  "wer": 0.081,
+  "names_not_heard": [
+   "Justus"
+  ],
+  "hyp": "Justice has played 80 NHL games and goal over 5 seasons with 35 wins. Last season he played 28 NHL games and stopped 90.7% of the shots. His goals against average was 2.68. Colorado drafted him in the third round in 2018. Use Justice to give your starter a rest in the second game of a back-to-back.",
+  "cfg": 0
+ },
+ "CUR/NSHX3.PCM": {
+  "wer": 0.06,
+  "names_not_heard": [],
+  "hyp": "Maverick brings three NHL seasons and 66 points in 156 games to the lineup. Last season he had 20 goals and 41 points in 82 games. Dallas drafted him in the first round in 2020. He was born in Plessiesville in 2002. Give Maverick regular shifts and keep it simple."
+ },
+ "CUR/NYIX1.PCM": {
+  "wer": 0.145,
+  "names_not_heard": [],
+  "hyp": "Braden brings 17 NHL seasons and 724 points in 1102 games to the lineup. Last season he had 18 goals and 39 points in 80 games. He won the Stanley Cup in 19. His best year was 1718 with 70 points. Count on Braden in the face-off circle. He won 54% last, last season.",
+  "cfg": 1
+ },
+ "CUR/NYIX2.PCM": {
+  "wer": 0.058,
+  "names_not_heard": [],
+  "hyp": "Victor has played one NHL game so far. Last season he had 6 goals and 24 points in 43 games for Jurgardens IF in the SHL. The Islanders drafted him in the first round in 2025. Victor is a solid depth player, play him on the third line and the penalty kill."
+ },
+ "CUR/NYRX1.PCM": {
+  "wer": 0.067,
+  "names_not_heard": [],
+  "hyp": "Jonas has played 334 NHL games in goal over 11 seasons, with 140 wins. Last season he played 31 NHL games and stopped 89.4% of the shots. His goals against average was 3.15. Columbus, drafted him in the third round in 2012. Help Jonas out with a tight defensive system and keep the shooters to the outside.",
+  "cfg": 1
+ },
+ "CUR/NYRX2.PCM": {
+  "wer": 0.0,
+  "names_not_heard": [],
+  "hyp": "Tye brings three NHL seasons and 55 points in 204 games to the lineup. Last season he had 8 goals and 22 points in 64 games. He was born in Kingston in 2001. He stands 6 foot and shoots left. Tye is a third line grinder, send him in hard on the forecheck."
+ },
+ "CUR/NYRX3.PCM": {
+  "wer": 0.0,
+  "names_not_heard": [],
+  "hyp": "Vladislav brings seven NHL seasons and 170 points in 517 games to the lineup. Last season he had 14 goals and 35 points in 82 games. Columbus drafted him in the sixth round in 2015. He has played for three NHL teams. He averaged almost 23 minutes a night. Double shift Vladislav when the game is close."
+ },
+ "CUR/OTTX1.PCM": {
+  "wer": 0.054,
+  "names_not_heard": [],
+  "hyp": "Artem has 114 points in 387 NHL games over 6 seasons. Last season he had 5 goals in 30 points in 81 games. He has played at 3 world championships. He was born in Khabarovsk, Russia in 1995. Artem had 25 assists from the blue line. Let him make the first pass out of your zone."
+ },
+ "CUR/OTTX2.PCM": {
+  "wer": 0.0,
+  "names_not_heard": [],
+  "hyp": "Fabian brings five NHL seasons and 149 points in 329 games to the lineup. Last season he had 17 goals and 33 points in 82 games. His best year was 23-24 with 44 points. New Jersey drafted him in the third round in 2017. Give Fabian regular shifts and keep it simple."
+ },
+ "CUR/OTTX3.PCM": {
+  "wer": 0.033,
+  "names_not_heard": [],
+  "hyp": "Samuel has played 143 NHL games in goal over four seasons, with 65 wins. Last season he played 33 NHL games and stopped 87.0% of the shots. His goals against average was 3.12. Philadelphia drafted him in the fifth round in 2018, helped Samuel out with a tight defensive system and keep the shooters to the outside."
+ },
+ "CUR/PHIX1.PCM": {
+  "wer": 0.033,
+  "names_not_heard": [],
+  "hyp": "Joseph has played 117 NHL games in goal over five seasons, with 63 wins. Last season he played 39 NHL games and stopped 89.9% of the shots. His goals against average was 3.34. Toronto drafted him in the third round in 2016, helped Joseph out with a tight defensive system and keep the shooters to the outside."
+ },
+ "CUR/PITX1.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [],
+  "hyp": "Avery has played 16 NHL games so far. Last season he had 24 goals and 39 points in 42 games for Wilkes-Barre slash Scranton Penguins in the AHL. The season before, he had 42 points in 60 games. Give Avery offensive minutes and let him use the skill that got him 39 points.",
+  "cfg": 0
+ },
+ "CUR/PITX2.PCM": {
+  "wer": 0.094,
+  "names_not_heard": [
+   "Kaedan",
+   "Erik"
+  ],
+  "hyp": "KDEN brings five NHL seasons and 37 points in 155 games to the lineup. Last season he had three goals and 16 points in 78 games. Vegas drafted him in the second round in 2019. He was born in Yorkton in 2001. Keep KDEN at home and let Eric Carlson join the rush.",
+  "cfg": -1
+ },
+ "CUR/PITX3.PCM": {
+  "wer": 0.02,
+  "names_not_heard": [],
+  "hyp": "Tommy brings five NHL seasons and 159 points in 285 games to the lineup. Last season he had 16 goals and 42 points in 82 games. His best year was 23-24 with 45 points. A passer first, Tommy had 26 assists, put a shooter like Rickard Rakel on his wing."
+ },
+ "CUR/SEAX1.PCM": {
+  "wer": 0.039,
+  "names_not_heard": [],
+  "hyp": "Adam brings 15 NHL seasons and 266 points in 1012 games to the lineup. Last season he had 7 goals and 25 points in 82 games. New Jersey drafted him in the first round in 2011. He has played for 3 NHL teams. Give Adam regular shifts and keep it simple."
+ },
+ "CUR/SEAX2.PCM": {
+  "wer": 0.094,
+  "names_not_heard": [],
+  "hyp": "Berkeley played 66 NHL games in 25-26, his first season with 7 goals and 17 points. Seattle drafted him in the first round in 2024. He was born in Saskatoon in 2006. He stands 5'11 and shoots left. Put Berkeley on the ice to kill time and finish his checks."
+ },
+ "CUR/SEAX3.PCM": {
+  "wer": 0.094,
+  "names_not_heard": [],
+  "hyp": "Jordan has scored 334 goals and 783 points in 1,140 games over 16 NHL seasons. Last season he had 26 goals and 55 points in 80 games. His best year was 11-12 with 76 points. Ed Montan drafted him in the first round in 2008. Give Jordan regular shifts and keep it simple."
+ },
+ "CUR/SEAX4.PCM": {
+  "wer": 0.037,
+  "names_not_heard": [],
+  "hyp": "Vince has 330 points in 623 NHL games over nine seasons. Last season he had 11 goals and 44 points in 81 games. He won the Stanley Cup in 19. His best year was 2223 with 64 points. Let Vince carry the puck and look for the late man. He had 33 assists.",
+  "cfg": 0
+ },
+ "CUR/SJSX1.PCM": {
+  "wer": 0.02,
+  "names_not_heard": [],
+  "hyp": "Adam has scored 63 goals and 121 points in 367 games over 8 NHL seasons. Last season he had 17 goals and 25 points in 66 games. Vancouver drafted him in the fifth round in 2015. Don't waste Adam's shot from the boards, set him up in close where he finishes.",
+  "cfg": 0
+ },
+ "CUR/SJSX2.PCM": {
+  "wer": 0.038,
+  "names_not_heard": [],
+  "hyp": "Alex brings 9 NHL seasons and 92 career wins in 219 games to the crease. Last season he played 40 NHL games and stopped 89.6% of the shots. His goals against average was 2.87. Help Alex out with a tight defensive system and keep the shooters to the outside.",
+  "cfg": 0
+ },
+ "CUR/SJSX3.PCM": {
+  "wer": 0.093,
+  "names_not_heard": [],
+  "hyp": "Michael has scored 12 goals in 55 points in 190 games over 4 NHL seasons. Last season he had 0 goals in 2 points in 34 games. Edmonton drafted him in the 6th round in 2018. He has played for 3 NHL teams. Use Michael on your second line where he can chip in.",
+  "cfg": 0
+ },
+ "CUR/STLX1.PCM": {
+  "wer": 0.052,
+  "names_not_heard": [],
+  "hyp": "It was 132 points in 280 NHL games over five seasons. Last season he had 15 goals and 36 points in 69 games. His best year was 24-25 with 46 points. St. Louis drafted him in the first round in 2020. Jake scored on 17% of his shots. Pick your spot with him. He rarely misses."
+ },
+ "CUR/STLX2.PCM": {
+  "wer": 0.039,
+  "names_not_heard": [],
+  "hyp": "Jordan has played 377 NHL games in goal over nine seasons with 186 wins. Last season he played 41 NHL games and stopped 87.3% of the shots. He won the Stanley Cup in 19, helped Jordan out with a tight defensive system and keep the shooters to the outside.",
+  "cfg": 0
+ },
+ "CUR/STLX3.PCM": {
+  "wer": 0.04,
+  "names_not_heard": [],
+  "hyp": "Logan has scored 7 goals in 18 points in 75 games over 3 NHL seasons. Last season he had 5 goals and 13 points in 67 games. Montreal drafted him in the first round in 2021. Logan is at his best moving bodies out from in front of your net.",
+  "cfg": 1
+ },
+ "CUR/TBLX1.PCM": {
+  "wer": 0.062,
+  "names_not_heard": [],
+  "hyp": "Andre has played 598 NHL games in goal over 12 seasons with 370 wins. Last season he played 58 NHL games and stopped 91.2% of the shots. He has two Stanley Cups in 20 and 21 and two Vezina trophies in 19 and 26. Andre fills the net, so keep the rebounds away from the slot and he will do the rest."
+ },
+ "CUR/TBLX2.PCM": {
+  "wer": 0.098,
+  "names_not_heard": [],
+  "hyp": "Braden has scored 324 goals in 685 points in 720 games over 10 NHL seasons. Last season he had 18 goals in 50 points in 63 games. He has two Stanley Cups in 20 and 21. Let Braden carry the puck and look for the late man. He had 32 assists.",
+  "cfg": 0
+ },
+ "CUR/TBLX3.PCM": {
+  "wer": 0.13,
+  "names_not_heard": [],
+  "hyp": "Charlie Edouard played 70 NHL games in 2526, his first season with 6 goals and 29 points. He plays a physical game, with 112 penalty minutes last season. He was born in Remuski in 1998. Use Charlie Edouard to rough up the other team's stars and watch his temper on the powerplay."
+ },
+ "CUR/TBLX4.PCM": {
+  "wer": 0.036,
+  "names_not_heard": [],
+  "hyp": "Sam had 29 goals and 71 points in 56 games for London Knights and Kitchener Rangers in the OHL last season. Ed Monten drafted him in the first round in 2024. The season before, he had 71 points in 62 games. Give Sam offensive minutes and let him use the skill that got him 71 points.",
+  "cfg": 0
+ },
+ "CUR/TORX1.PCM": {
+  "wer": 0.039,
+  "names_not_heard": [],
+  "hyp": "Ryan has played 2 NHL games so far. Last season he had 15 goals and 36 points in 63 games for Toronto Marlies in the AHL. Toronto drafted him in the 7th round in 2020. Ryan is a solid depth player. Play him on the 3rd line and the penalty kill."
+ },
+ "CUR/TORX2.PCM": {
+  "wer": 0.032,
+  "names_not_heard": [],
+  "hyp": "Sergei brings 16 NHL seasons and 456 career wins in 806 games to the crease. Last season he played 52 NHL games and stopped 87.7% of the shots. He has two Stanley Cups in 24 and 25 and two Vezina trophies in 13 and 17. Keep the play in front of Sergei simple, clear the rebounds and block the point shots."
+ },
+ "CUR/UTAX1.PCM": {
+  "wer": 0.02,
+  "names_not_heard": [],
+  "hyp": "Andrew has scored 16 goals and 75 points in 386 games over 7 NHL seasons. Last season he had 5 goals and 14 points in 77 games. Columbus drafted him in the second round in 2016. Use Andrew to clear the crease and make the safe play up the boards.",
+  "cfg": 0
+ },
+ "CUR/UTAX2.PCM": {
+  "wer": 0.036,
+  "names_not_heard": [],
+  "hyp": "Lawson has 259 points in 666 NHL games over 10 seasons. Last season he had 24 goals in 44 points in 81 games. His best year was 22-23 with 45 points. Florida drafted him in the first round in 2015. Don't waste Lawson's shot from the boards, set him up in close where he finishes.",
+  "cfg": 0
+ },
+ "CUR/UTAX3.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [],
+  "hyp": "Sebastian has played 1 NHL games in goal. Last season he played 39 games for Grand Rapids Griffins in the AHL and stopped 91.5% of the shots. Detroit drafted him in the first round in 2021, Sebastian comes in from the AHL, give him a few starts to settle in."
+ },
+ "CUR/VANX1.PCM": {
+  "wer": 0.058,
+  "names_not_heard": [
+   "Filip"
+  ],
+  "hyp": "Philip has 173 points in 405 NHL games over nine seasons. His best year was 22-23 with 45 points. The Rangers drafted him in the first round in 2017. He has played at four world championships. Give Philip offensive minutes and let him use the skill that got him nine points.",
+  "cfg": -1
+ },
+ "CUR/VANX2.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [],
+  "hyp": "has 9 points in 37 NHL games over two seasons. Last season he had 13 goals and 20 points in 21 games for Abbotsford Canucks in the AHL. Vancouver drafted him in the first round in 2022. Jonathan put up 20 points in 21 games. Use him on your second power play unit."
+ },
+ "CUR/VANX3.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [],
+  "hyp": "Kevin brings six NHL seasons and 81 career wins in 210 games to the crease. Last season he played 47 NHL games and stopped 87.5% of the shots. His goals against average was 3.70. Help Kevin out with a tight defensive system and keep the shooters to the outside."
+ },
+ "CUR/VGKX1.PCM": {
+  "wer": 0.057,
+  "names_not_heard": [
+   "Adin"
+  ],
+  "hyp": "Adden brings nine NHL seasons and 106 career wins in 213 games to the crease. Last season he played 27 NHL games and stopped 87.1% of the shots. He won the Stanley Cup in 23. Keep the play in front of Adden simple, clear the rebounds and block the point shots.",
+  "cfg": 0
+ },
+ "CUR/VGKX2.PCM": {
+  "wer": 0.056,
+  "names_not_heard": [],
+  "hyp": "Breeden played 54 NHL games in 25-26, his first season with eight goals and 26 points. Last season he had 12 goals and 26 points in 20 games for Henderson Silver Knights in the AHL. Breeden is still learning the NHL game, so give him second-line minutes and some power play time."
+ },
+ "CUR/VGKX3.PCM": {
+  "wer": 0.059,
+  "names_not_heard": [],
+  "hyp": "Ivan has scored 149 goals in 351 points in 667 games over 10 NHL seasons. Last season he had 23 goals in 61 points in 82 games. He has two Stanley Cups in 19 and 23. Don't waste Ivan's shot from the boards, set him up in close where he finishes."
+ },
+ "CUR/WPGX1.PCM": {
+  "wer": 0.094,
+  "names_not_heard": [
+   "Neal"
+  ],
+  "hyp": "Neel has 268 points in 587 NHL games over nine seasons. Last season he had three goals and 12 points in 51 games. His best year was 1920 with 45 points. He was born in Omaha in 1995. Use Neel to clear the crease and make the safe play up the boards.",
+  "cfg": 2
+ },
+ "CUR/WPGX2.PCM": {
+  "wer": 0.017,
+  "names_not_heard": [],
+  "hyp": "Nico has played 55 NHL games in goal over four seasons with 24 wins. Last season he played 44 games for Utica Comets in the AHL and stopped 89.2% of the shots. New Jersey drafted him in the third round in 2020. Nico comes in from the AHL, give him a few starts to settle in.",
+  "cfg": 0
+ },
+ "CUR/WSHX1.PCM": {
+  "wer": 0.052,
+  "names_not_heard": [],
+  "hyp": "Pierre-Luc has scored 170 goals in 427 points in 627 games over 9 NHL seasons. Last season he had 5 goals in 19 points in 29 games. His best year was 24-25 with 66 points. Columbus drafted him in the first round in 2016. Use Pierre-Luc on your second line where he can chip in."
+ },
+ "DEA/BOSX1.PCM": {
+  "wer": 0.018,
+  "names_not_heard": [],
+  "hyp": "Andrew brings six NHL seasons and 61 points in 309 games to the lineup. Last season he had one goal and 17 points in 76 games. Columbus drafted him in the second round in 2016. He has played at two world championships. Use Andrew to clear the crease and make the safe play up the boards."
+ },
+ "DEA/BOSX2.PCM": {
+  "wer": 0.071,
+  "names_not_heard": [],
+  "hyp": "Marat has scored 6 goals in 16 points in 91 games over 2 NHL seasons. Last season he had 5 goals in 12 points in 75 games. Minnesota drafted him in the second round in 2000. He was born in Moscow, Russia in 2002. Put Marat on the ice to kill time and finish his checks."
+ },
+ "DEA/BUFX1.PCM": {
+  "wer": 0.0,
+  "names_not_heard": [],
+  "hyp": "Josh brings two NHL seasons and 28 points in 62 games to the lineup. Last season he had 7 goals and 19 points in 51 games. Arizona drafted him in the second round in 2021. He was born in Scottsdale in 2002. Use Josh on your checking line to wear down the other team's top players."
+ },
+ "DEA/BUFX3.PCM": {
+  "wer": 0.0,
+  "names_not_heard": [],
+  "hyp": "Noah has played 8 NHL games so far. Last season he had 19 goals and 36 points in 45 games for Rochester Americans in the AHL. Buffalo drafted him in the first round in 2022. Noah put up 36 points in 45 games, use him on your second power play unit.",
+  "cfg": 0
+ },
+ "DEA/CARX1.PCM": {
+  "wer": 0.02,
+  "names_not_heard": [],
+  "hyp": "Jackson has 34 points in 81 NHL games over two seasons. Last season he had 17 goals and 34 points in 80 games. Carolina drafted him in the fourth round in 2021. He had six game-winning goals, have Jackson on the ice in the last minutes of a close game."
+ },
+ "DEA/CARX2.PCM": {
+  "wer": 0.056,
+  "names_not_heard": [],
+  "hyp": "Logan has scored 20 goals in 52 points in 102 games over two NHL seasons. Last season he had 14 goals in 38 points in 78 games. Dallas drafted him in the second round in 2021. Logan is still learning the NHL game, so give him second-line minutes in some power play time."
+ },
+ "DEA/CARX3.PCM": {
+  "wer": 0.075,
+  "names_not_heard": [],
+  "hyp": "Taylor brings 15 NHL seasons and 739 points in 909 games to the lineup. Last season he had 18 goals and 42 points in 77 games. He won the heart trophy as league MVP in 18. His best year was 1718 with 93 points. Give Taylor regular shifts and keep it simple."
+ },
+ "DEA/CBJX1.PCM": {
+  "wer": 0.07,
+  "names_not_heard": [],
+  "hyp": "Damen has 316 points in 784 NHL games over 11 seasons. Last season he had 6 goals and 25 points in 70 games. His best year was 21-22 with 46 points. New Jersey drafted him in the second round in 2012. He has played at 3 world championships. Give Damen regular shifts and keep it simple."
+ },
+ "DEA/CGYX1.PCM": {
+  "wer": 0.059,
+  "names_not_heard": [],
+  "hyp": "Braden has 21 points in 138 NHL games over 4 seasons. Last season he had 3 goals and 12 points in 76 games. He won the Stanley Cup in 23. He was born in Estevan in 1999. Use Braden to clear the crease and make the safe play up the boards."
+ },
+ "DEA/CGYX2.PCM": {
+  "wer": 0.036,
+  "names_not_heard": [],
+  "hyp": "Morgan has scored 53 goals and 147 points in 310 games over 6 NHL seasons. Last season he had 14 goals and 37 points in 81 games. His best year was 22-23 with 46 points. Philadelphia drafted him in the first round in 2017. Use Morgan on your second line where he can chip."
+ },
+ "DEA/CHIX2.PCM": {
+  "wer": 0.038,
+  "names_not_heard": [],
+  "hyp": "Wyatt has 18 points in 98 NHL games over 3 seasons. Last season he had 4 goals and 8 points in 57 games. Chicago drafted him in the 3rd round in 2020. He was born in Andover in 2002. Wyatt is at his best moving bodies out from in front of your net."
+ },
+ "DEA/DETX1.PCM": {
+  "wer": 0.036,
+  "names_not_heard": [],
+  "hyp": "J.T. has 274 points in five 100s NHL games over nine seasons. Last season he had 11 goals and 32 points in 76 games. He won the Stanley Cup in 22. His best year was 22-23 with 52 points. He has played at two world championships. Give J.T. regular shifts and keep it simple.",
+  "cfg": 2
+ },
+ "DEA/EDMX2.PCM": {
+  "wer": 0.056,
+  "names_not_heard": [],
+  "hyp": "Jack has 260 points in 526 NHL games over nine seasons. Last season he had 22 goals and 39 points in 81 games. His best year was 21-22 with 45 points. Winnipeg drafted him in the first round in 2015. Count on Jack in the face-off circle. He won 54% last season."
+ },
+ "DEA/EDMX3.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [],
+  "hyp": "Vasily has 59 points in 219 NHL games over 4 seasons. Last season he had 8 goals and 24 points in 82 games. Vancouver drafted him in the first round in 2019. He was born in Moscow, Russia in 2001. Use Vasily on your checking line to wear down the other team's top players."
+ },
+ "DEA/FLAX1.PCM": {
+  "wer": 0.109,
+  "names_not_heard": [
+   "Dmitry"
+  ],
+  "hyp": "Dimitri brings 16 NHL seasons and 247 points in 1,018 games to the lineup. Last season he had 4 goals and 13 points in 70 games. He has 2 Stanley Cups in 24 and 25. Florida drafted him in the first round in 2009. Keep Dimitri at home and let Gustav Forsling join the rush.",
+  "cfg": -1
+ },
+ "DEA/FLAX2.PCM": {
+  "wer": 0.059,
+  "names_not_heard": [],
+  "hyp": "Donovan has played two NHL games so far. Last season he had 8 goals and 20 points in 50 games for Belleville Senators in the A. HL Detroit drafted him in the third round in 2020. Donovan is a solid depth player. Play him on the third line and the penalty kill."
+ },
+ "DEA/FLAX4.PCM": {
+  "wer": 0.06,
+  "names_not_heard": [],
+  "hyp": "Evan has scored 96 goals in 239 points in 547 games over 10 NHL seasons. Last season he had 15 goals in 32 points in 82 games. He has two Stanley Cups in 24 and 25. Use Evan on your checking line to wear down the other team's top players."
+ },
+ "DEA/LAKX1.PCM": {
+  "wer": 0.036,
+  "names_not_heard": [],
+  "hyp": "Trevor has 215 points in 416 NHL games over 7 seasons. Last season he had 18 goals in 40 points in 71 games. His best year was 23-24 with 57 points. He was born in Thousand Oaks in 1995. He stands 5 foot 11 and shoots left. Give Trevor regular shifts and keep it simple."
+ },
+ "DEA/MINX1.PCM": {
+  "wer": 0.058,
+  "names_not_heard": [
+   "Mats"
+  ],
+  "hyp": "Matz brings 15 NHL seasons and 690 points in 904 games to the lineup. Last season he had 19 goals and 54 points in 69 games. His best year was 21-22 with 79 points. Matz scores the big ones, with 6 winners last season, double shift him late in the third.",
+  "cfg": 2
+ },
+ "DEA/MINX2.PCM": {
+  "wer": 0.038,
+  "names_not_heard": [],
+  "hyp": "Ryan has 304 points in 649 NHL games over 11 seasons. Last season he had 11 goals in 26 points in 69 games, his best year was 21-22 with 65 points. Chicago drafted him in the first round in 2013, put Ryan on the ice to kill time and finish his checks."
+ },
+ "DEA/NJDX1.PCM": {
+  "wer": 0.077,
+  "names_not_heard": [],
+  "hyp": "Brendan has 212 points in 974 NHL games over 14 seasons last season He had two goals and 16 points in 82 games. He has played for five NHL teams He was born in New Westminster in 1990 use Brendan to clear the crease and make the safe play up the boards"
+ },
+ "DEA/NJDX2.PCM": {
+  "wer": 0.057,
+  "names_not_heard": [],
+  "hyp": "Jesper brings 8 NHL seasons and 447 points in 552 games to the lineup. Last season he had 21 goals in 88 points in 81 games. New Jersey drafted him in the 6th round in 2016. 34 of his 88 points came on the power play, so put Jesper on your first unit."
+ },
+ "DEA/NJDX3.PCM": {
+  "wer": 0.091,
+  "names_not_heard": [],
+  "hyp": "Simon has scored five goals in 23 points in 87 games over two NHL seasons. Last season he had two goals in four points in 27 games. New Jersey drafted him in the first round in 2022. He has played at four world championships. Bring Simon along with sheltered minutes and he will keep improving."
+ },
+ "DEA/NSHX2.PCM": {
+  "wer": 0.04,
+  "names_not_heard": [],
+  "hyp": "Luke brings three NHL seasons and 86 points in 172 games to the lineup. Last season, he had 10 goals and 32 points in 68 games. Nashville drafted him in the second round in 2020. He was born in Toronto in 2002. Give Luke gifts and keep it simple."
+ },
+ "DEA/NYIX1.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [
+   "Leksand"
+  ],
+  "hyp": "Emil has 18 points in 66 NHL games over two seasons. Last season he had 10 goals and 18 points in 62 games. Florida drafted him in the second round in 2020. He was born in Lechsen, Sweden in 2001. Use Emil on your checking line to wear down the other team's top players.",
+  "cfg": 0
+ },
+ "DEA/NYRX1.PCM": {
+  "wer": 0.058,
+  "names_not_heard": [],
+  "hyp": "Alexis has scored 92 goals and 193 points in 380 games over 5 NHL seasons. Last season he had 17 goals and 45 points in 82 games. His best year was 23-24 with 57 points. A passer first, Alexis had 28 assists, put a shooter like Mika Zibane-Jad on his wing."
+ },
+ "DEA/OTTX1.PCM": {
+  "wer": 0.018,
+  "names_not_heard": [],
+  "hyp": "Michael brings eight NHL seasons and 139 points in 441 games to the lineup. Last season he had 11 goals in 27 points in 72 games. He won the Stanley Cup in 23. Los Angeles drafted him in the third round in 2014. Use Michael on your checking line to wear down the other team's top players."
+ },
+ "DEA/OTTX2.PCM": {
+  "wer": 0.036,
+  "names_not_heard": [],
+  "hyp": "Nick brings 11 NHL seasons and 195 points in 642 games to the lineup. Last season he had 6 goals in 15 points in 50 games, he won the Stanley Cup in 24. Philadelphia drafted him in the third round in 2011. Nick is a third-line grinder, send him in hard on the forecheck."
+ },
+ "DEA/PHIX1.PCM": {
+  "wer": 0.071,
+  "names_not_heard": [],
+  "hyp": "Carl has scored 43 goals and 76 points in 292 games over 7 NHL seasons. Last season he had 3 goals and 9 points in 56 games. Toronto drafted him in the second round in 2016. He has played at 3 world championships. Carl is a third line grinder. Send him in hard on the 4th check.",
+  "cfg": 0
+ },
+ "DEA/PITX1.PCM": {
+  "wer": 0.02,
+  "names_not_heard": [],
+  "hyp": "Parker has scored 1 goal and 16 points in 108 games over 3 NHL seasons. Last season he had 1 goal and 7 points in 55 games. The Islanders drafted him in the fourth round in 2015. Parker is at his best moving bodies out from in front of your net."
+ },
+ "DEA/SEAX2.PCM": {
+  "wer": 0.017,
+  "names_not_heard": [],
+  "hyp": "Jared brings 10 NHL seasons and 398 points in 668 games to the lineup. Last season he had 22 goals and 61 points in 82 games. His best year was 22-23 with 70 points. Vancouver drafted him in the first round in 2014. Let Jared carry the puck and look for the late man, he had 39 assists."
+ },
+ "DEA/SEAX3.PCM": {
+  "wer": 0.052,
+  "names_not_heard": [],
+  "hyp": "Vince has scored 75 goals in 286 points in 542 games over 8 NHL seasons. Last season he had 11 goals in 39 points in 62 games. He won the Stanley Cup in 19. His best year was 22-23 with 64 points, put Vince on the point with the man advantage and let him walk the line."
+ },
+ "DEA/SJSX1.PCM": {
+  "wer": 0.038,
+  "names_not_heard": [],
+  "hyp": "Colin brings two NHL seasons and 13 points in 40 games to the lineup. Last season he had 5 goals and 11 points in 33 games. He was born in Lincoln in 2002. He stands 6 foot 1 and shoots right. Bring Colin along with sheltered minutes and he will keep improving."
+ },
+ "DEA/SJSX2.PCM": {
+  "wer": 0.093,
+  "names_not_heard": [],
+  "hyp": "Shakir brings. brings in 10 points in 33 games to the lineup. Last season he had 2 goals and 9 points in 30 games. New Jersey drafted him in the first round in 2020. Shakira is still learning the NHL game, so give him second-line minutes and some power play time."
+ },
+ "DEA/TBLX1.PCM": {
+  "wer": 0.051,
+  "names_not_heard": [],
+  "hyp": "Anthony brings eight NHL seasons and 292 points in 511 games to the lineup. Last season he had 27 goals and 59 points in 80 games. He has two Stanley Cups in 20 and 21. Tampa Bay drafted him in the third round in 2015. He scored four short-handed goals last season, so send Anthony out to kill penalties."
+ },
+ "DEA/TBLX2.PCM": {
+  "wer": 0.08,
+  "names_not_heard": [
+   "Bryn\u00e4s"
+  ],
+  "hyp": "Charlie Edouard had 12 goals and 39 points in 49 games for Breeness IF in the SHL last season. He was born in Remuski in 1998. He stands 6 foot 2 and shoots left. Give Charlie Edouard offensive minutes and let him use the skill that got him 39 points.",
+  "cfg": -1
+ },
+ "DEA/TBLX3.PCM": {
+  "wer": 0.034,
+  "names_not_heard": [],
+  "hyp": "Ryan has 420 points in 1010 NHL games over 15 seasons. Last season he had 4 goals and 31 points in 82 games. He has 2 Stanley Cups in 20 and 21. His best year was 18-19 with 46 points. Ryan had 27 assists from the blue line, let him make the first pass out of your zone."
+ },
+ "DEA/TORX2.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [],
+  "hyp": "Easton had 29 goals in 69 points in 46 games for London Knights in the OHL last season. Toronto drafted him in the first round in 2023. The season before, he had 96 points in 54 games. Give Easton offensive minutes and let him use the skill that got him 69 points."
+ },
+ "DEA/VANX1.PCM": {
+  "wer": 0.035,
+  "names_not_heard": [],
+  "hyp": "Linus has played 27 NHL games so far. Last season, he had three goals and six points in 23 games. San Jose drafted him in the third round in 2018. He was born in Landsbro, Sweden in 1999. He stands 6-foot-1 and shoots right. Bring Linus along with sheltered minutes and he will keep improving."
+ },
+ "DEA/VANX2.PCM": {
+  "wer": 0.02,
+  "names_not_heard": [
+   "Canucks"
+  ],
+  "hyp": "Max has played 29 NHL games so far. Last season he had 13 goals and 32 points in 41 games for Abbotsford Canux in the AHL. He was born in Birmingham in 2000. Max is still learning the NHL game, so give him second-line minutes and some power play time.",
+  "cfg": 1
+ },
+ "DEA/VANX3.PCM": {
+  "wer": 0.058,
+  "names_not_heard": [
+   "Univ."
+  ],
+  "hyp": "Tom had two goals in 24 points in 39 games for Boston University in the NCAA last season. Vancouver drafted him in the first round in 2023. The season before, he had 25 points in 38 games. Keep Tom's game simple, chip the puck in and go to work in the corners.",
+  "cfg": 2
+ },
+ "DEA/VGKX1.PCM": {
+  "wer": 0.102,
+  "names_not_heard": [],
+  "hyp": "Breeden had 14 goals and 36 points in 68 games for Henderson's Silver Knights in the AHL last season last season. He was born in Kitchener in 2003. He stands 6 foot 1 and shoots right. Keep Breeden's game simple, chip the puck in and go to work in the corners."
+ },
+ "DEA/WPGX1.PCM": {
+  "wer": 0.057,
+  "names_not_heard": [],
+  "hyp": "Alex has 262 points in 584 NHL games over 8 seasons. Last season he had 15 goals and 31 points in 82 games. His best year was 1920 with 43 points. He was born in Eden in 1993. He was plus 21 last season. Trust Alex to protect a one goal lead."
+ },
+ "DEA/WSHX1.PCM": {
+  "wer": 0.059,
+  "names_not_heard": [],
+  "hyp": "Trevor has 147 points in 683 NHL games over 11 seasons. Last season he had 1 goal in 21 points in 82 games. He won the Stanley Cup in 15. He has played for 3 NHL teams. Trevor is at his best moving bodies out from in front of your net."
+ },
+ "OPE/ANAX3.PCM": {
+  "wer": 0.053,
+  "names_not_heard": [
+   "Olen"
+  ],
+  "hyp": "has 29 points in 88 NHL games over two seasons. Last season he had seven goals and 20 points in 62 games. Anaheim drafted him in the second round in 2021. He was born in Calgary in 2003. Olin is still learning the NHL game, so give him second-line minutes and some power play time.",
+  "cfg": 0
+ },
+ "OPE/BOSX2.PCM": {
+  "wer": 0.0,
+  "names_not_heard": [],
+  "hyp": "Mason has 46 points in 118 NHL games over two seasons. Last season he had 5 goals and 33 points in 77 games. Boston drafted him in the second round in 2020. Mason had 28 assists from the blue line, let him make the first pass out of your zone."
+ },
+ "OPE/BUFX1.PCM": {
+  "wer": 0.091,
+  "names_not_heard": [],
+  "hyp": "Jason has scored 217 goals in 423 points in 770 games over 14 NHL seasons. Last season he had 21 goals in 53 points in 73 games. He won the King Clancy trophy in 19. His best year was 1718 with 64 points. Use Jason on your second line where he can chip in."
+ },
+ "OPE/BUFX2.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [],
+  "hyp": "Jiri has 24 points in 63 NHL games over two seasons. Last season he had 15 goals and 24 points in 62 games. Buffalo drafted him in the first round in 2022. He was born in Kaden, Czechia in 2004. Use Jiri on your checking line to wear down the other team's top players."
+ },
+ "OPE/CARX1.PCM": {
+  "wer": 0.038,
+  "names_not_heard": [],
+  "hyp": "Jalen has 58 points in 263 NHL games over 5 seasons. Last season he had 7 goals in 18 points in 79 games. He was born in Ypsilanti in 1996. He stands 6 foot 1 and shoots right. Jalen is at his best moving bodies out from in front of your net."
+ },
+ "OPE/CBJX1.PCM": {
+  "wer": 0.0,
+  "names_not_heard": [],
+  "hyp": "Dante has 98 points in 377 NHL games over seven seasons. Last season he had 9 goals and 26 points in 68 games. Nashville drafted him in the first round in 2016. He was born in Coquitlam in 1998. He was plus 20 last season. Trust Dante to protect a one goal lead."
+ },
+ "OPE/CBJX2.PCM": {
+  "wer": 0.038,
+  "names_not_heard": [],
+  "hyp": "Dimitri brings two NHL seasons and 81 points in 148 games to the lineup. Last season he had 23 goals and 47 points in 73 games. Columbus drafted him in the fourth round in 2019. Dimitri is still learning the NHL game, so give him second-line minutes and some power play time."
+ },
+ "OPE/CGYX2.PCM": {
+  "wer": 0.098,
+  "names_not_heard": [],
+  "hyp": "Matvey had 36 goals in 79 points in 56 games for Showinigan cataractas in the QMJHL last season. Calgary drafted him in the first round in 2024. He was born in Kurgan, Russia in 2006. Matvey put up 79 points in 56 games. Use him on your second power play unit."
+ },
+ "OPE/CHIX1.PCM": {
+  "wer": 0.059,
+  "names_not_heard": [],
+  "hyp": "Andre has scored 153 goals in 387 points in 696 games over 11 NHL seasons. Last season he had 10 goals in 37 points in 79 games. He has two Stanley Cups in 18 and 22. Let Andre carry the puck and look for the late man, he had 27 assists."
+ },
+ "OPE/CHIX2.PCM": {
+  "wer": 0.0,
+  "names_not_heard": [],
+  "hyp": "Colton has played 25 NHL games so far. Last season he had 12 goals and 26 points in 33 games for Rockford Icehogs in the AHL. Chicago drafted him in the second round in 2021. Colton is still learning the NHL game, so give him second-line minutes and some power play time."
+ },
+ "OPE/CHIX3.PCM": {
+  "wer": 0.02,
+  "names_not_heard": [],
+  "hyp": "Matt brings nine NHL seasons and 175 points in 527 games to the lineup. Last season he had one goal and 40 points in 82 games. Boston drafted him in the third round in 2012. Let Matt carry the puck and look for the late man, he had 39 assists."
+ },
+ "OPE/DALX2.PCM": {
+  "wer": 0.035,
+  "names_not_heard": [
+   "Pitea"
+  ],
+  "hyp": "Nils has 44 points in 183 NHL games over 4 seasons. Last season he had 0 goals and 5 points in 39 games. The Rangers drafted him in the first round in 2018. He was born in PTO Sweden in 2000. He stands 6-foot-1 and shoots right. Give Nils regular shifts and keep it simple.",
+  "cfg": -1
+ },
+ "OPE/DALX3.PCM": {
+  "wer": 0.037,
+  "names_not_heard": [],
+  "hyp": "Thomas has 103 points in 197 NHL games over 4 seasons. Last season he had 16 goals in 50 points in 78 games. Dallas drafted him in the first round in 2019. He was born in Syracuse in 2001. Let Thomas jump into the play, he scores like a forward from the back end."
+ },
+ "OPE/DETX1.PCM": {
+  "wer": 0.054,
+  "names_not_heard": [],
+  "hyp": "Axel had 12 goals in 29 points in 46 games for Skeleftea IK in the SHL last season. Detroit drafted him in the first round in 2023. The season before, he had 18 points in 39 games. He was born in Gallivare, Sweden in 2005. Use Axel in a depth role and keep his shifts short."
+ },
+ "OPE/DETX2.PCM": {
+  "wer": 0.056,
+  "names_not_heard": [],
+  "hyp": "Marco has scored 19 goals in 37 points in 78 games over two NHL seasons. Last season he had 19 goals in 37 points in 77 games. Detroit drafted him in the first round in 2022. Marco is still learning the NHL game, so give him second-line minutes in some power play time."
+ },
+ "OPE/EDMX1.PCM": {
+  "wer": 0.058,
+  "names_not_heard": [],
+  "hyp": "Matias brings 14 NHL seasons and 360 points in 884 games to the lineup. Last season he had 9 goals and 33 points in 65 games. His best year was 23-24 with 45 points. Nashville drafted him in the fourth round in 2009. Give Matias regular shifts and keep it simple."
+ },
+ "OPE/EDMX2.PCM": {
+  "wer": 0.051,
+  "names_not_heard": [],
+  "hyp": "Trent has scored 55 goals in 109 points in 338 games over 7 NHL seasons. Last season he had 8 goals in 15 points in 58 games. His best year was 23-24 with 40 points. Boston drafted him in the first round in 2016. Use Trent on your checking line to wear down the other team's top players."
+ },
+ "OPE/FLAX2.PCM": {
+  "wer": 0.054,
+  "names_not_heard": [
+   "Eetu"
+  ],
+  "hyp": "He brings six NHL seasons and 129 points in 374 games to the lineup. Last season he had nine goals and 24 points in 80 games. He has two Stanley Cups in 24 and 25. His best year was 22-23 with 43 points. Put A2 on the ice to kill time and finish his checks.",
+  "cfg": 2
+ },
+ "OPE/LAKX1.PCM": {
+  "wer": 0.059,
+  "names_not_heard": [],
+  "hyp": "Andre brings three NHL seasons and 157 points in 219 games to the lineup. Last season he had 11 goals and 37 points in 66 games. His best year was 22-23 with 74 points. A passer first, Andre had 26 assists, put a shooter like Adrian Kemp on his wing."
+ },
+ "OPE/LAKX2.PCM": {
+  "wer": 0.183,
+  "names_not_heard": [
+   "Anze"
+  ],
+  "hyp": "Anjay has scored 440 goals in 1,278 points in 1,454 games over 19 NHL seasons. Last season he had 21 goals in 67 points in 81 games. He has two Stanley Cups in 12 and 14 and two Selk trophies in 16 and 18. A passer first, Anjay had 46 assists, put a shooter like Adrian Kemp on his wing.",
+  "cfg": -1
+ },
+ "OPE/MINX1.PCM": {
+  "wer": 0.04,
+  "names_not_heard": [],
+  "hyp": "Jonas has 260 points in 853 NHL games over 13 seasons. Last season he had 4 goals and 20 points in 50 games. Minnesota drafted him in the first round in 2011. He has played at 3 world championships. Use Jonas on your second line where he can chip in."
+ },
+ "OPE/MINX2.PCM": {
+  "wer": 0.037,
+  "names_not_heard": [],
+  "hyp": "Marco has 101 points in 185 NHL games over 4 seasons. Last season he had 24 goals in 60 points in 82 games. Minnesota drafted him in the first round in 2020. He has played at two world championships. Don't waste Marco's shot from the boards, set him up in close where he finishes."
+ },
+ "OPE/MTLX2.PCM": {
+  "wer": 0.038,
+  "names_not_heard": [],
+  "hyp": "Lane has scored 6 goals in 68 points in 84 games over two NHL seasons. Last season he had 6 goals in 66 points in 82 games. He won the Calder Trophy as top rookie in 25. Make Lane the trigger on your power play, 26 power play points last season say why."
+ },
+ "OPE/NJDX1.PCM": {
+  "wer": 0.017,
+  "names_not_heard": [],
+  "hyp": "Timo has 435 points in 621 NHL games over nine seasons. Last season he had 26 goals in 53 points in 80 games. His best year was 21-22 with 76 points. San Jose drafted him in the first round in 2015. Timo shoots from everywhere 239 times last season, so park a big body in front of the goalie."
+ },
+ "OPE/NSHX1.PCM": {
+  "wer": 0.037,
+  "names_not_heard": [],
+  "hyp": "played 23 NHL games so far. Last season he had 1 goal and 5 points in 13 games for Milwaukee Admirals in the AHL. Nashville drafted him in the fourth round in 2020. He was born in Stockholm, Sweden in 2000. Bring Adam along with sheltered minutes and he will keep improving.",
+  "cfg": 2
+ },
+ "OPE/NSHX2.PCM": {
+  "wer": 0.138,
+  "names_not_heard": [
+   "Erik"
+  ],
+  "hyp": "Eric has scored 153 goals in 337 points in 759 games over 12 NHL seasons. Last season he had 11 goals in 21 points in 69 games. His best year was 1718 with 55 points. Minnesota drafted him in the 7th round in 2009. Eric is a third-line grinder, send him in hard on the forecheck.",
+  "cfg": 2
+ },
+ "OPE/NSHX3.PCM": {
+  "wer": 0.077,
+  "names_not_heard": [
+   "Conn",
+   "Filip"
+  ],
+  "hyp": "Jonathan has 543 points in 716 NHL games over 12 seasons. Last season he had 21 goals and 56 points in 78 games. He won both the Stanley Cup and the Khan-Smithe Trophy in 23. A passer first, Jonathan had 35 assists, put a shooter like Philipp Forsberg on his wing.",
+  "cfg": 0
+ },
+ "OPE/NSHX4.PCM": {
+  "wer": 0.07,
+  "names_not_heard": [],
+  "hyp": "Michael has scored 95 goals in 219 points in 344 games over 6 NHL seasons. Last season he had 19 goals in 38 points in 76 games. His best year was 21-22 with 63 points. 11 of his 19 goals in 24-25 came on the power play. Give Michael regular shifts and keep it simple.",
+  "cfg": 0
+ },
+ "OPE/NYIX1.PCM": {
+  "wer": 0.069,
+  "names_not_heard": [],
+  "hyp": "Anders has 507 points in 841 NHL games over 13 seasons. Last season he had 29 goals in 54 points in 82 games. He won the King Clancy trophy in 24. His best year was 1718 with 62 points. He fired 233 shots last season, get Anders the puck in the high slot and let it go.",
+  "cfg": 0
+ },
+ "OPE/NYIX2.PCM": {
+  "wer": 0.018,
+  "names_not_heard": [],
+  "hyp": "Scott brings 11 NHL seasons and 125 points in 535 games to the lineup. Last season he had 3 goals and 9 points in 66 games. The Islanders drafted him in the second round in 2011. He was born in St. Louis in 1992. Put Scott out against the other team's top line, he finished plus 18.",
+  "cfg": 0
+ },
+ "OPE/NYRX1.PCM": {
+  "wer": 0.135,
+  "names_not_heard": [],
+  "hyp": "and 66 points in 167 games over 3 NHL seasons. Last Last season he had 20 goals and 45 points in 82 games. The Rangers drafted him in the second round in 2020. He was born in Toronto in 2002. Give will regular shifts and keep it simple."
+ },
+ "OPE/OTTX1.PCM": {
+  "wer": 0.056,
+  "names_not_heard": [],
+  "hyp": "Brady has scored 191 goals in 404 points in 512 games over 7 NHL seasons. Last season he had 29 goals in 55 points in 72 games. His best year was 22-23 with 83 points. Brady shoots from everywhere 296 times last season so park a big body in front of the goalie.",
+  "cfg": 0
+ },
+ "OPE/OTTX2.PCM": {
+  "wer": 0.0,
+  "names_not_heard": [],
+  "hyp": "Fabian brings four NHL seasons and 116 points in 247 games to the lineup. Last season he had 19 goals and, 41 points in 84 games. His best year was 23-24 with 44 points. New Jersey drafted him in the third round in 2017. Give Fabian regular shifts and keep it simple."
+ },
+ "OPE/OTTX3.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [],
+  "hyp": "Nick has 155 points in 633 NHL games over nine seasons. Last season he had three goals, and 21 points in 71 games. Detroit drafted him in the fifth round in 2009. He has played for three NHL teams. Use Nick to clear the crease and make the safe play up the boards."
+ },
+ "OPE/PHIX1.PCM": {
+  "wer": 0.093,
+  "names_not_heard": [],
+  "hyp": "Nick has scored 11 goals in 62 points in 373 games over 7 NHL seasons. Last season he had 3 goals in 20 points in 77 games. Minnesota drafted him in the 5th round in 2011. He has played for 3 NHL teams. Keep Nick at home and let Travis Sanheim join the rush.",
+  "cfg": 0
+ },
+ "OPE/PHIX2.PCM": {
+  "wer": 0.0,
+  "names_not_heard": [],
+  "hyp": "Owen brings six NHL seasons and 185 points in 347 games to the lineup. Last season he had 20 goals and 43 points in 77 games. His best year was 23-24 with 53 points. Florida drafted him in the first round in 2017. Use Owen on your second line where he can chip in.",
+  "cfg": 0
+ },
+ "OPE/PITX1.PCM": {
+  "wer": 0.069,
+  "names_not_heard": [],
+  "hyp": "Anthony brings 10 NHL seasons in 303 points in 507 games to the lineup. His best year was 1718 with 48 points. The season before, he had 45 points in 60 games. Detroit drafted him in the first round in 2013. Anthony put up 10 points in 10 games. Use him on your second power play unit."
+ },
+ "OPE/PITX2.PCM": {
+  "wer": 0.21,
+  "names_not_heard": [],
+  "hyp": "Evgeny brings 19 NHL seasons and 1,346 points in 1,213 games to the lineup. Last season he had 16 goals in 50 points in 68 games. He won the heart trophy as league MVP in 12 and has 3 Stanley Cups in 0-9, 16 and 17. A passer first, Evgeny had 34 assists, put a shooter like Brian Rust on his wing.",
+  "cfg": 0
+ },
+ "OPE/PITX3.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [],
+  "hyp": "Justin brings two NHL seasons and 29 points in 95 games to the lineup. Last season he had 11 goals and 22 points in 76 games. He was born in New Liskard in 1998. He stands 6 foot 7 and shoots right, put Justin on the ice to kill time and finish his checks.",
+  "cfg": 0
+ },
+ "OPE/SEAX1.PCM": {
+  "wer": 0.071,
+  "names_not_heard": [],
+  "hyp": "Jadon has 527 points in 811 NHL games over 14 seasons. Last season he had 26 goals in 49 points in 81 games, he won the Stanley Cup in 19. His best year was 14-15 with 63 points. Jadon scores the big ones with 6 winners last season, double shift him late in the third.",
+  "cfg": 0
+ },
+ "OPE/SEAX3.PCM": {
+  "wer": 0.058,
+  "names_not_heard": [],
+  "hyp": "Ryan has played 21 in HL games so far. Last season he had 18 goals and 37 points in 56 games for Coachella Valley Firebirds in the AHL. Seattle drafted him in the third round in 2021. Ryan is a solid depth player. Play him on the third line in the penalty kill."
+ },
+ "OPE/STLX1.PCM": {
+  "wer": 0.13,
+  "names_not_heard": [],
+  "hyp": "Braden has 685 points in 1,022 NHL games over 16 seasons. Last season he had 18 goals and 50 points in 82 games. He won the Stanley Cup in 19. His best year was 1718 with 70 points. Let Braden carry the puck and look for the late man. He had 32 assists.",
+  "cfg": 0
+ },
+ "OPE/STLX2.PCM": {
+  "wer": 0.017,
+  "names_not_heard": [],
+  "hyp": "Jordan has 332 points in 416 NHL games over seven seasons. Last season he had 36 goals in 70 points in 82 games. His best year was 21-22 with 75 points. St. Louis drafted him in the second round in 2016. Jordan shoots from everywhere 239 times last season so park a big body in front of the goalie."
+ },
+ "OPE/TBLX2.PCM": {
+  "wer": 0.068,
+  "names_not_heard": [],
+  "hyp": "Emil has scored one goal in 24 points in 113 games over two NHL seasons. Last season he had one goal in 19 points in 76 games. He plays a physical game with 105 penalty minutes last season. With 105 penalty minutes Emil will stand up for his teammates but keep him out of the box late in games."
+ },
+ "OPE/TBLX3.PCM": {
+  "wer": 0.035,
+  "names_not_heard": [],
+  "hyp": "Max has played 18 NHL games so far. Last season he, he had 9 goals and 34 points in 52 games for Syracuse Crunch in the AHL, Tampa Bay drafted him in the fourth round in 2019. The season before, he had 21 points in 49 games. Use Max in a depth roll and keep his shifts short."
+ },
+ "OPE/TORX1.PCM": {
+  "wer": 0.02,
+  "names_not_heard": [],
+  "hyp": "Brandon has 112 points in 637 NHL games over nine seasons. Last season he had one goal and 12 points in 83 games. Boston drafted him in the second round in 2015. He was born in Colorado Springs in 1996. Keep Brandon at home and let Jake McCabe join the rush."
+ },
+ "OPE/TORX2.PCM": {
+  "wer": 0.056,
+  "names_not_heard": [],
+  "hyp": "Macias has 130 points in 224 NHL games over four seasons. Last season he had 8 goals in 18 points in 55 games, his best year was 23-24 with 57 points. Arizona drafted him in the fourth round in 2019. Macias is a third-line grinder, send him in hard on the forecheck."
+ },
+ "OPE/UTAX1.PCM": {
+  "wer": 0.0,
+  "names_not_heard": [],
+  "hyp": "Jack has 82 points in 241 NHL games over four seasons. Last season he had 13 goals and 27 points in 82 games. Minnesota drafted him in the third round in 2018. He has played at two world championships. Put Jack on the ice to kill time and finish his checks."
+ },
+ "OPE/UTAX2.PCM": {
+  "wer": 0.06,
+  "names_not_heard": [],
+  "hyp": "John brings six NHL seasons and 121 points in 363 games to the lineup last season He had one goal and 14 points in 35 games Edmont and drafted him in the sixth round in 2015 He has played for three NHL teams give John regular shifts and keep it simple"
+ },
+ "OPE/VANX1.PCM": {
+  "wer": 0.036,
+  "names_not_heard": [],
+  "hyp": "Evander has scored 326 goals and 617 points in 930 games over 15 NHL seasons. His best year was 11-12 with 57 points. Atlanta drafted him in the first round in 2009. He has played at three world championships. Give Evander offensive minutes and let him use the skill that got him eight points."
+ },
+ "OPE/VGKX2.PCM": {
+  "wer": 0.034,
+  "names_not_heard": [],
+  "hyp": "Ivan has scored 126 goals in 290 points in 585 games over nine NHL seasons. Last season he had 23 goals in 51 points in 70 games. He has two Stanley Cups in 19 and 23. His best year was 21-22 with 60 points. Put Ivan out against the other team's top line. He finished plus 26."
+ },
+ "OPE/WSHX1.PCM": {
+  "wer": 0.019,
+  "names_not_heard": [],
+  "hyp": "Matt has 130 points in 438 NHL games over seven seasons. Last season he had three goals and 24 points in 69 games. Los Angeles drafted him in the seventh round in 2015. He was born in Detroit in 1995. He was plus 18 last season. Trust Matt to protect a one goal lead."
+ }
+}

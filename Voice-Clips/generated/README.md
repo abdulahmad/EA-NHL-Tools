@@ -10,6 +10,7 @@ voices. **No audio is in this folder** (see "Audio" below), and nothing here com
 | Sega CD scouting host ("Grant Ellery"): welcomes | Kokoro blend: 60% `am_eric`, 40% `am_adam`, 16276 Hz | 44 | 44 |
 | Sega CD scouting host: team write-ups | same | 108 | 108 |
 | Sega CD scouting host: player write-ups | same | 1,212 | 1,212 |
+| Sega CD scouting host: modern players that had no clip (added later, see below) | same | 175 | 215 (32 reuse a clip, 8 share one) |
 
 Every row of the four lists has a clip (1,484 of 1,484). The 12 Olympic coaches are in
 `../missing/ron_barr_segacd_coaches_optional.csv` and are not recorded (see `not_rendered.csv`). The voices are original
@@ -38,6 +39,28 @@ those files sit with the audio on the box and are not committed: `clips.csv` has
 The WAVs are on the machine that made them, not here. The Sega CD set alone is about 680 MB of game-format files, too big
 for a source repository, so none of the audio is committed. Nothing derived from the games' own audio is committed either: no
 reference WAVs, no splice test files, and no transcripts of the games' scripts.
+
+## The modern players added later
+
+The port plays a scouting clip by the player's name, and about a third of the first-line players shown in the 2025-26 Opening Night,
+2025-26 Trade Deadline and Current matchups had no clip (the first lists had six players a team). The 215 rows
+(`missing_modern_players_input.csv`, from the port's coverage report) were checked first: none of them has a clip that fails to match on
+spelling, accents, hyphens or "Jr." (no clip of the same set and team has the same name or a near one), so they were all written fresh.
+
+- `missing_modern_players.csv`: every row with its clip name (`OPE/<TEAM>X<n>.PCM`, `DEA/...`, `CUR/...`), and how it got its audio:
+  `new` (175 clips rendered), `same text as` (8 rows: the player is in both 2025-26 sets with the same "last season", so the Trade Deadline row
+  uses the Opening Night file) or `reuse of` (32 rows: the same player already had a clip in the other 2025-26 set, with the same facts and no
+  teammate named that is not on the new row's team, so that file is used).
+- `missing_modern_paragraphs.json`: each text with the facts it was built from and its source URLs (the NHL.com player page and stats
+  service of the player, and his NHL.com player page). Written by the same writer as the rest (`tools/write_missing.py` calls `write_paras.py`),
+  with the same shape rules and the same tip choice (balanced against the tips already used). A junior or college season split between
+  two clubs of one league is summed (the NHL page lists each club's part).
+- Checks (`checks/`): `verify_nhl_missing.json` (the text against the NHL.com stats service it was built from, so not an independent check: 0 mismatches in 175), `verify_hr_missing*.json`
+  (hockey-reference.com: 166 match, 1 player not found there, 8 junior/college players with no NHL games not covered; 0 mismatches),
+  `verify_bio_missing.json` (NHL Records draft table and the stats service's bios table: draft year, round, pick and team, birth year and
+  city, height, shooting side: 0 mismatches), `render_missing.json` (length, level, clipping), `asr_missing.json` (speech-recognition read-back).
+- Pronunciation: the respellings in `tools/make_paras.py` (`RESPELL`) were tried one by one against the speech recogniser (for
+  example "Eh-too", "Rim-oo-ski", "Veh-zee-nuh", and "A. H. L.", which the recogniser hears as the league where "A H L" came out as "N H L").
 
 ## Rules the write-ups follow
 

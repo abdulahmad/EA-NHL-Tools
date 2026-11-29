@@ -1,0 +1,216 @@
+set,team,player,clip,how,game file (scouting-host/game/)
+2025-26 Opening Night,ANA,Beckett Sennecke,OPE/ANAX1.PCM,reuse of DEA/ANALW.PCM,DEA_ANALW.wav
+2025-26 Opening Night,ANA,Jacob Trouba,OPE/ANAX2.PCM,reuse of DEA/ANARD.PCM,DEA_ANARD.wav
+2025-26 Opening Night,ANA,Olen Zellweger,OPE/ANAX3.PCM,new,OPE_ANAX3.wav
+2025-26 Opening Night,BOS,Elias Lindholm,OPE/BOSX1.PCM,reuse of DEA/BOSC.PCM,DEA_BOSC.wav
+2025-26 Opening Night,BOS,Mason Lohrei,OPE/BOSX2.PCM,new,OPE_BOSX2.wav
+2025-26 Opening Night,BUF,Jason Zucker,OPE/BUFX1.PCM,new,OPE_BUFX1.wav
+2025-26 Opening Night,BUF,Jiri Kulich,OPE/BUFX2.PCM,new,OPE_BUFX2.wav
+2025-26 Opening Night,CAR,Jalen Chatfield,OPE/CARX1.PCM,new,OPE_CARX1.wav
+2025-26 Opening Night,CBJ,Dante Fabbro,OPE/CBJX1.PCM,new,OPE_CBJX1.wav
+2025-26 Opening Night,CBJ,Dmitri Voronkov,OPE/CBJX2.PCM,new,OPE_CBJX2.wav
+2025-26 Opening Night,CGY,Kevin Bahl,OPE/CGYX1.PCM,reuse of DEA/CGYLD.PCM,DEA_CGYLD.wav
+2025-26 Opening Night,CGY,Matvei Gridin,OPE/CGYX2.PCM,new,OPE_CGYX2.wav
+2025-26 Opening Night,CHI,Andre Burakovsky,OPE/CHIX1.PCM,new,OPE_CHIX1.wav
+2025-26 Opening Night,CHI,Colton Dach,OPE/CHIX2.PCM,new,OPE_CHIX2.wav
+2025-26 Opening Night,CHI,Matt Grzelcyk,OPE/CHIX3.PCM,new,OPE_CHIX3.wav
+2025-26 Opening Night,COL,Martin Necas,OPE/COLX1.PCM,reuse of DEA/COLC.PCM,DEA_COLC.wav
+2025-26 Opening Night,DAL,Jason Robertson,OPE/DALX1.PCM,reuse of DEA/DALLW.PCM,DEA_DALLW.wav
+2025-26 Opening Night,DAL,Nils Lundkvist,OPE/DALX2.PCM,new,OPE_DALX2.wav
+2025-26 Opening Night,DAL,Thomas Harley,OPE/DALX3.PCM,new,OPE_DALX3.wav
+2025-26 Opening Night,DET,Axel Sandin-Pellikka,OPE/DETX1.PCM,new,OPE_DETX1.wav
+2025-26 Opening Night,DET,Marco Kasper,OPE/DETX2.PCM,new,OPE_DETX2.wav
+2025-26 Opening Night,EDM,Mattias Ekholm,OPE/EDMX1.PCM,new,OPE_EDMX1.wav
+2025-26 Opening Night,EDM,Trent Frederic,OPE/EDMX2.PCM,new,OPE_EDMX2.wav
+2025-26 Opening Night,FLA,Anton Lundell,OPE/FLAX1.PCM,reuse of DEA/FLAC.PCM,DEA_FLAC.wav
+2025-26 Opening Night,FLA,Eetu Luostarinen,OPE/FLAX2.PCM,new,OPE_FLAX2.wav
+2025-26 Opening Night,LAK,Andrei Kuzmenko,OPE/LAKX1.PCM,new,OPE_LAKX1.wav
+2025-26 Opening Night,LAK,Anze Kopitar,OPE/LAKX2.PCM,new,OPE_LAKX2.wav
+2025-26 Opening Night,MIN,Jonas Brodin,OPE/MINX1.PCM,new,OPE_MINX1.wav
+2025-26 Opening Night,MIN,Marco Rossi,OPE/MINX2.PCM,new,OPE_MINX2.wav
+2025-26 Opening Night,MTL,Kaiden Guhle,OPE/MTLX1.PCM,reuse of DEA/MTLRD.PCM,DEA_MTLRD.wav
+2025-26 Opening Night,MTL,Lane Hutson,OPE/MTLX2.PCM,new,OPE_MTLX2.wav
+2025-26 Opening Night,NJD,Timo Meier,OPE/NJDX1.PCM,new,OPE_NJDX1.wav
+2025-26 Opening Night,NSH,Adam Wilsby,OPE/NSHX1.PCM,new,OPE_NSHX1.wav
+2025-26 Opening Night,NSH,Erik Haula,OPE/NSHX2.PCM,new,OPE_NSHX2.wav
+2025-26 Opening Night,NSH,Jonathan Marchessault,OPE/NSHX3.PCM,new,OPE_NSHX3.wav
+2025-26 Opening Night,NSH,Michael Bunting,OPE/NSHX4.PCM,new,OPE_NSHX4.wav
+2025-26 Opening Night,NYI,Anders Lee,OPE/NYIX1.PCM,new,OPE_NYIX1.wav
+2025-26 Opening Night,NYI,Scott Mayfield,OPE/NYIX2.PCM,new,OPE_NYIX2.wav
+2025-26 Opening Night,NYR,Will Cuylle,OPE/NYRX1.PCM,new,OPE_NYRX1.wav
+2025-26 Opening Night,OTT,Brady Tkachuk,OPE/OTTX1.PCM,new,OPE_OTTX1.wav
+2025-26 Opening Night,OTT,Fabian Zetterlund,OPE/OTTX2.PCM,new,OPE_OTTX2.wav
+2025-26 Opening Night,OTT,Nick Jensen,OPE/OTTX3.PCM,new,OPE_OTTX3.wav
+2025-26 Opening Night,PHI,Nick Seeler,OPE/PHIX1.PCM,new,OPE_PHIX1.wav
+2025-26 Opening Night,PHI,Owen Tippett,OPE/PHIX2.PCM,new,OPE_PHIX2.wav
+2025-26 Opening Night,PHI,Trevor Zegras,OPE/PHIX3.PCM,reuse of DEA/PHIRW.PCM,DEA_PHIRW.wav
+2025-26 Opening Night,PIT,Anthony Mantha,OPE/PITX1.PCM,new,OPE_PITX1.wav
+2025-26 Opening Night,PIT,Evgeni Malkin,OPE/PITX2.PCM,new,OPE_PITX2.wav
+2025-26 Opening Night,PIT,Justin Brazeau,OPE/PITX3.PCM,new,OPE_PITX3.wav
+2025-26 Opening Night,SEA,Jaden Schwartz,OPE/SEAX1.PCM,new,OPE_SEAX1.wav
+2025-26 Opening Night,SEA,Ryan Lindgren,OPE/SEAX2.PCM,reuse of DEA/SEALD.PCM,DEA_SEALD.wav
+2025-26 Opening Night,SEA,Ryan Winterton,OPE/SEAX3.PCM,new,OPE_SEAX3.wav
+2025-26 Opening Night,SJS,Mario Ferraro,OPE/SJSX1.PCM,reuse of DEA/SJSRD.PCM,DEA_SJSRD.wav
+2025-26 Opening Night,SJS,Will Smith,OPE/SJSX2.PCM,reuse of DEA/SJSLW.PCM,DEA_SJSLW.wav
+2025-26 Opening Night,STL,Brayden Schenn,OPE/STLX1.PCM,new,OPE_STLX1.wav
+2025-26 Opening Night,STL,Jordan Kyrou,OPE/STLX2.PCM,new,OPE_STLX2.wav
+2025-26 Opening Night,STL,Philip Broberg,OPE/STLX3.PCM,reuse of DEA/STLLD.PCM,DEA_STLLD.wav
+2025-26 Opening Night,TBL,Brandon Hagel,OPE/TBLX1.PCM,reuse of DEA/TBLLW.PCM,DEA_TBLLW.wav
+2025-26 Opening Night,TBL,Emil Lilleberg,OPE/TBLX2.PCM,new,OPE_TBLX2.wav
+2025-26 Opening Night,TBL,Max Crozier,OPE/TBLX3.PCM,new,OPE_TBLX3.wav
+2025-26 Opening Night,TOR,Brandon Carlo,OPE/TORX1.PCM,new,OPE_TORX1.wav
+2025-26 Opening Night,TOR,Matias Maccelli,OPE/TORX2.PCM,new,OPE_TORX2.wav
+2025-26 Opening Night,UTA,Jack McBain,OPE/UTAX1.PCM,new,OPE_UTAX1.wav
+2025-26 Opening Night,UTA,John Marino,OPE/UTAX2.PCM,new,OPE_UTAX2.wav
+2025-26 Opening Night,UTA,Nick Schmaltz,OPE/UTAX3.PCM,reuse of DEA/UTAC.PCM,DEA_UTAC.wav
+2025-26 Opening Night,VAN,Evander Kane,OPE/VANX1.PCM,new,OPE_VANX1.wav
+2025-26 Opening Night,VGK,Brayden McNabb,OPE/VGKX1.PCM,reuse of DEA/VGKRD.PCM,DEA_VGKRD.wav
+2025-26 Opening Night,VGK,Ivan Barbashev,OPE/VGKX2.PCM,new,OPE_VGKX2.wav
+2025-26 Opening Night,WPG,Dylan DeMelo,OPE/WPGX1.PCM,reuse of DEA/WPGRD.PCM,DEA_WPGRD.wav
+2025-26 Opening Night,WSH,Matt Roy,OPE/WSHX1.PCM,new,OPE_WSHX1.wav
+2025-26 Opening Night,WSH,Rasmus Sandin,OPE/WSHX2.PCM,reuse of DEA/WSHRD.PCM,DEA_WSHRD.wav
+2025-26 Trade Deadline,ANA,Mason McTavish,DEA/ANAX1.PCM,reuse of OPE/ANAC.PCM,OPE_ANAC.wav
+2025-26 Trade Deadline,BOS,Andrew Peeke,DEA/BOSX1.PCM,new,DEA_BOSX1.wav
+2025-26 Trade Deadline,BOS,Marat Khusnutdinov,DEA/BOSX2.PCM,new,DEA_BOSX2.wav
+2025-26 Trade Deadline,BOS,Nikita Zadorov,DEA/BOSX3.PCM,reuse of OPE/BOSLD.PCM,OPE_BOSLD.wav
+2025-26 Trade Deadline,BUF,Josh Doan,DEA/BUFX1.PCM,new,DEA_BUFX1.wav
+2025-26 Trade Deadline,BUF,Josh Norris,DEA/BUFX2.PCM,reuse of OPE/BUFRW.PCM,OPE_BUFRW.wav
+2025-26 Trade Deadline,BUF,Noah Ostlund,DEA/BUFX3.PCM,new,DEA_BUFX3.wav
+2025-26 Trade Deadline,BUF,Rasmus Dahlin,DEA/BUFX4.PCM,reuse of OPE/BUFLD.PCM,OPE_BUFLD.wav
+2025-26 Trade Deadline,CAR,Jackson Blake,DEA/CARX1.PCM,new,DEA_CARX1.wav
+2025-26 Trade Deadline,CAR,Logan Stankoven,DEA/CARX2.PCM,new,DEA_CARX2.wav
+2025-26 Trade Deadline,CAR,Taylor Hall,DEA/CARX3.PCM,new,DEA_CARX3.wav
+2025-26 Trade Deadline,CBJ,Damon Severson,DEA/CBJX1.PCM,new,DEA_CBJX1.wav
+2025-26 Trade Deadline,CGY,Brayden Pachal,DEA/CGYX1.PCM,new,DEA_CGYX1.wav
+2025-26 Trade Deadline,CGY,Morgan Frost,DEA/CGYX2.PCM,new,DEA_CGYX2.wav
+2025-26 Trade Deadline,CHI,Andre Burakovsky,DEA/CHIX1.PCM,same text as OPE/CHIX1.PCM,OPE_CHIX1.wav
+2025-26 Trade Deadline,CHI,Wyatt Kaiser,DEA/CHIX2.PCM,new,DEA_CHIX2.wav
+2025-26 Trade Deadline,COL,Nathan MacKinnon,DEA/COLX1.PCM,reuse of OPE/COLC.PCM,OPE_COLC.wav
+2025-26 Trade Deadline,DAL,Nils Lundkvist,DEA/DALX1.PCM,same text as OPE/DALX2.PCM,OPE_DALX2.wav
+2025-26 Trade Deadline,DAL,Thomas Harley,DEA/DALX2.PCM,same text as OPE/DALX3.PCM,OPE_DALX3.wav
+2025-26 Trade Deadline,DET,J.T. Compher,DEA/DETX1.PCM,new,DEA_DETX1.wav
+2025-26 Trade Deadline,EDM,Darnell Nurse,DEA/EDMX1.PCM,reuse of OPE/EDMLD.PCM,OPE_EDMLD.wav
+2025-26 Trade Deadline,EDM,Jack Roslovic,DEA/EDMX2.PCM,new,DEA_EDMX2.wav
+2025-26 Trade Deadline,EDM,Vasily Podkolzin,DEA/EDMX3.PCM,new,DEA_EDMX3.wav
+2025-26 Trade Deadline,FLA,Dmitry Kulikov,DEA/FLAX1.PCM,new,DEA_FLAX1.wav
+2025-26 Trade Deadline,FLA,Donovan Sebrango,DEA/FLAX2.PCM,new,DEA_FLAX2.wav
+2025-26 Trade Deadline,FLA,Eetu Luostarinen,DEA/FLAX3.PCM,same text as OPE/FLAX2.PCM,OPE_FLAX2.wav
+2025-26 Trade Deadline,FLA,Evan Rodrigues,DEA/FLAX4.PCM,new,DEA_FLAX4.wav
+2025-26 Trade Deadline,LAK,Trevor Moore,DEA/LAKX1.PCM,new,DEA_LAKX1.wav
+2025-26 Trade Deadline,MIN,Mats Zuccarello,DEA/MINX1.PCM,new,DEA_MINX1.wav
+2025-26 Trade Deadline,MIN,Ryan Hartman,DEA/MINX2.PCM,new,DEA_MINX2.wav
+2025-26 Trade Deadline,MTL,Cole Caufield,DEA/MTLX1.PCM,reuse of OPE/MTLRW.PCM,OPE_MTLRW.wav
+2025-26 Trade Deadline,MTL,Lane Hutson,DEA/MTLX2.PCM,same text as OPE/MTLX2.PCM,OPE_MTLX2.wav
+2025-26 Trade Deadline,NJD,Brenden Dillon,DEA/NJDX1.PCM,new,DEA_NJDX1.wav
+2025-26 Trade Deadline,NJD,Jesper Bratt,DEA/NJDX2.PCM,new,DEA_NJDX2.wav
+2025-26 Trade Deadline,NJD,Simon Nemec,DEA/NJDX3.PCM,new,DEA_NJDX3.wav
+2025-26 Trade Deadline,NSH,Erik Haula,DEA/NSHX1.PCM,same text as OPE/NSHX2.PCM,OPE_NSHX2.wav
+2025-26 Trade Deadline,NSH,Luke Evangelista,DEA/NSHX2.PCM,new,DEA_NSHX2.wav
+2025-26 Trade Deadline,NYI,Emil Heineman,DEA/NYIX1.PCM,new,DEA_NYIX1.wav
+2025-26 Trade Deadline,NYI,Tony DeAngelo,DEA/NYIX2.PCM,reuse of OPE/NYIRD.PCM,OPE_NYIRD.wav
+2025-26 Trade Deadline,NYR,Alexis Lafreniere,DEA/NYRX1.PCM,new,DEA_NYRX1.wav
+2025-26 Trade Deadline,OTT,Michael Amadio,DEA/OTTX1.PCM,new,DEA_OTTX1.wav
+2025-26 Trade Deadline,OTT,Nick Cousins,DEA/OTTX2.PCM,new,DEA_OTTX2.wav
+2025-26 Trade Deadline,PHI,Carl Grundstrom,DEA/PHIX1.PCM,new,DEA_PHIX1.wav
+2025-26 Trade Deadline,PHI,Jamie Drysdale,DEA/PHIX2.PCM,reuse of OPE/PHIRD.PCM,OPE_PHIRD.wav
+2025-26 Trade Deadline,PHI,Owen Tippett,DEA/PHIX3.PCM,same text as OPE/PHIX2.PCM,OPE_PHIX2.wav
+2025-26 Trade Deadline,PIT,Parker Wotherspoon,DEA/PITX1.PCM,new,DEA_PITX1.wav
+2025-26 Trade Deadline,SEA,Adam Larsson,DEA/SEAX1.PCM,reuse of OPE/SEARD.PCM,OPE_SEARD.wav
+2025-26 Trade Deadline,SEA,Jared McCann,DEA/SEAX2.PCM,new,DEA_SEAX2.wav
+2025-26 Trade Deadline,SEA,Vince Dunn,DEA/SEAX3.PCM,new,DEA_SEAX3.wav
+2025-26 Trade Deadline,SJS,Collin Graf,DEA/SJSX1.PCM,new,DEA_SJSX1.wav
+2025-26 Trade Deadline,SJS,Shakir Mukhamadullin,DEA/SJSX2.PCM,new,DEA_SJSX2.wav
+2025-26 Trade Deadline,TBL,Anthony Cirelli,DEA/TBLX1.PCM,new,DEA_TBLX1.wav
+2025-26 Trade Deadline,TBL,Charle-Edouard D'Astous,DEA/TBLX2.PCM,new,DEA_TBLX2.wav
+2025-26 Trade Deadline,TBL,Ryan McDonagh,DEA/TBLX3.PCM,new,DEA_TBLX3.wav
+2025-26 Trade Deadline,TOR,Auston Matthews,DEA/TORX1.PCM,reuse of OPE/TORC.PCM,OPE_TORC.wav
+2025-26 Trade Deadline,TOR,Easton Cowan,DEA/TORX2.PCM,new,DEA_TORX2.wav
+2025-26 Trade Deadline,UTA,MacKenzie Weegar,DEA/UTAX1.PCM,reuse of OPE/CGYRD.PCM,OPE_CGYRD.wav
+2025-26 Trade Deadline,VAN,Linus Karlsson,DEA/VANX1.PCM,new,DEA_VANX1.wav
+2025-26 Trade Deadline,VAN,Max Sasson,DEA/VANX2.PCM,new,DEA_VANX2.wav
+2025-26 Trade Deadline,VAN,Tom Willander,DEA/VANX3.PCM,new,DEA_VANX3.wav
+2025-26 Trade Deadline,VGK,Braeden Bowman,DEA/VGKX1.PCM,new,DEA_VGKX1.wav
+2025-26 Trade Deadline,VGK,Ivan Barbashev,DEA/VGKX2.PCM,same text as OPE/VGKX2.PCM,OPE_VGKX2.wav
+2025-26 Trade Deadline,VGK,Noah Hanifin,DEA/VGKX3.PCM,reuse of OPE/VGKLD.PCM,OPE_VGKLD.wav
+2025-26 Trade Deadline,VGK,Rasmus Andersson,DEA/VGKX4.PCM,reuse of OPE/CGYLD.PCM,OPE_CGYLD.wav
+2025-26 Trade Deadline,WPG,Alex Iafallo,DEA/WPGX1.PCM,new,DEA_WPGX1.wav
+2025-26 Trade Deadline,WSH,Trevor van Riemsdyk,DEA/WSHX1.PCM,new,DEA_WSHX1.wav
+Current,ANA,Alex Killorn,CUR/ANAX1.PCM,new,CUR_ANAX1.wav
+Current,ANA,Ian Moore,CUR/ANAX2.PCM,new,CUR_ANAX2.wav
+Current,ANA,Lukas Dostal,CUR/ANAX3.PCM,new,CUR_ANAX3.wav
+Current,BOS,Connor Clifton,CUR/BOSX1.PCM,new,CUR_BOSX1.wav
+Current,BOS,Morgan Geekie,CUR/BOSX2.PCM,new,CUR_BOSX2.wav
+Current,BUF,Jiri Kulich,CUR/BUFX1.PCM,new,CUR_BUFX1.wav
+Current,BUF,Josh Doan,CUR/BUFX2.PCM,new,CUR_BUFX2.wav
+Current,BUF,Mattias Samuelsson,CUR/BUFX3.PCM,new,CUR_BUFX3.wav
+Current,CAR,Andrei Svechnikov,CUR/CARX1.PCM,new,CUR_CARX1.wav
+Current,CAR,Jalen Chatfield,CUR/CARX2.PCM,new,CUR_CARX2.wav
+Current,CAR,Pyotr Kochetkov,CUR/CARX3.PCM,new,CUR_CARX3.wav
+Current,CAR,William Carrier,CUR/CARX4.PCM,new,CUR_CARX4.wav
+Current,CBJ,Damon Severson,CUR/CBJX1.PCM,new,CUR_CBJX1.wav
+Current,CBJ,Jet Greaves,CUR/CBJX2.PCM,new,CUR_CBJX2.wav
+Current,CBJ,Valeri Nichushkin,CUR/CBJX3.PCM,new,CUR_CBJX3.wav
+Current,CGY,Dustin Wolf,CUR/CGYX1.PCM,new,CUR_CGYX1.wav
+Current,CHI,Anton Frondell,CUR/CHIX1.PCM,new,CUR_CHIX1.wav
+Current,CHI,Ryan Donato,CUR/CHIX2.PCM,new,CUR_CHIX2.wav
+Current,CHI,Sam Rinzel,CUR/CHIX3.PCM,new,CUR_CHIX3.wav
+Current,COL,Brett Kulak,CUR/COLX1.PCM,new,CUR_COLX1.wav
+Current,COL,Scott Wedgewood,CUR/COLX2.PCM,new,CUR_COLX2.wav
+Current,COL,T.J. Hughes,CUR/COLX3.PCM,new,CUR_COLX3.wav
+Current,DAL,Esa Lindell,CUR/DALX1.PCM,new,CUR_DALX1.wav
+Current,DAL,Sam Steel,CUR/DALX2.PCM,new,CUR_DALX2.wav
+Current,DET,Ben Chiarot,CUR/DETX1.PCM,new,CUR_DETX1.wav
+Current,DET,Daniil Tarasov,CUR/DETX2.PCM,new,CUR_DETX2.wav
+Current,EDM,Devon Levi,CUR/EDMX1.PCM,new,CUR_EDMX1.wav
+Current,EDM,Mattias Ekholm,CUR/EDMX2.PCM,new,CUR_EDMX2.wav
+Current,EDM,Vasily Podkolzin,CUR/EDMX3.PCM,new,CUR_EDMX3.wav
+Current,FLA,Aaron Ekblad,CUR/FLAX1.PCM,new,CUR_FLAX1.wav
+Current,LAK,Anton Forsberg,CUR/LAKX1.PCM,new,CUR_LAKX1.wav
+Current,LAK,Artemi Panarin,CUR/LAKX2.PCM,new,CUR_LAKX2.wav
+Current,MTL,Alex Newhook,CUR/MTLX1.PCM,new,CUR_MTLX1.wav
+Current,MTL,David Reinbacher,CUR/MTLX2.PCM,new,CUR_MTLX2.wav
+Current,MTL,Jake Evans,CUR/MTLX3.PCM,new,CUR_MTLX3.wav
+Current,MTL,Jakub Dobes,CUR/MTLX4.PCM,new,CUR_MTLX4.wav
+Current,NSH,Adam Wilsby,CUR/NSHX1.PCM,new,CUR_NSHX1.wav
+Current,NSH,Justus Annunen,CUR/NSHX2.PCM,new,CUR_NSHX2.wav
+Current,NSH,Mavrik Bourque,CUR/NSHX3.PCM,new,CUR_NSHX3.wav
+Current,NYI,Brayden Schenn,CUR/NYIX1.PCM,new,CUR_NYIX1.wav
+Current,NYI,Victor Eklund,CUR/NYIX2.PCM,new,CUR_NYIX2.wav
+Current,NYR,Joonas Korpisalo,CUR/NYRX1.PCM,new,CUR_NYRX1.wav
+Current,NYR,Tye Kartye,CUR/NYRX2.PCM,new,CUR_NYRX2.wav
+Current,NYR,Vladislav Gavrikov,CUR/NYRX3.PCM,new,CUR_NYRX3.wav
+Current,OTT,Artem Zub,CUR/OTTX1.PCM,new,CUR_OTTX1.wav
+Current,OTT,Fabian Zetterlund,CUR/OTTX2.PCM,new,CUR_OTTX2.wav
+Current,OTT,Samuel Ersson,CUR/OTTX3.PCM,new,CUR_OTTX3.wav
+Current,PHI,Joseph Woll,CUR/PHIX1.PCM,new,CUR_PHIX1.wav
+Current,PIT,Avery Hayes,CUR/PITX1.PCM,new,CUR_PITX1.wav
+Current,PIT,Kaedan Korczak,CUR/PITX2.PCM,new,CUR_PITX2.wav
+Current,PIT,Tommy Novak,CUR/PITX3.PCM,new,CUR_PITX3.wav
+Current,SEA,Adam Larsson,CUR/SEAX1.PCM,new,CUR_SEAX1.wav
+Current,SEA,Berkly Catton,CUR/SEAX2.PCM,new,CUR_SEAX2.wav
+Current,SEA,Jordan Eberle,CUR/SEAX3.PCM,new,CUR_SEAX3.wav
+Current,SEA,Vince Dunn,CUR/SEAX4.PCM,new,CUR_SEAX4.wav
+Current,SJS,Adam Gaudette,CUR/SJSX1.PCM,new,CUR_SJSX1.wav
+Current,SJS,Alex Nedeljkovic,CUR/SJSX2.PCM,new,CUR_SJSX2.wav
+Current,SJS,Michael Kesselring,CUR/SJSX3.PCM,new,CUR_SJSX3.wav
+Current,STL,Jake Neighbours,CUR/STLX1.PCM,new,CUR_STLX1.wav
+Current,STL,Jordan Binnington,CUR/STLX2.PCM,new,CUR_STLX2.wav
+Current,STL,Logan Mailloux,CUR/STLX3.PCM,new,CUR_STLX3.wav
+Current,TBL,Andrei Vasilevskiy,CUR/TBLX1.PCM,new,CUR_TBLX1.wav
+Current,TBL,Brayden Point,CUR/TBLX2.PCM,new,CUR_TBLX2.wav
+Current,TBL,Charle-Edouard D'Astous,CUR/TBLX3.PCM,new,CUR_TBLX3.wav
+Current,TBL,Sam O'Reilly,CUR/TBLX4.PCM,new,CUR_TBLX4.wav
+Current,TOR,Ryan Tverberg,CUR/TORX1.PCM,new,CUR_TORX1.wav
+Current,TOR,Sergei Bobrovsky,CUR/TORX2.PCM,new,CUR_TORX2.wav
+Current,UTA,Andrew Peeke,CUR/UTAX1.PCM,new,CUR_UTAX1.wav
+Current,UTA,Lawson Crouse,CUR/UTAX2.PCM,new,CUR_UTAX2.wav
+Current,UTA,Sebastian Cossa,CUR/UTAX3.PCM,new,CUR_UTAX3.wav
+Current,VAN,Filip Chytil,CUR/VANX1.PCM,new,CUR_VANX1.wav
+Current,VAN,Jonathan Lekkerimaki,CUR/VANX2.PCM,new,CUR_VANX2.wav
+Current,VAN,Kevin Lankinen,CUR/VANX3.PCM,new,CUR_VANX3.wav
+Current,VGK,Adin Hill,CUR/VGKX1.PCM,new,CUR_VGKX1.wav
+Current,VGK,Braeden Bowman,CUR/VGKX2.PCM,new,CUR_VGKX2.wav
+Current,VGK,Ivan Barbashev,CUR/VGKX3.PCM,new,CUR_VGKX3.wav
+Current,WPG,Neal Pionk,CUR/WPGX1.PCM,new,CUR_WPGX1.wav
+Current,WPG,Nico Daws,CUR/WPGX2.PCM,new,CUR_WPGX2.wav
+Current,WSH,Pierre-Luc Dubois,CUR/WSHX1.PCM,new,CUR_WSHX1.wav
