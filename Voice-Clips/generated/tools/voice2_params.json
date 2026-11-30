@@ -1,0 +1,182 @@
+{
+ "rink-announcer": {
+  "name": "Walt Kerrigan",
+  "blend": {
+   "am_fenrir": 0.6,
+   "am_adam": 0.4
+  },
+  "speed": 0.95,
+  "f0": 0,
+  "range": 1.0,
+  "kinds": {
+   "TEA": {
+    "f0": 172,
+    "range": 0.8,
+    "sps": 4.5,
+    "tmpl": [
+     -4.55,
+     -1.55,
+     -0.19,
+     0.29,
+     0.22,
+     0.71,
+     0.42,
+     0.37
+    ],
+    "tscale": 1.0,
+    "dips": 1.3
+   },
+   "FRM": {
+    "f0": 126,
+    "range": 1.0,
+    "sps": 3.28,
+    "delta": 2.0,
+    "dips": 0.6
+   },
+   "PEN": {
+    "f0": 120,
+    "range": 1.4,
+    "sps": 3.16,
+    "delta": 6.0,
+    "dips": 0.7
+   },
+   "COR": {
+    "f0": 148,
+    "range": 0.8,
+    "sps": 3.51,
+    "delta": -1.0,
+    "dips": 0.7
+   }
+  },
+  "reverb": true,
+  "rt": 1.5,
+  "wet": 0.5,
+  "hp": 70,
+  "presence": 0.3,
+  "lead": 0.03,
+  "tail": 0.3,
+  "thr": -22,
+  "ratio": 1.3,
+  "rms": -17.0,
+  "peak": -1.5,
+  "lp_game": 4800,
+  "tscale": 0.85,
+  "force_peak": false,
+  "noise": -43,
+  "dip_db": -45,
+  "dip_w": 0.06,
+  "eq_depth": 1.15
+ },
+ "highlights-host": {
+  "name": "Dale Whitmore",
+  "blend": {
+   "am_adam": 0.7,
+   "am_santa": 0.3
+  },
+  "speed": 0.9,
+  "f0": 186,
+  "range": 0.8,
+  "kinds": {
+   "AWA": {
+    "f0": 190,
+    "range": 0.8,
+    "sps": 3.45,
+    "tail": 0.0,
+    "tmpl": [
+     -5.25,
+     -1.34,
+     2.19,
+     3.72,
+     4.14,
+     3.56,
+     -1.54,
+     -3.24
+    ]
+   },
+   "RNK": {
+    "f0": 205,
+    "range": 0.7,
+    "sps": 5.45,
+    "tail": 0.0,
+    "tmpl": [
+     -3.7,
+     1.92,
+     1.99,
+     1.53,
+     1.11,
+     0.67,
+     -2.91,
+     -6
+    ]
+   },
+   "HOM": {
+    "f0": 170,
+    "range": 0.8,
+    "sps": 3.73,
+    "tail": 0.01,
+    "tmpl": [
+     -2.31,
+     -0.02,
+     3.21,
+     3.32,
+     2.54,
+     0.85,
+     -2.58,
+     -6
+    ]
+   }
+  },
+  "reverb": false,
+  "hp": 85,
+  "lead": 0.0,
+  "tail": 0.04,
+  "thr": -24,
+  "ratio": 1.3,
+  "rms": -14.3,
+  "peak": -1.2,
+  "lp_game": 4800,
+  "tscale": 1.0,
+  "force_peak": false,
+  "noise": -43.5,
+  "trim_tail": 0.0
+ },
+ "scouting-host": {
+  "name": "Grant Ellery",
+  "blend": {
+   "am_fenrir": 0.7,
+   "am_adam": 0.3
+  },
+  "speed": 1.17,
+  "f0": 166,
+  "range": 1.0,
+  "split_sentences": true,
+  "sentence_pause": 0.3,
+  "sentence_pause_sd": 0.45,
+  "clause_pause": 0.0,
+  "pause_min": 0.12,
+  "pause_max": 0.7,
+  "reverb": false,
+  "hp": 85,
+  "lead": 0.03,
+  "tail": 0.25,
+  "thr": -22,
+  "ratio": 1.3,
+  "rms": -18.5,
+  "peak": -0.3,
+  "lp_game": 7000,
+  "comma_drop": 0.5,
+  "force_peak": false,
+  "noise": -45,
+  "tmpl": [
+   1.3,
+   -0.8,
+   -0.5,
+   -0.6,
+   -0.3,
+   0.5,
+   1.0,
+   -0.3
+  ],
+  "tscale": 1.0
+ }
+}
