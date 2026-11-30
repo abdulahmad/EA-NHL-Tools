@@ -21,3 +21,8 @@ Style reference only: the era's clips are measured (pitch, rate, pauses, loudnes
 
 ## Final voices (chosen from the round-4 reels)
 `voice2_params.json` holds the locked per-role settings (see its `_selection` entry): **rink announcer = Round 3**, **highlights host = Round 2**, **scouting host = Round 2**. The complete parameter sets of each round, with that round's EQ curve embedded, are kept as `voice2_params_r2.json`, `voice2_params_r3.json` and `voice2_params_r4.json` (the round-4 candidate; the round-4 tools read it from there). `voice2.py` reads `voice2_params.json` only. `regen_clips.py` renders every row of the port's `mods/voice-clips/clips.csv` with these settings.
+
+## Full regeneration with the final voices (NHL94Genesis-C-Port `mods/voice-clips`)
+- `regen_clips.py <mods/voice-clips> [--redo FILE]` renders each unique game file of `clips.csv` (1,659: 45 rink, 75 highlights, 1,539 scouting; masters for rink and highlights) from its `text said`, to FLAC; `finalize_regen.py` rewrites `pcm_sha256.csv` and the `length in seconds` column. Rink and highlights clips are held to the longest retail clip of their kind (re-rendered 5% faster per step until they fit): 20 highlights clips needed it (up to 1.55x).
+- The 215 modern matchup players are all covered (175 own clips + 40 rows that reuse the same player's file in the other set); no rows had to be added.
+- Read-back: whole-set Whisper on the 16 kHz game files is unreliable for the scouting voice (hiss; the recogniser drops words or stops early: mean WER about 0.7 even where the dry synthesis reads back at 0.15). `regen_readback.py` reads the rink/highlights masters and the dry synthesis of a scouting sample instead. Lexicon fixes: Michal, Matias, Libor, Dalibor (8 clips re-rendered).

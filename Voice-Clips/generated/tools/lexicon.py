@@ -10,7 +10,7 @@ def spell(word): return " ".join(LETTERS[c] for c in word if c in LETTERS)
 SPELLED = ["NHL", "AHL", "OHL", "WHL", "SHL", "DEL", "NL", "SL", "KHL", "QMJHL", "NCAA", "USHL", "ECHL", "MHL", "CIS", "NTDP", "USDP", "MVP", "HC", "EV", "ZSC", "GC", "HPK", "BK", "IF", "ERC", "IK", "HV", "SC", "EHC", "TPS", "ICEHL"]
 # names and terms: the way a hockey fan says them (IPA; checked by speech recognition on the rendered clip)
 NAMES = {
-    "Hart": "hˈɑɹt", "Conn": "kˈɑn", "Smythe": "smˈɪθ", "Selke": "sˈɛlki", "Liiga": "lˈiɡɑ", "Ligue": "lˈiɡ", "Pustertal": "pˈʊstəɹtˌɑl", "Ingolstadt": "ˈɪŋɡɔlʃtˌɑt",
+    "Hart": "hˈɑɹt", "Conn": "kˈɑn", "Smythe": "smˈɪθ", "Selke": "sˈɛlki", "Liiga": "lˈiɡɑ", "Michal": "mˈikɑl", "Matias": "mɑtˈiɑs", "Libor": "lˈibɔɹ", "Dalibor": "dˈɑlibɔɹ", "Ligue": "lˈiɡ", "Pustertal": "pˈʊstəɹtˌɑl", "Ingolstadt": "ˈɪŋɡɔlʃtˌɑt",
     "Pardubice": "pˈɑɹdubˌitsɛ", "Vitkovice": "vˈɪtkɔvˌitsɛ", "Vítkovice": "vˈɪtkɔvˌitsɛ", "Ocelari": "ˈɔtsɛlˌɑɹi", "Oceláři": "ˈɔtsɛlˌɑɹi", "Trinec": "tɹˈɪnɛts", "Třinec": "tɹˈɪnɛts", "Sandis": "sˈɑndɪs",
     "Vezina": "vɛzˈinə", "Joonas": "jˈOnɑs", "Eetu": "ˈAtu", "Piteå": "pˈitɛˌO", "Pitea": "pˈitɛˌO", "Brynäs": "bɹˈinɛs", "Rimouski": "ɹɪmˈuski",
     "Charle-Edouard": "ʃɑɹlˈA ˈɛdwɑɹd", "Charle-Édouard": "ʃɑɹlˈA ˈɛdwɑɹd", "Kaedan": "kˈAdən", "Marat": "mɑɹˈɑt", "Shakir": "ʃɑkˈiɹ", "Coquitlam": "kOkwˈɪtləm",
