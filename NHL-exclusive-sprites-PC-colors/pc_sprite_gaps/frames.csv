@@ -1,0 +1,60 @@
+batch,kind,tag,source,w,h,xoff,yoff,silhouette_mismatch,invalid,outside_zone_or_stock,png_roundtrip,bank
+1,box man,0026,Crowd.anim frame 1Ah (home twin 1Dh),16,32,8,32,0,,,True,XBOX.PPV
+1,box man,0027,Crowd.anim frame 1Bh (home twin 1Eh),16,32,8,32,0,,,True,XBOX.PPV
+1,box man,0028,Crowd.anim frame 1Ch (home twin 1Fh),16,32,8,32,0,,,True,XBOX.PPV
+1,box man,0057,Crowd.anim frame 39h (home twin 3Ch),16,24,8,24,0,,,True,XBOX.PPV
+1,box man,0058,Crowd.anim frame 3Ah (home twin 3Dh),16,24,8,24,0,,,True,XBOX.PPV
+1,box man,0059,Crowd.anim frame 3Bh (home twin 3Eh),16,24,8,24,0,,,True,XBOX.PPV
+2,sprite,0539,94G frame 539,32,32,16,28,0,,,True,XGAP.PPV
+2,sprite,0540,94G frame 540,32,32,16,28,0,,,True,XGAP.PPV
+2,sprite,0541,94G frame 541,31,32,16,28,0,,,True,XGAP.PPV
+2,sprite,0542,94G frame 542,24,32,7,27,0,,,True,XGAP.PPV
+2,sprite,0543,94G frame 543,24,32,7,27,0,,,True,XGAP.PPV
+2,sprite,0544,94G frame 544,24,32,7,27,0,,,True,XGAP.PPV
+2,sprite,0545,94G frame 545,24,32,6,29,0,,,True,XGAP.PPV
+2,sprite,0546,94G frame 546,24,32,6,29,0,,,True,XGAP.PPV
+2,sprite,0547,94G frame 547,24,32,6,29,0,,,True,XGAP.PPV
+2,sprite,0548,94G frame 548,32,32,16,27,0,,,True,XGAP.PPV
+2,sprite,0549,94G frame 549,32,32,16,27,0,,,True,XGAP.PPV
+2,sprite,0550,94G frame 550,32,32,16,27,0,,,True,XGAP.PPV
+2,sprite,0551,94G frame 551,40,32,19,25,0,,,True,XGAP.PPV
+2,sprite,0552,94G frame 552,32,32,19,25,0,,,True,XGAP.PPV
+2,sprite,0553,94G frame 553,32,32,19,25,0,,,True,XGAP.PPV
+2,sprite,0554,94G frame 554,24,32,19,20,0,,,True,XGAP.PPV
+2,sprite,0555,94G frame 555,24,32,19,20,0,,,True,XGAP.PPV
+2,sprite,0556,94G frame 556,24,32,19,20,0,,,True,XGAP.PPV
+2,sprite,0557,94G frame 557,16,32,14,27,0,,,True,XGAP.PPV
+2,sprite,0558,94G frame 558,16,33,14,27,0,,,True,XGAP.PPV
+2,sprite,0559,94G frame 559,16,32,14,27,0,,,True,XGAP.PPV
+2,sprite,0560,94G frame 560,24,32,18,27,0,,,True,XGAP.PPV
+2,sprite,0561,94G frame 561,24,32,18,27,0,,,True,XGAP.PPV
+2,sprite,0562,94G frame 562,24,32,18,27,0,,,True,XGAP.PPV
+3,sprite,0658,94G frame 658,32,32,12,27,0,,,True,XGAP.PPV
+3,sprite,0660,94G frame 660,24,31,9,25,0,,,True,XGAP.PPV
+3,sprite,0661,94G frame 661,24,39,10,29,0,,,True,XGAP.PPV
+3,sprite,0662,94G frame 662,24,32,9,26,0,,,True,XGAP.PPV
+3,sprite,0668,94G frame 668,24,32,12,25,0,,,True,XGAP.PPV
+3,sprite,0672,94G frame 672,29,40,9,28,0,,,True,XGAP.PPV
+3,sprite,0709,94G frame 709,32,32,15,29,0,,,True,XGAP.PPV
+3,sprite,0674,94G frame 674,24,40,9,32,0,,,True,XGAP.PPV
+3,sprite,0675,94G frame 675,26,32,7,30,0,,,True,XGAP.PPV
+3,sprite,0676,94G frame 676,30,40,16,32,0,,,True,XGAP.PPV
+3,sprite,0679,94G frame 679,24,32,6,28,0,,,True,XGAP.PPV
+3,sprite,0685,94G frame 685,16,32,-1,26,0,,,True,XGAP.PPV
+3,sprite,0699,94G frame 699,25,32,16,25,0,,,True,XGAP.PPV
+3,sprite,0702,94G frame 702,24,40,10,32,0,,,True,XGAP.PPV
+3,sprite,0703,94G frame 703,24,32,12,28,0,,,True,XGAP.PPV
+3,sprite,0704,94G frame 704,32,32,16,29,0,,,True,XGAP.PPV
+4,sprite,0381,94G frame 381,32,32,27,27,0,,,True,XGAP.PPV
+4,sprite,0382,94G frame 382,28,24,20,30,0,,,True,XGAP.PPV
+4,sprite,0383,94G frame 383,24,24,18,29,0,,,True,XGAP.PPV
+4,sprite,0771,94G frame 771,24,43,13,40,0,,,True,XGAP.PPV
+4,sprite,0772,94G frame 772,24,36,17,30,0,,,True,XGAP.PPV
+4,sprite,0773,94G frame 773,24,32,15,24,0,,,True,XGAP.PPV
+4,sprite,0777,94G frame 777,54,24,20,18,0,,,True,XGAP.PPV
+4,sprite,0785,94G frame 785,56,24,36,18,0,,,True,XGAP.PPV
+4,sprite,0746,94G frame 746,31,40,20,31,0,,,True,XGAP.PPV
+4,sprite,0754,94G frame 754,24,36,16,30,0,,,True,XGAP.PPV
+4,sprite,0755,94G frame 755,22,43,14,33,0,,,True,XGAP.PPV
+4,sprite,0756,94G frame 756,32,41,17,30,0,,,True,XGAP.PPV
+4,sprite,0802,94G frame 802,16,32,10,28,0,,,True,XGAP.PPV
