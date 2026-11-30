@@ -20,11 +20,24 @@ def style(blend):
     return _st[key]
 def trim(a, sr, lead=0.02, tail=0.02, rel=-45):
     s, e = speech_bounds(a, sr, rel); return a[max(0, s - int(lead * sr)): e + int(tail * sr)]
-def retune(a, sr, f0, rng, delta=None, tmpl=None, tscale=1.0):
+def _stretch(m, pt, a, sr, st):
+    """lengthen the stressed vowel (the loudest voiced nucleus) by factor st[0] over about st[1] seconds (Praat duration tier on the same Manipulation)"""
+    f, w = st; n = call(pt, "Get number of points"); t = np.array([call(pt, "Get time from index", i) for i in range(1, n + 1)]); hop = int(0.005 * sr)
+    e = np.array([np.sqrt(np.mean(a[i:i + 2 * hop] ** 2)) for i in range(0, len(a) - 2 * hop, hop)]); e = np.convolve(e, np.ones(5) / 5, "same")
+    ev = np.array([e[min(len(e) - 1, int(x / 0.005))] for x in t]); ev = np.convolve(ev, np.ones(5) / 5, "same"); tc = float(t[int(np.argmax(ev))]); r = 0.03
+    dt = call("Create DurationTier", "st", 0, len(a) / sr)
+    for x, v in ((tc - w / 2 - r, 1.0), (tc - w / 2, f), (tc + w / 2, f), (tc + w / 2 + r, 1.0)):
+        call(dt, "Add point", float(np.clip(x, 0, len(a) / sr)), v)
+    call([dt, m], "Replace duration tier")
+def fshift(a, sr, ratio):
+    """formant shift ratio (all formants x ratio, pitch and duration untouched) via Praat Change gender"""
+    if not ratio or abs(ratio - 1) < 1e-3: return a
+    return call(parselmouth.Sound(a, sr), "Change gender", 75, 600, ratio, 0, 1, 1).values[0].astype(np.float64)
+def retune(a, sr, f0, rng, delta=None, tmpl=None, tscale=1.0, stretch=None):
     """pitch median -> f0 Hz, pitch range x rng, and either the end-minus-start slope of the contour -> delta semitones, or (round 2) the whole slow contour
     -> a per-kind template (8 points over the voiced stretch, semitones re the median; measured on the era's clips as a style reference) while the clip's own
     fast word-level movement is kept; durations and formants untouched (Praat PSOLA through a Manipulation object)"""
-    if not f0 and rng == 1.0 and delta is None and tmpl is None: return a
+    if not f0 and rng == 1.0 and delta is None and tmpl is None and not stretch: return a
     snd = parselmouth.Sound(a, sr)
     m = call(snd, "To Manipulation", 0.01, 70, 400); pt = call(m, "Extract pitch tier")
     n = call(pt, "Get number of points")
@@ -39,13 +52,15 @@ def retune(a, sr, f0, rng, delta=None, tmpl=None, tscale=1.0):
         npt = call("Create PitchTier", "r2", call(pt, "Get start time"), call(pt, "Get end time"))
         for ti, fi in zip(t, f): call(npt, "Add point", float(ti), float(fi))
         call([npt, m], "Replace pitch tier")
+        if stretch: _stretch(m, pt, a, sr, stretch)
         return call(m, "Get resynthesis (overlap-add)").values[0].astype(np.float64)
     own = 12 * np.log2(np.median(v[-q:]) / np.median(v[:q]))
     slope = 0.0 if delta is None else (delta - own * rng)
     call(pt, "Formula", f"{f0 or med}*(self/{med})^{rng}*2^((((x-xmin)/(xmax-xmin))-0.5)*{slope}/12)")
     call([pt, m], "Replace pitch tier")
+    if stretch: _stretch(m, pt, a, sr, stretch)
     return call(m, "Get resynthesis (overlap-add)").values[0].astype(np.float64)
-def articulate(a, sr, per_s, depth_db=-40, width=0.06, rng=None):
+def articulate(a, sr, per_s, depth_db=-40, width=0.06, rng=None, dmin=6):
     """the era's announcer articulates: 30-60 ms breaks between words/name parts. Deepen the natural energy valleys of the clip (no timing from the model is available)
     to per_s breaks per second of speech, 'width' s wide, depth_db deep (raised-cosine window)."""
     if not per_s: return a
@@ -56,7 +71,7 @@ def articulate(a, sr, per_s, depth_db=-40, width=0.06, rng=None):
     for i in range(max(lo, w), min(hi, n - w)):
         if e[i] == e[i - 3:i + 4].min():
             left = e[i - w:i].max(); right = e[i + 1:i + w + 1].max()
-            if min(left, right) - e[i] > 6: cand.append((e[i] - min(left, right), i))
+            if min(left, right) - e[i] > dmin: cand.append((e[i] - min(left, right), i))
     cand.sort(); want = per_s * span; k = int(want) + (1 if (rng or np.random.default_rng(0)).random() < want - int(want) else 0); chosen = []
     for _, i in cand:
         if len(chosen) >= k: break
@@ -93,10 +108,11 @@ def synth1(role, text, kind=None, clip="", speed=None, P=None):
         if i: pieces.append(np.zeros(int(sr * float(np.clip(rng.lognormal(np.log(P["sentence_pause"]), P.get("sentence_pause_sd", 0.3)), P.get("pause_min", 0.15), P.get("pause_max", 0.6))))))
         pieces.append(a)
     a = np.concatenate(pieces)
-    a = articulate(a, sr, kp.get("dips", P.get("dips")), P.get("dip_db", -40), P.get("dip_w", 0.06), rng)
-    return retune(a, sr, f0, rg, dl, kp.get("tmpl", P.get("tmpl")), kp.get("tscale", P.get("tscale", 1.0))), sr
-def eq_curve(role):
-    c = EQ.get(role)
+    a = fshift(a, sr, kp.get("fshift", P.get("fshift")))
+    a = articulate(a, sr, kp.get("dips", P.get("dips")), P.get("dip_db", -40), P.get("dip_w", 0.06), rng, kp.get("dip_min", P.get("dip_min", 6)))
+    return retune(a, sr, f0, rg, dl, kp.get("tmpl", P.get("tmpl")), kp.get("tscale", P.get("tscale", 1.0)), kp.get("stretch", P.get("stretch"))), sr
+def eq_curve(role, P=None):
+    c = (P or {}).get("eq") or EQ.get(role)
     if not c: return None
     return c
 def apply_eq(x, sr, curve, depth=1.0):
@@ -123,7 +139,7 @@ def process(role, a, sr, kind=None, eq=True, P=None):
         f = int(0.08 * sr); y[-f:] *= np.linspace(1, 0, f) ** 2
     else:
         y = booth(x, sr, P); y = np.concatenate([y, np.zeros(int(tail * sr))]); f = int(0.01 * sr); y[-f:] *= np.linspace(1, 0, f)
-    if eq: y = apply_eq(y, sr, eq_curve(role), P.get("eq_depth", 1.0))
+    if eq: y = apply_eq(y, sr, eq_curve(role, P), P.get("eq_depth", 1.0))
     y = compress(y, sr, P.get("thr", -22), P.get("ratio", 2.0))
     master = level(y / (np.max(np.abs(y)) + 1e-9), sr, P["rms"] + 1.0, -1.0)
     g = sosfiltfilt(butter(8, P["lp_game"], "low", fs=sr, output="sos"), y)

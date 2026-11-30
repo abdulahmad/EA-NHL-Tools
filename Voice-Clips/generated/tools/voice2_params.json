@@ -2,8 +2,8 @@
  "rink-announcer": {
   "name": "Walt Kerrigan",
   "blend": {
-   "am_fenrir": 0.6,
-   "am_adam": 0.4
+   "am_fenrir": 0.7,
+   "am_michael": 0.3
   },
   "speed": 0.95,
   "f0": 0,
@@ -24,14 +24,23 @@
      0.37
     ],
     "tscale": 1.0,
-    "dips": 1.3
+    "dips": 1.6,
+    "stretch": [
+     1.2,
+     0.14
+    ],
+    "dip_min": 0.5
    },
    "FRM": {
     "f0": 126,
     "range": 1.0,
     "sps": 3.28,
     "delta": 2.0,
-    "dips": 0.6
+    "dips": 0.6,
+    "stretch": [
+     1.1,
+     0.12
+    ]
    },
    "PEN": {
     "f0": 120,
@@ -65,13 +74,14 @@
   "noise": -43,
   "dip_db": -45,
   "dip_w": 0.06,
-  "eq_depth": 1.15
+  "eq_depth": 1.15,
+  "fshift": 1.15
  },
  "highlights-host": {
   "name": "Dale Whitmore",
   "blend": {
-   "am_adam": 0.7,
-   "am_santa": 0.3
+   "am_santa": 0.7,
+   "am_michael": 0.3
   },
   "speed": 0.9,
   "f0": 186,
@@ -91,6 +101,10 @@
      3.56,
      -1.54,
      -3.24
+    ],
+    "stretch": [
+     1.5,
+     0.12
     ]
    },
    "RNK": {
@@ -107,6 +121,10 @@
      0.67,
      -2.91,
      -6
+    ],
+    "stretch": [
+     1.4,
+     0.12
     ]
    },
    "HOM": {
@@ -123,6 +141,10 @@
      0.85,
      -2.58,
      -6
+    ],
+    "stretch": [
+     1.1,
+     0.12
     ]
    }
   },
@@ -138,7 +160,8 @@
   "tscale": 1.0,
   "force_peak": false,
   "noise": -43.5,
-  "trim_tail": 0.0
+  "trim_tail": 0.0,
+  "fshift": 1.0
  },
  "scouting-host": {
   "name": "Grant Ellery",
@@ -150,11 +173,11 @@
   "f0": 166,
   "range": 1.0,
   "split_sentences": true,
-  "sentence_pause": 0.3,
-  "sentence_pause_sd": 0.45,
+  "sentence_pause": 0.24,
+  "sentence_pause_sd": 0.4,
   "clause_pause": 0.0,
-  "pause_min": 0.12,
-  "pause_max": 0.7,
+  "pause_min": 0.1,
+  "pause_max": 0.5,
   "reverb": false,
   "hp": 85,
   "lead": 0.03,
@@ -164,7 +187,7 @@
   "rms": -18.5,
   "peak": -0.3,
   "lp_game": 7000,
-  "comma_drop": 0.5,
+  "comma_drop": 0.7,
   "force_peak": false,
   "noise": -45,
   "tmpl": [
@@ -177,6 +200,7 @@
    1.0,
    -0.3
   ],
-  "tscale": 1.0
+  "tscale": 1.0,
+  "fshift": 1.0
  }
 }
