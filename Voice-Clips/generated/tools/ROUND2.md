@@ -12,3 +12,9 @@ Style reference only: the era's clips are measured (pitch, rate, pauses, loudnes
 - Highlights: blend santa 0.7 / michael 0.3, stressed-vowel lengthening, EQ recalibrated.
 - Scouting: faster pacing (speed 1.17, shorter sentence pauses, more dropped commas); same blend as round 2 (a wider search did not beat it on the full metric).
 - `timbre_search.py` now includes bm_* voices and formant-shift options; `r3_nuc.py` measures the stressed-vowel length proxy; `make_review_r3.py` builds the short-snippet reels.
+
+## Round 4 (phrase-matched controls)
+- `r4_transcribe*.py` Whisper transcripts of the original clips (measurement only). `r4_match.py` MFCC DTW alignment + per-bin stretch/pitch/energy gaps. `r4_run.py <ver> [role]` renders each original's exact words with a parameter version and compares. `r4_agg.py`/`r4_apply.py` derive per-kind duration (`dtmpl`), loudness (`gtmpl`) and pitch (`tmpl`) templates from the gaps (position-based, so they apply to any text). `r4_report.py r3 r4 ...` per-kind table. `r4_asr_scan.py` Whisper read-back regression check.
+- `make_review_r4.py` reels (original, R2, R3, R4 of the SAME words, 4 phrases/role) and `make_figure_r4.py` (pitch contours original vs R3 vs R4 per phrase).
+- Final R4 state: first-pass templates (`dtmpl`, `gtmpl`, per-kind `sps`), pitch `tmpl` for rink FRM/PEN/COR removed (it raised pitch RMSE); highlights keep pitch templates. The incremental second pass (stronger templates) and widened scouting pitch range (1.4) were tested and rejected (no gain / worse pitch RMSE).
+- Rules: no cloning, voice conversion or training on the originals; stock Kokoro blends + DSP only; no audio committed.
