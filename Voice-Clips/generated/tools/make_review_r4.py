@@ -15,7 +15,7 @@ if __name__ == "__main__":
             p = allp[i]; o, sro = sf.read(p["orig"]); o = o if o.ndim == 1 else o[:, 0]; row = dict(text=p["text"], kind=p["kind"]); parts = [o]
             if sro != rate:
                 from scipy.signal import resample_poly; from math import gcd; g = gcd(int(sro), int(rate)); parts = [resample_poly(o, rate // g, int(sro) // g)]
-            for ver, P in (("R2", copy.deepcopy(P2[role])), ("R3", copy.deepcopy(P3[role])), ("R4", None)):
+            for ver, P in (("R2", copy.deepcopy(P2[role])), ("R3", copy.deepcopy(P3[role])), ("R4", dict(json.load(open(f"{voice2.BASE}/tools/voice2_params_r4.json"))[role], eq=voice2.EQ.get(role)))):
                 m, a = voice2.render(role, p["text"], p["kind"], p["id"], P=P); f = f"{d}/{i}__{ver}.wav"; voice2.write16(f, a, rate)
                 r = r4_match.compare(p["orig"], f); rb = asr_best.best(f, p["text"]); row[ver] = dict(cost=r["cost"], f0=r["f0_rmse_st"], env=r["env_rmse_db"], dur_ratio=r["dur_ratio"], asr=rb[1], asr_err=rb[0], dur=len(a) / rate)
                 x, _ = sf.read(f); parts.append(x)

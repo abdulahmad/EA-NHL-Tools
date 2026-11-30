@@ -18,3 +18,6 @@ Style reference only: the era's clips are measured (pitch, rate, pauses, loudnes
 - `make_review_r4.py` reels (original, R2, R3, R4 of the SAME words, 4 phrases/role) and `make_figure_r4.py` (pitch contours original vs R3 vs R4 per phrase).
 - Final R4 state: first-pass templates (`dtmpl`, `gtmpl`, per-kind `sps`), pitch `tmpl` for rink FRM/PEN/COR removed (it raised pitch RMSE); highlights keep pitch templates. The incremental second pass (stronger templates) and widened scouting pitch range (1.4) were tested and rejected (no gain / worse pitch RMSE).
 - Rules: no cloning, voice conversion or training on the originals; stock Kokoro blends + DSP only; no audio committed.
+
+## Final voices (chosen from the round-4 reels)
+`voice2_params.json` holds the locked per-role settings (see its `_selection` entry): **rink announcer = Round 3**, **highlights host = Round 2**, **scouting host = Round 2**. The complete parameter sets of each round, with that round's EQ curve embedded, are kept as `voice2_params_r2.json`, `voice2_params_r3.json` and `voice2_params_r4.json` (the round-4 candidate; the round-4 tools read it from there). `voice2.py` reads `voice2_params.json` only. `regen_clips.py` renders every row of the port's `mods/voice-clips/clips.csv` with these settings.

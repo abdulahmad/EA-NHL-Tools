@@ -32,7 +32,7 @@ def pairs():
             out.append(dict(id=f"{b}_{si}", role=role, kind="player", text=txt.strip(), orig=p))
     return out
 def params(ver, role):
-    if ver.startswith("r4"): P = copy.deepcopy(voice2.PARAMS[role]); P["eq"] = voice2.EQ.get(role); return P
+    if ver.startswith("r4"): P = copy.deepcopy(json.load(open(f"{voice2.BASE}/tools/voice2_params_r4.json"))[role]); P["eq"] = voice2.EQ.get(role); return P
     return copy.deepcopy(json.load(open(f"{R}/{ver}/params_with_eq.json"))[role])
 if __name__ == "__main__":
     ver = sys.argv[1]; roles = sys.argv[2:] or ["rink-announcer", "highlights-host", "scouting-host"]; res = {}; allp = pairs()
