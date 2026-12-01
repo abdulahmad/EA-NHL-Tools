@@ -45,13 +45,21 @@ const GROUPC={outline:[0,0,0],skin:[255,200,160],arm:[255,140,0],yoke:[255,235,0
 const XP={};
 async function loadPalettes(){
   const g=async u=>{try{return await getJSON(u)}catch(e){return null}};
-  [XP.g94,XP.pc95,XP.map,XP.gz]=await Promise.all([g('palettes/teams_94g.json'),g('palettes/teams_95pc.json'),g('palettes/pc_to_genesis_map.json'),g('zones/genesis94.json')]);
+  const [g94,pc95,map,gz,abdul,gpc]=await Promise.all([
+    g('palettes/teams_94g.json'),g('palettes/teams_95pc.json'),g('palettes/pc_to_genesis_map.json'),
+    g('zones/genesis94.json'),g('palettes/abdul_genesis_fight_psd.json'),g('palettes/unique_pc_to_genesis.json')]);
+  XP.g94=g94;XP.pc95=pc95;XP.map=map;XP.gz=gz;
+  const idx=j=>{const o={};if(j&&j.colours)for(const[k,v]of Object.entries(j.colours))o[k]=v;return o};
+  XP.abdulgen=idx(abdul);XP.gpcguide=idx(gpc);
 }
+const GENMODES=['gguide','gteam','abdulgen','gpcguide'];
 function palAvail(mode){
   if(S.game==='94G'&&(mode==='pcguide'||mode==='pcteam'))return 'Not for 94G frames: one Genesis zone stands for several PC zones, so there is no 94G -> PC colour map';
   if(mode==='gteam'&&!XP.g94)return 'palettes/teams_94g.json is missing (run scripts/team_palettes.py)';
   if(mode==='pcteam'&&!XP.pc95)return 'palettes/teams_95pc.json is missing (run scripts/team_palettes.py)';
-  if(S.game==='95PC'&&(mode==='gguide'||mode==='gteam')&&!(XP.map&&XP.gz))return 'PC to Genesis map missing';
+  if(mode==='abdulgen'&&!Object.keys(XP.abdulgen||{}).length)return 'palettes/abdul_genesis_fight_psd.json is missing';
+  if(mode==='gpcguide'&&!Object.keys(XP.gpcguide||{}).length)return 'palettes/unique_pc_to_genesis.json is missing';
+  if(S.game==='95PC'&&GENMODES.includes(mode)&&!(XP.map&&(mode==='abdulgen'||mode==='gpcguide'||XP.gz)))return 'PC to Genesis map missing';
   return '';
 }
 function setPal(){
@@ -66,8 +74,11 @@ function setPal(){
   if(mode==='groups'){for(const e of own){const g=byG[e.group],k=g.indexOf(e.index),n=g.length,c=GROUPC[e.group]||[160,160,160];const f=n>1?1-0.55*k/(n-1):1;
     S.pal[e.index]=e.group==='outline'?c:c.map(x=>Math.round(x*f))}return}
   for(const e of own)S.pal[e.index]=e.rgb;                       // own guide colours as the base
-  if(mode==='gguide'||mode==='gteam'){
-    const gp={};for(const e of XP.gz.entries)gp[e.index]=e.rgb;
+  if(GENMODES.includes(mode)){
+    const gp={};
+    if(mode==='gguide'||mode==='gteam'){if(XP.gz)for(const e of XP.gz.entries)gp[e.index]=e.rgb}
+    if(mode==='abdulgen')Object.assign(gp,XP.abdulgen);
+    if(mode==='gpcguide')Object.assign(gp,XP.gpcguide);
     if(mode==='gteam'){const t=XP.g94.teams[$('#team').value][$('#side').value];for(let k=1;k<16;k++)gp[32+k]=t[k]}
     if(S.game==='94G'){for(const k in gp)S.pal[k]=gp[k]}
     else{XP.map.map.forEach((v,i)=>{if(v>=0&&gp[v])S.pal[i]=gp[v]})}

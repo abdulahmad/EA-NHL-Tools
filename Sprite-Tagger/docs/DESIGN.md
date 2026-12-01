@@ -94,14 +94,22 @@ pattern to the other frames.
 
 ### Colours
 
-The Colours menu: Abdul's 95 PC guide palette (ACT) is the default for 95 PC frames; his Genesis guide palette
-(tools/zones.py line 2) is the default for 94G frames. Body-part groups (no red or green) stays as an option, as do
-a team's 94G jersey palette (read from the ROM the way the native C port's `rosters_read` does; home = CRAM line 2,
-away = line 3) and a team's 95 PC jersey palette (HOMEPALS / AWAYPALS from the 95 PC game files; the 94 C port has
-no PC palettes). 95 PC frames can be shown in Genesis palettes through the backport's PC zone -> Genesis zone map
-(`palettes/pc_to_genesis_map.json`). 94G frames cannot be shown in PC palettes (one Genesis zone stands for several
-PC zones). Shoulder-patch overlays on 95 PC are violet (left) and cyan (right), chosen for luminance and hue contrast
-against the guide palette's yellow patch and helmet, and to avoid red next to the green yoke.
+The Colours menu, in order: *Abdul's Genesis palette (fight PSD)* (modal RGB of each Genesis index in
+`NHL-exclusive-sprites-PC-colors/abdul/abdul_expanded.psd`, the fight-sprite PSD; see
+`palettes/abdul_genesis_fight_psd.json`); *Zone-view colours (unique per index)* (the old `tools/zones.py` /
+pal3.py colours, previously mislabelled "Genesis guide palette"; default for 94G frames — Abdul's fight-PSD
+palette is unique on every line-2 zone 33–47, but it has no colours for the rare line-1 extras 17, 18, 19, 22,
+23, 25); *95 PC guide palette backported to Genesis* (the unique 95 PC guide palette mapped onto Genesis
+indices, from `unique_pc_to_genesis_palette.csv` produced by `palette_backport.py`; see
+`palettes/unique_pc_to_genesis.json`; pants medium and pants light share (252,0,252) in that file); *Body-part
+groups* (no red or green); Abdul's 95 PC guide palette (ACT), which is the default for 95 PC frames; a team's
+94G jersey palette (read from the ROM the way the native C port's `rosters_read` does; home = CRAM line 2,
+away = line 3); and a team's 95 PC jersey palette (HOMEPALS / AWAYPALS from the 95 PC game files; the 94 C
+port has no PC palettes). 95 PC frames can be shown in any of the Genesis palettes through the backport's
+PC zone -> Genesis zone map (`palettes/pc_to_genesis_map.json`). 94G frames cannot be shown in PC palettes
+(one Genesis zone stands for several PC zones). Shoulder-patch overlays on 95 PC are violet (left) and cyan
+(right), chosen for luminance and hue contrast against the guide palette's yellow patch and helmet, and to
+avoid red next to the green yoke.
 
 ### Adjacency rules
 

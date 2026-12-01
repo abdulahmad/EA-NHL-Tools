@@ -31,7 +31,7 @@ tag file, the frames file and the zones file. Save then asks where to write (Chr
 | accept the auto value | **Accept as correct** or Enter |
 | one frame up close | double-click, or Z. ← / → step through the current list, Esc closes |
 | sprite size | **Size** slider or Ctrl+mouse wheel; scroll to pan |
-| colours | **Colours**: 95 PC frames default to *95 PC guide palette*; 94G frames default to *Genesis guide palette*. Also *Body-part groups* (one colour family per part, no red or green), *Team jersey, 94G (C port)* or *Team jersey, 95 PC* (then pick the team and Home/Away) |
+| colours | **Colours**: 95 PC frames default to *95 PC guide palette*; 94G frames default to *Zone-view colours (unique per index)*. Also *Abdul's Genesis palette (fight PSD)*, *95 PC guide palette backported to Genesis*, *Body-part groups* (no red or green), *Team jersey, 94G (C port)* or *Team jersey, 95 PC* (then pick the team and Home/Away) |
 | adjacency | **Adjacency**: which zones touch which, over the whole sheet |
 
 **Direction** is the way the sprite faces (not the way it moves): N = up the screen, then clockwise. **Left/right**
@@ -70,6 +70,8 @@ Sprite-Tagger/
   palettes/teams_94g.json     28 teams x home/away, 16 colours (Genesis words too), as the C port reads them
   palettes/teams_95pc.json    28 teams x home/away, 256 colours per 95 PC sprite index
   palettes/pc_to_genesis_map.json   95 PC index -> 94G value (the backport's zone map)
+  palettes/abdul_genesis_fight_psd.json  Abdul's Genesis palette, extracted from abdul_expanded.psd
+  palettes/unique_pc_to_genesis.json    unique 95 PC guide palette backported to Genesis indices
   scripts/                    auto-tagging and checks (Python 3 + numpy, scipy, scikit-learn, Pillow)
   docs/DESIGN.md              tag model, how auto tags feed review, roadmap
   samples/                    screenshots

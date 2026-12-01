@@ -14,8 +14,10 @@
   <span class="grp"><b>Layer</b> <select id="layer" data-tip="Which tag you are reviewing"></select></span>
   <span class="grp"><b>Filter</b> <select id="vfilter" data-tip="Show only frames with this tag value or state"></select></span>
   <span class="grp"><b>Colours</b> <select id="palmode" data-tip="How the sprites are coloured. Hover an entry for what it is.">
+    <option value="abdulgen" data-tip="Abdul's Genesis palette from his fight-sprite PSD (NHL-exclusive-sprites-PC-colors/abdul/abdul_expanded.psd). 95 PC frames go through the backport's PC zone to Genesis zone map">Abdul's Genesis palette (fight PSD)</option>
+    <option value="gguide" data-tip="Zone-view colours, unique per Genesis index (tools/zones.py / pal3.py). Not Abdul's palette. 95 PC frames go through the PC to Genesis zone map">Zone-view colours (unique per index)</option>
+    <option value="gpcguide" data-tip="The unique 95 PC guide palette backported onto Genesis indices (unique_pc_to_genesis_palette.csv from palette_backport.py). 95 PC frames go through the PC to Genesis zone map">95 PC guide palette backported to Genesis</option>
     <option value="groups" data-tip="One colour family per body part (blue, orange, yellow, cyan, violet...; no red or green), lighter/darker by shade">Body-part groups</option>
-    <option value="gguide" data-tip="Abdul's unique Genesis guide palette (NHL-exclusive-sprites-PC-colors tools/zones.py, line 2). 95 PC frames go through the backport's PC zone to Genesis zone map">Genesis guide palette</option>
     <option value="pcguide" data-tip="Abdul's unique 95 PC guide palette (abdul_palette_complete.act, zones 144-191). 95 PC frames only">95 PC guide palette</option>
     <option value="gteam" data-tip="A team's 94G jersey palette, as the native C port loads it (home = CRAM line 2, away = line 3). 95 PC frames go through the PC to Genesis zone map">Team jersey, 94G (C port)</option>
     <option value="pcteam" data-tip="A team's 95 PC jersey palette (HOMEPALS / AWAYPALS). 95 PC frames only: the 94 C port has no PC palettes">Team jersey, 95 PC</option>
