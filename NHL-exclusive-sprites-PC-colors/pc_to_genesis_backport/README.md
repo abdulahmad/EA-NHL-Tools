@@ -80,3 +80,23 @@ all repack (`pack.roundtrip`) with unchanged geometry. Per frame: `validation/di
 `validation/direct_map/before_idx/`; contact sheets: `validation/direct_map/sheets/` (`code/fix_sheets.py`); anthem check
 renders A/B/C/D + before/after: `validation/direct_map/anthem369/` (`code/anthem_renders.py`; A vs B differ only on the 3
 removed dots, 0 px otherwise).
+
+## 94G-style shading, eyes, stick, neck (30 Nov 2026, later)
+
+`code/g94_shade.py` re-shades the 297 skater/goalie frames on top of the direct zone map, following how NHL 94 Genesis
+shades Chicago home on frames 193/194 (front) and 185/186 (back) (Genesis frame numbers from 1). Rules taken from those
+frames are in the docstring: helmet 44 top / 43 middle / 45 rim, eyes 45 either side of a 38 nose pixel, neck skin, jersey
+mostly 44 with 43 edges and very little 45, yoke 42 band with a 41 row under it, belt 41/40, pants 36 with 37 highlight
+strips and 35 only in the crotch fold, stick 46 with no tape.
+- Shading (option A, applied): inside each ramp group (helmet, rest of ramp D with the crest, ramp A, ramp B) pixels are
+  ranked by PC shade, then depth inside the sprite, then top first, and cut at the 94G light/medium/dark shares
+  (front-view reference shares for the standing anthem frames 369, 370, 371, 380, 381, 1104, 1105; all-frame 94G shares
+  for the rest). Option B (fixed rules) is drawn in the option pages only.
+- Eyes: PC 140 within 3 px of the helmet -> 45 (113 frames, 201 px).
+- Neck: stick-colour PC 136 blobs touching skin -> 39 (114 frames, 272 px).
+- Stick tape: small black blobs at the stick ends (touching the stick, not touching the body, 3+ px from arms/skin) -> 46
+  (242 frames, 1,493 px). Gloves are nearer the arm and stay black.
+15,891 re-shaded + 201 eye + 272 neck + 1,493 tape = 17,857 px changed; all repack, geometry unchanged. Per frame: `validation/g94_shade/changes.csv`;
+earlier idx PNGs: `validation/g94_shade/before_idx/`; contact sheets (Chicago home): `validation/g94_shade/sheets/`
+(`code/g94_sheets.py`); anthem vs 94G reference and the A/B shading options: `validation/g94_shade/anthem/`
+(`code/g94_anthem_compare.py`, needs the decoded 94G frames, env `G94_FRAMES`).
