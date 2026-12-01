@@ -54,7 +54,7 @@ body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
 #top,#status{flex:0 0 auto}
 #work{flex:1 1 auto;display:flex;min-height:0}
 #sheetwrap{flex:1 1 auto;overflow:auto;min-width:0}
-#sidebar{flex:0 0 280px;width:280px;background:var(--panel);border-left:2px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#sidebar{flex:0 0 280px;width:280px;background:var(--panel);border-left:2px solid var(--line);display:flex;flex-direction:column;min-height:0;position:relative}
 #sidehead{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;border-bottom:2px solid var(--line);font-size:16px}
 #sidebody{overflow:auto;padding:6px 8px 12px;flex:1}
 #sidebody h3{margin:6px 0 3px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -66,8 +66,8 @@ body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
 #dirbtns button{min-width:36px;padding:1px 5px;font-weight:bold}
 #dirbtns button.on{background:var(--sel);color:#000;border-color:var(--sel)}
 #dirbtns button:disabled{opacity:.4;cursor:default}
-#playwrap{display:flex;justify-content:center;align-items:center;min-height:36px;background:#1a1a1a;border:2px solid var(--line);border-radius:6px;padding:2px}
-#playcv{image-rendering:pixelated;image-rendering:crisp-edges;background:#3a3a3a;display:block}
+#playwrap{width:100%;background:#1a1a1a;border:2px solid var(--line);border-radius:6px;padding:2px;box-sizing:border-box;display:flex;justify-content:center;align-items:center;min-height:80px}
+#playcv{image-rendering:pixelated;image-rendering:crisp-edges;background:#3a3a3a;display:block;margin:0 auto}
 #playctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0}
 #playctl label{display:inline-flex;gap:6px;align-items:center}
 #playspeed{width:90px}
@@ -87,3 +87,8 @@ body.sidecollapsed #sideopen{display:block}
 button:disabled{opacity:.45;cursor:default}
 .badge.q{border:2px solid #000;background:#ffd400;color:#000;font-weight:bold}
 #qbtn.on{background:#ffd400;color:#000;border-color:#000;font-weight:bold}
+
+#sidehandle{position:absolute;left:0;top:0;bottom:0;width:8px;cursor:ew-resize;z-index:3}
+#sidehandle:hover,#sidehandle.drag{background:rgba(255,212,0,.35)}
+body.sidedrag{cursor:ew-resize;user-select:none}
+body.sidedrag #sheetwrap{pointer-events:none}

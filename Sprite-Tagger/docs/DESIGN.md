@@ -142,7 +142,15 @@ frame belongs to. The compass rose draws those directions as solid filled wedges
 hatched / hollow wedges, with text labels (high contrast; no red next to green). The animation list
 marks entries that include the frame. If a set has no exported anim data, the sidebar says so.
 Exclusive sets only contain some frames: a sequence step whose pixels are not in this set is shown as
-a placeholder.
+a placeholder. The preview box is a fixed size for one animation and direction: each present frame is
+placed on a shared sprite origin (0,0), and the box is the union of those placed extents. That origin
+is the sprite's own frame origin, not the puck/stick GetHot hotspot — piece `xpos`/`ypos` for 94G and
+93G, SNES piece x,y / opaque bbox for 94S, SPIT bytes 8 and 10 (`xOffset`,`yOffset`) for 95 PC
+(`scripts/build_origins.py` writes `data/origins_*.json`). The canvas internal size stays that box
+during playback and is scaled to the sidebar width. Playback starts when a frame is clicked or an
+animation or direction is selected (Pause remains). The sidebar's left edge can be dragged to resize
+it (min 220 px, max 720 px or about 55% of the window); the width is stored in
+`localStorage` (`sprite-tagger-side-w`).
 
 ### 93G and 94S exclusives
 

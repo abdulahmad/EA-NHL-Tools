@@ -29,7 +29,7 @@ tag file, the frames file and the zones file. Save then asks where to write (Chr
 | change class | **Set class on selected: Player / Goalie / Excluded** (also in the zoom view). Works with multi-select. The badge turns white (reviewed); rebuilds never overwrite a reviewed class |
 | questionable direction | **Questionable** (toolbar, zoom view, and animation sidebar; works on a multi-selection). Stores `dir_questionable: true` on the frame without changing the direction value or reviewed state. Gold **?  dir** badge. Filter *Direction: questionable* lists them |
 | undo / redo | **Undo** / **Redo** on the toolbar, or Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z). Every tag edit in this session is one step (class, direction, questionable, accept, clear, paint, bulk). Still works after Save |
-| animations | Click a frame: the **right-hand sidebar** lists every SPA and SPF group it belongs to, a direction rose (solid = this frame is in that direction, hatched = not), and a playable preview in the current Colours palette with real table timings, play/pause, speed, and direction buttons. The sidebar is collapsible |
+| animations | Click a frame: the **right-hand sidebar** lists every SPA and SPF group it belongs to, a direction rose (solid = this frame is in that direction, hatched = not), and a playable preview in the current Colours palette with real table timings, play/pause, speed, and direction buttons. The preview starts on its own when you click a frame or pick an animation or direction (Pause is still there). Its box stays a fixed size for that animation and direction, with each frame anchored on the sprite origin (0,0), not the puck hotspot, and scales to the sidebar width. Drag the left edge of the sidebar to resize it (the width is remembered). The sidebar is also collapsible |
 | select | click; Shift+click = range; Ctrl+click = add/remove; drag a box on empty space; Ctrl+A = all shown |
 | retag | value buttons, or keys 1-8 in button order |
 | accept the auto value | **Accept as correct** or Enter |
@@ -133,6 +133,7 @@ Run from `Sprite-Tagger/`. Every script keeps tags that a person set or accepted
 | `scripts/make_zones.py` | writes `zones/*.json` from `NHL-exclusive-sprites-PC-colors` (tools/zones.py, status/abdul_palette_indices.csv, Abdul's ACT) |
 | `scripts/build_exclusives.py` | 93G / 94S exclusive frames and tags (keeps reviewed class/direction and `dir_questionable`) |
 | `scripts/build_anims.py` | SPA/SPF animation tables with timings for the sidebar (does not touch tag files) |
+| `scripts/build_origins.py` | sprite origin (0,0) in each cropped frame (`data/origins_*.json`) from piece/SPIT offsets, not the puck hotspot (does not touch tag files) |
 | `scripts/build_tags.py` | auto class, direction and orientation from the animation tables and the sprite shapes; writes `frames/` too. Inputs: env vars `NHL_ALL_PKL`, `NHL_CENSUS_CSV`, `NHL94G_FRAMES_ASM`, `NHL95PC_SPA_ASM` (see the file) |
 | `scripts/anim_tables.py` | reads the 94G `frames94.asm` and 95 PC `SPAtab` animation tables |
 | `scripts/team_palettes.py` | writes `palettes/` (env `NHL94G_ROM`, default the disassembly's build; `NHL95_DIR` for the 95 PC game files) |
