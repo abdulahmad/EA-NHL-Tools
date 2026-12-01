@@ -58,3 +58,25 @@ There is no 94G sprite encoder in the repo (the tools only decode). `code/pack.p
 
 ## Hotspots and piece tables (added 28 Nov 2026)
 `frame_table.csv` and `frames/pc_<n>_sprites_org.bin`: the 520 frames' pieces with coordinates relative to the frame's origin, the way 94G's own frames store them (8 bytes each: `>hhHBB` x, y, first tile, attribute, size). The tiles are the existing `pack/pc_<n>_tiles.bin`. Rule: piece x = tile column * 8 - xoff and y = tile row * 8 - yoff, with xoff,yoff the frame's 95 PC picture offsets (the origin position inside the picture). Measured on the 397 non-mirrored 95 PC / 94G pairs with silhouette IoU 0.97 or more: mapping the 95 PC origin through the alignment lands on the real 94G origin exactly in x for 385 and in y for 388 (`docs/coverage/pc_origin_val.json`). `frame_table.csv` columns: `x0,y0,w,h` (bounding box of the pieces, from the origin), `origin_x_in_image,origin_y_in_image`, pieces, tiles, palette line. Decoded back from the origin-relative pieces, all 520 frames equal their index PNG (`decode_ok`). The frame table offsets inside a ROM are not produced.
+
+## Direct zone map + shadow dots (30 Nov 2026)
+
+`code/direct_map.py` replaced the team-colour part of the earlier conversion. Root cause of the bad anthem sprite (PC 369):
+team pixels came from the gradient-boosted model with 5x5 context in `conv.py`, not from the zone table, so one PC zone could
+land on several Genesis indices (e.g. jersey pixels split between ramp D and ramp B). Now every PC team zone, crest and stock
+fixed-part pixel maps straight to one Genesis index (table in the docstring of `direct_map.py`; zone -> ramp is the approved
+v4 table with the fix1 overrides). Rink colours with no team zone (goalie-pad greys, cup, puck) keep the earlier choice; tiles
+that were on palette line 0/1 keep their pixels so every tile still has one palette line.
+
+Shadow dots: 95 PC puts ice glints (rink colour 1, white) and a few greys in the skate shadows. They have no team zone, so the
+old converter sent them to palette line 0/1 and the one-line-per-tile rule then pushed them to line 2's nearest colour, 38
+(skin light): pink dots. Small (<= 3 px) non-stock components touching the shadow are now transparent in skater/goalie frames
+(colour 1/89 always, greys when half their neighbours are shadow): PC 369 (3 px), 370 (2), 371 (2), 380 (3), 381 (3),
+547 (2), 549 (2). Referee frames (736-838) also have grey dots in their shadows, but there they already come out as the same
+greys on palette line 0, and several are snow spray from a stop, so they are left alone.
+
+Result: 297 frames changed (179 skater, 118 goalie), 47,897 px recoloured by the zone map, 17 shadow-dot px made transparent;
+all repack (`pack.roundtrip`) with unchanged geometry. Per frame: `validation/direct_map/changes.csv`; earlier idx PNGs:
+`validation/direct_map/before_idx/`; contact sheets: `validation/direct_map/sheets/` (`code/fix_sheets.py`); anthem check
+renders A/B/C/D + before/after: `validation/direct_map/anthem369/` (`code/anthem_renders.py`; A vs B differ only on the 3
+removed dots, 0 px otherwise).
