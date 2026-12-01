@@ -1,9 +1,12 @@
 /* NHL Sprite Tagger v1. Plain JS, no build step. See README.md and docs/DESIGN.md. */
 'use strict';
 const GAMES={'94G':{tags:'data/94g.tags.json',frames:'frames/94g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_94g.json'},
-             '95PC':{tags:'data/95pc.tags.json',frames:'frames/95pc.frames.json',zones:'zones/pc95.json',adj:'data/adjacency_95pc.json'}};
+             '95PC':{tags:'data/95pc.tags.json',frames:'frames/95pc.frames.json',zones:'zones/pc95.json',adj:'data/adjacency_95pc.json'},
+             '93G':{tags:'data/93g.tags.json',frames:'frames/93g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_93g.json'},
+             '93S':{tags:'data/93s.tags.json',frames:'frames/93s.frames.json',zones:'zones/snes93.json',adj:'data/adjacency_93s.json'}};
 const ARROW={N:'\u2191',NE:'\u2197',E:'\u2192',SE:'\u2198',S:'\u2193',SW:'\u2199',W:'\u2190',NW:'\u2196'};
 const OLAB={upright:'UPRIGHT',face_down:'FACE DOWN',face_up:'FACE UP',in_between:'IN BETWEEN'};
+const CLAB={player:'Player',goalie:'Goalie',exclude:'Excluded'};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let S={game:'94G',tags:null,frames:{},zones:null,pal:null,zname:{},adj:null,sel:new Set(),order:[],last:null,dirty:0,
        layer:'direction',zv:null,sz:null,served:location.protocol.startsWith('http'),fileHandle:null};
@@ -54,7 +57,7 @@ async function loadPalettes(){
 }
 const GENMODES=['gguide','gteam','abdulgen','gpcguide'];
 function palAvail(mode){
-  if(S.game==='94G'&&(mode==='pcguide'||mode==='pcteam'))return 'Not for 94G frames: one Genesis zone stands for several PC zones, so there is no 94G -> PC colour map';
+  if(S.game!=='95PC'&&(mode==='pcguide'||mode==='pcteam'))return 'Not for '+S.game+' frames: one Genesis (or SNES) zone stands for several PC zones, so there is no '+S.game+' -> PC colour map';
   if(mode==='gteam'&&!XP.g94)return 'palettes/teams_94g.json is missing (run scripts/team_palettes.py)';
   if(mode==='pcteam'&&!XP.pc95)return 'palettes/teams_95pc.json is missing (run scripts/team_palettes.py)';
   if(mode==='abdulgen'&&!Object.keys(XP.abdulgen||{}).length)return 'palettes/abdul_genesis_fight_psd.json is missing';
@@ -80,8 +83,8 @@ function setPal(){
     if(mode==='abdulgen')Object.assign(gp,XP.abdulgen);
     if(mode==='gpcguide')Object.assign(gp,XP.gpcguide);
     if(mode==='gteam'){const t=XP.g94.teams[$('#team').value][$('#side').value];for(let k=1;k<16;k++)gp[32+k]=t[k]}
-    if(S.game==='94G'){for(const k in gp)S.pal[k]=gp[k]}
-    else{XP.map.map.forEach((v,i)=>{if(v>=0&&gp[v])S.pal[i]=gp[v]})}
+    if(S.game==='95PC'){XP.map.map.forEach((v,i)=>{if(v>=0&&gp[v])S.pal[i]=gp[v]})}
+    else{for(const k in gp)S.pal[k]=gp[k]}
   }
   if(mode==='pcteam'){const t=XP.pc95.teams[$('#team').value][$('#side').value];for(let i=0;i<255;i++)S.pal[i]=t[i]}
 }
@@ -96,15 +99,21 @@ function layerVal(f,layer=S.layer){
   return e[layer]||{value:null,src:'none'};
 }
 function isRev(t){return t&&(t.src==='human'||t.reviewed)}
-function label(layer,v){if(v==null)return '?';if(layer==='direction')return (ARROW[v]||'')+' '+v;if(layer==='orientation')return OLAB[v]||v;return String(v).toUpperCase()}
+function label(layer,v){if(v==null)return '?';if(layer==='direction')return (ARROW[v]||'')+' '+v;if(layer==='orientation')return OLAB[v]||v;if(layer==='class')return CLAB[v]||String(v);return String(v).toUpperCase()}
 function buildFilter(){
   const F=$('#vfilter');const L=S.tags.layers[S.layer];F.innerHTML='';
   const opts=[['all','All'],['untagged','Untagged (no value)'],['auto','Not reviewed yet'],['amb','Ambiguous / guessed'],['low','Low confidence (< 0.5)'],['rev','Reviewed']];
   if(L.values)for(const v of L.values)opts.push(['v:'+v,'= '+label(S.layer,v)]);
   for(const[v,t]of opts){const o=document.createElement('option');o.value=v;o.textContent=t;F.appendChild(o)}
   // tag buttons
-  const B=$('#tagbar');B.innerHTML='';const sp=document.createElement('span');sp.className='lbl';sp.textContent='Set '+S.layer+' on selected:';B.appendChild(sp);
-  const vals=L.kind==='region'?[]:L.values;
+  const B=$('#tagbar');B.innerHTML='';
+  const csp=document.createElement('span');csp.className='lbl';csp.textContent='Set class on selected:';B.appendChild(csp);
+  [['player','Player'],['goalie','Goalie'],['exclude','Excluded']].forEach(([v,lab])=>{
+    const b=document.createElement('button');b.className='val';b.textContent=lab;
+    b.dataset.tip='Set class = '+lab+' on the selected frames (reviewed; rebuilds will keep this)';
+    b.onclick=()=>setClass(v);B.appendChild(b)});
+  if(S.layer!=='class'){const sp=document.createElement('span');sp.className='lbl';sp.style.marginLeft='12px';sp.textContent='Set '+S.layer+' on selected:';B.appendChild(sp)}
+  const vals=L.kind==='region'||S.layer==='class'?[]:L.values;
   vals.forEach((v,i)=>{const b=document.createElement('button');b.className='val';b.textContent=label(S.layer,v);b.dataset.tip='Set '+S.layer+' = '+v+' on the selected frames (key '+(i+1)+')';b.onclick=()=>setVal(v);B.appendChild(b)});
   if(L.kind==='region'){
     const sw=document.createElement('button');sw.textContent='Swap L \u21C4 R';sw.dataset.tip='Swap the _L and _R sub-zones on the selected frames';sw.onclick=swapLR;B.appendChild(sw);
@@ -116,7 +125,6 @@ function buildFilter(){
 }
 function shown(f){
   const e=T(f);if(!$$('.cls').some(c=>c.checked&&c.value===e.class.value))return false;
-  if(S.layer!=='class'&&e.class.value==='exclude'&&S.tags.layers[S.layer].kind!=='region')return false;
   if(S.tags.layers[S.layer].kind!=='region'&&S.layer!=='class'&&!e[S.layer]&&e.class.value==='exclude')return false;
   const t=layerVal(f),fv=$('#vfilter').value;
   if(fv==='all')return true;if(fv==='untagged')return t.value==null;if(fv==='auto')return !isRev(t);
@@ -175,6 +183,13 @@ function setVal(v){
   for(const f of S.sel){const e=T(f);const old=e[S.layer];
     e[S.layer]={value:v,src:'human',conf:1,reviewed:true};if(old&&old.src!=='human')e[S.layer].auto={value:old.value,src:old.src,conf:old.conf};}
   S.dirty+=S.sel.size;render();
+}
+function setClass(v){
+  if(!S.sel.size)return status('<b>Select frames first</b> (click, Shift+click, Ctrl+click or drag a box).');
+  for(const f of S.sel){const e=T(f);const old=e.class;
+    e.class={value:v,src:'human',conf:1,reviewed:true};if(old&&old.src!=='human')e.class.auto={value:old.value,src:old.src,conf:old.conf,why:old.why};}
+  const box=$$('.cls').find(c=>c.value===v);if(box&&!box.checked)box.checked=true;
+  S.dirty+=S.sel.size;render();if(!$('#zoomview').hidden)drawZoom();
 }
 function accept(){
   for(const f of S.sel){const e=T(f);const L=S.tags.layers[S.layer];
@@ -246,13 +261,18 @@ function closeZoom(){$('#zoomview').hidden=true;render()}
 function stepZoom(d){const i=S.order.indexOf(S.zv);const j=Math.max(0,Math.min(S.order.length-1,(i<0?0:i)+d));S.zv=S.order[j];drawZoom()}
 function drawZoom(){
   const f=S.zv,e=T(f),fr=S.frames[f];const sc=+$('#zvscale').value;
-  $('#zvtitle').textContent=S.game+' frame #'+f+' \u2022 '+e.class.value+(e.direction?' \u2022 '+label('direction',e.direction.value):'')+(e.orientation?' \u2022 '+label('orientation',e.orientation.value):'');
+  $('#zvtitle').textContent=S.game+' frame #'+f+' \u2022 '+label('class',e.class.value)+(e.direction?' \u2022 '+label('direction',e.direction.value):'')+(e.orientation?' \u2022 '+label('orientation',e.orientation.value):'');
   const sz=S.sz&&S.tags.subzones[S.sz];const dim=($('#dimother').checked&&sz&&sz.parent&&sz.parent.length)?new Set(sz.parent):null;
   drawFrame($('#zvcanvas'),f,sc,{regions:e.regions,dim});
   // tags summary
   let h='<table class="z">';for(const k of Object.keys(S.tags.layers)){if(S.tags.layers[k].kind==='region'||!e[k])continue;const t=e[k];
     h+='<tr><th>'+k+'</th><td><b>'+label(k,t.value)+'</b> '+(isRev(t)?'\u2714 reviewed':'('+t.src+(t.conf!=null?' '+t.conf:'')+')')+'</td></tr>'}
-  $('#zvtags').innerHTML=h+'</table>';
+  h+='</table><div id="zvclass" style="margin-top:8px"><b>Set class:</b> ';
+  [['player','Player'],['goalie','Goalie'],['exclude','Excluded']].forEach(([v,lab])=>{
+    h+='<button class="val'+(e.class.value===v?' on':'')+'" data-cls="'+v+'">'+lab+'</button> '});
+  h+='</div>';
+  $('#zvtags').innerHTML=h;
+  $$('#zvtags button[data-cls]').forEach(b=>b.onclick=()=>{S.sel=new Set([S.zv]);setClass(b.dataset.cls)});
   // sub-zone list
   const L=$('#szlist');L.innerHTML='';
   for(const[k,v]of Object.entries(S.tags.subzones)){const r=(e.regions||{})[k];const n=r?r.runs.reduce((a,b)=>a+b[1],0):0;
@@ -322,6 +342,7 @@ $('#adjbtn').onclick=()=>{
 };
 $('#helpbtn').onclick=()=>modal('<h2>How to tag</h2><ul>'+
  '<li><b>Pick a layer</b> (direction, orientation, class, shoulder_patch...). Each frame shows its value under it. Dashed = auto guess, <span style="color:#3fa9ff">blue dashed</span> = ambiguous or low confidence, white \u2714 = reviewed.</li>'+
+ '<li><b>Set class</b> on the selected frames with the Player / Goalie / Excluded buttons on the toolbar (or in the zoom view). Multi-select works. The change is marked reviewed (white badge) and saved in the tag file; <code>build_tags.py</code> / <code>build_exclusives.py</code> will not overwrite a reviewed class. The Show checkboxes follow the reviewed class.</li>'+
  '<li><b>Filter</b> to one value (e.g. \u2191 N) to check all frames facing up at a glance, or to <i>Ambiguous</i> to work through the guesses.</li>'+
  '<li><b>Select</b>: click, <kbd>Shift</kbd>+click for a range, <kbd>Ctrl</kbd>+click to add/remove, or drag a box on empty space. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all shown, <kbd>Esc</kbd> clears.</li>'+
  '<li><b>Retag</b>: the value buttons or keys <kbd>1</kbd>-<kbd>8</kbd>. <kbd>Enter</kbd> accepts the current values as correct.</li>'+

@@ -111,6 +111,25 @@ PC zone -> Genesis zone map (`palettes/pc_to_genesis_map.json`). 94G frames cann
 (right), chosen for luminance and hue contrast against the guide palette's yellow patch and helmet, and to
 avoid red next to the green yoke.
 
+### Class
+
+Class (player, goalie, exclude) can be set from the toolbar — **Set class on selected: Player / Goalie / Excluded** —
+and from the same buttons in the single-frame zoom view. Multi-select works. A change is stored as
+`{value, src: "human", conf: 1, reviewed: true}` (the previous auto value is kept under `auto`). The white reviewed
+badge is the same as for direction. `build_tags.py` and `build_exclusives.py` never overwrite a tag with
+`src` human or `reviewed` true, so a later rebuild keeps Abdul's class choices. The Show checkboxes (Players /
+Goalies / Excluded) follow the current class value, including a reviewed one.
+
+### 93G and 93S exclusives
+
+The Game menu also has **93G exclusives** and **93S exclusives**: only frames that do not exist in 94G, taken from
+the platform census (`exclusive`, `G94_class = none`, and the 93 fight/blood range 353–376, which 94G blanked).
+Genesis frames are numbered from 1. Pixels come from the decoded frame cache used by `build_tags.py` (from the
+93G / 93S disassemblies). 93G reuses the Genesis line-2 zones; 93S uses `zones/snes93.json` (same 33–47 meanings,
+plus crowd/other indices). Direction is filled from the 93 animation tables where a frame appears. Palette options
+are the Genesis ones (zone-view, Abdul's fight-PSD palette, backported 95 PC guide, body-part groups, 94G team
+jerseys). 95 PC palettes are disabled (no 93 → PC map).
+
 ### Adjacency rules
 
 `adjacency.py` counts, over all player frames and all goalie frames of a game, which palette values touch which
