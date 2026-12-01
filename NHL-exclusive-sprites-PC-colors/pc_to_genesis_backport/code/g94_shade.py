@@ -23,6 +23,8 @@ Rules applied on top of direct_map.py (which picks the ramp from the PC zone):
            run and 35 on dark pixels at the leg gap).
   eyes     PC 140 within 3 px of the helmet -> 45
   neck     PC 136 (stick colour) blobs touching skin -> 39 skin dark
+  waist    the top waist line (PC waist 2, 171-173, ramp B) is solid 40 dark across the whole line, no 41/40 alternation
+           (Abdul, 30 Nov 2026, with option A)
   tape     black (PC 0) blobs of <= 12 px touching the stick, touching no team / skin / skate pixel and at least
            3 px from the arms and skin (nearer = a glove) -> 46 stick
 Crest pixels join the jersey (94G has no crest).
@@ -40,7 +42,7 @@ for name,ix,sh in PCGROUPS:
 for i in (190,191): GRP[i]='helmet'
 for i in range(192,255):
   if G[i]==43: LVL[i]=1; GRP[i]='D'
-SKIN=[132,133,134,135,140]; K8=np.ones((3,3),bool)
+SKIN=[132,133,134,135,140]; WAIST2=[171,172,173]; K8=np.ones((3,3),bool)
 
 def fixes(a,new):
   """eyes, neck, stick tape; returns masks"""
@@ -111,10 +113,11 @@ def reshade(a,base,n,option='A'):
   new=shade_A(a,new,REF if n in ANTHEM else ALL) if option=='A' else shade_B(a,new)
   eyes,neck,tape=fixes(a,new)
   ok=new>=33   # only pixels already on palette line 2
+  new[np.isin(a,WAIST2)&ok]=40
   new[eyes&ok]=45; new[neck&ok]=39; new[tape&ok]=46
   return new
 
-def main(apply=True):
+def main(apply=True,tag='g94_shade'):
   import sys,os,struct
   import pandas as pd
   from PIL import Image
@@ -123,14 +126,14 @@ def main(apply=True):
   from direct_map import pc_pics,pcarr,zone_rgb,BK
   ZRGB=zone_rgb(conv)
   P=pc_pics(); man=pd.read_csv(BK+'manifest.csv'); ft=pd.read_csv(BK+'frame_table.csv').set_index('pc_frame')
-  log=[]; BEFORE=BK+'validation/g94_shade/before_idx/'; os.makedirs(BEFORE,exist_ok=True)
+  log=[]; BEFORE=BK+f'validation/{tag}/before_idx/'; os.makedirs(BEFORE,exist_ok=True)
   for r in man[man.kind!='fixed'].itertuples():
     n=r.pc_frame; a=pcarr(P[n]); oldim=Image.open(BK+f'idx/pc_{n}_g94idx.png'); old=np.array(oldim).astype(int)
     new=reshade(a,old,n,'A'); ch=new!=old
     if not ch.any(): continue
     eyes,neck,tape=fixes(a,new); ok_,pk=PK.roundtrip(new)
     assert pk['sprites'] and ok_, n
-    log.append(dict(pc_frame=n,kind=r.kind,anthem_props=n in ANTHEM,changed_px=int(ch.sum()),eye_px=int((ch&eyes).sum()),
+    log.append(dict(pc_frame=n,kind=r.kind,anthem_props=n in ANTHEM,changed_px=int(ch.sum()),waist_px=int((ch&np.isin(a,WAIST2)).sum()),eye_px=int((ch&eyes).sum()),
       neck_skin_px=int((ch&neck).sum()),stick_tape_px=int((ch&tape).sum()),shading_px=int((ch&~eyes&~neck&~tape).sum()),roundtrip_ok=ok_))
     if not apply: continue
     if not os.path.exists(BEFORE+f'pc_{n}_g94idx.png'): oldim.save(BEFORE+f'pc_{n}_g94idx.png')
@@ -147,9 +150,9 @@ def main(apply=True):
     man.loc[i,'method']=f'{r.kind}: direct zone map + 94G shading'
   L=pd.DataFrame(log)
   if apply:
-    L.to_csv(BK+'validation/g94_shade/changes.csv',index=False)
+    L.to_csv(BK+f'validation/{tag}/changes.csv',index=False)
     man.to_csv(BK+'manifest.csv',index=False); ft.reset_index().to_csv(BK+'frame_table.csv',index=False)
-  print(L.groupby('kind')[['changed_px','shading_px','eye_px','neck_skin_px','stick_tape_px']].agg(['count','sum']))
+  print(L.groupby('kind')[['changed_px','waist_px']].agg(['count','sum']))
   return L
 if __name__=='__main__':
-  import sys; main(apply='--dry' not in sys.argv)
+  import sys; main(apply='--dry' not in sys.argv,tag=next((v[6:] for v in sys.argv if v.startswith('--tag=')),'g94_shade'))

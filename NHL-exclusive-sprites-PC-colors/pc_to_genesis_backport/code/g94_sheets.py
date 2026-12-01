@@ -12,7 +12,7 @@ CHI={33:(36,36,36),34:(0,0,0),35:(0,0,0),36:(0,0,36),37:(36,36,36),38:(216,144,1
      42:(144,0,0),43:(216,216,216),44:(252,252,252),45:(180,180,180),46:(216,144,72),47:(72,144,180)}
 BOS={33:(36,36,36),34:(0,0,0),35:(0,0,0),36:(36,0,36),37:(72,36,36),38:(216,144,144),39:(180,108,108),40:(216,144,0),41:(252,144,0),
      42:(216,216,216),43:(180,180,180),44:(216,216,216),45:(144,144,144),46:(216,144,72),47:(72,144,180)}
-BG=(150,196,150); YEL=(255,230,0); BLU=(0,90,200); GREY=(110,110,110)
+BG=(120,140,170); YEL=(255,230,0); BLU=(0,90,200); GREY=(110,110,110)   # BG blue-grey = transparent (no green next to red stripes)
 def rgb(g,pal):
   o=np.zeros(g.shape+(3,),np.uint8); o[:]=BG
   for k,c in pal.items(): o[g==k]=c
@@ -23,13 +23,35 @@ def cell(old,new,fx,z):
   a=FS.ring(FS.big(rgb(old,CHI),z),pts,z); b=FS.ring(FS.big(rgb(new,CHI),z),pts,z)
   c=np.zeros(old.shape+(3,),np.uint8); c[:]=(236,236,228); c[(old>0)|(new>0)]=GREY; c[ch&~fx]=YEL; c[ch&fx]=BLU
   return [a,b,FS.ring(FS.big(c,z),pts,z)]
-if __name__=='__main__':
+def waist_sheets():
+  """before / after of the solid top waist line (validation/g94_waist)"""
+  out_dir=BK+'validation/g94_waist/sheets/'; os.makedirs(out_dir,exist_ok=True); [os.remove(f) for f in glob.glob(out_dir+'*.png')]
+  FS.OUT=out_dir; FS.ICE=BG
+  FS.LEG=['A = before (option A shading)   B = after (solid dark top waist line)',
+          'C = what changed:  YELLOW = top waist line pixel set to 40 (dark),  GREY = unchanged.',
+          'Yellow rings = the changed waist line.   Chicago home 94G palette.   Blue-grey = transparent.',
+          'PC frame numbers count from 0.']
+  L=pd.read_csv(BK+'validation/g94_waist/changes.csv'); out=[]
+  for sel,title,stem,z in [(L[L.kind=='skater'],'Solid waist line: skaters','skaters',2),(L[L.kind=='goalie'],'Solid waist line: goalies','goalies',2)]:
+    items=[]
+    for r in sel.itertuples():
+      n=r.pc_frame
+      old=np.array(Image.open(BK+f'validation/g94_waist/before_idx/pc_{n}_g94idx.png')).astype(int)
+      new=np.array(Image.open(BK+f'idx/pc_{n}_g94idx.png')).astype(int)
+      ch=new!=old; pts=list(zip(*np.nonzero(ch)))
+      c=np.zeros(old.shape+(3,),np.uint8); c[:]=(236,236,228); c[(old>0)|(new>0)]=GREY; c[ch]=YEL
+      items.append((f'PC {n}',[FS.ring(FS.big(rgb(old,CHI),z),pts,z),FS.ring(FS.big(rgb(new,CHI),z),pts,z),FS.ring(FS.big(c,z),pts,z)]))
+    out+=FS.pages(title,items,stem,z)
+  return out
+if __name__=='__main__' and '--waist' in sys.argv:
+  print('\n'.join(waist_sheets()))
+elif __name__=='__main__':
   os.makedirs(OUT,exist_ok=True); [os.remove(f) for f in glob.glob(OUT+'*.png')]
   FS.OUT=OUT; FS.ICE=BG
   FS.LEG=['A = before (direct zone map)   B = after (94G shading)   Chicago home 94G palette',
           'C = what changed:  YELLOW = re-shaded in the 94G style,',
           '     BLUE = eyes added / stick tape -> stick / stick colour on the neck -> skin,',
-          '     GREY = unchanged.   Yellow rings = the blue pixels.   PC frame numbers count from 0.']
+          '     GREY = unchanged.   Yellow rings = the blue pixels.   Blue-grey = transparent.  PC frames from 0.']
   L=pd.read_csv(BK+'validation/g94_shade/changes.csv'); P=pc_pics(); out=[]
   L['fx']=L.eye_px+L.neck_skin_px+L.stick_tape_px
   for sel,title,stem,z in [(L[L.anthem_props],'94G shading: anthem / standing frames','anthem',5),

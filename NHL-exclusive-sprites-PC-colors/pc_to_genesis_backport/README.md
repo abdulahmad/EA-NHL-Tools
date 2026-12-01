@@ -100,3 +100,12 @@ strips and 35 only in the crotch fold, stick 46 with no tape.
 earlier idx PNGs: `validation/g94_shade/before_idx/`; contact sheets (Chicago home): `validation/g94_shade/sheets/`
 (`code/g94_sheets.py`); anthem vs 94G reference and the A/B shading options: `validation/g94_shade/anthem/`
 (`code/g94_anthem_compare.py`, needs the decoded 94G frames, env `G94_FRAMES`).
+
+## Solid top waist line (30 Nov 2026, Abdul picked option A)
+
+The top waist line (PC waist 2, 171-173, ramp B) is now solid 40 (dark) across the whole line instead of alternating
+41/40 dots. Done in `code/g94_shade.py` (WAIST2), run with `--tag=g94_waist`: 246 frames (145 skater, 101 goalie), 899 px,
+nothing else changed. Per frame: `validation/g94_waist/changes.csv`; earlier idx PNGs: `validation/g94_waist/before_idx/`;
+close-up of the anthem frames: `validation/g94_waist/waist_closeup.png` (`code/g94_waist_closeup.py`); contact sheets:
+`validation/g94_waist/sheets/` (`code/g94_sheets.py --waist`). Render backgrounds are now blue-grey (120,140,170) =
+transparent instead of green, since red stripes sit next to it; the g94_shade renders were redrawn with it.

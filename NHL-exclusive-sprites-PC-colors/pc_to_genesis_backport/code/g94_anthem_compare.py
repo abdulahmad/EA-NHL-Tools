@@ -30,7 +30,7 @@ def row(im,d,y,letter,text,cells,colw,x0=12):
   return y+24+hmax+14
 def cur(n): return np.array(Image.open(BK+f'idx/pc_{n}_g94idx.png')).astype(int)
 def before(n): return np.array(Image.open(BK+f'validation/g94_shade/before_idx/pc_{n}_g94idx.png')).astype(int)
-LEG=['Genesis frames count from 1, PC frames from 0.  Green = transparent.',
+LEG=['Genesis frames count from 1, PC frames from 0.  Blue-grey = transparent.',
      'Eyes = 45 (jersey dark) either side of a 38 nose pixel, as on 94G 193/194.  Stick = 46 only, no tape.']
 files=[]
 # page 1: reference vs new (option A, applied), Chicago and Boston
