@@ -44,6 +44,31 @@ with sync_playwright() as p:
         pg.evaluate("() => { if (S.play && S.play.playing) { const b=document.querySelector('#playbtn'); if(b) b.click(); } }")
         pg.wait_for_timeout(150)
     shot(p,'19_94g_anim_sidebar.png','?game=94G&layer=direction',side)
+    def sidewide(pg):
+        pg.evaluate("() => { try { localStorage.removeItem('sprite-tagger-show-cls'); localStorage.setItem('sprite-tagger-side','open'); localStorage.setItem('sprite-tagger-side-w','480'); } catch(e) {} }")
+        pg.reload();pg.wait_for_selector('.cell',timeout=20000)
+        pg.evaluate("() => { if (window.applySideW) applySideW(480); }")
+        cell=pg.query_selector('.cell[data-f="3"]') or pg.query_selector('.cell')
+        cell.click();pg.wait_for_timeout(250)
+        pg.evaluate("() => { const rows=[...document.querySelectorAll('.animrow')]; const row=rows.find(r=>r.innerText.includes('SPAskatewp'))||rows.find(r=>r.querySelector('.mark'))||rows[0]; if(row) row.click(); }")
+        pg.wait_for_timeout(300)
+        # pause at a later step so the shot is still, on a frame that is not the first
+        pg.evaluate("""() => {
+          if (S.play) { S.play.playing=false; S.play.i=2; }
+          const b=document.querySelector('#playbtn'); if(b) b.textContent='Play';
+          if (typeof drawPlay==='function') drawPlay();
+          const w=document.querySelector('#playwrap'); if(w) w.scrollIntoView({block:'nearest'});
+        }""")
+        pg.mouse.move(5,5)
+        pg.wait_for_timeout(200)
+        st=pg.evaluate("""() => {
+          const cv=document.querySelector('#playcv'); const sb=document.querySelector('#sidebar');
+          return {cw:cv&&cv.width, ch:cv&&cv.height, cssW:cv&&cv.clientWidth, sideW:sb&&sb.offsetWidth,
+                  anim:S.play&&S.play.anim, dir:S.play&&S.play.dir, i:S.play&&S.play.i, box:S.play&&S.play.box,
+                  origin:S.origins&&S.origins[3]};
+        }""")
+        print('sample20-state',st)
+    shot(p,'20_94g_anim_wider.png','?game=94G&layer=direction',sidewide)
     # retag check: set N on 2 frames, verify state
     pg=p.new_page(viewport={'width':1000,'height':760});pg.goto(U+'?game=94G&layer=direction&filter=amb');pg.wait_for_selector('.cell')
     cs=pg.query_selector_all('.cell');f=[c.get_attribute('data-f') for c in cs[:2]];cs[0].click();cs[1].click(modifiers=['Control']);pg.keyboard.press('5')
@@ -117,5 +142,51 @@ with sync_playwright() as p:
     q2=pg.evaluate('(f)=>!!S.tags.frames[f].dir_questionable',qst['f'])
     print('undo-q',q2)
     assert q2 is False
+
+    # --- stable origin-anchored preview box, auto-play, sidebar resize ---
+    pg.goto(U+'?game=94G&layer=direction');pg.wait_for_selector('.cell',timeout=20000)
+    pg.evaluate("() => { try { localStorage.setItem('sprite-tagger-side','open'); } catch(e) {} }")
+    cell=pg.query_selector('.cell[data-f="3"]') or pg.query_selector('.cell')
+    cell.click();pg.wait_for_timeout(200)
+    pg.evaluate("() => { const rows=[...document.querySelectorAll('.animrow')]; const row=rows.find(r=>r.innerText.includes('SPAskatewp'))||rows[0]; if(row) row.click(); }")
+    pg.wait_for_timeout(200)
+    auto=pg.evaluate("() => ({playing:!!(S.play&&S.play.playing), anim:S.play&&S.play.anim, btn:document.querySelector('#playbtn')&&document.querySelector('#playbtn').textContent, hasOrigin:!!(S.origins&&S.origins[3])})")
+    print('autoplay',auto)
+    assert auto['playing'] is True, auto
+    assert auto['btn']=='Pause', auto
+    assert auto['hasOrigin'] is True, auto
+    # walk every step; canvas bitmap size must stay constant
+    sizes=pg.evaluate("""() => {
+      const seq=(function(){const a=(S.anims.anims||[]).find(x=>x.name===S.play.anim);return a&&a.dirs[S.play.dir]})();
+      const out=[];
+      const was=S.play.playing; S.play.playing=false;
+      for(let i=0;i<seq.f.length;i++){
+        S.play.i=i; drawPlay();
+        const cv=document.querySelector('#playcv');
+        const frn=seq.f[i], fr=S.frames[frn], o=S.origins[frn];
+        out.push({i,f:frn,cw:cv.width,ch:cv.height,fw:fr&&fr.w,fh:fr&&fr.h,ox:o&&o[0],oy:o&&o[1],box:S.play.box});
+      }
+      S.play.playing=was; return out;
+    }""")
+    print('box-steps',[(s['i'],s['f'],s['cw'],s['ch'],s['fw'],s['fh']) for s in sizes])
+    assert sizes, 'no steps'
+    ws={s['cw'] for s in sizes}; hs={s['ch'] for s in sizes}
+    assert len(ws)==1 and len(hs)==1, (ws,hs,sizes)
+    # at least one step has a different raw frame size than the box (the original jump)
+    assert any(s['fw']!=s['cw'] or s['fh']!=s['ch'] for s in sizes if s['fw']), sizes
+    # pause works
+    pg.locator('#playbtn').click();pg.wait_for_timeout(80)
+    paused=pg.evaluate("() => ({playing:!!(S.play&&S.play.playing), btn:document.querySelector('#playbtn').textContent})")
+    print('pause',paused)
+    assert paused['playing'] is False and paused['btn']=='Play', paused
+    # widen sidebar; preview CSS width should grow; persist
+    before=pg.evaluate("() => ({side:document.querySelector('#sidebar').offsetWidth, css:document.querySelector('#playcv').clientWidth})")
+    pg.evaluate("() => applySideW(480)")
+    after=pg.evaluate("() => ({side:document.querySelector('#sidebar').offsetWidth, css:document.querySelector('#playcv').clientWidth, stored:localStorage.getItem('sprite-tagger-side-w'), cw:document.querySelector('#playcv').width, ch:document.querySelector('#playcv').height})")
+    print('resize',before,after)
+    assert after['side']==480, after
+    assert after['stored']=='480', after
+    # CSS display size may be height-capped, so it need not grow with width; the bitmap box must stay fixed.
+    assert after['cw']==sizes[0]['cw'] and after['ch']==sizes[0]['ch'], after
     print('VERIFY_OK')
     b.close()

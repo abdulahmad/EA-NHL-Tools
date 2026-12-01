@@ -1,16 +1,16 @@
 /* NHL Sprite Tagger v1. Plain JS, no build step. See README.md and docs/DESIGN.md. */
 'use strict';
-const GAMES={'94G':{tags:'data/94g.tags.json',frames:'frames/94g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_94g.json',anims:'data/anims_94g.json'},
-             '95PC':{tags:'data/95pc.tags.json',frames:'frames/95pc.frames.json',zones:'zones/pc95.json',adj:'data/adjacency_95pc.json',anims:'data/anims_95pc.json'},
-             '93G':{tags:'data/93g.tags.json',frames:'frames/93g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_93g.json',anims:'data/anims_93g.json'},
-             '94S':{tags:'data/94s.tags.json',frames:'frames/94s.frames.json',zones:'zones/snes94.json',adj:'data/adjacency_94s.json',anims:'data/anims_94s.json'}};
+const GAMES={'94G':{tags:'data/94g.tags.json',frames:'frames/94g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_94g.json',anims:'data/anims_94g.json',origins:'data/origins_94g.json'},
+             '95PC':{tags:'data/95pc.tags.json',frames:'frames/95pc.frames.json',zones:'zones/pc95.json',adj:'data/adjacency_95pc.json',anims:'data/anims_95pc.json',origins:'data/origins_95pc.json'},
+             '93G':{tags:'data/93g.tags.json',frames:'frames/93g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_93g.json',anims:'data/anims_93g.json',origins:'data/origins_93g.json'},
+             '94S':{tags:'data/94s.tags.json',frames:'frames/94s.frames.json',zones:'zones/snes94.json',adj:'data/adjacency_94s.json',anims:'data/anims_94s.json',origins:'data/origins_94s.json'}};
 const ARROW={N:'\u2191',NE:'\u2197',E:'\u2192',SE:'\u2198',S:'\u2193',SW:'\u2199',W:'\u2190',NW:'\u2196'};
 const OLAB={upright:'UPRIGHT',face_down:'FACE DOWN',face_up:'FACE UP',in_between:'IN BETWEEN'};
 const CLAB={player:'Player',goalie:'Goalie',exclude:'Excluded'};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let S={game:'94G',tags:null,frames:{},zones:null,pal:null,zname:{},adj:null,anims:null,sel:new Set(),order:[],last:null,dirty:0,
+let S={game:'94G',tags:null,frames:{},zones:null,pal:null,zname:{},adj:null,anims:null,origins:{},sel:new Set(),order:[],last:null,dirty:0,
        layer:'direction',zv:null,sz:null,served:location.protocol.startsWith('http'),fileHandle:null,
-       hist:[],histI:-1,saveI:0,sideF:null,play:null};
+       hist:[],histI:-1,saveI:0,sideF:null,play:null,sideW:280};
 
 /* ---------- instant tooltips ---------- */
 const tip=$('#tip');
@@ -32,6 +32,7 @@ async function load(game){
     S.adj=await getJSON(g.adj).catch(()=>null);
     S.anims=await getJSON(g.anims).catch(()=>null);
     indexAnims();
+    const orig=await getJSON(g.origins).catch(()=>null);S.origins=indexOrigins(orig);
     setData(t,f,z);
   }catch(err){status('<b>Could not load the files ('+err.message+').</b> Start <b>serve.py</b> (or serve.cmd on Windows) and open http://127.0.0.1:8765/ , or use <b>Open files</b>.');}
 }
@@ -357,7 +358,7 @@ $('#helpbtn').onclick=()=>modal('<h2>How to tag</h2><ul>'+
  '<li><b>Questionable</b> flags a frame\'s direction as something to revisit. It is stored separately (<code>dir_questionable</code>) and does not change the direction value or reviewed state. The gold <b>?  dir</b> badge marks it. Filter <i>Direction: questionable</i> lists them. The button is on the toolbar, the zoom view, and the animation sidebar, and works on a multi-selection.</li>'+
  '<li><b>Undo / Redo</b> (toolbar, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>) steps through every tag edit in this session (class, direction, questionable, accept, clear, paint, and bulk changes as one step). Undo still works after Save; unsaved is measured against the last save.</li>'+
  '<li><b>Filter</b> to one value (e.g. \u2191 N) to check all frames facing up at a glance, or to <i>Ambiguous</i> to work through the guesses, or <i>Direction: questionable</i>.</li>'+
- '<li><b>Select</b>: click, <kbd>Shift</kbd>+click for a range, <kbd>Ctrl</kbd>+click to add/remove, or drag a box on empty space. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all shown, <kbd>Esc</kbd> clears. Click a frame to fill the <b>right-hand Animations sidebar</b> (collapsible): SPF groups, SPA animations, a direction rose (solid = this frame belongs to that direction, hatched = it does not), and a playable preview that uses the current Colours palette and the table timings. Default direction is one this frame belongs to.</li>'+
+ '<li><b>Select</b>: click, <kbd>Shift</kbd>+click for a range, <kbd>Ctrl</kbd>+click to add/remove, or drag a box on empty space. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all shown, <kbd>Esc</kbd> clears. Click a frame to fill the <b>right-hand Animations sidebar</b> (collapsible): SPF groups, SPA animations, a direction rose (solid = this frame belongs to that direction, hatched = it does not), and a playable preview that uses the current Colours palette and the table timings. The preview starts on its own when you click a frame or pick an animation or direction (Pause is still there). Its box stays a fixed size for that animation and direction, with each frame anchored on the sprite origin (0,0), not the puck hotspot; it scales to the sidebar width. Drag the left edge of the sidebar to resize it.</li>'+
  '<li><b>Retag</b>: the value buttons or keys <kbd>1</kbd>-<kbd>8</kbd>. <kbd>Enter</kbd> accepts the current values as correct.</li>'+
  '<li><b>Zoom a frame</b>: double-click or <kbd>Z</kbd> (not Ctrl+Z, which is Undo). Hover pixels to see their palette zone. Make sub-zones with <b>+ New</b>; paint with Brush/Fill/Erase. <kbd>\u2190</kbd>/<kbd>\u2192</kbd> step frames.</li>'+
  '<li><b>Size</b>: slider or <kbd>Ctrl</kbd>+wheel. Scroll to pan.</li>'+
@@ -374,6 +375,7 @@ $('#filepick').onchange=async e=>{let t,f,z,a;for(const file of e.target.files){
   if(!(t&&f&&z))return status('<b>Pick three files:</b> data/xx.tags.json, frames/xx.frames.json and zones/xx.json (adjacency optional).');
   S.adj=a||null;S.game=t.game;$('#game').value=t.game;
   const g=GAMES[t.game];S.anims=null;if(g&&g.anims)S.anims=await getJSON(g.anims).catch(()=>null);indexAnims();
+  S.origins={};if(g&&g.origins){const orig=await getJSON(g.origins).catch(()=>null);S.origins=indexOrigins(orig)}
   setData(t,f,z)};
 $('#zvclose').onclick=closeZoom;$('#zvprev').onclick=()=>stepZoom(-1);$('#zvnext').onclick=()=>stepZoom(1);$('#zvscale').oninput=drawZoom;$('#dimother').onchange=drawZoom;
 addEventListener('beforeunload',e=>{if(S.dirty){e.preventDefault();e.returnValue=''}});
@@ -512,8 +514,8 @@ function updateSide(){
     S.play={anim:keep,dir:dir,i:0,playing:false,speed:S.play&&S.play.speed!=null?S.play.speed:1,acc:0,last:0};
     const seq=curSeq();
     if(seq&&seq.f){const ix=seq.f.indexOf(f);S.play.i=ix>=0?ix:0}
-    stopPlay();
   }
+  startPlay();
   drawRose();
   buildDirBtns();
   fillAnimList();
@@ -566,9 +568,9 @@ function setPlayDir(d){
   if(!S.play)return;
   const a=animByName(S.play.anim);const seq=a&&(a.dirs[d]||a.dirs[String(d)]);
   if(!seq||!seq.f||!seq.f.length)return;
-  S.play.dir=d;S.play.i=0;S.play.acc=0;
+  S.play.dir=d;S.play.i=0;S.play.acc=0;S.play.last=0;
   const f=S.sideF;const ix=seq.f.indexOf(f);if(ix>=0)S.play.i=ix;
-  buildDirBtns();drawRose();drawPlay();
+  buildDirBtns();drawRose();drawPlay();startPlay();
 }
 
 function drawRose(){
@@ -609,36 +611,90 @@ function drawRose(){
   };
 }
 
+function indexOrigins(j){
+  const m={};if(!j||!j.origin)return m;
+  for(const[k,v]of Object.entries(j.origin))m[+k]=v;
+  return m;
+}
+// Sprite origin (0,0) in the cropped bitmap — piece/frame origin, not the puck/stick hotspot.
+function originOf(f,fr){
+  const o=S.origins&&S.origins[f];
+  return o?o:[0,0];
+}
+// Fixed box for the current animation+direction: union of frames placed on a common origin.
+function playBox(seq){
+  let L=0,R=1,T=0,B=1;
+  for(const f of (seq&&seq.f)||[]){
+    const fr=S.frames[f];if(!fr)continue;
+    const[ox,oy]=originOf(f,fr);
+    L=Math.max(L,ox);R=Math.max(R,fr.w-ox);
+    T=Math.max(T,oy);B=Math.max(B,fr.h-oy);
+  }
+  return {ox:L,oy:T,w:Math.max(1,L+R),h:Math.max(1,T+B)};
+}
+function blitFrame(ctx,f,dx,dy){
+  const fr=S.frames[f];if(!fr)return;
+  const im=ctx.createImageData(fr.w,fr.h),d=im.data;
+  for(let i=0;i<fr.px.length;i++){
+    const v=fr.px[i];
+    if(v===S.tr){d[i*4+3]=0;continue}
+    const c=S.pal[v]||[90,90,90];
+    d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=255;
+  }
+  ctx.putImageData(im,dx,dy);
+}
+function fitPlay(){
+  const cv=$('#playcv'),wrap=$('#playwrap'),body=$('#sidebody');
+  if(!cv||!wrap||!cv.width||!cv.height)return;
+  const maxW=Math.max(1,wrap.clientWidth);
+  let maxH=Math.max(80,Math.min(280,Math.floor(innerHeight*0.4)));
+  if(body){
+    const br=body.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+    const after=(($('#playctl')&&$('#playctl').offsetHeight)||0)+(($('#playinfo')&&$('#playinfo').offsetHeight)||0)+12;
+    maxH=Math.max(80,Math.min(maxH,Math.floor(br.bottom-wr.top-after)));
+  }
+  const s=Math.min(maxW/cv.width,maxH/cv.height);
+  cv.style.width=Math.max(1,Math.round(cv.width*s))+'px';
+  cv.style.height=Math.max(1,Math.round(cv.height*s))+'px';
+}
 function drawPlay(){
   const cv=$('#playcv'),info=$('#playinfo');if(!cv)return;
   const seq=curSeq();
   if(!seq||!seq.f||!seq.f.length){
-    cv.width=80;cv.height=40;cv.style.width='80px';cv.style.height='40px';
+    if(cv.width!==80||cv.height!==40){cv.width=80;cv.height=40}
     const ctx=cv.getContext('2d');ctx.fillStyle='#3a3a3a';ctx.fillRect(0,0,80,40);
     if(info)info.textContent='This animation has no frames in the current direction.';
     return;
   }
+  const box=playBox(seq);
+  if(S.play)S.play.box={w:box.w,h:box.h,ox:box.ox,oy:box.oy};
+  if(cv.width!==box.w||cv.height!==box.h){cv.width=box.w;cv.height=box.h}
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle='#3a3a3a';ctx.fillRect(0,0,box.w,box.h);
   const i=Math.max(0,Math.min(seq.f.length-1,(S.play&&S.play.i)||0));
-  const frn=seq.f[i],tks=seq.t[i],have=!!S.frames[frn];
-  if(have){drawFrame(cv,frn,2)}
-  else{
-    const w=120,h=72;cv.width=w;cv.height=h;cv.style.width=w+'px';cv.style.height=h+'px';
-    const ctx=cv.getContext('2d');ctx.fillStyle='#2a2a2a';ctx.fillRect(0,0,w,h);
-    ctx.fillStyle='#ffd400';ctx.font='bold 14px "Segoe UI",Arial,sans-serif';ctx.textAlign='center';
-    ctx.fillText('#'+frn,w/2,h/2-8);ctx.fillStyle='#ffffff';ctx.font='13px "Segoe UI",Arial,sans-serif';
-    ctx.fillText('not in this set',w/2,h/2+12);
+  const frn=seq.f[i],tks=seq.t[i],fr=S.frames[frn],have=!!fr;
+  if(have){
+    const[ox,oy]=originOf(frn,fr);
+    blitFrame(ctx,frn,box.ox-ox,box.oy-oy);
+  }else{
+    ctx.fillStyle='#ffd400';ctx.font='bold 10px "Segoe UI",Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('#'+frn+' not in this set',box.w/2,box.h/2);
   }
   if(info){
     const names=S.anims.dirs||[];
     info.textContent=(S.play.anim||'')+'  '+(names[S.play.dir]||'')+'  step '+(i+1)+'/'+seq.f.length+'  frame #'+frn+(have?'':' (not in this set)')+'  '+(tks!=null?tks+' ticks':'no time');
   }
+  fitPlay();
 }
+let playLoop=false;
 function startPlay(){
   if(!S.play)return;
-  S.play.playing=true;S.play.last=0;S.play.acc=0;
+  S.play.playing=true;
   const b=$('#playbtn');if(b)b.textContent='Pause';
+  if(playLoop)return;
+  playLoop=true;S.play.last=0;S.play.acc=S.play.acc||0;
   const tick=ts=>{
-    if(!S.play||!S.play.playing)return;
+    if(!S.play||!S.play.playing){playLoop=false;return}
     if(!S.play.last)S.play.last=ts;
     const dt=ts-S.play.last;S.play.last=ts;
     const seq=curSeq();if(!seq||!seq.f.length){stopPlay();return}
@@ -662,6 +718,20 @@ function togglePlay(){
 }
 
 (function wireSide(){
+  const SIDE_MIN=220,SIDE_DEF=280;
+  function sideMax(){return Math.max(SIDE_MIN,Math.min(720,Math.floor(innerWidth*0.55)))}
+  function applySideW(w,save){
+    w=Math.max(SIDE_MIN,Math.min(sideMax(),Math.round(w)));
+    S.sideW=w;
+    const sb=$('#sidebar');if(!sb)return w;
+    sb.style.flex='0 0 '+w+'px';sb.style.width=w+'px';
+    if(save!==false){try{localStorage.setItem('sprite-tagger-side-w',String(w))}catch(e){}}
+    fitPlay();
+    return w;
+  }
+  let w0=SIDE_DEF;
+  try{const s=localStorage.getItem('sprite-tagger-side-w');if(s)w0=+s||SIDE_DEF}catch(e){}
+  applySideW(w0,false);
   const open=()=>{document.body.classList.remove('sidecollapsed');try{localStorage.setItem('sprite-tagger-side','open')}catch(e){};const b=$('#sideopen');if(b)b.hidden=true};
   const close=()=>{document.body.classList.add('sidecollapsed');try{localStorage.setItem('sprite-tagger-side','closed')}catch(e){};const b=$('#sideopen');if(b)b.hidden=false;stopPlay()};
   const c=$('#sidecollapse'),o=$('#sideopen');
@@ -671,4 +741,23 @@ function togglePlay(){
   const sp=$('#playspeed');
   if(sp){sp.oninput=()=>{const v=SPEED[+$('#playspeed').value]??1;if(S.play)S.play.speed=v;$('#playspeedv').textContent=v+'\u00d7'}};
   const all=$('#sideall');if(all)all.onchange=()=>fillAnimList();
+  const h=$('#sidehandle');
+  if(h){
+    let drag=null;
+    h.addEventListener('mousedown',e=>{
+      if(e.button!==0)return;e.preventDefault();e.stopPropagation();
+      drag={x:e.clientX,w:S.sideW||($('#sidebar')&&$('#sidebar').offsetWidth)||SIDE_DEF};
+      h.classList.add('drag');document.body.classList.add('sidedrag');
+    });
+    addEventListener('mousemove',e=>{
+      if(!drag)return;
+      applySideW(drag.w-(e.clientX-drag.x));
+    });
+    addEventListener('mouseup',()=>{
+      if(!drag)return;drag=null;h.classList.remove('drag');document.body.classList.remove('sidedrag');
+      try{localStorage.setItem('sprite-tagger-side-w',String(S.sideW))}catch(e){}
+    });
+  }
+  addEventListener('resize',()=>{if(!document.body.classList.contains('sidecollapsed'))applySideW(S.sideW||SIDE_DEF,false)});
+  window.applySideW=applySideW;
 })();

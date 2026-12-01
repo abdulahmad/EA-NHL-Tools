@@ -42,6 +42,7 @@
 <div id="work">
 <main id="sheetwrap"><div id="sheet"></div><div id="band"></div></main>
 <aside id="sidebar">
+  <div id="sidehandle" data-tip="Drag the left edge to resize the sidebar"></div>
   <div id="sidehead"><b>Animations</b> <button type="button" id="sidecollapse" data-tip="Hide the animation sidebar">Hide</button></div>
   <div id="sidebody">
     <div id="sideempty">Click a frame to see its SPA (animation script) and SPF (frame-list) groups, the directions it belongs to, and a playable preview.</div>
@@ -54,7 +55,7 @@
       <h3>Preview</h3>
       <div id="playwrap"><canvas id="playcv"></canvas></div>
       <div id="playctl">
-        <button type="button" id="playbtn" data-tip="Play or pause this animation in the current direction, using table timings">Play</button>
+        <button type="button" id="playbtn" data-tip="Play or pause. The preview starts on its own when you click a frame or pick an animation or direction.">Play</button>
         <label data-tip="Playback speed. 1× uses the real frame timings from the animation tables (game ticks at 60 per second)">Speed <input type="range" id="playspeed" min="0" max="4" step="1" value="2"> <span id="playspeedv">1×</span></label>
       </div>
       <div id="playinfo"></div>
