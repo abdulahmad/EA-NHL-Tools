@@ -297,5 +297,40 @@ with sync_playwright() as p:
                 if bad: break
             print('layout-stable',width,anim,'dir',diri,'steps',nsteps,'samples',samples,'ok' if not bad else bad)
             assert bad is None, (width,anim,bad)
+
+    # --- no-SPA frame must not play a leftover / first-table anim (e.g. SPAgready) ---
+    pg.evaluate("() => { try { localStorage.setItem('sprite-tagger-side','open'); } catch(e) {} }")
+    pg.goto(U+'?game=94G&layer=direction')
+    pg.wait_for_selector('.cell',timeout=20000)
+    # first a normal SPA frame (so a leftover anim would be possible)
+    cell=pg.query_selector('.cell[data-f="3"]') or pg.query_selector('.cell')
+    cell.click();pg.wait_for_timeout(150)
+    # then a slambot-range frame with no SPA
+    pg.evaluate("""() => {
+      const cell=document.querySelector('.cell[data-f="714"]');
+      if(cell){cell.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}));cell.dispatchEvent(new MouseEvent('mouseup',{bubbles:true}));cell.click()}
+    }""")
+    # Playwright click is more reliable
+    c714=pg.query_selector('.cell[data-f="714"]')
+    if c714:
+        c714.click();pg.wait_for_timeout(200)
+    st=pg.evaluate("""() => {
+      const all=document.querySelector('#sideall');
+      const hint=(document.querySelector('#animlist')||{}).innerText||'';
+      const info=(document.querySelector('#playinfo')||{}).innerText||'';
+      const use=(document.querySelector('#sideuse')||{}).innerText||'';
+      return {f:S.sideF, anim:S.play&&S.play.anim, solo:S.play&&S.play.solo, playing:!!(S.play&&S.play.playing),
+              allOn:!!(all&&all.checked), hint, info, use,
+              cvw:document.querySelector('#playcv')&&document.querySelector('#playcv').width,
+              fw:S.frames[714]&&S.frames[714].w};
+    }""")
+    print('no-spa-714',st)
+    assert st['f']==714, st
+    assert st['anim'] in (None,'',False) and st['solo']==714, st
+    assert st['playing'] is False, st
+    assert 'not in any SPA' in st['hint'] or 'not in any SPA' in st['info'], st
+    assert '714' in st['use'] and '737' in st['use'] and 'SPAgslambot' in st['use'], st
+    assert st['cvw']==st['fw'] and st['fw']>0, st
+
     print('VERIFY_OK')
     b.close()

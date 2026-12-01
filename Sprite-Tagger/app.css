@@ -61,6 +61,7 @@ body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
 #sideempty,#sidenoanim{color:var(--dim)}
 #sideframe{font-weight:bold;font-size:16px;margin-bottom:4px}
 #sidespf{margin:0 0 8px;font-size:15px}
+#sideuse{font-size:13px;color:var(--dim);margin:4px 0 8px;line-height:1.35}
 #rose{display:block;margin:0 auto;background:transparent;cursor:pointer;width:128px;height:128px}
 #dirbtns{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin:4px 0 0}
 #dirbtns button{min-width:36px;padding:1px 5px;font-weight:bold}

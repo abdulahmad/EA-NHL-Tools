@@ -586,6 +586,17 @@ function defaultDir(f,animName){
   return belong[0]??0;
 }
 
+function frameUseNote(f){
+  const spa=frameSpa(f),groups=spfOf(f);
+  const slam=groups.find(g=>g.name==='SPFslambot');
+  if(slam&&f>=714&&f<=737&&!Object.keys(spa).length){
+    return 'Used by no routine we could find. Frames 714–737 sit in the <b>SPFslambot</b> label range only because that equate starts at 712 and there is no later SPF name (the exported range therefore runs to 837, which also holds board/bench/crosscheck frames that <i>are</i> in SPA tables). <code>SPAgslambot</code> uses only 712 and 713. In NHL94Genesis <code>src/engine/logic94.asm</code>, <code>assgoaliecpu</code> / <code>checkanim</code> compares <code>SPFslambot</code> and <code>SPFslambot+1</code> (712, 713) and starts <code>SPAgslambot</code> via <code>SetSPA</code>. No code was found that indexes 714–737 directly.';
+  }
+  if(slam&&f>=738&&f<=837&&Object.keys(spa).length){
+    return 'Listed under <b>SPFslambot</b> only because that is the last named SPF equate (712). This frame is used by the SPA table(s) above, not by the slambot routine.';
+  }
+  return '';
+}
 function updateSide(){
   const empty=$('#sideempty'),box=$('#sidecontent'),no=$('#sidenoanim');
   if(!empty)return;
@@ -610,15 +621,23 @@ function updateSide(){
   }else{
     $('#sidespf').innerHTML='<b>SPF groups:</b> '+groups.map(g=>g.name+' ('+g.start+'\u2013'+(g.end==null?'?':g.end)+')').join(', ');
   }
-  if(changed||!S.play||!S.play.anim){
+  const use=$('#sideuse'),note=frameUseNote(f);
+  if(use){use.hidden=!note;use.innerHTML=note}
+  if(changed||!S.play){
     const names=Object.keys(spa);
-    const keep=S.play&&names.includes(S.play.anim)?S.play.anim:names[0]||(((S.anims.anims)||[])[0]||{}).name;
-    const dir=defaultDir(f,keep);
-    S.play={anim:keep,dir:dir,i:0,playing:false,speed:S.play&&S.play.speed!=null?S.play.speed:1,acc:0,last:0};
-    const seq=curSeq();
-    if(seq&&seq.f){const ix=seq.f.indexOf(f);S.play.i=ix>=0?ix:0}
+    if(!names.length){
+      stopPlay();
+      S.play={anim:null,dir:0,i:0,playing:false,speed:S.play&&S.play.speed!=null?S.play.speed:1,acc:0,last:0,solo:f,fitKey:null};
+    }else{
+      const keep=S.play&&names.includes(S.play.anim)?S.play.anim:names[0];
+      const dir=defaultDir(f,keep);
+      S.play={anim:keep,dir:dir,i:0,playing:false,speed:S.play&&S.play.speed!=null?S.play.speed:1,acc:0,last:0};
+      const seq=curSeq();
+      if(seq&&seq.f){const ix=seq.f.indexOf(f);S.play.i=ix>=0?ix:0}
+    }
   }
-  startPlay();
+  if(S.play&&S.play.anim)startPlay();
+  else stopPlay();
   drawRose();
   buildDirBtns();
   fillAnimList();
@@ -778,6 +797,18 @@ function drawPlay(){
   const cv=$('#playcv'),info=$('#playinfo');if(!cv)return;
   const seq=curSeq();
   if(!seq||!seq.f||!seq.f.length){
+    const solo=S.play&&S.play.solo,sfr=solo!=null&&S.frames[solo];
+    if(sfr){
+      const box={w:sfr.w,h:sfr.h,ox:0,oy:0};
+      if(S.play)S.play.box=box;
+      const sizeChanged=(cv.width!==box.w||cv.height!==box.h);
+      if(sizeChanged){cv.width=box.w;cv.height=box.h}
+      const ctx=cv.getContext('2d');ctx.fillStyle='#3a3a3a';ctx.fillRect(0,0,box.w,box.h);
+      blitFrame(ctx,solo,0,0);
+      if(info){info.textContent='Frame #'+solo+'  not in any SPA  (static preview)';info.title=info.textContent}
+      if(sizeChanged||!(S.play&&S.play.fitKey))fitPlay();
+      return;
+    }
     const sizeChanged=(cv.width!==80||cv.height!==40);
     if(sizeChanged){cv.width=80;cv.height=40}
     const ctx=cv.getContext('2d');ctx.fillStyle='#3a3a3a';ctx.fillRect(0,0,80,40);
@@ -809,7 +840,7 @@ function drawPlay(){
 }
 let playLoop=false;
 function startPlay(){
-  if(!S.play)return;
+  if(!S.play||!S.play.anim)return;
   S.play.playing=true;
   const b=$('#playbtn');if(b)b.textContent='Pause';
   if(playLoop)return;
