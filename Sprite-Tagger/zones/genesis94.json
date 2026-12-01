@@ -1,0 +1,344 @@
+{
+ "game": "94G",
+ "palette": "Genesis CRAM, 4 lines x 16; sprite pixels store line*16+index",
+ "transparent": 0,
+ "source": "Genesis line-2 meanings as used by pc_to_genesis_backport; colours = tools/zones.py guide palette",
+ "entries": [
+  {
+   "index": 0,
+   "id": "transparent",
+   "name": "transparent (not drawn)",
+   "group": "transparent",
+   "rgb": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "index": 33,
+   "id": "blade",
+   "name": "skate blade",
+   "group": "equipment",
+   "line": 2,
+   "line_index": 1,
+   "rgb": [
+    255,
+    240,
+    180
+   ]
+  },
+  {
+   "index": 34,
+   "id": "black",
+   "name": "black: outline, gloves, boots, eyes on some frames",
+   "group": "outline",
+   "line": 2,
+   "line_index": 2,
+   "rgb": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "index": 35,
+   "id": "pants_dark",
+   "name": "pants dark (team colour A ramp)",
+   "group": "pants",
+   "line": 2,
+   "line_index": 3,
+   "rgb": [
+    150,
+    215,
+    255
+   ]
+  },
+  {
+   "index": 36,
+   "id": "pants_med",
+   "name": "pants medium (team colour A ramp)",
+   "group": "pants",
+   "line": 2,
+   "line_index": 4,
+   "rgb": [
+    60,
+    60,
+    60
+   ]
+  },
+  {
+   "index": 37,
+   "id": "pants_light",
+   "name": "pants light (team colour A ramp)",
+   "group": "pants",
+   "line": 2,
+   "line_index": 5,
+   "rgb": [
+    255,
+    128,
+    0
+   ]
+  },
+  {
+   "index": 38,
+   "id": "skin_light",
+   "name": "skin light",
+   "group": "skin",
+   "line": 2,
+   "line_index": 6,
+   "rgb": [
+    120,
+    0,
+    50
+   ]
+  },
+  {
+   "index": 39,
+   "id": "skin_dark",
+   "name": "skin dark",
+   "group": "skin",
+   "line": 2,
+   "line_index": 7,
+   "rgb": [
+    210,
+    210,
+    210
+   ]
+  },
+  {
+   "index": 40,
+   "id": "ramp_b_dark",
+   "name": "ramp B dark (stripes, trim)",
+   "group": "trim",
+   "line": 2,
+   "line_index": 8,
+   "rgb": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "index": 41,
+   "id": "ramp_b_light",
+   "name": "ramp B light (stripes, trim)",
+   "group": "trim",
+   "line": 2,
+   "line_index": 9,
+   "rgb": [
+    110,
+    55,
+    0
+   ]
+  },
+  {
+   "index": 42,
+   "id": "colour_c",
+   "name": "colour C (stripes, trim)",
+   "group": "trim",
+   "line": 2,
+   "line_index": 10,
+   "rgb": [
+    40,
+    110,
+    255
+   ]
+  },
+  {
+   "index": 43,
+   "id": "jersey_med",
+   "name": "jersey / helmet / socks medium",
+   "group": "jersey",
+   "line": 2,
+   "line_index": 11,
+   "rgb": [
+    255,
+    225,
+    0
+   ]
+  },
+  {
+   "index": 44,
+   "id": "jersey_light",
+   "name": "jersey / helmet / socks light",
+   "group": "jersey",
+   "line": 2,
+   "line_index": 12,
+   "rgb": [
+    255,
+    150,
+    210
+   ]
+  },
+  {
+   "index": 45,
+   "id": "jersey_dark",
+   "name": "jersey / helmet / socks dark (also the eyes)",
+   "group": "jersey",
+   "line": 2,
+   "line_index": 13,
+   "rgb": [
+    0,
+    0,
+    150
+   ]
+  },
+  {
+   "index": 46,
+   "id": "stick",
+   "name": "stick",
+   "group": "equipment",
+   "line": 2,
+   "line_index": 14,
+   "rgb": [
+    214,
+    150,
+    70
+   ]
+  },
+  {
+   "index": 47,
+   "id": "shadow",
+   "name": "ice shadow / spray",
+   "group": "shadow",
+   "line": 2,
+   "line_index": 15,
+   "rgb": [
+    235,
+    0,
+    200
+   ]
+  },
+  {
+   "index": 1,
+   "id": "line0_1",
+   "name": "ice chips (line 0 idx 1)",
+   "group": "extra",
+   "line": 0,
+   "line_index": 1,
+   "rgb": [
+    225,
+    225,
+    255
+   ]
+  },
+  {
+   "index": 2,
+   "id": "line0_2",
+   "name": "ice chips (line 0 idx 2)",
+   "group": "extra",
+   "line": 0,
+   "line_index": 2,
+   "rgb": [
+    170,
+    170,
+    255
+   ]
+  },
+  {
+   "index": 17,
+   "id": "line1_1",
+   "name": "line-1 object idx 1 (unknown)",
+   "group": "extra",
+   "line": 1,
+   "line_index": 1,
+   "rgb": [
+    255,
+    200,
+    120
+   ]
+  },
+  {
+   "index": 18,
+   "id": "line1_2",
+   "name": "line-1 object idx 2 (unknown)",
+   "group": "extra",
+   "line": 1,
+   "line_index": 2,
+   "rgb": [
+    100,
+    100,
+    190
+   ]
+  },
+  {
+   "index": 19,
+   "id": "line1_3",
+   "name": "line-1 object idx 3 (unknown)",
+   "group": "extra",
+   "line": 1,
+   "line_index": 3,
+   "rgb": [
+    190,
+    255,
+    255
+   ]
+  },
+  {
+   "index": 22,
+   "id": "line1_6",
+   "name": "line-1 object idx 6 (unknown)",
+   "group": "extra",
+   "line": 1,
+   "line_index": 6,
+   "rgb": [
+    150,
+    90,
+    150
+   ]
+  },
+  {
+   "index": 23,
+   "id": "line1_7",
+   "name": "line-1 object idx 7 (unknown)",
+   "group": "extra",
+   "line": 1,
+   "line_index": 7,
+   "rgb": [
+    30,
+    30,
+    30
+   ]
+  },
+  {
+   "index": 25,
+   "id": "line1_9",
+   "name": "line-1 object idx 9 (unknown)",
+   "group": "extra",
+   "line": 1,
+   "line_index": 9,
+   "rgb": [
+    240,
+    240,
+    120
+   ]
+  },
+  {
+   "index": 28,
+   "id": "line1_12",
+   "name": "blood (line 1 idx 12)",
+   "group": "extra",
+   "line": 1,
+   "line_index": 12,
+   "rgb": [
+    255,
+    40,
+    40
+   ]
+  },
+  {
+   "index": 29,
+   "id": "line1_13",
+   "name": "blood (line 1 idx 13)",
+   "group": "extra",
+   "line": 1,
+   "line_index": 13,
+   "rgb": [
+    90,
+    0,
+    20
+   ]
+  }
+ ]
+}

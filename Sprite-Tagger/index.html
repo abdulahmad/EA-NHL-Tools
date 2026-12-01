@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NHL Sprite Tagger</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head><body>
+<div id="top"><header id="bar">
+  <span class="grp"><b>Game</b>
+    <select id="game" data-tip="Which tag file to load"><option value="94G">94G (Genesis, frames from 1)</option><option value="95PC">95 PC (frames from 0)</option></select></span>
+  <span class="grp"><b>Show</b>
+    <label data-tip="Player sprites (skaters)"><input type="checkbox" class="cls" value="player" checked> Players</label>
+    <label data-tip="Goalie sprites"><input type="checkbox" class="cls" value="goalie"> Goalies</label>
+    <label data-tip="Not a player or goalie sprite (puck, arrows, siren, glass...). Hidden unless ticked"><input type="checkbox" class="cls" value="exclude"> Excluded</label></span>
+  <span class="grp"><b>Layer</b> <select id="layer" data-tip="Which tag you are reviewing"></select></span>
+  <span class="grp"><b>Filter</b> <select id="vfilter" data-tip="Show only frames with this tag value or state"></select></span>
+  <span class="grp"><b>Colours</b> <select id="palmode" data-tip="Guide = Abdul's guide palette. Groups = one colour family per body part (blue, orange, yellow, cyan, violet...; no red or green), lighter/darker by shade"><option value="guide">Guide palette</option><option value="groups">Body-part groups</option></select></span>
+  <span class="grp"><label data-tip="Put a heading above each tag value"><input type="checkbox" id="groupby" checked> Group</label></span>
+  <span class="grp"><b>Size</b> <input type="range" id="zoom" min="1" max="8" step="1" value="3" data-tip="Sprite size in the sheet (Ctrl + mouse wheel also works)"> <span id="zoomv">3x</span></span>
+  <span class="grp right">
+    <button id="save" data-tip="Write the tag file back into data/ (needs serve.py; otherwise asks where to save)">Save</button>
+    <button id="download" data-tip="Download the tag file as JSON">Download</button>
+    <button id="openfiles" data-tip="Opened without serve.py? Pick the tag, frames and zones JSON files here">Open files</button>
+    <input type="file" id="filepick" multiple accept=".json" hidden>
+    <button id="adjbtn" data-tip="Which zones touch which (4-neighbour), counted over the whole sheet">Adjacency</button>
+    <button id="helpbtn" data-tip="Keys and how tagging works">Help</button>
+  </span>
+</header>
+<div id="tagbar"></div></div>
+<div id="status"></div>
+<main id="sheetwrap"><div id="sheet"></div><div id="band"></div></main>
+
+<div id="zoomview" hidden>
+  <div id="zvtop">
+    <button id="zvprev" data-tip="Previous frame in the current list (Left arrow)">&#9664; Prev</button>
+    <span id="zvtitle"></span>
+    <button id="zvnext" data-tip="Next frame in the current list (Right arrow)">Next &#9654;</button>
+    <span class="grp"><b>Scale</b> <input type="range" id="zvscale" min="4" max="24" value="14"></span>
+    <button id="zvclose" data-tip="Back to the sheet (Esc)">Close &#10005;</button>
+  </div>
+  <div id="zvbody">
+    <div id="zvcanvaswrap"><canvas id="zvcanvas"></canvas></div>
+    <aside id="zvside">
+      <div id="zvtags"></div>
+      <h3>Pixel</h3><div id="zvpixel">Move the mouse over the sprite.</div>
+      <h3>Sub-zones <button id="newsz" data-tip="Create a new sub-zone: a name plus the palette zone(s) it refines">+ New</button></h3>
+      <div id="szlist"></div>
+      <h3>Paint</h3>
+      <div id="tools">
+        <label data-tip="Paint single pixels (only pixels of the sub-zone's parent zones change)"><input type="radio" name="tool" value="brush" checked> Brush</label>
+        <label data-tip="Fill the connected area of the same palette value"><input type="radio" name="tool" value="fill"> Fill</label>
+        <label data-tip="Remove pixels from the selected sub-zone"><input type="radio" name="tool" value="erase"> Erase</label>
+        <span> size <select id="bsize"><option>1</option><option>2</option><option>3</option></select></span>
+      </div>
+      <label data-tip="Dim every pixel that is not in the selected sub-zone's parent zone"><input type="checkbox" id="dimother" checked> Dim other zones</label>
+      <h3>Zones in this frame</h3><div id="zvzones"></div>
+    </aside>
+  </div>
+</div>
+
+<div id="modal" hidden><div id="modalbox"></div></div>
+<div id="tip"></div>
+<script src="app.js"></script>
+</body></html>
