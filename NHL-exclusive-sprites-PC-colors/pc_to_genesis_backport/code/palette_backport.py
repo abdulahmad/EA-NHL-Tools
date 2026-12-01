@@ -9,7 +9,11 @@
    grey / a hue within 28 degrees), the family with most pixels wins, its pixel-weighted mean is rounded to the Genesis's
    3 bits a channel (0, 36 ... 252). Families that lose with >= 15 % of the pixels are listed: that information is lost.
    Fixed parts (blade 33, black 34, skin 38/39, stick 46, shadow 47) are not derived from PC: they use the Genesis stock
-   colours, which are the same on every 94G team line (taken from the cartridge palette already loaded as BOS / CHI)."""
+   colours, which are the same on every 94G team line (taken from the cartridge palette already loaded as BOS / CHI).
+3. unique_pc_palette_on_genesis.png: Abdul's unique 95 PC guide palette (ACT, zones 144-191 all unique) backported the
+   same way as (2), on PC 369's backport and 94G 194 / 186.  B is the unique guide palette on the PC frame (PC 369).
+   Fixed parts again use Genesis stock.  The swatch table lists the PC zones that fed each Genesis index and what was
+   lost.  The guide has red and green: swatches are spaced so a red is not placed directly beside a green."""
 import sys,os,json,pickle,colorsys,collections,csv
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
@@ -155,3 +159,113 @@ for k in range(33,48):
   d.text((px+244,py+2),note,font=FB(11),fill=(0,0,0)); py+=27
 im.crop((0,0,W,max(y,py)+8)).save(OUT+'boston_pc_palette_on_genesis.png'); print(OUT+'boston_pc_palette_on_genesis.png')
 for k in range(33,48): print(k,SHORT[k],BPC[k],LOSS[k],BOS[k])
+
+# ---------- 3. Unique 95 PC guide palette -> Genesis ----------
+def fname_u(k):
+  if isinstance(k,str): return k
+  if 30<=k<70: return 'gold'
+  if k<15 or k>=340: return 'red'
+  if k<30: return 'orange'
+  if 70<=k<170: return 'green'
+  if 180<=k<260: return 'blue'
+  if 260<=k<340: return 'magenta'
+  return f'hue {int(k)}'
+def is_green(c):
+  mx,mn=max(c),min(c)
+  if mx<40 or (mx-mn)/max(mx,1)<0.22: return False
+  return 70<=colorsys.rgb_to_hsv(*(v/255 for v in c))[0]*360<170
+def is_red(c):
+  mx,mn=max(c),min(c)
+  if mx<40 or (mx-mn)/max(mx,1)<0.22: return False
+  h=colorsys.rgb_to_hsv(*(v/255 for v in c))[0]*360
+  return h<15 or h>=340
+def arrange(items, prev=None):
+  """Keep red swatches from sitting directly beside green. items = [(rgb,...)]. A (None,) is a gap."""
+  left=list(items); out=[]
+  while left:
+    clash=lambda c: c is not None and prev is not None and ((is_red(prev) and is_green(c)) or (is_green(prev) and is_red(c)))
+    pick=next((i for i,it in enumerate(left) if not clash(it[0])), None)
+    if pick is None:
+      out.append((None,)); out.append(left.pop(0))
+    else:
+      out.append(left.pop(pick))
+    prev=out[-1][0]
+  return out
+CYAN=(0,220,220)
+UPC={}; ULOSS={}; UTOP={}
+for k in range(33,48):
+  fams=[]
+  for p,v in src[k].most_common():
+    c=GUIDE[p]; kd=kind(c)
+    for F in fams:
+      if same(F['k'],kd): F['px']+=v; F['c'].append((c,v)); F['z'].append((p,v,c)); break
+    else: fams.append(dict(k=kd,px=v,c=[(c,v)],z=[(p,v,c)]))
+  fams.sort(key=lambda F:-F['px']); tot=sum(F['px'] for F in fams) or 1; F=fams[0]
+  mean=np.average(np.array([c for c,_ in F['c']],float),axis=0,weights=[v for _,v in F['c']])
+  UPC[k]=tuple(q(v) for v in mean)
+  ULOSS[k]=(fname_u(F['k']),round(F['px']/tot,2),[(fname_u(L['k']),round(L['px']/tot,2)) for L in fams[1:] if L['px']/tot>=0.15])
+  UTOP[k]=[(p,round(v/tot,3),c,pcname(p)) for p,v,c in sorted(((p,v,c) for F in fams for p,v,c in F['z']), key=lambda t:-t[1])[:6]]
+DERIVED_U=dict(UPC)
+for k in STOCK_FIXED:
+  UPC[k]=BOS[k]
+  print('UNIQUE STOCK',k,SHORT[k],'derived',DERIVED_U[k],'stock',UPC[k],'CHANGED' if DERIVED_U[k]!=UPC[k] else 'same')
+with open(OUT+'unique_pc_to_genesis_palette.csv','w',newline='') as f:
+  w=csv.writer(f); w.writerow(['genesis_index','name','unique_pc_backported_rgb','winning_family','share','lost_families','top_pc_zones','source'])
+  for k in range(33,48):
+    how='genesis_stock' if k in STOCK_FIXED else 'derived'
+    fam,share,lost=('genesis_stock',1.0,[]) if k in STOCK_FIXED else (ULOSS[k][0],ULOSS[k][1],ULOSS[k][2])
+    topz=' '.join(f'{p}:{name}:{s}' for p,s,_c,name in UTOP[k])
+    w.writerow([k,SHORT[k],'%d,%d,%d'%UPC[k],fam,share,' '.join(f'{a}:{b}' for a,b in lost),topz,how])
+def paint_pc(a,z):
+  o=np.zeros(a.shape+(3,),np.uint8); o[:]=BG
+  for p in map(int,np.unique(a)):
+    if p==255: continue
+    c=GUIDE[p]
+    if p!=0 and c==(p,p,p): c=CYAN
+    o[a==p]=c
+  pic=Image.fromarray(o); return pic.resize((pic.width*z,pic.height*z),Image.NEAREST)
+im=Image.new('RGB',(W,1600),'white'); d=ImageDraw.Draw(im)
+d.text((12,8),'Unique 95 PC guide palette backported to Genesis',font=FB(24),fill=(0,0,0))
+for i,t in enumerate(["A = Abdul's unique 95 PC guide palette (ACT, zones 144-191 all unique) backported: per Genesis index,",
+  '     the guide colours its backport pixels came from, the biggest colour family, averaged, rounded to 3-bit levels.',
+  '     Fixed parts (blade, black, skin, stick, shadow) use Genesis stock colours, not a PC derivation.',
+  'B = the unique guide palette on PC 369 (the PC frame, for reference).  Grey placeholders (crest and any uncoloured',
+  '     ACT entries) in cyan, as on the other guide sheets.  Blue-grey = transparent.  Genesis frames from 1, PC from 0.',
+  '* = colours from other families are lost.  Swatches are spaced so a red is not placed directly beside a green.']):
+  d.text((12,40+16*i),t,font=FB(13),fill=(0,0,0))
+spr=[('PC 369 backport',g369()),('94G 194',np.array(G94[194]).astype(int)),('94G 186',np.array(G94[186]).astype(int))]
+z=4; colw=170; y=148
+d.text((12,y),'A',font=FB(46),fill=(0,0,0)); d.text((66,y+14),'unique PC palette, backported',font=FB(18),fill=(0,0,0)); y+=58; h=0
+for j,(n,g) in enumerate(spr):
+  t=big(g,UPC,z); x=12+j*colw; d.text((x+(colw-len(n)*9)//2,y),n,font=FB(15),fill=(0,0,0)); im.paste(t,(x+(colw-t.width)//2,y+22)); h=max(h,t.height)
+y+=22+h+16
+d.text((12,y),'B',font=FB(46),fill=(0,0,0)); d.text((66,y+14),'unique PC palette on the PC frame (reference)',font=FB(18),fill=(0,0,0)); y+=58
+t=paint_pc(pcarr(P[369]),z); n='PC 369'; x=12; d.text((x+(colw-len(n)*9)//2,y),n,font=FB(15),fill=(0,0,0)); im.paste(t,(x+(colw-t.width)//2,y+22))
+y_b=y+22+t.height+12
+# swatch table (right of the sprites)
+px=520; py=148
+d.text((px,py),'Genesis index    A     PC zones that fed it (and what was lost)',font=FB(14),fill=(0,0,0)); py+=24
+for k in range(33,48):
+  L=ULOSS[k]; d.text((px,py),f'{k} {SHORT[k]}',font=FB(13),fill=(0,0,0))
+  sw(d,px+148,py+1,UPC[k],28,20)
+  src_note='stock' if k in STOCK_FIXED else (L[0]+f' {int(L[1]*100)}%')
+  d.text((px+180,py),src_note,font=FB(11),fill=(0,0,0))
+  items=[(c,p,s,name) for p,s,c,name in UTOP[k] if s>=0.02][:4]
+  laid=arrange(items, prev=UPC[k])
+  xx=px+148; yy=py+22
+  for it in laid:
+    if it[0] is None:
+      xx+=12; continue
+    c,p,s,name=it
+    sw(d,xx,yy,c,16,14)
+    lab=f'{p} {int(round(s*100))}%'
+    d.text((xx+18,yy),lab,font=FB(10),fill=(0,0,0))
+    xx+=18+int(d.textlength(lab,font=FB(10)))+8
+  if k not in STOCK_FIXED and L[2]:
+    lost='* lost: '+', '.join(f'{a} {int(b*100)}%' for a,b in L[2])
+    d.text((px+180,py+38),lost,font=FB(11),fill=(0,0,0))
+    py+=54
+  else:
+    py+=40
+im.crop((0,0,W,max(y_b,py)+8)).save(OUT+'unique_pc_palette_on_genesis.png'); print(OUT+'unique_pc_palette_on_genesis.png')
+for k in range(33,48): print(k,SHORT[k],UPC[k],ULOSS[k],'zones',UTOP[k][:4])
