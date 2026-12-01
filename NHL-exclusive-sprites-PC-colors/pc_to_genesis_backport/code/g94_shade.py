@@ -23,8 +23,11 @@ Rules applied on top of direct_map.py (which picks the ramp from the PC zone):
            run and 35 on dark pixels at the leg gap).
   eyes     PC 140 within 3 px of the helmet -> 45
   neck     PC 136 (stick colour) blobs touching skin -> 39 skin dark
-  waist    the top waist line (PC waist 2, 171-173, ramp B) is solid 40 dark across the whole line, no 41/40 alternation
-           (Abdul, 30 Nov 2026, with option A)
+  waist    the TOP waist stripe (PC waist 1, 168-170: red on Chicago home, gold on Boston home in NHL 95 PC, the stripe
+           colour, which the arm stripes carry as ramp B here) is solid 40, ramp B's dark shade, across the whole stripe,
+           no alternating dots (Abdul, 30 Nov 2026, with option A). Where the hanging sleeves' stripe pixels (arm stripe 1 / 3,
+           147-149, 153-155) continue that row (same row, an unbroken run through waist / arm-stripe pixels) they are 40 too,
+           so the line is solid from end to end. An earlier pass made PC waist 2 (171-173, the middle row) solid 40 by mistake; waist 2 keeps option A.
   tape     black (PC 0) blobs of <= 12 px touching the stick, touching no team / skin / skate pixel and at least
            3 px from the arms and skin (nearer = a glove) -> 46 stick
 Crest pixels join the jersey (94G has no crest).
@@ -42,7 +45,7 @@ for name,ix,sh in PCGROUPS:
 for i in (190,191): GRP[i]='helmet'
 for i in range(192,255):
   if G[i]==43: LVL[i]=1; GRP[i]='D'
-SKIN=[132,133,134,135,140]; WAIST2=[171,172,173]; K8=np.ones((3,3),bool)
+SKIN=[132,133,134,135,140]; WAIST1=[168,169,170]; WAIST2=[171,172,173]; ARMB=[147,148,149,153,154,155]; TOPDARK=40; K8=np.ones((3,3),bool)
 
 def fixes(a,new):
   """eyes, neck, stick tape; returns masks"""
@@ -108,12 +111,24 @@ def shade_B(a,new):
       else: x+=1
   return new
 
+def top_stripe(a):
+  """PC waist 1 pixels, plus arm-stripe pixels continuing the same row in an unbroken run of waist / arm-stripe pixels"""
+  w1=np.isin(a,WAIST1); ch=np.isin(a,WAIST1+WAIST2+ARMB); arm=np.isin(a,ARMB); m=w1.copy()
+  for y in np.nonzero(w1.any(1))[0]:
+    x=0; W=a.shape[1]
+    while x<W:
+      if not ch[y,x]: x+=1; continue
+      x0=x
+      while x<W and ch[y,x]: x+=1
+      if w1[y,x0:x].any(): m[y,x0:x]|=arm[y,x0:x]
+  return m
+
 def reshade(a,base,n,option='A'):
   new=base.copy()
   new=shade_A(a,new,REF if n in ANTHEM else ALL) if option=='A' else shade_B(a,new)
   eyes,neck,tape=fixes(a,new)
   ok=new>=33   # only pixels already on palette line 2
-  new[np.isin(a,WAIST2)&ok]=40
+  new[top_stripe(a)&ok]=TOPDARK
   new[eyes&ok]=45; new[neck&ok]=39; new[tape&ok]=46
   return new
 
@@ -133,7 +148,7 @@ def main(apply=True,tag='g94_shade'):
     if not ch.any(): continue
     eyes,neck,tape=fixes(a,new); ok_,pk=PK.roundtrip(new)
     assert pk['sprites'] and ok_, n
-    log.append(dict(pc_frame=n,kind=r.kind,anthem_props=n in ANTHEM,changed_px=int(ch.sum()),waist_px=int((ch&np.isin(a,WAIST2)).sum()),eye_px=int((ch&eyes).sum()),
+    log.append(dict(pc_frame=n,kind=r.kind,anthem_props=n in ANTHEM,changed_px=int(ch.sum()),waist_px=int((ch&np.isin(a,WAIST1)).sum()),sleeve_px=int((ch&top_stripe(a)&~np.isin(a,WAIST1)).sum()),eye_px=int((ch&eyes).sum()),
       neck_skin_px=int((ch&neck).sum()),stick_tape_px=int((ch&tape).sum()),shading_px=int((ch&~eyes&~neck&~tape).sum()),roundtrip_ok=ok_))
     if not apply: continue
     if not os.path.exists(BEFORE+f'pc_{n}_g94idx.png'): oldim.save(BEFORE+f'pc_{n}_g94idx.png')

@@ -43,7 +43,30 @@ def waist_sheets():
       items.append((f'PC {n}',[FS.ring(FS.big(rgb(old,CHI),z),pts,z),FS.ring(FS.big(rgb(new,CHI),z),pts,z),FS.ring(FS.big(c,z),pts,z)]))
     out+=FS.pages(title,items,stem,z)
   return out
-if __name__=='__main__' and '--waist' in sys.argv:
+def top_stripe_sheets():
+  """before (option A) / after of the solid TOP waist stripe (validation/g94_top_stripe)"""
+  out_dir=BK+'validation/g94_top_stripe/sheets/'; os.makedirs(out_dir,exist_ok=True); [os.remove(f) for f in glob.glob(out_dir+'*.png')]
+  FS.OUT=out_dir; FS.ICE=BG
+  FS.LEG=['A = before (option A shading)   B = after (solid dark TOP waist stripe, 40)',
+          'C = what changed:  YELLOW = top waist stripe pixel set to 40 (dark),  GREY = unchanged.',
+          'Yellow rings = the changed stripe.   Chicago home 94G palette.   Blue-grey = transparent.',
+          'PC frame numbers count from 0.']
+  L=pd.read_csv(BK+'validation/g94_top_stripe/changes.csv'); L=L[(L.top_stripe_px+L.sleeve_px)>0]; out=[]
+  def opta(n):
+    for d in ('validation/g94_waist/before_idx/','validation/g94_top_stripe/before_idx/','idx/'):
+      if os.path.exists(BK+d+f'pc_{n}_g94idx.png'): return np.array(Image.open(BK+d+f'pc_{n}_g94idx.png')).astype(int)
+  for sel,title,stem,z in [(L[L.kind=='skater'],'Solid top waist stripe: skaters','skaters',2),(L[L.kind=='goalie'],'Solid top waist stripe: goalies','goalies',2)]:
+    items=[]
+    for r in sel.itertuples():
+      n=r.pc_frame; old=opta(n); new=np.array(Image.open(BK+f'idx/pc_{n}_g94idx.png')).astype(int)
+      ch=new!=old; pts=list(zip(*np.nonzero(ch)))
+      c=np.zeros(old.shape+(3,),np.uint8); c[:]=(236,236,228); c[(old>0)|(new>0)]=GREY; c[ch]=YEL
+      items.append((f'PC {n}',[FS.ring(FS.big(rgb(old,CHI),z),pts,z),FS.ring(FS.big(rgb(new,CHI),z),pts,z),FS.ring(FS.big(c,z),pts,z)]))
+    out+=FS.pages(title,items,stem,z)
+  return out
+if __name__=='__main__' and '--top-stripe' in sys.argv:
+  print('\n'.join(top_stripe_sheets()))
+elif __name__=='__main__' and '--waist' in sys.argv:
   print('\n'.join(waist_sheets()))
 elif __name__=='__main__':
   os.makedirs(OUT,exist_ok=True); [os.remove(f) for f in glob.glob(OUT+'*.png')]
