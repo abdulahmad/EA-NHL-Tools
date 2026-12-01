@@ -27,7 +27,7 @@
     "W",
     "NW"
    ],
-   "help": "facing on screen: N = up the screen, then clockwise (the animation-table slot order 0-7)"
+   "help": "the way the sprite FACES (not the way it moves), on screen: N = slot 0 = up the screen, then clockwise. The game picks the table slot from facedir (logic94.asm), so a table slot is a facing; frames are stored unflipped (right-handed players are drawn mirrored, slot (8-d)&7)"
   },
   "orientation": {
    "kind": "frame",
@@ -65,7 +65,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglide slot 0; SPAfaceoff slot 0; SPAfaceoffr slot 0",
+    "why": "faces N: SPAglide slot 0; SPAfaceoff slot 0; SPAfaceoffr slot 0",
     "model": {
      "N": 0.8,
      "NE": 0.06,
@@ -95,7 +95,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 0",
+    "why": "faces N: SPAskatewp slot 0",
     "model": {
      "N": 0.74,
      "NE": 0.01,
@@ -125,7 +125,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 0",
+    "why": "faces N: SPAskatewp slot 0",
     "model": {
      "N": 0.86,
      "NE": 0.03,
@@ -155,7 +155,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 0",
+    "why": "faces N: SPAskatewp slot 0",
     "model": {
      "N": 0.77,
      "NE": 0.07,
@@ -185,7 +185,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 0",
+    "why": "faces N: SPAskatewp slot 0",
     "model": {
      "N": 0.85,
      "NE": 0.04,
@@ -215,7 +215,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglide slot 1",
+    "why": "faces NE: SPAglide slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.84,
@@ -245,7 +245,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 1",
+    "why": "faces NE: SPAskatewp slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.81,
@@ -275,7 +275,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 1",
+    "why": "faces NE: SPAskatewp slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.77,
@@ -305,7 +305,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 1",
+    "why": "faces NE: SPAskatewp slot 1",
     "model": {
      "N": 0,
      "NE": 0.74,
@@ -335,7 +335,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 1",
+    "why": "faces NE: SPAskatewp slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.77,
@@ -365,7 +365,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglide slot 2",
+    "why": "faces E: SPAglide slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.06,
@@ -395,7 +395,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 2",
+    "why": "faces E: SPAskatewp slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.08,
@@ -425,7 +425,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 2",
+    "why": "faces E: SPAskatewp slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.11,
@@ -455,7 +455,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 2",
+    "why": "faces E: SPAskatewp slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.1,
@@ -485,7 +485,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 2",
+    "why": "faces E: SPAskatewp slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.07,
@@ -515,7 +515,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglide slot 3",
+    "why": "faces SE: SPAglide slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -545,7 +545,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 3",
+    "why": "faces SE: SPAskatewp slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -575,7 +575,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 3",
+    "why": "faces SE: SPAskatewp slot 3",
     "model": {
      "N": 0,
      "NE": 0.01,
@@ -605,7 +605,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 3",
+    "why": "faces SE: SPAskatewp slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.05,
@@ -635,7 +635,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 3",
+    "why": "faces SE: SPAskatewp slot 3",
     "model": {
      "N": 0,
      "NE": 0.03,
@@ -704,7 +704,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 4",
+    "why": "faces S: SPAskatewp slot 4",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -734,7 +734,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 4",
+    "why": "faces S: SPAskatewp slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -764,7 +764,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 4",
+    "why": "faces S: SPAskatewp slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -794,7 +794,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 4",
+    "why": "faces S: SPAskatewp slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -824,7 +824,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglide slot 5",
+    "why": "faces SW: SPAglide slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -854,7 +854,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 5",
+    "why": "faces SW: SPAskatewp slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -884,7 +884,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 5",
+    "why": "faces SW: SPAskatewp slot 5",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -914,7 +914,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 5",
+    "why": "faces SW: SPAskatewp slot 5",
     "model": {
      "N": 0.03,
      "NE": 0,
@@ -944,7 +944,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 5",
+    "why": "faces SW: SPAskatewp slot 5",
     "model": {
      "N": 0.03,
      "NE": 0,
@@ -974,7 +974,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglide slot 6",
+    "why": "faces W: SPAglide slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -1004,7 +1004,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 6",
+    "why": "faces W: SPAskatewp slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -1034,7 +1034,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 6",
+    "why": "faces W: SPAskatewp slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -1064,7 +1064,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 6",
+    "why": "faces W: SPAskatewp slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -1094,7 +1094,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 6",
+    "why": "faces W: SPAskatewp slot 6",
     "model": {
      "N": 0.05,
      "NE": 0,
@@ -1124,7 +1124,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglide slot 7",
+    "why": "faces NW: SPAglide slot 7",
     "model": {
      "N": 0.04,
      "NE": 0,
@@ -1154,7 +1154,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 7",
+    "why": "faces NW: SPAskatewp slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -1184,7 +1184,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 7",
+    "why": "faces NW: SPAskatewp slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -1214,7 +1214,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 7",
+    "why": "faces NW: SPAskatewp slot 7",
     "model": {
      "N": 0.09,
      "NE": 0.02,
@@ -1244,7 +1244,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskatewp slot 7",
+    "why": "faces NW: SPAskatewp slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -1274,7 +1274,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAburst slot 0; SPAflail slot 0",
+    "why": "faces N: SPAburst slot 0; SPAflail slot 0",
     "model": {
      "N": 0.83,
      "NE": 0.03,
@@ -1304,7 +1304,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 0",
+    "why": "faces N: SPAskate slot 0",
     "model": {
      "N": 0.78,
      "NE": 0.02,
@@ -1334,7 +1334,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 0",
+    "why": "faces N: SPAskate slot 0",
     "model": {
      "N": 0.75,
      "NE": 0.02,
@@ -1364,7 +1364,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 0",
+    "why": "faces N: SPAskate slot 0",
     "model": {
      "N": 0.78,
      "NE": 0.02,
@@ -1394,7 +1394,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 0",
+    "why": "faces N: SPAskate slot 0",
     "model": {
      "N": 0.8,
      "NE": 0.02,
@@ -1424,7 +1424,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAburst slot 1; SPAflail slot 1",
+    "why": "faces NE: SPAburst slot 1; SPAflail slot 1",
     "model": {
      "N": 0.14,
      "NE": 0.7,
@@ -1454,7 +1454,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 1",
+    "why": "faces NE: SPAskate slot 1",
     "model": {
      "N": 0.1,
      "NE": 0.71,
@@ -1484,7 +1484,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 1",
+    "why": "faces NE: SPAskate slot 1",
     "model": {
      "N": 0.09,
      "NE": 0.69,
@@ -1514,7 +1514,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 1",
+    "why": "faces NE: SPAskate slot 1",
     "model": {
      "N": 0.07,
      "NE": 0.75,
@@ -1544,7 +1544,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 1",
+    "why": "faces NE: SPAskate slot 1",
     "model": {
      "N": 0.07,
      "NE": 0.78,
@@ -1574,7 +1574,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAburst slot 2; SPAflail slot 2",
+    "why": "faces E: SPAburst slot 2; SPAflail slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.09,
@@ -1604,7 +1604,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 2",
+    "why": "faces E: SPAskate slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.07,
@@ -1634,7 +1634,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 2",
+    "why": "faces E: SPAskate slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.12,
@@ -1664,7 +1664,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 2",
+    "why": "faces E: SPAskate slot 2",
     "model": {
      "N": 0.07,
      "NE": 0.05,
@@ -1694,7 +1694,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 2",
+    "why": "faces E: SPAskate slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -1724,7 +1724,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAburst slot 3; SPAflail slot 3",
+    "why": "faces SE: SPAburst slot 3; SPAflail slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -1754,7 +1754,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 3",
+    "why": "faces SE: SPAskate slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.06,
@@ -1784,7 +1784,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 3",
+    "why": "faces SE: SPAskate slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.05,
@@ -1814,7 +1814,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 3",
+    "why": "faces SE: SPAskate slot 3",
     "model": {
      "N": 0.09,
      "NE": 0.07,
@@ -1844,7 +1844,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 3",
+    "why": "faces SE: SPAskate slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.06,
@@ -1874,7 +1874,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAburst slot 4; SPAflail slot 4",
+    "why": "faces S: SPAburst slot 4; SPAflail slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.04,
@@ -1904,7 +1904,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 4",
+    "why": "faces S: SPAskate slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -1934,7 +1934,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 4",
+    "why": "faces S: SPAskate slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.05,
@@ -1964,7 +1964,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 4",
+    "why": "faces S: SPAskate slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.03,
@@ -1994,7 +1994,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 4",
+    "why": "faces S: SPAskate slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -2024,7 +2024,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAburst slot 5; SPAflail slot 5",
+    "why": "faces SW: SPAburst slot 5; SPAflail slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.05,
@@ -2054,7 +2054,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 5",
+    "why": "faces SW: SPAskate slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -2084,7 +2084,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 5",
+    "why": "faces SW: SPAskate slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -2114,7 +2114,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 5",
+    "why": "faces SW: SPAskate slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -2144,7 +2144,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 5",
+    "why": "faces SW: SPAskate slot 5",
     "model": {
      "N": 0.07,
      "NE": 0.03,
@@ -2174,7 +2174,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAburst slot 6; SPAflail slot 6",
+    "why": "faces W: SPAburst slot 6; SPAflail slot 6",
     "model": {
      "N": 0.04,
      "NE": 0,
@@ -2204,7 +2204,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 6",
+    "why": "faces W: SPAskate slot 6",
     "model": {
      "N": 0.05,
      "NE": 0,
@@ -2234,7 +2234,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 6",
+    "why": "faces W: SPAskate slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -2264,7 +2264,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 6",
+    "why": "faces W: SPAskate slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -2294,7 +2294,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 6",
+    "why": "faces W: SPAskate slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -2324,7 +2324,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAburst slot 7; SPAflail slot 7",
+    "why": "faces NW: SPAburst slot 7; SPAflail slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -2354,7 +2354,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 7",
+    "why": "faces NW: SPAskate slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.01,
@@ -2384,7 +2384,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 7",
+    "why": "faces NW: SPAskate slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -2414,7 +2414,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 7",
+    "why": "faces NW: SPAskate slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.02,
@@ -2444,7 +2444,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskate slot 7",
+    "why": "faces NW: SPAskate slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -3030,7 +3030,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshotf slot 0",
+    "why": "faces N: SPAshotf slot 0",
     "model": {
      "N": 0.64,
      "NE": 0.04,
@@ -3060,7 +3060,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 0; SPAshotf slot 0; SPAshotb slot 0",
+    "why": "faces N: SPApassb slot 0; SPAshotf slot 0; SPAshotb slot 0",
     "model": {
      "N": 0.71,
      "NE": 0.01,
@@ -3090,7 +3090,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 0; SPAshotf slot 0; SPAshotb slot 0",
+    "why": "faces N: SPApassb slot 0; SPAshotf slot 0; SPAshotb slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.01,
@@ -3120,7 +3120,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 0; SPApassb slot 0; SPAshotf slot 0; SPAshotb slot 0",
+    "why": "faces N: SPApassf slot 0; SPApassb slot 0; SPAshotf slot 0; SPAshotb slot 0",
     "model": {
      "N": 0.79,
      "NE": 0.04,
@@ -3150,7 +3150,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 0; SPAshotf slot 0; SPAshotb slot 0",
+    "why": "faces N: SPApassf slot 0; SPAshotf slot 0; SPAshotb slot 0",
     "model": {
      "N": 0.74,
      "NE": 0.04,
@@ -3180,7 +3180,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 0; SPAshotf slot 0; SPAshotb slot 0",
+    "why": "faces N: SPApassf slot 0; SPAshotf slot 0; SPAshotb slot 0",
     "model": {
      "N": 0.7,
      "NE": 0.14,
@@ -3210,7 +3210,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshotf slot 1",
+    "why": "faces NE: SPAshotf slot 1",
     "model": {
      "N": 0.11,
      "NE": 0.64,
@@ -3240,7 +3240,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 1; SPAshotf slot 1; SPAshotb slot 1",
+    "why": "faces NE: SPApassb slot 1; SPAshotf slot 1; SPAshotb slot 1",
     "model": {
      "N": 0.12,
      "NE": 0.68,
@@ -3270,7 +3270,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 1; SPAshotf slot 1; SPAshotb slot 1",
+    "why": "faces NE: SPApassb slot 1; SPAshotf slot 1; SPAshotb slot 1",
     "model": {
      "N": 0.14,
      "NE": 0.71,
@@ -3300,7 +3300,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 1; SPApassb slot 1; SPAshotf slot 1; SPAshotb slot 1",
+    "why": "faces NE: SPApassf slot 1; SPApassb slot 1; SPAshotf slot 1; SPAshotb slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.78,
@@ -3330,7 +3330,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 1; SPAshotf slot 1; SPAshotb slot 1",
+    "why": "faces NE: SPApassf slot 1; SPAshotf slot 1; SPAshotb slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.76,
@@ -3360,7 +3360,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 1; SPAshotf slot 1; SPAshotb slot 1",
+    "why": "faces NE: SPApassf slot 1; SPAshotf slot 1; SPAshotb slot 1",
     "model": {
      "N": 0,
      "NE": 0.75,
@@ -3390,7 +3390,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshotf slot 2",
+    "why": "faces E: SPAshotf slot 2",
     "model": {
      "N": 0.06,
      "NE": 0.04,
@@ -3420,7 +3420,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 2; SPAshotf slot 2; SPAshotb slot 2",
+    "why": "faces E: SPApassb slot 2; SPAshotf slot 2; SPAshotb slot 2",
     "model": {
      "N": 0.14,
      "NE": 0.07,
@@ -3450,7 +3450,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 2; SPAshotf slot 2; SPAshotb slot 2",
+    "why": "faces E: SPApassb slot 2; SPAshotf slot 2; SPAshotb slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.07,
@@ -3480,7 +3480,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 2; SPApassb slot 2; SPAshotf slot 2; SPAshotb slot 2",
+    "why": "faces E: SPApassf slot 2; SPApassb slot 2; SPAshotf slot 2; SPAshotb slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.09,
@@ -3510,7 +3510,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 2; SPAshotf slot 2; SPAshotb slot 2",
+    "why": "faces E: SPApassf slot 2; SPAshotf slot 2; SPAshotb slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.09,
@@ -3540,7 +3540,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 2; SPAshotf slot 2; SPAshotb slot 2",
+    "why": "faces E: SPApassf slot 2; SPAshotf slot 2; SPAshotb slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -3570,7 +3570,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshotf slot 3",
+    "why": "faces SE: SPAshotf slot 3",
     "model": {
      "N": 0.1,
      "NE": 0.06,
@@ -3600,7 +3600,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 3; SPAshotf slot 3; SPAshotb slot 3",
+    "why": "faces SE: SPApassb slot 3; SPAshotf slot 3; SPAshotb slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.07,
@@ -3630,7 +3630,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 3; SPAshotf slot 3; SPAshotb slot 3",
+    "why": "faces SE: SPApassb slot 3; SPAshotf slot 3; SPAshotb slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.09,
@@ -3660,7 +3660,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 3; SPApassb slot 3; SPAshotf slot 3; SPAshotb slot 3",
+    "why": "faces SE: SPApassf slot 3; SPApassb slot 3; SPAshotf slot 3; SPAshotb slot 3",
     "model": {
      "N": 0,
      "NE": 0.05,
@@ -3690,7 +3690,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 3; SPAshotf slot 3; SPAshotb slot 3",
+    "why": "faces SE: SPApassf slot 3; SPAshotf slot 3; SPAshotb slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -3720,7 +3720,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 3; SPAshotf slot 3; SPAshotb slot 3",
+    "why": "faces SE: SPApassf slot 3; SPAshotf slot 3; SPAshotb slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -3750,7 +3750,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshotf slot 4",
+    "why": "faces S: SPAshotf slot 4",
     "model": {
      "N": 0.08,
      "NE": 0.07,
@@ -3780,7 +3780,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 4; SPAshotf slot 4; SPAshotb slot 4",
+    "why": "faces S: SPApassb slot 4; SPAshotf slot 4; SPAshotb slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.11,
@@ -3810,7 +3810,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 4; SPAshotf slot 4; SPAshotb slot 4",
+    "why": "faces S: SPApassb slot 4; SPAshotf slot 4; SPAshotb slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.07,
@@ -3840,7 +3840,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 4; SPApassb slot 4; SPAshotf slot 4; SPAshotb slot 4",
+    "why": "faces S: SPApassf slot 4; SPApassb slot 4; SPAshotf slot 4; SPAshotb slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -3870,7 +3870,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 4; SPAshotf slot 4; SPAshotb slot 4",
+    "why": "faces S: SPApassf slot 4; SPAshotf slot 4; SPAshotb slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -3900,7 +3900,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 4; SPAshotf slot 4; SPAshotb slot 4",
+    "why": "faces S: SPApassf slot 4; SPAshotf slot 4; SPAshotb slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -3930,7 +3930,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshotf slot 5",
+    "why": "faces SW: SPAshotf slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.11,
@@ -3960,7 +3960,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 5; SPAshotf slot 5; SPAshotb slot 5",
+    "why": "faces SW: SPApassb slot 5; SPAshotf slot 5; SPAshotb slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.16,
@@ -3990,7 +3990,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 5; SPAshotf slot 5; SPAshotb slot 5",
+    "why": "faces SW: SPApassb slot 5; SPAshotf slot 5; SPAshotb slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.04,
@@ -4020,7 +4020,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 5; SPApassb slot 5; SPAshotf slot 5; SPAshotb slot 5",
+    "why": "faces SW: SPApassf slot 5; SPApassb slot 5; SPAshotf slot 5; SPAshotb slot 5",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -4050,7 +4050,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 5; SPAshotf slot 5; SPAshotb slot 5",
+    "why": "faces SW: SPApassf slot 5; SPAshotf slot 5; SPAshotb slot 5",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -4080,7 +4080,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 5; SPAshotf slot 5; SPAshotb slot 5",
+    "why": "faces SW: SPApassf slot 5; SPAshotf slot 5; SPAshotb slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -4114,7 +4114,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshotf slot 6",
+    "why": "faces W: SPAshotf slot 6",
     "model": {
      "N": 0.07,
      "NE": 0.04,
@@ -4144,7 +4144,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 6; SPAshotf slot 6; SPAshotb slot 6",
+    "why": "faces W: SPApassb slot 6; SPAshotf slot 6; SPAshotb slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -4174,7 +4174,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 6; SPAshotf slot 6; SPAshotb slot 6",
+    "why": "faces W: SPApassb slot 6; SPAshotf slot 6; SPAshotb slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -4204,7 +4204,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 6; SPApassb slot 6; SPAshotf slot 6; SPAshotb slot 6",
+    "why": "faces W: SPApassf slot 6; SPApassb slot 6; SPAshotf slot 6; SPAshotb slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -4234,7 +4234,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 6; SPAshotf slot 6; SPAshotb slot 6",
+    "why": "faces W: SPApassf slot 6; SPAshotf slot 6; SPAshotb slot 6",
     "model": {
      "N": 0.04,
      "NE": 0,
@@ -4264,7 +4264,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 6; SPAshotf slot 6; SPAshotb slot 6",
+    "why": "faces W: SPApassf slot 6; SPAshotf slot 6; SPAshotb slot 6",
     "model": {
      "N": 0.09,
      "NE": 0.02,
@@ -4294,7 +4294,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshotf slot 7",
+    "why": "faces NW: SPAshotf slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -4324,7 +4324,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 7; SPAshotf slot 7; SPAshotb slot 7",
+    "why": "faces NW: SPApassb slot 7; SPAshotf slot 7; SPAshotb slot 7",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -4354,7 +4354,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassb slot 7; SPAshotf slot 7; SPAshotb slot 7",
+    "why": "faces NW: SPApassb slot 7; SPAshotf slot 7; SPAshotb slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -4384,7 +4384,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 7; SPApassb slot 7; SPAshotf slot 7; SPAshotb slot 7",
+    "why": "faces NW: SPApassf slot 7; SPApassb slot 7; SPAshotf slot 7; SPAshotb slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -4414,7 +4414,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 7; SPAshotf slot 7; SPAshotb slot 7",
+    "why": "faces NW: SPApassf slot 7; SPAshotf slot 7; SPAshotb slot 7",
     "model": {
      "N": 0.09,
      "NE": 0.01,
@@ -4444,7 +4444,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApassf slot 7; SPAshotf slot 7; SPAshotb slot 7",
+    "why": "faces NW: SPApassf slot 7; SPAshotf slot 7; SPAshotb slot 7",
     "model": {
      "N": 0.09,
      "NE": 0.05,
@@ -4474,7 +4474,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 0",
+    "why": "faces N: SPAstop slot 0",
     "model": {
      "N": 0.8,
      "NE": 0.06,
@@ -4504,7 +4504,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 0",
+    "why": "faces N: SPAstop slot 0",
     "model": {
      "N": 0.76,
      "NE": 0.04,
@@ -4534,7 +4534,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 1",
+    "why": "faces NE: SPAstop slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.9,
@@ -4564,7 +4564,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 1",
+    "why": "faces NE: SPAstop slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.87,
@@ -4594,7 +4594,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 2",
+    "why": "faces E: SPAstop slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -4624,7 +4624,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 2",
+    "why": "faces E: SPAstop slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -4654,7 +4654,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 3",
+    "why": "faces SE: SPAstop slot 3",
     "model": {
      "N": 0,
      "NE": 0.01,
@@ -4684,7 +4684,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 3",
+    "why": "faces SE: SPAstop slot 3",
     "model": {
      "N": 0,
      "NE": 0.01,
@@ -4714,7 +4714,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 4",
+    "why": "faces S: SPAstop slot 4",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -4744,7 +4744,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 4",
+    "why": "faces S: SPAstop slot 4",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -4774,7 +4774,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 5",
+    "why": "faces SW: SPAstop slot 5",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -4804,7 +4804,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 5",
+    "why": "faces SW: SPAstop slot 5",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -4834,7 +4834,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 6",
+    "why": "faces W: SPAstop slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -4864,7 +4864,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 6",
+    "why": "faces W: SPAstop slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -4894,7 +4894,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 7",
+    "why": "faces NW: SPAstop slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -4924,7 +4924,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstop slot 7",
+    "why": "faces NW: SPAstop slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -4954,7 +4954,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglideback slot 0; SPAskateback slot 0",
+    "why": "faces N: SPAglideback slot 0; SPAskateback slot 0",
     "model": {
      "N": 0.81,
      "NE": 0.05,
@@ -4984,7 +4984,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 0",
+    "why": "faces N: SPAskateback slot 0",
     "model": {
      "N": 0.82,
      "NE": 0.05,
@@ -5014,7 +5014,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 0",
+    "why": "faces N: SPAskateback slot 0",
     "model": {
      "N": 0.74,
      "NE": 0.08,
@@ -5044,7 +5044,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglideback slot 1; SPAskateback slot 1",
+    "why": "faces NE: SPAglideback slot 1; SPAskateback slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.8,
@@ -5074,7 +5074,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 1",
+    "why": "faces NE: SPAskateback slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.75,
@@ -5104,7 +5104,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 1",
+    "why": "faces NE: SPAskateback slot 1",
     "model": {
      "N": 0.1,
      "NE": 0.71,
@@ -5134,7 +5134,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglideback slot 2; SPAskateback slot 2",
+    "why": "faces E: SPAglideback slot 2; SPAskateback slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.05,
@@ -5164,7 +5164,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 2",
+    "why": "faces E: SPAskateback slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.05,
@@ -5194,7 +5194,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 2",
+    "why": "faces E: SPAskateback slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.08,
@@ -5224,7 +5224,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglideback slot 3; SPAskateback slot 3",
+    "why": "faces SE: SPAglideback slot 3; SPAskateback slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.03,
@@ -5254,7 +5254,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 3",
+    "why": "faces SE: SPAskateback slot 3",
     "model": {
      "N": 0,
      "NE": 0.04,
@@ -5284,7 +5284,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 3",
+    "why": "faces SE: SPAskateback slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.06,
@@ -5314,7 +5314,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglideback slot 4; SPAskateback slot 4",
+    "why": "faces S: SPAglideback slot 4; SPAskateback slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -5344,7 +5344,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 4",
+    "why": "faces S: SPAskateback slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.04,
@@ -5374,7 +5374,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 4",
+    "why": "faces S: SPAskateback slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -5404,7 +5404,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglideback slot 5; SPAskateback slot 5",
+    "why": "faces SW: SPAglideback slot 5; SPAskateback slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -5434,7 +5434,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 5",
+    "why": "faces SW: SPAskateback slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -5464,7 +5464,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 5",
+    "why": "faces SW: SPAskateback slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -5494,7 +5494,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglideback slot 6; SPAskateback slot 6",
+    "why": "faces W: SPAglideback slot 6; SPAskateback slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -5524,7 +5524,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 6",
+    "why": "faces W: SPAskateback slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -5554,7 +5554,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 6",
+    "why": "faces W: SPAskateback slot 6",
     "model": {
      "N": 0.08,
      "NE": 0.01,
@@ -5584,7 +5584,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAglideback slot 7; SPAskateback slot 7",
+    "why": "faces NW: SPAglideback slot 7; SPAskateback slot 7",
     "model": {
      "N": 0.09,
      "NE": 0,
@@ -5614,7 +5614,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 7",
+    "why": "faces NW: SPAskateback slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.04,
@@ -5644,7 +5644,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAskateback slot 7",
+    "why": "faces NW: SPAskateback slot 7",
     "model": {
      "N": 0.09,
      "NE": 0.01,
@@ -5674,7 +5674,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 0",
+    "why": "faces N: SPAcelebrate slot 0",
     "model": {
      "N": 0.75,
      "NE": 0.06,
@@ -5704,7 +5704,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 0",
+    "why": "faces N: SPAcelebrate slot 0",
     "model": {
      "N": 0.63,
      "NE": 0.09,
@@ -5734,7 +5734,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 1",
+    "why": "faces NE: SPAcelebrate slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.76,
@@ -5764,7 +5764,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 1",
+    "why": "faces NE: SPAcelebrate slot 1",
     "model": {
      "N": 0.08,
      "NE": 0.72,
@@ -5794,7 +5794,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 2",
+    "why": "faces E: SPAcelebrate slot 2",
     "model": {
      "N": 0,
      "NE": 0.06,
@@ -5824,7 +5824,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 2",
+    "why": "faces E: SPAcelebrate slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.1,
@@ -5854,7 +5854,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 3",
+    "why": "faces SE: SPAcelebrate slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -5884,7 +5884,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 3",
+    "why": "faces SE: SPAcelebrate slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.11,
@@ -5914,7 +5914,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 4",
+    "why": "faces S: SPAcelebrate slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -5944,7 +5944,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 4",
+    "why": "faces S: SPAcelebrate slot 4",
     "model": {
      "N": 0.12,
      "NE": 0.06,
@@ -5974,7 +5974,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 5",
+    "why": "faces SW: SPAcelebrate slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -6004,7 +6004,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 5",
+    "why": "faces SW: SPAcelebrate slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.03,
@@ -6034,7 +6034,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 6",
+    "why": "faces W: SPAcelebrate slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -6064,7 +6064,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 6",
+    "why": "faces W: SPAcelebrate slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -6094,7 +6094,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 7",
+    "why": "faces NW: SPAcelebrate slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -6124,7 +6124,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcelebrate slot 7",
+    "why": "faces NW: SPAcelebrate slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.04,
@@ -6154,7 +6154,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 0",
+    "why": "faces N: SPApump slot 0",
     "model": {
      "N": 0.7,
      "NE": 0.1,
@@ -6184,7 +6184,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 0",
+    "why": "faces N: SPApump slot 0",
     "model": {
      "N": 0.73,
      "NE": 0.05,
@@ -6214,7 +6214,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 1",
+    "why": "faces NE: SPApump slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.79,
@@ -6244,7 +6244,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 1",
+    "why": "faces NE: SPApump slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.74,
@@ -6274,7 +6274,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 2",
+    "why": "faces E: SPApump slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.07,
@@ -6304,7 +6304,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 2",
+    "why": "faces E: SPApump slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.11,
@@ -6334,7 +6334,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 3",
+    "why": "faces SE: SPApump slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.06,
@@ -6364,7 +6364,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 3",
+    "why": "faces SE: SPApump slot 3",
     "model": {
      "N": 0,
      "NE": 0.08,
@@ -6394,7 +6394,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 4",
+    "why": "faces S: SPApump slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -6424,7 +6424,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 4",
+    "why": "faces S: SPApump slot 4",
     "model": {
      "N": 0.05,
      "NE": 0.06,
@@ -6454,7 +6454,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 5",
+    "why": "faces SW: SPApump slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -6484,7 +6484,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 5",
+    "why": "faces SW: SPApump slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.03,
@@ -6514,7 +6514,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 6",
+    "why": "faces W: SPApump slot 6",
     "model": {
      "N": 0.09,
      "NE": 0.02,
@@ -6544,7 +6544,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 6",
+    "why": "faces W: SPApump slot 6",
     "model": {
      "N": 0.11,
      "NE": 0.04,
@@ -6574,7 +6574,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 7",
+    "why": "faces NW: SPApump slot 7",
     "model": {
      "N": 0.12,
      "NE": 0.04,
@@ -6604,7 +6604,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPApump slot 7",
+    "why": "faces NW: SPApump slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.03,
@@ -6634,7 +6634,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstanley slot 0",
+    "why": "faces N: SPAstanley slot 0",
     "model": {
      "N": 0.74,
      "NE": 0.05,
@@ -6664,7 +6664,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstanley slot 1",
+    "why": "faces NE: SPAstanley slot 1",
     "model": {
      "N": 0.09,
      "NE": 0.69,
@@ -6694,7 +6694,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstanley slot 2",
+    "why": "faces E: SPAstanley slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.11,
@@ -6724,7 +6724,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstanley slot 3",
+    "why": "faces SE: SPAstanley slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.08,
@@ -6754,7 +6754,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstanley slot 4",
+    "why": "faces S: SPAstanley slot 4",
     "model": {
      "N": 0.09,
      "NE": 0.03,
@@ -6784,7 +6784,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstanley slot 5",
+    "why": "faces SW: SPAstanley slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.05,
@@ -6814,7 +6814,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstanley slot 6",
+    "why": "faces W: SPAstanley slot 6",
     "model": {
      "N": 0.09,
      "NE": 0.01,
@@ -6844,7 +6844,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstanley slot 7",
+    "why": "faces NW: SPAstanley slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.03,
@@ -6874,7 +6874,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkl slot 0",
+    "why": "faces N: SPAhipchkl slot 0",
     "model": {
      "N": 0.7,
      "NE": 0.01,
@@ -6904,7 +6904,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkl slot 1",
+    "why": "faces NE: SPAhipchkl slot 1",
     "model": {
      "N": 0.08,
      "NE": 0.69,
@@ -6934,7 +6934,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkl slot 2",
+    "why": "faces E: SPAhipchkl slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.12,
@@ -6968,7 +6968,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkl slot 3",
+    "why": "faces SE: SPAhipchkl slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.06,
@@ -7002,7 +7002,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkl slot 4",
+    "why": "faces S: SPAhipchkl slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.03,
@@ -7032,7 +7032,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkl slot 5",
+    "why": "faces SW: SPAhipchkl slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -7062,7 +7062,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkl slot 6",
+    "why": "faces W: SPAhipchkl slot 6",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -7092,7 +7092,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkl slot 7",
+    "why": "faces NW: SPAhipchkl slot 7",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -7122,7 +7122,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkr slot 0",
+    "why": "faces N: SPAhipchkr slot 0",
     "model": {
      "N": 0.76,
      "NE": 0.03,
@@ -7152,7 +7152,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkr slot 1",
+    "why": "faces NE: SPAhipchkr slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.74,
@@ -7182,7 +7182,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkr slot 2",
+    "why": "faces E: SPAhipchkr slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.07,
@@ -7216,7 +7216,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkr slot 3",
+    "why": "faces SE: SPAhipchkr slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.04,
@@ -7250,7 +7250,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkr slot 4",
+    "why": "faces S: SPAhipchkr slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -7280,7 +7280,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkr slot 5",
+    "why": "faces SW: SPAhipchkr slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -7310,7 +7310,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkr slot 6",
+    "why": "faces W: SPAhipchkr slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -7340,7 +7340,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhipchkr slot 7",
+    "why": "faces NW: SPAhipchkr slot 7",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -7370,7 +7370,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkl slot 0",
+    "why": "faces N: SPAshoulderchkl slot 0",
     "model": {
      "N": 0.74,
      "NE": 0.08,
@@ -7400,7 +7400,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkl slot 1",
+    "why": "faces NE: SPAshoulderchkl slot 1",
     "model": {
      "N": 0,
      "NE": 0.72,
@@ -7430,7 +7430,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkl slot 2",
+    "why": "faces E: SPAshoulderchkl slot 2",
     "model": {
      "N": 0,
      "NE": 0.13,
@@ -7460,7 +7460,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkl slot 3",
+    "why": "faces SE: SPAshoulderchkl slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.06,
@@ -7494,7 +7494,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkl slot 4",
+    "why": "faces S: SPAshoulderchkl slot 4",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -7524,7 +7524,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkl slot 5",
+    "why": "faces SW: SPAshoulderchkl slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -7554,7 +7554,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkl slot 6",
+    "why": "faces W: SPAshoulderchkl slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -7588,7 +7588,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkl slot 7",
+    "why": "faces NW: SPAshoulderchkl slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -7618,7 +7618,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkr slot 0",
+    "why": "faces N: SPAshoulderchkr slot 0",
     "model": {
      "N": 0.71,
      "NE": 0.01,
@@ -7648,7 +7648,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkr slot 1",
+    "why": "faces NE: SPAshoulderchkr slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.67,
@@ -7678,7 +7678,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkr slot 2",
+    "why": "faces E: SPAshoulderchkr slot 2",
     "model": {
      "N": 0.06,
      "NE": 0.07,
@@ -7708,7 +7708,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkr slot 3",
+    "why": "faces SE: SPAshoulderchkr slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.14,
@@ -7738,7 +7738,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkr slot 4",
+    "why": "faces S: SPAshoulderchkr slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.03,
@@ -7768,7 +7768,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkr slot 5",
+    "why": "faces SW: SPAshoulderchkr slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -7798,7 +7798,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkr slot 6",
+    "why": "faces W: SPAshoulderchkr slot 6",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -7828,7 +7828,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAshoulderchkr slot 7",
+    "why": "faces NW: SPAshoulderchkr slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -7892,7 +7892,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAsweepchk slot 0; SPAfaceoff slot 0",
+    "why": "faces N: SPAsweepchk slot 0; SPAfaceoff slot 0",
     "model": {
      "N": 0.75,
      "NE": 0.03,
@@ -7956,7 +7956,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAsweepchk slot 1",
+    "why": "faces NE: SPAsweepchk slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.69,
@@ -8020,7 +8020,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAsweepchk slot 2",
+    "why": "faces E: SPAsweepchk slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.07,
@@ -8088,7 +8088,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAsweepchk slot 3",
+    "why": "faces SE: SPAsweepchk slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -8234,7 +8234,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAsweepchk slot 5",
+    "why": "faces SW: SPAsweepchk slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -8302,7 +8302,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAsweepchk slot 6",
+    "why": "faces W: SPAsweepchk slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -8374,7 +8374,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAsweepchk slot 7",
+    "why": "faces NW: SPAsweepchk slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -8550,7 +8550,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 1",
+    "why": "faces NE: SPAfallback slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.73,
@@ -8580,7 +8580,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 1",
+    "why": "faces NE: SPAfallback slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.71,
@@ -8610,7 +8610,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 1; SPAflip slot 1",
+    "why": "faces NE: SPAfallback slot 1; SPAflip slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.65,
@@ -8640,7 +8640,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 1; SPAflip slot 1",
+    "why": "faces NE: SPAfallback slot 1; SPAflip slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.69,
@@ -8670,7 +8670,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 2",
+    "why": "faces E: SPAfallback slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.05,
@@ -8700,7 +8700,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 2",
+    "why": "faces E: SPAfallback slot 2",
     "model": {
      "N": 0.09,
      "NE": 0.04,
@@ -8730,7 +8730,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 2; SPAflip slot 2",
+    "why": "faces E: SPAfallback slot 2; SPAflip slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -8797,7 +8797,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 3",
+    "why": "faces SE: SPAfallback slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.07,
@@ -8827,7 +8827,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 3",
+    "why": "faces SE: SPAfallback slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.07,
@@ -8857,7 +8857,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 3; SPAflip slot 3",
+    "why": "faces SE: SPAfallback slot 3; SPAflip slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -8887,7 +8887,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 3; SPAflip slot 3",
+    "why": "faces SE: SPAfallback slot 3; SPAflip slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.06,
@@ -9059,7 +9059,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 5",
+    "why": "faces SW: SPAfallback slot 5",
     "model": {
      "N": 0.07,
      "NE": 0.05,
@@ -9089,7 +9089,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 5",
+    "why": "faces SW: SPAfallback slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.05,
@@ -9119,7 +9119,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 5; SPAflip slot 5",
+    "why": "faces SW: SPAfallback slot 5; SPAflip slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.09,
@@ -9149,7 +9149,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 5; SPAflip slot 5",
+    "why": "faces SW: SPAfallback slot 5; SPAflip slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.06,
@@ -9179,7 +9179,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 6",
+    "why": "faces W: SPAfallback slot 6",
     "model": {
      "N": 0.06,
      "NE": 0.06,
@@ -9209,7 +9209,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 6",
+    "why": "faces W: SPAfallback slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -9239,7 +9239,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 6; SPAflip slot 6",
+    "why": "faces W: SPAfallback slot 6; SPAflip slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.06,
@@ -9306,7 +9306,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 7",
+    "why": "faces NW: SPAfallback slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.08,
@@ -9336,7 +9336,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 7",
+    "why": "faces NW: SPAfallback slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.07,
@@ -9366,7 +9366,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 7; SPAflip slot 7",
+    "why": "faces NW: SPAfallback slot 7; SPAflip slot 7",
     "model": {
      "N": 0.01,
      "NE": 0.05,
@@ -9396,7 +9396,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallback slot 7; SPAflip slot 7",
+    "why": "faces NW: SPAfallback slot 7; SPAflip slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -9426,7 +9426,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 0",
+    "why": "faces N: SPAfallfwd slot 0",
     "model": {
      "N": 0.84,
      "NE": 0.03,
@@ -9456,7 +9456,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 0",
+    "why": "faces N: SPAfallfwd slot 0",
     "model": {
      "N": 0.81,
      "NE": 0.05,
@@ -9486,7 +9486,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 0",
+    "why": "faces N: SPAfallfwd slot 0",
     "model": {
      "N": 0.74,
      "NE": 0.05,
@@ -9550,7 +9550,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 1",
+    "why": "faces NE: SPAfallfwd slot 1",
     "model": {
      "N": 0.1,
      "NE": 0.67,
@@ -9580,7 +9580,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 1",
+    "why": "faces NE: SPAfallfwd slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.73,
@@ -9610,7 +9610,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 1",
+    "why": "faces NE: SPAfallfwd slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.69,
@@ -9640,7 +9640,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 1",
+    "why": "faces NE: SPAfallfwd slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.65,
@@ -9670,7 +9670,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 2",
+    "why": "faces E: SPAfallfwd slot 2",
     "model": {
      "N": 0,
      "NE": 0.02,
@@ -9700,7 +9700,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 2",
+    "why": "faces E: SPAfallfwd slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.09,
@@ -9730,7 +9730,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 2",
+    "why": "faces E: SPAfallfwd slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.09,
@@ -9794,7 +9794,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 3",
+    "why": "faces SE: SPAfallfwd slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -9824,7 +9824,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 3",
+    "why": "faces SE: SPAfallfwd slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.04,
@@ -9854,7 +9854,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 3",
+    "why": "faces SE: SPAfallfwd slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.09,
@@ -9884,7 +9884,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 3",
+    "why": "faces SE: SPAfallfwd slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -9914,7 +9914,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 4",
+    "why": "faces S: SPAfallfwd slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -9944,7 +9944,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 4",
+    "why": "faces S: SPAfallfwd slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -9974,7 +9974,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 4",
+    "why": "faces S: SPAfallfwd slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -10038,7 +10038,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 5",
+    "why": "faces SW: SPAfallfwd slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -10068,7 +10068,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 5",
+    "why": "faces SW: SPAfallfwd slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.03,
@@ -10098,7 +10098,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 5",
+    "why": "faces SW: SPAfallfwd slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -10128,7 +10128,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 5",
+    "why": "faces SW: SPAfallfwd slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -10158,7 +10158,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 6",
+    "why": "faces W: SPAfallfwd slot 6",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -10188,7 +10188,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 6",
+    "why": "faces W: SPAfallfwd slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -10218,7 +10218,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 6",
+    "why": "faces W: SPAfallfwd slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -10282,7 +10282,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 7",
+    "why": "faces NW: SPAfallfwd slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -10312,7 +10312,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 7",
+    "why": "faces NW: SPAfallfwd slot 7",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -10342,7 +10342,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 7",
+    "why": "faces NW: SPAfallfwd slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -10372,7 +10372,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 7",
+    "why": "faces NW: SPAfallfwd slot 7",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -10436,7 +10436,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 1; SPAfallback slot 1; SPAflip slot 1",
+    "why": "faces NE: SPAfallfwd slot 1; SPAfallback slot 1; SPAflip slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.77,
@@ -10503,7 +10503,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 3; SPAfallback slot 3; SPAflip slot 3",
+    "why": "faces SE: SPAfallfwd slot 3; SPAfallback slot 3; SPAflip slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.06,
@@ -10567,7 +10567,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 5; SPAfallback slot 5; SPAflip slot 5",
+    "why": "faces SW: SPAfallfwd slot 5; SPAfallback slot 5; SPAflip slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.01,
@@ -10634,7 +10634,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAfallfwd slot 7; SPAfallback slot 7; SPAflip slot 7",
+    "why": "faces NW: SPAfallfwd slot 7; SPAfallback slot 7; SPAflip slot 7",
     "model": {
      "N": 0.08,
      "NE": 0.04,
@@ -10664,7 +10664,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAHold slot 0; SPAHold2 slot 0",
+    "why": "faces N: SPAHold slot 0; SPAHold2 slot 0",
     "model": {
      "N": 0.61,
      "NE": 0.1,
@@ -10694,7 +10694,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAHold slot 1; SPAHold2 slot 1",
+    "why": "faces NE: SPAHold slot 1; SPAHold2 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.78,
@@ -10724,7 +10724,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAHold slot 2; SPAHold2 slot 2",
+    "why": "faces E: SPAHold slot 2; SPAHold2 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.14,
@@ -10754,7 +10754,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAHold slot 3; SPAHold2 slot 3",
+    "why": "faces SE: SPAHold slot 3; SPAHold2 slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.12,
@@ -10784,7 +10784,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAHold slot 4; SPAHold2 slot 4",
+    "why": "faces S: SPAHold slot 4; SPAHold2 slot 4",
     "model": {
      "N": 0.14,
      "NE": 0.03,
@@ -10814,7 +10814,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAHold slot 5; SPAHold2 slot 5",
+    "why": "faces SW: SPAHold slot 5; SPAHold2 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -10844,7 +10844,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAHold slot 6; SPAHold2 slot 6",
+    "why": "faces W: SPAHold slot 6; SPAHold2 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.04,
@@ -10874,7 +10874,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAHold slot 7; SPAHold2 slot 7",
+    "why": "faces NW: SPAHold slot 7; SPAHold2 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -11984,7 +11984,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAwallright slot 0; SPAwallleft slot 0",
+    "why": "faces N: SPAwallright slot 0; SPAwallleft slot 0",
     "model": {
      "N": 0.69,
      "NE": 0.01,
@@ -12014,7 +12014,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAwallright slot 0; SPAwallleft slot 0",
+    "why": "faces N: SPAwallright slot 0; SPAwallleft slot 0",
     "model": {
      "N": 0.68,
      "NE": 0.03,
@@ -12044,7 +12044,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAwallright slot 0; SPAwallleft slot 0",
+    "why": "faces N: SPAwallright slot 0; SPAwallleft slot 0",
     "model": {
      "N": 0.66,
      "NE": 0.01,
@@ -12292,7 +12292,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglover slot 0",
+    "why": "faces N: SPAgglover slot 0",
     "model": {
      "N": 0.73,
      "NE": 0.05,
@@ -12322,7 +12322,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglovel slot 0",
+    "why": "faces N: SPAgglovel slot 0",
     "model": {
      "N": 0.75,
      "NE": 0.05,
@@ -12387,7 +12387,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglover slot 1",
+    "why": "faces NE: SPAgglover slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.77,
@@ -12417,7 +12417,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglovel slot 1; SPAgglovel2 slot 1",
+    "why": "faces NE: SPAgglovel slot 1; SPAgglovel2 slot 1",
     "model": {
      "N": 0.07,
      "NE": 0.71,
@@ -12482,7 +12482,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglover slot 2",
+    "why": "faces E: SPAgglover slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.07,
@@ -12512,7 +12512,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglovel slot 2; SPAgglovel2 slot 2",
+    "why": "faces E: SPAgglovel slot 2; SPAgglovel2 slot 2",
     "model": {
      "N": 0.08,
      "NE": 0.06,
@@ -12577,7 +12577,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglover slot 3",
+    "why": "faces SE: SPAgglover slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -12607,7 +12607,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglovel slot 3; SPAgglovel2 slot 3",
+    "why": "faces SE: SPAgglovel slot 3; SPAgglovel2 slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -12672,7 +12672,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglover slot 4",
+    "why": "faces S: SPAgglover slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.01,
@@ -12702,7 +12702,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglovel slot 4",
+    "why": "faces S: SPAgglovel slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -12766,7 +12766,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglover slot 5",
+    "why": "faces SW: SPAgglover slot 5",
     "model": {
      "N": 0.07,
      "NE": 0.04,
@@ -12796,7 +12796,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglovel slot 5; SPAgglovel2 slot 5",
+    "why": "faces SW: SPAgglovel slot 5; SPAgglovel2 slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -12861,7 +12861,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglover slot 6",
+    "why": "faces W: SPAgglover slot 6",
     "model": {
      "N": 0.06,
      "NE": 0.03,
@@ -12891,7 +12891,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglovel slot 6; SPAgglovel2 slot 6",
+    "why": "faces W: SPAgglovel slot 6; SPAgglovel2 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.06,
@@ -12955,7 +12955,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglover slot 7",
+    "why": "faces NW: SPAgglover slot 7",
     "model": {
      "N": 0.11,
      "NE": 0.03,
@@ -12985,7 +12985,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglovel slot 7; SPAgglovel2 slot 7",
+    "why": "faces NW: SPAgglovel slot 7; SPAgglovel2 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.04,
@@ -13049,7 +13049,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 0",
+    "why": "faces N: SPAgswing slot 0",
     "model": {
      "N": 0.69,
      "NE": 0.06,
@@ -13079,7 +13079,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 1",
+    "why": "faces NE: SPAgswing slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.71,
@@ -13109,7 +13109,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 1",
+    "why": "faces NE: SPAgswing slot 1",
     "model": {
      "N": 0.09,
      "NE": 0.68,
@@ -13139,7 +13139,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 2",
+    "why": "faces E: SPAgswing slot 2",
     "model": {
      "N": 0.06,
      "NE": 0.12,
@@ -13169,7 +13169,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 2",
+    "why": "faces E: SPAgswing slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -13199,7 +13199,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 3",
+    "why": "faces SE: SPAgswing slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.1,
@@ -13229,7 +13229,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 3",
+    "why": "faces SE: SPAgswing slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -13259,7 +13259,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 4",
+    "why": "faces S: SPAgswing slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -13289,7 +13289,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 4",
+    "why": "faces S: SPAgswing slot 4",
     "model": {
      "N": 0,
      "NE": 0.01,
@@ -13319,7 +13319,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 5",
+    "why": "faces SW: SPAgswing slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -13349,7 +13349,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 5",
+    "why": "faces SW: SPAgswing slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -13379,7 +13379,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 6",
+    "why": "faces W: SPAgswing slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -13409,7 +13409,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 6",
+    "why": "faces W: SPAgswing slot 6",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -13439,7 +13439,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 7",
+    "why": "faces NW: SPAgswing slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -13469,7 +13469,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgswing slot 7",
+    "why": "faces NW: SPAgswing slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -13499,7 +13499,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackr slot 0",
+    "why": "faces N: SPAgstackr slot 0",
     "model": {
      "N": 0.75,
      "NE": 0.08,
@@ -13529,7 +13529,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackr slot 0",
+    "why": "faces N: SPAgstackr slot 0",
     "model": {
      "N": 0.73,
      "NE": 0.03,
@@ -13631,7 +13631,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackr slot 3",
+    "why": "faces SE: SPAgstackr slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -13661,7 +13661,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackr slot 3",
+    "why": "faces SE: SPAgstackr slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.06,
@@ -13691,7 +13691,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackr slot 4",
+    "why": "faces S: SPAgstackr slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -13721,7 +13721,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackr slot 4",
+    "why": "faces S: SPAgstackr slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -13823,7 +13823,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackr slot 7",
+    "why": "faces NW: SPAgstackr slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -13853,7 +13853,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackr slot 7",
+    "why": "faces NW: SPAgstackr slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -13883,7 +13883,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackl slot 0",
+    "why": "faces N: SPAgstackl slot 0",
     "model": {
      "N": 0.76,
      "NE": 0.14,
@@ -13913,7 +13913,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackl slot 0",
+    "why": "faces N: SPAgstackl slot 0",
     "model": {
      "N": 0.7,
      "NE": 0.03,
@@ -14011,7 +14011,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackl slot 3",
+    "why": "faces SE: SPAgstackl slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -14041,7 +14041,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackl slot 3",
+    "why": "faces SE: SPAgstackl slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -14075,7 +14075,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackl slot 4",
+    "why": "faces S: SPAgstackl slot 4",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -14105,7 +14105,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackl slot 4",
+    "why": "faces S: SPAgstackl slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -14207,7 +14207,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackl slot 7",
+    "why": "faces NW: SPAgstackl slot 7",
     "model": {
      "N": 0.11,
      "NE": 0.05,
@@ -14237,7 +14237,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstackl slot 7",
+    "why": "faces NW: SPAgstackl slot 7",
     "model": {
      "N": 0.13,
      "NE": 0.04,
@@ -14271,7 +14271,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickr slot 0",
+    "why": "faces N: SPAgstickr slot 0",
     "model": {
      "N": 0.7,
      "NE": 0.09,
@@ -14301,7 +14301,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickl slot 0",
+    "why": "faces N: SPAgstickl slot 0",
     "model": {
      "N": 0.7,
      "NE": 0.01,
@@ -14331,7 +14331,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickr slot 1",
+    "why": "faces NE: SPAgstickr slot 1",
     "model": {
      "N": 0.11,
      "NE": 0.7,
@@ -14361,7 +14361,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickl slot 1",
+    "why": "faces NE: SPAgstickl slot 1",
     "model": {
      "N": 0.13,
      "NE": 0.61,
@@ -14391,7 +14391,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickr slot 2",
+    "why": "faces E: SPAgstickr slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.06,
@@ -14421,7 +14421,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickl slot 2",
+    "why": "faces E: SPAgstickl slot 2",
     "model": {
      "N": 0.07,
      "NE": 0.09,
@@ -14451,7 +14451,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickr slot 3",
+    "why": "faces SE: SPAgstickr slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.03,
@@ -14481,7 +14481,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickl slot 3",
+    "why": "faces SE: SPAgstickl slot 3",
     "model": {
      "N": 0.09,
      "NE": 0.02,
@@ -14511,7 +14511,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickr slot 4",
+    "why": "faces S: SPAgstickr slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.04,
@@ -14541,7 +14541,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickl slot 4",
+    "why": "faces S: SPAgstickl slot 4",
     "model": {
      "N": 0.08,
      "NE": 0.04,
@@ -14571,7 +14571,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickr slot 5",
+    "why": "faces SW: SPAgstickr slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.05,
@@ -14601,7 +14601,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickl slot 5",
+    "why": "faces SW: SPAgstickl slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -14631,7 +14631,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickr slot 6",
+    "why": "faces W: SPAgstickr slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -14661,7 +14661,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickl slot 6",
+    "why": "faces W: SPAgstickl slot 6",
     "model": {
      "N": 0,
      "NE": 0.01,
@@ -14691,7 +14691,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickr slot 7",
+    "why": "faces NW: SPAgstickr slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.03,
@@ -14721,7 +14721,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstickl slot 7",
+    "why": "faces NW: SPAgstickl slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -14751,7 +14751,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 0",
+    "why": "faces N: SPAgskate slot 0",
     "model": {
      "N": 0.79,
      "NE": 0.05,
@@ -14781,7 +14781,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 0",
+    "why": "faces N: SPAgskate slot 0",
     "model": {
      "N": 0.77,
      "NE": 0.04,
@@ -14811,7 +14811,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 0",
+    "why": "faces N: SPAgskate slot 0",
     "model": {
      "N": 0.79,
      "NE": 0.03,
@@ -14841,7 +14841,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 0",
+    "why": "faces N: SPAgskate slot 0",
     "model": {
      "N": 0.73,
      "NE": 0.11,
@@ -14871,7 +14871,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 1",
+    "why": "faces NE: SPAgskate slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.76,
@@ -14901,7 +14901,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 1",
+    "why": "faces NE: SPAgskate slot 1",
     "model": {
      "N": 0.07,
      "NE": 0.77,
@@ -14931,7 +14931,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 1",
+    "why": "faces NE: SPAgskate slot 1",
     "model": {
      "N": 0.09,
      "NE": 0.67,
@@ -14961,7 +14961,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 1",
+    "why": "faces NE: SPAgskate slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.81,
@@ -14991,7 +14991,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 2",
+    "why": "faces E: SPAgskate slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.06,
@@ -15021,7 +15021,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 2",
+    "why": "faces E: SPAgskate slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -15051,7 +15051,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 2",
+    "why": "faces E: SPAgskate slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.09,
@@ -15081,7 +15081,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 2",
+    "why": "faces E: SPAgskate slot 2",
     "model": {
      "N": 0.06,
      "NE": 0.08,
@@ -15111,7 +15111,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 3",
+    "why": "faces SE: SPAgskate slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.04,
@@ -15141,7 +15141,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 3",
+    "why": "faces SE: SPAgskate slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -15171,7 +15171,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 3",
+    "why": "faces SE: SPAgskate slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -15201,7 +15201,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 3",
+    "why": "faces SE: SPAgskate slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -15231,7 +15231,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 4",
+    "why": "faces S: SPAgskate slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -15261,7 +15261,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 4",
+    "why": "faces S: SPAgskate slot 4",
     "model": {
      "N": 0,
      "NE": 0.01,
@@ -15291,7 +15291,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 4",
+    "why": "faces S: SPAgskate slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -15321,7 +15321,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 4",
+    "why": "faces S: SPAgskate slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -15351,7 +15351,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 5",
+    "why": "faces SW: SPAgskate slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -15381,7 +15381,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 5",
+    "why": "faces SW: SPAgskate slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -15411,7 +15411,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 5",
+    "why": "faces SW: SPAgskate slot 5",
     "model": {
      "N": 0.08,
      "NE": 0.04,
@@ -15441,7 +15441,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 5",
+    "why": "faces SW: SPAgskate slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -15471,7 +15471,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 6",
+    "why": "faces W: SPAgskate slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -15501,7 +15501,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 6",
+    "why": "faces W: SPAgskate slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -15531,7 +15531,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 6",
+    "why": "faces W: SPAgskate slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -15561,7 +15561,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 6",
+    "why": "faces W: SPAgskate slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -15591,7 +15591,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 7",
+    "why": "faces NW: SPAgskate slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -15621,7 +15621,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 7",
+    "why": "faces NW: SPAgskate slot 7",
     "model": {
      "N": 0.09,
      "NE": 0.03,
@@ -15651,7 +15651,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 7",
+    "why": "faces NW: SPAgskate slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -15681,7 +15681,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgskate slot 7",
+    "why": "faces NW: SPAgskate slot 7",
     "model": {
      "N": 0.06,
      "NE": 0.01,
@@ -15711,7 +15711,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 0",
+    "why": "faces N: SPAgdive slot 0",
     "model": {
      "N": 0.79,
      "NE": 0.05,
@@ -15741,7 +15741,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 0",
+    "why": "faces N: SPAgdive slot 0",
     "model": {
      "N": 0.8,
      "NE": 0.05,
@@ -15771,7 +15771,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 1",
+    "why": "faces NE: SPAgdive slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.72,
@@ -15801,7 +15801,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 1",
+    "why": "faces NE: SPAgdive slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.71,
@@ -15831,7 +15831,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 2",
+    "why": "faces E: SPAgdive slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.07,
@@ -15861,7 +15861,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 2",
+    "why": "faces E: SPAgdive slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.05,
@@ -15895,7 +15895,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 3",
+    "why": "faces SE: SPAgdive slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -15925,7 +15925,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 3",
+    "why": "faces SE: SPAgdive slot 3",
     "model": {
      "N": 0.07,
      "NE": 0.03,
@@ -15959,7 +15959,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 4",
+    "why": "faces S: SPAgdive slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.03,
@@ -15989,7 +15989,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 4",
+    "why": "faces S: SPAgdive slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -16019,7 +16019,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 5",
+    "why": "faces SW: SPAgdive slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -16049,7 +16049,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 5",
+    "why": "faces SW: SPAgdive slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.05,
@@ -16079,7 +16079,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 6",
+    "why": "faces W: SPAgdive slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -16109,7 +16109,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 6",
+    "why": "faces W: SPAgdive slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -16143,7 +16143,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 7",
+    "why": "faces NW: SPAgdive slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -16173,7 +16173,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgdive slot 7",
+    "why": "faces NW: SPAgdive slot 7",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -16203,7 +16203,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglovel2 slot 0",
+    "why": "faces N: SPAgglovel2 slot 0",
     "model": {
      "N": 0.7,
      "NE": 0.02,
@@ -16233,7 +16233,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglovel2 slot 0",
+    "why": "faces N: SPAgglovel2 slot 0",
     "model": {
      "N": 0.71,
      "NE": 0.02,
@@ -16267,7 +16267,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglovel2 slot 4",
+    "why": "faces S: SPAgglovel2 slot 4",
     "model": {
      "N": 0.05,
      "NE": 0.04,
@@ -16297,7 +16297,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgglovel2 slot 4",
+    "why": "faces S: SPAgglovel2 slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -16331,7 +16331,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 0",
+    "why": "faces N: SPAgready slot 0",
     "model": {
      "N": 0.87,
      "NE": 0.06,
@@ -16361,7 +16361,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 0",
+    "why": "faces N: SPAgready slot 0",
     "model": {
      "N": 0.89,
      "NE": 0.06,
@@ -16391,7 +16391,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 0",
+    "why": "faces N: SPAgready slot 0",
     "model": {
      "N": 0.86,
      "NE": 0.06,
@@ -16421,7 +16421,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 1",
+    "why": "faces NE: SPAgready slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.84,
@@ -16451,7 +16451,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 1",
+    "why": "faces NE: SPAgready slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.86,
@@ -16481,7 +16481,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 1",
+    "why": "faces NE: SPAgready slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.87,
@@ -16511,7 +16511,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 2",
+    "why": "faces E: SPAgready slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -16541,7 +16541,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 2",
+    "why": "faces E: SPAgready slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -16571,7 +16571,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 2",
+    "why": "faces E: SPAgready slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -16601,7 +16601,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 3",
+    "why": "faces SE: SPAgready slot 3",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -16631,7 +16631,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 3",
+    "why": "faces SE: SPAgready slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -16661,7 +16661,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 3",
+    "why": "faces SE: SPAgready slot 3",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -16691,7 +16691,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 4",
+    "why": "faces S: SPAgready slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -16721,7 +16721,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 4",
+    "why": "faces S: SPAgready slot 4",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -16751,7 +16751,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 4",
+    "why": "faces S: SPAgready slot 4",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -16781,7 +16781,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 5",
+    "why": "faces SW: SPAgready slot 5",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -16811,7 +16811,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 5",
+    "why": "faces SW: SPAgready slot 5",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -16841,7 +16841,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 5",
+    "why": "faces SW: SPAgready slot 5",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -16871,7 +16871,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 6",
+    "why": "faces W: SPAgready slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -16901,7 +16901,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 6",
+    "why": "faces W: SPAgready slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -16931,7 +16931,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 6",
+    "why": "faces W: SPAgready slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -16961,7 +16961,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 7",
+    "why": "faces NW: SPAgready slot 7",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -16991,7 +16991,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 7",
+    "why": "faces NW: SPAgready slot 7",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -17021,7 +17021,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgready slot 7",
+    "why": "faces NW: SPAgready slot 7",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -17163,7 +17163,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 0",
+    "why": "faces N: SPAcatch slot 0",
     "model": {
      "N": 0.77,
      "NE": 0.02,
@@ -17193,7 +17193,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 0",
+    "why": "faces N: SPAcatch slot 0",
     "model": {
      "N": 0.78,
      "NE": 0.02,
@@ -17223,7 +17223,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 1",
+    "why": "faces NE: SPAcatch slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.79,
@@ -17253,7 +17253,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 1",
+    "why": "faces NE: SPAcatch slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.82,
@@ -17283,7 +17283,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 2",
+    "why": "faces E: SPAcatch slot 2",
     "model": {
      "N": 0,
      "NE": 0.04,
@@ -17313,7 +17313,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 2",
+    "why": "faces E: SPAcatch slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.04,
@@ -17343,7 +17343,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 3",
+    "why": "faces SE: SPAcatch slot 3",
     "model": {
      "N": 0,
      "NE": 0.04,
@@ -17373,7 +17373,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 3",
+    "why": "faces SE: SPAcatch slot 3",
     "model": {
      "N": 0,
      "NE": 0.06,
@@ -17403,7 +17403,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 4",
+    "why": "faces S: SPAcatch slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -17433,7 +17433,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 4",
+    "why": "faces S: SPAcatch slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -17463,7 +17463,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 5",
+    "why": "faces SW: SPAcatch slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -17493,7 +17493,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 5",
+    "why": "faces SW: SPAcatch slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -17523,7 +17523,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 6",
+    "why": "faces W: SPAcatch slot 6",
     "model": {
      "N": 0.07,
      "NE": 0.01,
@@ -17553,7 +17553,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 6",
+    "why": "faces W: SPAcatch slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -17583,7 +17583,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 7",
+    "why": "faces NW: SPAcatch slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -17613,7 +17613,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcatch slot 7",
+    "why": "faces NW: SPAcatch slot 7",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -17643,7 +17643,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook slot 0; SPAhook2 slot 0",
+    "why": "faces N: SPAhook slot 0; SPAhook2 slot 0",
     "model": {
      "N": 0.79,
      "NE": 0.03,
@@ -17673,7 +17673,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook2 slot 0",
+    "why": "faces N: SPAhook2 slot 0",
     "model": {
      "N": 0.75,
      "NE": 0.06,
@@ -17703,7 +17703,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook slot 1; SPAhook2 slot 1",
+    "why": "faces NE: SPAhook slot 1; SPAhook2 slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.77,
@@ -17733,7 +17733,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook2 slot 1",
+    "why": "faces NE: SPAhook2 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.78,
@@ -17763,7 +17763,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook slot 2; SPAhook2 slot 2",
+    "why": "faces E: SPAhook slot 2; SPAhook2 slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.07,
@@ -17793,7 +17793,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook2 slot 2",
+    "why": "faces E: SPAhook2 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.1,
@@ -17823,7 +17823,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook slot 3; SPAhook2 slot 3",
+    "why": "faces SE: SPAhook slot 3; SPAhook2 slot 3",
     "model": {
      "N": 0,
      "NE": 0.07,
@@ -17853,7 +17853,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook2 slot 3",
+    "why": "faces SE: SPAhook2 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.08,
@@ -17883,7 +17883,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook slot 4; SPAhook2 slot 4",
+    "why": "faces S: SPAhook slot 4; SPAhook2 slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.06,
@@ -17913,7 +17913,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook2 slot 4",
+    "why": "faces S: SPAhook2 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -17943,7 +17943,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook slot 5; SPAhook2 slot 5",
+    "why": "faces SW: SPAhook slot 5; SPAhook2 slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -17973,7 +17973,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook2 slot 5",
+    "why": "faces SW: SPAhook2 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -18007,7 +18007,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook slot 6; SPAhook2 slot 6",
+    "why": "faces W: SPAhook slot 6; SPAhook2 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -18037,7 +18037,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook2 slot 6",
+    "why": "faces W: SPAhook2 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -18067,7 +18067,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook slot 7; SPAhook2 slot 7",
+    "why": "faces NW: SPAhook slot 7; SPAhook2 slot 7",
     "model": {
      "N": 0.06,
      "NE": 0.01,
@@ -18097,7 +18097,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAhook2 slot 7",
+    "why": "faces NW: SPAhook2 slot 7",
     "model": {
      "N": 0.08,
      "NE": 0.03,
@@ -18127,7 +18127,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 0",
+    "why": "faces N: SPAstumble slot 0",
     "model": {
      "N": 0.71,
      "NE": 0.03,
@@ -18157,7 +18157,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 0",
+    "why": "faces N: SPAstumble slot 0",
     "model": {
      "N": 0.73,
      "NE": 0.09,
@@ -18187,7 +18187,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 0",
+    "why": "faces N: SPAstumble slot 0",
     "model": {
      "N": 0.74,
      "NE": 0.08,
@@ -18217,7 +18217,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 1",
+    "why": "faces NE: SPAstumble slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.72,
@@ -18247,7 +18247,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 1",
+    "why": "faces NE: SPAstumble slot 1",
     "model": {
      "N": 0.09,
      "NE": 0.75,
@@ -18277,7 +18277,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 1",
+    "why": "faces NE: SPAstumble slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.72,
@@ -18307,7 +18307,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 2",
+    "why": "faces E: SPAstumble slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.09,
@@ -18337,7 +18337,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 2",
+    "why": "faces E: SPAstumble slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.1,
@@ -18367,7 +18367,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 2",
+    "why": "faces E: SPAstumble slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.05,
@@ -18397,7 +18397,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 3",
+    "why": "faces SE: SPAstumble slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.04,
@@ -18427,7 +18427,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 3",
+    "why": "faces SE: SPAstumble slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -18457,7 +18457,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 3",
+    "why": "faces SE: SPAstumble slot 3",
     "model": {
      "N": 0.07,
      "NE": 0.01,
@@ -18487,7 +18487,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 4",
+    "why": "faces S: SPAstumble slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -18521,7 +18521,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 4",
+    "why": "faces S: SPAstumble slot 4",
     "model": {
      "N": 0.07,
      "NE": 0.01,
@@ -18551,7 +18551,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 4",
+    "why": "faces S: SPAstumble slot 4",
     "model": {
      "N": 0.07,
      "NE": 0.04,
@@ -18581,7 +18581,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 5",
+    "why": "faces SW: SPAstumble slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -18611,7 +18611,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 5",
+    "why": "faces SW: SPAstumble slot 5",
     "model": {
      "N": 0.09,
      "NE": 0.1,
@@ -18641,7 +18641,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 5",
+    "why": "faces SW: SPAstumble slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -18671,7 +18671,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 6",
+    "why": "faces W: SPAstumble slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -18701,7 +18701,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 6",
+    "why": "faces W: SPAstumble slot 6",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -18731,7 +18731,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 6",
+    "why": "faces W: SPAstumble slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.04,
@@ -18761,7 +18761,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 7",
+    "why": "faces NW: SPAstumble slot 7",
     "model": {
      "N": 0.08,
      "NE": 0.04,
@@ -18791,7 +18791,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 7",
+    "why": "faces NW: SPAstumble slot 7",
     "model": {
      "N": 0.09,
      "NE": 0.09,
@@ -18821,7 +18821,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAstumble slot 7",
+    "why": "faces NW: SPAstumble slot 7",
     "model": {
      "N": 0.06,
      "NE": 0.07,
@@ -19611,7 +19611,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighr slot 0",
+    "why": "faces N: SPAghighr slot 0",
     "model": {
      "N": 0.75,
      "NE": 0.05,
@@ -19641,7 +19641,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighl slot 0",
+    "why": "faces N: SPAghighl slot 0",
     "model": {
      "N": 0.76,
      "NE": 0.06,
@@ -19671,7 +19671,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighr slot 1",
+    "why": "faces NE: SPAghighr slot 1",
     "model": {
      "N": 0.09,
      "NE": 0.74,
@@ -19701,7 +19701,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighl slot 1",
+    "why": "faces NE: SPAghighl slot 1",
     "model": {
      "N": 0.07,
      "NE": 0.72,
@@ -19731,7 +19731,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighr slot 2",
+    "why": "faces E: SPAghighr slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.06,
@@ -19761,7 +19761,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighl slot 2",
+    "why": "faces E: SPAghighl slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.08,
@@ -19791,7 +19791,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighr slot 3",
+    "why": "faces SE: SPAghighr slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -19821,7 +19821,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighl slot 3",
+    "why": "faces SE: SPAghighl slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -19851,7 +19851,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighr slot 4",
+    "why": "faces S: SPAghighr slot 4",
     "model": {
      "N": 0.09,
      "NE": 0.05,
@@ -19881,7 +19881,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighl slot 4",
+    "why": "faces S: SPAghighl slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -19911,7 +19911,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighr slot 5",
+    "why": "faces SW: SPAghighr slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.03,
@@ -19941,7 +19941,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighl slot 5",
+    "why": "faces SW: SPAghighl slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -19971,7 +19971,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighr slot 6",
+    "why": "faces W: SPAghighr slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -20001,7 +20001,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighl slot 6",
+    "why": "faces W: SPAghighl slot 6",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -20031,7 +20031,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighr slot 7",
+    "why": "faces NW: SPAghighr slot 7",
     "model": {
      "N": 0.09,
      "NE": 0.03,
@@ -20061,7 +20061,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAghighl slot 7",
+    "why": "faces NW: SPAghighl slot 7",
     "model": {
      "N": 0.11,
      "NE": 0.05,
@@ -20091,7 +20091,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 0",
+    "why": "faces N: SPAgstick2r slot 0",
     "model": {
      "N": 0.79,
      "NE": 0.07,
@@ -20121,7 +20121,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 0",
+    "why": "faces N: SPAgstick2r slot 0",
     "model": {
      "N": 0.73,
      "NE": 0.08,
@@ -20151,7 +20151,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 0",
+    "why": "faces N: SPAgstick2l slot 0",
     "model": {
      "N": 0.74,
      "NE": 0.05,
@@ -20181,7 +20181,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 0",
+    "why": "faces N: SPAgstick2l slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.05,
@@ -20211,7 +20211,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 1",
+    "why": "faces NE: SPAgstick2r slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.8,
@@ -20241,7 +20241,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 1",
+    "why": "faces NE: SPAgstick2r slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.74,
@@ -20271,7 +20271,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 1",
+    "why": "faces NE: SPAgstick2l slot 1",
     "model": {
      "N": 0.12,
      "NE": 0.71,
@@ -20301,7 +20301,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 1",
+    "why": "faces NE: SPAgstick2l slot 1",
     "model": {
      "N": 0.09,
      "NE": 0.79,
@@ -20331,7 +20331,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 2",
+    "why": "faces E: SPAgstick2r slot 2",
     "model": {
      "N": 0.06,
      "NE": 0.07,
@@ -20361,7 +20361,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 2",
+    "why": "faces E: SPAgstick2r slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.08,
@@ -20391,7 +20391,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 2",
+    "why": "faces E: SPAgstick2l slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.08,
@@ -20421,7 +20421,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 2",
+    "why": "faces E: SPAgstick2l slot 2",
     "model": {
      "N": 0.07,
      "NE": 0.07,
@@ -20451,7 +20451,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 3",
+    "why": "faces SE: SPAgstick2r slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -20481,7 +20481,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 3",
+    "why": "faces SE: SPAgstick2r slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.07,
@@ -20511,7 +20511,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 3",
+    "why": "faces SE: SPAgstick2l slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.06,
@@ -20541,7 +20541,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 3",
+    "why": "faces SE: SPAgstick2l slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.09,
@@ -20571,7 +20571,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 4",
+    "why": "faces S: SPAgstick2r slot 4",
     "model": {
      "N": 0.07,
      "NE": 0.05,
@@ -20601,7 +20601,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 4",
+    "why": "faces S: SPAgstick2r slot 4",
     "model": {
      "N": 0,
      "NE": 0.02,
@@ -20631,7 +20631,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 4",
+    "why": "faces S: SPAgstick2l slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -20661,7 +20661,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 4",
+    "why": "faces S: SPAgstick2l slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.08,
@@ -20691,7 +20691,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 5",
+    "why": "faces SW: SPAgstick2r slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -20721,7 +20721,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 5",
+    "why": "faces SW: SPAgstick2r slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -20751,7 +20751,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 5",
+    "why": "faces SW: SPAgstick2l slot 5",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -20781,7 +20781,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 5",
+    "why": "faces SW: SPAgstick2l slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -20811,7 +20811,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 6",
+    "why": "faces W: SPAgstick2r slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -20841,7 +20841,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 6",
+    "why": "faces W: SPAgstick2r slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -20871,7 +20871,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 6",
+    "why": "faces W: SPAgstick2l slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -20901,7 +20901,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 6",
+    "why": "faces W: SPAgstick2l slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -20931,7 +20931,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 7",
+    "why": "faces NW: SPAgstick2r slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.05,
@@ -20961,7 +20961,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2r slot 7",
+    "why": "faces NW: SPAgstick2r slot 7",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -20991,7 +20991,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 7",
+    "why": "faces NW: SPAgstick2l slot 7",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -21021,7 +21021,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAgstick2l slot 7",
+    "why": "faces NW: SPAgstick2l slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -24595,7 +24595,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAbenchcheckl slot 0",
+    "why": "faces N: SPAbenchcheckl slot 0",
     "model": {
      "N": 0.71,
      "NE": 0.06,
@@ -24625,7 +24625,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAbenchcheckl slot 0",
+    "why": "faces N: SPAbenchcheckl slot 0",
     "model": {
      "N": 0.66,
      "NE": 0.04,
@@ -25019,7 +25019,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAbenchcheckl slot 4",
+    "why": "faces S: SPAbenchcheckl slot 4",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -25085,7 +25085,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAbenchcheckr slot 0",
+    "why": "faces N: SPAbenchcheckr slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.03,
@@ -25115,7 +25115,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAbenchcheckr slot 0",
+    "why": "faces N: SPAbenchcheckr slot 0",
     "model": {
      "N": 0.71,
      "NE": 0.02,
@@ -25366,7 +25366,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAbenchcheckr slot 4",
+    "why": "faces S: SPAbenchcheckr slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.05,
@@ -25579,7 +25579,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcrosscheck slot 0",
+    "why": "faces N: SPAcrosscheck slot 0",
     "model": {
      "N": 0.67,
      "NE": 0.02,
@@ -25609,7 +25609,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcrosscheck slot 1",
+    "why": "faces NE: SPAcrosscheck slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.78,
@@ -25639,7 +25639,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcrosscheck slot 2",
+    "why": "faces E: SPAcrosscheck slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.05,
@@ -25669,7 +25669,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcrosscheck slot 3",
+    "why": "faces SE: SPAcrosscheck slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -25699,7 +25699,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcrosscheck slot 4",
+    "why": "faces S: SPAcrosscheck slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -25729,7 +25729,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcrosscheck slot 5",
+    "why": "faces SW: SPAcrosscheck slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -25759,7 +25759,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcrosscheck slot 6",
+    "why": "faces W: SPAcrosscheck slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -25789,7 +25789,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "SPAcrosscheck slot 7",
+    "why": "faces NW: SPAcrosscheck slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.01,

@@ -53,6 +53,13 @@ animation tables + frame shapes ──► build_tags.py ──► auto tags (src
 
 ### Direction
 
+Direction is the way the sprite **faces**, not the way the player moves (Abdul, 1 Dec 2026). N = slot 0 = up the
+screen, then clockwise. This is what the tables hold: the game picks the table slot from `facedir(a3)`
+(NHL94Genesis `src/engine/logic94.asm`, animation update `.ia`), mirrored to slot `(8-d)&7` when the player's sprite
+is drawn flipped (attribute bit 3: right-handed). Frames are stored unflipped, so a table slot is the stored frame's
+facing, also for skating backwards. Tags describe the stored (unflipped) frame; for a flipped player the facing
+mirrors (E <-> W, NE <-> NW, SE <-> SW) and so do left and right.
+
 1. **Animation tables.** 94G `frames94.asm` (66 SPA tables) and the 95 PC `SPAtab` (119 tables) list frames per
    direction slot 0-7. A frame listed in exactly one slot (and never in a table that shares one list between
    several slots) gets that direction, `src: table`, conf 0.95.
@@ -77,11 +84,22 @@ animation tables + frame shapes ──► build_tags.py ──► auto tags (src
 
 ### Sub-zones
 
+Left and right are always the **player's own** left and right (confirmed by Abdul), on the stored frame.
+
 `subdivide.py` turns a rule into auto region tags. v1 rules: `lr` (player's own left/right from the direction:
 each connected piece of the zone is placed left or right of the torso along the player's right-hand vector),
 `top` (top part of the sprite), `components` (each connected piece). 95 PC shoulder patches (index 160) are
 proposed with `lr`. Abdul can paint new sub-zones by hand in the tool, commit, and ask for a rule that copies the
 pattern to the other frames.
+
+### Colours
+
+The Colours menu: A = body-part groups (no red or green), Abdul's Genesis guide palette (tools/zones.py line 2),
+his 95 PC guide palette (ACT), a team's 94G jersey palette (read from the ROM the way the native C port's
+`rosters_read` does; home = CRAM line 2, away = line 3) and a team's 95 PC jersey palette (HOMEPALS / AWAYPALS from
+the 95 PC game files; the 94 C port has no PC palettes). 95 PC frames can be shown in Genesis palettes through the
+backport's PC zone -> Genesis zone map (`palettes/pc_to_genesis_map.json`). 94G frames cannot be shown in PC palettes
+(one Genesis zone stands for several PC zones).
 
 ### Adjacency rules
 

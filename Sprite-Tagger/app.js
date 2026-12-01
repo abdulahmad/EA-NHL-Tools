@@ -32,7 +32,7 @@ function setData(t,f,z){
   S.tags=t;S.zones=z;S.frames={};
   for(const[k,v]of Object.entries(f.frames)){const b=atob(v.b64),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);S.frames[k]={w:v.w,h:v.h,px:a}}
   S.zname={};for(const e of z.entries)S.zname[e.index]=e;
-  if(!S.palPicked)$('#palmode').value=z.game==='95PC'?'groups':'guide';setPal();
+  if(!S.palPicked)$('#palmode').value=z.game==='95PC'?'groups':'gguide';if(palAvail($('#palmode').value))$('#palmode').value='groups';setPal();
   S.tr=z.transparent;S.tags.subzones=S.tags.subzones||{};
   const L=$('#layer');L.innerHTML='';
   for(const[k,v]of Object.entries(S.tags.layers)){if(v.status==='planned')continue;const o=document.createElement('option');o.value=k;o.textContent=k;L.appendChild(o)}
@@ -42,11 +42,38 @@ function setData(t,f,z){
 
 const GROUPC={outline:[0,0,0],skin:[255,200,160],arm:[255,140,0],yoke:[255,235,0],jersey:[70,130,255],pants:[190,60,255],socks:[0,215,255],
   helmet:[255,255,255],crest:[150,150,255],shadow:[120,120,120],equipment:[215,170,95],trim:[255,140,0],extra:[255,255,255],'rink/other':[160,160,160],transparent:[128,128,128]};
-function setPal(){S.pal=new Array(256).fill([90,90,90]);const mode=$('#palmode').value;
+const XP={};
+async function loadPalettes(){
+  const g=async u=>{try{return await getJSON(u)}catch(e){return null}};
+  [XP.g94,XP.pc95,XP.map,XP.gz]=await Promise.all([g('palettes/teams_94g.json'),g('palettes/teams_95pc.json'),g('palettes/pc_to_genesis_map.json'),g('zones/genesis94.json')]);
+}
+function palAvail(mode){
+  if(S.game==='94G'&&(mode==='pcguide'||mode==='pcteam'))return 'Not for 94G frames: one Genesis zone stands for several PC zones, so there is no 94G -> PC colour map';
+  if(mode==='gteam'&&!XP.g94)return 'palettes/teams_94g.json is missing (run scripts/team_palettes.py)';
+  if(mode==='pcteam'&&!XP.pc95)return 'palettes/teams_95pc.json is missing (run scripts/team_palettes.py)';
+  if(S.game==='95PC'&&(mode==='gguide'||mode==='gteam')&&!(XP.map&&XP.gz))return 'PC to Genesis map missing';
+  return '';
+}
+function setPal(){
+  const mode=$('#palmode').value;
+  $$('#palmode option').forEach(o=>{const why=palAvail(o.value);o.disabled=!!why;o.title=why});
+  const team=mode==='gteam'||mode==='pcteam';$('#team').hidden=$('#side').hidden=!team;
+  if(team){const T=(mode==='gteam'?XP.g94:XP.pc95).teams;const cur=$('#team').value;const ks=Object.keys(T);
+    if($('#team').dataset.kind!==mode){$('#team').innerHTML=ks.map(k=>'<option>'+k+'</option>').join('');$('#team').dataset.kind=mode;$('#team').value=ks.includes(cur)?cur:(ks.includes('TOR')?'TOR':ks[0])}}
+  S.pal=new Array(256).fill([90,90,90]);
   const byG={};for(const e of S.zones.entries)(byG[e.group]=byG[e.group]||[]).push(e.index);
-  for(const e of S.zones.entries){if(mode==='guide'){S.pal[e.index]=e.rgb;continue}
-    const g=byG[e.group],k=g.indexOf(e.index),n=g.length,c=GROUPC[e.group]||[160,160,160];const f=n>1?1-0.55*k/(n-1):1;
-    S.pal[e.index]=e.group==='outline'?c:c.map(x=>Math.round(x*f))}}
+  const own=S.zones.entries;
+  if(mode==='groups'){for(const e of own){const g=byG[e.group],k=g.indexOf(e.index),n=g.length,c=GROUPC[e.group]||[160,160,160];const f=n>1?1-0.55*k/(n-1):1;
+    S.pal[e.index]=e.group==='outline'?c:c.map(x=>Math.round(x*f))}return}
+  for(const e of own)S.pal[e.index]=e.rgb;                       // own guide colours as the base
+  if(mode==='gguide'||mode==='gteam'){
+    const gp={};for(const e of XP.gz.entries)gp[e.index]=e.rgb;
+    if(mode==='gteam'){const t=XP.g94.teams[$('#team').value][$('#side').value];for(let k=1;k<16;k++)gp[32+k]=t[k]}
+    if(S.game==='94G'){for(const k in gp)S.pal[k]=gp[k]}
+    else{XP.map.map.forEach((v,i)=>{if(v>=0&&gp[v])S.pal[i]=gp[v]})}
+  }
+  if(mode==='pcteam'){const t=XP.pc95.teams[$('#team').value][$('#side').value];for(let i=0;i<255;i++)S.pal[i]=t[i]}
+}
 /* ---------- tag helpers ---------- */
 function T(f){return S.tags.frames[f]}
 function layerVal(f,layer=S.layer){
@@ -294,7 +321,7 @@ $('#helpbtn').onclick=()=>modal('<h2>How to tag</h2><ul>'+
 /* ---------- wiring ---------- */
 $('#game').onchange=e=>{if(S.dirty&&!confirm('Unsaved changes. Switch game anyway?')){e.target.value=S.game;return}load(e.target.value)};
 $('#layer').onchange=e=>{S.layer=e.target.value;buildFilter();render()};
-$('#palmode').onchange=()=>{S.palPicked=1;setPal();render();if(!$('#zoomview').hidden)drawZoom()};$('#vfilter').onchange=render;$('#groupby').onchange=render;$('#zoom').oninput=render;$$('.cls').forEach(c=>c.onchange=render);
+const repal=()=>{S.palPicked=1;const o=$('#palmode').selectedOptions[0];$('#palmode').dataset.tip=o?o.dataset.tip:'';setPal();render();if(!$('#zoomview').hidden)drawZoom()};$('#palmode').onchange=repal;$('#team').onchange=repal;$('#side').onchange=repal;$('#vfilter').onchange=render;$('#groupby').onchange=render;$('#zoom').oninput=render;$$('.cls').forEach(c=>c.onchange=render);
 $('#save').onclick=save;$('#download').onclick=download;
 $('#openfiles').onclick=()=>$('#filepick').click();
 $('#filepick').onchange=async e=>{let t,f,z,a;for(const file of e.target.files){const j=JSON.parse(await file.text());
@@ -305,4 +332,4 @@ $('#zvclose').onclick=closeZoom;$('#zvprev').onclick=()=>stepZoom(-1);$('#zvnext
 addEventListener('beforeunload',e=>{if(S.dirty){e.preventDefault();e.returnValue=''}});
 const qp=new URLSearchParams(location.search);if(qp.get('game'))$('#game').value=qp.get('game');
 if(qp.get('layer'))S.layer=qp.get('layer');
-load($('#game').value).then(()=>{if(qp.get('filter')){$('#vfilter').value=qp.get('filter');render()}if(qp.get('goalies')){$$('.cls').forEach(c=>c.checked=c.value==='goalie');render()}if(qp.get('zoomframe'))openZoom(+qp.get('zoomframe'))});
+loadPalettes().then(()=>load($('#game').value)).then(()=>{if(qp.get('pal')){$('#palmode').value=qp.get('pal');if(qp.get('team')){setPal();$('#team').value=qp.get('team')}if(qp.get('side'))$('#side').value=qp.get('side');repal()}if(qp.get('filter')){$('#vfilter').value=qp.get('filter');render()}if(qp.get('goalies')){$$('.cls').forEach(c=>c.checked=c.value==='goalie');render()}if(qp.get('zoomframe'))openZoom(+qp.get('zoomframe'))});

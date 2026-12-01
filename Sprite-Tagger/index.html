@@ -13,7 +13,15 @@
     <label data-tip="Not a player or goalie sprite (puck, arrows, siren, glass...). Hidden unless ticked"><input type="checkbox" class="cls" value="exclude"> Excluded</label></span>
   <span class="grp"><b>Layer</b> <select id="layer" data-tip="Which tag you are reviewing"></select></span>
   <span class="grp"><b>Filter</b> <select id="vfilter" data-tip="Show only frames with this tag value or state"></select></span>
-  <span class="grp"><b>Colours</b> <select id="palmode" data-tip="Guide = Abdul's guide palette. Groups = one colour family per body part (blue, orange, yellow, cyan, violet...; no red or green), lighter/darker by shade"><option value="guide">Guide palette</option><option value="groups">Body-part groups</option></select></span>
+  <span class="grp"><b>Colours</b> <select id="palmode" data-tip="How the sprites are coloured. Hover an entry for what it is.">
+    <option value="groups" data-tip="One colour family per body part (blue, orange, yellow, cyan, violet...; no red or green), lighter/darker by shade">A: Body-part groups</option>
+    <option value="gguide" data-tip="Abdul's unique Genesis guide palette (NHL-exclusive-sprites-PC-colors tools/zones.py, line 2). 95 PC frames go through the backport's PC zone to Genesis zone map">Genesis guide palette</option>
+    <option value="pcguide" data-tip="Abdul's unique 95 PC guide palette (abdul_palette_complete.act, zones 144-191). 95 PC frames only">95 PC guide palette</option>
+    <option value="gteam" data-tip="A team's 94G jersey palette, as the native C port loads it (home = CRAM line 2, away = line 3). 95 PC frames go through the PC to Genesis zone map">Team jersey, 94G (C port)</option>
+    <option value="pcteam" data-tip="A team's 95 PC jersey palette (HOMEPALS / AWAYPALS). 95 PC frames only: the 94 C port has no PC palettes">Team jersey, 95 PC</option>
+  </select>
+  <select id="team" data-tip="Team" hidden></select>
+  <select id="side" data-tip="Home or away jersey" hidden><option value="home">Home</option><option value="away">Away</option></select></span>
   <span class="grp"><label data-tip="Put a heading above each tag value"><input type="checkbox" id="groupby" checked> Group</label></span>
   <span class="grp"><b>Size</b> <input type="range" id="zoom" min="1" max="8" step="1" value="3" data-tip="Sprite size in the sheet (Ctrl + mouse wheel also works)"> <span id="zoomv">3x</span></span>
   <span class="grp right">

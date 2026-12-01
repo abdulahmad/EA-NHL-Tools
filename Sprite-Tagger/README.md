@@ -31,8 +31,11 @@ tag file, the frames file and the zones file. Save then asks where to write (Chr
 | accept the auto value | **Accept as correct** or Enter |
 | one frame up close | double-click, or Z. ← / → step through the current list, Esc closes |
 | sprite size | **Size** slider or Ctrl+mouse wheel; scroll to pan |
-| colours | **Colours**: *Guide palette* (Abdul's guide colours) or *Body-part groups* (one colour family per part, no red or green) |
+| colours | **Colours**: *A: Body-part groups* (one colour family per part, no red or green), *Genesis guide palette*, *95 PC guide palette*, *Team jersey, 94G (C port)* or *Team jersey, 95 PC*, then pick the team and Home/Away |
 | adjacency | **Adjacency**: which zones touch which, over the whole sheet |
+
+**Direction** is the way the sprite faces (not the way it moves): N = up the screen, then clockwise. **Left/right**
+is the player's own. Both describe the frame as stored (unflipped); right-handed players are drawn mirrored in game.
 
 Badges under each sprite: dashed = automatic, **blue dashed with ?** = ambiguous or low confidence, **white ✔** = reviewed.
 Hover a sprite for its details at once (source animation tables, candidates, shape-model scores).
@@ -64,6 +67,9 @@ Sprite-Tagger/
   zones/genesis94.json        what every Genesis sprite palette value means
   zones/pc95.json             what every 95 PC sprite palette index means
   zones/snes94.json           stub
+  palettes/teams_94g.json     28 teams x home/away, 16 colours (Genesis words too), as the C port reads them
+  palettes/teams_95pc.json    28 teams x home/away, 256 colours per 95 PC sprite index
+  palettes/pc_to_genesis_map.json   95 PC index -> 94G value (the backport's zone map)
   scripts/                    auto-tagging and checks (Python 3 + numpy, scipy, scikit-learn, Pillow)
   docs/DESIGN.md              tag model, how auto tags feed review, roadmap
   samples/                    screenshots
@@ -113,6 +119,7 @@ Run from `Sprite-Tagger/`. Every script keeps tags that a person set or accepted
 | `scripts/make_zones.py` | writes `zones/*.json` from `NHL-exclusive-sprites-PC-colors` (tools/zones.py, status/abdul_palette_indices.csv, Abdul's ACT) |
 | `scripts/build_tags.py` | auto class, direction and orientation from the animation tables and the sprite shapes; writes `frames/` too. Inputs: env vars `NHL_ALL_PKL`, `NHL_CENSUS_CSV`, `NHL94G_FRAMES_ASM`, `NHL95PC_SPA_ASM` (see the file) |
 | `scripts/anim_tables.py` | reads the 94G `frames94.asm` and 95 PC `SPAtab` animation tables |
+| `scripts/team_palettes.py` | writes `palettes/` (env `NHL94G_ROM`, default the disassembly's build; `NHL95_DIR` for the 95 PC game files) |
 | `scripts/subdivide.py` | proposes sub-zones of a zone and writes them as auto region tags (below) |
 | `scripts/adjacency.py` | counts which palette values touch which (4-neighbour, transparent included) per game and class |
 | `scripts/validate_adjacency.py` | flags pixels whose neighbours break the observed rules, e.g. in backported sprites |
