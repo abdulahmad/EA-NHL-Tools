@@ -101,7 +101,7 @@ earlier idx PNGs: `validation/g94_shade/before_idx/`; contact sheets (Chicago ho
 (`code/g94_sheets.py`); anthem vs 94G reference and the A/B shading options: `validation/g94_shade/anthem/`
 (`code/g94_anthem_compare.py`, needs the decoded 94G frames, env `G94_FRAMES`).
 
-## Solid top waist line (30 Nov 2026, Abdul picked option A)
+## Solid top waist line, first try (30 Nov 2026) - WRONG ROW, undone below
 
 The top waist line (PC waist 2, 171-173, ramp B) is now solid 40 (dark) across the whole line instead of alternating
 41/40 dots. Done in `code/g94_shade.py` (WAIST2), run with `--tag=g94_waist`: 246 frames (145 skater, 101 goalie), 899 px,
@@ -109,3 +109,17 @@ nothing else changed. Per frame: `validation/g94_waist/changes.csv`; earlier idx
 close-up of the anthem frames: `validation/g94_waist/waist_closeup.png` (`code/g94_waist_closeup.py`); contact sheets:
 `validation/g94_waist/sheets/` (`code/g94_sheets.py --waist`). Render backgrounds are now blue-grey (120,140,170) =
 transparent instead of green, since red stripes sit next to it; the g94_shade renders were redrawn with it.
+
+## Solid TOP waist stripe (30 Nov 2026, replaces the first try)
+
+The first try changed the MIDDLE waist row (PC waist 2, 171-173), not the top stripe; that row is back to option A.
+The TOP waist stripe is PC waist 1 (168-170): red on Chicago home and gold on Boston home in NHL 95 PC. The direct
+map had put it on the jersey ramp (44/43 light dots). It is now solid 40 (ramp B dark: black on Chicago home, dark gold on
+Boston home), the ramp the same-coloured arm stripes use. Where the hanging sleeves' stripe pixels (arm stripe 1 / 3)
+continue that row in an unbroken run they are 40 too, so the line is solid end to end (`g94_shade.top_stripe`).
+Against option A: 284 frames (170 skater, 114 goalie), 1807 stripe px + 123 sleeve px; nothing else differs from option A.
+Against the first try: 290 frames, 2829 px (incl. 899 middle-row px restored).
+- `validation/g94_top_stripe/waist_rows_diagnostic.png` (`code/g94_waist_rows.py`): TOP STRIPE / MIDDLE / LOWER labelled
+  on the anthem frames, NHL 95 PC colours beside the Genesis backport (PC home palettes: `code/pc_home_pal.json`)
+- `validation/g94_top_stripe/top_stripe_closeup.png` (`code/g94_top_stripe_closeup.py`): before (option A) / after
+- `validation/g94_top_stripe/sheets/` (`code/g94_sheets.py --top-stripe`), `changes.csv`, `before_idx/` (first-try state)
