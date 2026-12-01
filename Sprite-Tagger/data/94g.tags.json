@@ -12612,29 +12612,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.65,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAgready/SPAgready2/SPAgslambot, NE:SPAgslamtop",
-    "model": {
-     "N": 0.71,
-     "NE": 0.16,
-     "E": 0.03,
-     "SE": 0.03,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "ambiguous",
+     "conf": 0.65
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "408": {
@@ -12652,25 +12648,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgglover slot 0",
-    "model": {
-     "N": 0.73,
-     "NE": 0.05,
-     "E": 0.04,
-     "SE": 0.04,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.1
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 31x25"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "409": {
@@ -12688,25 +12684,20 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgglovel slot 0",
-    "model": {
-     "N": 0.75,
-     "NE": 0.05,
-     "E": 0.03,
-     "SE": 0.04,
-     "S": 0.03,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 31x30"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "410": {
@@ -12724,30 +12715,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.72,
-    "candidates": [
-     "N",
-     "NE",
-     "E"
-    ],
-    "why": "table slots N:SPAgslambot, NE:SPAgready/SPAgready2/SPAgslambot, E:SPAgslamtop",
-    "model": {
-     "N": 0.05,
-     "NE": 0.85,
-     "E": 0.03,
-     "SE": 0.02,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.72
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "411": {
@@ -12765,25 +12751,20 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgglover slot 1",
-    "model": {
-     "N": 0.05,
-     "NE": 0.77,
-     "E": 0.06,
-     "SE": 0.05,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 21x26"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "412": {
@@ -12800,26 +12781,16 @@
     }
    },
    "direction": {
-    "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgglovel slot 1; SPAgglovel2 slot 1",
-    "model": {
-     "N": 0.07,
-     "NE": 0.71,
-     "E": 0.04,
-     "SE": 0.04,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.02,
-     "NW": 0.05
-    }
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 26x32"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "413": {
@@ -12837,30 +12808,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "ambiguous",
-    "conf": 0.67,
-    "candidates": [
-     "NE",
-     "E",
-     "SE"
-    ],
-    "why": "table slots NE:SPAgslambot, E:SPAgready/SPAgready2/SPAgslambot, SE:SPAgslamtop",
-    "model": {
-     "N": 0.03,
-     "NE": 0.05,
-     "E": 0.75,
-     "SE": 0.1,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "ambiguous",
+     "conf": 0.67
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 17x28 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "414": {
@@ -12878,25 +12844,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgglover slot 2",
-    "model": {
-     "N": 0.01,
-     "NE": 0.07,
-     "E": 0.68,
-     "SE": 0.08,
-     "S": 0.07,
-     "SW": 0.05,
-     "W": 0.01,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 19x26 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "415": {
@@ -12914,25 +12880,20 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgglovel slot 2; SPAgglovel2 slot 2",
-    "model": {
-     "N": 0.08,
-     "NE": 0.06,
-     "E": 0.67,
-     "SE": 0.04,
-     "S": 0.06,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x30 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "416": {
@@ -12950,30 +12911,20 @@
    },
    "direction": {
     "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.61,
-    "candidates": [
-     "E",
-     "SE",
-     "S"
-    ],
-    "why": "table slots E:SPAgslambot, SE:SPAgready/SPAgready2/SPAgslambot, S:SPAgslamtop",
-    "model": {
-     "N": 0.05,
-     "NE": 0.03,
-     "E": 0.11,
-     "SE": 0.63,
-     "S": 0.08,
-     "SW": 0.02,
-     "W": 0.04,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.61
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 24x28"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "417": {
@@ -12991,25 +12942,20 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgglover slot 3",
-    "model": {
-     "N": 0.02,
-     "NE": 0.02,
-     "E": 0.03,
-     "SE": 0.69,
-     "S": 0.04,
-     "SW": 0.06,
-     "W": 0.07,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 31x26"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "418": {
@@ -13027,25 +12973,20 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgglovel slot 3; SPAgglovel2 slot 3",
-    "model": {
-     "N": 0.05,
-     "NE": 0.03,
-     "E": 0.07,
-     "SE": 0.69,
-     "S": 0.05,
-     "SW": 0.04,
-     "W": 0.02,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 31x26"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "419": {
@@ -13063,30 +13004,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "ambiguous",
-    "conf": 0.67,
-    "candidates": [
-     "SE",
-     "S",
-     "SW"
-    ],
-    "why": "table slots SE:SPAgslambot, S:SPAgready/SPAgready2/SPAgslambot, SW:SPAgslambot",
-    "model": {
-     "N": 0.04,
-     "NE": 0.02,
-     "E": 0.03,
-     "SE": 0.09,
-     "S": 0.71,
-     "SW": 0.05,
-     "W": 0.03,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "ambiguous",
+     "conf": 0.67
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 31x28"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "420": {
@@ -13104,25 +13035,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgglover slot 4",
-    "model": {
-     "N": 0.06,
-     "NE": 0.01,
-     "E": 0.06,
-     "SE": 0.04,
-     "S": 0.7,
-     "SW": 0.05,
-     "W": 0.05,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 33x29"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "421": {
@@ -13140,25 +13066,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgglovel slot 4",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.06,
-     "S": 0.7,
-     "SW": 0.09,
-     "W": 0.06,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 32x28"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "422": {
@@ -13176,29 +13097,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "ambiguous",
-    "conf": 0.72,
-    "candidates": [
-     "SW",
-     "W"
-    ],
-    "why": "table slots SW:SPAgready/SPAgready2/SPAgslambot, W:SPAgslambot",
-    "model": {
-     "N": 0.02,
-     "NE": 0,
-     "E": 0.02,
-     "SE": 0.08,
-     "S": 0.21,
-     "SW": 0.57,
-     "W": 0.05,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "ambiguous",
+     "conf": 0.72
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x30 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "423": {
@@ -13216,25 +13133,20 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgglover slot 5",
-    "model": {
-     "N": 0.07,
-     "NE": 0.04,
-     "E": 0.04,
-     "SE": 0.01,
-     "S": 0.04,
-     "SW": 0.64,
-     "W": 0.07,
-     "NW": 0.1
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x36 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "424": {
@@ -13252,25 +13164,20 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgglovel slot 5; SPAgglovel2 slot 5",
-    "model": {
-     "N": 0.01,
-     "NE": 0.01,
-     "E": 0.02,
-     "SE": 0.01,
-     "S": 0.04,
-     "SW": 0.76,
-     "W": 0.1,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 25x39 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "425": {
@@ -13288,30 +13195,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "ambiguous",
-    "conf": 0.65,
-    "candidates": [
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots SW:SPAgslamtop, W:SPAgready/SPAgready2/SPAgslambot, NW:SPAgslambot",
-    "model": {
-     "N": 0.04,
-     "NE": 0.03,
-     "E": 0.01,
-     "SE": 0.03,
-     "S": 0.05,
-     "SW": 0.05,
-     "W": 0.67,
-     "NW": 0.11
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "ambiguous",
+     "conf": 0.65
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 16x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "426": {
@@ -13329,25 +13231,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgglover slot 6",
-    "model": {
-     "N": 0.06,
-     "NE": 0.03,
-     "E": 0.03,
-     "SE": 0.05,
-     "S": 0.03,
-     "SW": 0.04,
-     "W": 0.69,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 15x39 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "427": {
@@ -13365,25 +13267,20 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgglovel slot 6; SPAgglovel2 slot 6",
-    "model": {
-     "N": 0.02,
-     "NE": 0.06,
-     "E": 0.03,
-     "SE": 0.03,
-     "S": 0.03,
-     "SW": 0.04,
-     "W": 0.68,
-     "NW": 0.11
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 26x39 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "428": {
@@ -13401,29 +13298,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "ambiguous",
-    "conf": 0.71,
-    "candidates": [
-     "W",
-     "NW"
-    ],
-    "why": "table slots W:SPAgslamtop, NW:SPAgready/SPAgready2/SPAgslambot",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0,
-     "SE": 0.01,
-     "S": 0.03,
-     "SW": 0.05,
-     "W": 0.1,
-     "NW": 0.77
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "ambiguous",
+     "conf": 0.71
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 21x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "429": {
@@ -13441,25 +13334,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgglover slot 7",
-    "model": {
-     "N": 0.11,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.76
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x35 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "430": {
@@ -13476,26 +13369,16 @@
     }
    },
    "direction": {
-    "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgglovel slot 7; SPAgglovel2 slot 7",
-    "model": {
-     "N": 0.05,
-     "NE": 0.04,
-     "E": 0.03,
-     "SE": 0.04,
-     "S": 0.03,
-     "SW": 0.04,
-     "W": 0.04,
-     "NW": 0.73
-    }
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 29x30"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "431": {
@@ -13513,29 +13396,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.69,
-    "candidates": [
-     "N",
-     "NW"
-    ],
-    "why": "table slots N:SPAgswing, NW:SPAgslamtop",
-    "model": {
-     "N": 0.5,
-     "NE": 0.21,
-     "E": 0.05,
-     "SE": 0.06,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0.06,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "ambiguous",
+     "conf": 0.69
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 18x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "432": {
@@ -13553,25 +13432,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgswing slot 0",
-    "model": {
-     "N": 0.69,
-     "NE": 0.06,
-     "E": 0.04,
-     "SE": 0.04,
-     "S": 0.04,
-     "SW": 0.03,
-     "W": 0.02,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 19x40 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "433": {
@@ -13589,25 +13468,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgswing slot 1",
-    "model": {
-     "N": 0.05,
-     "NE": 0.71,
-     "E": 0.08,
-     "SE": 0.05,
-     "S": 0.04,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 25x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "434": {
@@ -13624,26 +13503,16 @@
     }
    },
    "direction": {
-    "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgswing slot 1",
-    "model": {
-     "N": 0.09,
-     "NE": 0.68,
-     "E": 0.1,
-     "SE": 0.04,
-     "S": 0.05,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.02
-    }
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 37x32"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "435": {
@@ -13661,25 +13530,20 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgswing slot 2",
-    "model": {
-     "N": 0.06,
-     "NE": 0.12,
-     "E": 0.7,
-     "SE": 0.04,
-     "S": 0.03,
-     "SW": 0.02,
-     "W": 0.01,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 35x32"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "436": {
@@ -13697,25 +13561,20 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgswing slot 2",
-    "model": {
-     "N": 0.03,
-     "NE": 0.05,
-     "E": 0.74,
-     "SE": 0.06,
-     "S": 0.05,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 31x33"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "437": {
@@ -13733,25 +13592,20 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgswing slot 3",
-    "model": {
-     "N": 0.05,
-     "NE": 0.1,
-     "E": 0.11,
-     "SE": 0.66,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 30x31"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "438": {
@@ -13768,26 +13622,21 @@
     }
    },
    "direction": {
-    "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgswing slot 3",
-    "model": {
-     "N": 0.03,
-     "NE": 0.02,
-     "E": 0.03,
-     "SE": 0.68,
-     "S": 0.13,
-     "SW": 0.06,
-     "W": 0.04,
-     "NW": 0.02
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 19x44 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "439": {
@@ -13805,25 +13654,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgswing slot 4",
-    "model": {
-     "N": 0.02,
-     "NE": 0.02,
-     "E": 0.03,
-     "SE": 0.08,
-     "S": 0.73,
-     "SW": 0.08,
-     "W": 0.02,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x41 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "440": {
@@ -13841,25 +13690,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgswing slot 4",
-    "model": {
-     "N": 0,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.03,
-     "S": 0.68,
-     "SW": 0.12,
-     "W": 0.09,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 35x38"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "441": {
@@ -13877,25 +13721,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgswing slot 5",
-    "model": {
-     "N": 0.01,
-     "NE": 0.02,
-     "E": 0.02,
-     "SE": 0.06,
-     "S": 0.13,
-     "SW": 0.68,
-     "W": 0.06,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 26x37 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "442": {
@@ -13913,25 +13757,20 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgswing slot 5",
-    "model": {
-     "N": 0.01,
-     "NE": 0.01,
-     "E": 0,
-     "SE": 0.02,
-     "S": 0.08,
-     "SW": 0.78,
-     "W": 0.06,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 32x31"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "443": {
@@ -13949,25 +13788,20 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgswing slot 6",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.02,
-     "SE": 0.03,
-     "S": 0.06,
-     "SW": 0.13,
-     "W": 0.7,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 31x31"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "444": {
@@ -13985,25 +13819,20 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgswing slot 6",
-    "model": {
-     "N": 0.01,
-     "NE": 0.01,
-     "E": 0.02,
-     "SE": 0.03,
-     "S": 0.1,
-     "SW": 0.05,
-     "W": 0.78,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 43x32"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "445": {
@@ -14021,25 +13850,20 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgswing slot 7",
-    "model": {
-     "N": 0.03,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.07,
-     "SW": 0.1,
-     "W": 0.11,
-     "NW": 0.65
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 28x32"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "446": {
@@ -14057,25 +13881,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgswing slot 7",
-    "model": {
-     "N": 0.04,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.04,
-     "S": 0.05,
-     "SW": 0.06,
-     "W": 0.13,
-     "NW": 0.65
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 26x40 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "447": {
@@ -14093,25 +13917,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgstackr slot 0",
-    "model": {
-     "N": 0.75,
-     "NE": 0.08,
-     "E": 0.04,
-     "SE": 0.03,
-     "S": 0.01,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 27x27"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "448": {
@@ -14129,25 +13953,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgstackr slot 0",
-    "model": {
-     "N": 0.73,
-     "NE": 0.03,
-     "E": 0.07,
-     "SE": 0.04,
-     "S": 0.04,
-     "SW": 0.04,
-     "W": 0.03,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 32x27"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "449": {
@@ -14165,29 +13989,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.56,
-    "candidates": [
-     "NE",
-     "E"
-    ],
-    "why": "table slots NE:SPAgstackr, E:SPAgstackr",
-    "model": {
-     "N": 0.15,
-     "NE": 0.43,
-     "E": 0.18,
-     "SE": 0.09,
-     "S": 0.04,
-     "SW": 0.04,
-     "W": 0.02,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.56
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 27x26"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "450": {
@@ -14204,34 +14024,16 @@
     }
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.53,
-    "candidates": [
-     "NE",
-     "E"
-    ],
-    "why": "table slots NE:SPAgstackr, E:SPAgstackr",
-    "model": {
-     "N": 0.28,
-     "NE": 0.2,
-     "E": 0.1,
-     "SE": 0.1,
-     "S": 0.08,
-     "SW": 0.07,
-     "W": 0.09,
-     "NW": 0.08
-    }
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 34x24 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "451": {
@@ -14249,25 +14051,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgstackr slot 3",
-    "model": {
-     "N": 0.05,
-     "NE": 0.03,
-     "E": 0.05,
-     "SE": 0.74,
-     "S": 0.05,
-     "SW": 0.02,
-     "W": 0.03,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 27x23"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "452": {
@@ -14285,25 +14087,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgstackr slot 3",
-    "model": {
-     "N": 0.06,
-     "NE": 0.06,
-     "E": 0.04,
-     "SE": 0.69,
-     "S": 0.07,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 32x32"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "453": {
@@ -14321,25 +14123,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgstackr slot 4",
-    "model": {
-     "N": 0.01,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.09,
-     "S": 0.76,
-     "SW": 0.03,
-     "W": 0.06,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 31x25"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "454": {
@@ -14357,29 +14159,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgstackr slot 4",
-    "model": {
-     "N": 0.02,
-     "NE": 0.03,
-     "E": 0.01,
-     "SE": 0.06,
-     "S": 0.77,
-     "SW": 0.08,
-     "W": 0.03,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 38x24 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "455": {
@@ -14397,29 +14190,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "ambiguous",
-    "conf": 0.53,
-    "candidates": [
-     "SW",
-     "W"
-    ],
-    "why": "table slots SW:SPAgstackr, W:SPAgstackr",
-    "model": {
-     "N": 0.03,
-     "NE": 0.03,
-     "E": 0.07,
-     "SE": 0.15,
-     "S": 0.29,
-     "SW": 0.24,
-     "W": 0.12,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "ambiguous",
+     "conf": 0.53
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 26x30"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "456": {
@@ -14437,29 +14226,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "ambiguous",
-    "conf": 0.53,
-    "candidates": [
-     "SW",
-     "W"
-    ],
-    "why": "table slots SW:SPAgstackr, W:SPAgstackr",
-    "model": {
-     "N": 0.03,
-     "NE": 0.02,
-     "E": 0.03,
-     "SE": 0.14,
-     "S": 0.3,
-     "SW": 0.26,
-     "W": 0.13,
-     "NW": 0.09
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "ambiguous",
+     "conf": 0.53
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 37x29"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "457": {
@@ -14477,25 +14262,20 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgstackr slot 7",
-    "model": {
-     "N": 0.05,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.01,
-     "SW": 0.02,
-     "W": 0.06,
-     "NW": 0.8
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 21x29 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "458": {
@@ -14513,25 +14293,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgstackr slot 7",
-    "model": {
-     "N": 0.05,
-     "NE": 0.02,
-     "E": 0.03,
-     "SE": 0.05,
-     "S": 0.04,
-     "SW": 0.05,
-     "W": 0.06,
-     "NW": 0.7
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 32x34"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "459": {
@@ -14549,25 +14329,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgstackl slot 0",
-    "model": {
-     "N": 0.76,
-     "NE": 0.14,
-     "E": 0.06,
-     "SE": 0.02,
-     "S": 0,
-     "SW": 0,
-     "W": 0.01,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 25x30"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "460": {
@@ -14585,25 +14365,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgstackl slot 0",
-    "model": {
-     "N": 0.7,
-     "NE": 0.03,
-     "E": 0.04,
-     "SE": 0.02,
-     "S": 0.03,
-     "SW": 0.07,
-     "W": 0.05,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 39x29"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "461": {
@@ -14621,29 +14401,20 @@
    },
    "direction": {
     "value": "E",
-    "src": "ambiguous",
-    "conf": 0.45,
-    "candidates": [
-     "NE",
-     "E"
-    ],
-    "why": "table slots NE:SPAgstackl, E:SPAgstackl",
-    "model": {
-     "N": 0.2,
-     "NE": 0.14,
-     "E": 0.18,
-     "SE": 0.15,
-     "S": 0.14,
-     "SW": 0.04,
-     "W": 0.05,
-     "NW": 0.1
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "ambiguous",
+     "conf": 0.45
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 19x27 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "462": {
@@ -14661,29 +14432,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.44,
-    "candidates": [
-     "NE",
-     "E"
-    ],
-    "why": "table slots NE:SPAgstackl, E:SPAgstackl",
-    "model": {
-     "N": 0.08,
-     "NE": 0.12,
-     "E": 0.1,
-     "SE": 0.1,
-     "S": 0.18,
-     "SW": 0.18,
-     "W": 0.16,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.44
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 32x31"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "463": {
@@ -14701,25 +14468,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgstackl slot 3",
-    "model": {
-     "N": 0.01,
-     "NE": 0.01,
-     "E": 0.02,
-     "SE": 0.75,
-     "S": 0.08,
-     "SW": 0.05,
-     "W": 0.06,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 31x28"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "464": {
@@ -14736,30 +14503,16 @@
     }
    },
    "direction": {
-    "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgstackl slot 3",
-    "model": {
-     "N": 0.05,
-     "NE": 0.02,
-     "E": 0.06,
-     "SE": 0.65,
-     "S": 0.11,
-     "SW": 0.04,
-     "W": 0.04,
-     "NW": 0.03
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 34x24 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "465": {
@@ -14777,25 +14530,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgstackl slot 4",
-    "model": {
-     "N": 0.01,
-     "NE": 0,
-     "E": 0.01,
-     "SE": 0.06,
-     "S": 0.83,
-     "SW": 0.04,
-     "W": 0.03,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 32x30"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "466": {
@@ -14813,29 +14566,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgstackl slot 4",
-    "model": {
-     "N": 0.02,
-     "NE": 0.02,
-     "E": 0.02,
-     "SE": 0.06,
-     "S": 0.74,
-     "SW": 0.07,
-     "W": 0.04,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 46x29 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "467": {
@@ -14853,29 +14597,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "ambiguous",
-    "conf": 0.51,
-    "candidates": [
-     "SW",
-     "W"
-    ],
-    "why": "table slots SW:SPAgstackl, W:SPAgstackl",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.04,
-     "SE": 0.18,
-     "S": 0.46,
-     "SW": 0.14,
-     "W": 0.08,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "ambiguous",
+     "conf": 0.51
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 29x27"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "468": {
@@ -14893,29 +14633,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "ambiguous",
-    "conf": 0.47,
-    "candidates": [
-     "SW",
-     "W"
-    ],
-    "why": "table slots SW:SPAgstackl, W:SPAgstackl",
-    "model": {
-     "N": 0.04,
-     "NE": 0.03,
-     "E": 0.03,
-     "SE": 0.1,
-     "S": 0.14,
-     "SW": 0.28,
-     "W": 0.2,
-     "NW": 0.18
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "ambiguous",
+     "conf": 0.47
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 38x31"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "469": {
@@ -14933,25 +14669,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgstackl slot 7",
-    "model": {
-     "N": 0.11,
-     "NE": 0.05,
-     "E": 0.03,
-     "SE": 0.01,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.02,
-     "NW": 0.73
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 28x26"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "470": {
@@ -14969,29 +14705,20 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgstackl slot 7",
-    "model": {
-     "N": 0.13,
-     "NE": 0.04,
-     "E": 0.03,
-     "SE": 0.06,
-     "S": 0.04,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.68
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 39x24 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "471": {
@@ -15009,25 +14736,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgstickr slot 0",
-    "model": {
-     "N": 0.7,
-     "NE": 0.09,
-     "E": 0.05,
-     "SE": 0.04,
-     "S": 0.05,
-     "SW": 0.02,
-     "W": 0.01,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 26x32"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "472": {
@@ -15045,25 +14772,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgstickl slot 0",
-    "model": {
-     "N": 0.7,
-     "NE": 0.01,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.05,
-     "W": 0.06,
-     "NW": 0.1
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 30x26"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "473": {
@@ -15081,25 +14808,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgstickr slot 1",
-    "model": {
-     "N": 0.11,
-     "NE": 0.7,
-     "E": 0.04,
-     "SE": 0.03,
-     "S": 0.02,
-     "SW": 0.03,
-     "W": 0.03,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 30x27"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "474": {
@@ -15116,26 +14843,21 @@
     }
    },
    "direction": {
-    "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgstickl slot 1",
-    "model": {
-     "N": 0.13,
-     "NE": 0.61,
-     "E": 0.03,
-     "SE": 0.03,
-     "S": 0.02,
-     "SW": 0.03,
-     "W": 0.05,
-     "NW": 0.1
-    }
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 36x32"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "475": {
@@ -15153,25 +14875,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgstickr slot 2",
-    "model": {
-     "N": 0.05,
-     "NE": 0.06,
-     "E": 0.68,
-     "SE": 0.05,
-     "S": 0.03,
-     "SW": 0.02,
-     "W": 0.04,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 36x28"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "476": {
@@ -15189,25 +14911,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgstickl slot 2",
-    "model": {
-     "N": 0.07,
-     "NE": 0.09,
-     "E": 0.73,
-     "SE": 0.02,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 27x31"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "477": {
@@ -15225,25 +14947,20 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgstickr slot 3",
-    "model": {
-     "N": 0.01,
-     "NE": 0.03,
-     "E": 0.04,
-     "SE": 0.81,
-     "S": 0.04,
-     "SW": 0.03,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x31 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "478": {
@@ -15261,25 +14978,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgstickl slot 3",
-    "model": {
-     "N": 0.09,
-     "NE": 0.02,
-     "E": 0.09,
-     "SE": 0.66,
-     "S": 0.05,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 29x27"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "479": {
@@ -15297,25 +15014,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgstickr slot 4",
-    "model": {
-     "N": 0.03,
-     "NE": 0.04,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.69,
-     "SW": 0.09,
-     "W": 0.06,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 26x32"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "480": {
@@ -15333,25 +15050,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgstickl slot 4",
-    "model": {
-     "N": 0.08,
-     "NE": 0.04,
-     "E": 0.03,
-     "SE": 0.05,
-     "S": 0.67,
-     "SW": 0.04,
-     "W": 0.03,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 29x25"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "481": {
@@ -15368,26 +15085,21 @@
     }
    },
    "direction": {
-    "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgstickr slot 5",
-    "model": {
-     "N": 0.04,
-     "NE": 0.05,
-     "E": 0.03,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.74,
-     "W": 0.04,
-     "NW": 0.05
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 35x34"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "482": {
@@ -15404,26 +15116,21 @@
     }
    },
    "direction": {
-    "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgstickl slot 5",
-    "model": {
-     "N": 0.02,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.04,
-     "S": 0.12,
-     "SW": 0.68,
-     "W": 0.04,
-     "NW": 0.07
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 35x27"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "483": {
@@ -15441,25 +15148,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgstickr slot 6",
-    "model": {
-     "N": 0.04,
-     "NE": 0.01,
-     "E": 0.03,
-     "SE": 0.04,
-     "S": 0.05,
-     "SW": 0.05,
-     "W": 0.72,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 32x27"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "484": {
@@ -15477,25 +15184,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgstickl slot 6",
-    "model": {
-     "N": 0,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.03,
-     "SW": 0.12,
-     "W": 0.77,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 26x32"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "485": {
@@ -15513,25 +15220,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgstickr slot 7",
-    "model": {
-     "N": 0.07,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.06,
-     "W": 0.05,
-     "NW": 0.72
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 28x33"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "486": {
@@ -15549,25 +15256,20 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgstickl slot 7",
-    "model": {
-     "N": 0.03,
-     "NE": 0.05,
-     "E": 0.04,
-     "SE": 0.03,
-     "S": 0.03,
-     "SW": 0.04,
-     "W": 0.05,
-     "NW": 0.72
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 26x37 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "487": {
@@ -15585,25 +15287,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgskate slot 0",
-    "model": {
-     "N": 0.79,
-     "NE": 0.05,
-     "E": 0.03,
-     "SE": 0.03,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0.03,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "488": {
@@ -15621,25 +15323,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgskate slot 0",
-    "model": {
-     "N": 0.77,
-     "NE": 0.04,
-     "E": 0.03,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.02,
-     "W": 0.03,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 19x33 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "489": {
@@ -15657,25 +15359,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgskate slot 0",
-    "model": {
-     "N": 0.79,
-     "NE": 0.03,
-     "E": 0.03,
-     "SE": 0.02,
-     "S": 0.03,
-     "SW": 0.02,
-     "W": 0.05,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "490": {
@@ -15693,25 +15395,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgskate slot 0",
-    "model": {
-     "N": 0.73,
-     "NE": 0.11,
-     "E": 0.06,
-     "SE": 0.03,
-     "S": 0.04,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 19x35 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "491": {
@@ -15729,25 +15431,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgskate slot 1",
-    "model": {
-     "N": 0.04,
-     "NE": 0.76,
-     "E": 0.08,
-     "SE": 0.04,
-     "S": 0.02,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "492": {
@@ -15765,25 +15467,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgskate slot 1",
-    "model": {
-     "N": 0.07,
-     "NE": 0.77,
-     "E": 0.07,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "493": {
@@ -15801,25 +15503,20 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgskate slot 1",
-    "model": {
-     "N": 0.09,
-     "NE": 0.67,
-     "E": 0.03,
-     "SE": 0.05,
-     "S": 0.04,
-     "SW": 0.02,
-     "W": 0.03,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 30x30"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "494": {
@@ -15837,25 +15534,20 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgskate slot 1",
-    "model": {
-     "N": 0.02,
-     "NE": 0.81,
-     "E": 0.08,
-     "SE": 0.03,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 26x31"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "495": {
@@ -15873,25 +15565,20 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgskate slot 2",
-    "model": {
-     "N": 0.04,
-     "NE": 0.06,
-     "E": 0.74,
-     "SE": 0.1,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 25x28"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "496": {
@@ -15909,25 +15596,20 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgskate slot 2",
-    "model": {
-     "N": 0.03,
-     "NE": 0.03,
-     "E": 0.7,
-     "SE": 0.11,
-     "S": 0.04,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 28x31"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "497": {
@@ -15945,25 +15627,20 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgskate slot 2",
-    "model": {
-     "N": 0.05,
-     "NE": 0.09,
-     "E": 0.73,
-     "SE": 0.06,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.03,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 35x32"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "498": {
@@ -15981,25 +15658,20 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgskate slot 2",
-    "model": {
-     "N": 0.06,
-     "NE": 0.08,
-     "E": 0.7,
-     "SE": 0.05,
-     "S": 0.04,
-     "SW": 0.03,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 28x30"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "499": {
@@ -16017,25 +15689,20 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgskate slot 3",
-    "model": {
-     "N": 0.05,
-     "NE": 0.04,
-     "E": 0.05,
-     "SE": 0.7,
-     "S": 0.09,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 24x26"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "500": {
@@ -16053,25 +15720,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgskate slot 3",
-    "model": {
-     "N": 0.04,
-     "NE": 0.03,
-     "E": 0.04,
-     "SE": 0.72,
-     "S": 0.08,
-     "SW": 0.02,
-     "W": 0.04,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "501": {
@@ -16089,25 +15756,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgskate slot 3",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.07,
-     "SE": 0.78,
-     "S": 0.04,
-     "SW": 0.02,
-     "W": 0.03,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x35 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "502": {
@@ -16125,25 +15792,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgskate slot 3",
-    "model": {
-     "N": 0.02,
-     "NE": 0.02,
-     "E": 0.05,
-     "SE": 0.71,
-     "S": 0.11,
-     "SW": 0.02,
-     "W": 0.04,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 26x36 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "503": {
@@ -16161,25 +15828,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgskate slot 4",
-    "model": {
-     "N": 0.01,
-     "NE": 0.01,
-     "E": 0.03,
-     "SE": 0.06,
-     "S": 0.78,
-     "SW": 0.05,
-     "W": 0.03,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "504": {
@@ -16197,25 +15864,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgskate slot 4",
-    "model": {
-     "N": 0,
-     "NE": 0.01,
-     "E": 0,
-     "SE": 0.06,
-     "S": 0.83,
-     "SW": 0.06,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x37 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "505": {
@@ -16233,25 +15900,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgskate slot 4",
-    "model": {
-     "N": 0.03,
-     "NE": 0.03,
-     "E": 0.05,
-     "SE": 0.04,
-     "S": 0.77,
-     "SW": 0.05,
-     "W": 0.03,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x36 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "506": {
@@ -16269,25 +15936,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgskate slot 4",
-    "model": {
-     "N": 0.01,
-     "NE": 0.02,
-     "E": 0.04,
-     "SE": 0.1,
-     "S": 0.69,
-     "SW": 0.08,
-     "W": 0.03,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "507": {
@@ -16305,25 +15972,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgskate slot 5",
-    "model": {
-     "N": 0.02,
-     "NE": 0.02,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.75,
-     "W": 0.06,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 21x36 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "508": {
@@ -16341,25 +16008,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgskate slot 5",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.06,
-     "SW": 0.7,
-     "W": 0.13,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 21x33 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "509": {
@@ -16377,25 +16044,20 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgskate slot 5",
-    "model": {
-     "N": 0.08,
-     "NE": 0.04,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.69,
-     "W": 0.05,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 34x29"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "510": {
@@ -16413,25 +16075,20 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgskate slot 5",
-    "model": {
-     "N": 0.01,
-     "NE": 0.01,
-     "E": 0.02,
-     "SE": 0.04,
-     "S": 0.06,
-     "SW": 0.74,
-     "W": 0.07,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 26x31"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "511": {
@@ -16449,25 +16106,20 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgskate slot 6",
-    "model": {
-     "N": 0.02,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.03,
-     "S": 0.05,
-     "SW": 0.05,
-     "W": 0.76,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 30x32"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "512": {
@@ -16485,25 +16137,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgskate slot 6",
-    "model": {
-     "N": 0.04,
-     "NE": 0.02,
-     "E": 0.02,
-     "SE": 0.01,
-     "S": 0.03,
-     "SW": 0.07,
-     "W": 0.73,
-     "NW": 0.09
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "513": {
@@ -16521,25 +16173,20 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgskate slot 6",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.02,
-     "SE": 0.03,
-     "S": 0.03,
-     "SW": 0.1,
-     "W": 0.73,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 32x30"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "514": {
@@ -16557,25 +16204,20 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgskate slot 6",
-    "model": {
-     "N": 0.03,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.05,
-     "W": 0.75,
-     "NW": 0.09
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 27x29"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "515": {
@@ -16593,25 +16235,20 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgskate slot 7",
-    "model": {
-     "N": 0.04,
-     "NE": 0.02,
-     "E": 0,
-     "SE": 0.02,
-     "S": 0.03,
-     "SW": 0.05,
-     "W": 0.06,
-     "NW": 0.78
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 29x29"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "516": {
@@ -16629,25 +16266,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgskate slot 7",
-    "model": {
-     "N": 0.09,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.04,
-     "NW": 0.74
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "517": {
@@ -16665,25 +16302,20 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgskate slot 7",
-    "model": {
-     "N": 0.04,
-     "NE": 0.02,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.05,
-     "W": 0.07,
-     "NW": 0.74
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 27x31"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "518": {
@@ -16701,25 +16333,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgskate slot 7",
-    "model": {
-     "N": 0.06,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.01,
-     "SW": 0.02,
-     "W": 0.07,
-     "NW": 0.81
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "519": {
@@ -16737,25 +16369,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgdive slot 0",
-    "model": {
-     "N": 0.79,
-     "NE": 0.05,
-     "E": 0.02,
-     "SE": 0.03,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.03,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 27x32"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "520": {
@@ -16773,25 +16405,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgdive slot 0",
-    "model": {
-     "N": 0.8,
-     "NE": 0.05,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.02,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x35 (tall)"
+    "value": "face_down",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "521": {
@@ -16809,25 +16441,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgdive slot 1",
-    "model": {
-     "N": 0.05,
-     "NE": 0.72,
-     "E": 0.05,
-     "SE": 0.04,
-     "S": 0.05,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x31 (tall)"
+    "value": "face_down",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "522": {
@@ -16845,25 +16477,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgdive slot 1",
-    "model": {
-     "N": 0.04,
-     "NE": 0.71,
-     "E": 0.02,
-     "SE": 0.05,
-     "S": 0.07,
-     "SW": 0.04,
-     "W": 0.04,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 32x31"
+    "value": "face_down",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "523": {
@@ -16881,25 +16513,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgdive slot 2",
-    "model": {
-     "N": 0.05,
-     "NE": 0.07,
-     "E": 0.68,
-     "SE": 0.08,
-     "S": 0.05,
-     "SW": 0.04,
-     "W": 0,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 36x27"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "524": {
@@ -16917,29 +16549,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgdive slot 2",
-    "model": {
-     "N": 0.04,
-     "NE": 0.05,
-     "E": 0.67,
-     "SE": 0.06,
-     "S": 0.11,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 48x20 (wide: lying, front/back unknown)"
+    "value": "face_down",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    }
   },
   "525": {
@@ -16957,25 +16585,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgdive slot 3",
-    "model": {
-     "N": 0.03,
-     "NE": 0.03,
-     "E": 0.03,
-     "SE": 0.7,
-     "S": 0.08,
-     "SW": 0.03,
-     "W": 0.03,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 35x30"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "526": {
@@ -16993,29 +16621,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgdive slot 3",
-    "model": {
-     "N": 0.07,
-     "NE": 0.03,
-     "E": 0.08,
-     "SE": 0.64,
-     "S": 0.05,
-     "SW": 0.05,
-     "W": 0.03,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 41x28 (wide: lying, front/back unknown)"
+    "value": "face_down",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    }
   },
   "527": {
@@ -17033,25 +16657,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgdive slot 4",
-    "model": {
-     "N": 0.01,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.04,
-     "S": 0.75,
-     "SW": 0.05,
-     "W": 0.06,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x38 (tall)"
+    "value": "face_down",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "528": {
@@ -17069,25 +16693,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgdive slot 4",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.04,
-     "S": 0.74,
-     "SW": 0.08,
-     "W": 0.06,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 27x36 (tall)"
+    "value": "face_down",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "529": {
@@ -17105,25 +16729,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgdive slot 5",
-    "model": {
-     "N": 0.01,
-     "NE": 0.02,
-     "E": 0.02,
-     "SE": 0.03,
-     "S": 0.1,
-     "SW": 0.72,
-     "W": 0.07,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 29x36"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "530": {
@@ -17141,25 +16765,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgdive slot 5",
-    "model": {
-     "N": 0.04,
-     "NE": 0.05,
-     "E": 0.05,
-     "SE": 0.06,
-     "S": 0.09,
-     "SW": 0.67,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 36x32"
+    "value": "face_down",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "531": {
@@ -17177,25 +16801,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgdive slot 6",
-    "model": {
-     "N": 0.02,
-     "NE": 0.02,
-     "E": 0.02,
-     "SE": 0.04,
-     "S": 0.07,
-     "SW": 0.09,
-     "W": 0.67,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 37x30"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "532": {
@@ -17213,29 +16837,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgdive slot 6",
-    "model": {
-     "N": 0.04,
-     "NE": 0.02,
-     "E": 0.02,
-     "SE": 0.05,
-     "S": 0.07,
-     "SW": 0.08,
-     "W": 0.66,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 49x19 (wide: lying, front/back unknown)"
+    "value": "face_down",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    }
   },
   "533": {
@@ -17253,25 +16873,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgdive slot 7",
-    "model": {
-     "N": 0.04,
-     "NE": 0.01,
-     "E": 0,
-     "SE": 0.01,
-     "S": 0.03,
-     "SW": 0.05,
-     "W": 0.1,
-     "NW": 0.76
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 29x31"
+    "value": "face_down",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "534": {
@@ -17289,25 +16909,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgdive slot 7",
-    "model": {
-     "N": 0.02,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.05,
-     "SW": 0.04,
-     "W": 0.09,
-     "NW": 0.76
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 38x30"
+    "value": "face_down",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "535": {
@@ -17325,25 +16945,20 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgglovel2 slot 0",
-    "model": {
-     "N": 0.7,
-     "NE": 0.02,
-     "E": 0,
-     "SE": 0.01,
-     "S": 0.02,
-     "SW": 0.06,
-     "W": 0.04,
-     "NW": 0.14
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 27x27"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "536": {
@@ -17361,29 +16976,20 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgglovel2 slot 0",
-    "model": {
-     "N": 0.71,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.03,
-     "S": 0.04,
-     "SW": 0.04,
-     "W": 0.04,
-     "NW": 0.11
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 40x27 (wide: lying, front/back unknown)"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "537": {
@@ -17401,25 +17007,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgglovel2 slot 4",
-    "model": {
-     "N": 0.05,
-     "NE": 0.04,
-     "E": 0.02,
-     "SE": 0.06,
-     "S": 0.73,
-     "SW": 0.02,
-     "W": 0.03,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 37x31"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "538": {
@@ -17437,29 +17038,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgglovel2 slot 4",
-    "model": {
-     "N": 0.04,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.07,
-     "S": 0.72,
-     "SW": 0.03,
-     "W": 0.04,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 45x31 (wide: lying, front/back unknown)"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "539": {
@@ -17477,25 +17069,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgready slot 0",
-    "model": {
-     "N": 0.87,
-     "NE": 0.06,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0,
-     "SW": 0,
-     "W": 0,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x30 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "540": {
@@ -17513,25 +17105,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgready slot 0",
-    "model": {
-     "N": 0.89,
-     "NE": 0.06,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0,
-     "SW": 0,
-     "W": 0,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x30 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "541": {
@@ -17549,25 +17141,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgready slot 0",
-    "model": {
-     "N": 0.86,
-     "NE": 0.06,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "542": {
@@ -17585,25 +17177,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgready slot 1",
-    "model": {
-     "N": 0.03,
-     "NE": 0.84,
-     "E": 0.05,
-     "SE": 0.04,
-     "S": 0.02,
-     "SW": 0,
-     "W": 0,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x30 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "543": {
@@ -17621,25 +17213,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgready slot 1",
-    "model": {
-     "N": 0.05,
-     "NE": 0.86,
-     "E": 0.03,
-     "SE": 0.01,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "544": {
@@ -17657,25 +17249,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgready slot 1",
-    "model": {
-     "N": 0.03,
-     "NE": 0.87,
-     "E": 0.04,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "545": {
@@ -17693,25 +17285,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgready slot 2",
-    "model": {
-     "N": 0.02,
-     "NE": 0.04,
-     "E": 0.87,
-     "SE": 0.03,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 17x27 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "546": {
@@ -17729,25 +17321,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgready slot 2",
-    "model": {
-     "N": 0.02,
-     "NE": 0.03,
-     "E": 0.89,
-     "SE": 0.04,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 17x27 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "547": {
@@ -17765,25 +17357,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgready slot 2",
-    "model": {
-     "N": 0.02,
-     "NE": 0.03,
-     "E": 0.88,
-     "SE": 0.03,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 17x28 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "548": {
@@ -17801,25 +17393,20 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgready slot 3",
-    "model": {
-     "N": 0.01,
-     "NE": 0,
-     "E": 0.02,
-     "SE": 0.93,
-     "S": 0.02,
-     "SW": 0,
-     "W": 0.01,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 24x27"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "549": {
@@ -17837,25 +17424,20 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgready slot 3",
-    "model": {
-     "N": 0.03,
-     "NE": 0.03,
-     "E": 0.04,
-     "SE": 0.83,
-     "S": 0.04,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 24x27"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "550": {
@@ -17873,25 +17455,20 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgready slot 3",
-    "model": {
-     "N": 0.01,
-     "NE": 0,
-     "E": 0.02,
-     "SE": 0.93,
-     "S": 0.02,
-     "SW": 0,
-     "W": 0.01,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 24x27"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "551": {
@@ -17909,25 +17486,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgready slot 4",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0,
-     "SE": 0.05,
-     "S": 0.85,
-     "SW": 0.03,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 31x28"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "552": {
@@ -17945,25 +17517,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgready slot 4",
-    "model": {
-     "N": 0.02,
-     "NE": 0,
-     "E": 0.01,
-     "SE": 0.04,
-     "S": 0.87,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 30x28"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "553": {
@@ -17981,25 +17548,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgready slot 4",
-    "model": {
-     "N": 0.01,
-     "NE": 0,
-     "E": 0,
-     "SE": 0.06,
-     "S": 0.89,
-     "SW": 0.02,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 30x28"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "554": {
@@ -18017,25 +17579,20 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgready slot 5",
-    "model": {
-     "N": 0.01,
-     "NE": 0,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.07,
-     "SW": 0.87,
-     "W": 0.01,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 24x28"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "555": {
@@ -18053,25 +17610,20 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgready slot 5",
-    "model": {
-     "N": 0.01,
-     "NE": 0,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.06,
-     "SW": 0.84,
-     "W": 0.03,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 24x29"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "556": {
@@ -18089,25 +17641,20 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgready slot 5",
-    "model": {
-     "N": 0.01,
-     "NE": 0,
-     "E": 0,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.9,
-     "W": 0.02,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 24x28"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "557": {
@@ -18125,25 +17672,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgready slot 6",
-    "model": {
-     "N": 0.02,
-     "NE": 0.02,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0.83,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 16x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "558": {
@@ -18161,25 +17708,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgready slot 6",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.03,
-     "SE": 0.03,
-     "S": 0.02,
-     "SW": 0.05,
-     "W": 0.76,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 16x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "559": {
@@ -18197,25 +17744,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgready slot 6",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.03,
-     "W": 0.84,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 16x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "560": {
@@ -18233,25 +17780,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgready slot 7",
-    "model": {
-     "N": 0.01,
-     "NE": 0,
-     "E": 0,
-     "SE": 0.03,
-     "S": 0.05,
-     "SW": 0.02,
-     "W": 0.05,
-     "NW": 0.84
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 21x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "561": {
@@ -18269,25 +17816,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgready slot 7",
-    "model": {
-     "N": 0.01,
-     "NE": 0.01,
-     "E": 0.02,
-     "SE": 0.01,
-     "S": 0.02,
-     "SW": 0.03,
-     "W": 0.06,
-     "NW": 0.83
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 21x30 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "562": {
@@ -18305,25 +17852,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgready slot 7",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.03,
-     "W": 0.06,
-     "NW": 0.85
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 21x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "563": {
@@ -20976,25 +20523,20 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAghighr slot 0",
-    "model": {
-     "N": 0.75,
-     "NE": 0.05,
-     "E": 0.04,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.03,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 29x26"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "659": {
@@ -21012,25 +20554,20 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAghighl slot 0",
-    "model": {
-     "N": 0.76,
-     "NE": 0.06,
-     "E": 0.04,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 31x27"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "660": {
@@ -21048,25 +20585,20 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAghighr slot 1",
-    "model": {
-     "N": 0.09,
-     "NE": 0.74,
-     "E": 0.04,
-     "SE": 0.04,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0.03,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 23x28"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "661": {
@@ -21084,25 +20616,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAghighl slot 1",
-    "model": {
-     "N": 0.07,
-     "NE": 0.72,
-     "E": 0.05,
-     "SE": 0.07,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0.03,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x29 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "662": {
@@ -21120,25 +20652,20 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAghighr slot 2",
-    "model": {
-     "N": 0.01,
-     "NE": 0.06,
-     "E": 0.68,
-     "SE": 0.11,
-     "S": 0.06,
-     "SW": 0.03,
-     "W": 0.03,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 21x26"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "663": {
@@ -21156,25 +20683,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAghighl slot 2",
-    "model": {
-     "N": 0.03,
-     "NE": 0.08,
-     "E": 0.76,
-     "SE": 0.06,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 17x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "664": {
@@ -21192,25 +20719,20 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAghighr slot 3",
-    "model": {
-     "N": 0.01,
-     "NE": 0.02,
-     "E": 0.04,
-     "SE": 0.74,
-     "S": 0.08,
-     "SW": 0.04,
-     "W": 0.01,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 29x27"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "665": {
@@ -21228,25 +20750,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAghighl slot 3",
-    "model": {
-     "N": 0.02,
-     "NE": 0.04,
-     "E": 0.05,
-     "SE": 0.76,
-     "S": 0.06,
-     "SW": 0.02,
-     "W": 0.01,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x29 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "666": {
@@ -21264,25 +20786,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAghighr slot 4",
-    "model": {
-     "N": 0.09,
-     "NE": 0.05,
-     "E": 0.02,
-     "SE": 0.03,
-     "S": 0.61,
-     "SW": 0.09,
-     "W": 0.03,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 27x30"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "667": {
@@ -21300,25 +20817,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAghighl slot 4",
-    "model": {
-     "N": 0.04,
-     "NE": 0.02,
-     "E": 0.03,
-     "SE": 0.09,
-     "S": 0.68,
-     "SW": 0.04,
-     "W": 0.06,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 24x28"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "668": {
@@ -21336,25 +20848,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAghighr slot 5",
-    "model": {
-     "N": 0.06,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.01,
-     "S": 0.03,
-     "SW": 0.71,
-     "W": 0.11,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "669": {
@@ -21371,26 +20883,21 @@
     }
    },
    "direction": {
-    "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAghighl slot 5",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.03,
-     "SE": 0.1,
-     "S": 0.11,
-     "SW": 0.67,
-     "W": 0.03,
-     "NW": 0.02
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "670": {
@@ -21408,25 +20915,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAghighr slot 6",
-    "model": {
-     "N": 0.04,
-     "NE": 0.02,
-     "E": 0.02,
-     "SE": 0.03,
-     "S": 0.05,
-     "SW": 0.05,
-     "W": 0.71,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 19x36 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "671": {
@@ -21443,26 +20950,21 @@
     }
    },
    "direction": {
-    "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAghighl slot 6",
-    "model": {
-     "N": 0.02,
-     "NE": 0,
-     "E": 0.03,
-     "SE": 0.08,
-     "S": 0.06,
-     "SW": 0.07,
-     "W": 0.71,
-     "NW": 0.03
-    }
+    "value": "SW",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x28 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "672": {
@@ -21480,25 +20982,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAghighr slot 7",
-    "model": {
-     "N": 0.09,
-     "NE": 0.03,
-     "E": 0.03,
-     "SE": 0.04,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.77
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 25x35 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "673": {
@@ -21515,26 +21017,21 @@
     }
    },
    "direction": {
-    "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAghighl slot 7",
-    "model": {
-     "N": 0.11,
-     "NE": 0.05,
-     "E": 0.03,
-     "SE": 0.03,
-     "S": 0.02,
-     "SW": 0.03,
-     "W": 0.02,
-     "NW": 0.71
-    }
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x30 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "674": {
@@ -21552,25 +21049,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgstick2r slot 0",
-    "model": {
-     "N": 0.79,
-     "NE": 0.07,
-     "E": 0.04,
-     "SE": 0.04,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "675": {
@@ -21588,25 +21085,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgstick2r slot 0",
-    "model": {
-     "N": 0.73,
-     "NE": 0.08,
-     "E": 0.04,
-     "SE": 0.03,
-     "S": 0.03,
-     "SW": 0.02,
-     "W": 0.01,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 22x27"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "676": {
@@ -21624,25 +21121,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgstick2l slot 0",
-    "model": {
-     "N": 0.74,
-     "NE": 0.05,
-     "E": 0.03,
-     "SE": 0.04,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.03,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "677": {
@@ -21660,25 +21157,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAgstick2l slot 0",
-    "model": {
-     "N": 0.72,
-     "NE": 0.05,
-     "E": 0.06,
-     "SE": 0.03,
-     "S": 0.02,
-     "SW": 0.03,
-     "W": 0.02,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 29x27"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "678": {
@@ -21696,25 +21193,20 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgstick2r slot 1",
-    "model": {
-     "N": 0.06,
-     "NE": 0.8,
-     "E": 0.04,
-     "SE": 0.02,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 24x28"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "679": {
@@ -21732,25 +21224,20 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgstick2r slot 1",
-    "model": {
-     "N": 0.06,
-     "NE": 0.74,
-     "E": 0.08,
-     "SE": 0.06,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 22x27"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "680": {
@@ -21768,25 +21255,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgstick2l slot 1",
-    "model": {
-     "N": 0.12,
-     "NE": 0.71,
-     "E": 0.07,
-     "SE": 0.04,
-     "S": 0.02,
-     "SW": 0.03,
-     "W": 0,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 18x33 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "681": {
@@ -21804,25 +21291,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAgstick2l slot 1",
-    "model": {
-     "N": 0.09,
-     "NE": 0.79,
-     "E": 0.05,
-     "SE": 0.02,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 23x26"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "682": {
@@ -21840,25 +21327,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgstick2r slot 2",
-    "model": {
-     "N": 0.06,
-     "NE": 0.07,
-     "E": 0.65,
-     "SE": 0.09,
-     "S": 0.05,
-     "SW": 0.02,
-     "W": 0.03,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 27x31"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "683": {
@@ -21876,25 +21363,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgstick2r slot 2",
-    "model": {
-     "N": 0.03,
-     "NE": 0.08,
-     "E": 0.67,
-     "SE": 0.11,
-     "S": 0.05,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "684": {
@@ -21912,25 +21399,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgstick2l slot 2",
-    "model": {
-     "N": 0.04,
-     "NE": 0.08,
-     "E": 0.69,
-     "SE": 0.05,
-     "S": 0.05,
-     "SW": 0.02,
-     "W": 0.03,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 18x27 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "685": {
@@ -21948,25 +21435,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: SPAgstick2l slot 2",
-    "model": {
-     "N": 0.07,
-     "NE": 0.07,
-     "E": 0.7,
-     "SE": 0.07,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 16x26 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "686": {
@@ -21984,25 +21471,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgstick2r slot 3",
-    "model": {
-     "N": 0.02,
-     "NE": 0.04,
-     "E": 0.08,
-     "SE": 0.74,
-     "S": 0.06,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 17x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "687": {
@@ -22020,25 +21507,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgstick2r slot 3",
-    "model": {
-     "N": 0.06,
-     "NE": 0.07,
-     "E": 0.04,
-     "SE": 0.72,
-     "S": 0.04,
-     "SW": 0.04,
-     "W": 0.01,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "688": {
@@ -22056,25 +21543,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgstick2l slot 3",
-    "model": {
-     "N": 0.06,
-     "NE": 0.06,
-     "E": 0.06,
-     "SE": 0.64,
-     "S": 0.07,
-     "SW": 0.02,
-     "W": 0.04,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 23x25"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "689": {
@@ -22092,25 +21579,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: SPAgstick2l slot 3",
-    "model": {
-     "N": 0.02,
-     "NE": 0.09,
-     "E": 0.09,
-     "SE": 0.69,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 25x24"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "690": {
@@ -22128,25 +21615,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgstick2r slot 4",
-    "model": {
-     "N": 0.07,
-     "NE": 0.05,
-     "E": 0.01,
-     "SE": 0.05,
-     "S": 0.74,
-     "SW": 0.04,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "691": {
@@ -22164,25 +21651,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgstick2r slot 4",
-    "model": {
-     "N": 0,
-     "NE": 0.02,
-     "E": 0.03,
-     "SE": 0.06,
-     "S": 0.8,
-     "SW": 0.05,
-     "W": 0.03,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 30x32"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "692": {
@@ -22200,25 +21682,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgstick2l slot 4",
-    "model": {
-     "N": 0.03,
-     "NE": 0.01,
-     "E": 0.04,
-     "SE": 0.06,
-     "S": 0.78,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 28x28"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "693": {
@@ -22236,25 +21713,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: SPAgstick2l slot 4",
-    "model": {
-     "N": 0.04,
-     "NE": 0.08,
-     "E": 0.07,
-     "SE": 0.07,
-     "S": 0.64,
-     "SW": 0.03,
-     "W": 0.04,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 34x27"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "694": {
@@ -22272,25 +21749,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgstick2r slot 5",
-    "model": {
-     "N": 0.03,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.03,
-     "S": 0.06,
-     "SW": 0.7,
-     "W": 0.09,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 24x28"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "695": {
@@ -22308,25 +21785,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgstick2r slot 5",
-    "model": {
-     "N": 0.03,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.05,
-     "S": 0.07,
-     "SW": 0.72,
-     "W": 0.07,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 23x28"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "696": {
@@ -22344,25 +21821,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgstick2l slot 5",
-    "model": {
-     "N": 0.02,
-     "NE": 0,
-     "E": 0.02,
-     "SE": 0.04,
-     "S": 0.08,
-     "SW": 0.71,
-     "W": 0.08,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 18x31 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "697": {
@@ -22379,26 +21856,26 @@
     }
    },
    "direction": {
-    "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: SPAgstick2l slot 5",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.03,
-     "SE": 0.06,
-     "S": 0.1,
-     "SW": 0.71,
-     "W": 0.04,
-     "NW": 0.03
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 17x33 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "698": {
@@ -22416,25 +21893,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgstick2r slot 6",
-    "model": {
-     "N": 0.05,
-     "NE": 0.02,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.09,
-     "W": 0.7,
-     "NW": 0.1
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 18x29 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "699": {
@@ -22452,25 +21929,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgstick2r slot 6",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.02,
-     "SE": 0.04,
-     "S": 0.03,
-     "SW": 0.06,
-     "W": 0.73,
-     "NW": 0.1
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 19x25 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "700": {
@@ -22488,25 +21965,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgstick2l slot 6",
-    "model": {
-     "N": 0.05,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.07,
-     "SW": 0.04,
-     "W": 0.65,
-     "NW": 0.12
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 26x33 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "701": {
@@ -22524,25 +22001,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: SPAgstick2l slot 6",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.02,
-     "SE": 0.04,
-     "S": 0.09,
-     "SW": 0.08,
-     "W": 0.69,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x33 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "702": {
@@ -22560,25 +22037,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgstick2r slot 7",
-    "model": {
-     "N": 0.05,
-     "NE": 0.05,
-     "E": 0.03,
-     "SE": 0.08,
-     "S": 0.03,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.72
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x33 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "703": {
@@ -22596,25 +22073,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgstick2r slot 7",
-    "model": {
-     "N": 0.02,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.01,
-     "S": 0.02,
-     "SW": 0.03,
-     "W": 0.09,
-     "NW": 0.77
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 22x26"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "704": {
@@ -22632,25 +22109,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgstick2l slot 7",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.04,
-     "W": 0.09,
-     "NW": 0.78
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 25x28"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "705": {
@@ -22668,25 +22145,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: SPAgstick2l slot 7",
-    "model": {
-     "N": 0.05,
-     "NE": 0.02,
-     "E": 0.02,
-     "SE": 0.05,
-     "S": 0.05,
-     "SW": 0.03,
-     "W": 0.03,
-     "NW": 0.75
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 27x27"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "706": {
@@ -22704,35 +22181,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.16,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:SPAgslamtop, NE:SPAgslamtop, E:SPAgslamtop, SE:SPAgslamtop, S:SPAgslamtop, SW:SPAgslamtop, W:SPAgslamtop, NW:SPAgslamtop",
-    "model": {
-     "N": 0.2,
-     "NE": 0.13,
-     "E": 0.08,
-     "SE": 0.12,
-     "S": 0.09,
-     "SW": 0.13,
-     "W": 0.11,
-     "NW": 0.16
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "ambiguous",
+     "conf": 0.16
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 19x47 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "707": {
@@ -22750,35 +22217,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.3,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:SPAgslamtop, NE:SPAgslamtop, E:SPAgslamtop, SE:SPAgslamtop, S:SPAgslamtop, SW:SPAgslamtop, W:SPAgslamtop, NW:SPAgslamtop",
-    "model": {
-     "N": 0.38,
-     "NE": 0.09,
-     "E": 0.07,
-     "SE": 0.1,
-     "S": 0.08,
-     "SW": 0.08,
-     "W": 0.05,
-     "NW": 0.15
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "ambiguous",
+     "conf": 0.3
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x44 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "708": {
@@ -22796,35 +22253,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.2,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:SPAgslamtop, NE:SPAgslamtop, E:SPAgslamtop, SE:SPAgslamtop, S:SPAgslamtop, SW:SPAgslamtop, W:SPAgslamtop, NW:SPAgslamtop",
-    "model": {
-     "N": 0.25,
-     "NE": 0.04,
-     "E": 0.04,
-     "SE": 0.1,
-     "S": 0.09,
-     "SW": 0.13,
-     "W": 0.14,
-     "NW": 0.19
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "ambiguous",
+     "conf": 0.2
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x39 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "709": {
@@ -22842,35 +22289,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.29,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:SPAgslamtop, NE:SPAgslamtop, E:SPAgslamtop, SE:SPAgslamtop, S:SPAgslamtop, SW:SPAgslamtop, W:SPAgslamtop, NW:SPAgslamtop",
-    "model": {
-     "N": 0.36,
-     "NE": 0.18,
-     "E": 0.1,
-     "SE": 0.09,
-     "S": 0.05,
-     "SW": 0.02,
-     "W": 0.04,
-     "NW": 0.15
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "ambiguous",
+     "conf": 0.29
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "710": {
@@ -22887,36 +22324,21 @@
     }
    },
    "direction": {
-    "value": "N",
-    "src": "ambiguous",
-    "conf": 0.14,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:SPAgslambot, NE:SPAgslambot, E:SPAgslambot, SE:SPAgslambot, S:SPAgslambot, SW:SPAgslambot, W:SPAgslambot, NW:SPAgslambot",
-    "model": {
-     "N": 0.17,
-     "NE": 0.1,
-     "E": 0.09,
-     "SE": 0.14,
-     "S": 0.13,
-     "SW": 0.15,
-     "W": 0.1,
-     "NW": 0.12
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x28 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "711": {
@@ -22933,36 +22355,21 @@
     }
    },
    "direction": {
-    "value": "N",
-    "src": "ambiguous",
-    "conf": 0.12,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:SPAgslambot, NE:SPAgslambot, E:SPAgslambot, SE:SPAgslambot, S:SPAgslambot, SW:SPAgslambot, W:SPAgslambot, NW:SPAgslambot",
-    "model": {
-     "N": 0.15,
-     "NE": 0.12,
-     "E": 0.13,
-     "SE": 0.13,
-     "S": 0.07,
-     "SW": 0.15,
-     "W": 0.1,
-     "NW": 0.15
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 25x45 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "712": {
@@ -22980,35 +22387,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "ambiguous",
-    "conf": 0.26,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:SPAgslambot, NE:SPAgslambot, E:SPAgslambot, SE:SPAgslambot, S:SPAgslambot, SW:SPAgslambot, W:SPAgslambot, NW:SPAgslambot",
-    "model": {
-     "N": 0.04,
-     "NE": 0.04,
-     "E": 0.07,
-     "SE": 0.16,
-     "S": 0.33,
-     "SW": 0.19,
-     "W": 0.08,
-     "NW": 0.1
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "ambiguous",
+     "conf": 0.26
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 26x29"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "713": {
@@ -23026,35 +22418,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "ambiguous",
-    "conf": 0.18,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:SPAgslambot, NE:SPAgslambot, E:SPAgslambot, SE:SPAgslambot, S:SPAgslambot, SW:SPAgslambot, W:SPAgslambot, NW:SPAgslambot",
-    "model": {
-     "N": 0.09,
-     "NE": 0.06,
-     "E": 0.13,
-     "SE": 0.17,
-     "S": 0.23,
-     "SW": 0.17,
-     "W": 0.1,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "ambiguous",
+     "conf": 0.18
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 23x26"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "714": {
