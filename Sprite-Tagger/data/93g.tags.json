@@ -1,0 +1,820 @@
+{
+ "format": "nhl-sprite-tags",
+ "version": 1,
+ "game": "93G",
+ "frame_base": 1,
+ "zones": "../zones/genesis94.json",
+ "frames_file": "../frames/93g.frames.json",
+ "layers": {
+  "class": {
+   "kind": "frame",
+   "values": [
+    "player",
+    "goalie",
+    "exclude"
+   ],
+   "help": "player, goalie, or exclude (not a player/goalie sprite; hidden by default)"
+  },
+  "direction": {
+   "kind": "frame",
+   "values": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "help": "the way the sprite FACES (not the way it moves), on screen: N = slot 0 = up the screen, then clockwise. Table slots from the 93 animation tables. Frames are stored unflipped."
+  },
+  "orientation": {
+   "kind": "frame",
+   "values": [
+    "upright",
+    "face_down",
+    "face_up",
+    "in_between"
+   ],
+   "help": "upright; face_down = lying on the front; face_up = lying on the back; in_between = falling / getting up / crouched"
+  },
+  "shoulder_patch": {
+   "kind": "region",
+   "subzones": [
+    "shoulder_patch_L",
+    "shoulder_patch_R"
+   ],
+   "help": "player's own left/right"
+  },
+  "gloves": {
+   "kind": "region",
+   "status": "planned"
+  }
+ },
+ "subzones": {},
+ "frames": {
+  "353": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.9,
+    "why": "SPF gloves (on the ice)"
+   }
+  },
+  "354": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category fight"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots N:SPAfight, NE:SPAfight, E:SPAfight, SE:SPAfight, S:SPAfight, SW:SPAfight, W:SPAfight, NW:SPAfight"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 27x34 (tall)"
+   }
+  },
+  "355": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category fight"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots N:SPAfight, NE:SPAfight, E:SPAfight, SE:SPAfight, S:SPAfight, SW:SPAfight, W:SPAfight, NW:SPAfight"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 30x40 (tall)"
+   }
+  },
+  "356": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category fight"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots N:SPAfight, NE:SPAfight, E:SPAfight, SE:SPAfight, S:SPAfight, SW:SPAfight, W:SPAfight, NW:SPAfight"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 16x36 (tall)"
+   }
+  },
+  "357": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E"
+    ],
+    "why": "table slots N:SPAfgrab/SPAfheld/SPAfhigh, NE:SPAfgrab/SPAfheld/SPAfhigh, E:SPAfgrab/SPAfheld/SPAfhigh"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 20x35 (tall)"
+   }
+  },
+  "358": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E"
+    ],
+    "why": "table slots N:SPAfgrab/SPAfheld, NE:SPAfgrab/SPAfheld, E:SPAfgrab/SPAfheld"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 26x32"
+   }
+  },
+  "359": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E"
+    ],
+    "why": "table slots N:SPAfhigh/SPAflow, NE:SPAfhigh/SPAflow, E:SPAfhigh/SPAflow"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 27x34 (tall)"
+   }
+  },
+  "360": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E"
+    ],
+    "why": "table slots N:SPAfhigh, NE:SPAfhigh, E:SPAfhigh"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 24x34 (tall)"
+   }
+  },
+  "361": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E"
+    ],
+    "why": "table slots N:SPAflow, NE:SPAflow, E:SPAflow"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 20x36 (tall)"
+   }
+  },
+  "362": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots SE:SPAfgrab/SPAfheld/SPAfhigh, S:SPAfgrab/SPAfheld/SPAfhigh, SW:SPAfgrab/SPAfheld/SPAfhigh, W:SPAfgrab/SPAfheld/SPAfhigh, NW:SPAfgrab/SPAfheld/SPAfhigh"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 20x34 (tall)"
+   }
+  },
+  "363": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots SE:SPAfgrab/SPAfheld, S:SPAfgrab/SPAfheld, SW:SPAfgrab/SPAfheld, W:SPAfgrab/SPAfheld, NW:SPAfgrab/SPAfheld"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 25x34 (tall)"
+   }
+  },
+  "364": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots SE:SPAfhigh/SPAflow, S:SPAfhigh/SPAflow, SW:SPAfhigh/SPAflow, W:SPAfhigh/SPAflow, NW:SPAfhigh/SPAflow"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 27x34 (tall)"
+   }
+  },
+  "365": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots SE:SPAfhigh, S:SPAfhigh, SW:SPAfhigh, W:SPAfhigh, NW:SPAfhigh"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 27x35 (tall)"
+   }
+  },
+  "366": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots SE:SPAflow, S:SPAflow, SW:SPAflow, W:SPAflow, NW:SPAflow"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 23x36 (tall)"
+   }
+  },
+  "367": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots N:SPAfhitl, NE:SPAfhitl, E:SPAfhitl, SE:SPAfhitl, S:SPAfhitl, SW:SPAfhitl, W:SPAfhitl, NW:SPAfhitl"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 20x32 (tall)"
+   }
+  },
+  "368": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots N:SPAffall/SPAfhith/SPAfinjury, NE:SPAffall/SPAfhith/SPAfinjury, E:SPAffall/SPAfhith/SPAfinjury, SE:SPAffall/SPAfhith/SPAfinjury, S:SPAffall/SPAfhith/SPAfinjury, SW:SPAffall/SPAfhith/SPAfinjury, W:SPAffall/SPAfhith/SPAfinjury, N"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "table-name",
+    "conf": 0.7,
+    "why": "SPAffall"
+   }
+  },
+  "369": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots N:SPAffall/SPAfinjury, NE:SPAffall/SPAfinjury, E:SPAffall/SPAfinjury, SE:SPAffall/SPAfinjury, S:SPAffall/SPAfinjury, SW:SPAffall/SPAfinjury, W:SPAffall/SPAfinjury, NW:SPAffall/SPAfinjury"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "table-name",
+    "conf": 0.7,
+    "why": "SPAffall"
+   }
+  },
+  "370": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots N:SPAffall/SPAfinjury, NE:SPAffall/SPAfinjury, E:SPAffall/SPAfinjury, SE:SPAffall/SPAfinjury, S:SPAffall/SPAfinjury, SW:SPAffall/SPAfinjury, W:SPAffall/SPAfinjury, NW:SPAffall/SPAfinjury"
+   },
+   "orientation": {
+    "value": "face_down",
+    "src": "table-name",
+    "conf": 0.7,
+    "why": "SPAffall"
+   }
+  },
+  "371": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category fight"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots N:SPAfinjury, NE:SPAfinjury, E:SPAfinjury, SE:SPAfinjury, S:SPAfinjury, SW:SPAfinjury, W:SPAfinjury, NW:SPAfinjury"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 37x19 (wide: lying, front/back unknown)"
+   }
+  },
+  "372": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category fight"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots N:SPAfinjury, NE:SPAfinjury, E:SPAfinjury, SE:SPAfinjury, S:SPAfinjury, SW:SPAfinjury, W:SPAfinjury, NW:SPAfinjury"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 41x20 (wide: lying, front/back unknown)"
+   }
+  },
+  "373": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category fight"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots N:SPAfinjury, NE:SPAfinjury, E:SPAfinjury, SE:SPAfinjury, S:SPAfinjury, SW:SPAfinjury, W:SPAfinjury, NW:SPAfinjury"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 45x20 (wide: lying, front/back unknown)"
+   }
+  },
+  "374": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category fight"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots N:SPAfinjury, NE:SPAfinjury, E:SPAfinjury, SE:SPAfinjury, S:SPAfinjury, SW:SPAfinjury, W:SPAfinjury, NW:SPAfinjury"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 40x19 (wide: lying, front/back unknown)"
+   }
+  },
+  "375": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category fight"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots N:SPAfinjury, NE:SPAfinjury, E:SPAfinjury, SE:SPAfinjury, S:SPAfinjury, SW:SPAfinjury, W:SPAfinjury, NW:SPAfinjury"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 40x20 (wide: lying, front/back unknown)"
+   }
+  },
+  "376": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category fight"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots N:SPAfinjury, NE:SPAfinjury, E:SPAfinjury, SE:SPAfinjury, S:SPAfinjury, SW:SPAfinjury, W:SPAfinjury, NW:SPAfinjury"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 45x20 (wide: lying, front/back unknown)"
+   }
+  },
+  "547": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAgready slot 4"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 33x29"
+   }
+  },
+  "549": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgready slot 5"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 28x34"
+   }
+  },
+  "551": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "W",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces W: SPAgready slot 6"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 31x28"
+   }
+  },
+  "552": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "W",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces W: SPAgready slot 6"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 30x31"
+   }
+  }
+ }
+}
