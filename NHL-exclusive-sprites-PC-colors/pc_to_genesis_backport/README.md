@@ -147,3 +147,13 @@ Against option A: 279 frames (167 skater, 112 goalie), 953 px (780 were 44, 173 
   rounded to 3 bits a channel). Fixed parts use Genesis stock colours, not a PC derivation: blade 33, black 34, skin 38/39,
   stick 46, shadow 47 (the same colours on every 94G team line; taken from the cartridge palette). Drawn on PC 369's
   backport and 94G 194 / 186, beside the cartridge's Boston home palette.
+
+## All-frame contact sheets (1 Dec 2026, renders only, no sprite data changed)
+
+`validation/contact_sheet_all/contact_sheet_all.py` -> `validation/contact_sheet_all/`:
+- `page_01.png` ... `page_11.png`: every backported frame in `idx/` (520 frames, labelled `PC n`, PC numbers count from 0),
+  current state (option A shading, solid 43 top waist stripe, eyes, stock stick/skin, shadow dots transparent).
+  Sprites are centred in equal columns (bottom-aligned so figures line up). Blue-grey (120,140,170) = transparent.
+- `palette.png`: the palette used. Line 2 is the Genesis unique-colour guide (`tools/zones.py`; one colour per index,
+  no greens), not the Chicago home cartridge palette used on earlier before/after shading sheets. Line 0/1 (referee/item
+  frames) uses the stock Genesis colours stored in the idx PNGs; a blank cell keeps red off green.
