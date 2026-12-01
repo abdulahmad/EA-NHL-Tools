@@ -1,0 +1,102 @@
+{
+  "note": "Abdul's Genesis palette, extracted from NHL-exclusive-sprites-PC-colors/abdul/abdul_expanded.psd (his fight-sprite PSD). Each colour is the modal RGB of that Genesis index in the PSD's GEN PAL and unfinished layers, after those layers were lined up on retail NHLPA 93 frames (same method as tools/recon.py). Colours were not invented or redrawn.",
+  "source_file": "NHL-exclusive-sprites-PC-colors/abdul/abdul_expanded.psd",
+  "extraction": "tools/recon.py GENPAL: modal RGB per Genesis index from GEN PAL + unfinished layers with silhouette alignment >= 0.9; verified that every listed RGB occurs in those PSD layers.",
+  "colours": {
+    "1": [
+      252,
+      252,
+      252
+    ],
+    "2": [
+      216,
+      252,
+      252
+    ],
+    "28": [
+      180,
+      72,
+      0
+    ],
+    "29": [
+      108,
+      0,
+      0
+    ],
+    "33": [
+      36,
+      36,
+      36
+    ],
+    "34": [
+      0,
+      0,
+      0
+    ],
+    "35": [
+      72,
+      72,
+      72
+    ],
+    "36": [
+      108,
+      108,
+      108
+    ],
+    "37": [
+      144,
+      144,
+      144
+    ],
+    "38": [
+      216,
+      144,
+      144
+    ],
+    "39": [
+      180,
+      108,
+      108
+    ],
+    "40": [
+      180,
+      180,
+      180
+    ],
+    "41": [
+      216,
+      216,
+      216
+    ],
+    "42": [
+      36,
+      36,
+      252
+    ],
+    "43": [
+      108,
+      108,
+      252
+    ],
+    "44": [
+      144,
+      144,
+      252
+    ],
+    "45": [
+      72,
+      72,
+      252
+    ],
+    "46": [
+      216,
+      144,
+      72
+    ],
+    "47": [
+      72,
+      144,
+      180
+    ]
+  }
+}

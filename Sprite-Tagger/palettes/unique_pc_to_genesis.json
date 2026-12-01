@@ -1,0 +1,99 @@
+{
+  "note": "Unique 95 PC guide palette backported onto Genesis indices, taken from NHL-exclusive-sprites-PC-colors/pc_to_genesis_backport/validation/palette_backport/unique_pc_to_genesis_palette.csv, which palette_backport.py wrote. Colours were copied from that file, not redrawn. pants medium (36) and pants light (37) share (252,0,252) in the source CSV.",
+  "source_file": "NHL-exclusive-sprites-PC-colors/pc_to_genesis_backport/validation/palette_backport/unique_pc_to_genesis_palette.csv",
+  "produced_by": "NHL-exclusive-sprites-PC-colors/pc_to_genesis_backport (palette_backport.py)",
+  "colours": {
+    "33": [
+      36,
+      36,
+      36
+    ],
+    "34": [
+      0,
+      0,
+      0
+    ],
+    "35": [
+      216,
+      0,
+      216
+    ],
+    "36": [
+      252,
+      0,
+      252
+    ],
+    "37": [
+      252,
+      0,
+      252
+    ],
+    "38": [
+      216,
+      144,
+      144
+    ],
+    "39": [
+      180,
+      108,
+      108
+    ],
+    "40": [
+      144,
+      0,
+      0
+    ],
+    "41": [
+      108,
+      0,
+      0
+    ],
+    "42": [
+      180,
+      36,
+      36
+    ],
+    "43": [
+      180,
+      180,
+      252
+    ],
+    "44": [
+      216,
+      216,
+      252
+    ],
+    "45": [
+      216,
+      72,
+      72
+    ],
+    "46": [
+      216,
+      144,
+      72
+    ],
+    "47": [
+      72,
+      144,
+      180
+    ]
+  },
+  "index_names": {
+    "33": "skate blade",
+    "34": "black",
+    "35": "pants dark",
+    "36": "pants medium",
+    "37": "pants light",
+    "38": "skin light",
+    "39": "skin dark",
+    "40": "ramp B dark",
+    "41": "ramp B light",
+    "42": "colour C",
+    "43": "jersey medium",
+    "44": "jersey light",
+    "45": "jersey dark",
+    "46": "stick",
+    "47": "ice shadow"
+  }
+}
