@@ -117,8 +117,32 @@ Class (player, goalie, exclude) can be set from the toolbar — **Set class on s
 and from the same buttons in the single-frame zoom view. Multi-select works. A change is stored as
 `{value, src: "human", conf: 1, reviewed: true}` (the previous auto value is kept under `auto`). The white reviewed
 badge is the same as for direction. `build_tags.py` and `build_exclusives.py` never overwrite a tag with
-`src` human or `reviewed` true, so a later rebuild keeps Abdul's class choices. The Show checkboxes (Players /
-Goalies / Excluded) follow the current class value, including a reviewed one.
+`src` human or `reviewed` true, so a later rebuild keeps Abdul's class choices. **Show Excluded** defaults to off for every set (a later choice can be remembered in localStorage).
+Setting a frame to Excluded does not auto-tick that checkbox; while Excluded is hidden the frame is
+dropped from the grid and from the selection.
+
+A Questionable flag on direction is stored as a separate field on the frame, `dir_questionable: true`.
+It does not change the direction value or reviewed state. Older tag files without the field are treated
+as not questionable. Rebuilds copy the field through. The gold `?  dir` badge and the Filter option
+*Direction: questionable* list them. The toggle is on the toolbar, zoom view, and animation sidebar,
+and works on a multi-selection.
+
+Undo / Redo keep a per-session history of every tag edit (class, direction, questionable, accept, clear,
+paint, bulk as one step). Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z. Dirty state is measured against the last Save,
+so undo after save is still possible.
+
+### Animation sidebar
+
+The right-hand sidebar (collapsible) shows, for the clicked frame, every SPA (animation script) and SPF
+(named frame-list group) it belongs to, the directions it appears in, and a playable preview. Playback
+uses the current Colours palette and real frame timings from the animation tables
+(`scripts/build_anims.py` exports `data/anims_*.json` from the existing parsers; no ROM or audio).
+Direction controls cover the eight table slots (N through NW). The default direction is one the clicked
+frame belongs to. The compass rose draws those directions as solid filled wedges and the others as
+hatched / hollow wedges, with text labels (high contrast; no red next to green). The animation list
+marks entries that include the frame. If a set has no exported anim data, the sidebar says so.
+Exclusive sets only contain some frames: a sequence step whose pixels are not in this set is shown as
+a placeholder.
 
 ### 93G and 94S exclusives
 
@@ -154,7 +178,6 @@ facing E).
 ## v1 limits / stubs
 
 - Painting is single-frame only; no batch copy of regions between frames yet.
-- No undo in the tool (reload the page before saving to drop changes; git keeps older versions).
 - Gloves layer is declared but not built.
 - 95 PC class (player / goalie / exclude) comes from the census and is noisy for PC-only frames. Check it with the
   class layer.
