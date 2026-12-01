@@ -135,3 +135,13 @@ Against option A: 279 frames (167 skater, 112 goalie), 953 px (780 were 44, 173 
   the top stripe outlined in yellow, Chicago and Boston home
 - `validation/g94_top_shade/sheets/` (`code/g94_sheets.py --top-stripe`), `changes.csv`, `before_idx/` (second-try state)
 - the row diagnostic from the second try, `validation/g94_top_stripe/waist_rows_diagnostic.png`, still names the rows
+
+## Palette renders (30 Nov 2026, renders only, no sprite data changed)
+
+`code/palette_backport.py` -> `validation/palette_backport/`:
+- `genesis_palette_roundtrip.png` + `genesis_roundtrip.csv`: each Genesis line-2 index (unique zone-view colours), the PC
+  indices it became in the 94G -> PC banks (X94G + XGAP against the decoded 94G frames), and where the current zone map
+  sends those back; PC 369 drawn with the round trip.
+- `boston_pc_palette_on_genesis.png` + `boston_pc_to_genesis_palette.csv`: NHL 95 PC's Boston home palette backported to a
+  Genesis palette (per index: the PC colours its backport pixels came from, the biggest colour family, pixel-weighted mean,
+  rounded to 3 bits a channel), on PC 369's backport and 94G 194 / 186, beside the cartridge's Boston home palette.
