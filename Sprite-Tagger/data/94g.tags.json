@@ -8445,25 +8445,14 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.24,
-    "candidates": [
-     "SE",
-     "S",
-     "SW",
-     "W"
-    ],
-    "why": "table slots SE:SPAinjury1/SPAinjuryfall, S:SPAfallback/SPAinjury1/SPAinjuryfall, SW:SPAinjury1/SPAinjuryfall, W:SPAinjury1/SPAinjuryfall",
-    "model": {
-     "N": 0.23,
-     "NE": 0.14,
-     "E": 0.04,
-     "SE": 0.11,
-     "S": 0.07,
-     "SW": 0.11,
-     "W": 0.07,
-     "NW": 0.23
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.24
     }
    },
    "orientation": {
@@ -8481,25 +8470,14 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.33,
-    "candidates": [
-     "SE",
-     "S",
-     "SW",
-     "W"
-    ],
-    "why": "table slots SE:SPAinjury1/SPAinjuryfall, S:SPAfallback/SPAflip/SPAinjury1, SW:SPAinjury1/SPAinjuryfall, W:SPAinjury1/SPAinjuryfall",
-    "model": {
-     "N": 0.22,
-     "NE": 0.2,
-     "E": 0.1,
-     "SE": 0.15,
-     "S": 0.08,
-     "SW": 0.06,
-     "W": 0.07,
-     "NW": 0.12
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.33
     }
    },
    "orientation": {
@@ -11302,27 +11280,14 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.19,
-    "candidates": [
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W"
-    ],
-    "why": "table slots NE:SPAwallleft/SPAwallright, E:SPAwallleft/SPAwallright, SE:SPAwallleft/SPAwallright, S:SPAwallleft/SPAwallright, SW:SPAwallleft/SPAwallright, W:SPAwallleft/SPAwallright",
-    "model": {
-     "N": 0.18,
-     "NE": 0.12,
-     "E": 0.09,
-     "SE": 0.17,
-     "S": 0.11,
-     "SW": 0.12,
-     "W": 0.09,
-     "NW": 0.11
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.19
     }
    },
    "orientation": {
@@ -11340,27 +11305,14 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.22,
-    "candidates": [
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W"
-    ],
-    "why": "table slots NE:SPAwallleft/SPAwallright, E:SPAwallleft/SPAwallright, SE:SPAwallleft/SPAwallright, S:SPAwallleft/SPAwallright, SW:SPAwallleft/SPAwallright, W:SPAwallleft/SPAwallright",
-    "model": {
-     "N": 0.15,
-     "NE": 0.12,
-     "E": 0.11,
-     "SE": 0.22,
-     "S": 0.21,
-     "SW": 0.09,
-     "W": 0.05,
-     "NW": 0.05
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.22
     }
    },
    "orientation": {
@@ -18607,25 +18559,14 @@
     "why": "SPF player group (injury)"
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.38,
-    "candidates": [
-     "SE",
-     "S",
-     "SW",
-     "W"
-    ],
-    "why": "table slots SE:SPAinjury1, S:SPAinjury1, SW:SPAinjury1, W:SPAinjury1",
-    "model": {
-     "N": 0.19,
-     "NE": 0.21,
-     "E": 0.12,
-     "SE": 0.19,
-     "S": 0.08,
-     "SW": 0.1,
-     "W": 0.03,
-     "NW": 0.09
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.38
     }
    },
    "orientation": {
@@ -18715,25 +18656,14 @@
     "why": "SPF player group (injury)"
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.38,
-    "candidates": [
-     "SE",
-     "S",
-     "SW",
-     "W"
-    ],
-    "why": "table slots SE:SPAinjury1, S:SPAinjury1, SW:SPAinjury1, W:SPAinjury1",
-    "model": {
-     "N": 0.19,
-     "NE": 0.21,
-     "E": 0.12,
-     "SE": 0.19,
-     "S": 0.08,
-     "SW": 0.1,
-     "W": 0.03,
-     "NW": 0.09
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.38
     }
    },
    "orientation": {
@@ -21006,29 +20936,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "SE",
-    "src": "model",
-    "conf": 0.19,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "not in any animation table; shape model",
-    "model": {
-     "N": 0.04,
-     "NE": 0.26,
-     "E": 0.2,
-     "SE": 0.31,
-     "S": 0.09,
-     "SW": 0.06,
-     "W": 0,
-     "NW": 0.02
+    "value": "SW",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "model",
+     "conf": 0.19
     }
    },
    "orientation": {
@@ -21455,23 +21370,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.41,
-    "candidates": [
-     "E",
-     "SE"
-    ],
-    "why": "table slots E:SPAboardfront, SE:SPAboardfront",
-    "model": {
-     "N": 0.03,
-     "NE": 0.22,
-     "E": 0.3,
-     "SE": 0.32,
-     "S": 0.08,
-     "SW": 0.04,
-     "W": 0.01,
-     "NW": 0
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.41
     }
    },
    "orientation": {
@@ -21489,23 +21395,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.52,
-    "candidates": [
-     "E",
-     "SE"
-    ],
-    "why": "table slots E:SPAboardfront, SE:SPAboardfront",
-    "model": {
-     "N": 0.02,
-     "NE": 0.16,
-     "E": 0.21,
-     "SE": 0.4,
-     "S": 0.1,
-     "SW": 0.07,
-     "W": 0.03,
-     "NW": 0.02
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.52
     }
    },
    "orientation": {
@@ -22002,23 +21899,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.46,
-    "candidates": [
-     "E",
-     "SE"
-    ],
-    "why": "table slots E:SPAboardright, SE:SPAboardright",
-    "model": {
-     "N": 0.14,
-     "NE": 0.17,
-     "E": 0.11,
-     "SE": 0.15,
-     "S": 0.21,
-     "SW": 0.09,
-     "W": 0.08,
-     "NW": 0.05
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.46
     }
    },
    "orientation": {
@@ -22070,26 +21958,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.22,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S"
-    ],
-    "why": "table slots N:SPAbenchcheckr, NE:SPAbenchcheckl/SPAbenchcheckr, E:SPAbenchcheckl/SPAbenchcheckr/SPAboardright, SE:SPAbenchcheckl/SPAbenchcheckr/SPAboardright, S:SPAbenchcheckr",
-    "model": {
-     "N": 0.16,
-     "NE": 0.08,
-     "E": 0.12,
-     "SE": 0.21,
-     "S": 0.19,
-     "SW": 0.12,
-     "W": 0.08,
-     "NW": 0.04
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.22
     }
    },
    "orientation": {
@@ -23102,23 +22978,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.51,
-    "candidates": [
-     "E",
-     "SE"
-    ],
-    "why": "table slots E:SPAboardleft, SE:SPAboardleft",
-    "model": {
-     "N": 0.16,
-     "NE": 0.08,
-     "E": 0.12,
-     "SE": 0.21,
-     "S": 0.19,
-     "SW": 0.12,
-     "W": 0.08,
-     "NW": 0.04
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.51
     }
    },
    "orientation": {
@@ -23980,26 +23847,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.28,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S"
-    ],
-    "why": "table slots N:SPAbenchcheckr, NE:SPAbenchcheckr, E:SPAbenchcheckr, SE:SPAbenchcheckr, S:SPAbenchcheckr",
-    "model": {
-     "N": 0.1,
-     "NE": 0.1,
-     "E": 0.07,
-     "SE": 0.2,
-     "S": 0.11,
-     "SW": 0.16,
-     "W": 0.09,
-     "NW": 0.17
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.28
     }
    },
    "orientation": {
@@ -24054,26 +23909,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.29,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S"
-    ],
-    "why": "table slots N:SPAbenchcheckr, NE:SPAbenchcheckr, E:SPAbenchcheckr, SE:SPAbenchcheckr, S:SPAbenchcheckr",
-    "model": {
-     "N": 0.05,
-     "NE": 0.16,
-     "E": 0.28,
-     "SE": 0.32,
-     "S": 0.07,
-     "SW": 0.06,
-     "W": 0.03,
-     "NW": 0.03
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.29
     }
    },
    "orientation": {
@@ -24568,10 +24411,16 @@
   },
   "838": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.6,
-    "why": "census category player"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.6,
+     "why": "census category player"
+    }
    },
    "direction": {
     "value": "SE",
@@ -24608,10 +24457,16 @@
   },
   "839": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.6,
-    "why": "census category player"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.6,
+     "why": "census category player"
+    }
    },
    "direction": {
     "value": "SE",
@@ -24648,10 +24503,16 @@
   },
   "840": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.6,
-    "why": "census category player"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.6,
+     "why": "census category player"
+    }
    },
    "direction": {
     "value": "SE",
@@ -24688,10 +24549,16 @@
   },
   "841": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.6,
-    "why": "census category player"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.6,
+     "why": "census category player"
+    }
    },
    "direction": {
     "value": "SE",
@@ -24728,10 +24595,16 @@
   },
   "842": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.6,
-    "why": "census category player"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.6,
+     "why": "census category player"
+    }
    },
    "direction": {
     "value": "SE",
@@ -24768,10 +24641,16 @@
   },
   "843": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.6,
-    "why": "census category player"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.6,
+     "why": "census category player"
+    }
    },
    "direction": {
     "value": "SE",
@@ -24808,10 +24687,10 @@
   },
   "844": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.6,
-    "why": "census category player"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -24852,10 +24731,10 @@
   },
   "845": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.6,
-    "why": "census category player"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
