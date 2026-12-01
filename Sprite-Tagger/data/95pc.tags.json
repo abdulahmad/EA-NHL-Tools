@@ -59,9 +59,9 @@
    ],
    "label": "shoulder patch, player's left",
    "rgb": [
-    255,
-    255,
-    0
+    160,
+    64,
+    255
    ],
    "src": "auto"
   },
@@ -72,7 +72,7 @@
    "label": "shoulder patch, player's right",
    "rgb": [
     0,
-    200,
+    255,
     255
    ],
    "src": "auto"

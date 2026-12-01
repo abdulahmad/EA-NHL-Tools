@@ -32,7 +32,7 @@ function setData(t,f,z){
   S.tags=t;S.zones=z;S.frames={};
   for(const[k,v]of Object.entries(f.frames)){const b=atob(v.b64),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);S.frames[k]={w:v.w,h:v.h,px:a}}
   S.zname={};for(const e of z.entries)S.zname[e.index]=e;
-  if(!S.palPicked)$('#palmode').value=z.game==='95PC'?'groups':'gguide';if(palAvail($('#palmode').value))$('#palmode').value='groups';setPal();
+  if(!S.palPicked)$('#palmode').value=z.game==='95PC'?'pcguide':'gguide';if(palAvail($('#palmode').value))$('#palmode').value='groups';setPal();
   S.tr=z.transparent;S.tags.subzones=S.tags.subzones||{};
   const L=$('#layer');L.innerHTML='';
   for(const[k,v]of Object.entries(S.tags.layers)){if(v.status==='planned')continue;const o=document.createElement('option');o.value=k;o.textContent=k;L.appendChild(o)}
@@ -283,7 +283,7 @@ $('#newsz').onclick=()=>{
   const zs=S.zones.entries.filter(z=>z.index!==S.tr&&z.name!=='unused');
   modal('<h2>New sub-zone</h2><p>A sub-zone refines one or more palette zones (for example <b>shoulder_patch_L</b> from zone 160, or <b>goalie_mask</b> from the jersey zones). Painting only changes pixels of the parent zone(s).</p>'+
    '<p><b>Name</b> <input type="text" id="szname" placeholder="goalie_mask" style="font-size:18px"></p><p><b>Parent zone(s)</b> (Ctrl+click for several; none = any pixel)<br><select id="szpar" multiple size="12" style="min-width:420px">'+
-   zs.map(z=>'<option value="'+z.index+'">'+z.index+'  '+z.name+'</option>').join('')+'</select></p><p><b>Overlay colour</b> <select id="szcol"><option value="255,255,0">yellow</option><option value="0,200,255">cyan</option><option value="255,255,255">white</option><option value="255,140,0">orange</option><option value="180,120,255">violet</option></select></p>'+
+   zs.map(z=>'<option value="'+z.index+'">'+z.index+'  '+z.name+'</option>').join('')+'</select></p><p><b>Overlay colour</b> <select id="szcol"><option value="160,64,255">violet</option><option value="0,255,255">cyan</option><option value="255,255,255">white</option><option value="255,140,0">orange</option></select></p>'+
    '<button id="szok" class="on">Create</button> <button onclick="$(\'#modal\').hidden=true">Cancel</button>');
   $('#szok').onclick=()=>{const n=$('#szname').value.trim().replace(/\s+/g,'_');if(!n)return;
     S.tags.subzones[n]={parent:[...$('#szpar').selectedOptions].map(o=>+o.value),label:n,rgb:$('#szcol').value.split(',').map(Number),src:'human'};

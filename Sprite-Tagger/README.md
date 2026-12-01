@@ -31,7 +31,7 @@ tag file, the frames file and the zones file. Save then asks where to write (Chr
 | accept the auto value | **Accept as correct** or Enter |
 | one frame up close | double-click, or Z. ← / → step through the current list, Esc closes |
 | sprite size | **Size** slider or Ctrl+mouse wheel; scroll to pan |
-| colours | **Colours**: *A: Body-part groups* (one colour family per part, no red or green), *Genesis guide palette*, *95 PC guide palette*, *Team jersey, 94G (C port)* or *Team jersey, 95 PC*, then pick the team and Home/Away |
+| colours | **Colours**: 95 PC frames default to *95 PC guide palette*; 94G frames default to *Genesis guide palette*. Also *Body-part groups* (one colour family per part, no red or green), *Team jersey, 94G (C port)* or *Team jersey, 95 PC* (then pick the team and Home/Away) |
 | adjacency | **Adjacency**: which zones touch which, over the whole sheet |
 
 **Direction** is the way the sprite faces (not the way it moves): N = up the screen, then clockwise. **Left/right**
@@ -50,7 +50,7 @@ zone(s) it refines (for example `goalie_mask` from the helmet and jersey zones).
 - **Erase** removes pixels from the sub-zone.
 - **Dim other zones** greys every pixel outside the parent zone so the zone stands out.
 
-A pixel belongs to one sub-zone at a time. Painted regions are saved as reviewed.
+A pixel belongs to one sub-zone at a time. Painted regions are saved as reviewed. The 95 PC shoulder-patch overlays are violet (player's left) and cyan (player's right): they stay distinct from the guide palette's yellow patch and helmet, and from the green yoke (no red next to green).
 
 ## Files
 
