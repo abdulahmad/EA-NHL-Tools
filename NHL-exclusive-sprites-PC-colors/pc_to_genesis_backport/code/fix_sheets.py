@@ -14,9 +14,15 @@ def rgb(g):
   o=np.zeros(g.shape+(3,),np.uint8); o[:]=ICE; m=g>0; o[m]=conv.GRGB[g[m]]; return o
 def big(o,z): im=Image.fromarray(o); return im.resize((im.width*z,im.height*z),Image.NEAREST)
 def ring(im,pts,z):
+  """one ring per blob of marked pixels (blobs = 8-connected after a 1 px merge)"""
   d=ImageDraw.Draw(im)
-  for y,x in pts:
-    cx,cy=x*z+z//2,y*z+z//2; r=max(7,z*2)
+  if not len(pts): return im
+  from scipy import ndimage
+  ys,xs=zip(*pts); m=np.zeros((max(ys)+2,max(xs)+2),bool); m[list(ys),list(xs)]=True
+  lab,k=ndimage.label(ndimage.binary_dilation(m,np.ones((3,3),bool)),np.ones((3,3),bool))
+  for i in range(1,k+1):
+    by,bx=np.nonzero((lab==i)&m)
+    cx,cy=(bx.min()+bx.max()+1)*z/2,(by.min()+by.max()+1)*z/2; r=max(np.ptp(bx)+1,np.ptp(by)+1)*z/2+max(5,z)
     d.ellipse([cx-r,cy-r,cx+r,cy+r],outline=YEL,width=3); d.ellipse([cx-r-2,cy-r-2,cx+r+2,cy+r+2],outline=(0,0,0),width=1)
   return im
 def cell(n,old,new,dmask,z):
