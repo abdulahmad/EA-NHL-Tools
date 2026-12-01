@@ -27,6 +27,8 @@
   <span class="grp"><label data-tip="Put a heading above each tag value"><input type="checkbox" id="groupby" checked> Group</label></span>
   <span class="grp"><b>Size</b> <input type="range" id="zoom" min="1" max="8" step="1" value="3" data-tip="Sprite size in the sheet (Ctrl + mouse wheel also works)"> <span id="zoomv">3x</span></span>
   <span class="grp right">
+    <button id="undo" data-tip="Undo the last tag edit (Ctrl+Z)" disabled>Undo</button>
+    <button id="redo" data-tip="Redo (Ctrl+Y or Ctrl+Shift+Z)" disabled>Redo</button>
     <button id="save" data-tip="Write the tag file back into data/ (needs serve.py; otherwise asks where to save)">Save</button>
     <button id="download" data-tip="Download the tag file as JSON">Download</button>
     <button id="openfiles" data-tip="Opened without serve.py? Pick the tag, frames and zones JSON files here">Open files</button>
@@ -37,7 +39,32 @@
 </header>
 <div id="tagbar"></div></div>
 <div id="status"></div>
+<div id="work">
 <main id="sheetwrap"><div id="sheet"></div><div id="band"></div></main>
+<aside id="sidebar">
+  <div id="sidehead"><b>Animations</b> <button type="button" id="sidecollapse" data-tip="Hide the animation sidebar">Hide</button></div>
+  <div id="sidebody">
+    <div id="sideempty">Click a frame to see its SPA (animation script) and SPF (frame-list) groups, the directions it belongs to, and a playable preview.</div>
+    <div id="sidenoanim" hidden></div>
+    <div id="sidecontent" hidden>
+      <div id="sideframe"></div>
+      <div id="sidespf"></div>
+      <h3>Animations <label class="sidetog"><input type="checkbox" id="sideall"> All</label></h3>
+            <div id="animlist"></div>
+      <h3>Preview</h3>
+      <div id="playwrap"><canvas id="playcv"></canvas></div>
+      <div id="playctl">
+        <button type="button" id="playbtn" data-tip="Play or pause this animation in the current direction, using table timings">Play</button>
+        <label data-tip="Playback speed. 1× uses the real frame timings from the animation tables (game ticks at 60 per second)">Speed <input type="range" id="playspeed" min="0" max="4" step="1" value="2"> <span id="playspeedv">1×</span></label>
+      </div>
+      <div id="playinfo"></div>
+      <canvas id="rose" width="128" height="128" data-tip="Solid filled wedge = this frame appears in that direction in some animation. Hollow / hatched wedge = it does not. Labels are N, NE, E, SE, S, SW, W, NW. Click a wedge or a direction button to preview that direction."></canvas>
+      <div id="dirbtns"></div>
+    </div>
+  </div>
+</aside>
+</div>
+<button type="button" id="sideopen" hidden data-tip="Show the animation sidebar">Animations</button>
 
 <div id="zoomview" hidden>
   <div id="zvtop">

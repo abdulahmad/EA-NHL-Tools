@@ -7,12 +7,12 @@ button:hover{border-color:var(--fg)}
 button.on{background:var(--sel);color:#000;border-color:var(--sel);font-weight:bold}
 select{background:#2b2b2b;color:var(--fg);border:2px solid #9a9a9a;border-radius:6px;padding:3px}
 #top{position:sticky;top:0;z-index:5}
-#bar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:2px solid var(--line)}
+#bar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:5px 8px;background:var(--panel);border-bottom:2px solid var(--line)}
 .grp{display:inline-flex;gap:6px;align-items:center}.right{margin-left:auto}
-#tagbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#151515;border-bottom:2px solid var(--line)}
+#tagbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:5px 8px;background:#151515;border-bottom:2px solid var(--line)}
 #tagbar .lbl{font-weight:bold;margin-right:4px}
-#tagbar button.val{min-width:64px;font-size:18px;font-weight:bold}
-#status{padding:4px 10px;color:var(--dim);font-size:15px}
+#tagbar button.val{min-width:52px;font-size:16px;font-weight:bold}
+#status{padding:2px 8px;color:var(--dim);font-size:14px}
 #status b{color:var(--fg)}
 #sheetwrap{position:relative;padding:6px 10px 80px;user-select:none}
 #sheet{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
@@ -48,3 +48,42 @@ table.z td,table.z th{border:1px solid #555;padding:2px 4px;text-align:left}
 #modalbox{background:var(--panel);border:2px solid #fff;border-radius:8px;margin:40px;padding:14px 18px;max-width:960px}
 #modalbox h2{margin-top:0}
 kbd{border:1px solid #aaa;border-radius:3px;padding:0 4px;background:#333}
+
+/* layout: grid + right animation sidebar */
+body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+#top,#status{flex:0 0 auto}
+#work{flex:1 1 auto;display:flex;min-height:0}
+#sheetwrap{flex:1 1 auto;overflow:auto;min-width:0}
+#sidebar{flex:0 0 280px;width:280px;background:var(--panel);border-left:2px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#sidehead{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;border-bottom:2px solid var(--line);font-size:16px}
+#sidebody{overflow:auto;padding:6px 8px 12px;flex:1}
+#sidebody h3{margin:6px 0 3px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#sideempty,#sidenoanim{color:var(--dim)}
+#sideframe{font-weight:bold;font-size:16px;margin-bottom:4px}
+#sidespf{margin:0 0 8px;font-size:15px}
+#rose{display:block;margin:0 auto;background:transparent;cursor:pointer;width:128px;height:128px}
+#dirbtns{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin:4px 0 0}
+#dirbtns button{min-width:36px;padding:1px 5px;font-weight:bold}
+#dirbtns button.on{background:var(--sel);color:#000;border-color:var(--sel)}
+#dirbtns button:disabled{opacity:.4;cursor:default}
+#playwrap{display:flex;justify-content:center;align-items:center;min-height:36px;background:#1a1a1a;border:2px solid var(--line);border-radius:6px;padding:2px}
+#playcv{image-rendering:pixelated;image-rendering:crisp-edges;background:#3a3a3a;display:block}
+#playctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0}
+#playctl label{display:inline-flex;gap:6px;align-items:center}
+#playspeed{width:90px}
+#playinfo{color:var(--dim);font-size:12px;line-height:1.15;margin:0}
+.sidehint{color:var(--dim);font-size:14px;margin:4px 0 8px}
+.sidetog{display:flex;gap:6px;align-items:center;margin:4px 0}
+#animlist{display:flex;flex-direction:column;gap:3px;max-height:72px;overflow:auto}
+.animrow{display:block;width:100%;text-align:left;padding:3px 6px;border:2px solid #777;background:#2b2b2b;color:var(--fg);border-radius:6px;cursor:pointer}
+.animrow:hover{border-color:var(--fg)}
+.animrow.on{border-color:var(--sel);background:#2a2a10}
+.animrow .mark{display:inline-block;background:#ffd400;color:#000;border:2px solid #000;border-radius:4px;padding:0 5px;margin-right:6px;font-weight:bold;font-size:13px}
+.animrow .aname{font-weight:bold}
+.animrow .adirs{display:block;color:var(--dim);font-size:13px}
+body.sidecollapsed #sidebar{display:none}
+#sideopen{display:none;position:fixed;right:0;top:40%;z-index:6;border-right:none;border-radius:6px 0 0 6px;writing-mode:vertical-rl;padding:12px 6px}
+body.sidecollapsed #sideopen{display:block}
+button:disabled{opacity:.45;cursor:default}
+.badge.q{border:2px solid #000;background:#ffd400;color:#000;font-weight:bold}
+#qbtn.on{background:#ffd400;color:#000;border-color:#000;font-weight:bold}

@@ -25,8 +25,11 @@ tag file, the frames file and the zones file. Save then asks where to write (Chr
 | choose what to review | **Layer**: class, direction, orientation, shoulder_patch (95 PC) |
 | see all frames facing one way | **Filter** = a value, e.g. `↑ N`; **Group** puts a heading over each value |
 | work through guesses | **Filter** = *Ambiguous / guessed* or *Low confidence* |
-| players / goalies | **Show** check boxes. Excluded (puck, arrows, siren, glass, crowd...) are hidden unless ticked |
+| players / goalies | **Show** check boxes. Excluded (puck, arrows, siren, glass, crowd...) are hidden unless ticked. **Show Excluded** starts off for every set (your choice is remembered if you change it). Setting a frame to Excluded does not turn the checkbox on; the frame disappears from the grid while Excluded is hidden |
 | change class | **Set class on selected: Player / Goalie / Excluded** (also in the zoom view). Works with multi-select. The badge turns white (reviewed); rebuilds never overwrite a reviewed class |
+| questionable direction | **Questionable** (toolbar, zoom view, and animation sidebar; works on a multi-selection). Stores `dir_questionable: true` on the frame without changing the direction value or reviewed state. Gold **?  dir** badge. Filter *Direction: questionable* lists them |
+| undo / redo | **Undo** / **Redo** on the toolbar, or Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z). Every tag edit in this session is one step (class, direction, questionable, accept, clear, paint, bulk). Still works after Save |
+| animations | Click a frame: the **right-hand sidebar** lists every SPA and SPF group it belongs to, a direction rose (solid = this frame is in that direction, hatched = not), and a playable preview in the current Colours palette with real table timings, play/pause, speed, and direction buttons. The sidebar is collapsible |
 | select | click; Shift+click = range; Ctrl+click = add/remove; drag a box on empty space; Ctrl+A = all shown |
 | retag | value buttons, or keys 1-8 in button order |
 | accept the auto value | **Accept as correct** or Enter |
@@ -38,7 +41,7 @@ tag file, the frames file and the zones file. Save then asks where to write (Chr
 **Direction** is the way the sprite faces (not the way it moves): N = up the screen, then clockwise. **Left/right**
 is the player's own. Both describe the frame as stored (unflipped); right-handed players are drawn mirrored in game.
 
-Badges under each sprite: dashed = automatic, **blue dashed with ?** = ambiguous or low confidence, **white ✔** = reviewed.
+Badges under each sprite: dashed = automatic, **blue dashed with ?** = ambiguous or low confidence, **white ✔** = reviewed, **gold ?  dir** = direction flagged questionable (value unchanged).
 Hover a sprite for its details at once (source animation tables, candidates, shape-model scores).
 
 ### Sub-zones (painting)
@@ -68,6 +71,10 @@ Sprite-Tagger/
   data/adjacency_93g.json     93G exclusives
   data/adjacency_94s.json     94S exclusives
   data/build_stats.json       counts from the last auto build
+  data/anims_94g.json        SPA sequences + SPF groups + timings (from the disassembly tables)
+  data/anims_95pc.json
+  data/anims_93g.json
+  data/anims_94s.json
   frames/*.frames.json        pixel values of every frame (read-only input for the tool)
   zones/genesis94.json        what every Genesis sprite palette value means
   zones/pc95.json             what every 95 PC sprite palette index means
@@ -124,7 +131,8 @@ Run from `Sprite-Tagger/`. Every script keeps tags that a person set or accepted
 | script | what it does |
 |---|---|
 | `scripts/make_zones.py` | writes `zones/*.json` from `NHL-exclusive-sprites-PC-colors` (tools/zones.py, status/abdul_palette_indices.csv, Abdul's ACT) |
-| `scripts/build_exclusives.py` | 93G / 94S exclusive frames and tags (keeps reviewed class/direction) |
+| `scripts/build_exclusives.py` | 93G / 94S exclusive frames and tags (keeps reviewed class/direction and `dir_questionable`) |
+| `scripts/build_anims.py` | SPA/SPF animation tables with timings for the sidebar (does not touch tag files) |
 | `scripts/build_tags.py` | auto class, direction and orientation from the animation tables and the sprite shapes; writes `frames/` too. Inputs: env vars `NHL_ALL_PKL`, `NHL_CENSUS_CSV`, `NHL94G_FRAMES_ASM`, `NHL95PC_SPA_ASM` (see the file) |
 | `scripts/anim_tables.py` | reads the 94G `frames94.asm` and 95 PC `SPAtab` animation tables |
 | `scripts/team_palettes.py` | writes `palettes/` (env `NHL94G_ROM`, default the disassembly's build; `NHL95_DIR` for the 95 PC game files) |

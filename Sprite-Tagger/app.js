@@ -1,15 +1,16 @@
 /* NHL Sprite Tagger v1. Plain JS, no build step. See README.md and docs/DESIGN.md. */
 'use strict';
-const GAMES={'94G':{tags:'data/94g.tags.json',frames:'frames/94g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_94g.json'},
-             '95PC':{tags:'data/95pc.tags.json',frames:'frames/95pc.frames.json',zones:'zones/pc95.json',adj:'data/adjacency_95pc.json'},
-             '93G':{tags:'data/93g.tags.json',frames:'frames/93g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_93g.json'},
-             '94S':{tags:'data/94s.tags.json',frames:'frames/94s.frames.json',zones:'zones/snes94.json',adj:'data/adjacency_94s.json'}};
+const GAMES={'94G':{tags:'data/94g.tags.json',frames:'frames/94g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_94g.json',anims:'data/anims_94g.json'},
+             '95PC':{tags:'data/95pc.tags.json',frames:'frames/95pc.frames.json',zones:'zones/pc95.json',adj:'data/adjacency_95pc.json',anims:'data/anims_95pc.json'},
+             '93G':{tags:'data/93g.tags.json',frames:'frames/93g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_93g.json',anims:'data/anims_93g.json'},
+             '94S':{tags:'data/94s.tags.json',frames:'frames/94s.frames.json',zones:'zones/snes94.json',adj:'data/adjacency_94s.json',anims:'data/anims_94s.json'}};
 const ARROW={N:'\u2191',NE:'\u2197',E:'\u2192',SE:'\u2198',S:'\u2193',SW:'\u2199',W:'\u2190',NW:'\u2196'};
 const OLAB={upright:'UPRIGHT',face_down:'FACE DOWN',face_up:'FACE UP',in_between:'IN BETWEEN'};
 const CLAB={player:'Player',goalie:'Goalie',exclude:'Excluded'};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let S={game:'94G',tags:null,frames:{},zones:null,pal:null,zname:{},adj:null,sel:new Set(),order:[],last:null,dirty:0,
-       layer:'direction',zv:null,sz:null,served:location.protocol.startsWith('http'),fileHandle:null};
+let S={game:'94G',tags:null,frames:{},zones:null,pal:null,zname:{},adj:null,anims:null,sel:new Set(),order:[],last:null,dirty:0,
+       layer:'direction',zv:null,sz:null,served:location.protocol.startsWith('http'),fileHandle:null,
+       hist:[],histI:-1,saveI:0,sideF:null,play:null};
 
 /* ---------- instant tooltips ---------- */
 const tip=$('#tip');
@@ -24,10 +25,13 @@ function showTip(txt,e){tip.textContent=txt;tip.style.display='block';
 /* ---------- loading ---------- */
 async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
 async function load(game){
-  S.game=game;S.sel.clear();S.dirty=0;
+  S.game=game;S.sel.clear();S.dirty=0;S.last=null;stopPlay();
+  loadCls();
   try{
     const g=GAMES[game];const [t,f,z]=await Promise.all([getJSON(g.tags),getJSON(g.frames),getJSON(g.zones)]);
     S.adj=await getJSON(g.adj).catch(()=>null);
+    S.anims=await getJSON(g.anims).catch(()=>null);
+    indexAnims();
     setData(t,f,z);
   }catch(err){status('<b>Could not load the files ('+err.message+').</b> Start <b>serve.py</b> (or serve.cmd on Windows) and open http://127.0.0.1:8765/ , or use <b>Open files</b>.');}
 }
@@ -40,7 +44,7 @@ function setData(t,f,z){
   const L=$('#layer');L.innerHTML='';
   for(const[k,v]of Object.entries(S.tags.layers)){if(v.status==='planned')continue;const o=document.createElement('option');o.value=k;o.textContent=k;L.appendChild(o)}
   if(!S.tags.layers[S.layer])S.layer='direction';L.value=S.layer;
-  buildFilter();render();
+  buildFilter();resetHist();render();updateSide();
 }
 
 const GROUPC={outline:[0,0,0],skin:[255,200,160],arm:[255,140,0],yoke:[255,235,0],jersey:[70,130,255],pants:[190,60,255],socks:[0,215,255],
@@ -102,7 +106,7 @@ function isRev(t){return t&&(t.src==='human'||t.reviewed)}
 function label(layer,v){if(v==null)return '?';if(layer==='direction')return (ARROW[v]||'')+' '+v;if(layer==='orientation')return OLAB[v]||v;if(layer==='class')return CLAB[v]||String(v);return String(v).toUpperCase()}
 function buildFilter(){
   const F=$('#vfilter');const L=S.tags.layers[S.layer];F.innerHTML='';
-  const opts=[['all','All'],['untagged','Untagged (no value)'],['auto','Not reviewed yet'],['amb','Ambiguous / guessed'],['low','Low confidence (< 0.5)'],['rev','Reviewed']];
+  const opts=[['all','All'],['untagged','Untagged (no value)'],['auto','Not reviewed yet'],['amb','Ambiguous / guessed'],['low','Low confidence (< 0.5)'],['rev','Reviewed'],['dirq','Direction: questionable']];
   if(L.values)for(const v of L.values)opts.push(['v:'+v,'= '+label(S.layer,v)]);
   for(const[v,t]of opts){const o=document.createElement('option');o.value=v;o.textContent=t;F.appendChild(o)}
   // tag buttons
@@ -112,6 +116,9 @@ function buildFilter(){
     const b=document.createElement('button');b.className='val';b.textContent=lab;
     b.dataset.tip='Set class = '+lab+' on the selected frames (reviewed; rebuilds will keep this)';
     b.onclick=()=>setClass(v);B.appendChild(b)});
+  const qb=document.createElement('button');qb.id='qbtn';qb.textContent='Questionable';
+  qb.dataset.tip='Toggle a questionable flag on the direction of the selected frames. Does not change the direction value or the reviewed state.';
+  qb.onclick=toggleQ;B.appendChild(qb);
   if(S.layer!=='class'){const sp=document.createElement('span');sp.className='lbl';sp.style.marginLeft='12px';sp.textContent='Set '+S.layer+' on selected:';B.appendChild(sp)}
   const vals=L.kind==='region'||S.layer==='class'?[]:L.values;
   vals.forEach((v,i)=>{const b=document.createElement('button');b.className='val';b.textContent=label(S.layer,v);b.dataset.tip='Set '+S.layer+' = '+v+' on the selected frames (key '+(i+1)+')';b.onclick=()=>setVal(v);B.appendChild(b)});
@@ -127,7 +134,7 @@ function shown(f){
   const e=T(f);if(!$$('.cls').some(c=>c.checked&&c.value===e.class.value))return false;
   if(S.tags.layers[S.layer].kind!=='region'&&S.layer!=='class'&&!e[S.layer]&&e.class.value==='exclude')return false;
   const t=layerVal(f),fv=$('#vfilter').value;
-  if(fv==='all')return true;if(fv==='untagged')return t.value==null;if(fv==='auto')return !isRev(t);
+  if(fv==='all')return true;if(fv==='dirq')return !!T(f).dir_questionable;if(fv==='untagged')return t.value==null;if(fv==='auto')return !isRev(t);
   if(fv==='amb')return !isRev(t)&&['ambiguous','model','shape'].includes(t.src)&&(t.candidates||t.src!=='shape'||t.value==null);
   if(fv==='low')return !isRev(t)&&(t.conf??0)<0.5;if(fv==='rev')return isRev(t);
   if(fv.startsWith('v:'))return t.value===fv.slice(2);return true;
@@ -165,6 +172,7 @@ function render(){
     const n=document.createElement('div');n.className='fn';n.textContent='#'+f;c.appendChild(n);
     const b=document.createElement('div');b.className='badge '+(isRev(t)?'rev':t.value==null?'none':(['ambiguous','model'].includes(t.src)||t.conf<0.5)?'amb':'auto');
     b.textContent=label(S.layer,t.value)+(isRev(t)?' \u2714':(t.value!=null&&t.conf<0.5)?' ?':'');c.appendChild(b);
+    if(T(f).dir_questionable){const q=document.createElement('div');q.className='badge q';q.textContent='?  dir';q.dataset.tip='Direction flagged as questionable (value and reviewed state are unchanged)';c.appendChild(q)}
     sheet.appendChild(c);
   }
   status();
@@ -175,39 +183,38 @@ function status(msg){
   $('#status').innerHTML='<b>'+S.game+'</b> \u2022 showing <b>'+S.order.length+'</b> of '+all+' frames \u2022 selected <b>'+S.sel.size+'</b> \u2022 '+S.layer+' reviewed '+rv+'/'+all+
    ' \u2022 badge: dashed = auto, <span style="color:#3fa9ff">blue dashed = ambiguous / low confidence</span>, white = reviewed \u2714 \u2022 '+(S.dirty?'<b style="color:#ffd400">'+S.dirty+' unsaved change(s)</b>':'saved');
 }
-function paintSel(){$$('.cell').forEach(c=>c.classList.toggle('sel',S.sel.has(+c.dataset.f)));status()}
+function paintSel(){$$('.cell').forEach(c=>c.classList.toggle('sel',S.sel.has(+c.dataset.f)));status();syncQBtn();updateSide()}
 
 /* ---------- editing ---------- */
 function setVal(v){
   if(!S.sel.size)return status('<b>Select frames first</b> (click, Shift+click, Ctrl+click or drag a box).');
   for(const f of S.sel){const e=T(f);const old=e[S.layer];
     e[S.layer]={value:v,src:'human',conf:1,reviewed:true};if(old&&old.src!=='human')e[S.layer].auto={value:old.value,src:old.src,conf:old.conf};}
-  S.dirty+=S.sel.size;render();
+  afterEdit();pruneHiddenSel();render();updateSide();if(!$('#zoomview').hidden)drawZoom();
 }
 function setClass(v){
   if(!S.sel.size)return status('<b>Select frames first</b> (click, Shift+click, Ctrl+click or drag a box).');
   for(const f of S.sel){const e=T(f);const old=e.class;
     e.class={value:v,src:'human',conf:1,reviewed:true};if(old&&old.src!=='human')e.class.auto={value:old.value,src:old.src,conf:old.conf,why:old.why};}
-  const box=$$('.cls').find(c=>c.value===v);if(box&&!box.checked)box.checked=true;
-  S.dirty+=S.sel.size;render();if(!$('#zoomview').hidden)drawZoom();
+  afterEdit();pruneHiddenSel();render();updateSide();if(!$('#zoomview').hidden)drawZoom();
 }
 function accept(){
   for(const f of S.sel){const e=T(f);const L=S.tags.layers[S.layer];
     if(L.kind==='region'){for(const s of L.subzones||[])if(e.regions&&e.regions[s])e.regions[s].reviewed=true}
     else if(e[S.layer])e[S.layer].reviewed=true}
-  S.dirty+=S.sel.size;render();
+  afterEdit();render();updateSide();if(!$('#zoomview').hidden)drawZoom();
 }
 function swapLR(){
   for(const f of S.sel){const r=T(f).regions;if(!r)continue;const ks=Object.keys(r);
     const n={};for(const k of ks){const k2=k.endsWith('_L')?k.slice(0,-2)+'_R':k.endsWith('_R')?k.slice(0,-2)+'_L':k;n[k2]={...r[k],src:'human',reviewed:true,conf:1}}
     T(f).regions=n}
-  S.dirty+=S.sel.size;render();
+  afterEdit();render();updateSide();
 }
 async function save(){
   const txt=JSON.stringify(S.tags,null,1)+'\n';const name=GAMES[S.game].tags.split('/').pop();
-  if(S.served){try{const r=await fetch('save/data/'+name,{method:'PUT',body:txt});if(!r.ok)throw new Error(r.status);S.dirty=0;status();status('<b>Saved data/'+name+'.</b> Commit it with git when you are happy.');return}catch(e){}}
+  if(S.served){try{const r=await fetch('save/data/'+name,{method:'PUT',body:txt});if(!r.ok)throw new Error(r.status);S.saveI=S.histI;S.dirty=0;updHistBtns();status();status('<b>Saved data/'+name+'.</b> Commit it with git when you are happy.');return}catch(e){}}
   if(window.showSaveFilePicker){try{const h=S.fileHandle||await showSaveFilePicker({suggestedName:name,types:[{description:'JSON',accept:{'application/json':['.json']}}]});
-    const w=await h.createWritable();await w.write(txt);await w.close();S.fileHandle=h;S.dirty=0;status('<b>Saved '+h.name+'.</b>');return}catch(e){if(e.name==='AbortError')return}}
+    const w=await h.createWritable();await w.write(txt);await w.close();S.fileHandle=h;S.saveI=S.histI;S.dirty=0;updHistBtns();status('<b>Saved '+h.name+'.</b>');return}catch(e){if(e.name==='AbortError')return}}
   download();
 }
 function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S.tags,null,1)+'\n'],{type:'application/json'}));a.download=GAMES[S.game].tags.split('/').pop();a.click()}
@@ -245,6 +252,8 @@ wrap.addEventListener('dblclick',e=>{const c=e.target.closest('.cell');if(c)open
 wrap.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const z=$('#zoom');z.value=Math.max(1,Math.min(8,+z.value+(e.deltaY<0?1:-1)));render()},{passive:false});
 addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT'&&e.target.type==='text')return;
+  if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z'||e.key==='y'||e.key==='Y')){
+    e.preventDefault();if(e.key==='y'||e.key==='Y'||e.shiftKey)redo();else undo();return}
   if(!$('#zoomview').hidden){if(e.key==='Escape')closeZoom();if(e.key==='ArrowLeft')stepZoom(-1);if(e.key==='ArrowRight')stepZoom(1);return}
   if(!$('#modal').hidden){if(e.key==='Escape')$('#modal').hidden=true;return}
   const L=S.tags&&S.tags.layers[S.layer];if(!L)return;
@@ -270,9 +279,10 @@ function drawZoom(){
   h+='</table><div id="zvclass" style="margin-top:8px"><b>Set class:</b> ';
   [['player','Player'],['goalie','Goalie'],['exclude','Excluded']].forEach(([v,lab])=>{
     h+='<button class="val'+(e.class.value===v?' on':'')+'" data-cls="'+v+'">'+lab+'</button> '});
-  h+='</div>';
+  h+=' <button id="zvq" class="'+(e.dir_questionable?'on':'')+'" data-tip="Toggle a questionable flag on this frame\'s direction (does not change the value or reviewed state)">Questionable</button></div>';
   $('#zvtags').innerHTML=h;
-  $$('#zvtags button[data-cls]').forEach(b=>b.onclick=()=>{S.sel=new Set([S.zv]);setClass(b.dataset.cls)});
+  $$('#zvtags button[data-cls]').forEach(b=>b.onclick=()=>{S.sel=new Set([S.zv]);S.last=S.zv;setClass(b.dataset.cls)});
+  const zvq=$('#zvq');if(zvq)zvq.onclick=()=>{S.sel=new Set([S.zv]);S.last=S.zv;toggleQ()};
   // sub-zone list
   const L=$('#szlist');L.innerHTML='';
   for(const[k,v]of Object.entries(S.tags.subzones)){const r=(e.regions||{})[k];const n=r?r.runs.reduce((a,b)=>a+b[1],0):0;
@@ -281,7 +291,7 @@ function drawZoom(){
     d.dataset.tip=(v.label||k)+'\nparent zone(s): '+(v.parent||[]).map(i=>i+' '+((S.zname[i]||{}).name||'')).join(', ');
     d.onclick=()=>{S.sz=k;drawZoom()};L.appendChild(d)}
   if(!Object.keys(S.tags.subzones).length)L.innerHTML='<i>No sub-zones yet. Press + New.</i>';
-    const acc=document.createElement('button');acc.textContent='\u2714 Accept regions on this frame';acc.onclick=()=>{for(const r of Object.values(e.regions||{}))r.reviewed=true;S.dirty++;drawZoom()};L.appendChild(acc);
+    const acc=document.createElement('button');acc.textContent='\u2714 Accept regions on this frame';acc.onclick=()=>{for(const r of Object.values(e.regions||{}))r.reviewed=true;afterEdit();drawZoom()};L.appendChild(acc);
   // zones present
   const cnt={};for(const v of fr.px)if(v!==S.tr)cnt[v]=(cnt[v]||0)+1;
   $('#zvzones').innerHTML='<table class="z"><tr><th></th><th>idx</th><th>zone</th><th>px</th></tr>'+Object.keys(cnt).map(Number).sort((a,b)=>a-b).map(i=>'<tr><td><span class="sw" style="background:rgb('+S.pal[i]+')"></span></td><td>'+i+'</td><td>'+((S.zname[i]||{}).name||'?')+'</td><td>'+cnt[i]+'</td></tr>').join('')+'</table>';
@@ -295,10 +305,11 @@ $('#zvcanvas').addEventListener('mousemove',e=>{const p=zvPix(e);if(!p)return;
   const txt='x '+p.x+', y '+p.y+'\nvalue '+p.v+': '+(z.name||'?')+(z.group?' ('+z.group+')':'')+(regs.length?'\nsub-zone: '+regs.join(', '):'');
   $('#zvpixel').textContent=txt;showTip(txt,e);if(painting)paint(p)});
 $('#zvcanvas').addEventListener('mousedown',e=>{const p=zvPix(e);if(!p)return;painting=true;paint(p,true)});
-addEventListener('mouseup',()=>{if(painting){painting=false;drawZoom()}});
+addEventListener('mouseup',()=>{if(painting){painting=false;if(S._paintEdit){afterEdit();S._paintEdit=0}drawZoom()}});
 $('#zvcanvas').addEventListener('mouseleave',()=>tip.style.display='none');
 function paint(p,first){
   if(!S.sz){status('Pick a sub-zone first');$('#zvpixel').textContent='Pick or create a sub-zone first (right panel).';return}
+  if(first)S._paintEdit=1;
   const e=T(S.zv),fr=S.frames[S.zv],sz=S.tags.subzones[S.sz];const tool=document.querySelector('input[name=tool]:checked').value;
   e.regions=e.regions||{};const r=e.regions[S.sz]||{runs:[]};const m=decodeRuns(r.runs,fr.px.length);
   const ok=v=>v!==S.tr&&(!sz.parent||!sz.parent.length||sz.parent.includes(v));
@@ -308,7 +319,7 @@ function paint(p,first){
       if(x>0)st.push(i-1);if(x<fr.w-1)st.push(i+1);if(y>0)st.push(i-fr.w);if(y<fr.h-1)st.push(i+fr.w)}}
   else{const n=+$('#bsize').value;for(let dy=0;dy<n;dy++)for(let dx=0;dx<n;dx++){const x=p.x+dx,y=p.y+dy;if(x<fr.w&&y<fr.h)set(y*fr.w+x,tool!=='erase')}}
   r.runs=encodeRuns(m);r.src='human';r.reviewed=true;r.conf=1;e.regions[S.sz]=r;if(!r.runs.length)delete e.regions[S.sz];
-  S.dirty++;drawFrame($('#zvcanvas'),S.zv,+$('#zvscale').value,{regions:e.regions,dim:($('#dimother').checked&&sz.parent&&sz.parent.length)?new Set(sz.parent):null});
+  drawFrame($('#zvcanvas'),S.zv,+$('#zvscale').value,{regions:e.regions,dim:($('#dimother').checked&&sz.parent&&sz.parent.length)?new Set(sz.parent):null});
 }
 $('#newsz').onclick=()=>{
   const zs=S.zones.entries.filter(z=>z.index!==S.tr&&z.name!=='unused');
@@ -320,7 +331,7 @@ $('#newsz').onclick=()=>{
     S.tags.subzones[n]={parent:[...$('#szpar').selectedOptions].map(o=>+o.value),label:n,rgb:$('#szcol').value.split(',').map(Number),src:'human'};
     const R=S.tags.layers.regions||(S.tags.layers.regions={kind:'region',subzones:[],help:'user-defined sub-zones'});
     if(!Object.values(S.tags.layers).some(l=>l.kind==='region'&&(l.subzones||[]).includes(n)))R.subzones.push(n);
-    S.sz=n;S.dirty++;$('#modal').hidden=true;drawZoom()};
+    S.sz=n;afterEdit();$('#modal').hidden=true;drawZoom()};
 };
 function modal(h){tip.style.display='none';$('#modalbox').innerHTML=h;$('#modal').hidden=false}
 $('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')$('#modal').hidden=true});
@@ -342,26 +353,322 @@ $('#adjbtn').onclick=()=>{
 };
 $('#helpbtn').onclick=()=>modal('<h2>How to tag</h2><ul>'+
  '<li><b>Pick a layer</b> (direction, orientation, class, shoulder_patch...). Each frame shows its value under it. Dashed = auto guess, <span style="color:#3fa9ff">blue dashed</span> = ambiguous or low confidence, white \u2714 = reviewed.</li>'+
- '<li><b>Set class</b> on the selected frames with the Player / Goalie / Excluded buttons on the toolbar (or in the zoom view). Multi-select works. The change is marked reviewed (white badge) and saved in the tag file; <code>build_tags.py</code> / <code>build_exclusives.py</code> will not overwrite a reviewed class. The Show checkboxes follow the reviewed class.</li>'+
- '<li><b>Filter</b> to one value (e.g. \u2191 N) to check all frames facing up at a glance, or to <i>Ambiguous</i> to work through the guesses.</li>'+
- '<li><b>Select</b>: click, <kbd>Shift</kbd>+click for a range, <kbd>Ctrl</kbd>+click to add/remove, or drag a box on empty space. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all shown, <kbd>Esc</kbd> clears.</li>'+
+ '<li><b>Set class</b> on the selected frames with the Player / Goalie / Excluded buttons on the toolbar (or in the zoom view). Multi-select works. The change is marked reviewed (white badge) and saved in the tag file; <code>build_tags.py</code> / <code>build_exclusives.py</code> will not overwrite a reviewed class. <b>Show Excluded</b> is off by default for every set (your choice is remembered if you tick it). Setting a frame to Excluded does <i>not</i> turn that checkbox on; while Excluded is hidden the frame simply disappears from the grid.</li>'+
+ '<li><b>Questionable</b> flags a frame\'s direction as something to revisit. It is stored separately (<code>dir_questionable</code>) and does not change the direction value or reviewed state. The gold <b>?  dir</b> badge marks it. Filter <i>Direction: questionable</i> lists them. The button is on the toolbar, the zoom view, and the animation sidebar, and works on a multi-selection.</li>'+
+ '<li><b>Undo / Redo</b> (toolbar, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>) steps through every tag edit in this session (class, direction, questionable, accept, clear, paint, and bulk changes as one step). Undo still works after Save; unsaved is measured against the last save.</li>'+
+ '<li><b>Filter</b> to one value (e.g. \u2191 N) to check all frames facing up at a glance, or to <i>Ambiguous</i> to work through the guesses, or <i>Direction: questionable</i>.</li>'+
+ '<li><b>Select</b>: click, <kbd>Shift</kbd>+click for a range, <kbd>Ctrl</kbd>+click to add/remove, or drag a box on empty space. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all shown, <kbd>Esc</kbd> clears. Click a frame to fill the <b>right-hand Animations sidebar</b> (collapsible): SPF groups, SPA animations, a direction rose (solid = this frame belongs to that direction, hatched = it does not), and a playable preview that uses the current Colours palette and the table timings. Default direction is one this frame belongs to.</li>'+
  '<li><b>Retag</b>: the value buttons or keys <kbd>1</kbd>-<kbd>8</kbd>. <kbd>Enter</kbd> accepts the current values as correct.</li>'+
- '<li><b>Zoom a frame</b>: double-click or <kbd>Z</kbd>. Hover pixels to see their palette zone. Make sub-zones with <b>+ New</b>; paint with Brush/Fill/Erase. <kbd>\u2190</kbd>/<kbd>\u2192</kbd> step frames.</li>'+
+ '<li><b>Zoom a frame</b>: double-click or <kbd>Z</kbd> (not Ctrl+Z, which is Undo). Hover pixels to see their palette zone. Make sub-zones with <b>+ New</b>; paint with Brush/Fill/Erase. <kbd>\u2190</kbd>/<kbd>\u2192</kbd> step frames.</li>'+
  '<li><b>Size</b>: slider or <kbd>Ctrl</kbd>+wheel. Scroll to pan.</li>'+
  '<li><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) writes data/*.tags.json through serve.py. Then commit with git.</li></ul>');
 
 /* ---------- wiring ---------- */
 $('#game').onchange=e=>{if(S.dirty&&!confirm('Unsaved changes. Switch game anyway?')){e.target.value=S.game;return}load(e.target.value)};
 $('#layer').onchange=e=>{S.layer=e.target.value;buildFilter();render()};
-const repal=()=>{S.palPicked=1;const o=$('#palmode').selectedOptions[0];$('#palmode').dataset.tip=o?o.dataset.tip:'';setPal();render();if(!$('#zoomview').hidden)drawZoom()};$('#palmode').onchange=repal;$('#team').onchange=repal;$('#side').onchange=repal;$('#vfilter').onchange=render;$('#groupby').onchange=render;$('#zoom').oninput=render;$$('.cls').forEach(c=>c.onchange=render);
-$('#save').onclick=save;$('#download').onclick=download;
+const repal=()=>{S.palPicked=1;const o=$('#palmode').selectedOptions[0];$('#palmode').dataset.tip=o?o.dataset.tip:'';setPal();render();if(!$('#zoomview').hidden)drawZoom();drawPlay()};$('#palmode').onchange=repal;$('#team').onchange=repal;$('#side').onchange=repal;$('#vfilter').onchange=render;$('#groupby').onchange=render;$('#zoom').oninput=render;$$('.cls').forEach(c=>c.onchange=()=>{saveCls();pruneHiddenSel();render();updateSide()});
+$('#undo').onclick=undo;$('#redo').onclick=redo;$('#save').onclick=save;$('#download').onclick=download;
 $('#openfiles').onclick=()=>$('#filepick').click();
 $('#filepick').onchange=async e=>{let t,f,z,a;for(const file of e.target.files){const j=JSON.parse(await file.text());
   if(j.format==='nhl-sprite-tags')t=j;else if(j.frames&&j.frame_base!==undefined)f=j;else if(j.entries)z=j;else if(j.classes)a=j}
   if(!(t&&f&&z))return status('<b>Pick three files:</b> data/xx.tags.json, frames/xx.frames.json and zones/xx.json (adjacency optional).');
-  S.adj=a||null;S.game=t.game;$('#game').value=t.game;setData(t,f,z)};
+  S.adj=a||null;S.game=t.game;$('#game').value=t.game;
+  const g=GAMES[t.game];S.anims=null;if(g&&g.anims)S.anims=await getJSON(g.anims).catch(()=>null);indexAnims();
+  setData(t,f,z)};
 $('#zvclose').onclick=closeZoom;$('#zvprev').onclick=()=>stepZoom(-1);$('#zvnext').onclick=()=>stepZoom(1);$('#zvscale').oninput=drawZoom;$('#dimother').onchange=drawZoom;
 addEventListener('beforeunload',e=>{if(S.dirty){e.preventDefault();e.returnValue=''}});
 const qp=new URLSearchParams(location.search);if(qp.get('game'))$('#game').value=qp.get('game');
 if(qp.get('layer'))S.layer=qp.get('layer');
 loadPalettes().then(()=>load($('#game').value)).then(()=>{if(qp.get('pal')){$('#palmode').value=qp.get('pal');if(qp.get('team')){setPal();$('#team').value=qp.get('team')}if(qp.get('side'))$('#side').value=qp.get('side');repal()}if(qp.get('filter')){$('#vfilter').value=qp.get('filter');render()}if(qp.get('goalies')){$$('.cls').forEach(c=>c.checked=c.value==='goalie');render()}if(qp.get('zoomframe'))openZoom(+qp.get('zoomframe'))});
+
+
+/* ---------- class-visibility (Show checkboxes) ---------- */
+const CLS_DEF={player:true,goalie:false,exclude:false};
+function loadCls(){
+  let s={...CLS_DEF};
+  try{const j=JSON.parse(localStorage.getItem('sprite-tagger-show-cls')||'');if(j&&typeof j==='object')s={...CLS_DEF,...j}}catch(err){}
+  $$('.cls').forEach(c=>c.checked=!!s[c.value]);
+}
+function saveCls(){
+  const s={};$$('.cls').forEach(c=>s[c.value]=c.checked);
+  try{localStorage.setItem('sprite-tagger-show-cls',JSON.stringify(s))}catch(err){}
+}
+function pruneHiddenSel(){
+  if(!S.tags)return;
+  for(const f of [...S.sel])if(!shown(f))S.sel.delete(f);
+  if(S.last!=null&&!S.sel.has(S.last))S.last=[...S.sel].at(-1)??null;
+}
+
+/* ---------- undo / redo (per session; measured against last save) ---------- */
+const HISTMAX=80;
+function snapTags(){return JSON.parse(JSON.stringify({frames:S.tags.frames,subzones:S.tags.subzones,layers:S.tags.layers}))}
+function applySnap(s){
+  S.tags.frames=JSON.parse(JSON.stringify(s.frames));
+  S.tags.subzones=JSON.parse(JSON.stringify(s.subzones||{}));
+  if(s.layers)S.tags.layers=JSON.parse(JSON.stringify(s.layers));
+}
+function resetHist(){S.hist=[snapTags()];S.histI=0;S.saveI=0;S.dirty=0;updHistBtns()}
+function afterEdit(){
+  if(!S.tags)return;
+  const cur=snapTags();
+  if(S.histI>=0&&JSON.stringify(cur)===JSON.stringify(S.hist[S.histI]))return;
+  S.hist=S.hist.slice(0,S.histI+1);
+  S.hist.push(cur);
+  if(S.hist.length>HISTMAX){const drop=S.hist.length-HISTMAX;S.hist=S.hist.slice(drop);S.histI-=drop;S.saveI-=drop}
+  S.histI=S.hist.length-1;
+  S.dirty=S.histI!==S.saveI?1:0;
+  updHistBtns();
+}
+function undo(){
+  if(S.histI<=0)return;
+  S.histI--;applySnap(S.hist[S.histI]);S.dirty=S.histI!==S.saveI?1:0;
+  pruneHiddenSel();updHistBtns();render();updateSide();if(!$('#zoomview').hidden)drawZoom();
+}
+function redo(){
+  if(S.histI>=S.hist.length-1)return;
+  S.histI++;applySnap(S.hist[S.histI]);S.dirty=S.histI!==S.saveI?1:0;
+  pruneHiddenSel();updHistBtns();render();updateSide();if(!$('#zoomview').hidden)drawZoom();
+}
+function updHistBtns(){
+  const u=$('#undo'),r=$('#redo');if(!u)return;
+  u.disabled=!(S.histI>0);r.disabled=!(S.histI>=0&&S.histI<S.hist.length-1);
+}
+
+/* ---------- direction: questionable flag (separate from value / reviewed) ---------- */
+function isQ(f){return !!(T(f)&&T(f).dir_questionable)}
+function toggleQ(){
+  if(!S.sel.size)return status('<b>Select frames first</b> (click, Shift+click, Ctrl+click or drag a box).');
+  const all=[...S.sel].every(isQ);
+  for(const f of S.sel){if(all)delete T(f).dir_questionable;else T(f).dir_questionable=true}
+  afterEdit();render();updateSide();if(!$('#zoomview').hidden)drawZoom();
+}
+function syncQBtn(){
+  const b=$('#qbtn');if(!b)return;
+  const on=S.sel.size&&[...S.sel].every(isQ);
+  b.classList.toggle('on',!!on);
+}
+
+/* ---------- animation sidebar ---------- */
+const SPEED=[0.25,0.5,1,2,4];
+function indexAnims(){
+  const A=S.anims;if(!A||!A.anims)return;
+  A.by={};
+  for(const an of A.anims){
+    for(const[d,seq]of Object.entries(an.dirs||{})){
+      for(const f of seq.f||[]){
+        (A.by[f]=A.by[f]||{})[an.name]=(A.by[f][an.name]||[]);
+        if(!A.by[f][an.name].includes(+d))A.by[f][an.name].push(+d);
+      }
+    }
+  }
+}
+function spfOf(f){return ((S.anims&&S.anims.spf)||[]).filter(g=>f>=g.start&&(g.end==null||f<=g.end))}
+function frameSpa(f){return (S.anims&&S.anims.by&&S.anims.by[f])||{}}
+function frameDirsOf(f){
+  const o=frameSpa(f),s=new Set();
+  for(const ds of Object.values(o))ds.forEach(d=>s.add(d));
+  return [...s].sort((a,b)=>a-b);
+}
+function stopPlay(){if(S.play)S.play.playing=false;const b=$('#playbtn');if(b)b.textContent='Play'}
+function animByName(n){return ((S.anims&&S.anims.anims)||[]).find(a=>a.name===n)}
+function curSeq(){const a=animByName(S.play&&S.play.anim);return a&&a.dirs&&a.dirs[S.play.dir]}
+function defaultDir(f,animName){
+  const belong=frameDirsOf(f);
+  if(animName){const ds=(frameSpa(f)[animName]||[]).slice().sort((a,b)=>a-b);if(ds.length)return ds[0];
+    const a=animByName(animName);
+    if(a){for(const d of belong){if((a.dirs[d]||a.dirs[String(d)]||{}).f?.length)return d}
+      for(let d=0;d<8;d++){if((a.dirs[d]||a.dirs[String(d)]||{}).f?.length)return d}}}
+  return belong[0]??0;
+}
+
+function updateSide(){
+  const empty=$('#sideempty'),box=$('#sidecontent'),no=$('#sidenoanim');
+  if(!empty)return;
+  syncQBtn();
+  const f=S.last!=null&&S.sel.has(S.last)?S.last:(S.sel.size?[...S.sel].at(-1):null);
+  if(f==null){stopPlay();empty.hidden=false;box.hidden=true;no.hidden=true;S.sideF=null;return}
+  if(!S.anims||!S.anims.anims){
+    empty.hidden=true;box.hidden=true;no.hidden=false;
+    no.innerHTML='<b>No animation table data is available for this set.</b> '+S.game+' has no exported SPA/SPF tables to show here.';
+    S.sideF=f;return;
+  }
+  empty.hidden=true;no.hidden=true;box.hidden=false;
+  const changed=S.sideF!==f;S.sideF=f;
+  const spa=frameSpa(f),dirs=frameDirsOf(f),groups=spfOf(f);
+  $('#sideframe').innerHTML='Frame <b>#'+f+'</b>'+(T(f)&&T(f).dir_questionable?' <span class="badge q">?  dir</span>':'')+
+    ' <button type="button" id="sideq" class="'+(isQ(f)?'on':'')+'" data-tip="Toggle a questionable flag on this frame\'s direction (does not change the value or reviewed state)">Questionable</button>';
+  const sq=$('#sideq');if(sq)sq.onclick=()=>{S.sel=new Set([f]);S.last=f;toggleQ()};
+  if(S.game==='95PC'&&!(S.anims.spf||[]).length){
+    $('#sidespf').innerHTML='<b>SPF groups:</b> 95 PC animation data has no named SPF frame-list groups.';
+  }else if(!groups.length){
+    $('#sidespf').innerHTML='<b>SPF groups:</b> this frame is not in a named SPF group.';
+  }else{
+    $('#sidespf').innerHTML='<b>SPF groups:</b> '+groups.map(g=>g.name+' ('+g.start+'\u2013'+(g.end==null?'?':g.end)+')').join(', ');
+  }
+  if(changed||!S.play||!S.play.anim){
+    const names=Object.keys(spa);
+    const keep=S.play&&names.includes(S.play.anim)?S.play.anim:names[0]||(((S.anims.anims)||[])[0]||{}).name;
+    const dir=defaultDir(f,keep);
+    S.play={anim:keep,dir:dir,i:0,playing:false,speed:S.play&&S.play.speed!=null?S.play.speed:1,acc:0,last:0};
+    const seq=curSeq();
+    if(seq&&seq.f){const ix=seq.f.indexOf(f);S.play.i=ix>=0?ix:0}
+    stopPlay();
+  }
+  drawRose();
+  buildDirBtns();
+  fillAnimList();
+  drawPlay();
+  const pb=$('#playbtn');if(pb)pb.textContent=S.play.playing?'Pause':'Play';
+}
+
+function fillAnimList(){
+  const f=S.sideF,spa=frameSpa(f),all=$('#sideall')&&$('#sideall').checked;
+  const rows=all?(S.anims.anims||[]):(S.anims.anims||[]).filter(a=>spa[a.name]);
+  const L=$('#animlist');L.innerHTML='';
+  if(!Object.keys(spa).length&&!all){
+    L.innerHTML='<p class="sidehint">This frame is not in any SPA animation table.'+(all?'':' Turn on <b>Show all animations</b> to browse the rest.')+'</p>';
+    return;
+  }
+  if(!rows.length){L.innerHTML='<p class="sidehint">No animations to list.</p>';return}
+  for(const a of rows){
+    const inc=!!spa[a.name];
+    const b=document.createElement('button');b.type='button';b.className='animrow'+(S.play&&S.play.anim===a.name?' on':'');
+    const dnames=(inc?spa[a.name]:Object.keys(a.dirs).filter(d=>(a.dirs[d].f||[]).length).map(Number)).sort((x,y)=>x-y).map(d=>(S.anims.dirs||['N','NE','E','SE','S','SW','W','NW'])[d]||d);
+    b.innerHTML=(inc?'<span class="mark">this frame</span> ':'')+'<span class="aname">'+a.name+'</span>'+
+      '<span class="adirs">'+(inc?'in '+dnames.join(', '):(dnames.length?dnames.join(', '):'no direction lists'))+'</span>';
+    b.onclick=()=>selectAnim(a.name);
+    L.appendChild(b);
+  }
+}
+function selectAnim(name){
+  const f=S.sideF,a=animByName(name);if(!a)return;
+  const dir=defaultDir(f,name);
+  S.play={anim:name,dir:dir,i:0,playing:true,speed:S.play&&S.play.speed!=null?S.play.speed:1,acc:0,last:0};
+  const seq=curSeq();if(seq&&seq.f){const ix=seq.f.indexOf(f);S.play.i=ix>=0?ix:0}
+  fillAnimList();buildDirBtns();drawRose();drawPlay();startPlay();
+}
+function buildDirBtns(){
+  const names=S.anims&&S.anims.dirs||['N','NE','E','SE','S','SW','W','NW'];
+  const a=animByName(S.play&&S.play.anim);
+  const belong=new Set(frameDirsOf(S.sideF));
+  const box=$('#dirbtns');box.innerHTML='';
+  names.forEach((n,d)=>{
+    const seq=a&&(a.dirs[d]||a.dirs[String(d)]);
+    const b=document.createElement('button');b.type='button';b.textContent=n;
+    b.disabled=!seq||!seq.f||!seq.f.length;
+    if(S.play&&S.play.dir===d)b.classList.add('on');
+    b.dataset.tip=(belong.has(d)?'This frame belongs to '+n+'.':'This frame is not in '+n+' of any animation.')+(b.disabled?' This animation has no '+n+' list.':'');
+    b.onclick=()=>setPlayDir(d);
+    box.appendChild(b);
+  });
+}
+function setPlayDir(d){
+  if(!S.play)return;
+  const a=animByName(S.play.anim);const seq=a&&(a.dirs[d]||a.dirs[String(d)]);
+  if(!seq||!seq.f||!seq.f.length)return;
+  S.play.dir=d;S.play.i=0;S.play.acc=0;
+  const f=S.sideF;const ix=seq.f.indexOf(f);if(ix>=0)S.play.i=ix;
+  buildDirBtns();drawRose();drawPlay();
+}
+
+function drawRose(){
+  const cv=$('#rose');if(!cv)return;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,cx=W/2,cy=H/2,R=42,r0=9;
+  ctx.clearRect(0,0,W,H);
+  const names=S.anims&&S.anims.dirs||['N','NE','E','SE','S','SW','W','NW'];
+  const belong=new Set(frameDirsOf(S.sideF));
+  const cur=S.play?S.play.dir:-1;
+  const wedge=(d)=>{
+    // dir 0 = N = up; then clockwise. Start/end in canvas radians (0 = east).
+    const a0=(d*45-22.5-90)*Math.PI/180,a1=(d*45+22.5-90)*Math.PI/180;
+    return {a0,a1};
+  };
+  // hatched pattern (high contrast, no red/green)
+  const pat=(()=>{const c=document.createElement('canvas');c.width=8;c.height=8;const x=c.getContext('2d');
+    x.fillStyle='#1a1a1a';x.fillRect(0,0,8,8);x.strokeStyle='#9ad0ff';x.lineWidth=2;x.beginPath();x.moveTo(0,8);x.lineTo(8,0);x.stroke();return ctx.createPattern(c,'repeat')})();
+  for(let d=0;d<names.length;d++){
+    const {a0,a1}=wedge(d);
+    ctx.beginPath();ctx.moveTo(cx+Math.cos(a0)*r0,cy+Math.sin(a0)*r0);
+    ctx.arc(cx,cy,R,a0,a1);ctx.lineTo(cx+Math.cos(a1)*r0,cy+Math.sin(a1)*r0);
+    ctx.closePath();
+    if(belong.has(d)){ctx.fillStyle='#ffd400'}else{ctx.fillStyle=pat}
+    ctx.fill();
+    ctx.lineWidth=cur===d?5:2;ctx.strokeStyle=cur===d?'#ffffff':(belong.has(d)?'#000000':'#9ad0ff');
+    ctx.stroke();
+    const mid=(a0+a1)/2,lx=cx+Math.cos(mid)*(R+16),ly=cy+Math.sin(mid)*(R+16);
+    ctx.fillStyle='#ffffff';ctx.font='bold 12px "Segoe UI",Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.strokeStyle='#000';ctx.lineWidth=3;ctx.strokeText(names[d],lx,ly);ctx.fillText(names[d],lx,ly);
+  }
+  cv.onclick=e=>{
+    const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    const sx=x*(cv.width/r.width)-cx,sy=y*(cv.height/r.height)-cy;
+    const dist=Math.hypot(sx,sy);if(dist<r0-2||dist>R+36)return;
+    let ang=Math.atan2(sy,sx)*180/Math.PI+90;if(ang<0)ang+=360;
+    const d=Math.round(ang/45)%names.length;
+    setPlayDir(d);
+  };
+}
+
+function drawPlay(){
+  const cv=$('#playcv'),info=$('#playinfo');if(!cv)return;
+  const seq=curSeq();
+  if(!seq||!seq.f||!seq.f.length){
+    cv.width=80;cv.height=40;cv.style.width='80px';cv.style.height='40px';
+    const ctx=cv.getContext('2d');ctx.fillStyle='#3a3a3a';ctx.fillRect(0,0,80,40);
+    if(info)info.textContent='This animation has no frames in the current direction.';
+    return;
+  }
+  const i=Math.max(0,Math.min(seq.f.length-1,(S.play&&S.play.i)||0));
+  const frn=seq.f[i],tks=seq.t[i],have=!!S.frames[frn];
+  if(have){drawFrame(cv,frn,2)}
+  else{
+    const w=120,h=72;cv.width=w;cv.height=h;cv.style.width=w+'px';cv.style.height=h+'px';
+    const ctx=cv.getContext('2d');ctx.fillStyle='#2a2a2a';ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='#ffd400';ctx.font='bold 14px "Segoe UI",Arial,sans-serif';ctx.textAlign='center';
+    ctx.fillText('#'+frn,w/2,h/2-8);ctx.fillStyle='#ffffff';ctx.font='13px "Segoe UI",Arial,sans-serif';
+    ctx.fillText('not in this set',w/2,h/2+12);
+  }
+  if(info){
+    const names=S.anims.dirs||[];
+    info.textContent=(S.play.anim||'')+'  '+(names[S.play.dir]||'')+'  step '+(i+1)+'/'+seq.f.length+'  frame #'+frn+(have?'':' (not in this set)')+'  '+(tks!=null?tks+' ticks':'no time');
+  }
+}
+function startPlay(){
+  if(!S.play)return;
+  S.play.playing=true;S.play.last=0;S.play.acc=0;
+  const b=$('#playbtn');if(b)b.textContent='Pause';
+  const tick=ts=>{
+    if(!S.play||!S.play.playing)return;
+    if(!S.play.last)S.play.last=ts;
+    const dt=ts-S.play.last;S.play.last=ts;
+    const seq=curSeq();if(!seq||!seq.f.length){stopPlay();return}
+    const hz=(S.anims&&S.anims.tick_hz)||60;
+    S.play.acc+=dt*S.play.speed;
+    let hold=Math.max(1,seq.t[S.play.i]||4)/hz*1000;
+    while(S.play.acc>=hold){
+      S.play.acc-=hold;
+      S.play.i=(S.play.i+1)%seq.f.length;
+      hold=Math.max(1,seq.t[S.play.i]||4)/hz*1000;
+    }
+    drawPlay();
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function togglePlay(){
+  if(!S.play||!S.play.anim)return;
+  if(S.play.playing){stopPlay();return}
+  startPlay();
+}
+
+(function wireSide(){
+  const open=()=>{document.body.classList.remove('sidecollapsed');try{localStorage.setItem('sprite-tagger-side','open')}catch(e){};const b=$('#sideopen');if(b)b.hidden=true};
+  const close=()=>{document.body.classList.add('sidecollapsed');try{localStorage.setItem('sprite-tagger-side','closed')}catch(e){};const b=$('#sideopen');if(b)b.hidden=false;stopPlay()};
+  const c=$('#sidecollapse'),o=$('#sideopen');
+  if(c)c.onclick=close;if(o)o.onclick=open;
+  try{if(localStorage.getItem('sprite-tagger-side')==='closed')close()}catch(e){}
+  const pb=$('#playbtn');if(pb)pb.onclick=togglePlay;
+  const sp=$('#playspeed');
+  if(sp){sp.oninput=()=>{const v=SPEED[+$('#playspeed').value]??1;if(S.play)S.play.speed=v;$('#playspeedv').textContent=v+'\u00d7'}};
+  const all=$('#sideall');if(all)all.onchange=()=>fillAnimList();
+})();

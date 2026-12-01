@@ -11,7 +11,12 @@ the slot of the facing, and the stored, unflipped frame faces that slot's direct
   s93(path)   NHLPA93SNES src/data/frames93s.asm (SPF equates + SPA tables). Frames are numbered from 1.
   s94(path)   NHL94SNES src/data/frames94s.asm (SPF equates + SPA tables). Frames are numbered from 1.
 
-Both return {anim_name: {dir: [frame, ...]}} with frames in play order (repeats kept once)."""
+Both return {anim_name: {dir: [frame, ...]}} with frames in play order (repeats kept once).
+Pass timed=True to keep every step as {'frame','time','end'} (time is abs(ticks); end is True
+when the table stored a negative time, which stops the list). Repeats are kept.
+
+  spf_ranges(path)  SPF equates as named frame-list groups {name,start,end} (end may be None
+  for the last group). Not available for 95 PC (no SPF names in SPAtab)."""
 import re,struct,collections
 NAMES=['N','NE','E','SE','S','SW','W','NW']
 
@@ -19,7 +24,7 @@ def _ev(expr,G,L):
     e=re.sub(r'\.([A-Za-z_]\w*)',lambda m:'L_'+m[1],expr.strip())
     return int(eval(e,{'__builtins__':{}},{**G,**{'L_'+k:v for k,v in L.items()}}))
 
-def g94(path):
+def g94(path,timed=False):
     lines=open(path,encoding='latin1').read().splitlines()
     G={}
     for _ in range(3):                                   # SPF equates (some refer to later ones)
@@ -53,11 +58,12 @@ def g94(path):
         buf+= [_ev(t,G,L) for t in toks]
         while len(buf)>=2:
             f,t=buf[0],buf[1];buf=buf[2:]
-            if f not in lst:lst.append(f)
+            if timed:lst.append({'frame':int(f),'time':abs(int(t)),'end':int(t)<0})
+            elif f not in lst:lst.append(f)
             if t<0:lst=None;break
     return T
 
-def pc95(path):
+def pc95(path,timed=False):
     L=open(path,encoding='latin1').read().split('\n')
     i=[k for k,l in enumerate(L) if l.startswith('SPAtab:')][0];by=[]
     for l in L[i+1:]:
@@ -74,13 +80,14 @@ def pc95(path):
             q=pos+8+c;lst=[]
             while q+1<len(w):
                 f,t=w[q],w[q+1];q+=2
-                if f not in lst:lst.append(f)
+                if timed:lst.append({'frame':int(f),'time':abs(int(t)),'end':int(t)<0})
+                elif f not in lst:lst.append(f)
                 if t<0:break
             D[d]=lst;end=max(end,q)
         T['PCSPA@%d'%(pos*2)]=D;pos=end
     return T
 
-def s93(path):
+def s93(path,timed=False):
     """NHLPA93SNES src/data/frames93s.asm. SPF equates, then SPA tables as 8 direction word-offsets
     plus frame/time lists (`dw SPF..,time,...` ending in a negative time). Frames numbered from 1."""
     lines=open(path,encoding='latin1').read().splitlines()
@@ -122,7 +129,8 @@ def s93(path):
             lst=lists.setdefault(lab,[])
             while len(buf)>=2:
                 f,tm=buf[0],buf[1];buf=buf[2:]
-                if f not in lst:lst.append(f)
+                if timed:lst.append({'frame':int(f),'time':abs(int(tm)),'end':int(tm)<0})
+                elif f not in lst:lst.append(f)
                 if tm<0:break
             return buf
         while i<len(lines):
@@ -147,7 +155,7 @@ def s93(path):
         T[cur]=D
     return T
 
-def s94(path):
+def s94(path,timed=False):
     """NHL94SNES src/data/frames94s.asm. SPF equates, then SPA tables as
     `dw .d0,.d1,...` direction pointers plus frame/time lists. Frames numbered from 1.
     A slot that points at another SPA (not a .d label) is left empty for that direction."""
@@ -196,7 +204,8 @@ def s94(path):
             lst=lists.setdefault(lab,[])
             while len(buf)>=2:
                 f,tm=buf[0],buf[1];buf=buf[2:]
-                if f not in lst:lst.append(f)
+                if timed:lst.append({'frame':int(f),'time':abs(int(tm)),'end':int(tm)<0})
+                elif f not in lst:lst.append(f)
                 if tm<0:break
             return buf
         while i<len(lines):
@@ -221,6 +230,30 @@ def s94(path):
         T[cur]=D
         continue
     return T
+
+
+def spf_ranges(path):
+    """Named SPF frame-list groups from SPF equates. Each name is the first frame of a
+    range; end is the next group's start minus 1, or None for the last group."""
+    lines=open(path,encoding='latin1').read().splitlines()
+    G={}
+    for _ in range(6):
+        for l in lines:
+            m=re.match(r'^(SPF\w+)\s*=\s*([^;]+)',l)
+            if m:
+                try:G[m[1]]=_ev(m[2],G,{})
+                except Exception:pass
+    seen=set();ordered=[]
+    for l in lines:
+        m=re.match(r'^(SPF\w+)\s*=',l)
+        if m and m[1] in G and m[1] not in seen:
+            seen.add(m[1]);ordered.append((m[1],int(G[m[1]])))
+    ordered.sort(key=lambda x:x[1])
+    out=[]
+    for i,(n,s) in enumerate(ordered):
+        end=ordered[i+1][1]-1 if i+1<len(ordered) else None
+        out.append({'name':n,'start':s,'end':end})
+    return out
 
 def frame_dirs(T):
     """{frame: {dir: [anim, ...]}}"""

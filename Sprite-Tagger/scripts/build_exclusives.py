@@ -118,6 +118,7 @@ def build_one(game,key,asm,parse,rows,A,use_fight=False):
             e['orientation']=o['orientation'] if is_human(o.get('orientation')) else Ov
             nd[e['direction'].get('src')]+=1
         if o.get('regions'):e['regions']=o['regions']
+        if o.get('dir_questionable'):e['dir_questionable']=True
         out['frames'][str(f)]=e
         n[e['class']['value']]+=1
     save_json(os.path.join(DATA,g['tags']),out)

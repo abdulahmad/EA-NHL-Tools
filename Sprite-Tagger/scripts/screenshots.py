@@ -34,8 +34,88 @@ with sync_playwright() as p:
         pg.dispatch_event('#groupby','change')
     shot(p,'17_93g_exclusives.png','?game=93G&layer=class',allcls)
     shot(p,'18_94s_exclusives.png','?game=94S&layer=class',allcls)
+    def side(pg):
+        pg.evaluate("() => { try { localStorage.removeItem('sprite-tagger-show-cls'); localStorage.setItem('sprite-tagger-side','open'); } catch(e) {} }")
+        pg.reload();pg.wait_for_selector('.cell',timeout=20000)
+        cell=pg.query_selector('.cell[data-f="3"]') or pg.query_selector('.cell')
+        cell.click();pg.wait_for_timeout(200)
+        pg.evaluate("() => { const rows=[...document.querySelectorAll('.animrow')]; const row=rows.find(r=>r.innerText.includes('SPAskatewp'))||rows.find(r=>r.querySelector('.mark'))||rows[0]; if(row) row.click(); }")
+        pg.wait_for_timeout(400)
+        pg.evaluate("() => { if (S.play && S.play.playing) { const b=document.querySelector('#playbtn'); if(b) b.click(); } }")
+        pg.wait_for_timeout(150)
+    shot(p,'19_94g_anim_sidebar.png','?game=94G&layer=direction',side)
     # retag check: set N on 2 frames, verify state
     pg=p.new_page(viewport={'width':1000,'height':760});pg.goto(U+'?game=94G&layer=direction&filter=amb');pg.wait_for_selector('.cell')
     cs=pg.query_selector_all('.cell');f=[c.get_attribute('data-f') for c in cs[:2]];cs[0].click();cs[1].click(modifiers=['Control']);pg.keyboard.press('5')
     v=pg.evaluate('f=>[S.tags.frames[f[0]].direction,S.tags.frames[f[1]].direction,S.dirty]',f);print('retag',f,v)
+    pg.close()
+
+    # --- excluded default off, set-class must not auto-enable, questionable, undo ---
+    pg=p.new_page(viewport={'width':1000,'height':760})
+    pg.add_init_script("try{localStorage.removeItem('sprite-tagger-show-cls');localStorage.setItem('sprite-tagger-side','open')}catch(e){}")
+    def check_exclude_off(game):
+        pg.goto(U+'?game='+game+'&layer=class');pg.wait_for_selector('.cell',timeout=20000)
+        st=pg.evaluate("""() => {
+          const box=[...document.querySelectorAll('input.cls')].find(c=>c.value==='exclude');
+          return {game:S.game, excludeOn:!!(box&&box.checked), n:document.querySelectorAll('.cell').length,
+                  excludedShown:[...document.querySelectorAll('.cell')].some(c=>{const e=S.tags.frames[c.dataset.f];return e&&e.class&&e.class.value==='exclude'})}
+        }""")
+        print('exclude-default',st)
+        assert st['excludeOn'] is False, st
+        assert st['excludedShown'] is False, st
+        return st
+    for g in ('94G','95PC','93G','94S'):
+        check_exclude_off(g)
+
+    pg.goto(U+'?game=94G&layer=class');pg.wait_for_selector('.cell',timeout=20000)
+    cell=pg.query_selector('.cell');fid=int(cell.get_attribute('data-f'));cell.click();pg.wait_for_timeout(80)
+    pg.locator('#tagbar button', has_text='Excluded').click()
+    pg.wait_for_timeout(200)
+    st=pg.evaluate("""(f) => {
+      const box=[...document.querySelectorAll('input.cls')].find(c=>c.value==='exclude');
+      const cells=[...document.querySelectorAll('.cell')].map(c=>+c.dataset.f);
+      return {excludeOn:!!(box&&box.checked), gone:!cells.includes(f), sel:[...S.sel], last:S.last,
+              classVal:S.tags.frames[f].class.value, reviewed:!!S.tags.frames[f].class.reviewed,
+              n:cells.length};
+    }""",fid)
+    print('set-excluded',fid,st)
+    assert st['excludeOn'] is False, st
+    assert st['gone'] is True, st
+    assert fid not in st['sel'], st
+    assert st['classVal']=='exclude' and st['reviewed'] is True, st
+
+    pg.evaluate('() => undo()');pg.wait_for_timeout(150)
+    st2=pg.evaluate("""(f) => ({classVal:S.tags.frames[f].class.value, shown:[...document.querySelectorAll('.cell')].some(c=>+c.dataset.f===f), canUndo:S.histI>0, canRedo:S.histI<S.hist.length-1})""",fid)
+    print('undo-class',st2)
+    assert st2['classVal']!='exclude' and st2['shown'] is True, st2
+    pg.evaluate('() => redo()');pg.wait_for_timeout(150)
+    st3=pg.evaluate("""(f) => ({classVal:S.tags.frames[f].class.value, shown:[...document.querySelectorAll('.cell')].some(c=>+c.dataset.f===f)})""",fid)
+    print('redo-class',st3)
+    assert st3['classVal']=='exclude' and st3['shown'] is False, st3
+    pg.evaluate('() => undo()');pg.wait_for_timeout(100)
+
+    pg.goto(U+'?game=94G&layer=direction');pg.wait_for_selector('.cell',timeout=20000)
+    cell=pg.query_selector('.cell');cell.click();pg.wait_for_timeout(80)
+    qst=pg.evaluate("""() => {
+      const f=S.last;
+      const before=JSON.parse(JSON.stringify(S.tags.frames[f].direction));
+      const wasRev=!!(before && (before.src==='human'||before.reviewed));
+      document.querySelector('#qbtn').click();
+      const e=S.tags.frames[f];
+      const qbadge=[...document.querySelectorAll('.badge.q')].map(x=>x.textContent);
+      return {f, q:!!e.dir_questionable, dir:e.direction, before, sameVal:e.direction && e.direction.value===before.value,
+              sameRev:(!!(e.direction && (e.direction.src==='human'||e.direction.reviewed)))===wasRev,
+              badge:qbadge};
+    }""")
+    print('questionable',qst)
+    assert qst['q'] is True and qst['sameVal'] is True, qst
+    pg.select_option('#vfilter','dirq');pg.wait_for_timeout(150)
+    listed=pg.evaluate('() => [...document.querySelectorAll(".cell")].map(c=>+c.dataset.f)')
+    print('filter-dirq',listed[:8],'count',len(listed))
+    assert qst['f'] in listed, listed
+    pg.evaluate('() => undo()');pg.wait_for_timeout(100)
+    q2=pg.evaluate('(f)=>!!S.tags.frames[f].dir_questionable',qst['f'])
+    print('undo-q',q2)
+    assert q2 is False
+    print('VERIFY_OK')
     b.close()

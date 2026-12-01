@@ -159,6 +159,7 @@ def main():
                 e['orientation']=o['orientation'] if is_human(o.get('orientation')) else Ov
             # keep human regions; auto regions are rewritten by subdivide.py
             if o.get('regions'):e['regions']=o['regions']
+            if o.get('dir_questionable'):e['dir_questionable']=True
             out['frames'][str(f)]=e
         if game=='94G':steps_g94=steps
         save_json(os.path.join(DATA,g['tags']),out)
