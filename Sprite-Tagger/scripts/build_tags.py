@@ -114,8 +114,8 @@ def main():
              'subzones':old.get('subzones') or {},
              'frames':{}}
         if game=='95PC':
-            out['subzones'].setdefault('shoulder_patch_L',{'parent':[160],'label':"shoulder patch, player's left",'rgb':[255,255,0],'src':'auto'})
-            out['subzones'].setdefault('shoulder_patch_R',{'parent':[160],'label':"shoulder patch, player's right",'rgb':[0,200,255],'src':'auto'})
+            out['subzones'].setdefault('shoulder_patch_L',{'parent':[160],'label':"shoulder patch, player's left",'rgb':[160,64,255],'src':'auto'})
+            out['subzones'].setdefault('shoulder_patch_R',{'parent':[160],'label':"shoulder patch, player's right",'rgb':[0,255,255],'src':'auto'})
         st=collections.Counter();amb=[]
         for f in sorted(F):
             o=old['frames'].get(str(f),{});e={}

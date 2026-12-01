@@ -14,7 +14,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from scipy.ndimage import label
 TORSO={'94G':[43,44,45,35,36,37],'95PC':list(range(144,192))}
-COLS=[[255,255,0],[0,200,255],[255,140,0],[180,120,255],[255,255,255]]
+COLS=[[160,64,255],[0,255,255],[255,255,255],[255,140,0]]
 def lr(a,mask,e,game,tr):
     d=e.get('direction') or {}
     if d.get('value') not in DIRS:return {}
