@@ -56,7 +56,7 @@ body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
 #sheetwrap{flex:1 1 auto;overflow:auto;min-width:0}
 #sidebar{flex:0 0 280px;width:280px;background:var(--panel);border-left:2px solid var(--line);display:flex;flex-direction:column;min-height:0;position:relative}
 #sidehead{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;border-bottom:2px solid var(--line);font-size:16px}
-#sidebody{overflow:auto;padding:6px 8px 12px;flex:1}
+#sidebody{overflow:auto;padding:6px 8px 12px;flex:1;scrollbar-gutter:stable}
 #sidebody h3{margin:6px 0 3px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 #sideempty,#sidenoanim{color:var(--dim)}
 #sideframe{font-weight:bold;font-size:16px;margin-bottom:4px}
@@ -66,12 +66,12 @@ body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
 #dirbtns button{min-width:36px;padding:1px 5px;font-weight:bold}
 #dirbtns button.on{background:var(--sel);color:#000;border-color:var(--sel)}
 #dirbtns button:disabled{opacity:.4;cursor:default}
-#playwrap{width:100%;background:#1a1a1a;border:2px solid var(--line);border-radius:6px;padding:2px;box-sizing:border-box;display:flex;justify-content:center;align-items:center;min-height:80px}
+#playwrap{width:100%;background:#1a1a1a;border:2px solid var(--line);border-radius:6px;padding:2px;box-sizing:border-box;display:flex;justify-content:center;align-items:center;min-height:80px;overflow:hidden;flex:0 0 auto}
 #playcv{image-rendering:pixelated;image-rendering:crisp-edges;background:#3a3a3a;display:block;margin:0 auto}
 #playctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0}
 #playctl label{display:inline-flex;gap:6px;align-items:center}
 #playspeed{width:90px}
-#playinfo{color:var(--dim);font-size:12px;line-height:1.15;margin:0}
+#playinfo{color:var(--dim);font-size:12px;line-height:18px;height:18px;margin:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sidehint{color:var(--dim);font-size:14px;margin:4px 0 8px}
 .sidetog{display:flex;gap:6px;align-items:center;margin:4px 0}
 #animlist{display:flex;flex-direction:column;gap:3px;max-height:72px;overflow:auto}

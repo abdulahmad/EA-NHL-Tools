@@ -746,32 +746,49 @@ function blitFrame(ctx,f,dx,dy){
   }
   ctx.putImageData(im,dx,dy);
 }
-function fitPlay(){
+function fitPlay(force){
   const cv=$('#playcv'),wrap=$('#playwrap'),body=$('#sidebody');
   if(!cv||!wrap||!cv.width||!cv.height)return;
-  const maxW=Math.max(1,wrap.clientWidth);
+  const boxW=cv.width,boxH=cv.height;
+  const sideW=($('#sidebar')&&$('#sidebar').offsetWidth)||S.sideW||0;
+  const key=[S.play&&S.play.anim,S.play&&S.play.dir,sideW,boxW,boxH,innerWidth,innerHeight].join('|');
+  if(!force&&S.play&&S.play.fitKey===key)return;
+  const cs=getComputedStyle(wrap);
+  const padX=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0);
+  const chromeY=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.borderTopWidth)||0)+(parseFloat(cs.borderBottomWidth)||0);
+  const maxW=Math.max(1,Math.floor(wrap.clientWidth-padX));
   let maxH=Math.max(80,Math.min(280,Math.floor(innerHeight*0.4)));
   if(body){
     const br=body.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
     const after=(($('#playctl')&&$('#playctl').offsetHeight)||0)+(($('#playinfo')&&$('#playinfo').offsetHeight)||0)+12;
-    maxH=Math.max(80,Math.min(maxH,Math.floor(br.bottom-wr.top-after)));
+    maxH=Math.max(80,Math.min(maxH,Math.floor(br.bottom-wr.top-after-chromeY)));
   }
-  const s=Math.min(maxW/cv.width,maxH/cv.height);
-  cv.style.width=Math.max(1,Math.round(cv.width*s))+'px';
-  cv.style.height=Math.max(1,Math.round(cv.height*s))+'px';
+  // Integer scale when 1x fits; otherwise integer pixel size that fits the panel.
+  let cssW,cssH,s=Math.floor(Math.min(maxW/boxW,maxH/boxH));
+  if(s>=1){cssW=s*boxW;cssH=s*boxH}
+  else{
+    const r=Math.min(maxW/boxW,maxH/boxH);
+    cssW=Math.max(1,Math.floor(boxW*r));cssH=Math.max(1,Math.floor(boxH*r));
+  }
+  cv.style.width=cssW+'px';cv.style.height=cssH+'px';
+  wrap.style.height=Math.round(cssH+chromeY)+'px';
+  if(S.play)S.play.fitKey=key;
 }
 function drawPlay(){
   const cv=$('#playcv'),info=$('#playinfo');if(!cv)return;
   const seq=curSeq();
   if(!seq||!seq.f||!seq.f.length){
-    if(cv.width!==80||cv.height!==40){cv.width=80;cv.height=40}
+    const sizeChanged=(cv.width!==80||cv.height!==40);
+    if(sizeChanged){cv.width=80;cv.height=40}
     const ctx=cv.getContext('2d');ctx.fillStyle='#3a3a3a';ctx.fillRect(0,0,80,40);
-    if(info)info.textContent='This animation has no frames in the current direction.';
+    if(info){info.textContent='This animation has no frames in the current direction.';info.title=info.textContent}
+    if(sizeChanged||!(S.play&&S.play.fitKey))fitPlay();
     return;
   }
   const box=playBox(seq);
   if(S.play)S.play.box={w:box.w,h:box.h,ox:box.ox,oy:box.oy};
-  if(cv.width!==box.w||cv.height!==box.h){cv.width=box.w;cv.height=box.h}
+  const sizeChanged=(cv.width!==box.w||cv.height!==box.h);
+  if(sizeChanged){cv.width=box.w;cv.height=box.h}
   const ctx=cv.getContext('2d');
   ctx.fillStyle='#3a3a3a';ctx.fillRect(0,0,box.w,box.h);
   const i=Math.max(0,Math.min(seq.f.length-1,(S.play&&S.play.i)||0));
@@ -786,8 +803,9 @@ function drawPlay(){
   if(info){
     const names=S.anims.dirs||[];
     info.textContent=(S.play.anim||'')+'  '+(names[S.play.dir]||'')+'  step '+(i+1)+'/'+seq.f.length+'  frame #'+frn+(have?'':' (not in this set)')+'  '+(tks!=null?tks+' ticks':'no time');
+    info.title=info.textContent;
   }
-  fitPlay();
+  if(sizeChanged||!(S.play&&S.play.fitKey))fitPlay();
 }
 let playLoop=false;
 function startPlay(){
@@ -829,7 +847,8 @@ function togglePlay(){
     const sb=$('#sidebar');if(!sb)return w;
     sb.style.flex='0 0 '+w+'px';sb.style.width=w+'px';
     if(save!==false){try{localStorage.setItem('sprite-tagger-side-w',String(w))}catch(e){}}
-    fitPlay();
+    if(S.play)S.play.fitKey=null;
+    fitPlay(true);
     return w;
   }
   let w0=SIDE_DEF;

@@ -106,6 +106,34 @@ with sync_playwright() as p:
         pg.wait_for_timeout(150)
         pg.mouse.move(5,5)
     shot(p,'21_94g_adjacency_pct.png','?game=94G&layer=direction',adj21)
+    def turnr(pg):
+        pg.evaluate("() => { try { localStorage.setItem('sprite-tagger-side','open'); localStorage.setItem('sprite-tagger-side-w','380'); } catch(e) {} }")
+        pg.reload();pg.wait_for_selector('.cell',timeout=20000)
+        pg.evaluate("() => { if (window.applySideW) applySideW(380); }")
+        cell=pg.query_selector('.cell[data-f="93"]') or pg.query_selector('.cell')
+        cell.click();pg.wait_for_timeout(250)
+        pg.evaluate("""() => {
+          const all=document.querySelector('#sideall');
+          if(all&&!all.checked){all.checked=true;all.dispatchEvent(new Event('change'))}
+          const rows=[...document.querySelectorAll('.animrow')];
+          const row=rows.find(r=>r.innerText.includes('SPAturnr'))||rows[0];
+          if(row) row.click();
+          if (typeof setPlayDir==='function') setPlayDir(4);
+          if (S.play) { S.play.playing=false; S.play.i=0; }
+          const b=document.querySelector('#playbtn'); if(b) b.textContent='Play';
+          if (typeof drawPlay==='function') drawPlay();
+          const w=document.querySelector('#playwrap'); if(w) w.scrollIntoView({block:'nearest'});
+        }""")
+        pg.mouse.move(5,5)
+        pg.wait_for_timeout(200)
+        st=pg.evaluate("""() => {
+          const cv=document.querySelector('#playcv'), sb=document.querySelector('#sidebar'), info=document.querySelector('#playinfo');
+          return {sideW:sb&&sb.offsetWidth, anim:S.play&&S.play.anim, dir:S.play&&S.play.dir, i:S.play&&S.play.i,
+                  cw:cv&&cv.width, ch:cv&&cv.height, cssW:cv&&cv.clientWidth, cssH:cv&&cv.clientHeight,
+                  info:info&&info.textContent, wrapH:document.querySelector('#playwrap')&&document.querySelector('#playwrap').offsetHeight};
+        }""")
+        print('sample22-state',st)
+    shot(p,'22_94g_preview_stable.png','?game=94G&layer=direction',turnr)
     # retag check: set N on 2 frames, verify state
     pg=p.new_page(viewport={'width':1000,'height':760});pg.goto(U+'?game=94G&layer=direction&filter=amb');pg.wait_for_selector('.cell')
     cs=pg.query_selector_all('.cell');f=[c.get_attribute('data-f') for c in cs[:2]];cs[0].click();cs[1].click(modifiers=['Control']);pg.keyboard.press('5')
@@ -225,5 +253,49 @@ with sync_playwright() as p:
     assert after['stored']=='480', after
     # CSS display size may be height-capped, so it need not grow with width; the bitmap box must stay fixed.
     assert after['cw']==sizes[0]['cw'] and after['ch']==sizes[0]['ch'], after
+
+    # --- preview / controls / rose must not move across steps at 280, 380, 480 ---
+    def layoutRects():
+        return pg.evaluate("""() => {
+          const ids=['playwrap','playcv','playctl','playinfo','rose','dirbtns'];
+          const o={};
+          for(const id of ids){
+            const el=document.getElementById(id); if(!el){o[id]=null;continue}
+            const r=el.getBoundingClientRect();
+            o[id]={x:r.x,y:r.y,w:r.width,h:r.height,t:r.top,b:r.bottom,l:r.left,right:r.right};
+          }
+          return o;
+        }""")
+    def sameRect(a,b):
+        if a is None and b is None: return True
+        if a is None or b is None: return False
+        return all(abs(a[k]-b[k])<0.5 for k in a)
+    for width in (280,380,480):
+        for anim,diri in (('SPAturnr',4),('SPAfake',4),('SPAskatewp',0)):
+            pg.evaluate("""({w,anim,d}) => {
+              applySideW(w);
+              const all=document.querySelector('#sideall');
+              if(all&&!all.checked){all.checked=true;all.dispatchEvent(new Event('change'))}
+              if (typeof selectAnim==='function') selectAnim(anim);
+              if (typeof setPlayDir==='function') setPlayDir(d);
+              if (S.play) S.play.playing=false;
+              const b=document.querySelector('#playbtn'); if(b) b.textContent='Play';
+              if (typeof drawPlay==='function') drawPlay();
+            }""",{'w':width,'anim':anim,'d':diri})
+            pg.wait_for_timeout(50)
+            nsteps=pg.evaluate("() => { const seq=(function(){const a=(S.anims.anims||[]).find(x=>x.name===S.play.anim);return a&&a.dirs[S.play.dir]})(); return (seq&&seq.f&&seq.f.length)||0; }")
+            samples=max(20, nsteps*3)
+            first=None; bad=None
+            for i in range(samples):
+                pg.evaluate("(i) => { const seq=(function(){const a=(S.anims.anims||[]).find(x=>x.name===S.play.anim);return a&&a.dirs[S.play.dir]})(); if(S.play){S.play.playing=false;S.play.i=i%seq.f.length;} drawPlay(); }",i)
+                rec=layoutRects()
+                if first is None: first=rec
+                else:
+                    for k in first:
+                        if not sameRect(first[k],rec[k]):
+                            bad=(i,k,first[k],rec[k]); break
+                if bad: break
+            print('layout-stable',width,anim,'dir',diri,'steps',nsteps,'samples',samples,'ok' if not bad else bad)
+            assert bad is None, (width,anim,bad)
     print('VERIFY_OK')
     b.close()
