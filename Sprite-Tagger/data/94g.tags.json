@@ -63,18 +63,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAglide slot 0; SPAfaceoff slot 0; SPAfaceoffr slot 0",
-    "model": {
-     "N": 0.8,
-     "NE": 0.06,
-     "E": 0.03,
-     "SE": 0.02,
-     "S": 0.03,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -93,18 +88,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAskatewp slot 0",
-    "model": {
-     "N": 0.74,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.07,
-     "NW": 0.09
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -123,18 +113,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAskatewp slot 0",
-    "model": {
-     "N": 0.86,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -153,18 +138,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAskatewp slot 0",
-    "model": {
-     "N": 0.77,
-     "NE": 0.07,
-     "E": 0.03,
-     "SE": 0.05,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -183,18 +163,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAskatewp slot 0",
-    "model": {
-     "N": 0.85,
-     "NE": 0.04,
-     "E": 0.05,
-     "SE": 0.01,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -213,18 +188,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAglide slot 1",
-    "model": {
-     "N": 0.01,
-     "NE": 0.84,
-     "E": 0.04,
-     "SE": 0.07,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -243,18 +213,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAskatewp slot 1",
-    "model": {
-     "N": 0.02,
-     "NE": 0.81,
-     "E": 0.06,
-     "SE": 0.08,
-     "S": 0.01,
-     "SW": 0.02,
-     "W": 0,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -273,18 +238,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAskatewp slot 1",
-    "model": {
-     "N": 0.01,
-     "NE": 0.77,
-     "E": 0.13,
-     "SE": 0.07,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -303,18 +263,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAskatewp slot 1",
-    "model": {
-     "N": 0,
-     "NE": 0.74,
-     "E": 0.15,
-     "SE": 0.08,
-     "S": 0,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -333,18 +288,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAskatewp slot 1",
-    "model": {
-     "N": 0.02,
-     "NE": 0.77,
-     "E": 0.11,
-     "SE": 0.06,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -1272,18 +1222,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAburst slot 0; SPAflail slot 0",
-    "model": {
-     "N": 0.83,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.01,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -1302,18 +1247,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAskate slot 0",
-    "model": {
-     "N": 0.78,
-     "NE": 0.02,
-     "E": 0,
-     "SE": 0,
-     "S": 0.02,
-     "SW": 0.06,
-     "W": 0.06,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -1332,18 +1272,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAskate slot 0",
-    "model": {
-     "N": 0.75,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.01,
-     "SW": 0.02,
-     "W": 0.05,
-     "NW": 0.12
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -1362,18 +1297,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAskate slot 0",
-    "model": {
-     "N": 0.78,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.06,
-     "SW": 0.04,
-     "W": 0.03,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -1392,18 +1322,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAskate slot 0",
-    "model": {
-     "N": 0.8,
-     "NE": 0.02,
-     "E": 0,
-     "SE": 0,
-     "S": 0.04,
-     "SW": 0.03,
-     "W": 0.03,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -1422,18 +1347,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAburst slot 1; SPAflail slot 1",
-    "model": {
-     "N": 0.14,
-     "NE": 0.7,
-     "E": 0.03,
-     "SE": 0.04,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -1452,18 +1372,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAskate slot 1",
-    "model": {
-     "N": 0.1,
-     "NE": 0.71,
-     "E": 0.03,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.03,
-     "W": 0.04,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -1482,18 +1397,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAskate slot 1",
-    "model": {
-     "N": 0.09,
-     "NE": 0.69,
-     "E": 0.02,
-     "SE": 0.03,
-     "S": 0.07,
-     "SW": 0.04,
-     "W": 0.04,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -1512,18 +1422,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAskate slot 1",
-    "model": {
-     "N": 0.07,
-     "NE": 0.75,
-     "E": 0.05,
-     "SE": 0.03,
-     "S": 0.04,
-     "SW": 0.02,
-     "W": 0,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -1542,18 +1447,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAskate slot 1",
-    "model": {
-     "N": 0.07,
-     "NE": 0.78,
-     "E": 0.05,
-     "SE": 0.03,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -2471,24 +2371,10 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.58,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAfake/SPAturnl, NE:SPAfake",
-    "model": {
-     "N": 0.09,
-     "NE": 0.23,
-     "E": 0.23,
-     "SE": 0.22,
-     "S": 0.1,
-     "SW": 0.06,
-     "W": 0.04,
-     "NW": 0.03
-    }
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -2505,23 +2391,14 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "E",
-    "src": "ambiguous",
-    "conf": 0.44,
-    "candidates": [
-     "NE",
-     "E"
-    ],
-    "why": "table slots NE:SPAfake/SPAturnl, E:SPAfake",
-    "model": {
-     "N": 0.03,
-     "NE": 0.23,
-     "E": 0.28,
-     "SE": 0.33,
-     "S": 0.09,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.01
+    "value": "NE",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "ambiguous",
+     "conf": 0.44
     }
    },
    "orientation": {
@@ -2744,24 +2621,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.42,
-    "candidates": [
-     "N",
-     "NE",
-     "NW"
-    ],
-    "why": "table slots N:SPAfake/SPAturnr, NE:SPAfake, NW:SPAfake",
-    "model": {
-     "N": 0.31,
-     "NE": 0.26,
-     "E": 0.17,
-     "SE": 0.08,
-     "S": 0.08,
-     "SW": 0.04,
-     "W": 0.04,
-     "NW": 0.02
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -2779,24 +2641,9 @@
    },
    "direction": {
     "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.43,
-    "candidates": [
-     "N",
-     "NE",
-     "E"
-    ],
-    "why": "table slots N:SPAfake, NE:SPAfake/SPAturnr, E:SPAfake",
-    "model": {
-     "N": 0.04,
-     "NE": 0.41,
-     "E": 0.31,
-     "SE": 0.14,
-     "S": 0.04,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.02
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -3028,18 +2875,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAshotf slot 0",
-    "model": {
-     "N": 0.64,
-     "NE": 0.04,
-     "E": 0.02,
-     "SE": 0.01,
-     "S": 0.03,
-     "SW": 0.1,
-     "W": 0.11,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -3058,18 +2900,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPApassb slot 0; SPAshotf slot 0; SPAshotb slot 0",
-    "model": {
-     "N": 0.71,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.01,
-     "SW": 0.04,
-     "W": 0.08,
-     "NW": 0.14
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -3088,18 +2925,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPApassb slot 0; SPAshotf slot 0; SPAshotb slot 0",
-    "model": {
-     "N": 0.72,
-     "NE": 0.01,
-     "E": 0,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.05,
-     "W": 0.06,
-     "NW": 0.12
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -3118,18 +2950,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPApassf slot 0; SPApassb slot 0; SPAshotf slot 0; SPAshotb slot 0",
-    "model": {
-     "N": 0.79,
-     "NE": 0.04,
-     "E": 0.03,
-     "SE": 0.01,
-     "S": 0.03,
-     "SW": 0.05,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -3148,18 +2975,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPApassf slot 0; SPAshotf slot 0; SPAshotb slot 0",
-    "model": {
-     "N": 0.74,
-     "NE": 0.04,
-     "E": 0.06,
-     "SE": 0.05,
-     "S": 0.03,
-     "SW": 0.04,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -3178,18 +3000,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPApassf slot 0; SPAshotf slot 0; SPAshotb slot 0",
-    "model": {
-     "N": 0.7,
-     "NE": 0.14,
-     "E": 0.07,
-     "SE": 0.05,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -3208,18 +3025,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAshotf slot 1",
-    "model": {
-     "N": 0.11,
-     "NE": 0.64,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.03,
-     "SW": 0.04,
-     "W": 0.06,
-     "NW": 0.09
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -3238,18 +3050,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPApassb slot 1; SPAshotf slot 1; SPAshotb slot 1",
-    "model": {
-     "N": 0.12,
-     "NE": 0.68,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.02,
-     "SW": 0.03,
-     "W": 0.06,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -3268,18 +3075,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPApassb slot 1; SPAshotf slot 1; SPAshotb slot 1",
-    "model": {
-     "N": 0.14,
-     "NE": 0.71,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.05,
-     "SW": 0.02,
-     "W": 0.03,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -3298,18 +3100,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPApassf slot 1; SPApassb slot 1; SPAshotf slot 1; SPAshotb slot 1",
-    "model": {
-     "N": 0.05,
-     "NE": 0.78,
-     "E": 0.08,
-     "SE": 0.07,
-     "S": 0.02,
-     "SW": 0,
-     "W": 0,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -3328,18 +3125,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPApassf slot 1; SPAshotf slot 1; SPAshotb slot 1",
-    "model": {
-     "N": 0.01,
-     "NE": 0.76,
-     "E": 0.1,
-     "SE": 0.06,
-     "S": 0.03,
-     "SW": 0.02,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -3358,18 +3150,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPApassf slot 1; SPAshotf slot 1; SPAshotb slot 1",
-    "model": {
-     "N": 0,
-     "NE": 0.75,
-     "E": 0.11,
-     "SE": 0.07,
-     "S": 0.04,
-     "SW": 0.02,
-     "W": 0,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -4472,18 +4259,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAstop slot 0",
-    "model": {
-     "N": 0.8,
-     "NE": 0.06,
-     "E": 0.04,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -4502,18 +4284,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAstop slot 0",
-    "model": {
-     "N": 0.76,
-     "NE": 0.04,
-     "E": 0.01,
-     "SE": 0.03,
-     "S": 0.03,
-     "SW": 0.02,
-     "W": 0.06,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -4532,18 +4309,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAstop slot 1",
-    "model": {
-     "N": 0.01,
-     "NE": 0.9,
-     "E": 0.04,
-     "SE": 0.02,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -4562,18 +4334,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAstop slot 1",
-    "model": {
-     "N": 0.01,
-     "NE": 0.87,
-     "E": 0.05,
-     "SE": 0.03,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -4952,18 +4719,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAglideback slot 0; SPAskateback slot 0",
-    "model": {
-     "N": 0.81,
-     "NE": 0.05,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.04,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -4982,18 +4744,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAskateback slot 0",
-    "model": {
-     "N": 0.82,
-     "NE": 0.05,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.03,
-     "SW": 0.02,
-     "W": 0.03,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -5012,18 +4769,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAskateback slot 0",
-    "model": {
-     "N": 0.74,
-     "NE": 0.08,
-     "E": 0.02,
-     "SE": 0.04,
-     "S": 0.04,
-     "SW": 0.04,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -5042,18 +4794,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAglideback slot 1; SPAskateback slot 1",
-    "model": {
-     "N": 0.02,
-     "NE": 0.8,
-     "E": 0.06,
-     "SE": 0.06,
-     "S": 0.04,
-     "SW": 0.02,
-     "W": 0,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -5072,18 +4819,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAskateback slot 1",
-    "model": {
-     "N": 0.02,
-     "NE": 0.75,
-     "E": 0.04,
-     "SE": 0.09,
-     "S": 0.05,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -5102,18 +4844,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAskateback slot 1",
-    "model": {
-     "N": 0.1,
-     "NE": 0.71,
-     "E": 0.05,
-     "SE": 0.07,
-     "S": 0.02,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -5672,18 +5409,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAcelebrate slot 0",
-    "model": {
-     "N": 0.75,
-     "NE": 0.06,
-     "E": 0.04,
-     "SE": 0.03,
-     "S": 0.02,
-     "SW": 0.05,
-     "W": 0.01,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -5702,18 +5434,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAcelebrate slot 0",
-    "model": {
-     "N": 0.63,
-     "NE": 0.09,
-     "E": 0.02,
-     "SE": 0.03,
-     "S": 0.09,
-     "SW": 0.06,
-     "W": 0.03,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -5732,18 +5459,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAcelebrate slot 1",
-    "model": {
-     "N": 0.02,
-     "NE": 0.76,
-     "E": 0.13,
-     "SE": 0.07,
-     "S": 0.01,
-     "SW": 0,
-     "W": 0,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -5762,18 +5484,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAcelebrate slot 1",
-    "model": {
-     "N": 0.08,
-     "NE": 0.72,
-     "E": 0.03,
-     "SE": 0.05,
-     "S": 0.04,
-     "SW": 0.02,
-     "W": 0.03,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -6152,18 +5869,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPApump slot 0",
-    "model": {
-     "N": 0.7,
-     "NE": 0.1,
-     "E": 0.07,
-     "SE": 0.04,
-     "S": 0.01,
-     "SW": 0.04,
-     "W": 0.01,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -6182,18 +5894,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPApump slot 0",
-    "model": {
-     "N": 0.73,
-     "NE": 0.05,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.01,
-     "SW": 0.06,
-     "W": 0.05,
-     "NW": 0.09
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -6212,18 +5919,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPApump slot 1",
-    "model": {
-     "N": 0.02,
-     "NE": 0.79,
-     "E": 0.1,
-     "SE": 0.04,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -6242,18 +5944,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPApump slot 1",
-    "model": {
-     "N": 0.04,
-     "NE": 0.74,
-     "E": 0.05,
-     "SE": 0.04,
-     "S": 0.02,
-     "SW": 0.05,
-     "W": 0.01,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -6632,18 +6329,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAstanley slot 0",
-    "model": {
-     "N": 0.74,
-     "NE": 0.05,
-     "E": 0.04,
-     "SE": 0.05,
-     "S": 0.03,
-     "SW": 0.05,
-     "W": 0.03,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -6662,18 +6354,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAstanley slot 1",
-    "model": {
-     "N": 0.09,
-     "NE": 0.69,
-     "E": 0.04,
-     "SE": 0.07,
-     "S": 0.03,
-     "SW": 0.04,
-     "W": 0.01,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -6872,18 +6559,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAhipchkl slot 0",
-    "model": {
-     "N": 0.7,
-     "NE": 0.01,
-     "E": 0,
-     "SE": 0.01,
-     "S": 0.01,
-     "SW": 0.06,
-     "W": 0.12,
-     "NW": 0.09
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -6902,18 +6584,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAhipchkl slot 1",
-    "model": {
-     "N": 0.08,
-     "NE": 0.69,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.03,
-     "SW": 0.06,
-     "W": 0.07,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -7120,18 +6797,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAhipchkr slot 0",
-    "model": {
-     "N": 0.76,
-     "NE": 0.03,
-     "E": 0,
-     "SE": 0.02,
-     "S": 0.05,
-     "SW": 0.05,
-     "W": 0.04,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -7150,18 +6822,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAhipchkr slot 1",
-    "model": {
-     "N": 0.05,
-     "NE": 0.74,
-     "E": 0.08,
-     "SE": 0.06,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -7368,18 +7035,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAshoulderchkl slot 0",
-    "model": {
-     "N": 0.74,
-     "NE": 0.08,
-     "E": 0.04,
-     "SE": 0.04,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0.01,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -7398,18 +7060,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAshoulderchkl slot 1",
-    "model": {
-     "N": 0,
-     "NE": 0.72,
-     "E": 0.15,
-     "SE": 0.08,
-     "S": 0.04,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -7616,18 +7273,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAshoulderchkr slot 0",
-    "model": {
-     "N": 0.71,
-     "NE": 0.01,
-     "E": 0,
-     "SE": 0.02,
-     "S": 0.03,
-     "SW": 0.04,
-     "W": 0.1,
-     "NW": 0.09
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -7646,18 +7298,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAshoulderchkr slot 1",
-    "model": {
-     "N": 0.06,
-     "NE": 0.67,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.01,
-     "SW": 0.07,
-     "W": 0.09,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -7856,23 +7503,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.72,
-    "candidates": [
-     "N",
-     "E"
-    ],
-    "why": "table slots N:SPAfaceoff/SPAsweepchk, E:SPAfake",
-    "model": {
-     "N": 0.44,
-     "NE": 0.1,
-     "E": 0.05,
-     "SE": 0.07,
-     "S": 0.13,
-     "SW": 0.07,
-     "W": 0.06,
-     "NW": 0.08
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -7890,18 +7523,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAsweepchk slot 0; SPAfaceoff slot 0",
-    "model": {
-     "N": 0.75,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.03,
-     "W": 0.03,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -7920,23 +7548,9 @@
    },
    "direction": {
     "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.47,
-    "candidates": [
-     "NE",
-     "SE"
-    ],
-    "why": "table slots NE:SPAsweepchk, SE:SPAfake",
-    "model": {
-     "N": 0.01,
-     "NE": 0.35,
-     "E": 0.32,
-     "SE": 0.24,
-     "S": 0.04,
-     "SW": 0.02,
-     "W": 0.01,
-     "NW": 0.01
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -7954,18 +7568,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAsweepchk slot 1",
-    "model": {
-     "N": 0.01,
-     "NE": 0.69,
-     "E": 0.09,
-     "SE": 0.14,
-     "S": 0.04,
-     "SW": 0.02,
-     "W": 0,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -8405,26 +8014,10 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.27,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "NW"
-    ],
-    "why": "table slots N:SPAfallback/SPAinjury1/SPAinjuryfall, NE:SPAinjury1/SPAinjuryfall, E:SPAinjury1/SPAinjuryfall, NW:SPAinjury1/SPAinjuryfall",
-    "model": {
-     "N": 0.15,
-     "NE": 0.24,
-     "E": 0.14,
-     "SE": 0.07,
-     "S": 0.04,
-     "SW": 0.1,
-     "W": 0.09,
-     "NW": 0.17
-    }
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -8441,26 +8034,10 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.36,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "NW"
-    ],
-    "why": "table slots N:SPAfallback/SPAinjury1/SPAinjuryfall, NE:SPAinjury1/SPAinjuryfall, E:SPAinjury1/SPAinjuryfall, NW:SPAinjury1/SPAinjuryfall",
-    "model": {
-     "N": 0.14,
-     "NE": 0.33,
-     "E": 0.15,
-     "SE": 0.11,
-     "S": 0.04,
-     "SW": 0.08,
-     "W": 0.04,
-     "NW": 0.11
-    }
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -8478,25 +8055,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.25,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "NW"
-    ],
-    "why": "table slots N:SPAfallback/SPAflip/SPAinjury1, NE:SPAinjury1/SPAinjuryfall, E:SPAinjury1/SPAinjuryfall, NW:SPAinjury1/SPAinjuryfall",
-    "model": {
-     "N": 0.13,
-     "NE": 0.09,
-     "E": 0.1,
-     "SE": 0.12,
-     "S": 0.2,
-     "SW": 0.21,
-     "W": 0.06,
-     "NW": 0.09
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "face_up",
@@ -8513,24 +8074,10 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.68,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardfront/SPAfallback/SPAflip, NE:SPAboardfront",
-    "model": {
-     "N": 0.05,
-     "NE": 0.28,
-     "E": 0.14,
-     "SE": 0.08,
-     "S": 0.04,
-     "SW": 0.11,
-     "W": 0.12,
-     "NW": 0.18
-    }
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "face_up",
@@ -8548,19 +8095,9 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAfallback slot 1",
-    "model": {
-     "N": 0.03,
-     "NE": 0.73,
-     "E": 0.07,
-     "SE": 0.06,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.03,
-     "NW": 0.03
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -8578,19 +8115,9 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAfallback slot 1",
-    "model": {
-     "N": 0.03,
-     "NE": 0.71,
-     "E": 0.04,
-     "SE": 0.06,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.05,
-     "NW": 0.05
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -8608,19 +8135,9 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAfallback slot 1; SPAflip slot 1",
-    "model": {
-     "N": 0.03,
-     "NE": 0.65,
-     "E": 0.05,
-     "SE": 0.08,
-     "S": 0.03,
-     "SW": 0.09,
-     "W": 0.04,
-     "NW": 0.04
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "face_up",
@@ -8638,19 +8155,9 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAfallback slot 1; SPAflip slot 1",
-    "model": {
-     "N": 0.05,
-     "NE": 0.69,
-     "E": 0.08,
-     "SE": 0.04,
-     "S": 0.02,
-     "SW": 0.03,
-     "W": 0.04,
-     "NW": 0.06
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "face_up",
@@ -8757,26 +8264,14 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.18,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S"
-    ],
-    "why": "table slots N:SPAbenchcheckr, NE:SPAbenchcheckl/SPAbenchcheckr, E:SPAbenchcheckl/SPAbenchcheckr/SPAboardleft, SE:SPAbenchcheckl/SPAbenchcheckr/SPAboardleft, S:SPAbenchcheckr",
-    "model": {
-     "N": 0.16,
-     "NE": 0.18,
-     "E": 0.12,
-     "SE": 0.17,
-     "S": 0.16,
-     "SW": 0.08,
-     "W": 0.06,
-     "NW": 0.07
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.18
     }
    },
    "orientation": {
@@ -9266,26 +8761,14 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "N",
-    "src": "ambiguous",
-    "conf": 0.24,
-    "candidates": [
-     "N",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:SPAbenchcheckl, S:SPAbenchcheckl, SW:SPAbenchcheckl/SPAbenchcheckr, W:SPAbenchcheckl/SPAbenchcheckr/SPAboardleft, NW:SPAbenchcheckl/SPAbenchcheckr/SPAboardleft",
-    "model": {
-     "N": 0.24,
-     "NE": 0.1,
-     "E": 0.07,
-     "SE": 0.03,
-     "S": 0.08,
-     "SW": 0.18,
-     "W": 0.13,
-     "NW": 0.17
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "ambiguous",
+     "conf": 0.24
     }
    },
    "orientation": {
@@ -9424,18 +8907,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAfallfwd slot 0",
-    "model": {
-     "N": 0.84,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -9454,18 +8932,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAfallfwd slot 0",
-    "model": {
-     "N": 0.81,
-     "NE": 0.05,
-     "E": 0.05,
-     "SE": 0.03,
-     "S": 0.02,
-     "SW": 0,
-     "W": 0.01,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -9484,18 +8957,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAfallfwd slot 0",
-    "model": {
-     "N": 0.74,
-     "NE": 0.05,
-     "E": 0.02,
-     "SE": 0.05,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.02,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -9514,23 +8982,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.63,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardback/SPAboardleft/SPAboardright, NE:SPAboardback/SPAboardleft/SPAboardright",
-    "model": {
-     "N": 0.34,
-     "NE": 0.09,
-     "E": 0.03,
-     "SE": 0.04,
-     "S": 0.08,
-     "SW": 0.11,
-     "W": 0.1,
-     "NW": 0.2
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "face_down",
@@ -9548,18 +9002,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAfallfwd slot 1",
-    "model": {
-     "N": 0.1,
-     "NE": 0.67,
-     "E": 0.11,
-     "SE": 0.03,
-     "S": 0.01,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -9578,18 +9027,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAfallfwd slot 1",
-    "model": {
-     "N": 0.03,
-     "NE": 0.73,
-     "E": 0.11,
-     "SE": 0.03,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -9608,18 +9052,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAfallfwd slot 1",
-    "model": {
-     "N": 0.05,
-     "NE": 0.69,
-     "E": 0.02,
-     "SE": 0.03,
-     "S": 0.02,
-     "SW": 0.09,
-     "W": 0.05,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -9638,18 +9077,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAfallfwd slot 1",
-    "model": {
-     "N": 0.05,
-     "NE": 0.65,
-     "E": 0.14,
-     "SE": 0.07,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -10400,22 +9834,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.56,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardback/SPAboardfront/SPAboardleft, NE:SPAboardback/SPAboardfront/SPAboardleft",
-    "model": {
-     "N": 0.13,
-     "NE": 0.3,
-     "E": 0.13,
-     "SE": 0.12,
-     "S": 0.08,
-     "SW": 0.07,
-     "W": 0.07,
-     "NW": 0.1
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.56
     }
    },
    "orientation": {
@@ -10434,18 +9859,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAfallfwd slot 1; SPAfallback slot 1; SPAflip slot 1",
-    "model": {
-     "N": 0.02,
-     "NE": 0.77,
-     "E": 0.12,
-     "SE": 0.04,
-     "S": 0.01,
-     "SW": 0.02,
-     "W": 0,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -10662,18 +10082,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAHold slot 0; SPAHold2 slot 0",
-    "model": {
-     "N": 0.61,
-     "NE": 0.1,
-     "E": 0.08,
-     "SE": 0.07,
-     "S": 0.04,
-     "SW": 0.03,
-     "W": 0.02,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -10692,18 +10107,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAHold slot 1; SPAHold2 slot 1",
-    "model": {
-     "N": 0.03,
-     "NE": 0.78,
-     "E": 0.09,
-     "SE": 0.04,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -11867,27 +11277,14 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.26,
-    "candidates": [
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W"
-    ],
-    "why": "table slots NE:SPAwallleft/SPAwallright, E:SPAwallleft/SPAwallright, SE:SPAwallleft/SPAwallright, S:SPAwallleft/SPAwallright, SW:SPAwallleft/SPAwallright, W:SPAwallleft/SPAwallright",
-    "model": {
-     "N": 0.2,
-     "NE": 0.22,
-     "E": 0.11,
-     "SE": 0.1,
-     "S": 0.05,
-     "SW": 0.15,
-     "W": 0.06,
-     "NW": 0.1
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.26
     }
    },
    "orientation": {
@@ -11981,19 +11378,14 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAwallright slot 0; SPAwallleft slot 0",
-    "model": {
-     "N": 0.69,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.02,
-     "SW": 0.1,
-     "W": 0.09,
-     "NW": 0.07
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -12011,19 +11403,14 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAwallright slot 0; SPAwallleft slot 0",
-    "model": {
-     "N": 0.68,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.01,
-     "S": 0.02,
-     "SW": 0.08,
-     "W": 0.08,
-     "NW": 0.07
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -12041,19 +11428,14 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAwallright slot 0; SPAwallleft slot 0",
-    "model": {
-     "N": 0.66,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.02,
-     "SW": 0.06,
-     "W": 0.12,
-     "NW": 0.11
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -17161,18 +16543,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAcatch slot 0",
-    "model": {
-     "N": 0.77,
-     "NE": 0.02,
-     "E": 0.03,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.04,
-     "W": 0.03,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -17191,18 +16568,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAcatch slot 0",
-    "model": {
-     "N": 0.78,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.06,
-     "SW": 0.02,
-     "W": 0.06,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -17221,18 +16593,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAcatch slot 1",
-    "model": {
-     "N": 0.06,
-     "NE": 0.79,
-     "E": 0.04,
-     "SE": 0.05,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -17251,18 +16618,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAcatch slot 1",
-    "model": {
-     "N": 0.01,
-     "NE": 0.82,
-     "E": 0.1,
-     "SE": 0.06,
-     "S": 0,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -17641,18 +17003,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAhook slot 0; SPAhook2 slot 0",
-    "model": {
-     "N": 0.79,
-     "NE": 0.03,
-     "E": 0.05,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.03,
-     "W": 0.03,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -17671,18 +17028,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAhook2 slot 0",
-    "model": {
-     "N": 0.75,
-     "NE": 0.06,
-     "E": 0.04,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.02,
-     "W": 0.01,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -17701,18 +17053,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAhook slot 1; SPAhook2 slot 1",
-    "model": {
-     "N": 0.01,
-     "NE": 0.77,
-     "E": 0.12,
-     "SE": 0.07,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -17731,18 +17078,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAhook2 slot 1",
-    "model": {
-     "N": 0.03,
-     "NE": 0.78,
-     "E": 0.1,
-     "SE": 0.05,
-     "S": 0.03,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -18125,18 +17467,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAstumble slot 0",
-    "model": {
-     "N": 0.71,
-     "NE": 0.03,
-     "E": 0.01,
-     "SE": 0.03,
-     "S": 0.06,
-     "SW": 0.04,
-     "W": 0.05,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -18155,18 +17492,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAstumble slot 0",
-    "model": {
-     "N": 0.73,
-     "NE": 0.09,
-     "E": 0.04,
-     "SE": 0.03,
-     "S": 0.03,
-     "SW": 0.04,
-     "W": 0.02,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -18185,18 +17517,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAstumble slot 0",
-    "model": {
-     "N": 0.74,
-     "NE": 0.08,
-     "E": 0.04,
-     "SE": 0.05,
-     "S": 0.04,
-     "SW": 0.02,
-     "W": 0.01,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -18215,18 +17542,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAstumble slot 1",
-    "model": {
-     "N": 0.01,
-     "NE": 0.72,
-     "E": 0.12,
-     "SE": 0.09,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -18245,18 +17567,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAstumble slot 1",
-    "model": {
-     "N": 0.09,
-     "NE": 0.75,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.04,
-     "W": 0.03,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -18275,18 +17592,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAstumble slot 1",
-    "model": {
-     "N": 0.01,
-     "NE": 0.72,
-     "E": 0.09,
-     "SE": 0.06,
-     "S": 0.07,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -18849,25 +18161,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.29,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "NW"
-    ],
-    "why": "table slots N:SPAflip, NE:SPAflip, E:SPAflip, NW:SPAflip",
-    "model": {
-     "N": 0.12,
-     "NE": 0.08,
-     "E": 0.05,
-     "SE": 0.08,
-     "S": 0.22,
-     "SW": 0.26,
-     "W": 0.11,
-     "NW": 0.08
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -18885,25 +18181,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.27,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "NW"
-    ],
-    "why": "table slots N:SPAflip, NE:SPAflip, E:SPAflip, NW:SPAflip",
-    "model": {
-     "N": 0.12,
-     "NE": 0.07,
-     "E": 0.09,
-     "SE": 0.13,
-     "S": 0.26,
-     "SW": 0.17,
-     "W": 0.09,
-     "NW": 0.07
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -18956,25 +18236,14 @@
     "why": "SPF player group (player)"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.25,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "NW"
-    ],
-    "why": "table slots N:SPAflip, NE:SPAflip, E:SPAflip, NW:SPAflip",
-    "model": {
-     "N": 0.14,
-     "NE": 0.15,
-     "E": 0.14,
-     "SE": 0.16,
-     "S": 0.16,
-     "SW": 0.12,
-     "W": 0.08,
-     "NW": 0.05
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.25
     }
    },
    "orientation": {
@@ -19137,25 +18406,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.29,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "NW"
-    ],
-    "why": "table slots N:SPAinjury1, NE:SPAinjury1, E:SPAinjury1, NW:SPAinjury1",
-    "model": {
-     "N": 0.13,
-     "NE": 0.08,
-     "E": 0.07,
-     "SE": 0.22,
-     "S": 0.17,
-     "SW": 0.19,
-     "W": 0.07,
-     "NW": 0.08
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -19173,25 +18426,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.22,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "NW"
-    ],
-    "why": "table slots N:SPAinjury1, NE:SPAinjury1, E:SPAinjury1, NW:SPAinjury1",
-    "model": {
-     "N": 0.1,
-     "NE": 0.09,
-     "E": 0.1,
-     "SE": 0.17,
-     "S": 0.19,
-     "SW": 0.18,
-     "W": 0.09,
-     "NW": 0.07
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -19208,25 +18445,14 @@
     "why": "SPF player group (injury)"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.23,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "NW"
-    ],
-    "why": "table slots N:SPAinjury1, NE:SPAinjury1, E:SPAinjury1, NW:SPAinjury1",
-    "model": {
-     "N": 0.1,
-     "NE": 0.12,
-     "E": 0.11,
-     "SE": 0.12,
-     "S": 0.17,
-     "SW": 0.23,
-     "W": 0.08,
-     "NW": 0.08
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.23
     }
    },
    "orientation": {
@@ -19245,25 +18471,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.24,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "NW"
-    ],
-    "why": "table slots N:SPAinjury1, NE:SPAinjury1, E:SPAinjury1, NW:SPAinjury1",
-    "model": {
-     "N": 0.14,
-     "NE": 0.12,
-     "E": 0.09,
-     "SE": 0.13,
-     "S": 0.12,
-     "SW": 0.21,
-     "W": 0.08,
-     "NW": 0.11
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -19281,25 +18491,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.22,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "NW"
-    ],
-    "why": "table slots N:SPAinjury1, NE:SPAinjury1, E:SPAinjury1, NW:SPAinjury1",
-    "model": {
-     "N": 0.1,
-     "NE": 0.09,
-     "E": 0.1,
-     "SE": 0.17,
-     "S": 0.19,
-     "SW": 0.18,
-     "W": 0.09,
-     "NW": 0.07
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -19316,25 +18510,14 @@
     "why": "SPF player group (injury)"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.23,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "NW"
-    ],
-    "why": "table slots N:SPAinjury1, NE:SPAinjury1, E:SPAinjury1, NW:SPAinjury1",
-    "model": {
-     "N": 0.1,
-     "NE": 0.12,
-     "E": 0.11,
-     "SE": 0.12,
-     "S": 0.17,
-     "SW": 0.23,
-     "W": 0.08,
-     "NW": 0.08
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.23
     }
    },
    "orientation": {
@@ -21489,29 +20672,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "model",
-    "conf": 0.24,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "not in any animation table; shape model",
-    "model": {
-     "N": 0.41,
-     "NE": 0.06,
-     "E": 0.04,
-     "SE": 0.02,
-     "S": 0.06,
-     "SW": 0.08,
-     "W": 0.1,
-     "NW": 0.24
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -21529,29 +20692,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "model",
-    "conf": 0.42,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "not in any animation table; shape model",
-    "model": {
-     "N": 0.69,
-     "NE": 0.07,
-     "E": 0.03,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.07,
-     "W": 0.02,
-     "NW": 0.04
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -21569,29 +20712,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "model",
-    "conf": 0.18,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "not in any animation table; shape model",
-    "model": {
-     "N": 0.3,
-     "NE": 0.09,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.16,
-     "W": 0.16,
-     "NW": 0.21
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -21609,29 +20732,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "model",
-    "conf": 0.25,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "not in any animation table; shape model",
-    "model": {
-     "N": 0.42,
-     "NE": 0.26,
-     "E": 0.06,
-     "SE": 0.04,
-     "S": 0.06,
-     "SW": 0.04,
-     "W": 0.05,
-     "NW": 0.08
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -21649,29 +20752,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "model",
-    "conf": 0.27,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "not in any animation table; shape model",
-    "model": {
-     "N": 0.45,
-     "NE": 0.27,
-     "E": 0.07,
-     "SE": 0.05,
-     "S": 0.04,
-     "SW": 0.04,
-     "W": 0.02,
-     "NW": 0.05
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -21689,28 +20772,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "model",
-    "conf": 0.2,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "not in any animation table; shape model",
-    "model": {
-     "N": 0.18,
-     "NE": 0.33,
-     "E": 0.17,
-     "SE": 0.13,
-     "S": 0.06,
-     "SW": 0.06,
-     "W": 0.03,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "model",
+     "conf": 0.2
     }
    },
    "orientation": {
@@ -21729,28 +20797,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "model",
-    "conf": 0.18,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "not in any animation table; shape model",
-    "model": {
-     "N": 0.15,
-     "NE": 0.3,
-     "E": 0.17,
-     "SE": 0.14,
-     "S": 0.12,
-     "SW": 0.04,
-     "W": 0.06,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "model",
+     "conf": 0.18
     }
    },
    "orientation": {
@@ -21848,29 +20901,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "NE",
-    "src": "model",
-    "conf": 0.17,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "not in any animation table; shape model",
-    "model": {
-     "N": 0.07,
-     "NE": 0.28,
-     "E": 0.18,
-     "SE": 0.26,
-     "S": 0.11,
-     "SW": 0.05,
-     "W": 0.02,
-     "NW": 0.03
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "model",
+     "conf": 0.17
     }
    },
    "orientation": {
@@ -22329,23 +21367,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.63,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardfront, NE:SPAboardfront",
-    "model": {
-     "N": 0.29,
-     "NE": 0.08,
-     "E": 0.08,
-     "SE": 0.07,
-     "S": 0.14,
-     "SW": 0.13,
-     "W": 0.09,
-     "NW": 0.13
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -22363,23 +21387,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.44,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardfront, NE:SPAboardfront",
-    "model": {
-     "N": 0.12,
-     "NE": 0.1,
-     "E": 0.08,
-     "SE": 0.12,
-     "S": 0.23,
-     "SW": 0.13,
-     "W": 0.13,
-     "NW": 0.1
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -22397,23 +21407,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.56,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardfront, NE:SPAboardfront",
-    "model": {
-     "N": 0.31,
-     "NE": 0.13,
-     "E": 0.09,
-     "SE": 0.13,
-     "S": 0.15,
-     "SW": 0.08,
-     "W": 0.05,
-     "NW": 0.06
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -22430,23 +21426,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.65,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardfront, NE:SPAboardfront",
-    "model": {
-     "N": 0.08,
-     "NE": 0.35,
-     "E": 0.27,
-     "SE": 0.12,
-     "S": 0.07,
-     "SW": 0.03,
-     "W": 0.03,
-     "NW": 0.05
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.65
     }
    },
    "orientation": {
@@ -22901,23 +21888,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.65,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardright, NE:SPAboardright",
-    "model": {
-     "N": 0.18,
-     "NE": 0.04,
-     "E": 0.01,
-     "SE": 0.03,
-     "S": 0.06,
-     "SW": 0.18,
-     "W": 0.18,
-     "NW": 0.31
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -22935,23 +21908,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.56,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardright, NE:SPAboardright",
-    "model": {
-     "N": 0.3,
-     "NE": 0.13,
-     "E": 0.03,
-     "SE": 0.08,
-     "S": 0.13,
-     "SW": 0.13,
-     "W": 0.11,
-     "NW": 0.1
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -22969,23 +21928,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.67,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardright, NE:SPAboardright",
-    "model": {
-     "N": 0.31,
-     "NE": 0.06,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.1,
-     "SW": 0.17,
-     "W": 0.14,
-     "NW": 0.19
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -23003,23 +21948,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.71,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardright, NE:SPAboardright",
-    "model": {
-     "N": 0.4,
-     "NE": 0.05,
-     "E": 0.03,
-     "SE": 0.03,
-     "S": 0.06,
-     "SW": 0.09,
-     "W": 0.11,
-     "NW": 0.24
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -23457,23 +22388,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.48,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardback, NE:SPAboardback",
-    "model": {
-     "N": 0.22,
-     "NE": 0.15,
-     "E": 0.07,
-     "SE": 0.08,
-     "S": 0.12,
-     "SW": 0.12,
-     "W": 0.08,
-     "NW": 0.16
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -23491,23 +22408,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.43,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardback, NE:SPAboardback",
-    "model": {
-     "N": 0.2,
-     "NE": 0.17,
-     "E": 0.09,
-     "SE": 0.09,
-     "S": 0.11,
-     "SW": 0.12,
-     "W": 0.09,
-     "NW": 0.14
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -23525,23 +22428,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.67,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardback, NE:SPAboardback",
-    "model": {
-     "N": 0.3,
-     "NE": 0.06,
-     "E": 0.03,
-     "SE": 0.04,
-     "S": 0.11,
-     "SW": 0.18,
-     "W": 0.13,
-     "NW": 0.15
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -23559,23 +22448,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.71,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardback, NE:SPAboardback",
-    "model": {
-     "N": 0.4,
-     "NE": 0.05,
-     "E": 0.03,
-     "SE": 0.03,
-     "S": 0.06,
-     "SW": 0.09,
-     "W": 0.11,
-     "NW": 0.24
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -24036,23 +22911,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.68,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardleft, NE:SPAboardleft",
-    "model": {
-     "N": 0.04,
-     "NE": 0.22,
-     "E": 0.26,
-     "SE": 0.32,
-     "S": 0.11,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.01
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.68
     }
    },
    "orientation": {
@@ -24071,23 +22937,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.51,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardleft, NE:SPAboardleft",
-    "model": {
-     "N": 0.24,
-     "NE": 0.14,
-     "E": 0.09,
-     "SE": 0.12,
-     "S": 0.18,
-     "SW": 0.11,
-     "W": 0.06,
-     "NW": 0.07
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -24105,23 +22957,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.67,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardleft, NE:SPAboardleft",
-    "model": {
-     "N": 0.31,
-     "NE": 0.06,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.1,
-     "SW": 0.17,
-     "W": 0.14,
-     "NW": 0.19
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
@@ -24139,23 +22977,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.71,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:SPAboardleft, NE:SPAboardleft",
-    "model": {
-     "N": 0.4,
-     "NE": 0.05,
-     "E": 0.03,
-     "SE": 0.03,
-     "S": 0.06,
-     "SW": 0.09,
-     "W": 0.11,
-     "NW": 0.24
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -24593,18 +23417,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAbenchcheckl slot 0",
-    "model": {
-     "N": 0.71,
-     "NE": 0.06,
-     "E": 0.04,
-     "SE": 0.06,
-     "S": 0.05,
-     "SW": 0.03,
-     "W": 0.02,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -24623,18 +23442,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAbenchcheckl slot 0",
-    "model": {
-     "N": 0.66,
-     "NE": 0.04,
-     "E": 0.05,
-     "SE": 0.09,
-     "S": 0.05,
-     "SW": 0.04,
-     "W": 0.04,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -24872,24 +23686,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.39,
-    "candidates": [
-     "NE",
-     "E",
-     "SE"
-    ],
-    "why": "table slots NE:SPAbenchcheckl, E:SPAbenchcheckl, SE:SPAbenchcheckl",
-    "model": {
-     "N": 0.15,
-     "NE": 0.2,
-     "E": 0.14,
-     "SE": 0.07,
-     "S": 0.09,
-     "SW": 0.13,
-     "W": 0.11,
-     "NW": 0.12
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.39
     }
    },
    "orientation": {
@@ -24911,24 +23715,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.32,
-    "candidates": [
-     "NE",
-     "E",
-     "SE"
-    ],
-    "why": "table slots NE:SPAbenchcheckl, E:SPAbenchcheckl, SE:SPAbenchcheckl",
-    "model": {
-     "N": 0.11,
-     "NE": 0.15,
-     "E": 0.11,
-     "SE": 0.11,
-     "S": 0.14,
-     "SW": 0.23,
-     "W": 0.06,
-     "NW": 0.09
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.32
     }
    },
    "orientation": {
@@ -24946,24 +23740,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.38,
-    "candidates": [
-     "NE",
-     "E",
-     "SE"
-    ],
-    "why": "table slots NE:SPAbenchcheckl, E:SPAbenchcheckl, SE:SPAbenchcheckl",
-    "model": {
-     "N": 0.13,
-     "NE": 0.15,
-     "E": 0.08,
-     "SE": 0.09,
-     "S": 0.15,
-     "SW": 0.19,
-     "W": 0.11,
-     "NW": 0.09
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.38
     }
    },
    "orientation": {
@@ -24981,24 +23765,14 @@
     "why": "census category player"
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.41,
-    "candidates": [
-     "NE",
-     "E",
-     "SE"
-    ],
-    "why": "table slots NE:SPAbenchcheckl, E:SPAbenchcheckl, SE:SPAbenchcheckl",
-    "model": {
-     "N": 0.16,
-     "NE": 0.16,
-     "E": 0.1,
-     "SE": 0.05,
-     "S": 0.04,
-     "SW": 0.21,
-     "W": 0.14,
-     "NW": 0.14
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.41
     }
    },
    "orientation": {
@@ -25083,18 +23857,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAbenchcheckr slot 0",
-    "model": {
-     "N": 0.72,
-     "NE": 0.03,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.06,
-     "SW": 0.05,
-     "W": 0.05,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -25113,18 +23882,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAbenchcheckr slot 0",
-    "model": {
-     "N": 0.71,
-     "NE": 0.02,
-     "E": 0.05,
-     "SE": 0.03,
-     "S": 0.08,
-     "SW": 0.06,
-     "W": 0.02,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -25577,18 +24341,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: SPAcrosscheck slot 0",
-    "model": {
-     "N": 0.67,
-     "NE": 0.02,
-     "E": 0,
-     "SE": 0.01,
-     "S": 0.02,
-     "SW": 0.09,
-     "W": 0.11,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -25607,18 +24366,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: SPAcrosscheck slot 1",
-    "model": {
-     "N": 0.02,
-     "NE": 0.78,
-     "E": 0.07,
-     "SE": 0.04,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
