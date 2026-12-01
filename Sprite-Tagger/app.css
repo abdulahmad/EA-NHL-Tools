@@ -92,3 +92,20 @@ button:disabled{opacity:.45;cursor:default}
 #sidehandle:hover,#sidehandle.drag{background:rgba(255,212,0,.35)}
 body.sidedrag{cursor:ew-resize;user-select:none}
 body.sidedrag #sheetwrap{pointer-events:none}
+
+/* adjacency matrix: compact so it fits without scrolling right */
+table.adj{border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums;width:auto;max-width:100%}
+table.adj td,table.adj th{border:1px solid #555;padding:1px 2px;text-align:center;line-height:1.15;white-space:nowrap}
+table.adj th{font-weight:bold;color:#fff}
+table.adj th.r{text-align:left;padding:1px 4px 1px 2px}
+table.adj .adjp{display:block;font-weight:bold;color:#fff}
+table.adj .adjn{display:block;color:#ccc;font-size:10px}
+table.adj .adjz{color:#777}
+#adjbody{display:flex;gap:10px;align-items:flex-start;flex-wrap:nowrap;max-width:100%}
+#adjwrap{flex:1 1 auto;min-width:0;overflow-x:hidden}
+#adjleg{flex:0 0 200px;min-width:0;max-width:200px;display:flex;flex-direction:column;gap:2px;margin:0;font-size:12px;line-height:1.25}
+#adjleg .item{display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;max-width:100%}
+#adjleg .abbr{font-weight:bold;flex:0 0 auto}
+.adjmode{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:6px 0 8px}
+.adjmode label{display:inline-flex;gap:6px;align-items:center;font-weight:bold}
+#adjnote{font-size:13px;color:var(--dim);margin:6px 0 8px;max-width:52rem}

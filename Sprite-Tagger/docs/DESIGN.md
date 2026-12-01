@@ -165,10 +165,16 @@ where a frame appears. Palette options are the Genesis ones (zone-view, Abdul's 
 ### Adjacency rules
 
 `adjacency.py` counts, over all player frames and all goalie frames of a game, which palette values touch which
-(4-neighbour, transparent included). `validate_adjacency.py` flags pixels in a new or backported sprite whose
-neighbour pairs never (or rarely, `--min`) appear in the real frames. The tool shows the 94G matrix and, for 95 PC,
-a per-zone neighbour list. Later: per-direction and per-sub-zone adjacency (e.g. what may touch the left glove when
-facing E).
+(transparent included). It writes a 4-neighbour table (`pairs`: up, down, left, right) and an 8-neighbour table
+(`pairs8`: those four plus the diagonals). `validate_adjacency.py` flags pixels in a new or backported sprite whose
+neighbour pairs never (or rarely, `--min`) appear in the real frames. `--mode 4` (the default) uses `pairs`;
+`--mode 8` uses `pairs8`. Existing invocations with no `--mode` stay on 4-neighbour. The tool shows a compact
+matrix (Genesis / SNES line-2 zones) with 3–5 letter short forms (T, BLD, BLK, PNTD, …) for column and row
+labels, a legend (short form = index + full name + swatch), and in each cell the contact count plus that
+count as a percent of the row zone's total neighbour contacts (rows sum to 100%). A toggle switches 4- and
+8-neighbour (default 4). For 95 PC (many palette values) it still shows a per-zone neighbour list, also with
+count, row %, and the same toggle. Later: per-direction and per-sub-zone adjacency (e.g. what may touch the
+left glove when facing E).
 
 ## Roadmap
 

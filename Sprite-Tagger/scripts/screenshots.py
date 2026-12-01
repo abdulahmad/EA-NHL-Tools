@@ -69,6 +69,43 @@ with sync_playwright() as p:
         }""")
         print('sample20-state',st)
     shot(p,'20_94g_anim_wider.png','?game=94G&layer=direction',sidewide)
+    def adj21(pg):
+        pg.click('#adjbtn')
+        pg.wait_for_selector('table.adj',timeout=10000)
+        pg.wait_for_timeout(200)
+        st=pg.evaluate("""() => {
+          const box=document.querySelector('#modalbox');
+          const tbl=document.querySelector('table.adj');
+          const heads=[...tbl.querySelectorAll('thead th')].slice(1).map(th=>th.textContent.trim());
+          const first=[...tbl.querySelectorAll('tbody th')].map(th=>th.textContent.trim());
+          const cell=tbl.querySelector('tbody td');
+          const mode=(document.querySelector('input[name="adjmode"]:checked')||{}).value;
+          const leg=[...document.querySelectorAll('#adjleg .item')].map(x=>x.textContent.trim());
+          const note=(document.querySelector('#adjnote')||{}).innerText||'';
+          return {heads, first, mode, leg:leg.slice(0,4), note,
+                  cell:cell&&cell.innerText, tw:tbl.scrollWidth, mw:box.clientWidth,
+                  overflow:tbl.scrollWidth>box.clientWidth+1};
+        }""")
+        print('sample21-state',st)
+        assert st['mode']=='4', st
+        assert 'BLD' in st['heads'] and 'T' in st['heads'] and 'PNTD' in st['heads'], st
+        assert 'BLD' in st['first'] and 'T' in st['first'], st
+        assert st['overflow'] is False, st
+        assert '%' in (st['cell'] or '') or '·' in (st['cell'] or ''), st
+        assert 'percent of the row' in st['note'].lower() or 'row zone' in st['note'].lower(), st['note']
+        # toggle 8 changes at least one count
+        before=pg.evaluate("() => [...document.querySelectorAll('table.adj tbody td')].map(td=>td.innerText).join('|')")
+        pg.check('input[name="adjmode"][value="8"]')
+        pg.wait_for_timeout(150)
+        after=pg.evaluate("() => ({mode:(document.querySelector('input[name=adjmode]:checked')||{}).value, text:[...document.querySelectorAll('table.adj tbody td')].map(td=>td.innerText).join('|')})")
+        print('mode8', after['mode'], 'changed', after['text']!=before)
+        assert after['mode']=='8', after
+        assert after['text']!=before, '8-neighbour cells should differ'
+        # back to 4 for the screenshot (default)
+        pg.check('input[name="adjmode"][value="4"]')
+        pg.wait_for_timeout(150)
+        pg.mouse.move(5,5)
+    shot(p,'21_94g_adjacency_pct.png','?game=94G&layer=direction',adj21)
     # retag check: set N on 2 frames, verify state
     pg=p.new_page(viewport={'width':1000,'height':760});pg.goto(U+'?game=94G&layer=direction&filter=amb');pg.wait_for_selector('.cell')
     cs=pg.query_selector_all('.cell');f=[c.get_attribute('data-f') for c in cs[:2]];cs[0].click();cs[1].click(modifiers=['Control']);pg.keyboard.press('5')
