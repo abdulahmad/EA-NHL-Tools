@@ -144,4 +144,6 @@ Against option A: 279 frames (167 skater, 112 goalie), 953 px (780 were 44, 173 
   sends those back; PC 369 drawn with the round trip.
 - `boston_pc_palette_on_genesis.png` + `boston_pc_to_genesis_palette.csv`: NHL 95 PC's Boston home palette backported to a
   Genesis palette (per index: the PC colours its backport pixels came from, the biggest colour family, pixel-weighted mean,
-  rounded to 3 bits a channel), on PC 369's backport and 94G 194 / 186, beside the cartridge's Boston home palette.
+  rounded to 3 bits a channel). Fixed parts use Genesis stock colours, not a PC derivation: blade 33, black 34, skin 38/39,
+  stick 46, shadow 47 (the same colours on every 94G team line; taken from the cartridge palette). Drawn on PC 369's
+  backport and 94G 194 / 186, beside the cartridge's Boston home palette.

@@ -1,16 +1,16 @@
-genesis_index,name,boston_pc_backported_rgb,winning_family,share,lost_families,cartridge_boston_home_rgb
-33,skate blade,"36,36,36",black,0.74,blue:0.24,"36,36,36"
-34,black,"0,0,0",black,1.0,,"0,0,0"
-35,pants dark,"0,0,0",black,0.92,,"0,0,0"
-36,pants medium,"0,0,0",black,0.91,,"36,0,36"
-37,pants light,"36,36,36",black,0.72,gold:0.28,"72,36,36"
-38,skin light,"216,144,144",red,0.75,white:0.25,"216,144,144"
-39,skin dark,"180,108,108",red,0.92,,"180,108,108"
-40,ramp B dark,"180,144,0",gold,0.57,black:0.31,"216,144,0"
-41,ramp B light,"252,180,0",gold,0.51,black:0.3 white:0.2,"252,144,0"
-42,colour C,"36,36,36",black,0.47,white:0.3 gold:0.23,"216,216,216"
-43,jersey medium,"216,216,216",white,0.8,,"180,180,180"
-44,jersey light,"252,252,252",white,0.97,,"216,216,216"
-45,jersey dark,"180,180,180",white,0.96,,"144,144,144"
-46,stick,"180,108,108",red,0.81,black:0.19,"216,144,72"
-47,ice shadow,"72,144,216",blue,1.0,,"72,144,180"
+genesis_index,name,boston_pc_backported_rgb,winning_family,share,lost_families,cartridge_boston_home_rgb,source
+33,skate blade,"36,36,36",genesis_stock,1.0,,"36,36,36",genesis_stock
+34,black,"0,0,0",genesis_stock,1.0,,"0,0,0",genesis_stock
+35,pants dark,"0,0,0",black,0.92,,"0,0,0",derived
+36,pants medium,"0,0,0",black,0.91,,"36,0,36",derived
+37,pants light,"36,36,36",black,0.72,gold:0.28,"72,36,36",derived
+38,skin light,"216,144,144",genesis_stock,1.0,,"216,144,144",genesis_stock
+39,skin dark,"180,108,108",genesis_stock,1.0,,"180,108,108",genesis_stock
+40,ramp B dark,"180,144,0",gold,0.57,black:0.31,"216,144,0",derived
+41,ramp B light,"252,180,0",gold,0.51,black:0.3 white:0.2,"252,144,0",derived
+42,colour C,"36,36,36",black,0.47,white:0.3 gold:0.23,"216,216,216",derived
+43,jersey medium,"216,216,216",white,0.8,,"180,180,180",derived
+44,jersey light,"252,252,252",white,0.97,,"216,216,216",derived
+45,jersey dark,"180,180,180",white,0.96,,"144,144,144",derived
+46,stick,"216,144,72",genesis_stock,1.0,,"216,144,72",genesis_stock
+47,ice shadow,"72,144,180",genesis_stock,1.0,,"72,144,180",genesis_stock
