@@ -5,7 +5,7 @@ DATA=os.path.join(ROOT,'data');FRAMES=os.path.join(ROOT,'frames');ZONES=os.path.
 GAMES={'94G':{'tags':'94g.tags.json','frames':'94g.frames.json','zones':'genesis94.json','base':1,'transparent':0},
        '95PC':{'tags':'95pc.tags.json','frames':'95pc.frames.json','zones':'pc95.json','base':0,'transparent':255},
        '93G':{'tags':'93g.tags.json','frames':'93g.frames.json','zones':'genesis94.json','base':1,'transparent':0},
-       '93S':{'tags':'93s.tags.json','frames':'93s.frames.json','zones':'snes93.json','base':1,'transparent':0}}
+       '94S':{'tags':'94s.tags.json','frames':'94s.frames.json','zones':'snes94.json','base':1,'transparent':0}}
 DIRS=['N','NE','E','SE','S','SW','W','NW']
 ORIENT=['upright','face_down','face_up','in_between']
 CLASSES=['player','goalie','exclude']

@@ -120,15 +120,15 @@ badge is the same as for direction. `build_tags.py` and `build_exclusives.py` ne
 `src` human or `reviewed` true, so a later rebuild keeps Abdul's class choices. The Show checkboxes (Players /
 Goalies / Excluded) follow the current class value, including a reviewed one.
 
-### 93G and 93S exclusives
+### 93G and 94S exclusives
 
-The Game menu also has **93G exclusives** and **93S exclusives**: only frames that do not exist in 94G, taken from
-the platform census (`exclusive`, `G94_class = none`, and the 93 fight/blood range 353–376, which 94G blanked).
-Genesis frames are numbered from 1. Pixels come from the decoded frame cache used by `build_tags.py` (from the
-93G / 93S disassemblies). 93G reuses the Genesis line-2 zones; 93S uses `zones/snes93.json` (same 33–47 meanings,
-plus crowd/other indices). Direction is filled from the 93 animation tables where a frame appears. Palette options
-are the Genesis ones (zone-view, Abdul's fight-PSD palette, backported 95 PC guide, body-part groups, 94G team
-jerseys). 95 PC palettes are disabled (no 93 → PC map).
+The Game menu also has **93G exclusives** and **94S exclusives**: only frames that do not exist in 94G, taken from
+the platform census (`exclusive` or `G94_class = none`; 93G also includes the fight/blood range 353–376, which
+94G blanked). Frames are numbered from 1. Pixels come from the decoded frame cache used by `build_tags.py` (from
+the 93G / 94S disassemblies). 93G reuses the Genesis line-2 zones; 94S uses `zones/snes94.json` (same 33–47
+meanings, plus other indices seen in exclusive frames). Direction is filled from the game's animation tables
+where a frame appears. Palette options are the Genesis ones (zone-view, Abdul's fight-PSD palette, backported
+95 PC guide, body-part groups, 94G team jerseys). 95 PC palettes are disabled (no 93/94S → PC map).
 
 ### Adjacency rules
 
@@ -147,7 +147,7 @@ facing E).
 4. **Gloves** L/R (black zone on Genesis; glove indices on PC). Planned layer.
 5. **Zone subdivision** everywhere: goalie mask vs helmet, pads, blocker, numbers, stripes per limb.
    Batch apply in the tool (paint on one frame, copy to its neighbours in the same animation).
-6. **Zone definitions**: Genesis done; SNES 94 stub (`zones/snes94.json`); Genesis 93/95 can reuse the 94G file.
+6. **Zone definitions**: Genesis done; 94S uses `zones/snes94.json` (line 2 plus extras); Genesis 93/95 can reuse the 94G file.
 7. **Use**: drive 94G → PC zone expansion and PC → Genesis backport per sub-zone; validate backports with adjacency
    rules per class, direction and sub-zone.
 
@@ -155,6 +155,6 @@ facing E).
 
 - Painting is single-frame only; no batch copy of regions between frames yet.
 - No undo in the tool (reload the page before saving to drop changes; git keeps older versions).
-- Gloves layer is declared but not built. SNES zones are a stub.
+- Gloves layer is declared but not built.
 - 95 PC class (player / goalie / exclude) comes from the census and is noisy for PC-only frames. Check it with the
   class layer.

@@ -9,6 +9,7 @@ the slot of the facing, and the stored, unflipped frame faces that slot's direct
   g94(path)   NHL94Genesis src/frames94.asm (SPF equates + SPA tables). Frames are numbered from 1.
   pc95(path)  NHL95PC SPAtab bytes (src/dseg02/035_C9078_data_engine_35.asm). Frames are numbered from 0.
   s93(path)   NHLPA93SNES src/data/frames93s.asm (SPF equates + SPA tables). Frames are numbered from 1.
+  s94(path)   NHL94SNES src/data/frames94s.asm (SPF equates + SPA tables). Frames are numbered from 1.
 
 Both return {anim_name: {dir: [frame, ...]}} with frames in play order (repeats kept once)."""
 import re,struct,collections
@@ -146,6 +147,81 @@ def s93(path):
         T[cur]=D
     return T
 
+def s94(path):
+    """NHL94SNES src/data/frames94s.asm. SPF equates, then SPA tables as
+    `dw .d0,.d1,...` direction pointers plus frame/time lists. Frames numbered from 1.
+    A slot that points at another SPA (not a .d label) is left empty for that direction."""
+    lines=open(path,encoding='latin1').read().splitlines()
+    G={}
+    for _ in range(5):
+        for l in lines:
+            m=re.match(r'^(SPF\w+)\s*=\s*([^;]+)',l)
+            if m:
+                try:G[m[1]]=_ev(m[2],G,{})
+                except Exception:pass
+    T=collections.OrderedDict();started=False;i=0
+    while i<len(lines):
+        code=lines[i].split(';')[0].rstrip()
+        if re.search(r'^SPAlist:',code.strip()):
+            started=True;i+=1;continue
+        if not started:
+            i+=1;continue
+        m=re.match(r'^(SPA\w+)\s*:\s*$',code.strip())
+        if not m:
+            i+=1;continue
+        cur=m.group(1);i+=1
+        # skip blanks
+        while i<len(lines) and not lines[i].split(';')[0].strip():
+            i+=1
+        if i>=len(lines):break
+        c=lines[i].split(';')[0]
+        mm=re.search(r'^\s*dw\s+(.+)$',c)
+        if not mm:
+            continue
+        raw=[t.strip() for t in mm.group(1).split(',') if t.strip()]
+        labels=[]
+        for t in raw:
+            lm=re.match(r'\.(\w+)$',t)
+            labels.append(lm.group(1) if lm else None)
+        i+=1
+        # skip attribute word
+        while i<len(lines) and not re.match(r'^\.(\w+):',lines[i].split(';')[0].strip()):
+            if re.match(r'^(SPA\w+)\s*:\s*$',lines[i].split(';')[0].strip()):
+                break
+            i+=1
+        lists=collections.OrderedDict()
+        curlab=None;buf=[]
+        def flush(lab,buf):
+            if lab is None:return []
+            lst=lists.setdefault(lab,[])
+            while len(buf)>=2:
+                f,tm=buf[0],buf[1];buf=buf[2:]
+                if f not in lst:lst.append(f)
+                if tm<0:break
+            return buf
+        while i<len(lines):
+            c=lines[i].split(';')[0]
+            if re.match(r'^(SPA\w+)\s*:\s*$',c.strip()):
+                break
+            mm=re.match(r'^\.(\w+):\s*dw\s+(.*)$',c.strip())
+            if mm:
+                buf=flush(curlab,buf);curlab=mm.group(1);buf=[];body=mm.group(2)
+            else:
+                mm=re.match(r'^\s*dw\s+(.*)$',c)
+                if not mm or curlab is None:
+                    i+=1;continue
+                body=mm.group(1)
+            toks=[t for t in body.split(',') if t.strip()]
+            buf+=[_ev(t,G,{}) for t in toks]
+            i+=1
+        flush(curlab,buf)
+        D={}
+        for d,lab in enumerate(labels):
+            D[d]=list(lists.get(lab,[])) if lab else []
+        T[cur]=D
+        continue
+    return T
+
 def frame_dirs(T):
     """{frame: {dir: [anim, ...]}}"""
     F=collections.defaultdict(lambda:collections.defaultdict(list))
@@ -155,6 +231,6 @@ def frame_dirs(T):
     return F
 
 if __name__=='__main__':
-    for name,fn,p in(('94G',g94,'/workspace/NHL94Genesis/src/frames94.asm'),('95PC',pc95,'/workspace/NHL95PC/src/dseg02/035_C9078_data_engine_35.asm'),('93G',g94,'/workspace/NHLPA93Genesis/src/frames93.asm'),('93S',s93,'/workspace/NHLPA93SNES/src/data/frames93s.asm')):
+    for name,fn,p in(('94G',g94,'/workspace/NHL94Genesis/src/frames94.asm'),('95PC',pc95,'/workspace/NHL95PC/src/dseg02/035_C9078_data_engine_35.asm'),('93G',g94,'/workspace/NHLPA93Genesis/src/frames93.asm'),('93S',s93,'/workspace/NHLPA93SNES/src/data/frames93s.asm'),('94S',s94,'/workspace/NHL94SNES/src/data/frames94s.asm')):
         T=fn(p);F=frame_dirs(T)
         print(name,'tables',len(T),'frames used',len(F),'one dir',sum(len(v)==1 for v in F.values()),'multi',sum(len(v)>1 for v in F.values()))

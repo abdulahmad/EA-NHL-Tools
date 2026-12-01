@@ -4,7 +4,7 @@ A local tool for tagging NHL player and goalie sprite frames: which way each fra
 sub-zones of a colour zone (for example the left and right shoulder patch). Tags start as automatic guesses, you
 review and correct them in the browser, and the result is a JSON file you commit with git.
 
-Games: **94G** (Genesis, frames numbered from 1), **95 PC** (frames numbered from 0), **93G exclusives** and **93S exclusives** (only frames that do not exist in 94G; both numbered from 1).
+Games: **94G** (Genesis, frames numbered from 1), **95 PC** (frames numbered from 0), **93G exclusives** and **94S exclusives** (only frames that do not exist in 94G; both numbered from 1).
 
 ![94G frames facing up](samples/01_94g_direction_N.png)
 
@@ -13,7 +13,7 @@ Games: **94G** (Genesis, frames numbered from 1), **95 PC** (frames numbered fro
 1. You need Python 3 (nothing else to install).
 2. Windows: double-click **`serve.cmd`**. Other systems: `python serve.py`.
 3. The browser opens http://127.0.0.1:8765/. Leave the window running while you tag.
-4. **Save** (or Ctrl+S) writes `data/94g.tags.json` / `data/95pc.tags.json` / `data/93g.tags.json` / `data/93s.tags.json` in place. Then commit them with git.
+4. **Save** (or Ctrl+S) writes `data/94g.tags.json` / `data/95pc.tags.json` / `data/93g.tags.json` / `data/94s.tags.json` in place. Then commit them with git.
 
 Without the server (opening `index.html` directly) the page cannot read its files. Use **Open files** and pick the
 tag file, the frames file and the zones file. Save then asks where to write (Chrome/Edge) or downloads the file.
@@ -32,7 +32,7 @@ tag file, the frames file and the zones file. Save then asks where to write (Chr
 | accept the auto value | **Accept as correct** or Enter |
 | one frame up close | double-click, or Z. ← / → step through the current list, Esc closes |
 | sprite size | **Size** slider or Ctrl+mouse wheel; scroll to pan |
-| colours | **Colours**: 95 PC frames default to *95 PC guide palette*; 94G / 93G / 93S default to *Zone-view colours (unique per index)*. Also *Abdul's Genesis palette (fight PSD)*, *95 PC guide palette backported to Genesis*, *Body-part groups* (no red or green), *Team jersey, 94G (C port)* or *Team jersey, 95 PC* (95 PC frames only) |
+| colours | **Colours**: 95 PC frames default to *95 PC guide palette*; 94G / 93G / 94S default to *Zone-view colours (unique per index)*. Also *Abdul's Genesis palette (fight PSD)*, *95 PC guide palette backported to Genesis*, *Body-part groups* (no red or green), *Team jersey, 94G (C port)* or *Team jersey, 95 PC* (95 PC frames only) |
 | adjacency | **Adjacency**: which zones touch which, over the whole sheet |
 
 **Direction** is the way the sprite faces (not the way it moves): N = up the screen, then clockwise. **Left/right**
@@ -62,17 +62,16 @@ Sprite-Tagger/
   data/94g.tags.json          tags, 94G (frames from 1)            <- you edit these through the tool
   data/95pc.tags.json         tags, 95 PC (frames from 0)
   data/93g.tags.json          tags, 93G exclusives (frames from 1)
-  data/93s.tags.json          tags, 93S exclusives (frames from 1)
+  data/94s.tags.json          tags, 94S exclusives (frames from 1)
   data/adjacency_94g.json     zone adjacency counts (players, goalies)
   data/adjacency_95pc.json
   data/adjacency_93g.json     93G exclusives
-  data/adjacency_93s.json     93S exclusives
+  data/adjacency_94s.json     94S exclusives
   data/build_stats.json       counts from the last auto build
   frames/*.frames.json        pixel values of every frame (read-only input for the tool)
   zones/genesis94.json        what every Genesis sprite palette value means
   zones/pc95.json             what every 95 PC sprite palette index means
-  zones/snes93.json           93S zones (Genesis-style line 2 plus crowd/other indices)
-  zones/snes94.json           stub
+  zones/snes94.json           94S zones (Genesis-style line 2 plus other indices)
   palettes/teams_94g.json     28 teams x home/away, 16 colours (Genesis words too), as the C port reads them
   palettes/teams_95pc.json    28 teams x home/away, 256 colours per 95 PC sprite index
   palettes/pc_to_genesis_map.json   95 PC index -> 94G value (the backport's zone map)
@@ -125,7 +124,7 @@ Run from `Sprite-Tagger/`. Every script keeps tags that a person set or accepted
 | script | what it does |
 |---|---|
 | `scripts/make_zones.py` | writes `zones/*.json` from `NHL-exclusive-sprites-PC-colors` (tools/zones.py, status/abdul_palette_indices.csv, Abdul's ACT) |
-| `scripts/build_exclusives.py` | 93G / 93S exclusive frames and tags (keeps reviewed class/direction) |
+| `scripts/build_exclusives.py` | 93G / 94S exclusive frames and tags (keeps reviewed class/direction) |
 | `scripts/build_tags.py` | auto class, direction and orientation from the animation tables and the sprite shapes; writes `frames/` too. Inputs: env vars `NHL_ALL_PKL`, `NHL_CENSUS_CSV`, `NHL94G_FRAMES_ASM`, `NHL95PC_SPA_ASM` (see the file) |
 | `scripts/anim_tables.py` | reads the 94G `frames94.asm` and 95 PC `SPAtab` animation tables |
 | `scripts/team_palettes.py` | writes `palettes/` (env `NHL94G_ROM`, default the disassembly's build; `NHL95_DIR` for the 95 PC game files) |

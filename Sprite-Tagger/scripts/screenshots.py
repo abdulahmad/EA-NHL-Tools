@@ -33,7 +33,7 @@ with sync_playwright() as p:
         pg.evaluate("""() => document.querySelector('#groupby').checked = true""")
         pg.dispatch_event('#groupby','change')
     shot(p,'17_93g_exclusives.png','?game=93G&layer=class',allcls)
-    shot(p,'18_93s_exclusives.png','?game=93S&layer=class',allcls)
+    shot(p,'18_94s_exclusives.png','?game=94S&layer=class',allcls)
     # retag check: set N on 2 frames, verify state
     pg=p.new_page(viewport={'width':1000,'height':760});pg.goto(U+'?game=94G&layer=direction&filter=amb');pg.wait_for_selector('.cell')
     cs=pg.query_selector_all('.cell');f=[c.get_attribute('data-f') for c in cs[:2]];cs[0].click();cs[1].click(modifiers=['Control']);pg.keyboard.press('5')

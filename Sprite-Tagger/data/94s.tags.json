@@ -1,0 +1,5156 @@
+{
+ "format": "nhl-sprite-tags",
+ "version": 1,
+ "game": "94S",
+ "frame_base": 1,
+ "zones": "../zones/snes94.json",
+ "frames_file": "../frames/94s.frames.json",
+ "layers": {
+  "class": {
+   "kind": "frame",
+   "values": [
+    "player",
+    "goalie",
+    "exclude"
+   ],
+   "help": "player, goalie, or exclude (not a player/goalie sprite; hidden by default)"
+  },
+  "direction": {
+   "kind": "frame",
+   "values": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "help": "the way the sprite FACES (not the way it moves), on screen: N = slot 0 = up the screen, then clockwise. Table slots from the game animation tables. Frames are stored unflipped."
+  },
+  "orientation": {
+   "kind": "frame",
+   "values": [
+    "upright",
+    "face_down",
+    "face_up",
+    "in_between"
+   ],
+   "help": "upright; face_down = lying on the front; face_up = lying on the back; in_between = falling / getting up / crouched"
+  },
+  "shoulder_patch": {
+   "kind": "region",
+   "subzones": [
+    "shoulder_patch_L",
+    "shoulder_patch_R"
+   ],
+   "help": "player's own left/right"
+  },
+  "gloves": {
+   "kind": "region",
+   "status": "planned"
+  }
+ },
+ "subzones": {},
+ "frames": {
+  "196": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAcelebrate slot 5; SPApump2 slot 5"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 17x58 (tall)"
+   }
+  },
+  "197": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "W",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces W: SPAcelebrate slot 6; SPApump2 slot 6"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 14x53 (tall)"
+   }
+  },
+  "198": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "W",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces W: SPAcelebrate slot 6; SPApump2 slot 6"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 11x55 (tall)"
+   }
+  },
+  "214": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "W",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces W: SPApump slot 6"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 29x40 (tall)"
+   }
+  },
+  "220": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAstanley slot 3"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 16x40 (tall)"
+   }
+  },
+  "223": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": "W",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces W: SPAstanley slot 6"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 13x34 (tall)"
+   }
+  },
+  "224": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPAstanley slot 7"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 17x36 (tall)"
+   }
+  },
+  "355": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPAHold slot 2; SPAHold2 slot 2"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 22x31 (tall)"
+   }
+  },
+  "368": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPAwallright slot 0; SPAwallleft slot 0"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 17x17"
+   }
+  },
+  "374": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "375": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "376": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "377": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "378": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "379": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "386": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "387": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "388": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "390": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "391": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "394": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "395": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "423": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "none",
+    "conf": 0,
+    "why": "not in any animation table"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 46x48"
+   }
+  },
+  "424": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "none",
+    "conf": 0,
+    "why": "not in any animation table"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 55x46"
+   }
+  },
+  "425": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "none",
+    "conf": 0,
+    "why": "not in any animation table"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 54x46"
+   }
+  },
+  "426": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "none",
+    "conf": 0,
+    "why": "not in any animation table"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 44x44"
+   }
+  },
+  "427": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "none",
+    "conf": 0,
+    "why": "not in any animation table"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 58x40 (wide: lying, front/back unknown)"
+   }
+  },
+  "428": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "none",
+    "conf": 0,
+    "why": "not in any animation table"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 53x41"
+   }
+  },
+  "429": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "none",
+    "conf": 0,
+    "why": "not in any animation table"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 22x32 (tall)"
+   }
+  },
+  "430": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "none",
+    "conf": 0,
+    "why": "not in any animation table"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 30x29"
+   }
+  },
+  "431": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "none",
+    "conf": 0,
+    "why": "not in any animation table"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 32x66 (tall)"
+   }
+  },
+  "432": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "none",
+    "conf": 0,
+    "why": "not in any animation table"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 31x66 (tall)"
+   }
+  },
+  "519": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPAcrosscheck slot 0"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 38x28"
+   }
+  },
+  "521": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": "NE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NE: SPAcrosscheck slot 1"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 26x29"
+   }
+  },
+  "523": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPAcrosscheck slot 2"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 26x34 (tall)"
+   }
+  },
+  "525": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAcrosscheck slot 3"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 31x31"
+   }
+  },
+  "526": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAcrosscheck slot 4"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 35x32"
+   }
+  },
+  "527": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAcrosscheck slot 4"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 35x30"
+   }
+  },
+  "528": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAcrosscheck slot 5"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 31x35"
+   }
+  },
+  "529": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAcrosscheck slot 5"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 26x32"
+   }
+  },
+  "627": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAgskate slot 3"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 20x35 (tall)"
+   }
+  },
+  "630": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAgskate slot 4"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 23x34 (tall)"
+   }
+  },
+  "636": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgskate slot 5"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 36x32"
+   }
+  },
+  "683": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPAgpoke slot 2"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 45x26 (wide: lying, front/back unknown)"
+   }
+  },
+  "686": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAgpoke slot 4"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 27x31"
+   }
+  },
+  "687": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAgpoke slot 4"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 23x34 (tall)"
+   }
+  },
+  "688": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgpoke slot 5"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 32x27"
+   }
+  },
+  "689": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgpoke slot 5"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 45x34"
+   }
+  },
+  "693": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPAgpoke slot 7"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 44x27 (wide: lying, front/back unknown)"
+   }
+  },
+  "694": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPAgcover2 slot 0; SPAgcover slot 0"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 32x24"
+   }
+  },
+  "696": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPAgcover2 slot 0; SPAgcover slot 0"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 34x13 (wide: lying, front/back unknown)"
+   }
+  },
+  "698": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NE: SPAgcover2 slot 1; SPAgcover slot 1"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 36x20 (wide: lying, front/back unknown)"
+   }
+  },
+  "699": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NE: SPAgcover2 slot 1; SPAgcover slot 1"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 37x13 (wide: lying, front/back unknown)"
+   }
+  },
+  "701": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPAgcover2 slot 2; SPAgcover slot 2"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 28x18 (wide: lying, front/back unknown)"
+   }
+  },
+  "702": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPAgcover2 slot 2; SPAgcover slot 2"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 36x16 (wide: lying, front/back unknown)"
+   }
+  },
+  "704": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAgcover2 slot 3; SPAgcover slot 3"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 37x21 (wide: lying, front/back unknown)"
+   }
+  },
+  "705": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAgcover2 slot 3; SPAgcover slot 3"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 47x17 (wide: lying, front/back unknown)"
+   }
+  },
+  "707": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAgcover2 slot 4; SPAgcover slot 4"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 30x20 (wide: lying, front/back unknown)"
+   }
+  },
+  "708": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAgcover2 slot 4; SPAgcover slot 4"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 35x17 (wide: lying, front/back unknown)"
+   }
+  },
+  "710": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgcover2 slot 5; SPAgcover slot 5"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 33x23 (wide: lying, front/back unknown)"
+   }
+  },
+  "711": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgcover2 slot 5; SPAgcover slot 5"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 38x18 (wide: lying, front/back unknown)"
+   }
+  },
+  "714": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "W",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces W: SPAgcover2 slot 6; SPAgcover slot 6"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 40x15 (wide: lying, front/back unknown)"
+   }
+  },
+  "716": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPAgcover2 slot 7; SPAgcover slot 7"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 35x19 (wide: lying, front/back unknown)"
+   }
+  },
+  "717": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPAgcover2 slot 7; SPAgcover slot 7"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 42x14 (wide: lying, front/back unknown)"
+   }
+  },
+  "719": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPAgbutterfly slot 0"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 28x21"
+   }
+  },
+  "720": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPAgbutterfly slot 0"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 30x14 (wide: lying, front/back unknown)"
+   }
+  },
+  "723": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NE: SPAgbutterfly slot 1"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 25x17 (wide: lying, front/back unknown)"
+   }
+  },
+  "725": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPAgbutterfly slot 2"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 23x23"
+   }
+  },
+  "728": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAgbutterfly slot 3"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 32x25"
+   }
+  },
+  "729": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAgbutterfly slot 3"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 28x21"
+   }
+  },
+  "731": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAgbutterfly slot 4"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 30x22"
+   }
+  },
+  "733": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgbutterfly slot 5"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 27x27"
+   }
+  },
+  "734": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgbutterfly slot 5"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 30x23"
+   }
+  },
+  "735": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgbutterfly slot 5"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 28x18 (wide: lying, front/back unknown)"
+   }
+  },
+  "739": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPAgbutterfly slot 7"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 27x28"
+   }
+  },
+  "741": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPAgbutterfly slot 7"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 25x15 (wide: lying, front/back unknown)"
+   }
+  },
+  "742": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPAgsprawll slot 0"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 34x22 (wide: lying, front/back unknown)"
+   }
+  },
+  "743": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPAgsprawll slot 0"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 43x20 (wide: lying, front/back unknown)"
+   }
+  },
+  "744": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPAgsprawll slot 0"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 48x20 (wide: lying, front/back unknown)"
+   }
+  },
+  "746": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NE: SPAgsprawll slot 1"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 32x18 (wide: lying, front/back unknown)"
+   }
+  },
+  "747": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NE: SPAgsprawll slot 1"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 41x14 (wide: lying, front/back unknown)"
+   }
+  },
+  "749": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPAgsprawll slot 2"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 30x22"
+   }
+  },
+  "750": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPAgsprawll slot 2"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 34x17 (wide: lying, front/back unknown)"
+   }
+  },
+  "751": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAgsprawll slot 3"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 43x22 (wide: lying, front/back unknown)"
+   }
+  },
+  "752": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAgsprawll slot 3"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 44x18 (wide: lying, front/back unknown)"
+   }
+  },
+  "753": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAgsprawll slot 3"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 47x21 (wide: lying, front/back unknown)"
+   }
+  },
+  "755": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAgsprawll slot 4"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 48x25 (wide: lying, front/back unknown)"
+   }
+  },
+  "756": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAgsprawll slot 4"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 57x19 (wide: lying, front/back unknown)"
+   }
+  },
+  "757": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgsprawll slot 5"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 36x31"
+   }
+  },
+  "758": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgsprawll slot 5"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 53x22 (wide: lying, front/back unknown)"
+   }
+  },
+  "759": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgsprawll slot 5"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 62x25 (wide: lying, front/back unknown)"
+   }
+  },
+  "762": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "W",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces W: SPAgsprawll slot 6"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 45x26 (wide: lying, front/back unknown)"
+   }
+  },
+  "764": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPAgsprawll slot 7"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 31x27"
+   }
+  },
+  "765": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPAgsprawll slot 7"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 40x18 (wide: lying, front/back unknown)"
+   }
+  },
+  "767": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPAgsprawlr slot 0"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 29x20 (wide: lying, front/back unknown)"
+   }
+  },
+  "768": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPAgsprawlr slot 0"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 43x17 (wide: lying, front/back unknown)"
+   }
+  },
+  "771": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NE: SPAgsprawlr slot 1"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 33x24"
+   }
+  },
+  "773": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPAgsprawlr slot 2"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 31x24"
+   }
+  },
+  "774": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPAgsprawlr slot 2"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 45x17 (wide: lying, front/back unknown)"
+   }
+  },
+  "775": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAgsprawlr slot 3"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 36x29"
+   }
+  },
+  "776": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAgsprawlr slot 3"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 35x22 (wide: lying, front/back unknown)"
+   }
+  },
+  "777": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAgsprawlr slot 3"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 46x20 (wide: lying, front/back unknown)"
+   }
+  },
+  "778": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAgsprawlr slot 4"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 34x29"
+   }
+  },
+  "779": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAgsprawlr slot 4"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 32x23"
+   }
+  },
+  "780": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAgsprawlr slot 4"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 46x17 (wide: lying, front/back unknown)"
+   }
+  },
+  "781": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgsprawlr slot 5"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 29x26"
+   }
+  },
+  "782": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgsprawlr slot 5"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 32x20 (wide: lying, front/back unknown)"
+   }
+  },
+  "783": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgsprawlr slot 5"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 42x22 (wide: lying, front/back unknown)"
+   }
+  },
+  "785": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "W",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces W: SPAgsprawlr slot 6"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 16x17"
+   }
+  },
+  "786": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "W",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces W: SPAgsprawlr slot 6"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 42x16 (wide: lying, front/back unknown)"
+   }
+  },
+  "788": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPAgsprawlr slot 7"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 27x23"
+   }
+  },
+  "789": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category goalie"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPAgsprawlr slot 7"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 47x17 (wide: lying, front/back unknown)"
+   }
+  },
+  "790": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPApump2 slot 0"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 21x47 (tall)"
+   }
+  },
+  "792": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPApump2 slot 0"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 23x38 (tall)"
+   }
+  },
+  "794": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "NE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NE: SPApump2 slot 1"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 23x46 (tall)"
+   }
+  },
+  "795": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "NE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NE: SPApump2 slot 1"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 23x49 (tall)"
+   }
+  },
+  "796": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "NE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NE: SPApump2 slot 1"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 25x42 (tall)"
+   }
+  },
+  "797": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "NE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NE: SPApump2 slot 1"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 24x33 (tall)"
+   }
+  },
+  "798": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPApump2 slot 2"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 29x39 (tall)"
+   }
+  },
+  "799": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPApump2 slot 2"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 31x28"
+   }
+  },
+  "800": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPApump2 slot 2"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 28x33"
+   }
+  },
+  "801": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPApump2 slot 2"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 25x37 (tall)"
+   }
+  },
+  "802": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPApump2 slot 3"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 25x39 (tall)"
+   }
+  },
+  "803": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPApump2 slot 3"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 25x31"
+   }
+  },
+  "804": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPApump2 slot 3"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 20x34 (tall)"
+   }
+  },
+  "805": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPApump2 slot 3"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 26x37 (tall)"
+   }
+  },
+  "806": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPApump2 slot 4"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 22x40 (tall)"
+   }
+  },
+  "808": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPApump2 slot 4"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 22x35 (tall)"
+   }
+  },
+  "810": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPApump2 slot 5"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 23x50 (tall)"
+   }
+  },
+  "811": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPApump2 slot 5"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 22x46 (tall)"
+   }
+  },
+  "812": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPApump2 slot 5"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 23x46 (tall)"
+   }
+  },
+  "814": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "W",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces W: SPApump2 slot 6"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 34x24 (wide: lying, front/back unknown)"
+   }
+  },
+  "816": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "W",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces W: SPApump2 slot 6"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 35x24 (wide: lying, front/back unknown)"
+   }
+  },
+  "817": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPApump2 slot 7"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 24x33 (tall)"
+   }
+  },
+  "818": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPApump2 slot 7"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 26x33 (tall)"
+   }
+  },
+  "819": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category celebration"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPApump2 slot 7"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 24x30 (tall)"
+   }
+  },
+  "821": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW"
+    ],
+    "why": "table slots N:SPAunused1/SPAunused2, NE:SPAunused1/SPAunused2, E:SPAunused1/SPAunused2, SE:SPAunused1/SPAunused2, S:SPAunused1/SPAunused2, SW:SPAunused1/SPAunused2"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 25x33 (tall)"
+   }
+  },
+  "822": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW"
+    ],
+    "why": "table slots N:SPAunused1, NE:SPAunused1, E:SPAunused1, SE:SPAunused1, S:SPAunused1, SW:SPAunused1"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 26x37 (tall)"
+   }
+  },
+  "823": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW"
+    ],
+    "why": "table slots N:SPAunused1, NE:SPAunused1, E:SPAunused1, SE:SPAunused1, S:SPAunused1, SW:SPAunused1"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 25x39 (tall)"
+   }
+  },
+  "824": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAunused1/SPAunused2, NW:SPAunused1/SPAunused2"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 16x34 (tall)"
+   }
+  },
+  "825": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAunused1, NW:SPAunused1"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 16x37 (tall)"
+   }
+  },
+  "827": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW"
+    ],
+    "why": "table slots N:SPAunused2, NE:SPAunused2, E:SPAunused2, SE:SPAunused2, S:SPAunused2, SW:SPAunused2"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 12x37 (tall)"
+   }
+  },
+  "828": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW"
+    ],
+    "why": "table slots N:SPAunused2, NE:SPAunused2, E:SPAunused2, SE:SPAunused2, S:SPAunused2, SW:SPAunused2"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 16x38 (tall)"
+   }
+  },
+  "829": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW"
+    ],
+    "why": "table slots N:SPAunused2, NE:SPAunused2, E:SPAunused2, SE:SPAunused2, S:SPAunused2, SW:SPAunused2"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 16x37 (tall)"
+   }
+  },
+  "830": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAunused2, NW:SPAunused2"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 17x32 (tall)"
+   }
+  },
+  "832": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardfront, NE:SPAboardfront"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 29x36"
+   }
+  },
+  "833": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardfront, NE:SPAboardfront"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 36x26"
+   }
+  },
+  "834": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardfront, NE:SPAboardfront"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 47x22 (wide: lying, front/back unknown)"
+   }
+  },
+  "835": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardfront, NE:SPAboardfront"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 49x18 (wide: lying, front/back unknown)"
+   }
+  },
+  "836": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAboardfront, SE:SPAboardfront"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 35x33"
+   }
+  },
+  "837": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAboardfront, SE:SPAboardfront"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 35x31"
+   }
+  },
+  "838": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAboardfront, SE:SPAboardfront"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 42x31"
+   }
+  },
+  "839": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAboardfront, SE:SPAboardfront"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 54x16 (wide: lying, front/back unknown)"
+   }
+  },
+  "840": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardfront, SW:SPAboardfront"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 31x36"
+   }
+  },
+  "841": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardfront, SW:SPAboardfront"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 29x28"
+   }
+  },
+  "842": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardfront, SW:SPAboardfront"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 28x21"
+   }
+  },
+  "843": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardfront, SW:SPAboardfront"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 29x19 (wide: lying, front/back unknown)"
+   }
+  },
+  "844": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardfront, NW:SPAboardfront"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 27x42 (tall)"
+   }
+  },
+  "845": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardfront, NW:SPAboardfront"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 31x34"
+   }
+  },
+  "846": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardfront, NW:SPAboardfront"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 53x32 (wide: lying, front/back unknown)"
+   }
+  },
+  "847": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardfront, NW:SPAboardfront"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 59x18 (wide: lying, front/back unknown)"
+   }
+  },
+  "848": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardright, NE:SPAboardright"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 21x39 (tall)"
+   }
+  },
+  "849": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardright, NE:SPAboardright"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 18x27 (tall)"
+   }
+  },
+  "850": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardright, NE:SPAboardright"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 34x16 (wide: lying, front/back unknown)"
+   }
+  },
+  "851": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardright, NE:SPAboardright"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 38x31"
+   }
+  },
+  "853": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAboardright, SE:SPAboardright"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 46x43"
+   }
+  },
+  "854": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAboardright, SE:SPAboardright"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 39x26 (wide: lying, front/back unknown)"
+   }
+  },
+  "855": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAboardright, SE:SPAboardright"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 40x27 (wide: lying, front/back unknown)"
+   }
+  },
+  "856": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardright, SW:SPAboardright"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 25x31"
+   }
+  },
+  "857": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardright, SW:SPAboardright"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 16x39 (tall)"
+   }
+  },
+  "858": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardright, SW:SPAboardright"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 31x31"
+   }
+  },
+  "859": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardright, SW:SPAboardright"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 30x24"
+   }
+  },
+  "860": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardright, NW:SPAboardright"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 18x44 (tall)"
+   }
+  },
+  "861": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardright, NW:SPAboardright"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 20x36 (tall)"
+   }
+  },
+  "862": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardright, NW:SPAboardright"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 26x20"
+   }
+  },
+  "863": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardright, NW:SPAboardright"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 36x37"
+   }
+  },
+  "864": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardback, NE:SPAboardback"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 30x34"
+   }
+  },
+  "865": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardback, NE:SPAboardback"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 33x24"
+   }
+  },
+  "866": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardback, NE:SPAboardback"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 28x16 (wide: lying, front/back unknown)"
+   }
+  },
+  "867": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardback, NE:SPAboardback"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 42x18 (wide: lying, front/back unknown)"
+   }
+  },
+  "868": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAboardback, SE:SPAboardback"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 47x30 (wide: lying, front/back unknown)"
+   }
+  },
+  "869": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAboardback, SE:SPAboardback"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 43x25 (wide: lying, front/back unknown)"
+   }
+  },
+  "870": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAboardback, SE:SPAboardback"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 25x33 (tall)"
+   }
+  },
+  "871": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAboardback, SE:SPAboardback"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 29x24"
+   }
+  },
+  "872": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardback, SW:SPAboardback"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 36x40"
+   }
+  },
+  "873": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardback, SW:SPAboardback"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 28x41 (tall)"
+   }
+  },
+  "874": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardback, SW:SPAboardback"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 28x29"
+   }
+  },
+  "875": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardback, SW:SPAboardback"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 40x24 (wide: lying, front/back unknown)"
+   }
+  },
+  "876": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardback, NW:SPAboardback"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 33x44 (tall)"
+   }
+  },
+  "877": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardback, NW:SPAboardback"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 37x46"
+   }
+  },
+  "878": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardback, NW:SPAboardback"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 42x25 (wide: lying, front/back unknown)"
+   }
+  },
+  "879": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardback, NW:SPAboardback"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 37x23 (wide: lying, front/back unknown)"
+   }
+  },
+  "880": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardleft, NE:SPAboardleft"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 17x46 (tall)"
+   }
+  },
+  "882": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardleft, NE:SPAboardleft"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 35x32"
+   }
+  },
+  "883": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAboardleft, NE:SPAboardleft"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 42x18 (wide: lying, front/back unknown)"
+   }
+  },
+  "884": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAboardleft, SE:SPAboardleft"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 18x38 (tall)"
+   }
+  },
+  "886": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAboardleft, SE:SPAboardleft"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 21x23"
+   }
+  },
+  "887": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAboardleft, SE:SPAboardleft"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 32x38"
+   }
+  },
+  "888": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardleft, SW:SPAboardleft"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 20x38 (tall)"
+   }
+  },
+  "889": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardleft, SW:SPAboardleft"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 23x26"
+   }
+  },
+  "890": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardleft, SW:SPAboardleft"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 29x20 (wide: lying, front/back unknown)"
+   }
+  },
+  "891": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAboardleft, SW:SPAboardleft"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 31x31"
+   }
+  },
+  "893": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardleft, NW:SPAboardleft"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 39x46"
+   }
+  },
+  "894": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardleft, NW:SPAboardleft"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 31x35"
+   }
+  },
+  "895": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAboardleft, NW:SPAboardleft"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 41x21 (wide: lying, front/back unknown)"
+   }
+  },
+  "896": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAbenchcheckr, NE:SPAbenchcheckr"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 21x38 (tall)"
+   }
+  },
+  "897": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAbenchcheckr, NE:SPAbenchcheckr"
+   },
+   "orientation": {
+    "value": null,
+    "src": "shape",
+    "conf": 0,
+    "candidates": [
+     "face_down",
+     "face_up"
+    ],
+    "why": "bbox 33x23 (wide: lying, front/back unknown)"
+   }
+  },
+  "898": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAbenchcheckl, NE:SPAbenchcheckl"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 17x41 (tall)"
+   }
+  },
+  "899": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAbenchcheckl, NE:SPAbenchcheckl"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 31x24"
+   }
+  },
+  "900": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE"
+    ],
+    "why": "table slots N:SPAbenchcheckl/SPAbenchcheckr, NE:SPAbenchcheckl/SPAbenchcheckr"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 22x23"
+   }
+  },
+  "901": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAbenchcheckr, SE:SPAbenchcheckr"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 18x31 (tall)"
+   }
+  },
+  "902": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAbenchcheckr, SE:SPAbenchcheckr"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 29x22"
+   }
+  },
+  "903": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAbenchcheckl, SE:SPAbenchcheckl"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 25x31"
+   }
+  },
+  "904": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAbenchcheckl, SE:SPAbenchcheckl"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 29x25"
+   }
+  },
+  "905": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "E",
+     "SE"
+    ],
+    "why": "table slots E:SPAbenchcheckl/SPAbenchcheckr, SE:SPAbenchcheckl/SPAbenchcheckr"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 22x23"
+   }
+  },
+  "907": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAbenchcheckr, SW:SPAbenchcheckr"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 30x36"
+   }
+  },
+  "908": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAbenchcheckl, SW:SPAbenchcheckl"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 30x34"
+   }
+  },
+  "909": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAbenchcheckl, SW:SPAbenchcheckl"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 30x25"
+   }
+  },
+  "910": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "S",
+     "SW"
+    ],
+    "why": "table slots S:SPAbenchcheckl/SPAbenchcheckr, SW:SPAbenchcheckl/SPAbenchcheckr"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 20x22"
+   }
+  },
+  "911": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAbenchcheckr, NW:SPAbenchcheckr"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 24x31 (tall)"
+   }
+  },
+  "912": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAbenchcheckr, NW:SPAbenchcheckr"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 29x21"
+   }
+  },
+  "913": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAbenchcheckl, NW:SPAbenchcheckl"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 32x31"
+   }
+  },
+  "914": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAbenchcheckl, NW:SPAbenchcheckl"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 29x21"
+   }
+  },
+  "915": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "W",
+     "NW"
+    ],
+    "why": "table slots W:SPAbenchcheckl/SPAbenchcheckr, NW:SPAbenchcheckl/SPAbenchcheckr"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 22x23"
+   }
+  },
+  "916": {
+   "class": {
+    "value": "player",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category player"
+   },
+   "direction": {
+    "value": null,
+    "src": "ambiguous",
+    "conf": 0.4,
+    "candidates": [
+     "N",
+     "NE",
+     "E",
+     "SE",
+     "S",
+     "SW",
+     "W",
+     "NW"
+    ],
+    "why": "table slots N:SPAbenchcheckl/SPAbenchcheckr, NE:SPAbenchcheckl/SPAbenchcheckr, E:SPAbenchcheckl/SPAbenchcheckr, SE:SPAbenchcheckl/SPAbenchcheckr, S:SPAbenchcheckl/SPAbenchcheckr, SW:SPAbenchcheckl/SPAbenchcheckr, W:SPAbenchcheckl/SPAbenchch"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 16x26 (tall)"
+   }
+  },
+  "917": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "918": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "919": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "920": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "921": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "922": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "923": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "924": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "925": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "926": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "927": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  },
+  "928": {
+   "class": {
+    "value": "exclude",
+    "src": "auto",
+    "conf": 0.85,
+    "why": "census category nonplayer"
+   }
+  }
+ }
+}

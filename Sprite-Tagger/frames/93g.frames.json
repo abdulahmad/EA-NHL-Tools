@@ -3,7 +3,7 @@
  "frame_base": 1,
  "transparent": 0,
  "zones": "../zones/genesis94.json",
- "note": "93 exclusives: frames that do not exist in 94G (census exclusive, G94_class none, or fight/blood 353-376 which 94G blanked). Pixel values from the decoded frame cache (all.pkl), itself from the 93 disassembly. Row-major, base64 of uint8.",
+ "note": "Exclusives: frames that do not exist in 94G (census exclusive or G94_class none; 93G also includes fight/blood 353-376, which 94G blanked). Pixel values from the decoded frame cache (all.pkl), itself from the game disassembly. Row-major, base64 of uint8.",
  "frames": {
   "353": {
    "w": 100,

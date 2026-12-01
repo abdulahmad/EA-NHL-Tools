@@ -1,13 +1,13 @@
-"""Build 93G and 93S exclusive frame sets for the Sprite Tagger (frames not in 94G).
+"""Build 93G and 94S exclusive frame sets for the Sprite Tagger (frames not in 94G).
 
-A frame is included if the census marks it exclusive, or G94_class is 'none', or it is in
-the 93 fight/blood range 353-376 (94G blanked those slots). Pixels come from the decoded
-frame cache (same all.pkl build_tags.py uses, produced from the 93G/93S disassemblies).
-Direction comes from the 93 animation tables where a frame appears. Re-running keeps
-every tag a person set (src 'human' or reviewed true).
+A frame is included if the census marks it exclusive, or G94_class is 'none'. For 93G,
+the fight/blood range 353-376 is also included (94G blanked those slots). Pixels come
+from the decoded frame cache (same all.pkl build_tags.py uses, produced from the
+93G / 94S disassemblies). Direction comes from the game's animation tables where a
+frame appears. Re-running keeps every tag a person set (src 'human' or reviewed true).
 
 Env (defaults are the box paths):
-  NHL_ALL_PKL, NHL_CENSUS_CSV, NHL93G_FRAMES_ASM, NHL93S_FRAMES_ASM
+  NHL_ALL_PKL, NHL_CENSUS_CSV, NHL93G_FRAMES_ASM, NHL94S_FRAMES_ASM
 """
 import os,sys,csv,json,base64,pickle,collections,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -17,18 +17,18 @@ import anim_tables
 ALL=os.environ.get('NHL_ALL_PKL','/workspace/preview_v2/platform_unique/v2/all.pkl')
 CENSUS=os.environ.get('NHL_CENSUS_CSV','/workspace/pc-sprite-gaps/tools/sprite-textures/docs/platform-census/frames_matrix.csv')
 G93ASM=os.environ.get('NHL93G_FRAMES_ASM','/workspace/NHLPA93Genesis/src/frames93.asm')
-S93ASM=os.environ.get('NHL93S_FRAMES_ASM','/workspace/NHLPA93SNES/src/data/frames93s.asm')
+S94ASM=os.environ.get('NHL94S_FRAMES_ASM','/workspace/NHL94SNES/src/data/frames94s.asm')
 
 # census category -> class
 CLS={'player':'player','celebration':'player','fight':'player','injury':'player','goalie':'goalie','nonplayer':'exclude'}
 FIGHT=set(range(353,377))  # 93 fight + blood; 94G these slots are empty
 
-def select_ids(rows,s):
+def select_ids(rows,s,use_fight=False):
     ids=[]
     for r in rows:
         if r['set']!=s:continue
         f=int(r['frame'])
-        if r['exclusive']=='True' or r['G94_class']=='none' or f in FIGHT:
+        if r['exclusive']=='True' or r['G94_class']=='none' or (use_fight and f in FIGHT):
             ids.append(f)
     return sorted(set(ids))
 
@@ -71,15 +71,15 @@ def auto_orient(a,tr,steps,f):
     if w>=1.4*h:return {'value':None,'src':'shape','conf':0.0,'candidates':['face_down','face_up'],'why':'bbox %dx%d (wide: lying, front/back unknown)'%(w,h)}
     return {'value':'in_between','src':'shape','conf':0.3,'why':'bbox %dx%d'%(w,h)}
 
-def build_one(game,key,asm,parse,rows,A):
+def build_one(game,key,asm,parse,rows,A,use_fight=False):
     g=GAMES[game];tr=g['transparent']
-    ids=select_ids(rows,key)
+    ids=select_ids(rows,key,use_fight=use_fight)
     cen={int(r['frame']):r for r in rows if r['set']==key}
     F={f:np.asarray(A[key][f],np.uint8) for f in ids if f in A[key]}
     missing=[f for f in ids if f not in A[key]]
     if missing:print(game,'missing from all.pkl',missing)
     ff={'game':game,'frame_base':g['base'],'transparent':tr,'zones':'../zones/'+g['zones'],
-        'note':'93 exclusives: frames that do not exist in 94G (census exclusive, G94_class none, or fight/blood 353-376 which 94G blanked). Pixel values from the decoded frame cache (all.pkl), itself from the 93 disassembly. Row-major, base64 of uint8.',
+        'note':'Exclusives: frames that do not exist in 94G (census exclusive or G94_class none; 93G also includes fight/blood 353-376, which 94G blanked). Pixel values from the decoded frame cache (all.pkl), itself from the game disassembly. Row-major, base64 of uint8.',
         'frames':{str(f):{'w':int(a.shape[1]),'h':int(a.shape[0]),'b64':base64.b64encode(a.tobytes()).decode()} for f,a in sorted(F.items())}}
     os.makedirs(FRAMES,exist_ok=True);save_json(os.path.join(FRAMES,g['frames']),ff)
     T=parse(asm)
@@ -97,7 +97,7 @@ def build_one(game,key,asm,parse,rows,A):
          'zones':'../zones/'+g['zones'],'frames_file':'../frames/'+g['frames'],
          'layers':{
           'class':{'kind':'frame','values':CLASSES,'help':'player, goalie, or exclude (not a player/goalie sprite; hidden by default)'},
-          'direction':{'kind':'frame','values':DIRS,'help':'the way the sprite FACES (not the way it moves), on screen: N = slot 0 = up the screen, then clockwise. Table slots from the 93 animation tables. Frames are stored unflipped.'},
+          'direction':{'kind':'frame','values':DIRS,'help':'the way the sprite FACES (not the way it moves), on screen: N = slot 0 = up the screen, then clockwise. Table slots from the game animation tables. Frames are stored unflipped.'},
           'orientation':{'kind':'frame','values':ORIENT,'help':'upright; face_down = lying on the front; face_up = lying on the back; in_between = falling / getting up / crouched'},
           'shoulder_patch':{'kind':'region','subzones':['shoulder_patch_L','shoulder_patch_R'],'help':"player's own left/right"},
           'gloves':{'kind':'region','status':'planned'}},
@@ -127,8 +127,8 @@ def build_one(game,key,asm,parse,rows,A):
 def main():
     A,_=pickle.load(open(ALL,'rb'))
     rows=list(csv.DictReader(open(CENSUS)))
-    build_one('93G','G93',G93ASM,anim_tables.g94,rows,A)
-    build_one('93S','S93',S93ASM,anim_tables.s93,rows,A)
+    build_one('93G','G93',G93ASM,anim_tables.g94,rows,A,use_fight=True)
+    build_one('94S','S94',S94ASM,anim_tables.s94,rows,A)
 
 if __name__=='__main__':
     main()

@@ -27,7 +27,7 @@
     "W",
     "NW"
    ],
-   "help": "the way the sprite FACES (not the way it moves), on screen: N = slot 0 = up the screen, then clockwise. Table slots from the 93 animation tables. Frames are stored unflipped."
+   "help": "the way the sprite FACES (not the way it moves), on screen: N = slot 0 = up the screen, then clockwise. Table slots from the game animation tables. Frames are stored unflipped."
   },
   "orientation": {
    "kind": "frame",
