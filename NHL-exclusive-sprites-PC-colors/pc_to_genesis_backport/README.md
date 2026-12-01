@@ -101,7 +101,7 @@ earlier idx PNGs: `validation/g94_shade/before_idx/`; contact sheets (Chicago ho
 (`code/g94_sheets.py`); anthem vs 94G reference and the A/B shading options: `validation/g94_shade/anthem/`
 (`code/g94_anthem_compare.py`, needs the decoded 94G frames, env `G94_FRAMES`).
 
-## Solid top waist line, first try (30 Nov 2026) - WRONG ROW, undone below
+## Solid top waist line, first try (30 Nov 2026) - WRONG (wrong row and colour), undone below
 
 The top waist line (PC waist 2, 171-173, ramp B) is now solid 40 (dark) across the whole line instead of alternating
 41/40 dots. Done in `code/g94_shade.py` (WAIST2), run with `--tag=g94_waist`: 246 frames (145 skater, 101 goalie), 899 px,
@@ -110,7 +110,7 @@ close-up of the anthem frames: `validation/g94_waist/waist_closeup.png` (`code/g
 `validation/g94_waist/sheets/` (`code/g94_sheets.py --waist`). Render backgrounds are now blue-grey (120,140,170) =
 transparent instead of green, since red stripes sit next to it; the g94_shade renders were redrawn with it.
 
-## Solid TOP waist stripe (30 Nov 2026, replaces the first try)
+## Solid TOP waist stripe, second try (30 Nov 2026) - WRONG (changed the colour), undone below
 
 The first try changed the MIDDLE waist row (PC waist 2, 171-173), not the top stripe; that row is back to option A.
 The TOP waist stripe is PC waist 1 (168-170): red on Chicago home and gold on Boston home in NHL 95 PC. The direct
@@ -123,3 +123,15 @@ Against the first try: 290 frames, 2829 px (incl. 899 middle-row px restored).
   on the anthem frames, NHL 95 PC colours beside the Genesis backport (PC home palettes: `code/pc_home_pal.json`)
 - `validation/g94_top_stripe/top_stripe_closeup.png` (`code/g94_top_stripe_closeup.py`): before (option A) / after
 - `validation/g94_top_stripe/sheets/` (`code/g94_sheets.py --top-stripe`), `changes.csv`, `before_idx/` (first-try state)
+
+## TOP waist stripe in one shade (30 Nov 2026, replaces both tries above)
+
+What Abdul meant: the top waist stripe's shading should be one solid shade, not alternating. The stripe (PC waist 1,
+168-170) keeps its colour ramp (jersey ramp D here); its alternating shades collapse to the ramp's medium shade, 43
+(light grey on a white jersey), across the whole stripe. No stripe changes colour; the sleeves and the middle row are
+option A. The two earlier tries (middle row solid 40; top stripe + sleeve ends solid 40) are fully undone.
+Against option A: 279 frames (167 skater, 112 goalie), 953 px (780 were 44, 173 were 45); nothing else differs.
+- `validation/g94_top_shade/top_stripe_closeup.png` (`code/g94_top_stripe_closeup.py`): before (option A) / after,
+  the top stripe outlined in yellow, Chicago and Boston home
+- `validation/g94_top_shade/sheets/` (`code/g94_sheets.py --top-stripe`), `changes.csv`, `before_idx/` (second-try state)
+- the row diagnostic from the second try, `validation/g94_top_stripe/waist_rows_diagnostic.png`, still names the rows

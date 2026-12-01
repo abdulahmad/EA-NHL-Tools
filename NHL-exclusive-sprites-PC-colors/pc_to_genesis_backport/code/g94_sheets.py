@@ -44,18 +44,18 @@ def waist_sheets():
     out+=FS.pages(title,items,stem,z)
   return out
 def top_stripe_sheets():
-  """before (option A) / after of the solid TOP waist stripe (validation/g94_top_stripe)"""
-  out_dir=BK+'validation/g94_top_stripe/sheets/'; os.makedirs(out_dir,exist_ok=True); [os.remove(f) for f in glob.glob(out_dir+'*.png')]
+  """before (option A) / after of the TOP waist stripe in one shade (validation/g94_top_shade)"""
+  out_dir=BK+'validation/g94_top_shade/sheets/'; os.makedirs(out_dir,exist_ok=True); [os.remove(f) for f in glob.glob(out_dir+'*.png')]
   FS.OUT=out_dir; FS.ICE=BG
-  FS.LEG=['A = before (option A shading)   B = after (solid dark TOP waist stripe, 40)',
-          'C = what changed:  YELLOW = top waist stripe pixel set to 40 (dark),  GREY = unchanged.',
+  FS.LEG=['A = before (option A shading)   B = after (TOP waist stripe one solid shade, 43)',
+          'C = what changed:  YELLOW = top waist stripe pixel set to 43 (jersey medium),  GREY = unchanged.',
           'Yellow rings = the changed stripe.   Chicago home 94G palette.   Blue-grey = transparent.',
           'PC frame numbers count from 0.']
-  L=pd.read_csv(BK+'validation/g94_top_stripe/changes.csv'); L=L[(L.top_stripe_px+L.sleeve_px)>0]; out=[]
+  L=pd.read_csv(BK+'validation/g94_top_shade/changes.csv'); L=L[L.top_stripe_px>0]; out=[]
   def opta(n):
-    for d in ('validation/g94_waist/before_idx/','validation/g94_top_stripe/before_idx/','idx/'):
+    for d in ('validation/g94_waist/before_idx/','validation/g94_top_stripe/before_idx/','validation/g94_top_shade/before_idx/','idx/'):
       if os.path.exists(BK+d+f'pc_{n}_g94idx.png'): return np.array(Image.open(BK+d+f'pc_{n}_g94idx.png')).astype(int)
-  for sel,title,stem,z in [(L[L.kind=='skater'],'Solid top waist stripe: skaters','skaters',2),(L[L.kind=='goalie'],'Solid top waist stripe: goalies','goalies',2)]:
+  for sel,title,stem,z in [(L[L.kind=='skater'],'Top waist stripe, one shade: skaters','skaters',2),(L[L.kind=='goalie'],'Top waist stripe, one shade: goalies','goalies',2)]:
     items=[]
     for r in sel.itertuples():
       n=r.pc_frame; old=opta(n); new=np.array(Image.open(BK+f'idx/pc_{n}_g94idx.png')).astype(int)
