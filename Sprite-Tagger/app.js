@@ -3,7 +3,7 @@
 const GAMES={'94G':{tags:'data/94g.tags.json',frames:'frames/94g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_94g.json'},
              '95PC':{tags:'data/95pc.tags.json',frames:'frames/95pc.frames.json',zones:'zones/pc95.json',adj:'data/adjacency_95pc.json'},
              '93G':{tags:'data/93g.tags.json',frames:'frames/93g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_93g.json'},
-             '93S':{tags:'data/93s.tags.json',frames:'frames/93s.frames.json',zones:'zones/snes93.json',adj:'data/adjacency_93s.json'}};
+             '94S':{tags:'data/94s.tags.json',frames:'frames/94s.frames.json',zones:'zones/snes94.json',adj:'data/adjacency_94s.json'}};
 const ARROW={N:'\u2191',NE:'\u2197',E:'\u2192',SE:'\u2198',S:'\u2193',SW:'\u2199',W:'\u2190',NW:'\u2196'};
 const OLAB={upright:'UPRIGHT',face_down:'FACE DOWN',face_up:'FACE UP',in_between:'IN BETWEEN'};
 const CLAB={player:'Player',goalie:'Goalie',exclude:'Excluded'};

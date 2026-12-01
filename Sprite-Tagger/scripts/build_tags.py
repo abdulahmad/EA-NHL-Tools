@@ -7,7 +7,7 @@ Inputs (set the env vars to your own copies; defaults are the box paths):
   NHL95PC_SPA_ASM    NHL95PC src/dseg02/035_C9078_data_engine_35.asm
 
 Re-running keeps every tag a person set (src 'human' or reviewed true) and only refreshes auto tags.
-Class values marked reviewed are never overwritten. 93G/93S exclusives are built by scripts/build_exclusives.py."""
+Class values marked reviewed are never overwritten. 93G/94S exclusives are built by scripts/build_exclusives.py."""
 import os,sys,json,csv,base64,pickle,collections,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
