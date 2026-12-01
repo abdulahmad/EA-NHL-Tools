@@ -20,6 +20,9 @@ with sync_playwright() as p:
     shot(p,'05_95pc_zoom_frame.png','?game=95PC&layer=shoulder_patch&zoomframe=2',lambda pg:pg.click('.szrow'),wait='#zvcanvas')
     def adj(pg):pg.click('#adjbtn')
     shot(p,'06_94g_adjacency.png','?game=94G',adj)
+    shot(p,'10_94g_team_CHI_home.png','?game=94G&layer=direction&pal=gteam&team=CHI&side=home')
+    shot(p,'11_95pc_team_BOS_away.png','?game=95PC&layer=direction&pal=pcteam&team=BOS&side=away')
+    shot(p,'12_95pc_genesis_team_CHI_home.png','?game=95PC&layer=direction&pal=gteam&team=CHI&side=home')
     # retag check: set N on 2 frames, verify state
     pg=p.new_page(viewport={'width':1000,'height':760});pg.goto(U+'?game=94G&layer=direction&filter=amb');pg.wait_for_selector('.cell')
     cs=pg.query_selector_all('.cell');f=[c.get_attribute('data-f') for c in cs[:2]];cs[0].click();cs[1].click(modifiers=['Control']);pg.keyboard.press('5')

@@ -27,7 +27,7 @@
     "W",
     "NW"
    ],
-   "help": "facing on screen: N = up the screen, then clockwise (the animation-table slot order 0-7)"
+   "help": "the way the sprite FACES (not the way it moves), on screen: N = slot 0 = up the screen, then clockwise. The game picks the table slot from facedir (logic94.asm), so a table slot is a facing; frames are stored unflipped (right-handed players are drawn mirrored, slot (8-d)&7)"
   },
   "orientation": {
    "kind": "frame",
@@ -90,7 +90,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1298 slot 0; PCSPA@9418 slot 0; PCSPA@9658 slot 0; PCSPA@9898 slot 0; PCSPA@10010 slot 0",
+    "why": "faces N: PCSPA@1298 slot 0; PCSPA@9418 slot 0; PCSPA@9658 slot 0; PCSPA@9898 slot 0; PCSPA@10010 slot 0",
     "model": {
      "N": 0.78,
      "NE": 0.1,
@@ -134,7 +134,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 0",
+    "why": "faces N: PCSPA@1346 slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.03,
@@ -190,7 +190,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 0",
+    "why": "faces N: PCSPA@1346 slot 0",
     "model": {
      "N": 0.82,
      "NE": 0.03,
@@ -246,7 +246,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 0",
+    "why": "faces N: PCSPA@1346 slot 0",
     "model": {
      "N": 0.69,
      "NE": 0.14,
@@ -290,7 +290,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 0",
+    "why": "faces N: PCSPA@1346 slot 0",
     "model": {
      "N": 0.84,
      "NE": 0.03,
@@ -346,7 +346,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1298 slot 1; PCSPA@9418 slot 1; PCSPA@9658 slot 1; PCSPA@9898 slot 1; PCSPA@10010 slot 1",
+    "why": "faces NE: PCSPA@1298 slot 1; PCSPA@9418 slot 1; PCSPA@9658 slot 1; PCSPA@9898 slot 1; PCSPA@10010 slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.85,
@@ -390,7 +390,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 1",
+    "why": "faces NE: PCSPA@1346 slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.77,
@@ -434,7 +434,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 1",
+    "why": "faces NE: PCSPA@1346 slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.83,
@@ -478,7 +478,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 1",
+    "why": "faces NE: PCSPA@1346 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.73,
@@ -522,7 +522,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 1",
+    "why": "faces NE: PCSPA@1346 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.73,
@@ -566,7 +566,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1298 slot 2; PCSPA@9418 slot 2; PCSPA@9658 slot 2; PCSPA@9898 slot 2; PCSPA@10010 slot 2",
+    "why": "faces E: PCSPA@1298 slot 2; PCSPA@9418 slot 2; PCSPA@9658 slot 2; PCSPA@9898 slot 2; PCSPA@10010 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.13,
@@ -610,7 +610,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 2",
+    "why": "faces E: PCSPA@1346 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -654,7 +654,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 2",
+    "why": "faces E: PCSPA@1346 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.07,
@@ -698,7 +698,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 2",
+    "why": "faces E: PCSPA@1346 slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.08,
@@ -742,7 +742,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 2",
+    "why": "faces E: PCSPA@1346 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.09,
@@ -786,7 +786,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1298 slot 3; PCSPA@9418 slot 3; PCSPA@9658 slot 3; PCSPA@9898 slot 3; PCSPA@10010 slot 3",
+    "why": "faces SE: PCSPA@1298 slot 3; PCSPA@9418 slot 3; PCSPA@9658 slot 3; PCSPA@9898 slot 3; PCSPA@10010 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.09,
@@ -842,7 +842,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 3",
+    "why": "faces SE: PCSPA@1346 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -898,7 +898,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 3",
+    "why": "faces SE: PCSPA@1346 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.04,
@@ -954,7 +954,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 3",
+    "why": "faces SE: PCSPA@1346 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.04,
@@ -1010,7 +1010,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 3",
+    "why": "faces SE: PCSPA@1346 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.03,
@@ -1054,7 +1054,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1298 slot 4; PCSPA@9418 slot 4; PCSPA@9658 slot 4; PCSPA@9898 slot 4; PCSPA@10010 slot 4",
+    "why": "faces S: PCSPA@1298 slot 4; PCSPA@9418 slot 4; PCSPA@9658 slot 4; PCSPA@9898 slot 4; PCSPA@10010 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -1110,7 +1110,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 4",
+    "why": "faces S: PCSPA@1346 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -1166,7 +1166,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 4",
+    "why": "faces S: PCSPA@1346 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -1222,7 +1222,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 4",
+    "why": "faces S: PCSPA@1346 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -1278,7 +1278,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 4",
+    "why": "faces S: PCSPA@1346 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -1322,7 +1322,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1298 slot 5; PCSPA@9418 slot 5; PCSPA@9658 slot 5; PCSPA@9898 slot 5; PCSPA@10010 slot 5",
+    "why": "faces SW: PCSPA@1298 slot 5; PCSPA@9418 slot 5; PCSPA@9658 slot 5; PCSPA@9898 slot 5; PCSPA@10010 slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -1366,7 +1366,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 5",
+    "why": "faces SW: PCSPA@1346 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -1410,7 +1410,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 5",
+    "why": "faces SW: PCSPA@1346 slot 5",
     "model": {
      "N": 0,
      "NE": 0,
@@ -1454,7 +1454,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 5",
+    "why": "faces SW: PCSPA@1346 slot 5",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -1498,7 +1498,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 5",
+    "why": "faces SW: PCSPA@1346 slot 5",
     "model": {
      "N": 0,
      "NE": 0,
@@ -1542,7 +1542,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1298 slot 6; PCSPA@9418 slot 6; PCSPA@9658 slot 6; PCSPA@9898 slot 6; PCSPA@10010 slot 6",
+    "why": "faces W: PCSPA@1298 slot 6; PCSPA@9418 slot 6; PCSPA@9658 slot 6; PCSPA@9898 slot 6; PCSPA@10010 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -1586,7 +1586,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 6",
+    "why": "faces W: PCSPA@1346 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -1630,7 +1630,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 6",
+    "why": "faces W: PCSPA@1346 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -1674,7 +1674,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 6",
+    "why": "faces W: PCSPA@1346 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -1718,7 +1718,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 6",
+    "why": "faces W: PCSPA@1346 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -1762,7 +1762,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1298 slot 7; PCSPA@9418 slot 7; PCSPA@9658 slot 7; PCSPA@9898 slot 7; PCSPA@10010 slot 7",
+    "why": "faces NW: PCSPA@1298 slot 7; PCSPA@9418 slot 7; PCSPA@9658 slot 7; PCSPA@9898 slot 7; PCSPA@10010 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -1806,7 +1806,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 7",
+    "why": "faces NW: PCSPA@1346 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0,
@@ -1850,7 +1850,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 7",
+    "why": "faces NW: PCSPA@1346 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0,
@@ -1894,7 +1894,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 7",
+    "why": "faces NW: PCSPA@1346 slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.02,
@@ -1938,7 +1938,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1346 slot 7",
+    "why": "faces NW: PCSPA@1346 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0,
@@ -1990,7 +1990,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 0",
+    "why": "faces N: PCSPA@1490 slot 0",
     "model": {
      "N": 0.74,
      "NE": 0.03,
@@ -2042,7 +2042,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 0",
+    "why": "faces N: PCSPA@1490 slot 0",
     "model": {
      "N": 0.65,
      "NE": 0.03,
@@ -2098,7 +2098,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 0",
+    "why": "faces N: PCSPA@1490 slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.01,
@@ -2203,7 +2203,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 1",
+    "why": "faces NE: PCSPA@1490 slot 1",
     "model": {
      "N": 0.15,
      "NE": 0.7,
@@ -2247,7 +2247,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 1",
+    "why": "faces NE: PCSPA@1490 slot 1",
     "model": {
      "N": 0.11,
      "NE": 0.73,
@@ -2291,7 +2291,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 1",
+    "why": "faces NE: PCSPA@1490 slot 1",
     "model": {
      "N": 0.07,
      "NE": 0.69,
@@ -2335,7 +2335,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 1",
+    "why": "faces NE: PCSPA@1490 slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.74,
@@ -2428,7 +2428,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 2",
+    "why": "faces E: PCSPA@1490 slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.05,
@@ -2472,7 +2472,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 2",
+    "why": "faces E: PCSPA@1490 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.07,
@@ -2516,7 +2516,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 2",
+    "why": "faces E: PCSPA@1490 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.06,
@@ -2560,7 +2560,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 2",
+    "why": "faces E: PCSPA@1490 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.05,
@@ -2665,7 +2665,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 3",
+    "why": "faces SE: PCSPA@1490 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -2721,7 +2721,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 3",
+    "why": "faces SE: PCSPA@1490 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.07,
@@ -2777,7 +2777,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 3",
+    "why": "faces SE: PCSPA@1490 slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.06,
@@ -2833,7 +2833,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 3",
+    "why": "faces SE: PCSPA@1490 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.06,
@@ -2950,7 +2950,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 4",
+    "why": "faces S: PCSPA@1490 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.04,
@@ -2994,7 +2994,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 4",
+    "why": "faces S: PCSPA@1490 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -3050,7 +3050,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 4",
+    "why": "faces S: PCSPA@1490 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -3094,7 +3094,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 4",
+    "why": "faces S: PCSPA@1490 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.05,
@@ -3199,7 +3199,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 5",
+    "why": "faces SW: PCSPA@1490 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -3243,7 +3243,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 5",
+    "why": "faces SW: PCSPA@1490 slot 5",
     "model": {
      "N": 0.09,
      "NE": 0.06,
@@ -3287,7 +3287,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 5",
+    "why": "faces SW: PCSPA@1490 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -3331,7 +3331,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 5",
+    "why": "faces SW: PCSPA@1490 slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -3424,7 +3424,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 6",
+    "why": "faces W: PCSPA@1490 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -3468,7 +3468,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 6",
+    "why": "faces W: PCSPA@1490 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -3512,7 +3512,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 6",
+    "why": "faces W: PCSPA@1490 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -3556,7 +3556,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 6",
+    "why": "faces W: PCSPA@1490 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -3649,7 +3649,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 7",
+    "why": "faces NW: PCSPA@1490 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -3693,7 +3693,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 7",
+    "why": "faces NW: PCSPA@1490 slot 7",
     "model": {
      "N": 0.06,
      "NE": 0,
@@ -3737,7 +3737,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 7",
+    "why": "faces NW: PCSPA@1490 slot 7",
     "model": {
      "N": 0.06,
      "NE": 0.06,
@@ -3781,7 +3781,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1490 slot 7",
+    "why": "faces NW: PCSPA@1490 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -4657,7 +4657,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2034 slot 0; PCSPA@9418 slot 0",
+    "why": "faces N: PCSPA@2034 slot 0; PCSPA@9418 slot 0",
     "model": {
      "N": 0.65,
      "NE": 0.03,
@@ -4713,7 +4713,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 0; PCSPA@2034 slot 0; PCSPA@2338 slot 0; PCSPA@7078 slot 0; PCSPA@7254 slot 0; PCSPA@9418 slot 0; PCSPA@9898 slot 0",
+    "why": "faces N: PCSPA@1922 slot 0; PCSPA@2034 slot 0; PCSPA@2338 slot 0; PCSPA@7078 slot 0; PCSPA@7254 slot 0; PCSPA@9418 slot 0; PCSPA@9898 slot 0",
     "model": {
      "N": 0.75,
      "NE": 0,
@@ -4769,7 +4769,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 0; PCSPA@2034 slot 0; PCSPA@2338 slot 0; PCSPA@7078 slot 0; PCSPA@7254 slot 0; PCSPA@9418 slot 0; PCSPA@9898 slot 0",
+    "why": "faces N: PCSPA@1922 slot 0; PCSPA@2034 slot 0; PCSPA@2338 slot 0; PCSPA@7078 slot 0; PCSPA@7254 slot 0; PCSPA@9418 slot 0; PCSPA@9898 slot 0",
     "model": {
      "N": 0.71,
      "NE": 0.01,
@@ -4825,7 +4825,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 0; PCSPA@1922 slot 0; PCSPA@2034 slot 0; PCSPA@2338 slot 0; PCSPA@7078 slot 0; PCSPA@7254 slot 0; PCSPA@9418 slot 0; PCSPA@9658 slot 0",
+    "why": "faces N: PCSPA@1810 slot 0; PCSPA@1922 slot 0; PCSPA@2034 slot 0; PCSPA@2338 slot 0; PCSPA@7078 slot 0; PCSPA@7254 slot 0; PCSPA@9418 slot 0; PCSPA@9658 slot 0",
     "model": {
      "N": 0.77,
      "NE": 0.04,
@@ -4869,7 +4869,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 0; PCSPA@2034 slot 0; PCSPA@2338 slot 0; PCSPA@7078 slot 0; PCSPA@7254 slot 0; PCSPA@9658 slot 0; PCSPA@10010 slot 0",
+    "why": "faces N: PCSPA@1810 slot 0; PCSPA@2034 slot 0; PCSPA@2338 slot 0; PCSPA@7078 slot 0; PCSPA@7254 slot 0; PCSPA@9658 slot 0; PCSPA@10010 slot 0",
     "model": {
      "N": 0.7,
      "NE": 0.06,
@@ -4913,7 +4913,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 0; PCSPA@2034 slot 0; PCSPA@2338 slot 0; PCSPA@7078 slot 0; PCSPA@7254 slot 0; PCSPA@9658 slot 0; PCSPA@10010 slot 0",
+    "why": "faces N: PCSPA@1810 slot 0; PCSPA@2034 slot 0; PCSPA@2338 slot 0; PCSPA@7078 slot 0; PCSPA@7254 slot 0; PCSPA@9658 slot 0; PCSPA@10010 slot 0",
     "model": {
      "N": 0.7,
      "NE": 0.09,
@@ -4957,7 +4957,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2034 slot 1; PCSPA@9418 slot 1",
+    "why": "faces NE: PCSPA@2034 slot 1; PCSPA@9418 slot 1",
     "model": {
      "N": 0.1,
      "NE": 0.65,
@@ -5013,7 +5013,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 1; PCSPA@2034 slot 1; PCSPA@2338 slot 1; PCSPA@7078 slot 1; PCSPA@7254 slot 1; PCSPA@9418 slot 1; PCSPA@9898 slot 1",
+    "why": "faces NE: PCSPA@1922 slot 1; PCSPA@2034 slot 1; PCSPA@2338 slot 1; PCSPA@7078 slot 1; PCSPA@7254 slot 1; PCSPA@9418 slot 1; PCSPA@9898 slot 1",
     "model": {
      "N": 0.07,
      "NE": 0.67,
@@ -5069,7 +5069,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 1; PCSPA@2034 slot 1; PCSPA@2338 slot 1; PCSPA@7078 slot 1; PCSPA@7254 slot 1; PCSPA@9418 slot 1; PCSPA@9898 slot 1",
+    "why": "faces NE: PCSPA@1922 slot 1; PCSPA@2034 slot 1; PCSPA@2338 slot 1; PCSPA@7078 slot 1; PCSPA@7254 slot 1; PCSPA@9418 slot 1; PCSPA@9898 slot 1",
     "model": {
      "N": 0.13,
      "NE": 0.67,
@@ -5113,7 +5113,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 1; PCSPA@1922 slot 1; PCSPA@2034 slot 1; PCSPA@2338 slot 1; PCSPA@7078 slot 1; PCSPA@7254 slot 1; PCSPA@9418 slot 1; PCSPA@9658 slot 1",
+    "why": "faces NE: PCSPA@1810 slot 1; PCSPA@1922 slot 1; PCSPA@2034 slot 1; PCSPA@2338 slot 1; PCSPA@7078 slot 1; PCSPA@7254 slot 1; PCSPA@9418 slot 1; PCSPA@9658 slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.72,
@@ -5157,7 +5157,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 1; PCSPA@2034 slot 1; PCSPA@2338 slot 1; PCSPA@7078 slot 1; PCSPA@7254 slot 1; PCSPA@9658 slot 1; PCSPA@10010 slot 1",
+    "why": "faces NE: PCSPA@1810 slot 1; PCSPA@2034 slot 1; PCSPA@2338 slot 1; PCSPA@7078 slot 1; PCSPA@7254 slot 1; PCSPA@9658 slot 1; PCSPA@10010 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.81,
@@ -5201,7 +5201,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 1; PCSPA@2034 slot 1; PCSPA@2338 slot 1; PCSPA@7078 slot 1; PCSPA@7254 slot 1; PCSPA@9658 slot 1; PCSPA@10010 slot 1",
+    "why": "faces NE: PCSPA@1810 slot 1; PCSPA@2034 slot 1; PCSPA@2338 slot 1; PCSPA@7078 slot 1; PCSPA@7254 slot 1; PCSPA@9658 slot 1; PCSPA@10010 slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.75,
@@ -5245,7 +5245,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2034 slot 2; PCSPA@9418 slot 2",
+    "why": "faces E: PCSPA@2034 slot 2; PCSPA@9418 slot 2",
     "model": {
      "N": 0.1,
      "NE": 0.09,
@@ -5301,7 +5301,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 2; PCSPA@2034 slot 2; PCSPA@2338 slot 2; PCSPA@7078 slot 2; PCSPA@7254 slot 2; PCSPA@9418 slot 2; PCSPA@9898 slot 2",
+    "why": "faces E: PCSPA@1922 slot 2; PCSPA@2034 slot 2; PCSPA@2338 slot 2; PCSPA@7078 slot 2; PCSPA@7254 slot 2; PCSPA@9418 slot 2; PCSPA@9898 slot 2",
     "model": {
      "N": 0.11,
      "NE": 0.12,
@@ -5345,7 +5345,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 2; PCSPA@2034 slot 2; PCSPA@2338 slot 2; PCSPA@7078 slot 2; PCSPA@7254 slot 2; PCSPA@9418 slot 2; PCSPA@9898 slot 2",
+    "why": "faces E: PCSPA@1922 slot 2; PCSPA@2034 slot 2; PCSPA@2338 slot 2; PCSPA@7078 slot 2; PCSPA@7254 slot 2; PCSPA@9418 slot 2; PCSPA@9898 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.08,
@@ -5389,7 +5389,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 2; PCSPA@1922 slot 2; PCSPA@2034 slot 2; PCSPA@2338 slot 2; PCSPA@7078 slot 2; PCSPA@7254 slot 2; PCSPA@9418 slot 2; PCSPA@9658 slot 2",
+    "why": "faces E: PCSPA@1810 slot 2; PCSPA@1922 slot 2; PCSPA@2034 slot 2; PCSPA@2338 slot 2; PCSPA@7078 slot 2; PCSPA@7254 slot 2; PCSPA@9418 slot 2; PCSPA@9658 slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.11,
@@ -5433,7 +5433,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 2; PCSPA@2034 slot 2; PCSPA@2338 slot 2; PCSPA@7078 slot 2; PCSPA@7254 slot 2; PCSPA@9658 slot 2; PCSPA@10010 slot 2",
+    "why": "faces E: PCSPA@1810 slot 2; PCSPA@2034 slot 2; PCSPA@2338 slot 2; PCSPA@7078 slot 2; PCSPA@7254 slot 2; PCSPA@9658 slot 2; PCSPA@10010 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -5477,7 +5477,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 2; PCSPA@2034 slot 2; PCSPA@2338 slot 2; PCSPA@7078 slot 2; PCSPA@7254 slot 2; PCSPA@9658 slot 2; PCSPA@10010 slot 2",
+    "why": "faces E: PCSPA@1810 slot 2; PCSPA@2034 slot 2; PCSPA@2338 slot 2; PCSPA@7078 slot 2; PCSPA@7254 slot 2; PCSPA@9658 slot 2; PCSPA@10010 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -5533,7 +5533,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2034 slot 3; PCSPA@9418 slot 3",
+    "why": "faces SE: PCSPA@2034 slot 3; PCSPA@9418 slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.05,
@@ -5589,7 +5589,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 3; PCSPA@2034 slot 3; PCSPA@2338 slot 3; PCSPA@7078 slot 3; PCSPA@7254 slot 3; PCSPA@9418 slot 3; PCSPA@9898 slot 3",
+    "why": "faces SE: PCSPA@1922 slot 3; PCSPA@2034 slot 3; PCSPA@2338 slot 3; PCSPA@7078 slot 3; PCSPA@7254 slot 3; PCSPA@9418 slot 3; PCSPA@9898 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.08,
@@ -5645,7 +5645,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 3; PCSPA@2034 slot 3; PCSPA@2338 slot 3; PCSPA@7078 slot 3; PCSPA@7254 slot 3; PCSPA@9418 slot 3; PCSPA@9898 slot 3",
+    "why": "faces SE: PCSPA@1922 slot 3; PCSPA@2034 slot 3; PCSPA@2338 slot 3; PCSPA@7078 slot 3; PCSPA@7254 slot 3; PCSPA@9418 slot 3; PCSPA@9898 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.05,
@@ -5701,7 +5701,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 3; PCSPA@1922 slot 3; PCSPA@2034 slot 3; PCSPA@2338 slot 3; PCSPA@7078 slot 3; PCSPA@7254 slot 3; PCSPA@9418 slot 3; PCSPA@9658 slot 3",
+    "why": "faces SE: PCSPA@1810 slot 3; PCSPA@1922 slot 3; PCSPA@2034 slot 3; PCSPA@2338 slot 3; PCSPA@7078 slot 3; PCSPA@7254 slot 3; PCSPA@9418 slot 3; PCSPA@9658 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.04,
@@ -5757,7 +5757,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 3; PCSPA@2034 slot 3; PCSPA@2338 slot 3; PCSPA@7078 slot 3; PCSPA@7254 slot 3; PCSPA@9658 slot 3; PCSPA@10010 slot 3",
+    "why": "faces SE: PCSPA@1810 slot 3; PCSPA@2034 slot 3; PCSPA@2338 slot 3; PCSPA@7078 slot 3; PCSPA@7254 slot 3; PCSPA@9658 slot 3; PCSPA@10010 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -5813,7 +5813,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 3; PCSPA@2034 slot 3; PCSPA@2338 slot 3; PCSPA@7078 slot 3; PCSPA@7254 slot 3; PCSPA@9658 slot 3; PCSPA@10010 slot 3",
+    "why": "faces SE: PCSPA@1810 slot 3; PCSPA@2034 slot 3; PCSPA@2338 slot 3; PCSPA@7078 slot 3; PCSPA@7254 slot 3; PCSPA@9658 slot 3; PCSPA@10010 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -5869,7 +5869,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2034 slot 4; PCSPA@9418 slot 4",
+    "why": "faces S: PCSPA@2034 slot 4; PCSPA@9418 slot 4",
     "model": {
      "N": 0.09,
      "NE": 0.07,
@@ -5925,7 +5925,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 4; PCSPA@2034 slot 4; PCSPA@2338 slot 4; PCSPA@7078 slot 4; PCSPA@7254 slot 4; PCSPA@9418 slot 4; PCSPA@9898 slot 4",
+    "why": "faces S: PCSPA@1922 slot 4; PCSPA@2034 slot 4; PCSPA@2338 slot 4; PCSPA@7078 slot 4; PCSPA@7254 slot 4; PCSPA@9418 slot 4; PCSPA@9898 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.1,
@@ -5969,7 +5969,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 4; PCSPA@2034 slot 4; PCSPA@2338 slot 4; PCSPA@7078 slot 4; PCSPA@7254 slot 4; PCSPA@9418 slot 4; PCSPA@9898 slot 4",
+    "why": "faces S: PCSPA@1922 slot 4; PCSPA@2034 slot 4; PCSPA@2338 slot 4; PCSPA@7078 slot 4; PCSPA@7254 slot 4; PCSPA@9418 slot 4; PCSPA@9898 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.07,
@@ -6025,7 +6025,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 4; PCSPA@1922 slot 4; PCSPA@2034 slot 4; PCSPA@2338 slot 4; PCSPA@7078 slot 4; PCSPA@7254 slot 4; PCSPA@9418 slot 4; PCSPA@9658 slot 4",
+    "why": "faces S: PCSPA@1810 slot 4; PCSPA@1922 slot 4; PCSPA@2034 slot 4; PCSPA@2338 slot 4; PCSPA@7078 slot 4; PCSPA@7254 slot 4; PCSPA@9418 slot 4; PCSPA@9658 slot 4",
     "model": {
      "N": 0,
      "NE": 0.02,
@@ -6069,7 +6069,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 4; PCSPA@2034 slot 4; PCSPA@2338 slot 4; PCSPA@7078 slot 4; PCSPA@7254 slot 4; PCSPA@9658 slot 4; PCSPA@10010 slot 4",
+    "why": "faces S: PCSPA@1810 slot 4; PCSPA@2034 slot 4; PCSPA@2338 slot 4; PCSPA@7078 slot 4; PCSPA@7254 slot 4; PCSPA@9658 slot 4; PCSPA@10010 slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -6113,7 +6113,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 4; PCSPA@2034 slot 4; PCSPA@2338 slot 4; PCSPA@7078 slot 4; PCSPA@7254 slot 4; PCSPA@9658 slot 4; PCSPA@10010 slot 4",
+    "why": "faces S: PCSPA@1810 slot 4; PCSPA@2034 slot 4; PCSPA@2338 slot 4; PCSPA@7078 slot 4; PCSPA@7254 slot 4; PCSPA@9658 slot 4; PCSPA@10010 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -6169,7 +6169,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2034 slot 5; PCSPA@9418 slot 5",
+    "why": "faces SW: PCSPA@2034 slot 5; PCSPA@9418 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.09,
@@ -6225,7 +6225,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 5; PCSPA@2034 slot 5; PCSPA@2338 slot 5; PCSPA@7078 slot 5; PCSPA@7254 slot 5; PCSPA@9418 slot 5; PCSPA@9898 slot 5",
+    "why": "faces SW: PCSPA@1922 slot 5; PCSPA@2034 slot 5; PCSPA@2338 slot 5; PCSPA@7078 slot 5; PCSPA@7254 slot 5; PCSPA@9418 slot 5; PCSPA@9898 slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.12,
@@ -6281,7 +6281,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 5; PCSPA@2034 slot 5; PCSPA@2338 slot 5; PCSPA@7078 slot 5; PCSPA@7254 slot 5; PCSPA@9418 slot 5; PCSPA@9898 slot 5",
+    "why": "faces SW: PCSPA@1922 slot 5; PCSPA@2034 slot 5; PCSPA@2338 slot 5; PCSPA@7078 slot 5; PCSPA@7254 slot 5; PCSPA@9418 slot 5; PCSPA@9898 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -6325,7 +6325,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 5; PCSPA@1922 slot 5; PCSPA@2034 slot 5; PCSPA@2338 slot 5; PCSPA@7078 slot 5; PCSPA@7254 slot 5; PCSPA@9418 slot 5; PCSPA@9658 slot 5",
+    "why": "faces SW: PCSPA@1810 slot 5; PCSPA@1922 slot 5; PCSPA@2034 slot 5; PCSPA@2338 slot 5; PCSPA@7078 slot 5; PCSPA@7254 slot 5; PCSPA@9418 slot 5; PCSPA@9658 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -6369,7 +6369,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 5; PCSPA@2034 slot 5; PCSPA@2338 slot 5; PCSPA@7078 slot 5; PCSPA@7254 slot 5; PCSPA@9658 slot 5; PCSPA@10010 slot 5",
+    "why": "faces SW: PCSPA@1810 slot 5; PCSPA@2034 slot 5; PCSPA@2338 slot 5; PCSPA@7078 slot 5; PCSPA@7254 slot 5; PCSPA@9658 slot 5; PCSPA@10010 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0,
@@ -6413,7 +6413,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 5; PCSPA@2034 slot 5; PCSPA@2338 slot 5; PCSPA@7078 slot 5; PCSPA@7254 slot 5; PCSPA@9658 slot 5; PCSPA@10010 slot 5",
+    "why": "faces SW: PCSPA@1810 slot 5; PCSPA@2034 slot 5; PCSPA@2338 slot 5; PCSPA@7078 slot 5; PCSPA@7254 slot 5; PCSPA@9658 slot 5; PCSPA@10010 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -6469,7 +6469,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2034 slot 6; PCSPA@9418 slot 6",
+    "why": "faces W: PCSPA@2034 slot 6; PCSPA@9418 slot 6",
     "model": {
      "N": 0.06,
      "NE": 0.06,
@@ -6513,7 +6513,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 6; PCSPA@2034 slot 6; PCSPA@2338 slot 6; PCSPA@7078 slot 6; PCSPA@7254 slot 6; PCSPA@9418 slot 6; PCSPA@9898 slot 6",
+    "why": "faces W: PCSPA@1922 slot 6; PCSPA@2034 slot 6; PCSPA@2338 slot 6; PCSPA@7078 slot 6; PCSPA@7254 slot 6; PCSPA@9418 slot 6; PCSPA@9898 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.06,
@@ -6557,7 +6557,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 6; PCSPA@2034 slot 6; PCSPA@2338 slot 6; PCSPA@7078 slot 6; PCSPA@7254 slot 6; PCSPA@9418 slot 6; PCSPA@9898 slot 6",
+    "why": "faces W: PCSPA@1922 slot 6; PCSPA@2034 slot 6; PCSPA@2338 slot 6; PCSPA@7078 slot 6; PCSPA@7254 slot 6; PCSPA@9418 slot 6; PCSPA@9898 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -6601,7 +6601,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 6; PCSPA@1922 slot 6; PCSPA@2034 slot 6; PCSPA@2338 slot 6; PCSPA@7078 slot 6; PCSPA@7254 slot 6; PCSPA@9418 slot 6; PCSPA@9658 slot 6",
+    "why": "faces W: PCSPA@1810 slot 6; PCSPA@1922 slot 6; PCSPA@2034 slot 6; PCSPA@2338 slot 6; PCSPA@7078 slot 6; PCSPA@7254 slot 6; PCSPA@9418 slot 6; PCSPA@9658 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -6645,7 +6645,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 6; PCSPA@2034 slot 6; PCSPA@2338 slot 6; PCSPA@7078 slot 6; PCSPA@7254 slot 6; PCSPA@9658 slot 6; PCSPA@10010 slot 6",
+    "why": "faces W: PCSPA@1810 slot 6; PCSPA@2034 slot 6; PCSPA@2338 slot 6; PCSPA@7078 slot 6; PCSPA@7254 slot 6; PCSPA@9658 slot 6; PCSPA@10010 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -6689,7 +6689,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 6; PCSPA@2034 slot 6; PCSPA@2338 slot 6; PCSPA@7078 slot 6; PCSPA@7254 slot 6; PCSPA@9658 slot 6; PCSPA@10010 slot 6",
+    "why": "faces W: PCSPA@1810 slot 6; PCSPA@2034 slot 6; PCSPA@2338 slot 6; PCSPA@7078 slot 6; PCSPA@7254 slot 6; PCSPA@9658 slot 6; PCSPA@10010 slot 6",
     "model": {
      "N": 0.09,
      "NE": 0.04,
@@ -6745,7 +6745,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2034 slot 7; PCSPA@9418 slot 7",
+    "why": "faces NW: PCSPA@2034 slot 7; PCSPA@9418 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -6789,7 +6789,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 7; PCSPA@2034 slot 7; PCSPA@2338 slot 7; PCSPA@7078 slot 7; PCSPA@7254 slot 7; PCSPA@9418 slot 7; PCSPA@9898 slot 7",
+    "why": "faces NW: PCSPA@1922 slot 7; PCSPA@2034 slot 7; PCSPA@2338 slot 7; PCSPA@7078 slot 7; PCSPA@7254 slot 7; PCSPA@9418 slot 7; PCSPA@9898 slot 7",
     "model": {
      "N": 0.06,
      "NE": 0,
@@ -6845,7 +6845,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1922 slot 7; PCSPA@2034 slot 7; PCSPA@2338 slot 7; PCSPA@7078 slot 7; PCSPA@7254 slot 7; PCSPA@9418 slot 7; PCSPA@9898 slot 7",
+    "why": "faces NW: PCSPA@1922 slot 7; PCSPA@2034 slot 7; PCSPA@2338 slot 7; PCSPA@7078 slot 7; PCSPA@7254 slot 7; PCSPA@9418 slot 7; PCSPA@9898 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0,
@@ -6889,7 +6889,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 7; PCSPA@1922 slot 7; PCSPA@2034 slot 7; PCSPA@2338 slot 7; PCSPA@7078 slot 7; PCSPA@7254 slot 7; PCSPA@9418 slot 7; PCSPA@9658 slot 7",
+    "why": "faces NW: PCSPA@1810 slot 7; PCSPA@1922 slot 7; PCSPA@2034 slot 7; PCSPA@2338 slot 7; PCSPA@7078 slot 7; PCSPA@7254 slot 7; PCSPA@9418 slot 7; PCSPA@9658 slot 7",
     "model": {
      "N": 0.09,
      "NE": 0,
@@ -6945,7 +6945,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 7; PCSPA@2034 slot 7; PCSPA@2338 slot 7; PCSPA@7078 slot 7; PCSPA@7254 slot 7; PCSPA@9658 slot 7; PCSPA@10010 slot 7",
+    "why": "faces NW: PCSPA@1810 slot 7; PCSPA@2034 slot 7; PCSPA@2338 slot 7; PCSPA@7078 slot 7; PCSPA@7254 slot 7; PCSPA@9658 slot 7; PCSPA@10010 slot 7",
     "model": {
      "N": 0.09,
      "NE": 0.05,
@@ -7001,7 +7001,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1810 slot 7; PCSPA@2034 slot 7; PCSPA@2338 slot 7; PCSPA@7078 slot 7; PCSPA@7254 slot 7; PCSPA@9658 slot 7; PCSPA@10010 slot 7",
+    "why": "faces NW: PCSPA@1810 slot 7; PCSPA@2034 slot 7; PCSPA@2338 slot 7; PCSPA@7078 slot 7; PCSPA@7254 slot 7; PCSPA@9658 slot 7; PCSPA@10010 slot 7",
     "model": {
      "N": 0.11,
      "NE": 0.09,
@@ -7031,7 +7031,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 0",
+    "why": "faces N: PCSPA@1730 slot 0",
     "model": {
      "N": 0.91,
      "NE": 0.04,
@@ -7075,7 +7075,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 0",
+    "why": "faces N: PCSPA@1730 slot 0",
     "model": {
      "N": 0.91,
      "NE": 0.03,
@@ -7119,7 +7119,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 1",
+    "why": "faces NE: PCSPA@1730 slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.88,
@@ -7175,7 +7175,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 1",
+    "why": "faces NE: PCSPA@1730 slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.88,
@@ -7231,7 +7231,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 2",
+    "why": "faces E: PCSPA@1730 slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.05,
@@ -7287,7 +7287,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 2",
+    "why": "faces E: PCSPA@1730 slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.04,
@@ -7343,7 +7343,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 3",
+    "why": "faces SE: PCSPA@1730 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -7387,7 +7387,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 3",
+    "why": "faces SE: PCSPA@1730 slot 3",
     "model": {
      "N": 0,
      "NE": 0.02,
@@ -7431,7 +7431,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 4",
+    "why": "faces S: PCSPA@1730 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -7475,7 +7475,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 4",
+    "why": "faces S: PCSPA@1730 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -7519,7 +7519,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 5",
+    "why": "faces SW: PCSPA@1730 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -7563,7 +7563,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 5",
+    "why": "faces SW: PCSPA@1730 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -7607,7 +7607,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 6",
+    "why": "faces W: PCSPA@1730 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -7663,7 +7663,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 6",
+    "why": "faces W: PCSPA@1730 slot 6",
     "model": {
      "N": 0.06,
      "NE": 0.03,
@@ -7719,7 +7719,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 7",
+    "why": "faces NW: PCSPA@1730 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -7775,7 +7775,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@1730 slot 7",
+    "why": "faces NW: PCSPA@1730 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -7831,7 +7831,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2642 slot 0; PCSPA@2690 slot 0",
+    "why": "faces N: PCSPA@2642 slot 0; PCSPA@2690 slot 0",
     "model": {
      "N": 0.77,
      "NE": 0.07,
@@ -7887,7 +7887,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 0",
+    "why": "faces N: PCSPA@2690 slot 0",
     "model": {
      "N": 0.73,
      "NE": 0.07,
@@ -7943,7 +7943,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 0",
+    "why": "faces N: PCSPA@2690 slot 0",
     "model": {
      "N": 0.74,
      "NE": 0.08,
@@ -7999,7 +7999,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2642 slot 1; PCSPA@2690 slot 1",
+    "why": "faces NE: PCSPA@2642 slot 1; PCSPA@2690 slot 1",
     "model": {
      "N": 0.11,
      "NE": 0.75,
@@ -8043,7 +8043,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 1",
+    "why": "faces NE: PCSPA@2690 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.77,
@@ -8099,7 +8099,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 1",
+    "why": "faces NE: PCSPA@2690 slot 1",
     "model": {
      "N": 0.1,
      "NE": 0.73,
@@ -8143,7 +8143,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2642 slot 2; PCSPA@2690 slot 2",
+    "why": "faces E: PCSPA@2642 slot 2; PCSPA@2690 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.08,
@@ -8187,7 +8187,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 2",
+    "why": "faces E: PCSPA@2690 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.06,
@@ -8231,7 +8231,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 2",
+    "why": "faces E: PCSPA@2690 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.08,
@@ -8275,7 +8275,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2642 slot 3; PCSPA@2690 slot 3",
+    "why": "faces SE: PCSPA@2642 slot 3; PCSPA@2690 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.08,
@@ -8331,7 +8331,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 3",
+    "why": "faces SE: PCSPA@2690 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.1,
@@ -8375,7 +8375,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 3",
+    "why": "faces SE: PCSPA@2690 slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.08,
@@ -8431,7 +8431,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2642 slot 4; PCSPA@2690 slot 4",
+    "why": "faces S: PCSPA@2642 slot 4; PCSPA@2690 slot 4",
     "model": {
      "N": 0.05,
      "NE": 0.07,
@@ -8487,7 +8487,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 4",
+    "why": "faces S: PCSPA@2690 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -8543,7 +8543,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 4",
+    "why": "faces S: PCSPA@2690 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -8599,7 +8599,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2642 slot 5; PCSPA@2690 slot 5",
+    "why": "faces SW: PCSPA@2642 slot 5; PCSPA@2690 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -8643,7 +8643,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 5",
+    "why": "faces SW: PCSPA@2690 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -8699,7 +8699,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 5",
+    "why": "faces SW: PCSPA@2690 slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -8755,7 +8755,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2642 slot 6; PCSPA@2690 slot 6",
+    "why": "faces W: PCSPA@2642 slot 6; PCSPA@2690 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -8799,7 +8799,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 6",
+    "why": "faces W: PCSPA@2690 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -8843,7 +8843,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 6",
+    "why": "faces W: PCSPA@2690 slot 6",
     "model": {
      "N": 0.07,
      "NE": 0.01,
@@ -8887,7 +8887,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2642 slot 7; PCSPA@2690 slot 7",
+    "why": "faces NW: PCSPA@2642 slot 7; PCSPA@2690 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -8931,7 +8931,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 7",
+    "why": "faces NW: PCSPA@2690 slot 7",
     "model": {
      "N": 0.1,
      "NE": 0.01,
@@ -8987,7 +8987,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2690 slot 7",
+    "why": "faces NW: PCSPA@2690 slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.01,
@@ -9043,7 +9043,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 0",
+    "why": "faces N: PCSPA@3682 slot 0",
     "model": {
      "N": 0.84,
      "NE": 0.05,
@@ -9099,7 +9099,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 0",
+    "why": "faces N: PCSPA@3682 slot 0",
     "model": {
      "N": 0.67,
      "NE": 0.07,
@@ -9155,7 +9155,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 1",
+    "why": "faces NE: PCSPA@3682 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.72,
@@ -9199,7 +9199,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 1",
+    "why": "faces NE: PCSPA@3682 slot 1",
     "model": {
      "N": 0.14,
      "NE": 0.66,
@@ -9255,7 +9255,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 2",
+    "why": "faces E: PCSPA@3682 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.06,
@@ -9299,7 +9299,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 2",
+    "why": "faces E: PCSPA@3682 slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.11,
@@ -9343,7 +9343,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 3",
+    "why": "faces SE: PCSPA@3682 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.08,
@@ -9399,7 +9399,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 3",
+    "why": "faces SE: PCSPA@3682 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.09,
@@ -9455,7 +9455,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 4",
+    "why": "faces S: PCSPA@3682 slot 4",
     "model": {
      "N": 0.05,
      "NE": 0.05,
@@ -9511,7 +9511,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 4",
+    "why": "faces S: PCSPA@3682 slot 4",
     "model": {
      "N": 0.1,
      "NE": 0.03,
@@ -9567,7 +9567,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 5",
+    "why": "faces SW: PCSPA@3682 slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -9623,7 +9623,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 5",
+    "why": "faces SW: PCSPA@3682 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.04,
@@ -9679,7 +9679,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 6",
+    "why": "faces W: PCSPA@3682 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -9723,7 +9723,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 6",
+    "why": "faces W: PCSPA@3682 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -9767,7 +9767,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 7",
+    "why": "faces NW: PCSPA@3682 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -9823,7 +9823,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3682 slot 7",
+    "why": "faces NW: PCSPA@3682 slot 7",
     "model": {
      "N": 0.06,
      "NE": 0.06,
@@ -9879,7 +9879,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 0",
+    "why": "faces N: PCSPA@3794 slot 0",
     "model": {
      "N": 0.75,
      "NE": 0.11,
@@ -9923,7 +9923,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 0",
+    "why": "faces N: PCSPA@3794 slot 0",
     "model": {
      "N": 0.71,
      "NE": 0.02,
@@ -9967,7 +9967,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 1",
+    "why": "faces NE: PCSPA@3794 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.76,
@@ -10023,7 +10023,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 1",
+    "why": "faces NE: PCSPA@3794 slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.76,
@@ -10079,7 +10079,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 2",
+    "why": "faces E: PCSPA@3794 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.07,
@@ -10123,7 +10123,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 2",
+    "why": "faces E: PCSPA@3794 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.14,
@@ -10179,7 +10179,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 3",
+    "why": "faces SE: PCSPA@3794 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.08,
@@ -10223,7 +10223,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 3",
+    "why": "faces SE: PCSPA@3794 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.08,
@@ -10279,7 +10279,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 4",
+    "why": "faces S: PCSPA@3794 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -10323,7 +10323,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 4",
+    "why": "faces S: PCSPA@3794 slot 4",
     "model": {
      "N": 0.05,
      "NE": 0.04,
@@ -10379,7 +10379,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 5",
+    "why": "faces SW: PCSPA@3794 slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -10423,7 +10423,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 5",
+    "why": "faces SW: PCSPA@3794 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -10479,7 +10479,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 6",
+    "why": "faces W: PCSPA@3794 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -10523,7 +10523,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 6",
+    "why": "faces W: PCSPA@3794 slot 6",
     "model": {
      "N": 0.07,
      "NE": 0.03,
@@ -10579,7 +10579,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 7",
+    "why": "faces NW: PCSPA@3794 slot 7",
     "model": {
      "N": 0.13,
      "NE": 0.02,
@@ -10635,7 +10635,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3794 slot 7",
+    "why": "faces NW: PCSPA@3794 slot 7",
     "model": {
      "N": 0.1,
      "NE": 0.02,
@@ -10679,7 +10679,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4198 slot 0",
+    "why": "faces N: PCSPA@4198 slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.04,
@@ -10735,7 +10735,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4198 slot 1",
+    "why": "faces NE: PCSPA@4198 slot 1",
     "model": {
      "N": 0.14,
      "NE": 0.67,
@@ -10791,7 +10791,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4198 slot 2",
+    "why": "faces E: PCSPA@4198 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.08,
@@ -10821,7 +10821,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4198 slot 3",
+    "why": "faces SE: PCSPA@4198 slot 3",
     "model": {
      "N": 0.07,
      "NE": 0.08,
@@ -10931,7 +10931,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4198 slot 5",
+    "why": "faces SW: PCSPA@4198 slot 5",
     "model": {
      "N": 0.07,
      "NE": 0.03,
@@ -10975,7 +10975,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4198 slot 6",
+    "why": "faces W: PCSPA@4198 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -11019,7 +11019,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4198 slot 7",
+    "why": "faces NW: PCSPA@4198 slot 7",
     "model": {
      "N": 0.08,
      "NE": 0.04,
@@ -11075,7 +11075,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3042 slot 0",
+    "why": "faces N: PCSPA@3042 slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.02,
@@ -11131,7 +11131,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3042 slot 1",
+    "why": "faces NE: PCSPA@3042 slot 1",
     "model": {
      "N": 0.09,
      "NE": 0.66,
@@ -11175,7 +11175,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3042 slot 2",
+    "why": "faces E: PCSPA@3042 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.09,
@@ -11223,7 +11223,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3042 slot 3",
+    "why": "faces SE: PCSPA@3042 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.07,
@@ -11283,7 +11283,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3042 slot 4",
+    "why": "faces S: PCSPA@3042 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -11339,7 +11339,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3042 slot 5",
+    "why": "faces SW: PCSPA@3042 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.04,
@@ -11383,7 +11383,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3042 slot 6",
+    "why": "faces W: PCSPA@3042 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0,
@@ -11439,7 +11439,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3042 slot 7",
+    "why": "faces NW: PCSPA@3042 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -11495,7 +11495,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3090 slot 0",
+    "why": "faces N: PCSPA@3090 slot 0",
     "model": {
      "N": 0.71,
      "NE": 0.03,
@@ -11539,7 +11539,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3090 slot 1",
+    "why": "faces NE: PCSPA@3090 slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.79,
@@ -11583,7 +11583,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3090 slot 2",
+    "why": "faces E: PCSPA@3090 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.08,
@@ -11631,7 +11631,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3090 slot 3",
+    "why": "faces SE: PCSPA@3090 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.05,
@@ -11691,7 +11691,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3090 slot 4",
+    "why": "faces S: PCSPA@3090 slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -11747,7 +11747,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3090 slot 5",
+    "why": "faces SW: PCSPA@3090 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -11791,7 +11791,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3090 slot 6",
+    "why": "faces W: PCSPA@3090 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -11835,7 +11835,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3090 slot 7",
+    "why": "faces NW: PCSPA@3090 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -11879,7 +11879,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2946 slot 0",
+    "why": "faces N: PCSPA@2946 slot 0",
     "model": {
      "N": 0.73,
      "NE": 0.08,
@@ -11923,7 +11923,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2946 slot 1",
+    "why": "faces NE: PCSPA@2946 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.72,
@@ -11967,7 +11967,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2946 slot 2",
+    "why": "faces E: PCSPA@2946 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.1,
@@ -12011,7 +12011,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2946 slot 3",
+    "why": "faces SE: PCSPA@2946 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -12071,7 +12071,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2946 slot 4",
+    "why": "faces S: PCSPA@2946 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -12115,7 +12115,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2946 slot 5",
+    "why": "faces SW: PCSPA@2946 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0,
@@ -12171,7 +12171,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2946 slot 6",
+    "why": "faces W: PCSPA@2946 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -12231,7 +12231,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2946 slot 7",
+    "why": "faces NW: PCSPA@2946 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -12275,7 +12275,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2994 slot 0",
+    "why": "faces N: PCSPA@2994 slot 0",
     "model": {
      "N": 0.62,
      "NE": 0.02,
@@ -12331,7 +12331,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2994 slot 1",
+    "why": "faces NE: PCSPA@2994 slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.63,
@@ -12387,7 +12387,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2994 slot 2",
+    "why": "faces E: PCSPA@2994 slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.11,
@@ -12431,7 +12431,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2994 slot 3",
+    "why": "faces SE: PCSPA@2994 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.09,
@@ -12487,7 +12487,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2994 slot 4",
+    "why": "faces S: PCSPA@2994 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.07,
@@ -12531,7 +12531,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2994 slot 5",
+    "why": "faces SW: PCSPA@2994 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -12575,7 +12575,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2994 slot 6",
+    "why": "faces W: PCSPA@2994 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -12619,7 +12619,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2994 slot 7",
+    "why": "faces NW: PCSPA@2994 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0,
@@ -12697,7 +12697,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2834 slot 0",
+    "why": "faces N: PCSPA@2834 slot 0",
     "model": {
      "N": 0.71,
      "NE": 0.06,
@@ -12789,7 +12789,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2834 slot 1",
+    "why": "faces NE: PCSPA@2834 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.73,
@@ -12881,7 +12881,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2834 slot 2",
+    "why": "faces E: PCSPA@2834 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.09,
@@ -12989,7 +12989,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2834 slot 3",
+    "why": "faces SE: PCSPA@2834 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -13097,7 +13097,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2834 slot 4",
+    "why": "faces S: PCSPA@2834 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -13201,7 +13201,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2834 slot 5",
+    "why": "faces SW: PCSPA@2834 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -13297,7 +13297,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2834 slot 6",
+    "why": "faces W: PCSPA@2834 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -13397,7 +13397,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2834 slot 7",
+    "why": "faces NW: PCSPA@2834 slot 7",
     "model": {
      "N": 0.06,
      "NE": 0.03,
@@ -13699,7 +13699,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 1",
+    "why": "faces NE: PCSPA@3506 slot 1",
     "model": {
      "N": 0.07,
      "NE": 0.73,
@@ -13743,7 +13743,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 1",
+    "why": "faces NE: PCSPA@3506 slot 1",
     "model": {
      "N": 0.07,
      "NE": 0.68,
@@ -13799,7 +13799,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 1; PCSPA@4902 slot 1",
+    "why": "faces NE: PCSPA@3506 slot 1; PCSPA@4902 slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.68,
@@ -13855,7 +13855,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 1; PCSPA@4902 slot 1",
+    "why": "faces NE: PCSPA@3506 slot 1; PCSPA@4902 slot 1",
     "model": {
      "N": 0.07,
      "NE": 0.71,
@@ -13911,7 +13911,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 2",
+    "why": "faces E: PCSPA@3506 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.08,
@@ -14126,7 +14126,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 3",
+    "why": "faces SE: PCSPA@3506 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -14182,7 +14182,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 3",
+    "why": "faces SE: PCSPA@3506 slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.09,
@@ -14226,7 +14226,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 3; PCSPA@4902 slot 3",
+    "why": "faces SE: PCSPA@3506 slot 3; PCSPA@4902 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -14282,7 +14282,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 3; PCSPA@4902 slot 3",
+    "why": "faces SE: PCSPA@3506 slot 3; PCSPA@4902 slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.07,
@@ -14549,7 +14549,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 5",
+    "why": "faces SW: PCSPA@3506 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -14605,7 +14605,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 5",
+    "why": "faces SW: PCSPA@3506 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -14661,7 +14661,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 5; PCSPA@4902 slot 5",
+    "why": "faces SW: PCSPA@3506 slot 5; PCSPA@4902 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.09,
@@ -14717,7 +14717,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 5; PCSPA@4902 slot 5",
+    "why": "faces SW: PCSPA@3506 slot 5; PCSPA@4902 slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.04,
@@ -14773,7 +14773,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 6",
+    "why": "faces W: PCSPA@3506 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.06,
@@ -14976,7 +14976,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 7",
+    "why": "faces NW: PCSPA@3506 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.06,
@@ -15020,7 +15020,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 7",
+    "why": "faces NW: PCSPA@3506 slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.08,
@@ -15076,7 +15076,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 7; PCSPA@4902 slot 7",
+    "why": "faces NW: PCSPA@3506 slot 7; PCSPA@4902 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -15132,7 +15132,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3506 slot 7; PCSPA@4902 slot 7",
+    "why": "faces NW: PCSPA@3506 slot 7; PCSPA@4902 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.04,
@@ -15188,7 +15188,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 0",
+    "why": "faces N: PCSPA@3330 slot 0",
     "model": {
      "N": 0.83,
      "NE": 0.04,
@@ -15244,7 +15244,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 0",
+    "why": "faces N: PCSPA@3330 slot 0",
     "model": {
      "N": 0.81,
      "NE": 0.06,
@@ -15300,7 +15300,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 0",
+    "why": "faces N: PCSPA@3330 slot 0",
     "model": {
      "N": 0.75,
      "NE": 0.06,
@@ -15391,7 +15391,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 1",
+    "why": "faces NE: PCSPA@3330 slot 1",
     "model": {
      "N": 0.08,
      "NE": 0.67,
@@ -15447,7 +15447,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 1",
+    "why": "faces NE: PCSPA@3330 slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.72,
@@ -15507,7 +15507,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 1",
+    "why": "faces NE: PCSPA@3330 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.7,
@@ -15624,7 +15624,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 2",
+    "why": "faces E: PCSPA@3330 slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.04,
@@ -15668,7 +15668,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 2",
+    "why": "faces E: PCSPA@3330 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.06,
@@ -15712,7 +15712,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 2",
+    "why": "faces E: PCSPA@3330 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.1,
@@ -15817,7 +15817,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 3",
+    "why": "faces SE: PCSPA@3330 slot 3",
     "model": {
      "N": 0,
      "NE": 0.06,
@@ -15861,7 +15861,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 3",
+    "why": "faces SE: PCSPA@3330 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -15925,7 +15925,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 3",
+    "why": "faces SE: PCSPA@3330 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.06,
@@ -16030,7 +16030,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 4",
+    "why": "faces S: PCSPA@3330 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -16086,7 +16086,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 4",
+    "why": "faces S: PCSPA@3330 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -16142,7 +16142,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 4",
+    "why": "faces S: PCSPA@3330 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -16259,7 +16259,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 5",
+    "why": "faces SW: PCSPA@3330 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -16303,7 +16303,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 5",
+    "why": "faces SW: PCSPA@3330 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -16359,7 +16359,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 5",
+    "why": "faces SW: PCSPA@3330 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.05,
@@ -16452,7 +16452,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 6",
+    "why": "faces W: PCSPA@3330 slot 6",
     "model": {
      "N": 0,
      "NE": 0.01,
@@ -16496,7 +16496,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 6",
+    "why": "faces W: PCSPA@3330 slot 6",
     "model": {
      "N": 0.06,
      "NE": 0.01,
@@ -16540,7 +16540,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 6",
+    "why": "faces W: PCSPA@3330 slot 6",
     "model": {
      "N": 0.06,
      "NE": 0.01,
@@ -16645,7 +16645,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 7",
+    "why": "faces NW: PCSPA@3330 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -16689,7 +16689,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 7",
+    "why": "faces NW: PCSPA@3330 slot 7",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -16745,7 +16745,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3330 slot 7",
+    "why": "faces NW: PCSPA@3330 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -17309,7 +17309,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3186 slot 0; PCSPA@3234 slot 0",
+    "why": "faces N: PCSPA@3186 slot 0; PCSPA@3234 slot 0",
     "model": {
      "N": 0.84,
      "NE": 0.05,
@@ -17365,7 +17365,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3186 slot 1; PCSPA@3234 slot 1",
+    "why": "faces NE: PCSPA@3186 slot 1; PCSPA@3234 slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.66,
@@ -17409,7 +17409,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3186 slot 2; PCSPA@3234 slot 2",
+    "why": "faces E: PCSPA@3186 slot 2; PCSPA@3234 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.13,
@@ -17453,7 +17453,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3186 slot 3; PCSPA@3234 slot 3",
+    "why": "faces SE: PCSPA@3186 slot 3; PCSPA@3234 slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.1,
@@ -17509,7 +17509,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3186 slot 4; PCSPA@3234 slot 4",
+    "why": "faces S: PCSPA@3186 slot 4; PCSPA@3234 slot 4",
     "model": {
      "N": 0.09,
      "NE": 0.07,
@@ -17565,7 +17565,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3186 slot 5; PCSPA@3234 slot 5",
+    "why": "faces SW: PCSPA@3186 slot 5; PCSPA@3234 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -17621,7 +17621,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3186 slot 6; PCSPA@3234 slot 6",
+    "why": "faces W: PCSPA@3186 slot 6; PCSPA@3234 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -17665,7 +17665,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@3186 slot 7; PCSPA@3234 slot 7",
+    "why": "faces NW: PCSPA@3186 slot 7; PCSPA@3234 slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.05,
@@ -18251,7 +18251,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4066 slot 0",
+    "why": "faces N: PCSPA@4066 slot 0",
     "model": {
      "N": 0.8,
      "NE": 0.04,
@@ -18295,7 +18295,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4026 slot 0; PCSPA@6666 slot 0",
+    "why": "faces N: PCSPA@4026 slot 0; PCSPA@6666 slot 0",
     "model": {
      "N": 0.77,
      "NE": 0.03,
@@ -18339,7 +18339,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4026 slot 0; PCSPA@6666 slot 0",
+    "why": "faces N: PCSPA@4026 slot 0; PCSPA@6666 slot 0",
     "model": {
      "N": 0.65,
      "NE": 0.06,
@@ -18369,7 +18369,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4026 slot 0",
+    "why": "faces N: PCSPA@4026 slot 0",
     "model": {
      "N": 0.71,
      "NE": 0.01,
@@ -19743,7 +19743,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 0; PCSPA@306 slot 0; PCSPA@8602 slot 0; PCSPA@8810 slot 0; PCSPA@9018 slot 0; PCSPA@9130 slot 0; PCSPA@9274 slot 0",
+    "why": "faces N: PCSPA@2 slot 0; PCSPA@306 slot 0; PCSPA@8602 slot 0; PCSPA@8810 slot 0; PCSPA@9018 slot 0; PCSPA@9130 slot 0; PCSPA@9274 slot 0",
     "model": {
      "N": 0.79,
      "NE": 0.09,
@@ -19799,7 +19799,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@354 slot 0",
+    "why": "faces N: PCSPA@354 slot 0",
     "model": {
      "N": 0.68,
      "NE": 0.08,
@@ -19843,7 +19843,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@402 slot 0",
+    "why": "faces N: PCSPA@402 slot 0",
     "model": {
      "N": 0.71,
      "NE": 0.08,
@@ -19887,7 +19887,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 1; PCSPA@306 slot 1; PCSPA@8602 slot 1; PCSPA@8810 slot 1; PCSPA@9018 slot 1; PCSPA@9130 slot 1; PCSPA@9274 slot 1",
+    "why": "faces NE: PCSPA@2 slot 1; PCSPA@306 slot 1; PCSPA@8602 slot 1; PCSPA@8810 slot 1; PCSPA@9018 slot 1; PCSPA@9130 slot 1; PCSPA@9274 slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.8,
@@ -19931,7 +19931,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@354 slot 1",
+    "why": "faces NE: PCSPA@354 slot 1",
     "model": {
      "N": 0.12,
      "NE": 0.69,
@@ -19975,7 +19975,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@402 slot 1; PCSPA@450 slot 1",
+    "why": "faces NE: PCSPA@402 slot 1; PCSPA@450 slot 1",
     "model": {
      "N": 0.09,
      "NE": 0.75,
@@ -20019,7 +20019,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 2; PCSPA@306 slot 2; PCSPA@8602 slot 2; PCSPA@8810 slot 2; PCSPA@9018 slot 2; PCSPA@9130 slot 2; PCSPA@9274 slot 2",
+    "why": "faces E: PCSPA@2 slot 2; PCSPA@306 slot 2; PCSPA@8602 slot 2; PCSPA@8810 slot 2; PCSPA@9018 slot 2; PCSPA@9130 slot 2; PCSPA@9274 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -20063,7 +20063,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@354 slot 2",
+    "why": "faces E: PCSPA@354 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.06,
@@ -20107,7 +20107,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@402 slot 2; PCSPA@450 slot 2",
+    "why": "faces E: PCSPA@402 slot 2; PCSPA@450 slot 2",
     "model": {
      "N": 0.12,
      "NE": 0.08,
@@ -20151,7 +20151,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 3; PCSPA@306 slot 3; PCSPA@8602 slot 3; PCSPA@8810 slot 3; PCSPA@9018 slot 3; PCSPA@9130 slot 3; PCSPA@9274 slot 3",
+    "why": "faces SE: PCSPA@2 slot 3; PCSPA@306 slot 3; PCSPA@8602 slot 3; PCSPA@8810 slot 3; PCSPA@9018 slot 3; PCSPA@9130 slot 3; PCSPA@9274 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -20195,7 +20195,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@354 slot 3",
+    "why": "faces SE: PCSPA@354 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -20251,7 +20251,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@402 slot 3; PCSPA@450 slot 3",
+    "why": "faces SE: PCSPA@402 slot 3; PCSPA@450 slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -20295,7 +20295,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 4; PCSPA@306 slot 4; PCSPA@8602 slot 4; PCSPA@8810 slot 4; PCSPA@9018 slot 4; PCSPA@9130 slot 4; PCSPA@9274 slot 4",
+    "why": "faces S: PCSPA@2 slot 4; PCSPA@306 slot 4; PCSPA@8602 slot 4; PCSPA@8810 slot 4; PCSPA@9018 slot 4; PCSPA@9130 slot 4; PCSPA@9274 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -20351,7 +20351,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@354 slot 4",
+    "why": "faces S: PCSPA@354 slot 4",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -20395,7 +20395,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@402 slot 4",
+    "why": "faces S: PCSPA@402 slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.03,
@@ -20499,7 +20499,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@354 slot 5",
+    "why": "faces SW: PCSPA@354 slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.06,
@@ -20543,7 +20543,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@402 slot 5; PCSPA@450 slot 5",
+    "why": "faces SW: PCSPA@402 slot 5; PCSPA@450 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -20647,7 +20647,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@354 slot 6",
+    "why": "faces W: PCSPA@354 slot 6",
     "model": {
      "N": 0.09,
      "NE": 0.03,
@@ -20691,7 +20691,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@402 slot 6; PCSPA@450 slot 6",
+    "why": "faces W: PCSPA@402 slot 6; PCSPA@450 slot 6",
     "model": {
      "N": 0.07,
      "NE": 0.05,
@@ -20735,7 +20735,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 7; PCSPA@306 slot 7; PCSPA@8602 slot 7; PCSPA@8810 slot 7; PCSPA@9018 slot 7; PCSPA@9130 slot 7; PCSPA@9274 slot 7",
+    "why": "faces NW: PCSPA@2 slot 7; PCSPA@306 slot 7; PCSPA@8602 slot 7; PCSPA@8810 slot 7; PCSPA@9018 slot 7; PCSPA@9130 slot 7; PCSPA@9274 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -20779,7 +20779,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@354 slot 7",
+    "why": "faces NW: PCSPA@354 slot 7",
     "model": {
      "N": 0.12,
      "NE": 0.06,
@@ -20823,7 +20823,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@402 slot 7; PCSPA@450 slot 7",
+    "why": "faces NW: PCSPA@402 slot 7; PCSPA@450 slot 7",
     "model": {
      "N": 0.08,
      "NE": 0.04,
@@ -20867,7 +20867,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 0",
+    "why": "faces N: PCSPA@882 slot 0",
     "model": {
      "N": 0.84,
      "NE": 0.05,
@@ -20911,7 +20911,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 0",
+    "why": "faces N: PCSPA@882 slot 0",
     "model": {
      "N": 0.7,
      "NE": 0.04,
@@ -20941,7 +20941,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 1",
+    "why": "faces NE: PCSPA@882 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.8,
@@ -20985,7 +20985,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 1",
+    "why": "faces NE: PCSPA@882 slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.7,
@@ -21029,7 +21029,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 2",
+    "why": "faces E: PCSPA@882 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.12,
@@ -21073,7 +21073,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 2",
+    "why": "faces E: PCSPA@882 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.06,
@@ -21129,7 +21129,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 3",
+    "why": "faces SE: PCSPA@882 slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.08,
@@ -21185,7 +21185,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 3",
+    "why": "faces SE: PCSPA@882 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -21241,7 +21241,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 4",
+    "why": "faces S: PCSPA@882 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -21297,7 +21297,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 4",
+    "why": "faces S: PCSPA@882 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -21353,7 +21353,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 5",
+    "why": "faces SW: PCSPA@882 slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.03,
@@ -21409,7 +21409,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 5",
+    "why": "faces SW: PCSPA@882 slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -21465,7 +21465,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 6",
+    "why": "faces W: PCSPA@882 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -21509,7 +21509,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 6",
+    "why": "faces W: PCSPA@882 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -21565,7 +21565,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 7",
+    "why": "faces NW: PCSPA@882 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -21621,7 +21621,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@882 slot 7",
+    "why": "faces NW: PCSPA@882 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -21677,7 +21677,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@610 slot 0",
+    "why": "faces N: PCSPA@610 slot 0",
     "model": {
      "N": 0.76,
      "NE": 0.09,
@@ -21721,7 +21721,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@610 slot 0",
+    "why": "faces N: PCSPA@610 slot 0",
     "model": {
      "N": 0.69,
      "NE": 0.05,
@@ -21865,7 +21865,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@610 slot 3",
+    "why": "faces SE: PCSPA@610 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -21921,7 +21921,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@610 slot 3",
+    "why": "faces SE: PCSPA@610 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.04,
@@ -21965,7 +21965,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@610 slot 4",
+    "why": "faces S: PCSPA@610 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -22021,7 +22021,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@610 slot 4",
+    "why": "faces S: PCSPA@610 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -22201,7 +22201,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@610 slot 7",
+    "why": "faces NW: PCSPA@610 slot 7",
     "model": {
      "N": 0.09,
      "NE": 0.03,
@@ -22245,7 +22245,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@610 slot 7",
+    "why": "faces NW: PCSPA@610 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.05,
@@ -22301,7 +22301,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@690 slot 0",
+    "why": "faces N: PCSPA@690 slot 0",
     "model": {
      "N": 0.77,
      "NE": 0.14,
@@ -22357,7 +22357,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@690 slot 0",
+    "why": "faces N: PCSPA@690 slot 0",
     "model": {
      "N": 0.66,
      "NE": 0.05,
@@ -22509,7 +22509,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@690 slot 3",
+    "why": "faces SE: PCSPA@690 slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -22553,7 +22553,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@690 slot 3",
+    "why": "faces SE: PCSPA@690 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -22601,7 +22601,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@690 slot 4",
+    "why": "faces S: PCSPA@690 slot 4",
     "model": {
      "N": 0,
      "NE": 0,
@@ -22657,7 +22657,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@690 slot 4",
+    "why": "faces S: PCSPA@690 slot 4",
     "model": {
      "N": 0,
      "NE": 0.02,
@@ -22837,7 +22837,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@690 slot 7",
+    "why": "faces NW: PCSPA@690 slot 7",
     "model": {
      "N": 0.13,
      "NE": 0.08,
@@ -22881,7 +22881,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@690 slot 7",
+    "why": "faces NW: PCSPA@690 slot 7",
     "model": {
      "N": 0.08,
      "NE": 0.06,
@@ -22929,7 +22929,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@514 slot 0",
+    "why": "faces N: PCSPA@514 slot 0",
     "model": {
      "N": 0.78,
      "NE": 0.07,
@@ -22985,7 +22985,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@562 slot 0",
+    "why": "faces N: PCSPA@562 slot 0",
     "model": {
      "N": 0.71,
      "NE": 0.05,
@@ -23041,7 +23041,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@514 slot 1",
+    "why": "faces NE: PCSPA@514 slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.74,
@@ -23085,7 +23085,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@562 slot 1",
+    "why": "faces NE: PCSPA@562 slot 1",
     "model": {
      "N": 0.08,
      "NE": 0.69,
@@ -23141,7 +23141,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@514 slot 2",
+    "why": "faces E: PCSPA@514 slot 2",
     "model": {
      "N": 0.07,
      "NE": 0.05,
@@ -23185,7 +23185,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@562 slot 2",
+    "why": "faces E: PCSPA@562 slot 2",
     "model": {
      "N": 0.11,
      "NE": 0.08,
@@ -23229,7 +23229,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@514 slot 3",
+    "why": "faces SE: PCSPA@514 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -23273,7 +23273,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@562 slot 3",
+    "why": "faces SE: PCSPA@562 slot 3",
     "model": {
      "N": 0.07,
      "NE": 0.02,
@@ -23317,7 +23317,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@514 slot 4",
+    "why": "faces S: PCSPA@514 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -23373,7 +23373,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@562 slot 4",
+    "why": "faces S: PCSPA@562 slot 4",
     "model": {
      "N": 0.07,
      "NE": 0.06,
@@ -23429,7 +23429,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@514 slot 5",
+    "why": "faces SW: PCSPA@514 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.05,
@@ -23485,7 +23485,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@562 slot 5",
+    "why": "faces SW: PCSPA@562 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -23541,7 +23541,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@514 slot 6",
+    "why": "faces W: PCSPA@514 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -23585,7 +23585,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@562 slot 6",
+    "why": "faces W: PCSPA@562 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -23629,7 +23629,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@514 slot 7",
+    "why": "faces NW: PCSPA@514 slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.02,
@@ -23685,7 +23685,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@562 slot 7",
+    "why": "faces NW: PCSPA@562 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.09,
@@ -23729,7 +23729,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 0",
+    "why": "faces N: PCSPA@994 slot 0",
     "model": {
      "N": 0.81,
      "NE": 0.05,
@@ -23785,7 +23785,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 0",
+    "why": "faces N: PCSPA@994 slot 0",
     "model": {
      "N": 0.78,
      "NE": 0.05,
@@ -23841,7 +23841,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 0",
+    "why": "faces N: PCSPA@994 slot 0",
     "model": {
      "N": 0.75,
      "NE": 0.05,
@@ -23897,7 +23897,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 0",
+    "why": "faces N: PCSPA@994 slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.08,
@@ -23941,7 +23941,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 1",
+    "why": "faces NE: PCSPA@994 slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.81,
@@ -23985,7 +23985,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 1",
+    "why": "faces NE: PCSPA@994 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.78,
@@ -24029,7 +24029,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 1",
+    "why": "faces NE: PCSPA@994 slot 1",
     "model": {
      "N": 0.08,
      "NE": 0.69,
@@ -24073,7 +24073,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 1",
+    "why": "faces NE: PCSPA@994 slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.78,
@@ -24117,7 +24117,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 2",
+    "why": "faces E: PCSPA@994 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.04,
@@ -24161,7 +24161,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 2",
+    "why": "faces E: PCSPA@994 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.04,
@@ -24205,7 +24205,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 2",
+    "why": "faces E: PCSPA@994 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.11,
@@ -24249,7 +24249,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 2",
+    "why": "faces E: PCSPA@994 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.12,
@@ -24293,7 +24293,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 3",
+    "why": "faces SE: PCSPA@994 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -24337,7 +24337,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 3",
+    "why": "faces SE: PCSPA@994 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -24381,7 +24381,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 3",
+    "why": "faces SE: PCSPA@994 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -24425,7 +24425,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 3",
+    "why": "faces SE: PCSPA@994 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -24469,7 +24469,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 4",
+    "why": "faces S: PCSPA@994 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -24525,7 +24525,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 4",
+    "why": "faces S: PCSPA@994 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -24581,7 +24581,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 4",
+    "why": "faces S: PCSPA@994 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.07,
@@ -24637,7 +24637,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 4",
+    "why": "faces S: PCSPA@994 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -24693,7 +24693,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 5",
+    "why": "faces SW: PCSPA@994 slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.03,
@@ -24737,7 +24737,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 5",
+    "why": "faces SW: PCSPA@994 slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -24781,7 +24781,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 5",
+    "why": "faces SW: PCSPA@994 slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -24825,7 +24825,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 5",
+    "why": "faces SW: PCSPA@994 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -24869,7 +24869,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 6",
+    "why": "faces W: PCSPA@994 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -24925,7 +24925,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 6",
+    "why": "faces W: PCSPA@994 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -24969,7 +24969,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 6",
+    "why": "faces W: PCSPA@994 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -25013,7 +25013,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 6",
+    "why": "faces W: PCSPA@994 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -25057,7 +25057,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 7",
+    "why": "faces NW: PCSPA@994 slot 7",
     "model": {
      "N": 0.09,
      "NE": 0.01,
@@ -25101,7 +25101,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 7",
+    "why": "faces NW: PCSPA@994 slot 7",
     "model": {
      "N": 0.09,
      "NE": 0.03,
@@ -25145,7 +25145,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 7",
+    "why": "faces NW: PCSPA@994 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -25189,7 +25189,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@994 slot 7",
+    "why": "faces NW: PCSPA@994 slot 7",
     "model": {
      "N": 0.08,
      "NE": 0.03,
@@ -25233,7 +25233,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 0",
+    "why": "faces N: PCSPA@770 slot 0",
     "model": {
      "N": 0.75,
      "NE": 0.06,
@@ -25263,7 +25263,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 0",
+    "why": "faces N: PCSPA@770 slot 0",
     "model": {
      "N": 0.77,
      "NE": 0.05,
@@ -25293,7 +25293,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 1",
+    "why": "faces NE: PCSPA@770 slot 1",
     "model": {
      "N": 0.11,
      "NE": 0.68,
@@ -25337,7 +25337,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 1",
+    "why": "faces NE: PCSPA@770 slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.68,
@@ -25381,7 +25381,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 2",
+    "why": "faces E: PCSPA@770 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.09,
@@ -25425,7 +25425,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 2",
+    "why": "faces E: PCSPA@770 slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.1,
@@ -25485,7 +25485,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 3",
+    "why": "faces SE: PCSPA@770 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.07,
@@ -25529,7 +25529,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 3",
+    "why": "faces SE: PCSPA@770 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -25577,7 +25577,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 4",
+    "why": "faces S: PCSPA@770 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -25633,7 +25633,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 4",
+    "why": "faces S: PCSPA@770 slot 4",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -25689,7 +25689,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 5",
+    "why": "faces SW: PCSPA@770 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -25733,7 +25733,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 5",
+    "why": "faces SW: PCSPA@770 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.07,
@@ -25777,7 +25777,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 6",
+    "why": "faces W: PCSPA@770 slot 6",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -25821,7 +25821,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 6",
+    "why": "faces W: PCSPA@770 slot 6",
     "model": {
      "N": 0.1,
      "NE": 0.05,
@@ -25881,7 +25881,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 7",
+    "why": "faces NW: PCSPA@770 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -25925,7 +25925,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@770 slot 7",
+    "why": "faces NW: PCSPA@770 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -25969,7 +25969,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@450 slot 0",
+    "why": "faces N: PCSPA@450 slot 0",
     "model": {
      "N": 0.71,
      "NE": 0,
@@ -26013,7 +26013,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@450 slot 0",
+    "why": "faces N: PCSPA@450 slot 0",
     "model": {
      "N": 0.68,
      "NE": 0.08,
@@ -26061,7 +26061,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@450 slot 4",
+    "why": "faces S: PCSPA@450 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.05,
@@ -26105,7 +26105,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@450 slot 4",
+    "why": "faces S: PCSPA@450 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.04,
@@ -26153,7 +26153,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 0",
+    "why": "faces N: PCSPA@2 slot 0",
     "model": {
      "N": 0.73,
      "NE": 0.18,
@@ -26197,7 +26197,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 0",
+    "why": "faces N: PCSPA@2 slot 0",
     "model": {
      "N": 0.77,
      "NE": 0.11,
@@ -26227,7 +26227,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 1",
+    "why": "faces NE: PCSPA@2 slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.83,
@@ -26271,7 +26271,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 1",
+    "why": "faces NE: PCSPA@2 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.79,
@@ -26315,7 +26315,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 2",
+    "why": "faces E: PCSPA@2 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.05,
@@ -26359,7 +26359,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 2",
+    "why": "faces E: PCSPA@2 slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.05,
@@ -26403,7 +26403,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 3",
+    "why": "faces SE: PCSPA@2 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -26447,7 +26447,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 3",
+    "why": "faces SE: PCSPA@2 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -26491,7 +26491,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 4",
+    "why": "faces S: PCSPA@2 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -26547,7 +26547,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 4",
+    "why": "faces S: PCSPA@2 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -26603,7 +26603,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 5",
+    "why": "faces SW: PCSPA@2 slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -26647,7 +26647,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 5",
+    "why": "faces SW: PCSPA@2 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -26691,7 +26691,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 6",
+    "why": "faces W: PCSPA@2 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -26735,7 +26735,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 6",
+    "why": "faces W: PCSPA@2 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -26779,7 +26779,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 7",
+    "why": "faces NW: PCSPA@2 slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.02,
@@ -26823,7 +26823,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@2 slot 7",
+    "why": "faces NW: PCSPA@2 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -26979,7 +26979,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 0",
+    "why": "faces N: PCSPA@4246 slot 0",
     "model": {
      "N": 0.82,
      "NE": 0.04,
@@ -27023,7 +27023,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 0",
+    "why": "faces N: PCSPA@4246 slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.05,
@@ -27067,7 +27067,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 1",
+    "why": "faces NE: PCSPA@4246 slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.76,
@@ -27111,7 +27111,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 1",
+    "why": "faces NE: PCSPA@4246 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.77,
@@ -27155,7 +27155,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 2",
+    "why": "faces E: PCSPA@4246 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.06,
@@ -27199,7 +27199,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 2",
+    "why": "faces E: PCSPA@4246 slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.08,
@@ -27243,7 +27243,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 3",
+    "why": "faces SE: PCSPA@4246 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.07,
@@ -27287,7 +27287,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 3",
+    "why": "faces SE: PCSPA@4246 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.08,
@@ -27331,7 +27331,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 4",
+    "why": "faces S: PCSPA@4246 slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.05,
@@ -27387,7 +27387,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 4",
+    "why": "faces S: PCSPA@4246 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -27431,7 +27431,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 5",
+    "why": "faces SW: PCSPA@4246 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -27461,7 +27461,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 5",
+    "why": "faces SW: PCSPA@4246 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -27505,7 +27505,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 6",
+    "why": "faces W: PCSPA@4246 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -27549,7 +27549,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 6",
+    "why": "faces W: PCSPA@4246 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -27593,7 +27593,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 7",
+    "why": "faces NW: PCSPA@4246 slot 7",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -27637,7 +27637,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4246 slot 7",
+    "why": "faces NW: PCSPA@4246 slot 7",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -27681,7 +27681,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4326 slot 0; PCSPA@4374 slot 0",
+    "why": "faces N: PCSPA@4326 slot 0; PCSPA@4374 slot 0",
     "model": {
      "N": 0.88,
      "NE": 0.03,
@@ -27725,7 +27725,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4374 slot 0",
+    "why": "faces N: PCSPA@4374 slot 0",
     "model": {
      "N": 0.77,
      "NE": 0.05,
@@ -27769,7 +27769,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4326 slot 1; PCSPA@4374 slot 1",
+    "why": "faces NE: PCSPA@4326 slot 1; PCSPA@4374 slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.81,
@@ -27813,7 +27813,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4374 slot 1",
+    "why": "faces NE: PCSPA@4374 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.78,
@@ -27857,7 +27857,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4326 slot 2; PCSPA@4374 slot 2",
+    "why": "faces E: PCSPA@4326 slot 2; PCSPA@4374 slot 2",
     "model": {
      "N": 0,
      "NE": 0.07,
@@ -27901,7 +27901,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4374 slot 2",
+    "why": "faces E: PCSPA@4374 slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.08,
@@ -27945,7 +27945,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4326 slot 3; PCSPA@4374 slot 3",
+    "why": "faces SE: PCSPA@4326 slot 3; PCSPA@4374 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.05,
@@ -28001,7 +28001,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4374 slot 3",
+    "why": "faces SE: PCSPA@4374 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.09,
@@ -28057,7 +28057,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4326 slot 4; PCSPA@4374 slot 4",
+    "why": "faces S: PCSPA@4326 slot 4; PCSPA@4374 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -28113,7 +28113,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4374 slot 4",
+    "why": "faces S: PCSPA@4374 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -28169,7 +28169,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4326 slot 5; PCSPA@4374 slot 5",
+    "why": "faces SW: PCSPA@4326 slot 5; PCSPA@4374 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0,
@@ -28213,7 +28213,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4374 slot 5",
+    "why": "faces SW: PCSPA@4374 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -28261,7 +28261,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4326 slot 6; PCSPA@4374 slot 6",
+    "why": "faces W: PCSPA@4326 slot 6; PCSPA@4374 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0,
@@ -28305,7 +28305,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4374 slot 6",
+    "why": "faces W: PCSPA@4374 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -28349,7 +28349,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4326 slot 7; PCSPA@4374 slot 7",
+    "why": "faces NW: PCSPA@4326 slot 7; PCSPA@4374 slot 7",
     "model": {
      "N": 0.08,
      "NE": 0.01,
@@ -28393,7 +28393,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4374 slot 7",
+    "why": "faces NW: PCSPA@4374 slot 7",
     "model": {
      "N": 0.09,
      "NE": 0.02,
@@ -28437,7 +28437,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 0",
+    "why": "faces N: PCSPA@4518 slot 0",
     "model": {
      "N": 0.69,
      "NE": 0.02,
@@ -28467,7 +28467,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 0",
+    "why": "faces N: PCSPA@4518 slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.07,
@@ -28523,7 +28523,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 0",
+    "why": "faces N: PCSPA@4518 slot 0",
     "model": {
      "N": 0.74,
      "NE": 0.08,
@@ -28553,7 +28553,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 1",
+    "why": "faces NE: PCSPA@4518 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.69,
@@ -28597,7 +28597,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 1",
+    "why": "faces NE: PCSPA@4518 slot 1",
     "model": {
      "N": 0.07,
      "NE": 0.72,
@@ -28627,7 +28627,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 1",
+    "why": "faces NE: PCSPA@4518 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.75,
@@ -28683,7 +28683,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 2",
+    "why": "faces E: PCSPA@4518 slot 2",
     "model": {
      "N": 0.09,
      "NE": 0.07,
@@ -28727,7 +28727,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 2",
+    "why": "faces E: PCSPA@4518 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.1,
@@ -28771,7 +28771,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 2",
+    "why": "faces E: PCSPA@4518 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.06,
@@ -28815,7 +28815,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 3",
+    "why": "faces SE: PCSPA@4518 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -28859,7 +28859,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 3",
+    "why": "faces SE: PCSPA@4518 slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -28915,7 +28915,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 3",
+    "why": "faces SE: PCSPA@4518 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -28971,7 +28971,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 4",
+    "why": "faces S: PCSPA@4518 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -29031,7 +29031,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 4",
+    "why": "faces S: PCSPA@4518 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -29087,7 +29087,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 4",
+    "why": "faces S: PCSPA@4518 slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -29143,7 +29143,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 5",
+    "why": "faces SW: PCSPA@4518 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -29199,7 +29199,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 5",
+    "why": "faces SW: PCSPA@4518 slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.08,
@@ -29255,7 +29255,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 5",
+    "why": "faces SW: PCSPA@4518 slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.03,
@@ -29311,7 +29311,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 6",
+    "why": "faces W: PCSPA@4518 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -29355,7 +29355,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 6",
+    "why": "faces W: PCSPA@4518 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -29399,7 +29399,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 6",
+    "why": "faces W: PCSPA@4518 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -29443,7 +29443,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 7",
+    "why": "faces NW: PCSPA@4518 slot 7",
     "model": {
      "N": 0.14,
      "NE": 0.03,
@@ -29487,7 +29487,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 7",
+    "why": "faces NW: PCSPA@4518 slot 7",
     "model": {
      "N": 0.11,
      "NE": 0.06,
@@ -29543,7 +29543,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@4518 slot 7",
+    "why": "faces NW: PCSPA@4518 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.05,
@@ -30651,7 +30651,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5302 slot 0",
+    "why": "faces N: PCSPA@5302 slot 0",
     "model": {
      "N": 0.7,
      "NE": 0.03,
@@ -30681,7 +30681,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 0",
+    "why": "faces N: PCSPA@5350 slot 0",
     "model": {
      "N": 0.69,
      "NE": 0.04,
@@ -30711,7 +30711,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 0",
+    "why": "faces N: PCSPA@5350 slot 0",
     "model": {
      "N": 0.66,
      "NE": 0.07,
@@ -30741,7 +30741,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 0",
+    "why": "faces N: PCSPA@5350 slot 0",
     "model": {
      "N": 0.69,
      "NE": 0.01,
@@ -30771,7 +30771,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 0",
+    "why": "faces N: PCSPA@5350 slot 0",
     "model": {
      "N": 0.73,
      "NE": 0.04,
@@ -30801,7 +30801,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5302 slot 7",
+    "why": "faces NW: PCSPA@5302 slot 7",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -30831,7 +30831,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 7",
+    "why": "faces NW: PCSPA@5350 slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.01,
@@ -30861,7 +30861,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 7",
+    "why": "faces NW: PCSPA@5350 slot 7",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -30891,7 +30891,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 7",
+    "why": "faces NW: PCSPA@5350 slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.03,
@@ -30921,7 +30921,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 7",
+    "why": "faces NW: PCSPA@5350 slot 7",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -30951,7 +30951,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5302 slot 6",
+    "why": "faces W: PCSPA@5302 slot 6",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -30981,7 +30981,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 6",
+    "why": "faces W: PCSPA@5350 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.04,
@@ -31011,7 +31011,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 6",
+    "why": "faces W: PCSPA@5350 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -31041,7 +31041,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 6",
+    "why": "faces W: PCSPA@5350 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.07,
@@ -31071,7 +31071,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 6",
+    "why": "faces W: PCSPA@5350 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -31101,7 +31101,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5302 slot 5",
+    "why": "faces SW: PCSPA@5302 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -31131,7 +31131,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 5",
+    "why": "faces SW: PCSPA@5350 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -31161,7 +31161,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 5",
+    "why": "faces SW: PCSPA@5350 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -31191,7 +31191,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 5",
+    "why": "faces SW: PCSPA@5350 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.06,
@@ -31221,7 +31221,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 5",
+    "why": "faces SW: PCSPA@5350 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -31251,7 +31251,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5302 slot 4",
+    "why": "faces S: PCSPA@5302 slot 4",
     "model": {
      "N": 0.09,
      "NE": 0.03,
@@ -31281,7 +31281,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 4",
+    "why": "faces S: PCSPA@5350 slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.04,
@@ -31311,7 +31311,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 4",
+    "why": "faces S: PCSPA@5350 slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -31341,7 +31341,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 4",
+    "why": "faces S: PCSPA@5350 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.04,
@@ -31371,7 +31371,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 4",
+    "why": "faces S: PCSPA@5350 slot 4",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -31401,7 +31401,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5302 slot 3",
+    "why": "faces SE: PCSPA@5302 slot 3",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -31431,7 +31431,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 3",
+    "why": "faces SE: PCSPA@5350 slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -31461,7 +31461,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 3",
+    "why": "faces SE: PCSPA@5350 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.07,
@@ -31491,7 +31491,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 3",
+    "why": "faces SE: PCSPA@5350 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.08,
@@ -31521,7 +31521,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 3",
+    "why": "faces SE: PCSPA@5350 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.07,
@@ -31551,7 +31551,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5302 slot 2",
+    "why": "faces E: PCSPA@5302 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.05,
@@ -31581,7 +31581,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 2",
+    "why": "faces E: PCSPA@5350 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -31611,7 +31611,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 2",
+    "why": "faces E: PCSPA@5350 slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.07,
@@ -31641,7 +31641,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 2",
+    "why": "faces E: PCSPA@5350 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.06,
@@ -31671,7 +31671,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 2",
+    "why": "faces E: PCSPA@5350 slot 2",
     "model": {
      "N": 0.06,
      "NE": 0.07,
@@ -31701,7 +31701,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5302 slot 1",
+    "why": "faces NE: PCSPA@5302 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.76,
@@ -31731,7 +31731,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 1",
+    "why": "faces NE: PCSPA@5350 slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.69,
@@ -31761,7 +31761,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 1",
+    "why": "faces NE: PCSPA@5350 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.7,
@@ -31791,7 +31791,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 1",
+    "why": "faces NE: PCSPA@5350 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.68,
@@ -31821,7 +31821,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5350 slot 1",
+    "why": "faces NE: PCSPA@5350 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.68,
@@ -31891,7 +31891,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6150 slot 0",
+    "why": "faces N: PCSPA@6150 slot 0",
     "model": {
      "N": 0.65,
      "NE": 0.07,
@@ -31921,7 +31921,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6150 slot 7",
+    "why": "faces NW: PCSPA@6150 slot 7",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -31951,7 +31951,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6150 slot 6",
+    "why": "faces W: PCSPA@6150 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -31981,7 +31981,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6150 slot 5",
+    "why": "faces SW: PCSPA@6150 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -32011,7 +32011,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6150 slot 4",
+    "why": "faces S: PCSPA@6150 slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -32045,7 +32045,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6150 slot 3",
+    "why": "faces SE: PCSPA@6150 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -32079,7 +32079,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6150 slot 2",
+    "why": "faces E: PCSPA@6150 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.05,
@@ -32109,7 +32109,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6150 slot 1",
+    "why": "faces NE: PCSPA@6150 slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.65,
@@ -32377,7 +32377,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6198 slot 2",
+    "why": "faces E: PCSPA@6198 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -32527,7 +32527,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6198 slot 4",
+    "why": "faces S: PCSPA@6198 slot 4",
     "model": {
      "N": 0.07,
      "NE": 0.08,
@@ -32557,7 +32557,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6198 slot 5",
+    "why": "faces SW: PCSPA@6198 slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -32587,7 +32587,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6198 slot 5",
+    "why": "faces SW: PCSPA@6198 slot 5",
     "model": {
      "N": 0.08,
      "NE": 0.02,
@@ -32697,7 +32697,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6198 slot 7",
+    "why": "faces NW: PCSPA@6198 slot 7",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -32727,7 +32727,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6198 slot 7",
+    "why": "faces NW: PCSPA@6198 slot 7",
     "model": {
      "N": 0.1,
      "NE": 0.04,
@@ -32757,7 +32757,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5782 slot 0",
+    "why": "faces N: PCSPA@5782 slot 0",
     "model": {
      "N": 0.68,
      "NE": 0.06,
@@ -32787,7 +32787,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 0",
+    "why": "faces N: PCSPA@5830 slot 0",
     "model": {
      "N": 0.7,
      "NE": 0.07,
@@ -32817,7 +32817,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 0",
+    "why": "faces N: PCSPA@5830 slot 0",
     "model": {
      "N": 0.82,
      "NE": 0.03,
@@ -32847,7 +32847,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 0",
+    "why": "faces N: PCSPA@5830 slot 0",
     "model": {
      "N": 0.68,
      "NE": 0.02,
@@ -32877,7 +32877,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 0",
+    "why": "faces N: PCSPA@5830 slot 0",
     "model": {
      "N": 0.8,
      "NE": 0.05,
@@ -32907,7 +32907,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5782 slot 7",
+    "why": "faces NW: PCSPA@5782 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -32937,7 +32937,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 7",
+    "why": "faces NW: PCSPA@5830 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.05,
@@ -32967,7 +32967,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 7",
+    "why": "faces NW: PCSPA@5830 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -32997,7 +32997,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 7",
+    "why": "faces NW: PCSPA@5830 slot 7",
     "model": {
      "N": 0.08,
      "NE": 0.06,
@@ -33027,7 +33027,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 7",
+    "why": "faces NW: PCSPA@5830 slot 7",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -33057,7 +33057,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5782 slot 6",
+    "why": "faces W: PCSPA@5782 slot 6",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -33087,7 +33087,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 6",
+    "why": "faces W: PCSPA@5830 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.05,
@@ -33117,7 +33117,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 6",
+    "why": "faces W: PCSPA@5830 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.04,
@@ -33147,7 +33147,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 6",
+    "why": "faces W: PCSPA@5830 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -33177,7 +33177,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 6",
+    "why": "faces W: PCSPA@5830 slot 6",
     "model": {
      "N": 0,
      "NE": 0,
@@ -33207,7 +33207,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5782 slot 5",
+    "why": "faces SW: PCSPA@5782 slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -33237,7 +33237,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 5",
+    "why": "faces SW: PCSPA@5830 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -33267,7 +33267,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 5",
+    "why": "faces SW: PCSPA@5830 slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -33297,7 +33297,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 5",
+    "why": "faces SW: PCSPA@5830 slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.04,
@@ -33327,7 +33327,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 5",
+    "why": "faces SW: PCSPA@5830 slot 5",
     "model": {
      "N": 0,
      "NE": 0.01,
@@ -33357,7 +33357,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 4",
+    "why": "faces S: PCSPA@5830 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.04,
@@ -33387,7 +33387,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 4",
+    "why": "faces S: PCSPA@5830 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -33417,7 +33417,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5782 slot 4",
+    "why": "faces S: PCSPA@5782 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -33447,7 +33447,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 4",
+    "why": "faces S: PCSPA@5830 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.07,
@@ -33477,7 +33477,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 4",
+    "why": "faces S: PCSPA@5830 slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -33507,7 +33507,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5782 slot 3",
+    "why": "faces SE: PCSPA@5782 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.05,
@@ -33537,7 +33537,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 3",
+    "why": "faces SE: PCSPA@5830 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.06,
@@ -33567,7 +33567,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 3",
+    "why": "faces SE: PCSPA@5830 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.09,
@@ -33597,7 +33597,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 3",
+    "why": "faces SE: PCSPA@5830 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -33627,7 +33627,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 3",
+    "why": "faces SE: PCSPA@5830 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.07,
@@ -33657,7 +33657,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5782 slot 2",
+    "why": "faces E: PCSPA@5782 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.09,
@@ -33687,7 +33687,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 2",
+    "why": "faces E: PCSPA@5830 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.06,
@@ -33717,7 +33717,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 2",
+    "why": "faces E: PCSPA@5830 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.06,
@@ -33747,7 +33747,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 2",
+    "why": "faces E: PCSPA@5830 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.07,
@@ -33777,7 +33777,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 2",
+    "why": "faces E: PCSPA@5830 slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.1,
@@ -33807,7 +33807,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5782 slot 1",
+    "why": "faces NE: PCSPA@5782 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.79,
@@ -33837,7 +33837,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 1",
+    "why": "faces NE: PCSPA@5830 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.68,
@@ -33867,7 +33867,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 1",
+    "why": "faces NE: PCSPA@5830 slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.74,
@@ -33897,7 +33897,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 1",
+    "why": "faces NE: PCSPA@5830 slot 1",
     "model": {
      "N": 0.01,
      "NE": 0.69,
@@ -33927,7 +33927,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5830 slot 1",
+    "why": "faces NE: PCSPA@5830 slot 1",
     "model": {
      "N": 0.09,
      "NE": 0.65,
@@ -33957,7 +33957,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5494 slot 0",
+    "why": "faces N: PCSPA@5494 slot 0",
     "model": {
      "N": 0.61,
      "NE": 0.1,
@@ -33987,7 +33987,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5494 slot 1",
+    "why": "faces NE: PCSPA@5494 slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.75,
@@ -34017,7 +34017,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5494 slot 2",
+    "why": "faces E: PCSPA@5494 slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.1,
@@ -34047,7 +34047,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5494 slot 3",
+    "why": "faces SE: PCSPA@5494 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -34077,7 +34077,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5494 slot 4",
+    "why": "faces S: PCSPA@5494 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -34107,7 +34107,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5494 slot 5",
+    "why": "faces SW: PCSPA@5494 slot 5",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -34137,7 +34137,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5494 slot 6",
+    "why": "faces W: PCSPA@5494 slot 6",
     "model": {
      "N": 0.01,
      "NE": 0.02,
@@ -34167,7 +34167,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5494 slot 7",
+    "why": "faces NW: PCSPA@5494 slot 7",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -34197,7 +34197,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5542 slot 0",
+    "why": "faces N: PCSPA@5542 slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.02,
@@ -34227,7 +34227,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5542 slot 1",
+    "why": "faces NE: PCSPA@5542 slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.67,
@@ -34257,7 +34257,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5542 slot 2",
+    "why": "faces E: PCSPA@5542 slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.07,
@@ -34287,7 +34287,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5542 slot 3",
+    "why": "faces SE: PCSPA@5542 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -34317,7 +34317,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5542 slot 4",
+    "why": "faces S: PCSPA@5542 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -34347,7 +34347,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5542 slot 5",
+    "why": "faces SW: PCSPA@5542 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -34377,7 +34377,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5542 slot 6",
+    "why": "faces W: PCSPA@5542 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -34407,7 +34407,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5542 slot 7",
+    "why": "faces NW: PCSPA@5542 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.06,
@@ -34437,7 +34437,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 0",
+    "why": "faces N: PCSPA@5590 slot 0",
     "model": {
      "N": 0.86,
      "NE": 0,
@@ -34467,7 +34467,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 0",
+    "why": "faces N: PCSPA@5590 slot 0",
     "model": {
      "N": 0.87,
      "NE": 0,
@@ -34497,7 +34497,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 1",
+    "why": "faces NE: PCSPA@5590 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.84,
@@ -34527,7 +34527,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 1",
+    "why": "faces NE: PCSPA@5590 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.85,
@@ -34557,7 +34557,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 2",
+    "why": "faces E: PCSPA@5590 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.08,
@@ -34587,7 +34587,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 2",
+    "why": "faces E: PCSPA@5590 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -34617,7 +34617,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 3",
+    "why": "faces SE: PCSPA@5590 slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.07,
@@ -34647,7 +34647,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 3",
+    "why": "faces SE: PCSPA@5590 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -34677,7 +34677,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 4",
+    "why": "faces S: PCSPA@5590 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -34707,7 +34707,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 4",
+    "why": "faces S: PCSPA@5590 slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -34737,7 +34737,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 5",
+    "why": "faces SW: PCSPA@5590 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -34767,7 +34767,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 5",
+    "why": "faces SW: PCSPA@5590 slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -34797,7 +34797,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 6",
+    "why": "faces W: PCSPA@5590 slot 6",
     "model": {
      "N": 0.07,
      "NE": 0.02,
@@ -34827,7 +34827,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 6",
+    "why": "faces W: PCSPA@5590 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -34857,7 +34857,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 7",
+    "why": "faces NW: PCSPA@5590 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0,
@@ -34887,7 +34887,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5590 slot 7",
+    "why": "faces NW: PCSPA@5590 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -34917,7 +34917,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 0",
+    "why": "faces N: PCSPA@5670 slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.06,
@@ -34951,7 +34951,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 0",
+    "why": "faces N: PCSPA@5670 slot 0",
     "model": {
      "N": 0.62,
      "NE": 0.05,
@@ -34981,7 +34981,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 0",
+    "why": "faces N: PCSPA@5670 slot 0",
     "model": {
      "N": 0.69,
      "NE": 0.02,
@@ -35015,7 +35015,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 1",
+    "why": "faces NE: PCSPA@5670 slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.67,
@@ -35045,7 +35045,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 1",
+    "why": "faces NE: PCSPA@5670 slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.69,
@@ -35075,7 +35075,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 1",
+    "why": "faces NE: PCSPA@5670 slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.68,
@@ -35105,7 +35105,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 2",
+    "why": "faces E: PCSPA@5670 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.06,
@@ -35135,7 +35135,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 2",
+    "why": "faces E: PCSPA@5670 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.04,
@@ -35165,7 +35165,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 2",
+    "why": "faces E: PCSPA@5670 slot 2",
     "model": {
      "N": 0.06,
      "NE": 0.08,
@@ -35195,7 +35195,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 3",
+    "why": "faces SE: PCSPA@5670 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -35225,7 +35225,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 3",
+    "why": "faces SE: PCSPA@5670 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.07,
@@ -35255,7 +35255,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 3",
+    "why": "faces SE: PCSPA@5670 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -35285,7 +35285,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 4",
+    "why": "faces S: PCSPA@5670 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -35315,7 +35315,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 4",
+    "why": "faces S: PCSPA@5670 slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.03,
@@ -35345,7 +35345,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 4",
+    "why": "faces S: PCSPA@5670 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -35375,7 +35375,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 5",
+    "why": "faces SW: PCSPA@5670 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.05,
@@ -35405,7 +35405,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 5",
+    "why": "faces SW: PCSPA@5670 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -35435,7 +35435,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 5",
+    "why": "faces SW: PCSPA@5670 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -35465,7 +35465,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 6",
+    "why": "faces W: PCSPA@5670 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -35495,7 +35495,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 6",
+    "why": "faces W: PCSPA@5670 slot 6",
     "model": {
      "N": 0.07,
      "NE": 0.01,
@@ -35525,7 +35525,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 6",
+    "why": "faces W: PCSPA@5670 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.04,
@@ -35555,7 +35555,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 7",
+    "why": "faces NW: PCSPA@5670 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -35585,7 +35585,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 7",
+    "why": "faces NW: PCSPA@5670 slot 7",
     "model": {
      "N": 0.06,
      "NE": 0.05,
@@ -35615,7 +35615,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5670 slot 7",
+    "why": "faces NW: PCSPA@5670 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -35645,7 +35645,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5974 slot 0",
+    "why": "faces N: PCSPA@5974 slot 0",
     "model": {
      "N": 0.61,
      "NE": 0.1,
@@ -35675,7 +35675,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5974 slot 1",
+    "why": "faces NE: PCSPA@5974 slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.71,
@@ -35705,7 +35705,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5974 slot 2",
+    "why": "faces E: PCSPA@5974 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.09,
@@ -35735,7 +35735,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5974 slot 3",
+    "why": "faces SE: PCSPA@5974 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.06,
@@ -35773,7 +35773,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5974 slot 5",
+    "why": "faces SW: PCSPA@5974 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -35803,7 +35803,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5974 slot 6",
+    "why": "faces W: PCSPA@5974 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -35833,7 +35833,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@5974 slot 7",
+    "why": "faces NW: PCSPA@5974 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.04,
@@ -35863,7 +35863,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6022 slot 0",
+    "why": "faces N: PCSPA@6022 slot 0",
     "model": {
      "N": 0.69,
      "NE": 0.08,
@@ -35893,7 +35893,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6022 slot 1",
+    "why": "faces NE: PCSPA@6022 slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.71,
@@ -35923,7 +35923,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6022 slot 2",
+    "why": "faces E: PCSPA@6022 slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.05,
@@ -35953,7 +35953,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6022 slot 3",
+    "why": "faces SE: PCSPA@6022 slot 3",
     "model": {
      "N": 0.07,
      "NE": 0.05,
@@ -35983,7 +35983,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6022 slot 4",
+    "why": "faces S: PCSPA@6022 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -36013,7 +36013,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6022 slot 5",
+    "why": "faces SW: PCSPA@6022 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.07,
@@ -36043,7 +36043,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6022 slot 6",
+    "why": "faces W: PCSPA@6022 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -36073,7 +36073,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6022 slot 7",
+    "why": "faces NW: PCSPA@6022 slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.03,
@@ -36103,7 +36103,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 0",
+    "why": "faces N: PCSPA@6070 slot 0",
     "model": {
      "N": 0.8,
      "NE": 0.02,
@@ -36133,7 +36133,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 0",
+    "why": "faces N: PCSPA@6070 slot 0",
     "model": {
      "N": 0.81,
      "NE": 0.05,
@@ -36163,7 +36163,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 1",
+    "why": "faces NE: PCSPA@6070 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.67,
@@ -36193,7 +36193,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 1",
+    "why": "faces NE: PCSPA@6070 slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.72,
@@ -36223,7 +36223,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 2",
+    "why": "faces E: PCSPA@6070 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.05,
@@ -36253,7 +36253,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 2",
+    "why": "faces E: PCSPA@6070 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.06,
@@ -36283,7 +36283,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 3",
+    "why": "faces SE: PCSPA@6070 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -36313,7 +36313,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 3",
+    "why": "faces SE: PCSPA@6070 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.1,
@@ -36343,7 +36343,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 4",
+    "why": "faces S: PCSPA@6070 slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.03,
@@ -36373,7 +36373,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 4",
+    "why": "faces S: PCSPA@6070 slot 4",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -36403,7 +36403,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 5",
+    "why": "faces SW: PCSPA@6070 slot 5",
     "model": {
      "N": 0.07,
      "NE": 0.02,
@@ -36433,7 +36433,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 5",
+    "why": "faces SW: PCSPA@6070 slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -36463,7 +36463,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 6",
+    "why": "faces W: PCSPA@6070 slot 6",
     "model": {
      "N": 0,
      "NE": 0.07,
@@ -36493,7 +36493,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 6",
+    "why": "faces W: PCSPA@6070 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -36523,7 +36523,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 7",
+    "why": "faces NW: PCSPA@6070 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.04,
@@ -36553,7 +36553,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@6070 slot 7",
+    "why": "faces NW: PCSPA@6070 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -38509,7 +38509,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 0",
+    "why": "faces N: PCSPA@7598 slot 0",
     "model": {
      "N": 0.67,
      "NE": 0.05,
@@ -38565,7 +38565,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 0",
+    "why": "faces N: PCSPA@7598 slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.03,
@@ -38595,7 +38595,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 1",
+    "why": "faces NE: PCSPA@7598 slot 1",
     "model": {
      "N": 0.14,
      "NE": 0.74,
@@ -38625,7 +38625,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 1",
+    "why": "faces NE: PCSPA@7598 slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.82,
@@ -38655,7 +38655,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 2",
+    "why": "faces E: PCSPA@7598 slot 2",
     "model": {
      "N": 0.1,
      "NE": 0.1,
@@ -38699,7 +38699,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 2",
+    "why": "faces E: PCSPA@7598 slot 2",
     "model": {
      "N": 0.06,
      "NE": 0.09,
@@ -38743,7 +38743,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 3",
+    "why": "faces SE: PCSPA@7598 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.07,
@@ -38803,7 +38803,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 3",
+    "why": "faces SE: PCSPA@7598 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -38847,7 +38847,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 4",
+    "why": "faces S: PCSPA@7598 slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.07,
@@ -38903,7 +38903,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 4",
+    "why": "faces S: PCSPA@7598 slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.06,
@@ -38933,7 +38933,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 5",
+    "why": "faces SW: PCSPA@7598 slot 5",
     "model": {
      "N": 0.08,
      "NE": 0.03,
@@ -38993,7 +38993,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 5",
+    "why": "faces SW: PCSPA@7598 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -39037,7 +39037,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 6",
+    "why": "faces W: PCSPA@7598 slot 6",
     "model": {
      "N": 0.09,
      "NE": 0.02,
@@ -39081,7 +39081,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 6",
+    "why": "faces W: PCSPA@7598 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -39125,7 +39125,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 7",
+    "why": "faces NW: PCSPA@7598 slot 7",
     "model": {
      "N": 0.12,
      "NE": 0.02,
@@ -39155,7 +39155,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7598 slot 7",
+    "why": "faces NW: PCSPA@7598 slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.01,
@@ -39185,7 +39185,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7850 slot 0",
+    "why": "faces N: PCSPA@7850 slot 0",
     "model": {
      "N": 0.76,
      "NE": 0.06,
@@ -39301,7 +39301,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7850 slot 0",
+    "why": "faces N: PCSPA@7850 slot 0",
     "model": {
      "N": 0.64,
      "NE": 0,
@@ -39369,7 +39369,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7850 slot 0",
+    "why": "faces N: PCSPA@7850 slot 0",
     "model": {
      "N": 0.75,
      "NE": 0.06,
@@ -39425,7 +39425,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8130 slot 2",
+    "why": "faces E: PCSPA@8130 slot 2",
     "model": {
      "N": 0.01,
      "NE": 0.13,
@@ -39518,7 +39518,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8130 slot 2",
+    "why": "faces E: PCSPA@8130 slot 2",
     "model": {
      "N": 0.08,
      "NE": 0.1,
@@ -39562,7 +39562,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8130 slot 2",
+    "why": "faces E: PCSPA@8130 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.12,
@@ -39606,7 +39606,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8130 slot 2",
+    "why": "faces E: PCSPA@8130 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.07,
@@ -39650,7 +39650,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7850 slot 1; PCSPA@8130 slot 1",
+    "why": "faces NE: PCSPA@7850 slot 1; PCSPA@8130 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.7,
@@ -39906,7 +39906,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7710 slot 3; PCSPA@8130 slot 3",
+    "why": "faces SE: PCSPA@7710 slot 3; PCSPA@8130 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.11,
@@ -40194,7 +40194,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7710 slot 4",
+    "why": "faces S: PCSPA@7710 slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -40285,7 +40285,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7710 slot 4",
+    "why": "faces S: PCSPA@7710 slot 4",
     "model": {
      "N": 0.1,
      "NE": 0.05,
@@ -40329,7 +40329,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7710 slot 4",
+    "why": "faces S: PCSPA@7710 slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -40385,7 +40385,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7710 slot 4",
+    "why": "faces S: PCSPA@7710 slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -40429,7 +40429,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7710 slot 5; PCSPA@7990 slot 5",
+    "why": "faces SW: PCSPA@7710 slot 5; PCSPA@7990 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -40725,7 +40725,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7990 slot 6",
+    "why": "faces W: PCSPA@7990 slot 6",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -40818,7 +40818,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7990 slot 6",
+    "why": "faces W: PCSPA@7990 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -40862,7 +40862,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7990 slot 6",
+    "why": "faces W: PCSPA@7990 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -40906,7 +40906,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7990 slot 6",
+    "why": "faces W: PCSPA@7990 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -40950,7 +40950,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7850 slot 7; PCSPA@7990 slot 7",
+    "why": "faces NW: PCSPA@7850 slot 7; PCSPA@7990 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -41427,7 +41427,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@7710 slot 2",
+    "why": "faces E: PCSPA@7710 slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.09,
@@ -42793,7 +42793,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 6",
+    "why": "faces W: PCSPA@9274 slot 6",
     "model": {
      "N": 0.08,
      "NE": 0.06,
@@ -42827,7 +42827,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 7",
+    "why": "faces NW: PCSPA@9274 slot 7",
     "model": {
      "N": 0.12,
      "NE": 0.09,
@@ -42871,7 +42871,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 7",
+    "why": "faces NW: PCSPA@9274 slot 7",
     "model": {
      "N": 0.02,
      "NE": 0.15,
@@ -42931,7 +42931,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 7",
+    "why": "faces NW: PCSPA@9274 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.06,
@@ -42965,7 +42965,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 0",
+    "why": "faces N: PCSPA@8490 slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.01,
@@ -43021,7 +43021,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 0",
+    "why": "faces N: PCSPA@8490 slot 0",
     "model": {
      "N": 0.79,
      "NE": 0.01,
@@ -43081,7 +43081,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 1",
+    "why": "faces NE: PCSPA@8490 slot 1",
     "model": {
      "N": 0.07,
      "NE": 0.7,
@@ -43125,7 +43125,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 1",
+    "why": "faces NE: PCSPA@8490 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.76,
@@ -43169,7 +43169,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 2",
+    "why": "faces E: PCSPA@8490 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.05,
@@ -43199,7 +43199,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 2",
+    "why": "faces E: PCSPA@8490 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.08,
@@ -43243,7 +43243,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 3",
+    "why": "faces SE: PCSPA@8490 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -43287,7 +43287,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 3",
+    "why": "faces SE: PCSPA@8490 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.07,
@@ -43317,7 +43317,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 4",
+    "why": "faces S: PCSPA@8490 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -43381,7 +43381,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 5",
+    "why": "faces SW: PCSPA@8490 slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -43437,7 +43437,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 5",
+    "why": "faces SW: PCSPA@8490 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -43485,7 +43485,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 6",
+    "why": "faces W: PCSPA@8490 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -43515,7 +43515,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 6",
+    "why": "faces W: PCSPA@8490 slot 6",
     "model": {
      "N": 0.01,
      "NE": 0.01,
@@ -43559,7 +43559,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 7",
+    "why": "faces NW: PCSPA@8490 slot 7",
     "model": {
      "N": 0.08,
      "NE": 0.02,
@@ -43603,7 +43603,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8490 slot 7",
+    "why": "faces NW: PCSPA@8490 slot 7",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -43647,7 +43647,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 0; PCSPA@8810 slot 0",
+    "why": "faces N: PCSPA@8602 slot 0; PCSPA@8810 slot 0",
     "model": {
      "N": 0.77,
      "NE": 0.05,
@@ -43691,7 +43691,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 0; PCSPA@8810 slot 0",
+    "why": "faces N: PCSPA@8602 slot 0; PCSPA@8810 slot 0",
     "model": {
      "N": 0.79,
      "NE": 0.06,
@@ -43721,7 +43721,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 0; PCSPA@8810 slot 0",
+    "why": "faces N: PCSPA@8602 slot 0; PCSPA@8810 slot 0",
     "model": {
      "N": 0.61,
      "NE": 0.04,
@@ -43755,7 +43755,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 1; PCSPA@8810 slot 1",
+    "why": "faces NE: PCSPA@8602 slot 1; PCSPA@8810 slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.82,
@@ -43799,7 +43799,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 1; PCSPA@8810 slot 1",
+    "why": "faces NE: PCSPA@8602 slot 1; PCSPA@8810 slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.7,
@@ -43847,7 +43847,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 1; PCSPA@8810 slot 1",
+    "why": "faces NE: PCSPA@8602 slot 1; PCSPA@8810 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.64,
@@ -43907,7 +43907,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 2; PCSPA@8810 slot 2",
+    "why": "faces E: PCSPA@8602 slot 2; PCSPA@8810 slot 2",
     "model": {
      "N": 0.07,
      "NE": 0.06,
@@ -43955,7 +43955,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 2; PCSPA@8810 slot 2",
+    "why": "faces E: PCSPA@8602 slot 2; PCSPA@8810 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -44003,7 +44003,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 3; PCSPA@8810 slot 3",
+    "why": "faces SE: PCSPA@8602 slot 3; PCSPA@8810 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -44051,7 +44051,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 3; PCSPA@8810 slot 3",
+    "why": "faces SE: PCSPA@8602 slot 3; PCSPA@8810 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -44099,7 +44099,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 4; PCSPA@8810 slot 4",
+    "why": "faces S: PCSPA@8602 slot 4; PCSPA@8810 slot 4",
     "model": {
      "N": 0.02,
      "NE": 0,
@@ -44155,7 +44155,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 4; PCSPA@8810 slot 4",
+    "why": "faces S: PCSPA@8602 slot 4; PCSPA@8810 slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.03,
@@ -44215,7 +44215,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 5; PCSPA@8810 slot 5",
+    "why": "faces SW: PCSPA@8602 slot 5; PCSPA@8810 slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.05,
@@ -44263,7 +44263,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 5; PCSPA@8810 slot 5",
+    "why": "faces SW: PCSPA@8602 slot 5; PCSPA@8810 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.02,
@@ -44311,7 +44311,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 6; PCSPA@8810 slot 6",
+    "why": "faces W: PCSPA@8602 slot 6; PCSPA@8810 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -44359,7 +44359,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 6; PCSPA@8810 slot 6",
+    "why": "faces W: PCSPA@8602 slot 6; PCSPA@8810 slot 6",
     "model": {
      "N": 0.07,
      "NE": 0.03,
@@ -44407,7 +44407,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 7; PCSPA@8810 slot 7",
+    "why": "faces NW: PCSPA@8602 slot 7; PCSPA@8810 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -44455,7 +44455,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@8602 slot 7; PCSPA@8810 slot 7",
+    "why": "faces NW: PCSPA@8602 slot 7; PCSPA@8810 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -44515,7 +44515,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 0",
+    "why": "faces N: PCSPA@9018 slot 0",
     "model": {
      "N": 0.74,
      "NE": 0.06,
@@ -44571,7 +44571,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 0",
+    "why": "faces N: PCSPA@9018 slot 0",
     "model": {
      "N": 0.71,
      "NE": 0.06,
@@ -44631,7 +44631,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 1",
+    "why": "faces NE: PCSPA@9018 slot 1",
     "model": {
      "N": 0.07,
      "NE": 0.72,
@@ -44675,7 +44675,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 1",
+    "why": "faces NE: PCSPA@9018 slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.7,
@@ -44723,7 +44723,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 2",
+    "why": "faces E: PCSPA@9018 slot 2",
     "model": {
      "N": 0.07,
      "NE": 0.09,
@@ -44753,7 +44753,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 2",
+    "why": "faces E: PCSPA@9018 slot 2",
     "model": {
      "N": 0.07,
      "NE": 0.11,
@@ -44797,7 +44797,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 3",
+    "why": "faces SE: PCSPA@9018 slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.08,
@@ -44841,7 +44841,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 3",
+    "why": "faces SE: PCSPA@9018 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.09,
@@ -44885,7 +44885,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 4",
+    "why": "faces S: PCSPA@9018 slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.04,
@@ -44915,7 +44915,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 4",
+    "why": "faces S: PCSPA@9018 slot 4",
     "model": {
      "N": 0.08,
      "NE": 0.05,
@@ -44971,7 +44971,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 5",
+    "why": "faces SW: PCSPA@9018 slot 5",
     "model": {
      "N": 0.07,
      "NE": 0.04,
@@ -45015,7 +45015,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 5",
+    "why": "faces SW: PCSPA@9018 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -45059,7 +45059,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 6",
+    "why": "faces W: PCSPA@9018 slot 6",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -45089,7 +45089,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 6",
+    "why": "faces W: PCSPA@9018 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -45133,7 +45133,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 7",
+    "why": "faces NW: PCSPA@9018 slot 7",
     "model": {
      "N": 0.07,
      "NE": 0.02,
@@ -45181,7 +45181,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9018 slot 7",
+    "why": "faces NW: PCSPA@9018 slot 7",
     "model": {
      "N": 0.04,
      "NE": 0.01,
@@ -45229,7 +45229,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 0",
+    "why": "faces N: PCSPA@9130 slot 0",
     "model": {
      "N": 0.69,
      "NE": 0.01,
@@ -45281,7 +45281,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 0",
+    "why": "faces N: PCSPA@9130 slot 0",
     "model": {
      "N": 0.68,
      "NE": 0.08,
@@ -45341,7 +45341,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 1",
+    "why": "faces NE: PCSPA@9130 slot 1",
     "model": {
      "N": 0.09,
      "NE": 0.73,
@@ -45397,7 +45397,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 1",
+    "why": "faces NE: PCSPA@9130 slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.77,
@@ -45445,7 +45445,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 1",
+    "why": "faces NE: PCSPA@9130 slot 1",
     "model": {
      "N": 0.06,
      "NE": 0.69,
@@ -45505,7 +45505,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 2",
+    "why": "faces E: PCSPA@9130 slot 2",
     "model": {
      "N": 0.06,
      "NE": 0.03,
@@ -45549,7 +45549,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 2",
+    "why": "faces E: PCSPA@9130 slot 2",
     "model": {
      "N": 0.06,
      "NE": 0.1,
@@ -45597,7 +45597,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 2",
+    "why": "faces E: PCSPA@9130 slot 2",
     "model": {
      "N": 0.07,
      "NE": 0.09,
@@ -45657,7 +45657,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 3",
+    "why": "faces SE: PCSPA@9130 slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.04,
@@ -45713,7 +45713,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 3",
+    "why": "faces SE: PCSPA@9130 slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.03,
@@ -45761,7 +45761,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 4",
+    "why": "faces S: PCSPA@9130 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -45817,7 +45817,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 4",
+    "why": "faces S: PCSPA@9130 slot 4",
     "model": {
      "N": 0.08,
      "NE": 0.05,
@@ -45877,7 +45877,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 4",
+    "why": "faces S: PCSPA@9130 slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.03,
@@ -45925,7 +45925,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 6",
+    "why": "faces W: PCSPA@9130 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -45981,7 +45981,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 6",
+    "why": "faces W: PCSPA@9130 slot 6",
     "model": {
      "N": 0.09,
      "NE": 0.03,
@@ -46041,7 +46041,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 6",
+    "why": "faces W: PCSPA@9130 slot 6",
     "model": {
      "N": 0.01,
      "NE": 0.04,
@@ -46089,7 +46089,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 5",
+    "why": "faces SW: PCSPA@9130 slot 5",
     "model": {
      "N": 0,
      "NE": 0,
@@ -46145,7 +46145,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 5",
+    "why": "faces SW: PCSPA@9130 slot 5",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -46193,7 +46193,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 5",
+    "why": "faces SW: PCSPA@9130 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.05,
@@ -46241,7 +46241,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 7",
+    "why": "faces NW: PCSPA@9130 slot 7",
     "model": {
      "N": 0.1,
      "NE": 0.03,
@@ -46297,7 +46297,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 7",
+    "why": "faces NW: PCSPA@9130 slot 7",
     "model": {
      "N": 0.1,
      "NE": 0.04,
@@ -46341,7 +46341,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9130 slot 7",
+    "why": "faces NW: PCSPA@9130 slot 7",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -46389,7 +46389,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 0",
+    "why": "faces N: PCSPA@9274 slot 0",
     "model": {
      "N": 0.74,
      "NE": 0.09,
@@ -46445,7 +46445,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 0",
+    "why": "faces N: PCSPA@9274 slot 0",
     "model": {
      "N": 0.63,
      "NE": 0.11,
@@ -46493,7 +46493,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 0",
+    "why": "faces N: PCSPA@9274 slot 0",
     "model": {
      "N": 0.72,
      "NE": 0.09,
@@ -46553,7 +46553,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 1",
+    "why": "faces NE: PCSPA@9274 slot 1",
     "model": {
      "N": 0.03,
      "NE": 0.76,
@@ -46597,7 +46597,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 1",
+    "why": "faces NE: PCSPA@9274 slot 1",
     "model": {
      "N": 0.08,
      "NE": 0.71,
@@ -46645,7 +46645,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 1",
+    "why": "faces NE: PCSPA@9274 slot 1",
     "model": {
      "N": 0.02,
      "NE": 0.66,
@@ -46701,7 +46701,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 2",
+    "why": "faces E: PCSPA@9274 slot 2",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -46745,7 +46745,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 2",
+    "why": "faces E: PCSPA@9274 slot 2",
     "model": {
      "N": 0.07,
      "NE": 0.03,
@@ -46801,7 +46801,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 2",
+    "why": "faces E: PCSPA@9274 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -46865,7 +46865,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 3",
+    "why": "faces SE: PCSPA@9274 slot 3",
     "model": {
      "N": 0,
      "NE": 0,
@@ -46921,7 +46921,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 3",
+    "why": "faces SE: PCSPA@9274 slot 3",
     "model": {
      "N": 0.07,
      "NE": 0.02,
@@ -46969,7 +46969,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 3",
+    "why": "faces SE: PCSPA@9274 slot 3",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -47029,7 +47029,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 4",
+    "why": "faces S: PCSPA@9274 slot 4",
     "model": {
      "N": 0.01,
      "NE": 0,
@@ -47085,7 +47085,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 4",
+    "why": "faces S: PCSPA@9274 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -47133,7 +47133,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 4",
+    "why": "faces S: PCSPA@9274 slot 4",
     "model": {
      "N": 0.04,
      "NE": 0.02,
@@ -47193,7 +47193,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 5",
+    "why": "faces SW: PCSPA@9274 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.04,
@@ -47249,7 +47249,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 5",
+    "why": "faces SW: PCSPA@9274 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.03,
@@ -47297,7 +47297,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 5",
+    "why": "faces SW: PCSPA@9274 slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -47357,7 +47357,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 6",
+    "why": "faces W: PCSPA@9274 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0,
@@ -47401,7 +47401,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@9274 slot 6",
+    "why": "faces W: PCSPA@9274 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -47445,7 +47445,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 0",
+    "why": "faces N: PCSPA@10122 slot 0",
     "model": {
      "N": 0.69,
      "NE": 0.11,
@@ -47505,7 +47505,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 0",
+    "why": "faces N: PCSPA@10122 slot 0",
     "model": {
      "N": 0.64,
      "NE": 0.09,
@@ -47565,7 +47565,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 1",
+    "why": "faces NE: PCSPA@10122 slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.68,
@@ -47625,7 +47625,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 1",
+    "why": "faces NE: PCSPA@10122 slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.67,
@@ -47685,7 +47685,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 2",
+    "why": "faces E: PCSPA@10122 slot 2",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -47729,7 +47729,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 2",
+    "why": "faces E: PCSPA@10122 slot 2",
     "model": {
      "N": 0.05,
      "NE": 0.05,
@@ -47785,7 +47785,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 3",
+    "why": "faces SE: PCSPA@10122 slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.01,
@@ -47845,7 +47845,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 3",
+    "why": "faces SE: PCSPA@10122 slot 3",
     "model": {
      "N": 0.03,
      "NE": 0.05,
@@ -47905,7 +47905,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 4",
+    "why": "faces S: PCSPA@10122 slot 4",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -47953,7 +47953,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 4",
+    "why": "faces S: PCSPA@10122 slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.01,
@@ -48013,7 +48013,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 5",
+    "why": "faces SW: PCSPA@10122 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0,
@@ -48073,7 +48073,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 5",
+    "why": "faces SW: PCSPA@10122 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.01,
@@ -48137,7 +48137,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 6",
+    "why": "faces W: PCSPA@10122 slot 6",
     "model": {
      "N": 0.08,
      "NE": 0.05,
@@ -48181,7 +48181,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 6",
+    "why": "faces W: PCSPA@10122 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.01,
@@ -48245,7 +48245,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10122 slot 7",
+    "why": "faces NW: PCSPA@10122 slot 7",
     "model": {
      "N": 0.06,
      "NE": 0.1,
@@ -48293,7 +48293,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 0",
+    "why": "faces N: PCSPA@10298 slot 0",
     "model": {
      "N": 0.69,
      "NE": 0.03,
@@ -48349,7 +48349,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 0",
+    "why": "faces N: PCSPA@10298 slot 0",
     "model": {
      "N": 0.66,
      "NE": 0,
@@ -48409,7 +48409,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 1",
+    "why": "faces NE: PCSPA@10298 slot 1",
     "model": {
      "N": 0.08,
      "NE": 0.64,
@@ -48465,7 +48465,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 1",
+    "why": "faces NE: PCSPA@10298 slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.63,
@@ -48513,7 +48513,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 2",
+    "why": "faces E: PCSPA@10298 slot 2",
     "model": {
      "N": 0.09,
      "NE": 0.03,
@@ -48557,7 +48557,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 2",
+    "why": "faces E: PCSPA@10298 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.09,
@@ -48601,7 +48601,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 3",
+    "why": "faces SE: PCSPA@10298 slot 3",
     "model": {
      "N": 0.04,
      "NE": 0.07,
@@ -48657,7 +48657,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 3",
+    "why": "faces SE: PCSPA@10298 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.06,
@@ -48709,7 +48709,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 4",
+    "why": "faces S: PCSPA@10298 slot 4",
     "model": {
      "N": 0.07,
      "NE": 0.06,
@@ -48753,7 +48753,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 4",
+    "why": "faces S: PCSPA@10298 slot 4",
     "model": {
      "N": 0.07,
      "NE": 0.06,
@@ -48813,7 +48813,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 5",
+    "why": "faces SW: PCSPA@10298 slot 5",
     "model": {
      "N": 0.02,
      "NE": 0.06,
@@ -48869,7 +48869,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 5",
+    "why": "faces SW: PCSPA@10298 slot 5",
     "model": {
      "N": 0.04,
      "NE": 0.04,
@@ -48925,7 +48925,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 6",
+    "why": "faces W: PCSPA@10298 slot 6",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -48969,7 +48969,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 6",
+    "why": "faces W: PCSPA@10298 slot 6",
     "model": {
      "N": 0.03,
      "NE": 0.03,
@@ -49025,7 +49025,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 7",
+    "why": "faces NW: PCSPA@10298 slot 7",
     "model": {
      "N": 0.08,
      "NE": 0.02,
@@ -49081,7 +49081,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10298 slot 7",
+    "why": "faces NW: PCSPA@10298 slot 7",
     "model": {
      "N": 0.02,
      "NE": 0.04,
@@ -49141,7 +49141,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 0",
+    "why": "faces N: PCSPA@10474 slot 0",
     "model": {
      "N": 0.8,
      "NE": 0.07,
@@ -49197,7 +49197,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 0; PCSPA@10586 slot 0",
+    "why": "faces N: PCSPA@10474 slot 0; PCSPA@10586 slot 0",
     "model": {
      "N": 0.8,
      "NE": 0.08,
@@ -49253,7 +49253,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10586 slot 0",
+    "why": "faces N: PCSPA@10586 slot 0",
     "model": {
      "N": 0.67,
      "NE": 0.12,
@@ -49309,7 +49309,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 1",
+    "why": "faces NE: PCSPA@10474 slot 1",
     "model": {
      "N": 0.05,
      "NE": 0.7,
@@ -49365,7 +49365,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 1; PCSPA@10586 slot 1",
+    "why": "faces NE: PCSPA@10474 slot 1; PCSPA@10586 slot 1",
     "model": {
      "N": 0.18,
      "NE": 0.66,
@@ -49421,7 +49421,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10586 slot 1",
+    "why": "faces NE: PCSPA@10586 slot 1",
     "model": {
      "N": 0.04,
      "NE": 0.73,
@@ -49477,7 +49477,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 2",
+    "why": "faces E: PCSPA@10474 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -49521,7 +49521,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 2; PCSPA@10586 slot 2",
+    "why": "faces E: PCSPA@10474 slot 2; PCSPA@10586 slot 2",
     "model": {
      "N": 0.02,
      "NE": 0.07,
@@ -49573,7 +49573,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 3",
+    "why": "faces SE: PCSPA@10474 slot 3",
     "model": {
      "N": 0.02,
      "NE": 0.03,
@@ -49603,7 +49603,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 3; PCSPA@10586 slot 3",
+    "why": "faces SE: PCSPA@10474 slot 3; PCSPA@10586 slot 3",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -49633,7 +49633,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10586 slot 3",
+    "why": "faces SE: PCSPA@10586 slot 3",
     "model": {
      "N": 0.07,
      "NE": 0.01,
@@ -49663,7 +49663,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 4",
+    "why": "faces S: PCSPA@10474 slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.02,
@@ -49719,7 +49719,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 4; PCSPA@10586 slot 4",
+    "why": "faces S: PCSPA@10474 slot 4; PCSPA@10586 slot 4",
     "model": {
      "N": 0.06,
      "NE": 0.01,
@@ -49775,7 +49775,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10586 slot 4",
+    "why": "faces S: PCSPA@10586 slot 4",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -49831,7 +49831,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 5",
+    "why": "faces SW: PCSPA@10474 slot 5",
     "model": {
      "N": 0.03,
      "NE": 0.02,
@@ -49887,7 +49887,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 5; PCSPA@10586 slot 5",
+    "why": "faces SW: PCSPA@10474 slot 5; PCSPA@10586 slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -49931,7 +49931,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10586 slot 5",
+    "why": "faces SW: PCSPA@10586 slot 5",
     "model": {
      "N": 0.05,
      "NE": 0.02,
@@ -49987,7 +49987,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 6; PCSPA@10586 slot 6",
+    "why": "faces W: PCSPA@10474 slot 6; PCSPA@10586 slot 6",
     "model": {
      "N": 0.05,
      "NE": 0.12,
@@ -50109,7 +50109,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10586 slot 6",
+    "why": "faces W: PCSPA@10586 slot 6",
     "model": {
      "N": 0.09,
      "NE": 0.09,
@@ -50165,7 +50165,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 7; PCSPA@10586 slot 7",
+    "why": "faces NW: PCSPA@10474 slot 7; PCSPA@10586 slot 7",
     "model": {
      "N": 0.1,
      "NE": 0.04,
@@ -50209,7 +50209,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10474 slot 7",
+    "why": "faces NW: PCSPA@10474 slot 7",
     "model": {
      "N": 0.09,
      "NE": 0.04,
@@ -50253,7 +50253,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "PCSPA@10586 slot 7",
+    "why": "faces NW: PCSPA@10586 slot 7",
     "model": {
      "N": 0.09,
      "NE": 0.02,

@@ -107,7 +107,7 @@ def main():
              'zones':'../zones/'+g['zones'],'frames_file':'../frames/'+g['frames'],
              'layers':{
               'class':{'kind':'frame','values':CLASSES,'help':'player, goalie, or exclude (not a player/goalie sprite; hidden by default)'},
-              'direction':{'kind':'frame','values':DIRS,'help':'facing on screen: N = up the screen, then clockwise (the animation-table slot order 0-7)'},
+              'direction':{'kind':'frame','values':DIRS,'help':'the way the sprite FACES (not the way it moves), on screen: N = slot 0 = up the screen, then clockwise. The game picks the table slot from facedir (logic94.asm), so a table slot is a facing; frames are stored unflipped (right-handed players are drawn mirrored, slot (8-d)&7)'},
               'orientation':{'kind':'frame','values':ORIENT,'help':'upright; face_down = lying on the front; face_up = lying on the back; in_between = falling / getting up / crouched'},
               'shoulder_patch':{'kind':'region','subzones':['shoulder_patch_L','shoulder_patch_R'],'help':"player's own left/right"},
               'gloves':{'kind':'region','status':'planned'}},
@@ -126,7 +126,7 @@ def main():
                 pr=model[C].predict_proba([v])[0];cl=list(model[C].classes_)
                 P={DIRS[d]:round(float(pr[cl.index(d)]),2) for d in cl}
                 if len(S)==1 and not W:
-                    d=next(iter(S));D={'value':DIRS[d],'src':'table','conf':0.95,'why':'; '.join('%s slot %d'%(a,d) for a in S[d])[:200]}
+                    d=next(iter(S));D={'value':DIRS[d],'src':'table','conf':0.95,'why':'faces %s: '%DIRS[d]+'; '.join('%s slot %d'%(a,d) for a in S[d])[:200]}
                     if P.get(DIRS[d],0)<0.2:D['conf']=0.7;D['why']+=' (shape model disagrees: %s)'%max(P,key=P.get)
                     st['table']+=1
                 else:

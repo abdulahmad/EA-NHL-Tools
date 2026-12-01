@@ -1,6 +1,10 @@
 """Read the animation tables: which direction slot (0-7) of which animation uses each frame.
 
 Direction 0 = N (up the screen), then clockwise: 1 NE, 2 E, 3 SE, 4 S, 5 SW, 6 W, 7 NW (the 94G table order).
+The slot is the way the sprite FACES, not the way it moves: the game indexes the table with facedir(a3)
+(NHL94Genesis src/engine/logic94.asm, the .ia branch of the animation update: facedir -> slot, mirrored to (8-d)&7
+when attribute bit 3 is set, i.e. a right-handed player drawn flipped). So skating backwards (SPAskateback) uses
+the slot of the facing, and the stored, unflipped frame faces that slot's direction.
 
   g94(path)   NHL94Genesis src/frames94.asm (SPF equates + SPA tables). Frames are numbered from 1.
   pc95(path)  NHL95PC SPAtab bytes (src/dseg02/035_C9078_data_engine_35.asm). Frames are numbered from 0.
