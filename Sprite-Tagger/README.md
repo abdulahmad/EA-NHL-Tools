@@ -36,7 +36,7 @@ tag file, the frames file and the zones file. Save then asks where to write (Chr
 | one frame up close | double-click, or Z. ← / → step through the current list, Esc closes |
 | sprite size | **Size** slider or Ctrl+mouse wheel; scroll to pan |
 | colours | **Colours**: 95 PC frames default to *95 PC guide palette*; 94G / 93G / 94S default to *Zone-view colours (unique per index)*. Also *Abdul's Genesis palette (fight PSD)*, *95 PC guide palette backported to Genesis*, *Body-part groups* (no red or green), *Team jersey, 94G (C port)* or *Team jersey, 95 PC* (95 PC frames only) |
-| adjacency | **Adjacency**: which zones touch which, over the whole sheet |
+| adjacency | **Adjacency**: which zones touch which, over the whole sheet. Column and row labels are short forms (for example T, BLD, BLK, PNTD) with a legend (short form = index + full name + swatch). Each cell is the contact count and that count as a percent of the row zone's total neighbour contacts (each row sums to 100%). Toggle 4-neighbour (up/down/left/right, default) or 8-neighbour (includes diagonals) |
 
 **Direction** is the way the sprite faces (not the way it moves): N = up the screen, then clockwise. **Left/right**
 is the player's own. Both describe the frame as stored (unflipped); right-handed players are drawn mirrored in game.
@@ -138,8 +138,8 @@ Run from `Sprite-Tagger/`. Every script keeps tags that a person set or accepted
 | `scripts/anim_tables.py` | reads the 94G `frames94.asm` and 95 PC `SPAtab` animation tables |
 | `scripts/team_palettes.py` | writes `palettes/` (env `NHL94G_ROM`, default the disassembly's build; `NHL95_DIR` for the 95 PC game files) |
 | `scripts/subdivide.py` | proposes sub-zones of a zone and writes them as auto region tags (below) |
-| `scripts/adjacency.py` | counts which palette values touch which (4-neighbour, transparent included) per game and class |
-| `scripts/validate_adjacency.py` | flags pixels whose neighbours break the observed rules, e.g. in backported sprites |
+| `scripts/adjacency.py` | counts which palette values touch which, 4-neighbour (`pairs`) and 8-neighbour (`pairs8`, includes diagonals), per game and class |
+| `scripts/validate_adjacency.py` | flags pixels whose neighbours break the observed rules, e.g. in backported sprites. `--mode 4` (default) or `--mode 8` |
 | `scripts/screenshots.py` | headless check of the tool and the sample screenshots |
 
 ### Asking for a new sub-zone rule
@@ -162,9 +162,10 @@ The proposals come in as auto (dashed badges) with a confidence. Review them in 
 ### Adjacency check
 
 ```
-python scripts/adjacency.py                       # rebuild data/adjacency_*.json after retagging classes
+python scripts/adjacency.py                       # rebuild data/adjacency_*.json after retagging classes (writes 4- and 8-neighbour tables)
 python scripts/validate_adjacency.py --game 94G --class player my_sprite.png --overlay out/
 python scripts/validate_adjacency.py --game 95PC --frames 352-400 --min 3
+python scripts/validate_adjacency.py --game 94G --class player --mode 8 my_sprite.png   # 8-neighbour; default --mode 4 is unchanged
 ```
 
 PNG input holds raw palette values (mode P or L). For 94G, both 32-47 and 0-15 (line 2) work. `--min N` flags

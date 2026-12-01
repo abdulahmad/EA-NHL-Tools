@@ -338,20 +338,123 @@ function modal(h){tip.style.display='none';$('#modalbox').innerHTML=h;$('#modal'
 $('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')$('#modal').hidden=true});
 
 /* ---------- adjacency view ---------- */
+const ZONE_SHORT={transparent:'T',blade:'BLD',black:'BLK',pants_dark:'PNTD',pants_med:'PNTM',pants_light:'PNTL',
+  skin_light:'SKNL',skin_dark:'SKND',ramp_b_dark:'RMBD',ramp_b_light:'RMBL',colour_c:'COLC',
+  jersey_med:'JMED',jersey_light:'JLGT',jersey_dark:'JDRK',stick:'STK',shadow:'SHDW'};
+function shortName(i){
+  if(i==='OTH')return 'OTH';
+  i=+i;
+  if(i===S.tr)return 'T';
+  const e=S.zname[i]||{};
+  if(ZONE_SHORT[e.id])return ZONE_SHORT[e.id];
+  if(e.id==='transparent')return 'T';
+  const m=String(e.id||'').match(/^line(\d+)_(\d+)$/);
+  if(m)return('L'+m[1]+m[2]).slice(0,5);
+  if(e.id){
+    const parts=String(e.id).split(/[_-]+/).filter(Boolean);
+    let s=parts.map((p,k)=>p.slice(0,k===parts.length-1?Math.min(3,p.length):1)).join('').toUpperCase().replace(/[^A-Z0-9]/g,'');
+    s=s.slice(0,5);if(s.length<3)s=(s+i).slice(0,5);
+    return s||('Z'+i);
+  }
+  return 'Z'+i;
+}
+function uniqShorts(idx){
+  const used={},map={};
+  for(const i of idx){
+    let s=shortName(i),base=s,n=2;
+    while(used[s]){s=(base.slice(0,4)+n).slice(0,5);n++}
+    used[s]=1;map[i]=s;
+  }
+  return map;
+}
+function adjPairs(A,mode){return (mode==='8'?A.pairs8:A.pairs)||A.pairs||{}}
+function pairN(P,a,b){const row=P[a]||P[String(a)]||{};return row[b]||row[String(b)]||0}
+function rowTotal(P,a){const row=P[a]||P[String(a)]||{};let t=0;for(const k in row)t+=row[k];return t}
+// Integer % shares of `total` that sum to 100 (largest-remainder). n>0 that would be 0% stays 0 here; the cell shows <1%.
+function pctRow(values,total){
+  if(!total)return values.map(()=>0);
+  const raw=values.map(n=>n*100/total);
+  const fl=raw.map(x=>Math.floor(x+1e-9));
+  let rem=100-fl.reduce((a,b)=>a+b,0);
+  const order=raw.map((r,i)=>({i,frac:r-Math.floor(r+1e-9)})).filter(x=>values[x.i]>0).sort((a,b)=>b.frac-a.frac||a.i-b.i);
+  const out=fl.slice();
+  for(let k=0;k<rem&&k<order.length;k++)out[order[k].i]++;
+  return out;
+}
+function fmtAdjCell(n,p){
+  if(!n)return '<span class="adjz">·</span>';
+  return '<span class="adjp">'+(n>0&&p===0?'<1%':p+'%')+'</span><span class="adjn">'+n+'</span>';
+}
+function zoneTitle(i){if(i==='OTH')return 'other zones not shown in this table';const e=S.zname[i]||{};return (e.name||e.id||i)+' (index '+i+')'}
+function renderAdj(k,mode){
+  const A=S.adj&&S.adj.classes[k];
+  if(!A)return '<p>No adjacency counts for '+k+'s in this file.</p>';
+  const P=adjPairs(A,mode);
+  let idx=A.zones.map(Number);const extra=[];
+  if(idx.length>20){const m=idx.filter(i=>i===S.tr||i>=32);if(m.length<=20){idx.filter(i=>!m.includes(i)).forEach(i=>extra.push(i));idx=m}}
+  const has8=!!(A.pairs8&&Object.keys(A.pairs8).length);
+  const shorts=uniqShorts(idx.concat(extra.length?['OTH']:[]));
+  const nm=i=>(S.zname[i]||{}).name||i;
+  let h='<div class="adjmode"><b>Neighbourhood:</b> ';
+  h+='<label><input type="radio" name="adjmode" value="4"'+(mode!=='8'?' checked':'')+'> 4-neighbour (up, down, left, right)</label>';
+  h+='<label><input type="radio" name="adjmode" value="8"'+(mode==='8'?' checked':'')+(has8?'':' disabled')+'> 8-neighbour (includes diagonals)</label></div>';
+  h+='<p id="adjnote"><b>%</b> is this cell\'s share of the <b>row</b> zone\'s total neighbour contacts (each row sums to 100%; largest-remainder rounding, with &lt;1% for a positive count that would be 0%). The number is the raw contact count. · = 0 contacts (never seen; <code>validate_adjacency.py --mode '+mode+'</code> flags those). T = transparent.</p>';
+  if(!has8&&mode==='8')h+='<p>This adjacency file has no 8-neighbour table. Re-run <code>python scripts/adjacency.py</code>.</p>';
+  if(idx.length<=20){
+    const cols=extra.length?idx.concat(['OTH']):idx;
+    h+='<div id="adjbody"><div id="adjwrap"><table class="z adj"><thead><tr><th></th>'+cols.map(i=>'<th data-tip="'+zoneTitle(i)+'">'+shorts[i]+'</th>').join('')+'</tr></thead><tbody>';
+    for(const a of idx){
+      const shown=idx.map(b=>pairN(P,a,b));
+      const tot=rowTotal(P,a);
+      const oth=extra.length?Math.max(0,tot-shown.reduce((x,y)=>x+y,0)):0;
+      const vals=extra.length?shown.concat([oth]):shown;
+      const pcts=pctRow(vals,tot);
+      h+='<tr><th class="r" data-tip="'+zoneTitle(a)+'"><span class="sw" style="background:rgb('+(S.pal[a]||[80,80,80])+')"></span> '+shorts[a]+'</th>';
+      vals.forEach((n,i)=>{h+='<td data-tip="'+shorts[a]+' \u2192 '+(cols[i]==='OTH'?'OTH':shorts[cols[i]])+': '+n+(tot?(' ('+(n>0&&pcts[i]===0?'<1':pcts[i])+'% of row)'):'')+'">'+fmtAdjCell(n,pcts[i])+'</td>'});
+      h+='</tr>';
+    }
+    h+='</tbody></table></div>';
+    h+='<div id="adjleg">';
+    for(const i of idx){
+      const e=S.zname[i]||{},id=(e.id||'').replace(/_/g,' ');
+      let lab=(e.name||id||String(i)).replace(/\s*\([^)]*\)\s*/g,' ').replace(/\s+/g,' ').trim();
+      if(lab.length>22&&id)lab=id;
+      h+='<span class="item" data-tip="'+zoneTitle(i)+'"><span class="sw" style="background:rgb('+(S.pal[i]||[80,80,80])+')"></span><span class="abbr">'+shorts[i]+'</span> = '+i+' '+lab+'</span>';
+    }
+    if(extra.length)h+='<span class="item" data-tip="Contacts with zones not shown: '+extra.join(', ')+'"><span class="abbr">OTH</span> = other zones not in this table</span>';
+    h+='</div></div>';
+  }else{
+    h+='<p><b>Zone</b> <select id="adjz">'+idx.map(i=>'<option value="'+i+'">'+shortName(i)+' — '+i+' '+nm(i)+'</option>').join('')+'</select></p><div id="adjlist"></div>';
+  }
+  return h;
+}
+function bindAdj(k,mode){
+  $$('input[name="adjmode"]').forEach(r=>r.onchange=()=>showAdj(k,r.value));
+  const A=S.adj.classes[k],P=adjPairs(A,mode),sel=$('#adjz');
+  if(!sel)return;
+  const upd=()=>{
+    const a=sel.value,row=P[a]||P[String(a)]||{},tot=rowTotal(P,a);
+    const items=Object.entries(row).map(([b,n])=>({b:+b,n})).sort((x,y)=>y.n-x.n);
+    const pcts=pctRow(items.map(x=>x.n),tot);
+    const shorts=uniqShorts(items.map(x=>x.b));
+    $('#adjlist').innerHTML='<table class="z"><tr><th></th><th>short</th><th>idx</th><th>neighbour zone</th><th>count</th><th>% of row</th></tr>'+
+      items.map((x,i)=>'<tr><td><span class="sw" style="background:rgb('+(S.pal[x.b]||[80,80,80])+')"></span></td><td><b>'+shorts[x.b]+'</b></td><td>'+x.b+'</td><td>'+((S.zname[x.b]||{}).name||x.b)+'</td><td style="text-align:right">'+x.n+'</td><td style="text-align:right">'+(x.n>0&&pcts[i]===0?'<1':pcts[i])+'%</td></tr>').join('')+'</table>';
+  };
+  sel.onchange=upd;sel.value=160;if(!sel.value)sel.selectedIndex=0;upd();
+}
+function showAdj(k,mode){
+  const A=S.adj.classes[k];
+  const body=renderAdj(k,mode);
+  $('#modalbox').innerHTML='<h2>Adjacency, '+S.game+' '+k+'s ('+A.frames+' frames)</h2>'+body;
+  bindAdj(k,mode);
+}
 $('#adjbtn').onclick=()=>{
   if(!S.adj)return modal('<h2>Adjacency</h2><p>No adjacency file for this game. Run <code>python scripts/adjacency.py</code>.</p>');
-  const cls=$$('.cls').find(c=>c.checked&&c.value!=='exclude');const k=cls?cls.value:'player';const A=S.adj.classes[k];
-  let idx=A.zones;const extra=[];if(idx.length>20){const m=idx.filter(i=>i===S.tr||i>=32);if(m.length<=20){idx.filter(i=>!m.includes(i)).forEach(i=>extra.push(i));idx=m}}const nm=i=>(S.zname[i]||{}).name||i;
-  let h='<h2>Adjacency, '+S.game+' '+k+'s ('+A.frames+' frames)</h2><p>How often a pixel of the row zone has a 4-neighbour of the column zone. <b>0</b> = never seen together; the validator (scripts/validate_adjacency.py) flags such pixels. T = transparent.</p>';
-  if(idx.length<=20){h+='<table class="z"><tr><th></th>'+idx.map(i=>'<th data-tip="'+nm(i)+'">'+(i===S.tr?'T':i)+'</th>').join('')+'</tr>';
-    for(const a of idx){h+='<tr><th data-tip="'+nm(a)+'" style="white-space:nowrap"><span class="sw" style="background:rgb('+S.pal[a]+')"></span> '+(a===S.tr?'T':a)+' '+(a===S.tr?'':((S.zname[a]||{}).id||''))+'</th>';
-      for(const b of idx){const n=(A.pairs[a]||{})[b]||0;h+='<td style="text-align:right;'+(n?'':'color:#777')+'">'+(n||'\u00B7')+'</td>'}h+='</tr>'}h+='</table>'+(extra.length?'<p>Also seen (other palette lines, a few frames): '+extra.join(', ')+'</p>':'')}
-  else{h+='<p><b>Zone</b> <select id="adjz">'+idx.map(i=>'<option value="'+i+'">'+i+' '+nm(i)+'</option>').join('')+'</select></p><div id="adjlist"></div>'}
-  modal(h);
-  if(idx.length>20){const upd=()=>{const a=$('#adjz').value;const P=Object.entries(A.pairs[a]||{}).sort((x,y)=>y[1]-x[1]);
-      $('#adjlist').innerHTML='<table class="z"><tr><th></th><th>idx</th><th>neighbour zone</th><th>count</th></tr>'+P.map(([b,n])=>'<tr><td><span class="sw" style="background:rgb('+S.pal[b]+')"></span></td><td>'+b+'</td><td>'+nm(+b)+'</td><td style="text-align:right">'+n+'</td></tr>').join('')+'</table>'};
-    $('#adjz').onchange=upd;$('#adjz').value=160;if(!$('#adjz').value)$('#adjz').selectedIndex=0;upd()}
+  const cls=$$('.cls').find(c=>c.checked&&c.value!=='exclude');const k=cls?cls.value:'player';
+  if(!S.adj.classes[k])return modal('<h2>Adjacency</h2><p>No counts for '+k+'s. Run <code>python scripts/adjacency.py</code>.</p>');
+  modal('');showAdj(k,'4');
 };
+
 $('#helpbtn').onclick=()=>modal('<h2>How to tag</h2><ul>'+
  '<li><b>Pick a layer</b> (direction, orientation, class, shoulder_patch...). Each frame shows its value under it. Dashed = auto guess, <span style="color:#3fa9ff">blue dashed</span> = ambiguous or low confidence, white \u2714 = reviewed.</li>'+
  '<li><b>Set class</b> on the selected frames with the Player / Goalie / Excluded buttons on the toolbar (or in the zoom view). Multi-select works. The change is marked reviewed (white badge) and saved in the tag file; <code>build_tags.py</code> / <code>build_exclusives.py</code> will not overwrite a reviewed class. <b>Show Excluded</b> is off by default for every set (your choice is remembered if you tick it). Setting a frame to Excluded does <i>not</i> turn that checkbox on; while Excluded is hidden the frame simply disappears from the grid.</li>'+
