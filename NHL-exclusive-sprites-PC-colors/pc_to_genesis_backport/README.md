@@ -147,6 +147,10 @@ Against option A: 279 frames (167 skater, 112 goalie), 953 px (780 were 44, 173 
   rounded to 3 bits a channel). Fixed parts use Genesis stock colours, not a PC derivation: blade 33, black 34, skin 38/39,
   stick 46, shadow 47 (the same colours on every 94G team line; taken from the cartridge palette). Drawn on PC 369's
   backport and 94G 194 / 186, beside the cartridge's Boston home palette.
+- `unique_pc_palette_on_genesis.png` + `unique_pc_to_genesis_palette.csv`: Abdul's unique 95 PC guide palette (ACT,
+  zones 144-191 all unique) backported the same way, on PC 369's backport and 94G 194 / 186. Fixed parts use Genesis
+  stock. B is the unique guide palette on the PC frame (PC 369); grey placeholders (crest etc.) in cyan. The swatch
+  table lists the PC zones that fed each Genesis index and what was lost. Red swatches are not placed beside green.
 
 ## All-frame contact sheets (1 Dec 2026, renders only, no sprite data changed)
 
