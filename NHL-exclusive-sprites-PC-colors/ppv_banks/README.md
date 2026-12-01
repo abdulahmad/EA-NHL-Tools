@@ -1,11 +1,13 @@
 # PC-zone exclusives as 95 PC picture banks
 
-Three banks in the retail 95 PC picture format (SHPI directory + SPIT RLE pictures, see `PPV95-FORMAT.md`), written with `tools/ppv95.py`. Pictures hold 95 PC indices (255 = clear). Tag = the source frame number as 4 digits.
+Five banks in the retail 95 PC picture format (SHPI directory + SPIT RLE pictures, see `PPV95-FORMAT.md`), written with `tools/ppv95.py`. Pictures hold 95 PC indices (255 = clear). Tag = the source frame number as 4 digits.
 
 | bank | pictures | tags |
 |---|---|---|
 | `X94G.PPV` | 129: the 94G exclusives | 94G frame numbers (1-based) |
 | `X93G.PPV` | 36: 93G fights (353-376) and bloody injuries (633-644), PC locations | 93G frame numbers (1-based) |
 | `XSNS.PPV` | 343: 94 SNES frames 94G and 95 PC do not have, converted via Genesis style | 94S frame numbers (1-based) |
+| `XGAP.PPV` | 53: 94G frames the C port's PC mode still lacked (goalie ready 539-562, goalie saves, box side view 381-383, board / bench falls); see `../pc_sprite_gaps/` | 94G frame numbers (1-based) |
+| `XBOX.PPV` | 6: penalty box men from Crowd.anim (one picture for each away / home pair); see `../pc_sprite_gaps/` | crowd frame number in decimal (0026-0028, 0057-0059) |
 
 `banks_index.csv`: per picture, width, height, `xoff,yoff` (origin inside the picture: this is what places the frame), xpos/ypos and the 95 PC frame whose header was copied. Header bytes 0-3 are `FB 00 00 00`; xpos/ypos are copied from the nearest 95 PC frame (the census best match, else frame 0). These are not decoded fields (`PPV95-FORMAT.md`) and nothing here has been loaded by the game yet. Every picture was parsed back and compared with its index PNG (pixels, size, offsets, tag) and re-encoded byte for byte: 129/129, 36/36, 343/343.
