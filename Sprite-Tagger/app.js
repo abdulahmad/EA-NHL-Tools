@@ -586,6 +586,17 @@ function defaultDir(f,animName){
   return belong[0]??0;
 }
 
+function frameUseNote(f){
+  const spa=frameSpa(f),groups=spfOf(f);
+  const slam=groups.find(g=>g.name==='SPFslambot');
+  if(slam&&f>=714&&f<=737&&!Object.keys(spa).length){
+    return 'Used by no routine we could find. Frames 714–737 sit in the <b>SPFslambot</b> label range only because that equate starts at 712 and there is no later SPF name (the exported range therefore runs to 837, which also holds board/bench/crosscheck frames that <i>are</i> in SPA tables). <code>SPAgslambot</code> uses only 712 and 713. In NHL94Genesis <code>src/engine/logic94.asm</code>, <code>assgoaliecpu</code> / <code>checkanim</code> compares <code>SPFslambot</code> and <code>SPFslambot+1</code> (712, 713) and starts <code>SPAgslambot</code> via <code>SetSPA</code>. No code was found that indexes 714–737 directly.';
+  }
+  if(slam&&f>=738&&f<=837&&Object.keys(spa).length){
+    return 'Listed under <b>SPFslambot</b> only because that is the last named SPF equate (712). This frame is used by the SPA table(s) above, not by the slambot routine.';
+  }
+  return '';
+}
 function updateSide(){
   const empty=$('#sideempty'),box=$('#sidecontent'),no=$('#sidenoanim');
   if(!empty)return;
@@ -610,15 +621,23 @@ function updateSide(){
   }else{
     $('#sidespf').innerHTML='<b>SPF groups:</b> '+groups.map(g=>g.name+' ('+g.start+'\u2013'+(g.end==null?'?':g.end)+')').join(', ');
   }
-  if(changed||!S.play||!S.play.anim){
+  const use=$('#sideuse'),note=frameUseNote(f);
+  if(use){use.hidden=!note;use.innerHTML=note}
+  if(changed||!S.play){
     const names=Object.keys(spa);
-    const keep=S.play&&names.includes(S.play.anim)?S.play.anim:names[0]||(((S.anims.anims)||[])[0]||{}).name;
-    const dir=defaultDir(f,keep);
-    S.play={anim:keep,dir:dir,i:0,playing:false,speed:S.play&&S.play.speed!=null?S.play.speed:1,acc:0,last:0};
-    const seq=curSeq();
-    if(seq&&seq.f){const ix=seq.f.indexOf(f);S.play.i=ix>=0?ix:0}
+    if(!names.length){
+      stopPlay();
+      S.play={anim:null,dir:0,i:0,playing:false,speed:S.play&&S.play.speed!=null?S.play.speed:1,acc:0,last:0,solo:f,fitKey:null};
+    }else{
+      const keep=S.play&&names.includes(S.play.anim)?S.play.anim:names[0];
+      const dir=defaultDir(f,keep);
+      S.play={anim:keep,dir:dir,i:0,playing:false,speed:S.play&&S.play.speed!=null?S.play.speed:1,acc:0,last:0};
+      const seq=curSeq();
+      if(seq&&seq.f){const ix=seq.f.indexOf(f);S.play.i=ix>=0?ix:0}
+    }
   }
-  startPlay();
+  if(S.play&&S.play.anim)startPlay();
+  else stopPlay();
   drawRose();
   buildDirBtns();
   fillAnimList();
@@ -746,32 +765,61 @@ function blitFrame(ctx,f,dx,dy){
   }
   ctx.putImageData(im,dx,dy);
 }
-function fitPlay(){
+function fitPlay(force){
   const cv=$('#playcv'),wrap=$('#playwrap'),body=$('#sidebody');
   if(!cv||!wrap||!cv.width||!cv.height)return;
-  const maxW=Math.max(1,wrap.clientWidth);
+  const boxW=cv.width,boxH=cv.height;
+  const sideW=($('#sidebar')&&$('#sidebar').offsetWidth)||S.sideW||0;
+  const key=[S.play&&S.play.anim,S.play&&S.play.dir,sideW,boxW,boxH,innerWidth,innerHeight].join('|');
+  if(!force&&S.play&&S.play.fitKey===key)return;
+  const cs=getComputedStyle(wrap);
+  const padX=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0);
+  const chromeY=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.borderTopWidth)||0)+(parseFloat(cs.borderBottomWidth)||0);
+  const maxW=Math.max(1,Math.floor(wrap.clientWidth-padX));
   let maxH=Math.max(80,Math.min(280,Math.floor(innerHeight*0.4)));
   if(body){
     const br=body.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
     const after=(($('#playctl')&&$('#playctl').offsetHeight)||0)+(($('#playinfo')&&$('#playinfo').offsetHeight)||0)+12;
-    maxH=Math.max(80,Math.min(maxH,Math.floor(br.bottom-wr.top-after)));
+    maxH=Math.max(80,Math.min(maxH,Math.floor(br.bottom-wr.top-after-chromeY)));
   }
-  const s=Math.min(maxW/cv.width,maxH/cv.height);
-  cv.style.width=Math.max(1,Math.round(cv.width*s))+'px';
-  cv.style.height=Math.max(1,Math.round(cv.height*s))+'px';
+  // Integer scale when 1x fits; otherwise integer pixel size that fits the panel.
+  let cssW,cssH,s=Math.floor(Math.min(maxW/boxW,maxH/boxH));
+  if(s>=1){cssW=s*boxW;cssH=s*boxH}
+  else{
+    const r=Math.min(maxW/boxW,maxH/boxH);
+    cssW=Math.max(1,Math.floor(boxW*r));cssH=Math.max(1,Math.floor(boxH*r));
+  }
+  cv.style.width=cssW+'px';cv.style.height=cssH+'px';
+  wrap.style.height=Math.round(cssH+chromeY)+'px';
+  if(S.play)S.play.fitKey=key;
 }
 function drawPlay(){
   const cv=$('#playcv'),info=$('#playinfo');if(!cv)return;
   const seq=curSeq();
   if(!seq||!seq.f||!seq.f.length){
-    if(cv.width!==80||cv.height!==40){cv.width=80;cv.height=40}
+    const solo=S.play&&S.play.solo,sfr=solo!=null&&S.frames[solo];
+    if(sfr){
+      const box={w:sfr.w,h:sfr.h,ox:0,oy:0};
+      if(S.play)S.play.box=box;
+      const sizeChanged=(cv.width!==box.w||cv.height!==box.h);
+      if(sizeChanged){cv.width=box.w;cv.height=box.h}
+      const ctx=cv.getContext('2d');ctx.fillStyle='#3a3a3a';ctx.fillRect(0,0,box.w,box.h);
+      blitFrame(ctx,solo,0,0);
+      if(info){info.textContent='Frame #'+solo+'  not in any SPA  (static preview)';info.title=info.textContent}
+      if(sizeChanged||!(S.play&&S.play.fitKey))fitPlay();
+      return;
+    }
+    const sizeChanged=(cv.width!==80||cv.height!==40);
+    if(sizeChanged){cv.width=80;cv.height=40}
     const ctx=cv.getContext('2d');ctx.fillStyle='#3a3a3a';ctx.fillRect(0,0,80,40);
-    if(info)info.textContent='This animation has no frames in the current direction.';
+    if(info){info.textContent='This animation has no frames in the current direction.';info.title=info.textContent}
+    if(sizeChanged||!(S.play&&S.play.fitKey))fitPlay();
     return;
   }
   const box=playBox(seq);
   if(S.play)S.play.box={w:box.w,h:box.h,ox:box.ox,oy:box.oy};
-  if(cv.width!==box.w||cv.height!==box.h){cv.width=box.w;cv.height=box.h}
+  const sizeChanged=(cv.width!==box.w||cv.height!==box.h);
+  if(sizeChanged){cv.width=box.w;cv.height=box.h}
   const ctx=cv.getContext('2d');
   ctx.fillStyle='#3a3a3a';ctx.fillRect(0,0,box.w,box.h);
   const i=Math.max(0,Math.min(seq.f.length-1,(S.play&&S.play.i)||0));
@@ -786,12 +834,13 @@ function drawPlay(){
   if(info){
     const names=S.anims.dirs||[];
     info.textContent=(S.play.anim||'')+'  '+(names[S.play.dir]||'')+'  step '+(i+1)+'/'+seq.f.length+'  frame #'+frn+(have?'':' (not in this set)')+'  '+(tks!=null?tks+' ticks':'no time');
+    info.title=info.textContent;
   }
-  fitPlay();
+  if(sizeChanged||!(S.play&&S.play.fitKey))fitPlay();
 }
 let playLoop=false;
 function startPlay(){
-  if(!S.play)return;
+  if(!S.play||!S.play.anim)return;
   S.play.playing=true;
   const b=$('#playbtn');if(b)b.textContent='Pause';
   if(playLoop)return;
@@ -829,7 +878,8 @@ function togglePlay(){
     const sb=$('#sidebar');if(!sb)return w;
     sb.style.flex='0 0 '+w+'px';sb.style.width=w+'px';
     if(save!==false){try{localStorage.setItem('sprite-tagger-side-w',String(w))}catch(e){}}
-    fitPlay();
+    if(S.play)S.play.fitKey=null;
+    fitPlay(true);
     return w;
   }
   let w0=SIDE_DEF;
