@@ -7,7 +7,9 @@
    Derivation: for each Genesis index, every pixel of the current backport (idx/, 520 frames) with that index, looked up in
    its source PC frame, gives a PC index and so a Boston PC colour; the colours are grouped into families (black / white /
    grey / a hue within 28 degrees), the family with most pixels wins, its pixel-weighted mean is rounded to the Genesis's
-   3 bits a channel (0, 36 ... 252). Families that lose with >= 15 % of the pixels are listed: that information is lost."""
+   3 bits a channel (0, 36 ... 252). Families that lose with >= 15 % of the pixels are listed: that information is lost.
+   Fixed parts (blade 33, black 34, skin 38/39, stick 46, shadow 47) are not derived from PC: they use the Genesis stock
+   colours, which are the same on every 94G team line (taken from the cartridge palette already loaded as BOS / CHI)."""
 import sys,os,json,pickle,colorsys,collections,csv
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
@@ -15,7 +17,10 @@ HERE=os.path.dirname(os.path.abspath(__file__)); BK=os.path.dirname(HERE)+'/'
 sys.path[:0]=[HERE,os.path.join(BK,'..','tools')]
 from direct_map import pc_pics,pcarr,G,ZONE_OF
 import ppv95, zones, paths
-from g94_sheets import BOS,BG
+from g94_sheets import BOS,CHI,BG
+# Fixed parts share one stock colour on every 94G team line (CHI and BOS agree).
+STOCK_FIXED=(33,34,38,39,46,47)
+assert all(CHI[k]==BOS[k] for k in STOCK_FIXED)
 FB=lambda s: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
 OUT=BK+'validation/palette_backport/'; os.makedirs(OUT,exist_ok=True)
 G94=pickle.load(open(os.environ.get('G94_FRAMES','/workspace/preview_v2/platform_unique/v2/all.pkl'),'rb'))[0]['G94']
@@ -115,27 +120,38 @@ for k in range(33,48):
   mean=np.average(np.array([c for c,_ in F['c']],float),axis=0,weights=[v for _,v in F['c']])
   BPC[k]=tuple(q(v) for v in mean); LOSS[k]=[(fname(L['k']),round(L['px']/tot,2)) for L in fams[1:] if L['px']/tot>=0.15]
   LOSS[k]=(fname(F['k']),round(F['px']/tot,2),LOSS[k])
+# Fixed parts must be Genesis stock, not a PC-derived colour (stick otherwise comes out pinkish).
+DERIVED=dict(BPC)
+for k in STOCK_FIXED:
+  BPC[k]=BOS[k]
+  print('STOCK',k,SHORT[k],'derived',DERIVED[k],'stock',BPC[k],'CHANGED' if DERIVED[k]!=BPC[k] else 'same')
 with open(OUT+'boston_pc_to_genesis_palette.csv','w',newline='') as f:
-  w=csv.writer(f); w.writerow(['genesis_index','name','boston_pc_backported_rgb','winning_family','share','lost_families','cartridge_boston_home_rgb'])
-  for k in range(33,48): w.writerow([k,SHORT[k],'%d,%d,%d'%BPC[k],LOSS[k][0],LOSS[k][1],' '.join(f'{a}:{b}' for a,b in LOSS[k][2]),'%d,%d,%d'%BOS[k]])
+  w=csv.writer(f); w.writerow(['genesis_index','name','boston_pc_backported_rgb','winning_family','share','lost_families','cartridge_boston_home_rgb','source'])
+  for k in range(33,48):
+    how='genesis_stock' if k in STOCK_FIXED else 'derived'
+    fam,share,lost=('genesis_stock',1.0,[]) if k in STOCK_FIXED else (LOSS[k][0],LOSS[k][1],LOSS[k][2])
+    w.writerow([k,SHORT[k],'%d,%d,%d'%BPC[k],fam,share,' '.join(f'{a}:{b}' for a,b in lost),'%d,%d,%d'%BOS[k],how])
 im=Image.new('RGB',(W,1400),'white'); d=ImageDraw.Draw(im)
 d.text((12,8),'Boston home: NHL 95 PC palette backported to Genesis',font=FB(26),fill=(0,0,0))
 for i,t in enumerate(['A = Boston PC palette backported (per Genesis index: the PC colours its backport pixels came from,',
-  '     the biggest colour family, averaged, rounded to Genesis 3-bit levels).  B = the cartridge\'s own Boston home palette.',
+  '     the biggest colour family, averaged, rounded to Genesis 3-bit levels).  Fixed parts (blade, black, skin, stick,',
+  '     shadow) use Genesis stock colours, not a PC derivation.  B = the cartridge\'s own Boston home palette.',
   'Blue-grey = transparent.  Genesis frames count from 1, PC frames from 0.  * = colours from other families are lost.']):
   d.text((12,44+19*i),t,font=FB(13),fill=(0,0,0))
 spr=[('PC 369 backport',g369()),('94G 194',np.array(G94[194]).astype(int)),('94G 186',np.array(G94[186]).astype(int))]
-z=4; colw=170; y=118
+z=4; colw=170; y=128
 for lab,pal,txt in (('A',BPC,'Boston PC palette, backported'),('B',BOS,'cartridge Boston home (reference)')):
   d.text((12,y),lab,font=FB(46),fill=(0,0,0)); d.text((66,y+14),txt,font=FB(18),fill=(0,0,0)); y+=58; h=0
   for j,(n,g) in enumerate(spr):
     t=big(g,pal,z); x=12+j*colw; d.text((x+(colw-len(n)*9)//2,y),n,font=FB(15),fill=(0,0,0)); im.paste(t,(x+(colw-t.width)//2,y+22)); h=max(h,t.height)
   y+=22+h+16
 # palette panel
-px=530; py=118
+px=530; py=128
 d.text((px,py),'Genesis index     A        B',font=FB(15),fill=(0,0,0)); py+=24
 for k in range(33,48):
   L=LOSS[k]; d.text((px,py+2),f'{k} {SHORT[k]}',font=FB(13),fill=(0,0,0)); sw(d,px+150,py,BPC[k],34,20); sw(d,px+200,py,BOS[k],34,20)
-  d.text((px+244,py+2),('* ' if L[2] else '')+L[0]+(' (lost: '+', '.join(f'{a} {int(b*100)}%' for a,b in L[2])+')' if L[2] else ''),font=FB(11),fill=(0,0,0)); py+=27
+  if k in STOCK_FIXED: note='stock'
+  else: note=('* ' if L[2] else '')+L[0]+(' (lost: '+', '.join(f'{a} {int(b*100)}%' for a,b in L[2])+')' if L[2] else '')
+  d.text((px+244,py+2),note,font=FB(11),fill=(0,0,0)); py+=27
 im.crop((0,0,W,max(y,py)+8)).save(OUT+'boston_pc_palette_on_genesis.png'); print(OUT+'boston_pc_palette_on_genesis.png')
 for k in range(33,48): print(k,SHORT[k],BPC[k],LOSS[k],BOS[k])
