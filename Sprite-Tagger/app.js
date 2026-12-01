@@ -1,0 +1,308 @@
+/* NHL Sprite Tagger v1. Plain JS, no build step. See README.md and docs/DESIGN.md. */
+'use strict';
+const GAMES={'94G':{tags:'data/94g.tags.json',frames:'frames/94g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_94g.json'},
+             '95PC':{tags:'data/95pc.tags.json',frames:'frames/95pc.frames.json',zones:'zones/pc95.json',adj:'data/adjacency_95pc.json'}};
+const ARROW={N:'\u2191',NE:'\u2197',E:'\u2192',SE:'\u2198',S:'\u2193',SW:'\u2199',W:'\u2190',NW:'\u2196'};
+const OLAB={upright:'UPRIGHT',face_down:'FACE DOWN',face_up:'FACE UP',in_between:'IN BETWEEN'};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let S={game:'94G',tags:null,frames:{},zones:null,pal:null,zname:{},adj:null,sel:new Set(),order:[],last:null,dirty:0,
+       layer:'direction',zv:null,sz:null,served:location.protocol.startsWith('http'),fileHandle:null};
+
+/* ---------- instant tooltips ---------- */
+const tip=$('#tip');
+document.addEventListener('mousemove',e=>{
+  const t=e.target.closest('[data-tip]');
+  if(t&&!t.closest('.cell')){showTip(t.dataset.tip,e)}else if(!e.target.closest('.cell')&&e.target.id!=='zvcanvas')tip.style.display='none';
+});
+function showTip(txt,e){tip.textContent=txt;tip.style.display='block';
+  const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+18;
+  if(x+w>innerWidth-4)x=e.clientX-w-12; if(y+h>innerHeight-4)y=e.clientY-h-12; tip.style.left=x+'px';tip.style.top=y+'px';}
+
+/* ---------- loading ---------- */
+async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
+async function load(game){
+  S.game=game;S.sel.clear();S.dirty=0;
+  try{
+    const g=GAMES[game];const [t,f,z]=await Promise.all([getJSON(g.tags),getJSON(g.frames),getJSON(g.zones)]);
+    S.adj=await getJSON(g.adj).catch(()=>null);
+    setData(t,f,z);
+  }catch(err){status('<b>Could not load the files ('+err.message+').</b> Start <b>serve.py</b> (or serve.cmd on Windows) and open http://127.0.0.1:8765/ , or use <b>Open files</b>.');}
+}
+function setData(t,f,z){
+  S.tags=t;S.zones=z;S.frames={};
+  for(const[k,v]of Object.entries(f.frames)){const b=atob(v.b64),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);S.frames[k]={w:v.w,h:v.h,px:a}}
+  S.zname={};for(const e of z.entries)S.zname[e.index]=e;
+  if(!S.palPicked)$('#palmode').value=z.game==='95PC'?'groups':'guide';setPal();
+  S.tr=z.transparent;S.tags.subzones=S.tags.subzones||{};
+  const L=$('#layer');L.innerHTML='';
+  for(const[k,v]of Object.entries(S.tags.layers)){if(v.status==='planned')continue;const o=document.createElement('option');o.value=k;o.textContent=k;L.appendChild(o)}
+  if(!S.tags.layers[S.layer])S.layer='direction';L.value=S.layer;
+  buildFilter();render();
+}
+
+const GROUPC={outline:[0,0,0],skin:[255,200,160],arm:[255,140,0],yoke:[255,235,0],jersey:[70,130,255],pants:[190,60,255],socks:[0,215,255],
+  helmet:[255,255,255],crest:[150,150,255],shadow:[120,120,120],equipment:[215,170,95],trim:[255,140,0],extra:[255,255,255],'rink/other':[160,160,160],transparent:[128,128,128]};
+function setPal(){S.pal=new Array(256).fill([90,90,90]);const mode=$('#palmode').value;
+  const byG={};for(const e of S.zones.entries)(byG[e.group]=byG[e.group]||[]).push(e.index);
+  for(const e of S.zones.entries){if(mode==='guide'){S.pal[e.index]=e.rgb;continue}
+    const g=byG[e.group],k=g.indexOf(e.index),n=g.length,c=GROUPC[e.group]||[160,160,160];const f=n>1?1-0.55*k/(n-1):1;
+    S.pal[e.index]=e.group==='outline'?c:c.map(x=>Math.round(x*f))}}
+/* ---------- tag helpers ---------- */
+function T(f){return S.tags.frames[f]}
+function layerVal(f,layer=S.layer){
+  const e=T(f);const L=S.tags.layers[layer];
+  if(L.kind==='region'){const r=e.regions||{};const subs=L.subzones||Object.keys(S.tags.subzones);
+    const have=subs.filter(s=>r[s]);if(!have.length)return {value:null,src:'none'};
+    const rev=have.every(s=>r[s].reviewed||r[s].src==='human');const conf=Math.min(...have.map(s=>r[s].conf??1));
+    return {value:have.map(s=>s.replace(/^.*_/,'')).join('+'),src:rev?'human':'auto',reviewed:rev,conf}}
+  return e[layer]||{value:null,src:'none'};
+}
+function isRev(t){return t&&(t.src==='human'||t.reviewed)}
+function label(layer,v){if(v==null)return '?';if(layer==='direction')return (ARROW[v]||'')+' '+v;if(layer==='orientation')return OLAB[v]||v;return String(v).toUpperCase()}
+function buildFilter(){
+  const F=$('#vfilter');const L=S.tags.layers[S.layer];F.innerHTML='';
+  const opts=[['all','All'],['untagged','Untagged (no value)'],['auto','Not reviewed yet'],['amb','Ambiguous / guessed'],['low','Low confidence (< 0.5)'],['rev','Reviewed']];
+  if(L.values)for(const v of L.values)opts.push(['v:'+v,'= '+label(S.layer,v)]);
+  for(const[v,t]of opts){const o=document.createElement('option');o.value=v;o.textContent=t;F.appendChild(o)}
+  // tag buttons
+  const B=$('#tagbar');B.innerHTML='';const sp=document.createElement('span');sp.className='lbl';sp.textContent='Set '+S.layer+' on selected:';B.appendChild(sp);
+  const vals=L.kind==='region'?[]:L.values;
+  vals.forEach((v,i)=>{const b=document.createElement('button');b.className='val';b.textContent=label(S.layer,v);b.dataset.tip='Set '+S.layer+' = '+v+' on the selected frames (key '+(i+1)+')';b.onclick=()=>setVal(v);B.appendChild(b)});
+  if(L.kind==='region'){
+    const sw=document.createElement('button');sw.textContent='Swap L \u21C4 R';sw.dataset.tip='Swap the _L and _R sub-zones on the selected frames';sw.onclick=swapLR;B.appendChild(sw);
+  }
+  const acc=document.createElement('button');acc.textContent='\u2714 Accept as correct';acc.dataset.tip='Mark the selected frames reviewed and keep their value (Enter)';acc.onclick=accept;B.appendChild(acc);
+  const cl=document.createElement('button');cl.textContent='Clear value';cl.dataset.tip='Remove the value on the selected frames (shows as untagged)';cl.onclick=()=>setVal(null);B.appendChild(cl);
+  const all=document.createElement('button');all.textContent='Select all shown';all.dataset.tip='Select every frame in the current view (Ctrl+A)';all.onclick=()=>{S.order.forEach(f=>S.sel.add(f));paintSel()};B.appendChild(all);
+  const zm=document.createElement('button');zm.textContent='Zoom frame \uD83D\uDD0D';zm.dataset.tip='Open the selected (or first) frame big, for pixel work (Z or double-click)';zm.onclick=()=>openZoom([...S.sel][0]||S.order[0]);B.appendChild(zm);
+}
+function shown(f){
+  const e=T(f);if(!$$('.cls').some(c=>c.checked&&c.value===e.class.value))return false;
+  if(S.layer!=='class'&&e.class.value==='exclude'&&S.tags.layers[S.layer].kind!=='region')return false;
+  if(S.tags.layers[S.layer].kind!=='region'&&S.layer!=='class'&&!e[S.layer]&&e.class.value==='exclude')return false;
+  const t=layerVal(f),fv=$('#vfilter').value;
+  if(fv==='all')return true;if(fv==='untagged')return t.value==null;if(fv==='auto')return !isRev(t);
+  if(fv==='amb')return !isRev(t)&&['ambiguous','model','shape'].includes(t.src)&&(t.candidates||t.src!=='shape'||t.value==null);
+  if(fv==='low')return !isRev(t)&&(t.conf??0)<0.5;if(fv==='rev')return isRev(t);
+  if(fv.startsWith('v:'))return t.value===fv.slice(2);return true;
+}
+
+/* ---------- drawing ---------- */
+function drawFrame(cv,f,scale,opt={}){
+  const fr=S.frames[f];cv.width=fr.w;cv.height=fr.h;cv.style.width=fr.w*scale+'px';cv.style.height=fr.h*scale+'px';
+  const ctx=cv.getContext('2d');const im=ctx.createImageData(fr.w,fr.h);const d=im.data;
+  const reg=opt.regions||{};const subs=Object.keys(reg);
+  const masks=subs.map(s=>decodeRuns(reg[s].runs,fr.w*fr.h));
+  for(let i=0;i<fr.px.length;i++){const v=fr.px[i];let c;
+    if(v===S.tr){d[i*4+3]=0;continue}
+    c=S.pal[v];let a=255;
+    if(opt.dim&&!opt.dim.has(v)){c=[c[0]*.25+20,c[1]*.25+20,c[2]*.25+20]}
+    for(let k=0;k<subs.length;k++)if(masks[k][i]){const sc=(S.tags.subzones[subs[k]]||{}).rgb||[255,255,255];
+      c=sc}
+    d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=a}
+  ctx.putImageData(im,0,0);
+}
+function decodeRuns(runs,n){const m=new Uint8Array(n);for(const[a,l]of runs||[])m.fill(1,a,a+l);return m}
+function encodeRuns(m){const r=[];let i=0;while(i<m.length){if(m[i]){let j=i;while(j<m.length&&m[j])j++;r.push([i,j-i]);i=j}else i++}return r}
+function render(){
+  const sheet=$('#sheet');sheet.innerHTML='';const sc=+$('#zoom').value;$('#zoomv').textContent=sc+'x';
+  let fs=Object.keys(S.tags.frames).map(Number).sort((a,b)=>a-b).filter(shown);
+  const L=S.tags.layers[S.layer];const grp=$('#groupby').checked;
+  if(grp){const key=f=>{const v=layerVal(f).value;return v==null?'~':(L.values?String(L.values.indexOf(v)).padStart(3,'0'):v)};fs.sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:a-b)}
+  S.order=fs;let prev=undefined;const showReg=L.kind==='region';
+  const counts={};fs.forEach(f=>{const v=layerVal(f).value;counts[v]=(counts[v]||0)+1});
+  for(const f of fs){
+    const t=layerVal(f);
+    if(grp&&t.value!==prev){const h=document.createElement('div');h.className='ghead';h.textContent=(t.value==null?'Untagged':label(S.layer,t.value))+'  ('+counts[t.value]+')';sheet.appendChild(h);prev=t.value}
+    const c=document.createElement('div');c.className='cell'+(S.sel.has(f)?' sel':'');c.dataset.f=f;
+    const cv=document.createElement('canvas');drawFrame(cv,f,sc,showReg?{regions:T(f).regions}:{});c.appendChild(cv);
+    const n=document.createElement('div');n.className='fn';n.textContent='#'+f;c.appendChild(n);
+    const b=document.createElement('div');b.className='badge '+(isRev(t)?'rev':t.value==null?'none':(['ambiguous','model'].includes(t.src)||t.conf<0.5)?'amb':'auto');
+    b.textContent=label(S.layer,t.value)+(isRev(t)?' \u2714':(t.value!=null&&t.conf<0.5)?' ?':'');c.appendChild(b);
+    sheet.appendChild(c);
+  }
+  status();
+}
+function status(msg){
+  if(msg){$('#status').innerHTML=msg;return}
+  const all=Object.keys(S.tags.frames).length;const rv=Object.keys(S.tags.frames).filter(f=>isRev(layerVal(f))).length;
+  $('#status').innerHTML='<b>'+S.game+'</b> \u2022 showing <b>'+S.order.length+'</b> of '+all+' frames \u2022 selected <b>'+S.sel.size+'</b> \u2022 '+S.layer+' reviewed '+rv+'/'+all+
+   ' \u2022 badge: dashed = auto, <span style="color:#3fa9ff">blue dashed = ambiguous / low confidence</span>, white = reviewed \u2714 \u2022 '+(S.dirty?'<b style="color:#ffd400">'+S.dirty+' unsaved change(s)</b>':'saved');
+}
+function paintSel(){$$('.cell').forEach(c=>c.classList.toggle('sel',S.sel.has(+c.dataset.f)));status()}
+
+/* ---------- editing ---------- */
+function setVal(v){
+  if(!S.sel.size)return status('<b>Select frames first</b> (click, Shift+click, Ctrl+click or drag a box).');
+  for(const f of S.sel){const e=T(f);const old=e[S.layer];
+    e[S.layer]={value:v,src:'human',conf:1,reviewed:true};if(old&&old.src!=='human')e[S.layer].auto={value:old.value,src:old.src,conf:old.conf};}
+  S.dirty+=S.sel.size;render();
+}
+function accept(){
+  for(const f of S.sel){const e=T(f);const L=S.tags.layers[S.layer];
+    if(L.kind==='region'){for(const s of L.subzones||[])if(e.regions&&e.regions[s])e.regions[s].reviewed=true}
+    else if(e[S.layer])e[S.layer].reviewed=true}
+  S.dirty+=S.sel.size;render();
+}
+function swapLR(){
+  for(const f of S.sel){const r=T(f).regions;if(!r)continue;const ks=Object.keys(r);
+    const n={};for(const k of ks){const k2=k.endsWith('_L')?k.slice(0,-2)+'_R':k.endsWith('_R')?k.slice(0,-2)+'_L':k;n[k2]={...r[k],src:'human',reviewed:true,conf:1}}
+    T(f).regions=n}
+  S.dirty+=S.sel.size;render();
+}
+async function save(){
+  const txt=JSON.stringify(S.tags,null,1)+'\n';const name=GAMES[S.game].tags.split('/').pop();
+  if(S.served){try{const r=await fetch('save/data/'+name,{method:'PUT',body:txt});if(!r.ok)throw new Error(r.status);S.dirty=0;status();status('<b>Saved data/'+name+'.</b> Commit it with git when you are happy.');return}catch(e){}}
+  if(window.showSaveFilePicker){try{const h=S.fileHandle||await showSaveFilePicker({suggestedName:name,types:[{description:'JSON',accept:{'application/json':['.json']}}]});
+    const w=await h.createWritable();await w.write(txt);await w.close();S.fileHandle=h;S.dirty=0;status('<b>Saved '+h.name+'.</b>');return}catch(e){if(e.name==='AbortError')return}}
+  download();
+}
+function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S.tags,null,1)+'\n'],{type:'application/json'}));a.download=GAMES[S.game].tags.split('/').pop();a.click()}
+
+/* ---------- selection: click / shift / ctrl / drag box ---------- */
+const wrap=$('#sheetwrap'),band=$('#band');let drag=null;
+wrap.addEventListener('mousedown',e=>{
+  if(e.button!==0)return;const c=e.target.closest('.cell');
+  if(c){const f=+c.dataset.f;
+    if(e.shiftKey&&S.last!=null){const i=S.order.indexOf(S.last),j=S.order.indexOf(f);for(let k=Math.min(i,j);k<=Math.max(i,j);k++)S.sel.add(S.order[k])}
+    else if(e.ctrlKey||e.metaKey){S.sel.has(f)?S.sel.delete(f):S.sel.add(f)}
+    else{S.sel.clear();S.sel.add(f)}
+    S.last=f;paintSel();return}
+  const r=wrap.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top+wrap.scrollTop,add:e.ctrlKey||e.shiftKey};
+  if(!drag.add)S.sel.clear();
+});
+addEventListener('mousemove',e=>{
+  if(drag){const r=wrap.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
+    const x0=Math.min(x,drag.x),y0=Math.min(y,drag.y),x1=Math.max(x,drag.x),y1=Math.max(y,drag.y);
+    Object.assign(band.style,{display:'block',left:x0+'px',top:y0+'px',width:(x1-x0)+'px',height:(y1-y0)+'px'});
+    drag.box=[x0+r.left,y0+r.top,x1+r.left,y1+r.top];return}
+  const c=e.target.closest&&e.target.closest('.cell');
+  if(c){const f=c.dataset.f,e2=T(f);const d=e2.direction,o=e2.orientation;
+    let s='Frame '+f+'  ('+e2.class.value+', '+(e2.class.why||e2.class.src)+')';
+    if(d)s+='\nDirection: '+label('direction',d.value)+'  ['+d.src+(d.conf!=null?', conf '+d.conf:'')+(isRev(d)?', reviewed':'')+']'+(d.candidates?'\n  candidates: '+d.candidates.join(' '):'')+(d.why?'\n  '+d.why:'')+(d.model?'\n  shape model: '+Object.entries(d.model).filter(x=>x[1]>=0.1).map(x=>x[0]+' '+x[1]).join(', '):'');
+    if(o)s+='\nOrientation: '+label('orientation',o.value)+'  ['+o.src+(o.conf!=null?', conf '+o.conf:'')+']'+(o.why?'  '+o.why:'');
+    if(e2.regions)s+='\nRegions: '+Object.entries(e2.regions).map(([k,v])=>k+' ('+v.src+(v.conf!=null?' '+v.conf:'')+')').join(', ');
+    showTip(s,e)}
+});
+addEventListener('mouseup',()=>{
+  if(drag&&drag.box){const[x0,y0,x1,y1]=drag.box;$$('.cell').forEach(c=>{const b=c.getBoundingClientRect();if(b.right>x0&&b.left<x1&&b.bottom>y0&&b.top<y1)S.sel.add(+c.dataset.f)})}
+  if(drag){band.style.display='none';drag=null;paintSel()}
+});
+wrap.addEventListener('dblclick',e=>{const c=e.target.closest('.cell');if(c)openZoom(+c.dataset.f)});
+wrap.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const z=$('#zoom');z.value=Math.max(1,Math.min(8,+z.value+(e.deltaY<0?1:-1)));render()},{passive:false});
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'&&e.target.type==='text')return;
+  if(!$('#zoomview').hidden){if(e.key==='Escape')closeZoom();if(e.key==='ArrowLeft')stepZoom(-1);if(e.key==='ArrowRight')stepZoom(1);return}
+  if(!$('#modal').hidden){if(e.key==='Escape')$('#modal').hidden=true;return}
+  const L=S.tags&&S.tags.layers[S.layer];if(!L)return;
+  if(/^[1-9]$/.test(e.key)&&L.values&&L.values[+e.key-1]!==undefined)setVal(L.values[+e.key-1]);
+  if(e.key==='Enter')accept();if(e.key==='Escape'){S.sel.clear();paintSel()}
+  if(e.key==='z'||e.key==='Z')openZoom([...S.sel][0]||S.order[0]);
+  if(e.key==='a'&&(e.ctrlKey||e.metaKey)){e.preventDefault();S.order.forEach(f=>S.sel.add(f));paintSel()}
+  if(e.key==='s'&&(e.ctrlKey||e.metaKey)){e.preventDefault();save()}
+});
+
+/* ---------- single-frame zoom: pixel info + sub-zone painting ---------- */
+function openZoom(f){if(f==null)return;S.zv=f;$('#zoomview').hidden=false;drawZoom()}
+function closeZoom(){$('#zoomview').hidden=true;render()}
+function stepZoom(d){const i=S.order.indexOf(S.zv);const j=Math.max(0,Math.min(S.order.length-1,(i<0?0:i)+d));S.zv=S.order[j];drawZoom()}
+function drawZoom(){
+  const f=S.zv,e=T(f),fr=S.frames[f];const sc=+$('#zvscale').value;
+  $('#zvtitle').textContent=S.game+' frame #'+f+' \u2022 '+e.class.value+(e.direction?' \u2022 '+label('direction',e.direction.value):'')+(e.orientation?' \u2022 '+label('orientation',e.orientation.value):'');
+  const sz=S.sz&&S.tags.subzones[S.sz];const dim=($('#dimother').checked&&sz&&sz.parent&&sz.parent.length)?new Set(sz.parent):null;
+  drawFrame($('#zvcanvas'),f,sc,{regions:e.regions,dim});
+  // tags summary
+  let h='<table class="z">';for(const k of Object.keys(S.tags.layers)){if(S.tags.layers[k].kind==='region'||!e[k])continue;const t=e[k];
+    h+='<tr><th>'+k+'</th><td><b>'+label(k,t.value)+'</b> '+(isRev(t)?'\u2714 reviewed':'('+t.src+(t.conf!=null?' '+t.conf:'')+')')+'</td></tr>'}
+  $('#zvtags').innerHTML=h+'</table>';
+  // sub-zone list
+  const L=$('#szlist');L.innerHTML='';
+  for(const[k,v]of Object.entries(S.tags.subzones)){const r=(e.regions||{})[k];const n=r?r.runs.reduce((a,b)=>a+b[1],0):0;
+    const d=document.createElement('div');d.className='szrow'+(S.sz===k?' on':'');
+    d.innerHTML='<span class="sw" style="background:rgb('+v.rgb+')"></span><b>'+k+'</b> <span>'+n+' px'+(r?' \u2022 '+(isRev(r)?'\u2714':r.src+(r.conf!=null?' '+r.conf:'')):'')+'</span>';
+    d.dataset.tip=(v.label||k)+'\nparent zone(s): '+(v.parent||[]).map(i=>i+' '+((S.zname[i]||{}).name||'')).join(', ');
+    d.onclick=()=>{S.sz=k;drawZoom()};L.appendChild(d)}
+  if(!Object.keys(S.tags.subzones).length)L.innerHTML='<i>No sub-zones yet. Press + New.</i>';
+    const acc=document.createElement('button');acc.textContent='\u2714 Accept regions on this frame';acc.onclick=()=>{for(const r of Object.values(e.regions||{}))r.reviewed=true;S.dirty++;drawZoom()};L.appendChild(acc);
+  // zones present
+  const cnt={};for(const v of fr.px)if(v!==S.tr)cnt[v]=(cnt[v]||0)+1;
+  $('#zvzones').innerHTML='<table class="z"><tr><th></th><th>idx</th><th>zone</th><th>px</th></tr>'+Object.keys(cnt).map(Number).sort((a,b)=>a-b).map(i=>'<tr><td><span class="sw" style="background:rgb('+S.pal[i]+')"></span></td><td>'+i+'</td><td>'+((S.zname[i]||{}).name||'?')+'</td><td>'+cnt[i]+'</td></tr>').join('')+'</table>';
+}
+function zvPix(e){const cv=$('#zvcanvas'),b=cv.getBoundingClientRect(),fr=S.frames[S.zv];
+  const x=Math.floor((e.clientX-b.left)/b.width*fr.w),y=Math.floor((e.clientY-b.top)/b.height*fr.h);
+  if(x<0||y<0||x>=fr.w||y>=fr.h)return null;return{x,y,i:y*fr.w+x,v:fr.px[y*fr.w+x]}}
+let painting=false;
+$('#zvcanvas').addEventListener('mousemove',e=>{const p=zvPix(e);if(!p)return;
+  const z=S.zname[p.v]||{};const regs=Object.entries(T(S.zv).regions||{}).filter(([k,r])=>decodeRuns(r.runs,S.frames[S.zv].px.length)[p.i]).map(x=>x[0]);
+  const txt='x '+p.x+', y '+p.y+'\nvalue '+p.v+': '+(z.name||'?')+(z.group?' ('+z.group+')':'')+(regs.length?'\nsub-zone: '+regs.join(', '):'');
+  $('#zvpixel').textContent=txt;showTip(txt,e);if(painting)paint(p)});
+$('#zvcanvas').addEventListener('mousedown',e=>{const p=zvPix(e);if(!p)return;painting=true;paint(p,true)});
+addEventListener('mouseup',()=>{if(painting){painting=false;drawZoom()}});
+$('#zvcanvas').addEventListener('mouseleave',()=>tip.style.display='none');
+function paint(p,first){
+  if(!S.sz){status('Pick a sub-zone first');$('#zvpixel').textContent='Pick or create a sub-zone first (right panel).';return}
+  const e=T(S.zv),fr=S.frames[S.zv],sz=S.tags.subzones[S.sz];const tool=document.querySelector('input[name=tool]:checked').value;
+  e.regions=e.regions||{};const r=e.regions[S.sz]||{runs:[]};const m=decodeRuns(r.runs,fr.px.length);
+  const ok=v=>v!==S.tr&&(!sz.parent||!sz.parent.length||sz.parent.includes(v));
+  const set=(i,val)=>{if(val&&!ok(fr.px[i]))return;m[i]=val?1:0;if(val)for(const[k,o]of Object.entries(e.regions))if(k!==S.sz){const om=decodeRuns(o.runs,fr.px.length);if(om[i]){om[i]=0;o.runs=encodeRuns(om);o.src='human';o.reviewed=true}}};
+  if(tool==='fill'){if(!first)return;const v=fr.px[p.i];const st=[p.i],seen=new Uint8Array(fr.px.length);
+    while(st.length){const i=st.pop();if(seen[i]||fr.px[i]!==v)continue;seen[i]=1;set(i,1);const x=i%fr.w,y=(i/fr.w)|0;
+      if(x>0)st.push(i-1);if(x<fr.w-1)st.push(i+1);if(y>0)st.push(i-fr.w);if(y<fr.h-1)st.push(i+fr.w)}}
+  else{const n=+$('#bsize').value;for(let dy=0;dy<n;dy++)for(let dx=0;dx<n;dx++){const x=p.x+dx,y=p.y+dy;if(x<fr.w&&y<fr.h)set(y*fr.w+x,tool!=='erase')}}
+  r.runs=encodeRuns(m);r.src='human';r.reviewed=true;r.conf=1;e.regions[S.sz]=r;if(!r.runs.length)delete e.regions[S.sz];
+  S.dirty++;drawFrame($('#zvcanvas'),S.zv,+$('#zvscale').value,{regions:e.regions,dim:($('#dimother').checked&&sz.parent&&sz.parent.length)?new Set(sz.parent):null});
+}
+$('#newsz').onclick=()=>{
+  const zs=S.zones.entries.filter(z=>z.index!==S.tr&&z.name!=='unused');
+  modal('<h2>New sub-zone</h2><p>A sub-zone refines one or more palette zones (for example <b>shoulder_patch_L</b> from zone 160, or <b>goalie_mask</b> from the jersey zones). Painting only changes pixels of the parent zone(s).</p>'+
+   '<p><b>Name</b> <input type="text" id="szname" placeholder="goalie_mask" style="font-size:18px"></p><p><b>Parent zone(s)</b> (Ctrl+click for several; none = any pixel)<br><select id="szpar" multiple size="12" style="min-width:420px">'+
+   zs.map(z=>'<option value="'+z.index+'">'+z.index+'  '+z.name+'</option>').join('')+'</select></p><p><b>Overlay colour</b> <select id="szcol"><option value="255,255,0">yellow</option><option value="0,200,255">cyan</option><option value="255,255,255">white</option><option value="255,140,0">orange</option><option value="180,120,255">violet</option></select></p>'+
+   '<button id="szok" class="on">Create</button> <button onclick="$(\'#modal\').hidden=true">Cancel</button>');
+  $('#szok').onclick=()=>{const n=$('#szname').value.trim().replace(/\s+/g,'_');if(!n)return;
+    S.tags.subzones[n]={parent:[...$('#szpar').selectedOptions].map(o=>+o.value),label:n,rgb:$('#szcol').value.split(',').map(Number),src:'human'};
+    const R=S.tags.layers.regions||(S.tags.layers.regions={kind:'region',subzones:[],help:'user-defined sub-zones'});
+    if(!Object.values(S.tags.layers).some(l=>l.kind==='region'&&(l.subzones||[]).includes(n)))R.subzones.push(n);
+    S.sz=n;S.dirty++;$('#modal').hidden=true;drawZoom()};
+};
+function modal(h){tip.style.display='none';$('#modalbox').innerHTML=h;$('#modal').hidden=false}
+$('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')$('#modal').hidden=true});
+
+/* ---------- adjacency view ---------- */
+$('#adjbtn').onclick=()=>{
+  if(!S.adj)return modal('<h2>Adjacency</h2><p>No adjacency file for this game. Run <code>python scripts/adjacency.py</code>.</p>');
+  const cls=$$('.cls').find(c=>c.checked&&c.value!=='exclude');const k=cls?cls.value:'player';const A=S.adj.classes[k];
+  let idx=A.zones;const extra=[];if(idx.length>20){const m=idx.filter(i=>i===S.tr||i>=32);if(m.length<=20){idx.filter(i=>!m.includes(i)).forEach(i=>extra.push(i));idx=m}}const nm=i=>(S.zname[i]||{}).name||i;
+  let h='<h2>Adjacency, '+S.game+' '+k+'s ('+A.frames+' frames)</h2><p>How often a pixel of the row zone has a 4-neighbour of the column zone. <b>0</b> = never seen together; the validator (scripts/validate_adjacency.py) flags such pixels. T = transparent.</p>';
+  if(idx.length<=20){h+='<table class="z"><tr><th></th>'+idx.map(i=>'<th data-tip="'+nm(i)+'">'+(i===S.tr?'T':i)+'</th>').join('')+'</tr>';
+    for(const a of idx){h+='<tr><th data-tip="'+nm(a)+'" style="white-space:nowrap"><span class="sw" style="background:rgb('+S.pal[a]+')"></span> '+(a===S.tr?'T':a)+' '+(a===S.tr?'':((S.zname[a]||{}).id||''))+'</th>';
+      for(const b of idx){const n=(A.pairs[a]||{})[b]||0;h+='<td style="text-align:right;'+(n?'':'color:#777')+'">'+(n||'\u00B7')+'</td>'}h+='</tr>'}h+='</table>'+(extra.length?'<p>Also seen (other palette lines, a few frames): '+extra.join(', ')+'</p>':'')}
+  else{h+='<p><b>Zone</b> <select id="adjz">'+idx.map(i=>'<option value="'+i+'">'+i+' '+nm(i)+'</option>').join('')+'</select></p><div id="adjlist"></div>'}
+  modal(h);
+  if(idx.length>20){const upd=()=>{const a=$('#adjz').value;const P=Object.entries(A.pairs[a]||{}).sort((x,y)=>y[1]-x[1]);
+      $('#adjlist').innerHTML='<table class="z"><tr><th></th><th>idx</th><th>neighbour zone</th><th>count</th></tr>'+P.map(([b,n])=>'<tr><td><span class="sw" style="background:rgb('+S.pal[b]+')"></span></td><td>'+b+'</td><td>'+nm(+b)+'</td><td style="text-align:right">'+n+'</td></tr>').join('')+'</table>'};
+    $('#adjz').onchange=upd;$('#adjz').value=160;if(!$('#adjz').value)$('#adjz').selectedIndex=0;upd()}
+};
+$('#helpbtn').onclick=()=>modal('<h2>How to tag</h2><ul>'+
+ '<li><b>Pick a layer</b> (direction, orientation, class, shoulder_patch...). Each frame shows its value under it. Dashed = auto guess, <span style="color:#3fa9ff">blue dashed</span> = ambiguous or low confidence, white \u2714 = reviewed.</li>'+
+ '<li><b>Filter</b> to one value (e.g. \u2191 N) to check all frames facing up at a glance, or to <i>Ambiguous</i> to work through the guesses.</li>'+
+ '<li><b>Select</b>: click, <kbd>Shift</kbd>+click for a range, <kbd>Ctrl</kbd>+click to add/remove, or drag a box on empty space. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all shown, <kbd>Esc</kbd> clears.</li>'+
+ '<li><b>Retag</b>: the value buttons or keys <kbd>1</kbd>-<kbd>8</kbd>. <kbd>Enter</kbd> accepts the current values as correct.</li>'+
+ '<li><b>Zoom a frame</b>: double-click or <kbd>Z</kbd>. Hover pixels to see their palette zone. Make sub-zones with <b>+ New</b>; paint with Brush/Fill/Erase. <kbd>\u2190</kbd>/<kbd>\u2192</kbd> step frames.</li>'+
+ '<li><b>Size</b>: slider or <kbd>Ctrl</kbd>+wheel. Scroll to pan.</li>'+
+ '<li><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) writes data/*.tags.json through serve.py. Then commit with git.</li></ul>');
+
+/* ---------- wiring ---------- */
+$('#game').onchange=e=>{if(S.dirty&&!confirm('Unsaved changes. Switch game anyway?')){e.target.value=S.game;return}load(e.target.value)};
+$('#layer').onchange=e=>{S.layer=e.target.value;buildFilter();render()};
+$('#palmode').onchange=()=>{S.palPicked=1;setPal();render();if(!$('#zoomview').hidden)drawZoom()};$('#vfilter').onchange=render;$('#groupby').onchange=render;$('#zoom').oninput=render;$$('.cls').forEach(c=>c.onchange=render);
+$('#save').onclick=save;$('#download').onclick=download;
+$('#openfiles').onclick=()=>$('#filepick').click();
+$('#filepick').onchange=async e=>{let t,f,z,a;for(const file of e.target.files){const j=JSON.parse(await file.text());
+  if(j.format==='nhl-sprite-tags')t=j;else if(j.frames&&j.frame_base!==undefined)f=j;else if(j.entries)z=j;else if(j.classes)a=j}
+  if(!(t&&f&&z))return status('<b>Pick three files:</b> data/xx.tags.json, frames/xx.frames.json and zones/xx.json (adjacency optional).');
+  S.adj=a||null;S.game=t.game;$('#game').value=t.game;setData(t,f,z)};
+$('#zvclose').onclick=closeZoom;$('#zvprev').onclick=()=>stepZoom(-1);$('#zvnext').onclick=()=>stepZoom(1);$('#zvscale').oninput=drawZoom;$('#dimother').onchange=drawZoom;
+addEventListener('beforeunload',e=>{if(S.dirty){e.preventDefault();e.returnValue=''}});
+const qp=new URLSearchParams(location.search);if(qp.get('game'))$('#game').value=qp.get('game');
+if(qp.get('layer'))S.layer=qp.get('layer');
+load($('#game').value).then(()=>{if(qp.get('filter')){$('#vfilter').value=qp.get('filter');render()}if(qp.get('goalies')){$$('.cls').forEach(c=>c.checked=c.value==='goalie');render()}if(qp.get('zoomframe'))openZoom(+qp.get('zoomframe'))});

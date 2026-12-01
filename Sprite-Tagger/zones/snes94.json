@@ -1,0 +1,7 @@
+{
+ "game": "94S",
+ "status": "stub",
+ "transparent": 0,
+ "note": "SNES 94 zone definitions are not written yet. Fill entries the same way as genesis94.json once the SNES sprite palette line is mapped.",
+ "entries": []
+}

@@ -1,0 +1,3155 @@
+{
+ "game": "95PC",
+ "palette": "95 PC sprite palette (index stored in the PPV pixel; mapped to game slots by the team record)",
+ "transparent": 255,
+ "source": "names: NHL-exclusive-sprites-PC-colors/status/abdul_palette_indices.csv (NHL9XStudio pc-jersey.js ZONES + GUESS rows); colours: abdul_palette_complete.act",
+ "entries": [
+  {
+   "index": 0,
+   "id": "black_outline",
+   "name": "black outline",
+   "group": "outline",
+   "rgb": [
+    0,
+    0,
+    0
+   ],
+   "name_source": "GUESS from 94G/93G vs 95 PC aligned frames + BMP position",
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 1,
+   "id": "light_grey",
+   "name": "light grey",
+   "group": "rink/other",
+   "rgb": [
+    232,
+    232,
+    232
+   ],
+   "name_source": "GUESS from 94G/93G vs 95 PC aligned frames + BMP position",
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 2,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    2,
+    2,
+    2
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 3,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    3,
+    3,
+    3
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 4,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    4,
+    4,
+    4
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 5,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    5,
+    5,
+    5
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 6,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    6,
+    6,
+    6
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 7,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    7,
+    7,
+    7
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 8,
+   "id": "skate_blade_dark",
+   "name": "skate blade dark",
+   "group": "equipment",
+   "rgb": [
+    8,
+    8,
+    8
+   ],
+   "name_source": "GUESS from 94G/93G vs 95 PC aligned frames + BMP position",
+   "role": "blade side (remapped to 16)"
+  },
+  {
+   "index": 9,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    9,
+    9,
+    9
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 10,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    10,
+    10,
+    10
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 11,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    11,
+    11,
+    11
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 12,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    12,
+    12,
+    12
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 13,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    13,
+    13,
+    13
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 14,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    14,
+    14,
+    14
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 15,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    15,
+    15,
+    15
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 16,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    16,
+    16,
+    16
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 17,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    17,
+    17,
+    17
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 18,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    18,
+    18,
+    18
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 19,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    19,
+    19,
+    19
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 20,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    20,
+    20,
+    20
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 21,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    21,
+    21,
+    21
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 22,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    22,
+    22,
+    22
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 23,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    23,
+    23,
+    23
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 24,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    24,
+    24,
+    24
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 25,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    25,
+    25,
+    25
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 26,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    26,
+    26,
+    26
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 27,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    27,
+    27,
+    27
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 28,
+   "id": "blade_dark_2",
+   "name": "blade dark 2",
+   "group": "equipment",
+   "rgb": [
+    0,
+    64,
+    128
+   ],
+   "name_source": "GUESS from 94G/93G vs 95 PC aligned frames + BMP position",
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 29,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    29,
+    29,
+    29
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 30,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    30,
+    30,
+    30
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 31,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    31,
+    31,
+    31
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 32,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    32,
+    32,
+    32
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 33,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    33,
+    33,
+    33
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 34,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    34,
+    34,
+    34
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 35,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    35,
+    35,
+    35
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 36,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    36,
+    36,
+    36
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 37,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    37,
+    37,
+    37
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 38,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    38,
+    38,
+    38
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 39,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    39,
+    39,
+    39
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 40,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    40,
+    40,
+    40
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 41,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    41,
+    41,
+    41
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 42,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    42,
+    42,
+    42
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 43,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    43,
+    43,
+    43
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 44,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    44,
+    44,
+    44
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 45,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    45,
+    45,
+    45
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 46,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    46,
+    46,
+    46
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 47,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    47,
+    47,
+    47
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 48,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    48,
+    48,
+    48
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 49,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    49,
+    49,
+    49
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 50,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    50,
+    50,
+    50
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 51,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    51,
+    51,
+    51
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 52,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    52,
+    52,
+    52
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 53,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    53,
+    53,
+    53
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 54,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    54,
+    54,
+    54
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 55,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    55,
+    55,
+    55
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 56,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    56,
+    56,
+    56
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 57,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    57,
+    57,
+    57
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 58,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    58,
+    58,
+    58
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 59,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    59,
+    59,
+    59
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 60,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    60,
+    60,
+    60
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 61,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    61,
+    61,
+    61
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 62,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    62,
+    62,
+    62
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 63,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    63,
+    63,
+    63
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 64,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    64,
+    64,
+    64
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 65,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    65,
+    65,
+    65
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 66,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    66,
+    66,
+    66
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 67,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    67,
+    67,
+    67
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 68,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    68,
+    68,
+    68
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 69,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    69,
+    69,
+    69
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 70,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    70,
+    70,
+    70
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 71,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    71,
+    71,
+    71
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 72,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    72,
+    72,
+    72
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 73,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    73,
+    73,
+    73
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 74,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    74,
+    74,
+    74
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 75,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    75,
+    75,
+    75
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 76,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    76,
+    76,
+    76
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 77,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    77,
+    77,
+    77
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 78,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    78,
+    78,
+    78
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 79,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    79,
+    79,
+    79
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 80,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    80,
+    80,
+    80
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 81,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    81,
+    81,
+    81
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 82,
+   "id": "shadow_(remapped_to_99)",
+   "name": "shadow (remapped to 99)",
+   "group": "shadow",
+   "rgb": [
+    82,
+    82,
+    82
+   ],
+   "role": "shadow (remapped to 99)"
+  },
+  {
+   "index": 83,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    83,
+    83,
+    83
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 84,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    84,
+    84,
+    84
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 85,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    85,
+    85,
+    85
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 86,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    86,
+    86,
+    86
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 87,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    87,
+    87,
+    87
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 88,
+   "id": "ice_shadow",
+   "name": "ice shadow",
+   "group": "shadow",
+   "rgb": [
+    64,
+    160,
+    224
+   ],
+   "name_source": "GUESS from 94G/93G vs 95 PC aligned frames + BMP position",
+   "role": "shadow (remapped to 99)"
+  },
+  {
+   "index": 89,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    89,
+    89,
+    89
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 90,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    90,
+    90,
+    90
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 91,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    91,
+    91,
+    91
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 92,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    92,
+    92,
+    92
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 93,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    93,
+    93,
+    93
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 94,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    94,
+    94,
+    94
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 95,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    95,
+    95,
+    95
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 96,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    96,
+    96,
+    96
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 97,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    97,
+    97,
+    97
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 98,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    98,
+    98,
+    98
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 99,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    99,
+    99,
+    99
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 100,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    100,
+    100,
+    100
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 101,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    101,
+    101,
+    101
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 102,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    102,
+    102,
+    102
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 103,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    103,
+    103,
+    103
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 104,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    104,
+    104,
+    104
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 105,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    105,
+    105,
+    105
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 106,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    106,
+    106,
+    106
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 107,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    107,
+    107,
+    107
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 108,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    108,
+    108,
+    108
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 109,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    109,
+    109,
+    109
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 110,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    110,
+    110,
+    110
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 111,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    111,
+    111,
+    111
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 112,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    112,
+    112,
+    112
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 113,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    113,
+    113,
+    113
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 114,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    114,
+    114,
+    114
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 115,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    115,
+    115,
+    115
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 116,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    116,
+    116,
+    116
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 117,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    117,
+    117,
+    117
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 118,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    118,
+    118,
+    118
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 119,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    119,
+    119,
+    119
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 120,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    120,
+    120,
+    120
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 121,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    121,
+    121,
+    121
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 122,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    122,
+    122,
+    122
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 123,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    123,
+    123,
+    123
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 124,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    124,
+    124,
+    124
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 125,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    125,
+    125,
+    125
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 126,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    126,
+    126,
+    126
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 127,
+   "id": "rink_palette_(identity)",
+   "name": "rink palette (identity)",
+   "group": "rink/other",
+   "rgb": [
+    127,
+    127,
+    127
+   ],
+   "role": "rink palette (identity)"
+  },
+  {
+   "index": 128,
+   "id": "skin_tones_eyes_stick_(fixed)",
+   "name": "skin tones / eyes / stick (fixed)",
+   "group": "skin",
+   "rgb": [
+    128,
+    128,
+    128
+   ],
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 129,
+   "id": "skin_tones_eyes_stick_(fixed)",
+   "name": "skin tones / eyes / stick (fixed)",
+   "group": "skin",
+   "rgb": [
+    129,
+    129,
+    129
+   ],
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 130,
+   "id": "skin_tones_eyes_stick_(fixed)",
+   "name": "skin tones / eyes / stick (fixed)",
+   "group": "skin",
+   "rgb": [
+    130,
+    130,
+    130
+   ],
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 131,
+   "id": "skin_tones_eyes_stick_(fixed)",
+   "name": "skin tones / eyes / stick (fixed)",
+   "group": "skin",
+   "rgb": [
+    131,
+    131,
+    131
+   ],
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 132,
+   "id": "skin_tones_eyes_stick_(fixed)",
+   "name": "skin tones / eyes / stick (fixed)",
+   "group": "skin",
+   "rgb": [
+    132,
+    132,
+    132
+   ],
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 133,
+   "id": "skin_light",
+   "name": "skin light",
+   "group": "skin",
+   "rgb": [
+    224,
+    160,
+    160
+   ],
+   "name_source": "GUESS from 94G/93G vs 95 PC aligned frames + BMP position",
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 134,
+   "id": "skin_medium",
+   "name": "skin medium",
+   "group": "skin",
+   "rgb": [
+    224,
+    128,
+    128
+   ],
+   "name_source": "GUESS from 94G/93G vs 95 PC aligned frames + BMP position",
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 135,
+   "id": "skin_tones_eyes_stick_(fixed)",
+   "name": "skin tones / eyes / stick (fixed)",
+   "group": "skin",
+   "rgb": [
+    160,
+    96,
+    96
+   ],
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 136,
+   "id": "stick_skin_darkest",
+   "name": "stick / skin darkest",
+   "group": "skin",
+   "rgb": [
+    192,
+    96,
+    96
+   ],
+   "name_source": "GUESS from 94G/93G vs 95 PC aligned frames + BMP position",
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 137,
+   "id": "skin_tones_eyes_stick_(fixed)",
+   "name": "skin tones / eyes / stick (fixed)",
+   "group": "skin",
+   "rgb": [
+    137,
+    137,
+    137
+   ],
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 138,
+   "id": "skin_tones_eyes_stick_(fixed)",
+   "name": "skin tones / eyes / stick (fixed)",
+   "group": "skin",
+   "rgb": [
+    138,
+    138,
+    138
+   ],
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 139,
+   "id": "skin_tones_eyes_stick_(fixed)",
+   "name": "skin tones / eyes / stick (fixed)",
+   "group": "skin",
+   "rgb": [
+    139,
+    139,
+    139
+   ],
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 140,
+   "id": "skin_shadow",
+   "name": "skin shadow",
+   "group": "skin",
+   "rgb": [
+    160,
+    64,
+    64
+   ],
+   "name_source": "GUESS from 94G/93G vs 95 PC aligned frames + BMP position",
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 141,
+   "id": "skin_tones_eyes_stick_(fixed)",
+   "name": "skin tones / eyes / stick (fixed)",
+   "group": "skin",
+   "rgb": [
+    141,
+    141,
+    141
+   ],
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 142,
+   "id": "skin_tones_eyes_stick_(fixed)",
+   "name": "skin tones / eyes / stick (fixed)",
+   "group": "skin",
+   "rgb": [
+    142,
+    142,
+    142
+   ],
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 143,
+   "id": "skin_tones_eyes_stick_(fixed)",
+   "name": "skin tones / eyes / stick (fixed)",
+   "group": "skin",
+   "rgb": [
+    143,
+    143,
+    143
+   ],
+   "role": "skin tones / eyes / stick (fixed)"
+  },
+  {
+   "index": 144,
+   "id": "forearm_dark",
+   "name": "forearm dark",
+   "group": "arm",
+   "rgb": [
+    220,
+    100,
+    100
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 145,
+   "id": "forearm_medium",
+   "name": "forearm medium",
+   "group": "arm",
+   "rgb": [
+    230,
+    160,
+    160
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 146,
+   "id": "forearm_light",
+   "name": "forearm light",
+   "group": "arm",
+   "rgb": [
+    255,
+    180,
+    180
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 147,
+   "id": "arm_stripe_3_light",
+   "name": "arm stripe 3 light",
+   "group": "arm",
+   "rgb": [
+    110,
+    0,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 148,
+   "id": "arm_stripe_3_medium",
+   "name": "arm stripe 3 medium",
+   "group": "arm",
+   "rgb": [
+    95,
+    0,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 149,
+   "id": "arm_stripe_3_dark",
+   "name": "arm stripe 3 dark",
+   "group": "arm",
+   "rgb": [
+    80,
+    0,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 150,
+   "id": "arm_stripe_2_dark",
+   "name": "arm stripe 2 dark",
+   "group": "arm",
+   "rgb": [
+    125,
+    0,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 151,
+   "id": "arm_stripe_2_medium",
+   "name": "arm stripe 2 medium",
+   "group": "arm",
+   "rgb": [
+    140,
+    0,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 152,
+   "id": "arm_stripe_2_light",
+   "name": "arm stripe 2 light",
+   "group": "arm",
+   "rgb": [
+    155,
+    0,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 153,
+   "id": "arm_stripe_1_light",
+   "name": "arm stripe 1 light",
+   "group": "arm",
+   "rgb": [
+    200,
+    0,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 154,
+   "id": "arm_stripe_1_medium",
+   "name": "arm stripe 1 medium",
+   "group": "arm",
+   "rgb": [
+    185,
+    0,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 155,
+   "id": "arm_stripe_1_dark",
+   "name": "arm stripe 1 dark",
+   "group": "arm",
+   "rgb": [
+    170,
+    0,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 156,
+   "id": "upper_arm_light",
+   "name": "upper arm light",
+   "group": "arm",
+   "rgb": [
+    255,
+    0,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 157,
+   "id": "upper_arm_medium",
+   "name": "upper arm medium",
+   "group": "arm",
+   "rgb": [
+    230,
+    0,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 158,
+   "id": "upper_arm_dark",
+   "name": "upper arm dark",
+   "group": "arm",
+   "rgb": [
+    215,
+    0,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 159,
+   "id": "yoke_corner",
+   "name": "yoke corner",
+   "group": "yoke",
+   "rgb": [
+    0,
+    250,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 160,
+   "id": "shoulder_patch",
+   "name": "shoulder patch",
+   "group": "yoke",
+   "rgb": [
+    210,
+    210,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 161,
+   "id": "yoke_3",
+   "name": "yoke 3",
+   "group": "yoke",
+   "rgb": [
+    0,
+    230,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 162,
+   "id": "yoke_1",
+   "name": "yoke 1",
+   "group": "yoke",
+   "rgb": [
+    0,
+    0,
+    255
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 163,
+   "id": "yoke_2",
+   "name": "yoke 2",
+   "group": "yoke",
+   "rgb": [
+    0,
+    0,
+    230
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 164,
+   "id": "jersey_zones_(team)",
+   "name": "jersey zones (team)",
+   "group": "rink/other",
+   "rgb": [
+    74,
+    173,
+    134
+   ],
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 165,
+   "id": "jersey_light",
+   "name": "jersey light",
+   "group": "jersey",
+   "rgb": [
+    210,
+    210,
+    255
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 166,
+   "id": "jersey_medium",
+   "name": "jersey medium",
+   "group": "jersey",
+   "rgb": [
+    185,
+    185,
+    255
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 167,
+   "id": "jersey_dark",
+   "name": "jersey dark",
+   "group": "jersey",
+   "rgb": [
+    170,
+    170,
+    255
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 168,
+   "id": "waist_1_odd",
+   "name": "waist 1 odd",
+   "group": "jersey",
+   "rgb": [
+    155,
+    155,
+    255
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 169,
+   "id": "waist_1_even",
+   "name": "waist 1 even",
+   "group": "jersey",
+   "rgb": [
+    140,
+    140,
+    255
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 170,
+   "id": "jersey_zones_(team)",
+   "name": "jersey zones (team)",
+   "group": "jersey",
+   "rgb": [
+    170,
+    170,
+    170
+   ],
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 171,
+   "id": "waist_2_light",
+   "name": "waist 2 light",
+   "group": "jersey",
+   "rgb": [
+    125,
+    125,
+    255
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 172,
+   "id": "waist_2_medium",
+   "name": "waist 2 medium",
+   "group": "jersey",
+   "rgb": [
+    110,
+    110,
+    255
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 173,
+   "id": "waist_2_dark",
+   "name": "waist 2 dark",
+   "group": "jersey",
+   "rgb": [
+    95,
+    95,
+    255
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 174,
+   "id": "waist_3_light",
+   "name": "waist 3 light",
+   "group": "jersey",
+   "rgb": [
+    70,
+    70,
+    255
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 175,
+   "id": "waist_3_medium",
+   "name": "waist 3 medium",
+   "group": "jersey",
+   "rgb": [
+    55,
+    55,
+    255
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 176,
+   "id": "waist_3_dark",
+   "name": "waist 3 dark",
+   "group": "jersey",
+   "rgb": [
+    35,
+    35,
+    255
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 177,
+   "id": "pants_dark",
+   "name": "pants dark",
+   "group": "pants",
+   "rgb": [
+    220,
+    0,
+    220
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 178,
+   "id": "jersey_zones_(team)",
+   "name": "jersey zones (team)",
+   "group": "pants",
+   "rgb": [
+    0,
+    170,
+    0
+   ],
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 179,
+   "id": "pants_stripe_1",
+   "name": "pants stripe 1",
+   "group": "pants",
+   "rgb": [
+    0,
+    190,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 180,
+   "id": "pants_medium",
+   "name": "pants medium",
+   "group": "pants",
+   "rgb": [
+    255,
+    0,
+    255
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 181,
+   "id": "socks_light",
+   "name": "socks light",
+   "group": "socks",
+   "rgb": [
+    255,
+    255,
+    210
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 182,
+   "id": "socks_medium",
+   "name": "socks medium",
+   "group": "socks",
+   "rgb": [
+    240,
+    240,
+    195
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 183,
+   "id": "socks_dark",
+   "name": "socks dark",
+   "group": "socks",
+   "rgb": [
+    205,
+    205,
+    175
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 184,
+   "id": "socks_stripe_1_light",
+   "name": "socks stripe 1 light",
+   "group": "socks",
+   "rgb": [
+    100,
+    100,
+    170
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 185,
+   "id": "socks_stripe_1_medium",
+   "name": "socks stripe 1 medium",
+   "group": "socks",
+   "rgb": [
+    75,
+    75,
+    150
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 186,
+   "id": "socks_stripe_1_dark",
+   "name": "socks stripe 1 dark",
+   "group": "socks",
+   "rgb": [
+    30,
+    30,
+    120
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 187,
+   "id": "socks_stripe_2_light",
+   "name": "socks stripe 2 light",
+   "group": "socks",
+   "rgb": [
+    211,
+    140,
+    101
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 188,
+   "id": "socks_stripe_2_medium",
+   "name": "socks stripe 2 medium",
+   "group": "socks",
+   "rgb": [
+    211,
+    105,
+    47
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 189,
+   "id": "socks_stripe_2_dark",
+   "name": "socks stripe 2 dark",
+   "group": "socks",
+   "rgb": [
+    211,
+    75,
+    1
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 190,
+   "id": "helmet_medium",
+   "name": "helmet medium",
+   "group": "helmet",
+   "rgb": [
+    255,
+    255,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 191,
+   "id": "helmet_dark",
+   "name": "helmet dark",
+   "group": "helmet",
+   "rgb": [
+    230,
+    230,
+    0
+   ],
+   "name_source": "NHL9XStudio pc-jersey.js ZONES",
+   "role": "jersey zones (team)"
+  },
+  {
+   "index": 192,
+   "id": "crest_r1c1",
+   "name": "crest r1c1",
+   "group": "crest",
+   "rgb": [
+    192,
+    192,
+    192
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 193,
+   "id": "crest_r1c2",
+   "name": "crest r1c2",
+   "group": "crest",
+   "rgb": [
+    193,
+    193,
+    193
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 194,
+   "id": "crest_r1c3",
+   "name": "crest r1c3",
+   "group": "crest",
+   "rgb": [
+    194,
+    194,
+    194
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 195,
+   "id": "crest_r1c4",
+   "name": "crest r1c4",
+   "group": "crest",
+   "rgb": [
+    195,
+    195,
+    195
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 196,
+   "id": "crest_r1c5",
+   "name": "crest r1c5",
+   "group": "crest",
+   "rgb": [
+    196,
+    196,
+    196
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 197,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    197,
+    197,
+    197
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 198,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    198,
+    198,
+    198
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 199,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    199,
+    199,
+    199
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 200,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    200,
+    200,
+    200
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 201,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    201,
+    201,
+    201
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 202,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    202,
+    202,
+    202
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 203,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    203,
+    203,
+    203
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 204,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    204,
+    204,
+    204
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 205,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    205,
+    205,
+    205
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 206,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    206,
+    206,
+    206
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 207,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    207,
+    207,
+    207
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 208,
+   "id": "crest_r2c1",
+   "name": "crest r2c1",
+   "group": "crest",
+   "rgb": [
+    208,
+    208,
+    208
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 209,
+   "id": "crest_r2c2",
+   "name": "crest r2c2",
+   "group": "crest",
+   "rgb": [
+    209,
+    209,
+    209
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 210,
+   "id": "crest_r2c3",
+   "name": "crest r2c3",
+   "group": "crest",
+   "rgb": [
+    210,
+    210,
+    210
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 211,
+   "id": "crest_r2c4",
+   "name": "crest r2c4",
+   "group": "crest",
+   "rgb": [
+    211,
+    211,
+    211
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 212,
+   "id": "crest_r2c5",
+   "name": "crest r2c5",
+   "group": "crest",
+   "rgb": [
+    212,
+    212,
+    212
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 213,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    213,
+    213,
+    213
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 214,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    214,
+    214,
+    214
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 215,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    215,
+    215,
+    215
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 216,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    216,
+    216,
+    216
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 217,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    217,
+    217,
+    217
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 218,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    218,
+    218,
+    218
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 219,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    219,
+    219,
+    219
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 220,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    220,
+    220,
+    220
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 221,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    221,
+    221,
+    221
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 222,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    222,
+    222,
+    222
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 223,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    223,
+    223,
+    223
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 224,
+   "id": "crest_r3c1",
+   "name": "crest r3c1",
+   "group": "crest",
+   "rgb": [
+    224,
+    224,
+    224
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 225,
+   "id": "crest_r3c2",
+   "name": "crest r3c2",
+   "group": "crest",
+   "rgb": [
+    225,
+    225,
+    225
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 226,
+   "id": "crest_r3c3",
+   "name": "crest r3c3",
+   "group": "crest",
+   "rgb": [
+    226,
+    226,
+    226
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 227,
+   "id": "crest_r3c4",
+   "name": "crest r3c4",
+   "group": "crest",
+   "rgb": [
+    227,
+    227,
+    227
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 228,
+   "id": "crest_r3c5",
+   "name": "crest r3c5",
+   "group": "crest",
+   "rgb": [
+    228,
+    228,
+    228
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 229,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    229,
+    229,
+    229
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 230,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    230,
+    230,
+    230
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 231,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    231,
+    231,
+    231
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 232,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    232,
+    232,
+    232
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 233,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    233,
+    233,
+    233
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 234,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    234,
+    234,
+    234
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 235,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    235,
+    235,
+    235
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 236,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    236,
+    236,
+    236
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 237,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    237,
+    237,
+    237
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 238,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    238,
+    238,
+    238
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 239,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    239,
+    239,
+    239
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 240,
+   "id": "crest_r4c1",
+   "name": "crest r4c1",
+   "group": "crest",
+   "rgb": [
+    240,
+    240,
+    240
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 241,
+   "id": "crest_r4c2",
+   "name": "crest r4c2",
+   "group": "crest",
+   "rgb": [
+    241,
+    241,
+    241
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 242,
+   "id": "crest_r4c3",
+   "name": "crest r4c3",
+   "group": "crest",
+   "rgb": [
+    242,
+    242,
+    242
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 243,
+   "id": "crest_r4c4",
+   "name": "crest r4c4",
+   "group": "crest",
+   "rgb": [
+    243,
+    243,
+    243
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 244,
+   "id": "crest_r4c5",
+   "name": "crest r4c5",
+   "group": "crest",
+   "rgb": [
+    244,
+    244,
+    244
+   ],
+   "name_source": "pc-jersey.js CREST",
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 245,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    245,
+    245,
+    245
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 246,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    246,
+    246,
+    246
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 247,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    247,
+    247,
+    247
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 248,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    248,
+    248,
+    248
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 249,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    249,
+    249,
+    249
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 250,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    250,
+    250,
+    250
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 251,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    251,
+    251,
+    251
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 252,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    252,
+    252,
+    252
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 253,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    253,
+    253,
+    253
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 254,
+   "id": "crest_ice_logo_(team)",
+   "name": "crest / ice logo (team)",
+   "group": "crest",
+   "rgb": [
+    254,
+    254,
+    254
+   ],
+   "role": "crest / ice logo (team)"
+  },
+  {
+   "index": 255,
+   "id": "transparent",
+   "name": "transparent (not drawn)",
+   "group": "transparent",
+   "rgb": [
+    255,
+    255,
+    255
+   ],
+   "name_source": "pc95.js skips 255",
+   "role": "transparent"
+  }
+ ]
+}

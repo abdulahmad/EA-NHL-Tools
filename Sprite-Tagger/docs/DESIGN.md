@@ -1,0 +1,113 @@
+# Sprite Tagger: design
+
+## Goal
+
+Know what every pixel of every player and goalie frame is: which way the frame faces, whether the player is upright
+or lying down, and which part of the body a colour zone is on (left vs right shoulder patch, goalie mask vs helmet,
+gloves). The tags are used both ways:
+
+- **94G → 95 PC**: tag the Genesis frames so their zones can be expanded into the richer PC zones.
+- **95 PC → Genesis** (backport): tag the PC frames so the backport knows each part, and check the result.
+
+## Layered tag model
+
+A tag file per game (`data/94g.tags.json`, `data/95pc.tags.json`) holds **layers**. Each layer is one question.
+
+| kind | holds | examples |
+|---|---|---|
+| frame layer | one value per frame | class (player / goalie / exclude), direction (8 ways), orientation |
+| region layer | pixel sets per frame, one per sub-zone | shoulder_patch_L / _R, goalie_mask, gloves |
+
+Layers build on each other:
+
+```
+palette zones (zones/*.json: what each palette value means)
+  └ class            player / goalie / exclude
+      └ direction    N NE E SE S SW W NW (screen facing; table slot order 0-7)
+          └ orientation   upright / face_down / face_up / in_between
+              └ sub-zones   a zone split by body side or part: shoulder_patch_L/R, gloves_L/R, goalie_mask ...
+```
+
+- **Palette zones** are fixed per game. The Genesis file is new (line-2 values 33-47 plus the line-0/1 extras).
+  The PC file is built from the existing PC zone list (NHL9XStudio zones plus the guessed rink-palette entries).
+- **Sub-zones** refine a zone. Each one has a name, parent zone(s), a label and an overlay colour
+  (`subzones` in the tag file). Pixels are stored as run-length `runs` on the frame. A pixel belongs to at most one
+  sub-zone at a time.
+- Every tag carries **where it came from** (`src`), a **confidence** (`conf`, 0-1), a reason (`why`) and whether a
+  person **reviewed** it. When a person changes a value, the old auto value is kept under `auto`, so later we can
+  measure how good each auto rule was.
+
+## Auto-detection feeds review
+
+```
+animation tables + frame shapes ──► build_tags.py ──► auto tags (src, conf)
+                                                        │
+                    subdivide.py (rules) ──► auto region tags
+                                                        │
+                                 Sprite Tagger: filter, batch-select, retag / accept
+                                                        │
+                                               data/*.tags.json (git)
+                                                        │
+                re-run build_tags / subdivide: keeps every reviewed tag; learns from them
+```
+
+### Direction
+
+1. **Animation tables.** 94G `frames94.asm` (66 SPA tables) and the 95 PC `SPAtab` (119 tables) list frames per
+   direction slot 0-7. A frame listed in exactly one slot (and never in a table that shares one list between
+   several slots) gets that direction, `src: table`, conf 0.95.
+2. **Ambiguous.** Some tables reuse one list for several slots (turns, wall jumps, falls, injuries, the unnamed
+   frames after 94G 658), or one frame shows up in different slots of different tables. These frames get
+   `src: ambiguous` and the list of `candidates`.
+3. **Shape model.** A random forest per class (player / goalie), trained on the table-tagged frames (and on every
+   reviewed frame), scores all 8 directions from downscaled masks of the outline, skin, jersey, pants, trim and stick
+   pixels. For ambiguous frames it picks the best candidate; frames in no table get its best guess (`src: model`).
+   Cross-validated on the table frames it gets the exact direction 39-59% of the time and is within one step
+   (45°) 74-89% of the time (`data/build_stats.json`). So its picks stay low-confidence and blue-badged until reviewed. As Abdul
+   reviews frames, re-running `build_tags.py` trains on them too.
+4. When the shape model strongly disagrees with a table direction, the conf drops to 0.7 and the tooltip says so.
+
+### Orientation
+
+- From animation names: 94G `SPAfallfwd` steps 3-4 = face_down, `SPAfallback` steps 3-4 = face_up, their first steps
+  and the getting-up frame = in_between, `SPAflip` / `SPAflail` = in_between. 95 PC frames inherit these through the
+  census 95 PC ↔ 94G frame match.
+- Otherwise from the bounding box: tall = upright (0.6), wide = lying with front/back unknown (left untagged,
+  candidates face_down / face_up), in between = in_between (0.3).
+
+### Sub-zones
+
+`subdivide.py` turns a rule into auto region tags. v1 rules: `lr` (player's own left/right from the direction:
+each connected piece of the zone is placed left or right of the torso along the player's right-hand vector),
+`top` (top part of the sprite), `components` (each connected piece). 95 PC shoulder patches (index 160) are
+proposed with `lr`. Abdul can paint new sub-zones by hand in the tool, commit, and ask for a rule that copies the
+pattern to the other frames.
+
+### Adjacency rules
+
+`adjacency.py` counts, over all player frames and all goalie frames of a game, which palette values touch which
+(4-neighbour, transparent included). `validate_adjacency.py` flags pixels in a new or backported sprite whose
+neighbour pairs never (or rarely, `--min`) appear in the real frames. The tool shows the 94G matrix and, for 95 PC,
+a per-zone neighbour list. Later: per-direction and per-sub-zone adjacency (e.g. what may touch the left glove when
+facing E).
+
+## Roadmap
+
+1. **Direction** (v1: auto + review).
+2. **Orientation** (v1: auto guess + review).
+3. **Shoulder patches** L/R (v1: 95 PC auto proposal + review; 94G has no shoulder-patch zone, so needs sub-zones of
+   the jersey zones).
+4. **Gloves** L/R (black zone on Genesis; glove indices on PC). Planned layer.
+5. **Zone subdivision** everywhere: goalie mask vs helmet, pads, blocker, numbers, stripes per limb.
+   Batch apply in the tool (paint on one frame, copy to its neighbours in the same animation).
+6. **Zone definitions**: Genesis done; SNES 94 stub (`zones/snes94.json`); Genesis 93/95 can reuse the 94G file.
+7. **Use**: drive 94G → PC zone expansion and PC → Genesis backport per sub-zone; validate backports with adjacency
+   rules per class, direction and sub-zone.
+
+## v1 limits / stubs
+
+- Painting is single-frame only; no batch copy of regions between frames yet.
+- No undo in the tool (reload the page before saving to drop changes; git keeps older versions).
+- Gloves layer is declared but not built. SNES zones are a stub.
+- 95 PC class (player / goalie / exclude) comes from the census and is noisy for PC-only frames. Check it with the
+  class layer.
