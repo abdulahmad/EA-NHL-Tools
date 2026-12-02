@@ -10923,9 +10923,15 @@
   "221": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category player"
+    }
    },
    "direction": {
     "value": "SW",
@@ -17701,33 +17707,57 @@
   "352": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category nonplayer?"
+    }
    }
   },
   "353": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category nonplayer?"
+    }
    }
   },
   "354": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category nonplayer?"
+    }
    }
   },
   "355": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category nonplayer?"
+    }
    }
   },
   "356": {
@@ -17827,9 +17857,15 @@
   "358": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "W",
@@ -17881,9 +17917,15 @@
   "359": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -17951,9 +17993,15 @@
   "360": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -18016,9 +18064,15 @@
   "361": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "S",
@@ -18069,9 +18123,15 @@
   "362": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -18134,9 +18194,15 @@
   "363": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -18199,9 +18265,15 @@
   "364": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "N",
@@ -18242,10 +18314,10 @@
   },
   "365": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -18286,10 +18358,10 @@
   },
   "366": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -18331,9 +18403,15 @@
   "367": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "N",
@@ -18361,9 +18439,15 @@
   "368": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "N",
@@ -18409,9 +18493,15 @@
   "369": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "N",
@@ -18475,9 +18565,15 @@
   "370": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "S",
@@ -18607,9 +18703,15 @@
   "372": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "S",
@@ -18660,10 +18762,16 @@
   },
   "373": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -18726,10 +18834,16 @@
   },
   "374": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -18792,10 +18906,16 @@
   },
   "375": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -19161,9 +19281,15 @@
   "381": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "N",
@@ -19226,82 +19352,136 @@
   },
   "382": {
    "class": {
-    "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "383": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category nonplayer"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category nonplayer"
+    }
    }
   },
   "384": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category nonplayer"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category nonplayer"
+    }
    }
   },
   "385": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category nonplayer"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category nonplayer"
+    }
    }
   },
   "386": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category nonplayer"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category nonplayer"
+    }
    }
   },
   "387": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category nonplayer"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category nonplayer"
+    }
    }
   },
   "388": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category nonplayer"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category nonplayer"
+    }
    }
   },
   "389": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category nonplayer"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category nonplayer"
+    }
    }
   },
   "390": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category nonplayer"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category nonplayer"
+    }
    }
   },
   "391": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category nonplayer?"
+    }
    }
   },
   "392": {
@@ -19683,9 +19863,15 @@
   "404": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category nonplayer?"
+    }
    }
   },
   "405": {
@@ -26395,9 +26581,15 @@
   "544": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category goalie"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category goalie"
+    }
    },
    "direction": {
     "value": "SE",
@@ -26439,9 +26631,15 @@
   "545": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category goalie"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category goalie"
+    }
    },
    "direction": {
     "value": "SE",
@@ -26483,9 +26681,15 @@
   "546": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category goalie"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category goalie"
+    }
    },
    "direction": {
     "value": "S",
@@ -26595,9 +26799,15 @@
   "548": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category goalie"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category goalie"
+    }
    },
    "direction": {
     "value": "SW",
@@ -26639,9 +26849,15 @@
   "549": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category goalie"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category goalie"
+    }
    },
    "direction": {
     "value": "SW",
@@ -26683,9 +26899,15 @@
   "550": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category goalie"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category goalie"
+    }
    },
    "direction": {
     "value": "W",
@@ -26727,9 +26949,15 @@
   "551": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category goalie"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category goalie"
+    }
    },
    "direction": {
     "value": "W",
@@ -26915,17 +27143,29 @@
   "561": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category nonplayer?"
+    }
    }
   },
   "562": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category nonplayer?"
+    }
    }
   },
   "563": {
@@ -26939,9 +27179,15 @@
   "564": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category nonplayer?"
+    }
    }
   },
   "565": {
@@ -30587,17 +30833,29 @@
   "647": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category nonplayer?"
+    }
    }
   },
   "648": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category nonplayer?"
+    }
    }
   },
   "649": {
@@ -31002,10 +31260,10 @@
   },
   "662": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -31032,10 +31290,10 @@
   },
   "663": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -31062,10 +31320,10 @@
   },
   "664": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -31092,10 +31350,10 @@
   },
   "665": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -31122,10 +31380,10 @@
   },
   "666": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -31152,10 +31410,10 @@
   },
   "667": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -31182,10 +31440,10 @@
   },
   "668": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -31242,10 +31500,10 @@
   },
   "670": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -31272,10 +31530,10 @@
   },
   "671": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -31332,10 +31590,10 @@
   },
   "673": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -31362,10 +31620,10 @@
   },
   "674": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -31572,10 +31830,10 @@
   },
   "681": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -31602,10 +31860,10 @@
   },
   "682": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -31632,10 +31890,10 @@
   },
   "683": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -31782,10 +32040,10 @@
   },
   "688": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -31882,10 +32140,10 @@
   },
   "691": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -31912,10 +32170,10 @@
   },
   "692": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -31942,10 +32200,10 @@
   },
   "693": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -31972,10 +32230,10 @@
   },
   "694": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -32002,10 +32260,10 @@
   },
   "695": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -32036,10 +32294,10 @@
   },
   "696": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -32070,10 +32328,10 @@
   },
   "697": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -32100,10 +32358,10 @@
   },
   "698": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -32281,10 +32539,10 @@
   },
   "702": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -32398,10 +32656,10 @@
   },
   "705": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -32438,10 +32696,10 @@
   },
   "706": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -32478,10 +32736,10 @@
   },
   "707": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -32518,10 +32776,10 @@
   },
   "708": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -32608,10 +32866,10 @@
   },
   "711": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -32648,10 +32906,10 @@
   },
   "712": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -32718,10 +32976,10 @@
   },
   "714": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -32928,10 +33186,10 @@
   },
   "721": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -33108,10 +33366,10 @@
   },
   "727": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -33138,10 +33396,10 @@
   },
   "728": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -33168,10 +33426,10 @@
   },
   "729": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -33198,10 +33456,10 @@
   },
   "730": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -33228,10 +33486,10 @@
   },
   "731": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -33258,10 +33516,10 @@
   },
   "732": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -33288,10 +33546,10 @@
   },
   "733": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -33318,10 +33576,10 @@
   },
   "734": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -33348,10 +33606,10 @@
   },
   "735": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -33378,10 +33636,10 @@
   },
   "736": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -33408,10 +33666,10 @@
   },
   "737": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -33438,10 +33696,10 @@
   },
   "738": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -33468,10 +33726,10 @@
   },
   "739": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -33498,10 +33756,10 @@
   },
   "740": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -33528,10 +33786,10 @@
   },
   "741": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -33648,10 +33906,10 @@
   },
   "745": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -33678,10 +33936,10 @@
   },
   "746": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -33708,10 +33966,10 @@
   },
   "747": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -33738,10 +33996,10 @@
   },
   "748": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -33798,10 +34056,10 @@
   },
   "750": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -33858,10 +34116,10 @@
   },
   "752": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -33978,10 +34236,10 @@
   },
   "756": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -34008,10 +34266,10 @@
   },
   "757": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -34098,10 +34356,10 @@
   },
   "760": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -34128,10 +34386,10 @@
   },
   "761": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -34158,10 +34416,10 @@
   },
   "762": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -34248,10 +34506,10 @@
   },
   "765": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -34278,10 +34536,10 @@
   },
   "766": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -34308,10 +34566,10 @@
   },
   "767": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -34338,10 +34596,10 @@
   },
   "768": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -34368,10 +34626,10 @@
   },
   "769": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -34548,10 +34806,10 @@
   },
   "775": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -34578,10 +34836,10 @@
   },
   "776": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -34608,10 +34866,10 @@
   },
   "777": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -34638,10 +34896,10 @@
   },
   "778": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -34668,10 +34926,10 @@
   },
   "779": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -34698,10 +34956,10 @@
   },
   "780": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -34728,10 +34986,10 @@
   },
   "781": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -34758,10 +35016,10 @@
   },
   "782": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -34818,10 +35076,10 @@
   },
   "784": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -34878,10 +35136,10 @@
   },
   "786": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -34942,10 +35200,10 @@
   },
   "788": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -34972,10 +35230,10 @@
   },
   "789": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -35036,10 +35294,10 @@
   },
   "791": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -35066,10 +35324,10 @@
   },
   "792": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -35246,10 +35504,10 @@
   },
   "798": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -35276,10 +35534,10 @@
   },
   "799": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -35306,10 +35564,10 @@
   },
   "800": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -35336,10 +35594,10 @@
   },
   "801": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -35426,10 +35684,10 @@
   },
   "804": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -35486,10 +35744,10 @@
   },
   "806": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -35576,10 +35834,10 @@
   },
   "809": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -35606,10 +35864,10 @@
   },
   "810": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -35636,10 +35894,10 @@
   },
   "811": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -35666,10 +35924,10 @@
   },
   "812": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -35696,10 +35954,10 @@
   },
   "813": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -35726,10 +35984,10 @@
   },
   "814": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -35757,17 +36015,23 @@
   "815": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category nonplayer?"
+    }
    }
   },
   "816": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -35794,10 +36058,10 @@
   },
   "817": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -35824,10 +36088,10 @@
   },
   "818": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -35854,10 +36118,10 @@
   },
   "819": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -35884,10 +36148,10 @@
   },
   "820": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -35914,10 +36178,10 @@
   },
   "821": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -35944,10 +36208,10 @@
   },
   "822": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -35974,10 +36238,10 @@
   },
   "823": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -36004,10 +36268,10 @@
   },
   "824": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -36034,10 +36298,10 @@
   },
   "825": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -36064,10 +36328,10 @@
   },
   "826": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -36094,10 +36358,10 @@
   },
   "827": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -36124,10 +36388,10 @@
   },
   "828": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -36154,10 +36418,10 @@
   },
   "829": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -36184,10 +36448,10 @@
   },
   "830": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -36214,10 +36478,10 @@
   },
   "831": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -36244,10 +36508,10 @@
   },
   "832": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -36274,10 +36538,10 @@
   },
   "833": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -36304,10 +36568,10 @@
   },
   "834": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -36334,10 +36598,10 @@
   },
   "835": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -36364,10 +36628,10 @@
   },
   "836": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -36394,10 +36658,10 @@
   },
   "837": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -36424,10 +36688,10 @@
   },
   "838": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -36454,10 +36718,10 @@
   },
   "839": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -36484,10 +36748,10 @@
   },
   "840": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -36514,10 +36778,10 @@
   },
   "841": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -36544,10 +36808,10 @@
   },
   "842": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -36574,10 +36838,10 @@
   },
   "843": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -36610,10 +36874,10 @@
   },
   "844": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -36646,10 +36910,10 @@
   },
   "845": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -36682,10 +36946,10 @@
   },
   "846": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -36758,10 +37022,10 @@
   },
   "848": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -36798,10 +37062,10 @@
   },
   "849": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -36838,10 +37102,10 @@
   },
   "850": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -36878,10 +37142,10 @@
   },
   "851": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -36918,10 +37182,10 @@
   },
   "852": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -36958,10 +37222,10 @@
   },
   "853": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -37038,10 +37302,10 @@
   },
   "855": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -37198,10 +37462,10 @@
   },
   "859": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -37238,10 +37502,10 @@
   },
   "860": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -37278,10 +37542,10 @@
   },
   "861": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -37318,10 +37582,10 @@
   },
   "862": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -37358,10 +37622,10 @@
   },
   "863": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -37398,10 +37662,10 @@
   },
   "864": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -37438,10 +37702,10 @@
   },
   "865": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -37478,10 +37742,10 @@
   },
   "866": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -37518,10 +37782,10 @@
   },
   "867": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -37558,10 +37822,10 @@
   },
   "868": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -37598,10 +37862,10 @@
   },
   "869": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -37638,10 +37902,10 @@
   },
   "870": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -37679,17 +37943,29 @@
   "871": {
    "class": {
     "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "exclude",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category nonplayer?"
+    }
    }
   },
   "872": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -37741,9 +38017,15 @@
   "873": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "N",
@@ -37795,9 +38077,15 @@
   "874": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "N",
@@ -37849,9 +38137,15 @@
   "875": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "E",
@@ -37889,9 +38183,15 @@
   "876": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -37949,9 +38249,15 @@
   "877": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "N",
@@ -37997,9 +38303,15 @@
   "878": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -38056,10 +38368,10 @@
   },
   "879": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -38090,10 +38402,10 @@
   },
   "880": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -38151,9 +38463,15 @@
   "881": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -38199,9 +38517,15 @@
   "882": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -38258,10 +38582,10 @@
   },
   "883": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -38293,9 +38617,15 @@
   "884": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "E",
@@ -38341,9 +38671,15 @@
   "885": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -38393,9 +38729,15 @@
   "886": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -38441,9 +38783,15 @@
   "887": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -38691,9 +39039,15 @@
   "893": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "E",
@@ -38735,9 +39089,15 @@
   "894": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -38795,9 +39155,15 @@
   "895": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -38925,9 +39291,15 @@
   "898": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -38985,9 +39357,15 @@
   "899": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -39029,9 +39407,15 @@
   "900": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "W",
@@ -39073,9 +39457,15 @@
   "901": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "W",
@@ -39177,9 +39567,15 @@
   "904": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "N",
@@ -39233,9 +39629,15 @@
   "905": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "N",
@@ -39292,10 +39694,10 @@
   },
   "906": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -39352,10 +39754,10 @@
   },
   "907": {
    "class": {
-    "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "908": {
@@ -39417,9 +39819,15 @@
   "909": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "E",
@@ -39461,9 +39869,15 @@
   "910": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -39509,10 +39923,10 @@
   },
   "911": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -39554,9 +39968,15 @@
   "912": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "E",
@@ -39642,9 +40062,15 @@
   "914": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -39672,9 +40098,15 @@
   "915": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -39706,10 +40138,10 @@
   },
   "916": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -39767,10 +40199,10 @@
   },
   "917": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -39832,10 +40264,10 @@
   },
   "918": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -39898,9 +40330,15 @@
   "919": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -39953,10 +40391,10 @@
   },
   "920": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -40015,9 +40453,15 @@
   "921": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "E",
@@ -40076,9 +40520,15 @@
   "922": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -40242,9 +40692,15 @@
   "925": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -40376,10 +40832,10 @@
   },
   "928": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -40421,9 +40877,15 @@
   "929": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -40477,9 +40939,15 @@
   "930": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -40539,9 +41007,15 @@
   "931": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -40601,9 +41075,15 @@
   "932": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -40650,10 +41130,10 @@
   },
   "933": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -40717,9 +41197,15 @@
   "934": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "W",
@@ -40761,9 +41247,15 @@
   "935": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -40809,10 +41301,10 @@
   },
   "936": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -40854,9 +41346,15 @@
   "937": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "W",
@@ -40897,10 +41395,10 @@
   },
   "938": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -40942,9 +41440,15 @@
   "939": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -40972,9 +41476,15 @@
   "940": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -41007,9 +41517,15 @@
   "941": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -41068,9 +41584,15 @@
   "942": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -41190,9 +41712,15 @@
   "944": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "N",
@@ -41310,9 +41838,15 @@
   "946": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -41370,9 +41904,15 @@
   "947": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -41419,9 +41959,15 @@
   "948": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "E",
@@ -41463,9 +42009,15 @@
   "949": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "E",
@@ -41511,9 +42063,15 @@
   "950": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -41572,9 +42130,15 @@
   "951": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -41632,9 +42196,15 @@
   "952": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "S",
@@ -41692,9 +42262,15 @@
   "953": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -41837,9 +42413,15 @@
   "956": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category player"
+    }
    },
    "direction": {
     "value": "NW",
@@ -41885,9 +42467,15 @@
   "957": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -41933,9 +42521,15 @@
   "958": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -41981,9 +42575,15 @@
   "959": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -42041,9 +42641,15 @@
   "960": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -42101,9 +42707,15 @@
   "961": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "S",
@@ -42160,10 +42772,10 @@
   },
   "962": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -42220,10 +42832,10 @@
   },
   "963": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -42255,9 +42867,15 @@
   "964": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "S",
@@ -42314,10 +42932,10 @@
   },
   "965": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -42379,9 +42997,15 @@
   "966": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "S",
@@ -42438,10 +43062,10 @@
   },
   "967": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -42472,10 +43096,10 @@
   },
   "968": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -42521,9 +43145,15 @@
   "969": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -42568,10 +43198,10 @@
   },
   "970": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -42629,9 +43259,15 @@
   "971": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "W",
@@ -42677,9 +43313,15 @@
   "972": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -42724,10 +43366,10 @@
   },
   "973": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -42785,9 +43427,15 @@
   "974": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "W",
@@ -42819,9 +43467,15 @@
   "975": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -42862,10 +43516,10 @@
   },
   "976": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -42923,9 +43577,15 @@
   "977": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -42957,9 +43617,15 @@
   "978": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "N",
@@ -43013,9 +43679,15 @@
   "979": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "N",
@@ -43117,9 +43789,15 @@
   "981": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category goalie"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category goalie"
+    }
    },
    "direction": {
     "value": "NE",
@@ -43161,9 +43839,15 @@
   "982": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category goalie"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category goalie"
+    }
    },
    "direction": {
     "value": "E",
@@ -43191,9 +43875,15 @@
   "983": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "E",
@@ -43364,18 +44054,18 @@
   },
   "987": {
    "class": {
-    "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "988": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -43429,9 +44119,15 @@
   "989": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -43477,9 +44173,15 @@
   "990": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "W",
@@ -43507,9 +44209,15 @@
   "991": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "W",
@@ -43713,9 +44421,15 @@
   "996": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "N",
@@ -43791,9 +44505,15 @@
   "998": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -43839,9 +44559,15 @@
   "999": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -43899,9 +44625,15 @@
   "1000": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "E",
@@ -43947,9 +44679,15 @@
   "1001": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "E",
@@ -43995,9 +44733,15 @@
   "1002": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -44091,9 +44835,15 @@
   "1004": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "S",
@@ -44147,9 +44897,15 @@
   "1005": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "S",
@@ -44206,10 +44962,10 @@
   },
   "1006": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -44255,9 +45011,15 @@
   "1007": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -44303,9 +45065,15 @@
   "1008": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "W",
@@ -44351,9 +45119,15 @@
   "1009": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "W",
@@ -44447,9 +45221,15 @@
   "1011": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -44507,9 +45287,15 @@
   "1012": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.85,
-    "why": "census category goalie"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.85,
+     "why": "census category goalie"
+    }
    },
    "direction": {
     "value": "N",
@@ -44622,10 +45408,10 @@
   },
   "1014": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -44667,9 +45453,15 @@
   "1015": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -44714,10 +45506,10 @@
   },
   "1016": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -44745,9 +45537,15 @@
   "1017": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "E",
@@ -44789,9 +45587,15 @@
   "1018": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -44832,10 +45636,10 @@
   },
   "1019": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -44877,9 +45681,15 @@
   "1020": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "S",
@@ -44907,9 +45717,15 @@
   "1021": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "S",
@@ -44962,10 +45778,10 @@
   },
   "1022": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -45006,10 +45822,10 @@
   },
   "1023": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -45050,10 +45866,10 @@
   },
   "1024": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -45081,9 +45897,15 @@
   "1025": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "W",
@@ -45124,10 +45946,10 @@
   },
   "1026": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -45173,9 +45995,15 @@
   "1027": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -45221,9 +46049,15 @@
   "1028": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "N",
@@ -45264,18 +46098,18 @@
   },
   "1029": {
    "class": {
-    "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "1030": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -45389,9 +46223,15 @@
   "1032": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -45436,10 +46276,10 @@
   },
   "1033": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -45497,9 +46337,15 @@
   "1034": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "E",
@@ -45541,9 +46387,15 @@
   "1035": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "E",
@@ -45588,10 +46440,10 @@
   },
   "1036": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -45648,10 +46500,10 @@
   },
   "1037": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -45696,18 +46548,18 @@
   },
   "1038": {
    "class": {
-    "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "1039": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -45808,10 +46660,10 @@
   },
   "1041": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -45868,10 +46720,10 @@
   },
   "1042": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -45917,9 +46769,15 @@
   "1043": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "W",
@@ -45972,10 +46830,10 @@
   },
   "1044": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -46033,9 +46891,15 @@
   "1045": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "W",
@@ -46136,10 +47000,10 @@
   },
   "1047": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -46185,9 +47049,15 @@
   "1048": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -46233,9 +47103,15 @@
   "1049": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -46289,9 +47165,15 @@
   "1050": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -46332,10 +47214,10 @@
   },
   "1051": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -46381,9 +47263,15 @@
   "1052": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "N",
@@ -46437,9 +47325,15 @@
   "1053": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "N",
@@ -46484,10 +47378,10 @@
   },
   "1054": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -46545,9 +47439,15 @@
   "1055": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -46588,10 +47488,10 @@
   },
   "1056": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -46636,10 +47536,10 @@
   },
   "1057": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -46736,10 +47636,10 @@
   },
   "1059": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -46792,10 +47692,10 @@
   },
   "1060": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "E",
@@ -46913,9 +47813,15 @@
   "1062": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -46960,10 +47866,10 @@
   },
   "1063": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SE",
@@ -47076,10 +47982,10 @@
   },
   "1065": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -47124,10 +48030,10 @@
   },
   "1066": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -47184,10 +48090,10 @@
   },
   "1067": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -47240,10 +48146,10 @@
   },
   "1068": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "SW",
@@ -47289,9 +48195,15 @@
   "1069": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -47349,9 +48261,15 @@
   "1070": {
    "class": {
     "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "goalie",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category goalie?"
+    }
    },
    "direction": {
     "value": "W",
@@ -47392,10 +48310,10 @@
   },
   "1071": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "goalie",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "W",
@@ -47437,9 +48355,15 @@
   "1072": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "N",
@@ -47497,9 +48421,15 @@
   "1073": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "N",
@@ -47557,9 +48487,15 @@
   "1074": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -47616,10 +48552,10 @@
   },
   "1075": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -47677,9 +48613,15 @@
   "1076": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "E",
@@ -47721,9 +48663,15 @@
   "1077": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "E",
@@ -47777,9 +48725,15 @@
   "1078": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -47837,9 +48791,15 @@
   "1079": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -47897,9 +48857,15 @@
   "1080": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "S",
@@ -47945,9 +48911,15 @@
   "1081": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category fight?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category fight?"
+    }
    },
    "direction": {
     "value": "S",
@@ -48005,9 +48977,15 @@
   "1082": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -48065,9 +49043,15 @@
   "1083": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -48129,9 +49113,15 @@
   "1084": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "W",
@@ -48173,9 +49163,15 @@
   "1085": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "W",
@@ -48228,18 +49224,24 @@
   },
   "1086": {
    "class": {
-    "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "1087": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -48285,9 +49287,15 @@
   "1088": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "N",
@@ -48341,9 +49349,15 @@
   "1089": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "N",
@@ -48401,9 +49415,15 @@
   "1090": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -48457,9 +49477,15 @@
   "1091": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NE",
@@ -48505,9 +49531,15 @@
   "1092": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "E",
@@ -48549,9 +49581,15 @@
   "1093": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "E",
@@ -48593,9 +49631,15 @@
   "1094": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -48649,9 +49693,15 @@
   "1095": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -48701,9 +49751,15 @@
   "1096": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "S",
@@ -48744,10 +49800,10 @@
   },
   "1097": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -48805,9 +49861,15 @@
   "1098": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -48861,9 +49923,15 @@
   "1099": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -48917,9 +49985,15 @@
   "1100": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "W",
@@ -48961,9 +50035,15 @@
   "1101": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "W",
@@ -49017,9 +50097,15 @@
   "1102": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "NW",
@@ -49072,10 +50158,10 @@
   },
   "1103": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NW",
@@ -49469,9 +50555,15 @@
   "1110": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "E",
@@ -49513,9 +50605,15 @@
   "1111": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "E",
@@ -49556,10 +50654,10 @@
   },
   "1112": {
    "class": {
-    "value": "exclude",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category nonplayer?"
+    "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "1113": {
@@ -49595,9 +50693,15 @@
   "1114": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -49625,9 +50729,15 @@
   "1115": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "SE",
@@ -49655,9 +50765,15 @@
   "1116": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "S",
@@ -49711,9 +50827,15 @@
   "1117": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "S",
@@ -49767,9 +50889,15 @@
   "1118": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "S",
@@ -49823,9 +50951,15 @@
   "1119": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category celebration?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category celebration?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -49879,9 +51013,15 @@
   "1120": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -49923,9 +51063,15 @@
   "1121": {
    "class": {
     "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "player",
+     "src": "auto",
+     "conf": 0.5,
+     "why": "census category player?"
+    }
    },
    "direction": {
     "value": "SW",
@@ -50288,10 +51434,10 @@
   },
   "1128": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -50328,10 +51474,10 @@
   },
   "1129": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "NE",
@@ -50368,10 +51514,10 @@
   },
   "1130": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -50408,10 +51554,10 @@
   },
   "1131": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
@@ -50448,10 +51594,10 @@
   },
   "1132": {
    "class": {
-    "value": "player",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category player?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "N",
@@ -50488,10 +51634,10 @@
   },
   "1133": {
    "class": {
-    "value": "goalie",
-    "src": "auto",
-    "conf": 0.5,
-    "why": "census category goalie?"
+    "value": "exclude",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "direction": {
     "value": "S",
