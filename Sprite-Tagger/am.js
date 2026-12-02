@@ -2,7 +2,7 @@
    Explicit links are stored as edges in data/anim_map.json. Equivalence classes are computed with union-find over
    the approved edges, so 93G-94G plus 94G-95PC makes 93G and 95 PC "inferred" (with the chain). Removing an edge
    recomputes the classes. SPA links suggest SPF and frame links (by sequence order per direction); SPF links
-   suggest SPA links (when all or most of their groups link). Suggestions are computed, not stored; dismissing one
+   suggest SPA links (when all or most of their groups link). Computed suggestions are not stored; auto guesses (scripts/build_anim_guesses.py) are stored as state suggested; dismissing one
    stores a "rejected" edge so it stays dismissed. Abdul's "93S" means 93G here: the 93S set was dropped. */
 const AM_GAMES={
   '93G':{anims:'data/anims_93g.json',frames:'frames/93g.anim.frames.json',zones:'zones/genesis94.json',origins:'data/origins_93g.json',label:'93G',
@@ -13,7 +13,7 @@ const AM_GAMES={
 const AM_ORDER=['94G','93G','94S','95PC'];
 const AM_FILE='anim_map.json';
 const AM_FMT=1;
-const AM_ABOUT='Animation Map for the Sprite Tagger. links: explicit links between two nodes of different games, state approved or rejected (a dismissed suggestion). Node id = "<game>|<kind>|<id>": kind spa (id = SPA name, e.g. SPAskate or PCSPA@673), spf (id = SPF name, or "#<start>-<end>" for an unnamed frame range) or frame (id = frame number in that game\'s own numbering: 95 PC from 0, consoles from 1). Equivalence classes, inferred links (through a chain) and suggestions are computed from the approved links when the file is read; they are not stored. Game-agnostic: any game key may appear.';
+const AM_ABOUT='Animation Map for the Sprite Tagger. links: explicit links between two nodes of different games, state approved, rejected (a dismissed suggestion) or suggested (an auto guess with src guess, conf high/medium/low, score and why). Node id = "<game>|<kind>|<id>": kind spa (id = SPA name, e.g. SPAskate or PCSPA@673), spf (id = SPF name, or "#<start>-<end>" for an unnamed frame range) or frame (id = frame number in that game\'s own numbering: 95 PC from 0, consoles from 1). Equivalence classes, inferred links (through a chain) and suggestions are computed from the approved links when the file is read; they are not stored. Game-agnostic: any game key may appear.';
 const AM_DIRN=['N','NE','E','SE','S','SW','W','NW'];
 const AM_TICK_SPF=8;   // SPF-group preview: ticks per frame
 const AM={open:false,loaded:false,loading:null,G:{},hints:null,map:null,level:'spa',src:{game:'94G',id:null},dir:'4',
@@ -111,6 +111,9 @@ function amSuggest(){
   const add=(a,b,kind,w,why,from)=>{if(a===b)return;const pa=amParse(a),pb=amParse(b);if(pa.game===pb.game)return;
     const k=amPair(a,b);if(C.direct.has(k)||C.rej.has(k))return;if(C.root.get(a)!=null&&C.root.get(a)===C.root.get(b))return;
     let s=by.get(k);if(!s){s={a,b,kind,n:0,why:[],from,conflict:false};by.set(k,s)}s.n+=w;if(s.why.length<4&&!s.why.includes(why))s.why.push(why)};
+  // 0. stored guesses (state 'suggested', scripts/build_anim_guesses.py): names, census, pixel matches
+  const CW={high:3,medium:2,low:1};
+  for(const L of AM.map.links)if(L.state==='suggested'){add(L.a,L.b,L.kind,CW[L.conf]||1,L.why||'auto guess','guess');const s=by.get(amPair(L.a,L.b));if(s){s.conf=L.conf;s.stored=true}}
   const classPairs=kind=>{const out=[];for(const m of C.members.values()){if(amParse(m[0]).kind!==kind)continue;
     for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++)if(amParse(m[i]).game!==amParse(m[j]).game)out.push([m[i],m[j]])}return out};
   // 1. linked SPAs (direct or inferred) -> frames + SPF groups, by unique-frame order per shared direction
@@ -172,6 +175,16 @@ function amUnlink(a,b){const k=amPair(a,b);if(!AM.cls.direct.has(k)){const ch=am
 function amReject(a,b){amEdit(()=>{const k=amPair(a,b);AM.map.links=AM.map.links.filter(L=>amPair(L.a,L.b)!==k);
   AM.map.links.push({a:a<b?a:b,b:a<b?b:a,kind:amParse(a).kind,state:'rejected',src:'human',at:new Date().toISOString()})},'Dismissed the suggestion '+amLabel(a)+' \u2194 '+amLabel(b)+'.')}
 function amApproveSug(s){amLink(s.a,s.b,'suggestion',s.why.join('; '))}
+// approve many suggestions in one undo step; conflicting ones are skipped (approve them one by one)
+function amApproveAll(level,only){const all=(only||AM.sug.list).filter(s=>!level||s.kind===level);const ok=all.filter(s=>!s.conflict);
+  if(!ok.length)return amHint('No suggestions to approve'+(all.length?' ('+all.length+' in conflict: approve or dismiss those one by one)':'')+'.');
+  const by={high:0,medium:0,low:0,computed:0};for(const s of ok)by[s.conf||'computed']++;
+  const msg='Approve '+ok.length+' suggestion(s)'+(level?' at '+level.toUpperCase()+' level':only?' listed at this level':' (all levels)')+'?\n\nhigh '+by.high+' \u2022 medium '+by.medium+' \u2022 low '+by.low+' \u2022 from links '+by.computed+
+    (all.length>ok.length?'\n'+(all.length-ok.length)+' in conflict are skipped.':'')+'\n\nUndo (Ctrl+Z) reverts the whole batch. Rejected stays rejected.';
+  if(!confirm(msg))return;const now=new Date().toISOString();
+  amEdit(()=>{const ks=new Set(ok.map(s=>amPair(s.a,s.b)));AM.map.links=AM.map.links.filter(L=>!ks.has(amPair(L.a,L.b)));
+    for(const s of ok){const L={a:s.a<s.b?s.a:s.b,b:s.a<s.b?s.b:s.a,kind:s.kind,state:'approved',src:'suggestion',at:now,why:s.why.join('; ')};if(s.conf)L.conf=s.conf;AM.map.links.push(L)}},
+    'Approved '+ok.length+' suggestion(s) in one step (Ctrl+Z undoes it).')}
 function amUndo(){if(AM.histI<=0)return;AM.histI--;AM.map.links=JSON.parse(AM.hist[AM.histI]);amRecompute();amRender()}
 function amRedo(){if(AM.histI>=AM.hist.length-1)return;AM.histI++;AM.map.links=JSON.parse(AM.hist[AM.histI]);amRecompute();amRender()}
 function amDirty(){return !!AM.map&&amText()!==S.amSaved}
@@ -301,7 +314,7 @@ function amCard(srcKey,it){
     '<button class="amlink" data-ico="link" data-ico-lock data-tip="Link this target to the source (approved)">Link</button>';
   return '<div class="amcard am-c-'+st+(s&&s.conflict?' am-c-conflict':'')+'" data-key="'+esc(it.key)+'"><div class="amcv"><canvas></canvas></div>'+
     '<div class="amcname" data-tip="'+esc(amLabel(it.key)+(extra?'\n'+extra:''))+'">'+esc(it.name)+'</div>'+
-    '<div class="amchips">'+amChip(st,extra)+(s&&s.conflict?amChip('conflict',s.cwhy||''):'')+(st==='inferred'&&it.chain?'<span class="amchain">via '+esc(it.chain.slice(1,-1).map(k=>amLabel(k)).join(' \u2192 '))+'</span>':'')+'</div>'+
+    '<div class="amchips">'+amChip(st,extra)+(st==='suggested'&&s&&s.conf?'<span class="amconfc am-conf-'+s.conf+'" data-tip="Auto guess confidence">'+s.conf+'</span>':'')+(s&&s.conflict?amChip('conflict',s.cwhy||''):'')+(st==='inferred'&&it.chain?'<span class="amchain">via '+esc(it.chain.slice(1,-1).map(k=>amLabel(k)).join(' \u2192 '))+'</span>':'')+'</div>'+
     '<div class="ambtns">'+btns+'</div></div>'}
 function amOptions(g,all){const G=AM.G[g];const lab=it=>{const p=amParse(it.key);if(p.kind==='spf'){const s=G.spfById[p.id];return it.name+(s&&s.named?' ('+s.start+(s.end>s.start?'\u2013'+s.end:'')+')':'')}return it.name+(it.name!==p.id?' ('+p.id+')':'')};
   const opt=it=>'<option value="'+esc(it.key)+'">'+esc(lab(it))+'</option>';
@@ -333,11 +346,14 @@ function amRenderLinks(){
     return '<div class="amclass'+(cc.has(r)?' am-c-conflict':'')+'"><div class="ammembers">'+m.map(k=>'<button class="ammem" data-key="'+esc(k)+'" data-ico-lock data-tip="Show '+esc(amLabel(k))+' as the source">'+esc(amLabel(k))+'</button>').join('')+(cc.has(r)?amChip('conflict','two or more members from '+cc.get(r).join(', ')):'')+'</div>'+(inf.length?'<ul>'+inf.join('')+'</ul>':'')+'</div>'}).join('');
   const sug=AM.sug.list.filter(s=>s.kind===lv||(lv==='spf'&&s.kind==='frame'));
   const show=sug.slice(0,60);
-  const sugHTML=show.map(s=>'<li data-pair="'+esc(amPair(s.a,s.b))+'">'+amChip('suggested',s.why.join('\n'))+(s.conflict?amChip('conflict',s.cwhy||''):'')+' <span class="amkind">'+s.kind.toUpperCase()+'</span> '+esc(amLabel(s.a))+' \u2194 '+esc(amLabel(s.b))+' <span class="amdim">'+esc(s.why[0]||'')+'</span> '+
+  const sugHTML=show.map(s=>'<li data-pair="'+esc(amPair(s.a,s.b))+'">'+amChip('suggested',s.why.join('\n'))+(s.conflict?amChip('conflict',s.cwhy||''):'')+(s.conf?' <span class="amconfc am-conf-'+s.conf+'" data-tip="Auto guess confidence">'+s.conf+'</span>':'')+' <span class="amkind">'+s.kind.toUpperCase()+'</span> '+esc(amLabel(s.a))+' \u2194 '+esc(amLabel(s.b))+' <span class="amdim">'+esc(s.why[0]||'')+'</span> '+
     '<button class="amsappr" data-ico="check" data-ico-lock data-tip="Approve this suggestion">Approve</button><button class="amsrej" data-ico="x" data-ico-lock data-tip="Dismiss this suggestion">Dismiss</button></li>').join('');
   $('#amlinks').innerHTML='<h3>Linked classes ('+(lv==='spa'?'SPA':'SPF')+') <span class="amdim">'+cls.length+'</span></h3>'+(clsHTML||'<div class="amdim">No links at this level yet.</div>')+
-    '<h3>Suggestions <span class="amdim">'+sug.length+(sug.length>show.length?' (first '+show.length+')':'')+'</span></h3>'+(sugHTML?'<ul class="amsugs">'+sugHTML+'</ul>':'<div class="amdim">None. Link two animations (or SPF groups) and the related links are suggested here.</div>');
+    '<h3>Suggestions <span class="amdim">'+sug.length+(sug.length>show.length?' (first '+show.length+')':'')+'</span> '+
+      '<button id="amapprall" data-ico="check" data-ico-lock data-tip="Approve every suggestion at every level (SPA, SPF and frame) that is not in conflict. Asks first with the count; Ctrl+Z undoes the batch">Approve all ('+AM.sug.list.filter(s=>!s.conflict).length+')</button>'+
+      '<button id="amapprlv" data-ico="check" data-ico-lock data-tip="Approve the suggestions listed here (this level) that are not in conflict">Approve this level ('+sug.filter(s=>!s.conflict).length+')</button></h3>'+(sugHTML?'<ul class="amsugs">'+sugHTML+'</ul>':'<div class="amdim">None. Link two animations (or SPF groups) and the related links are suggested here.</div>');
   $$('#amlinks .ammem').forEach(b=>b.onclick=()=>{const p=amParse(b.dataset.key);AM.src={game:p.game,id:b.dataset.key};if(p.kind!=='frame')AM.level=p.kind;amRender()});
+  $('#amapprall').onclick=()=>amApproveAll(null);$('#amapprlv').onclick=()=>amApproveAll(null,sug);
   $$('#amlinks .amsugs li').forEach(li=>{const s=AM.sug.byPair.get(li.dataset.pair);li.querySelector('.amsappr').onclick=()=>amApproveSug(s);li.querySelector('.amsrej').onclick=()=>amReject(s.a,s.b)})}
 
 /* ---------- wiring ---------- */
