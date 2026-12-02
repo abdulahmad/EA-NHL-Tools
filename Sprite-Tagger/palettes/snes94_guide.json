@@ -3,7 +3,7 @@
  "version": 3,
  "game": "94S",
  "name": "NHL 94 SNES guide palette (shaded parts, Abdul Genesis hues)",
- "about": "Guide colours for 94S sprite palette indices (tagger values 32+index), in the style of Abdul's Genesis guide: each part (yoke, jersey, sleeves, socks, pants, armband/stripes) uses one hue, with light / medium / dark indices as brightness steps of that hue, so a sprite still looks normally shaded and each zone stays distinct enough to tell apart. Locked indices keep the SNES game colour. Mapped indices use Abdul's Genesis guide colour via zone_map.json, or a brightness step of that hue when several SNES indices share one Genesis colour. Remaining guesses are 33 (skate) and 36 (pants). Abdul confirmed (t1676u, waist and sock bands t1677u, bottom sock t1679u): 38 inner yoke, 45 outer yoke, 37 socks, 40 top arm / top waist / top sock / side pant front stripe, 42 middle arm / middle waist / side pant rear / bottom sock stripe, 41 bottom arm / bottom waist stripe. 35 and 43 are distinct brightnesses of the jersey blue. The previous unique-per-index \"corrupted\" palette is not kept in the picker.",
+ "about": "Guide colours for 94S sprite palette indices (tagger values 32+index), in the style of Abdul's Genesis guide: each part (yoke, jersey, sleeves, socks, pants, armband/stripes) uses one hue, with light / medium / dark indices as brightness steps of that hue, so a sprite still looks normally shaded and each zone stays distinct enough to tell apart. Locked indices keep the SNES game colour. Mapped indices use Abdul's Genesis guide colour via zone_map.json, or a brightness step of that hue when several SNES indices share one Genesis colour. No remaining colour guesses. Abdul confirmed (t1676u, waist and sock bands t1677u, bottom sock t1679u): 38 inner yoke, 45 outer yoke, 37 socks, 40 top arm / top waist / top sock / side pant front stripe, 42 middle arm / middle waist / side pant rear / bottom sock stripe, 41 bottom arm / bottom waist stripe; and after the sample 40 overlay, 33 skate blade, 36 pants, 34 skate / stick tape (still the locked black). 35 and 43 are distinct brightnesses of the jersey blue. The previous unique-per-index \"corrupted\" palette is not kept in the picker.",
  "source": "Abdul Genesis colours: palettes/abdul_genesis_fight_psd.json (from NHL-exclusive-sprites-PC-colors/abdul/abdul_expanded.psd). Mapping: palettes/zone_map.json. Locked colours: NHL94SNES src/routines/setup/setplayercolors.asm (SetTeamColors), Extracted/data/gfx/Pals/*.pal. Roles: Abdul t1676u / t1677u / t1679u for yoke and stripes; team-palette ramps across the 56 uniforms, plus where each index sits on 94S frames (frames/94s.anim.frames.json).",
  "produced_by": "scripts/build_snes_guide.py",
  "locked_snes_indices": [
@@ -13,10 +13,7 @@
   14,
   15
  ],
- "guesses": [
-  33,
-  36
- ],
+ "guesses": [],
  "shade_groups": [
   {
    "part": "yoke",
@@ -67,7 +64,7 @@
     36
    ],
    "shades": {
-    "36": "dark (guess); only pants index on SNES"
+    "36": "dark; only pants index on SNES"
    }
   },
   {
@@ -77,7 +74,7 @@
     33
    ],
    "shades": {
-    "33": "dark (guess)"
+    "33": "dark (skate blade)"
    }
   },
   {
@@ -92,7 +89,7 @@
    ],
    "shades": {
     "32": "transparent",
-    "34": "black",
+    "34": "skate / stick tape (locked black)",
     "39": "skin",
     "46": "stick",
     "47": "ice shadow"
@@ -208,8 +205,8 @@
    "role": "skate blade",
    "shade": "dark",
    "part": "skate",
-   "guess": true,
-   "source": "guess: zone_map lists 33 as ambiguous (overlap 0.20 with Genesis 33). Closest role is skate blade: the index is a near-locked light grey in 55/56 team palettes (BOSh is the one darker grey), sits on the skates, and is the most frequent neighbour of the black outline (34). Colour is Abdul Genesis 33 (36,36,36), not the in-game light grey.",
+   "guess": false,
+   "source": "Abdul confirmed 33 = skate blade (after sample 40 overlay, frames 194 and 54). zone_map lists 33 as census-ambiguous (overlap 0.20 with Genesis 33). The index sits on the blades, neighbouring the locked black (34). Colour is Abdul Genesis 33 (36,36,36), not the in-game light grey.",
    "genesis_colour": 33,
    "team_colours": 2,
    "zone_map": {
@@ -245,10 +242,10 @@
     0,
     0
    ],
-   "role": "black (outline, gloves, boots, eyes on some frames)",
-   "part": "black",
+   "role": "skate / stick tape",
+   "part": "skate",
    "guess": false,
-   "source": "same colour in all 56 Home/AwayUniformPalettes entries (Extracted/data/gfx/Pals/<team>h.pal, <team>v.pal), copied to CGRAM rows 12/13 by SetTeamColors in src/routines/setup/setplayercolors.asm"
+   "source": "Abdul confirmed 34 = skate / stick tape. Still the locked black (same colour in all 56 Home/AwayUniformPalettes, copied to CGRAM rows 12/13 by SetTeamColors in src/routines/setup/setplayercolors.asm). Also used for outline, gloves, boots and eyes on some frames. RGB unchanged (label only)."
   },
   {
    "index": 35,
@@ -299,11 +296,11 @@
     72,
     72
    ],
-   "role": "pants dark",
+   "role": "pants",
    "shade": "dark",
    "part": "pants",
-   "guess": true,
-   "source": "guess: zone_map lists 36 as ambiguous (overlap 0.32/0.23/0.21 with Genesis pants 36/37/35; team colours closest to 35 and 34). Role is pants: pixels sit on the hips and legs (median relative y 0.57), and the colour is very dark (equal to black in 27/56 palettes, median luminance 0.004). Closest role colour is Abdul Genesis 35, pants dark (72,72,72). SNES has only this one pants index.",
+   "guess": false,
+   "source": "Abdul confirmed 36 = pants (after sample 40 overlay, frames 194 and 54). zone_map lists 36 as census-ambiguous (overlap 0.32/0.23/0.21 with Genesis pants 36/37/35; team colours closest to 35 and 34). Pixels sit on the hips and legs. Colour is Abdul Genesis 35, pants dark (72,72,72). SNES has only this one pants index.",
    "genesis_colour": 35,
    "team_colours": 17,
    "zone_map": {

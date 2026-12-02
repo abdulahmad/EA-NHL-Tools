@@ -5,8 +5,8 @@ jersey/yoke/socks pixel (panel A) and every armband/stripes pixel (panel B), plu
 copy and a swatch legend.
 
 samples/40_snes94_pants_skate_overlay.png: frames 194 (SPAcelebrate S) and 54 (SPAskate E),
-numbers on every pixel of the still-guessed indices 33 and 36, with neighbouring 34 (black)
-and 37/40/42 numbered smaller for context. Other zones are dimmed.
+numbers on every pixel of 33 (skate blade) and 36 (pants), with neighbouring 34 (skate /
+stick tape, locked black) and 37/40/42 numbered smaller for context. Other zones are dimmed.
 
 Run from Sprite-Tagger/ after build_snes_guide.py.
 """
@@ -22,7 +22,7 @@ ROLE = {
     45: 'outer yoke', 35: 'sleeves', 43: 'jersey mid',
     37: 'socks', 44: 'jersey light', 38: 'inner yoke',
     42: 'mid + sock', 40: 'top stripe', 41: 'arm / waist',
-    33: 'GUESS skate', 36: 'GUESS pants', 34: 'black',
+    33: 'skate blade', 36: 'pants', 34: 'skate/tape',
 }
 BG = (20, 22, 28)
 GRID = (70, 74, 84)
@@ -205,7 +205,7 @@ def main():
     print(out, im.size, 'cell', cell, 'frame', w, h)
 
 
-# 33 (guessed skate) and 36 (guessed pants), plus neighbouring 34 / 37 / 40 / 42.
+# 33 (skate blade) and 36 (pants), plus neighbouring 34 / 37 / 40 / 42.
 # Frame 194 (celebrate S) shows the pants clearly but only a few skate pixels;
 # frame 54 (SPAskate E, a side stride) shows both.
 PS_FRAMES = (
@@ -259,9 +259,9 @@ def pants_skate():
           'panels', [p.size for p in panels], 'thumb_w', thumb_w)
     im = Image.new('RGB', (W, H), BG)
     dr = ImageDraw.Draw(im)
-    dr.text((12, 6), '94S  pants / skate guesses   (33 and 36)', font=F(28), fill=TITLE)
+    dr.text((12, 6), '94S  pants and skate   (33, 34 and 36)', font=F(28), fill=TITLE)
     dr.text((12, 40),
-            'SNES guide palette.  Big numbers: 33 and 36 (still guesses).  Smaller numbers: 34 black, 37 socks, 40 / 42 stripes.',
+            'SNES guide palette.  Big numbers: 33 skate blade and 36 pants (confirmed).  Smaller numbers: 34 skate/tape, 37 socks, 40 / 42 stripes.',
             font=F(15), fill=MUTED)
     dr.text((12, 58),
             'Gold outline = 33.   Cyan outline = 36.   Light outline = 34, so the black is visible.  Other pixels are dimmed.',
@@ -274,7 +274,7 @@ def pants_skate():
         im.paste(clean, (x, y + 20))
         x += tw
     lx = x + 4
-    dr.text((lx, y), 'GUESS', font=F(18), fill=GOLD)
+    dr.text((lx, y), 'confirmed', font=F(18), fill=GOLD)
     swatch_row(dr, pal, lx, y + 22, PS_FOCUS, sw=50, col_w=100)
     yb = y + 22 + 50 + 20
     dr.text((lx, yb), 'neighbours', font=F(18), fill=GOLD)
@@ -293,7 +293,7 @@ def pants_skate():
     im.paste(panels[0], (x0, y))
     im.paste(panels[1], (x0 + panels[0].size[0] + gap, y))
     dr.text((12, H - 22),
-            '33 is guessed as skate blade, 36 as pants.  These numbers are so the roles can be named from the pixels.',
+            '33 skate blade and 36 pants are confirmed.  34 is still the locked black (skate / stick tape).',
             font=F(13), fill=(180, 180, 180))
     out = 'samples/40_snes94_pants_skate_overlay.png'
     im.save(out)
