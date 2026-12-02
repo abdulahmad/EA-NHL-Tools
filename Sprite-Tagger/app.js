@@ -52,7 +52,9 @@ function setData(t,f,z){
   const L=$('#layer');L.innerHTML='';
   for(const[k,v]of Object.entries(S.tags.layers)){if(v.status==='planned'||v.kind==='region')continue;const o=document.createElement('option');o.value=k;o.textContent=k;L.appendChild(o)}
   if(!S.tags.layers[S.layer]||S.tags.layers[S.layer].kind==='region')S.layer='direction';L.value=S.layer;
-  buildFilter();resetHist();render();updateSide();
+  buildFilter();resetHist();
+  if(CZ.open&&!(GAMES[S.game]&&GAMES[S.game].czones))czClose();else if(CZ.open)czBtn();
+  render();updateSide();
 }
 
 const GROUPC={outline:[0,0,0],skin:[255,200,160],arm:[255,140,0],yoke:[255,235,0],jersey:[70,130,255],pants:[190,60,255],socks:[0,215,255],
@@ -133,7 +135,7 @@ function buildFilter(){
   if(L.kind==='region'){
     const sw=document.createElement('button');sw.textContent='Swap L \u21C4 R';sw.dataset.tip='Swap the _L and _R sub-zones on the selected frames';sw.onclick=swapLR;B.appendChild(sw);
   }
-  const acc=document.createElement('button');acc.textContent='\u2714 Accept as correct';acc.dataset.tip='Mark the selected frames reviewed and keep their value (Enter)';acc.onclick=accept;B.appendChild(acc);
+  const acc=document.createElement('button');acc.textContent='Accept as correct';acc.dataset.tip='Mark the selected frames reviewed and keep their value (Enter)';acc.onclick=accept;B.appendChild(acc);
   const cl=document.createElement('button');cl.textContent='Clear value';cl.dataset.tip='Remove the value on the selected frames (shows as untagged)';cl.onclick=()=>setVal(null);B.appendChild(cl);
   const all=document.createElement('button');all.textContent='Select all shown';all.dataset.tip='Select every frame in the current view (Ctrl+A)';all.onclick=()=>{S.order.forEach(f=>S.sel.add(f));paintSel()};B.appendChild(all);
   const zm=document.createElement('button');zm.textContent='Zoom frame \uD83D\uDD0D';zm.dataset.tip='Open the selected (or first) frame big, for pixel work (Z or double-click)';zm.onclick=()=>openZoom([...S.sel][0]||S.order[0]);B.appendChild(zm);
@@ -184,12 +186,13 @@ function render(){
     sheet.appendChild(c);
   }
   status();
+  if(CZ.open){CZ.ver++;czSetFrames();czPanel()}   // Colour Zones follows Show / Filter / Layer / Colours live
 }
 function status(msg){
   if(msg){$('#status').innerHTML=msg;return}
   const all=Object.keys(S.tags.frames).length;const rv=Object.keys(S.tags.frames).filter(f=>isRev(layerVal(f))).length;
   $('#status').innerHTML='<b>'+S.game+'</b> \u2022 showing <b>'+S.order.length+'</b> of '+all+' frames \u2022 selected <b>'+S.sel.size+'</b> \u2022 '+S.layer+' reviewed '+rv+'/'+all+
-   ' \u2022 badge: dashed = auto, <span style="color:#3fa9ff">blue dashed = ambiguous / low confidence</span>, white = reviewed \u2714 \u2022 '+(S.dirty?'<b style="color:#ffd400">'+S.dirty+' unsaved change(s)</b>':'saved');
+   ' \u2022 badge: dashed = auto, <span style="color:#5ab4ff">blue dashed = ambiguous / low confidence</span>, white = reviewed \u2714 \u2022 '+(S.dirty?'<b style="color:#f0b429">'+S.dirty+' unsaved change(s)</b>':'saved');
 }
 function paintSel(){$$('.cell').forEach(c=>c.classList.toggle('sel',S.sel.has(+c.dataset.f)));status();syncQBtn();updateSide()}
 
@@ -268,7 +271,7 @@ addEventListener('mouseup',()=>{
 wrap.addEventListener('dblclick',e=>{const c=e.target.closest('.cell');if(c)openZoom(+c.dataset.f)});
 wrap.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const z=$('#zoom');z.value=Math.max(1,Math.min(16,+z.value+(e.deltaY<0?1:-1)));render()},{passive:false});
 addEventListener('keydown',e=>{
-  if(e.target.tagName==='INPUT'&&e.target.type==='text')return;
+  if(e.target.tagName==='INPUT'&&(e.target.type==='text'||e.target.type==='number'))return;
   if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z'||e.key==='y'||e.key==='Y')){
     e.preventDefault();if(e.key==='y'||e.key==='Y'||e.shiftKey)redo();else undo();return}
   if(CZ.open){czKeyDown(e);return}
@@ -471,8 +474,8 @@ $('#adjbtn').onclick=()=>{
   modal('');showAdj(k,'4');
 };
 
-$('#helpbtn').onclick=()=>modal('<h2>How to tag</h2><ul>'+
- '<li><b>Pick a layer</b> (class, direction, orientation). Each frame shows its value under it. Dashed = auto guess, <span style="color:#3fa9ff">blue dashed</span> = ambiguous or low confidence, white \u2714 = reviewed.</li>'+
+$('#helpbtn').onclick=()=>CZ.open?czHelp():modal('<h2>How to tag</h2><ul>'+
+ '<li><b>Pick a layer</b> (class, direction, orientation). Each frame shows its value under it. Dashed = auto guess, <span style="color:#5ab4ff">blue dashed</span> = ambiguous or low confidence, white \u2714 = reviewed.</li>'+
  '<li><b>Set class</b> on the selected frames with the Player / Goalie / Excluded buttons on the toolbar (or in the zoom view). Multi-select works. The change is marked reviewed (white badge) and saved in the tag file; <code>build_tags.py</code> / <code>build_exclusives.py</code> will not overwrite a reviewed class. <b>Show Excluded</b> is off by default for every set (your choice is remembered if you tick it). Setting a frame to Excluded does <i>not</i> turn that checkbox on; while Excluded is hidden the frame simply disappears from the grid.</li>'+
  '<li><b>Questionable</b> flags a frame\'s direction as something to revisit. It is stored separately (<code>dir_questionable</code>) and does not change the direction value or reviewed state. The gold <b>?  dir</b> badge marks it. Filter <i>Direction: questionable</i> lists them. The button is on the toolbar, the zoom view, and the animation sidebar, and works on a multi-selection.</li>'+
  '<li><b>Undo / Redo</b> (toolbar, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>) steps through every tag edit in this session (class, direction, questionable, accept, clear, paint, and bulk changes as one step). Undo still works after Save; unsaved is measured against the last save.</li>'+
@@ -480,7 +483,7 @@ $('#helpbtn').onclick=()=>modal('<h2>How to tag</h2><ul>'+
  '<li><b>Select</b>: click, <kbd>Shift</kbd>+click for a range, <kbd>Ctrl</kbd>+click to add/remove, or drag a box on empty space. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all shown, <kbd>Esc</kbd> clears. Click a frame to fill the <b>right-hand Animations sidebar</b> (collapsible): SPF groups, SPA animations, a direction rose (solid = this frame belongs to that direction, hatched = it does not), and a playable preview that uses the current Colours palette and the table timings. The preview starts on its own when you click a frame or pick an animation or direction (Pause is still there). Its box stays a fixed size for that animation and direction, with each frame anchored on the sprite origin (0,0), not the puck hotspot; it scales to the sidebar width. Drag the left edge of the sidebar to resize it.</li>'+
  '<li><b>Retag</b>: the value buttons or keys <kbd>1</kbd>-<kbd>8</kbd>. <kbd>Enter</kbd> accepts the current values as correct.</li>'+
  '<li><b>Zoom a frame</b>: double-click or <kbd>Z</kbd> (not Ctrl+Z, which is Undo). Hover pixels to see their palette zone. <kbd>\u2190</kbd>/<kbd>\u2192</kbd> step frames.</li>'+
- '<li><b>Colour Zones</b> (toolbar button, Genesis sets): many sprites at up to 48x, highlight palette zones, name what is inside each zone, and label pixels with pencil / rectangle / polygon / magic select. Its own <b>Help</b> lists the keys. Saved to <code>data/&lt;game&gt;.zones.json</code>, not the tag file.</li>'+
+ '<li><b>Colour Zones</b> (toolbar button, Genesis sets): many sprites at up to 48x, highlight palette zones, name what is inside each zone, and label pixels with pencil / rectangle / polygon / magic select. Its <b>Help</b> (same button while the view is open) lists the keys. Saved to <code>data/&lt;game&gt;.zones.json</code>, not the tag file. Zone and sub-names are game-wide. <b>Left / right always means the player\'s own body side</b>, not the screen side, also on mirrored or flipped frames.</li>'+
  '<li><b>Size</b>: slider (up to 16x) or <kbd>Ctrl</kbd>+wheel. Scroll to pan. For more zoom use Colour Zones (48x).</li>'+
  '<li><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) writes data/*.tags.json (only if a tag changed) and data/*.zones.json (only if zone names or labels changed) through serve.py. Then commit with git.</li></ul>');
 
@@ -556,7 +559,6 @@ function redo(){
 function updHistBtns(){
   const u=$('#undo'),r=$('#redo');if(!u)return;
   u.disabled=!(S.histI>0);r.disabled=!(S.histI>=0&&S.histI<S.hist.length-1);
-  const cu=$('#czundo'),cr=$('#czredo');if(cu){cu.disabled=u.disabled;cr.disabled=r.disabled}
 }
 
 /* ---------- direction: questionable flag (separate from value / reviewed) ---------- */

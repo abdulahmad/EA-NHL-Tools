@@ -5,15 +5,14 @@
 <link rel="stylesheet" href="app.css">
 </head><body>
 <div id="top"><header id="bar">
-  <span class="grp"><b>Game</b>
-    <select id="game" data-tip="Which tag file to load"><option value="94G">94G (Genesis, frames from 1)</option><option value="95PC">95 PC (frames from 0)</option><option value="93G">93G exclusives (not in 94G; frames from 1)</option><option value="94S">94S exclusives (not in 94G; frames from 1)</option></select></span>
-  <span class="grp"><b>Show</b>
-    <label data-tip="Player sprites (skaters)"><input type="checkbox" class="cls" value="player" checked> Players</label>
+  <div class="brand"><h1>NHL Sprite Tagger</h1><span>tag, name and label sprite colour zones</span></div>
+  <span class="grp"><b>Game</b><span class="ctl"><select id="game" data-tip="Which tag file to load"><option value="94G">94G (Genesis, frames from 1)</option><option value="95PC">95 PC (frames from 0)</option><option value="93G">93G exclusives (not in 94G; frames from 1)</option><option value="94S">94S exclusives (not in 94G; frames from 1)</option></select></span></span>
+  <span class="grp"><b>Show</b><span class="ctl"><label data-tip="Player sprites (skaters)"><input type="checkbox" class="cls" value="player" checked> Players</label>
     <label data-tip="Goalie sprites"><input type="checkbox" class="cls" value="goalie"> Goalies</label>
-    <label data-tip="Not a player or goalie sprite (puck, arrows, siren, glass...). Hidden unless ticked"><input type="checkbox" class="cls" value="exclude"> Excluded</label></span>
-  <span class="grp"><b>Layer</b> <select id="layer" data-tip="Which tag you are reviewing"></select></span>
-  <span class="grp"><b>Filter</b> <select id="vfilter" data-tip="Show only frames with this tag value or state"></select></span>
-  <span class="grp"><b>Colours</b> <select id="palmode" data-tip="How the sprites are coloured. Hover an entry for what it is.">
+    <label data-tip="Not a player or goalie sprite (puck, arrows, siren, glass...). Hidden unless ticked"><input type="checkbox" class="cls" value="exclude"> Excluded</label></span></span>
+  <span class="grp"><b>Layer</b><span class="ctl"><select id="layer" data-tip="Which tag you are reviewing"></select></span></span>
+  <span class="grp"><b>Filter</b><span class="ctl"><select id="vfilter" data-tip="Show only frames with this tag value or state"></select></span></span>
+  <span class="grp"><b>Colours</b><span class="ctl"><select id="palmode" data-tip="How the sprites are coloured. Hover an entry for what it is.">
     <option value="abdulgen" data-tip="Abdul's Genesis palette from his fight-sprite PSD (NHL-exclusive-sprites-PC-colors/abdul/abdul_expanded.psd). 95 PC frames go through the backport's PC zone to Genesis zone map">Abdul's Genesis palette (fight PSD)</option>
     <option value="gguide" data-tip="Zone-view colours, unique per Genesis index (tools/zones.py / pal3.py). Not Abdul's palette. 95 PC frames go through the PC to Genesis zone map">Zone-view colours (unique per index)</option>
     <option value="gpcguide" data-tip="The unique 95 PC guide palette backported onto Genesis indices (unique_pc_to_genesis_palette.csv from palette_backport.py). 95 PC frames go through the PC to Genesis zone map">95 PC guide palette backported to Genesis</option>
@@ -23,18 +22,19 @@
     <option value="pcteam" data-tip="A team's 95 PC jersey palette (HOMEPALS / AWAYPALS). 95 PC frames only: the 94 C port has no PC palettes">Team jersey, 95 PC</option>
   </select>
   <select id="team" data-tip="Team" hidden></select>
-  <select id="side" data-tip="Home or away jersey" hidden><option value="home">Home</option><option value="away">Away</option></select></span>
-  <span class="grp"><label data-tip="Put a heading above each tag value"><input type="checkbox" id="groupby" checked> Group</label></span>
-  <span class="grp"><b>Size</b> <input type="range" id="zoom" min="1" max="16" step="1" value="3" data-tip="Sprite size in the sheet (Ctrl + mouse wheel also works)"> <span id="zoomv">3x</span></span>
+  <select id="side" data-tip="Home or away jersey" hidden><option value="home">Home</option><option value="away">Away</option></select></span></span>
+  <span class="grp sheetonly"><b>View</b><span class="ctl"><label data-tip="Put a heading above each tag value"><input type="checkbox" id="groupby" checked> Group</label></span></span>
+  <span class="grp sheetonly"><b>Size</b><span class="ctl"><input type="range" id="zoom" min="1" max="16" step="1" value="3" data-tip="Sprite size in the sheet (Ctrl + mouse wheel also works)"> <span id="zoomv">3x</span></span></span>
   <span class="grp right">
     <button id="undo" data-tip="Undo the last tag edit (Ctrl+Z)" disabled>Undo</button>
     <button id="redo" data-tip="Redo (Ctrl+Y or Ctrl+Shift+Z)" disabled>Redo</button>
     <button id="save" data-tip="Write the tag file back into data/ (needs serve.py; otherwise asks where to save)">Save</button>
-    <button id="download" data-tip="Download the tag file as JSON">Download</button>
-    <button id="openfiles" data-tip="Opened without serve.py? Pick the tag, frames and zones JSON files here">Open files</button>
+    <button id="download" class="sheetonly" data-tip="Download the tag file as JSON">Download</button>
+    <button id="openfiles" class="sheetonly" data-tip="Opened without serve.py? Pick the tag, frames and zones JSON files here">Open files</button>
     <input type="file" id="filepick" multiple accept=".json" hidden>
+    <button id="czdl" class="czonly" data-tip="Download the Colour Zones file as JSON">Download zones</button>
     <button id="czbtn" data-tip="Colour Zones">Colour Zones</button>
-    <button id="adjbtn" data-tip="Which zones touch which, counted over the whole sheet. Toggle 4-neighbour (up/down/left/right) or 8-neighbour (includes diagonals). Cells show count and % of that row's contacts.">Adjacency</button>
+    <button id="adjbtn" class="sheetonly" data-tip="Which zones touch which, counted over the whole sheet. Toggle 4-neighbour (up/down/left/right) or 8-neighbour (includes diagonals). Cells show count and % of that row's contacts.">Adjacency</button>
     <button id="helpbtn" data-tip="Keys and how tagging works">Help</button>
   </span>
 </header>
@@ -101,22 +101,28 @@
 
 <div id="czview" hidden>
   <div id="cztop">
-    <button id="czclose" data-tip="Back to the sheet (Esc when nothing is selected)">Close &#10005;</button>
-    <b id="cztitle">Colour Zones</b>
-    <span class="grp"><label data-tip="Only the frames selected in the sheet (otherwise every frame the sheet shows)"><input type="checkbox" id="czonlysel"> Selected frames only</label>
-      <label data-tip="Sprites per row">Columns <input type="number" id="czcols" min="1" max="60" value="8"></label></span>
-    <span class="grp"><b>Zoom</b> <button id="czzout" data-tip="Zoom out (wheel down, Ctrl+-)">&minus;</button><select id="czzsel" data-tip="Zoom level, up to 48x"></select><button id="czzin" data-tip="Zoom in (wheel up, Ctrl+=)">+</button><button id="czfit" data-tip="Fit the columns to the width (Ctrl+0)">Fit</button></span>
-    <span class="grp" id="cztools"></span>
-    <span class="grp" id="czmodes"></span>
-    <span class="grp"><button id="czapply" class="czgo" data-tip="Give the selected pixels the current sub-name label (only pixels of that label's zone)">Apply selection &rarr; label</button>
+    <span class="grp"><b>Frame</b><span class="ctl">
+      <button id="czprev" data-tip="Previous sprite in the current list (Left arrow)">Prev</button>
+      <input type="number" id="czgoto" min="0" placeholder="#" data-tip="Type a frame number and press Enter to jump to it">
+      <button id="cznext" data-tip="Next sprite in the current list (Right arrow)">Next</button>
+      <span id="czpos"></span></span></span>
+    <span class="grp"><b>Sprites</b><span class="ctl">
+      <button id="czsolo" data-tip="Show only the active sprite (Prev / Next then step through the list), or every sprite of the list">All sprites</button>
+      <label data-tip="Only the frames selected in the sheet (otherwise every frame the sheet shows)"><input type="checkbox" id="czonlysel"> Selected only</label>
+      <label data-tip="Sprites per row">Columns <input type="number" id="czcols" min="1" max="60" value="8"></label></span></span>
+    <span class="grp"><b>Zoom</b><span class="ctl"><button id="czzout" data-tip="Zoom out (wheel down, Ctrl+-)">&minus;</button><select id="czzsel" data-tip="Zoom level, up to 48x"></select><button id="czzin" data-tip="Zoom in (wheel up, Ctrl+=)">+</button><button id="czfit" data-tip="Fit the columns to the width (Ctrl+0)">Fit</button></span></span>
+    <span class="grp"><b>Class (active)</b><span class="ctl" id="czclass">
+      <button data-cls="player" data-tip="Set class = Player on the active sprite (undoable)">Player</button>
+      <button data-cls="goalie" data-tip="Set class = Goalie on the active sprite (undoable)">Goalie</button>
+      <button data-cls="exclude" data-tip="Set class = Excluded on the active sprite (undoable)">Excluded</button></span></span>
+    <span class="grp"><b>Tool</b><span class="ctl" id="cztools"></span></span>
+    <span class="grp"><b>Mode</b><span class="ctl" id="czmodes"></span></span>
+    <span class="grp"><b>Label</b><span class="ctl">
+      <button id="czapply" class="czgo" data-tip="Give the selected pixels the current sub-name label (only pixels of that label's zone)">Apply</button>
       <button id="czclearlab" data-tip="Remove any label from the selected pixels">Remove labels</button>
-      <button id="czdesel" data-tip="Clear the selection (Ctrl+D)">Deselect</button></span>
-    <span class="grp"><label data-tip="Dim every pixel that is not in a highlighted zone"><input type="checkbox" id="czdim" checked> Dim others</label>
-      <label data-tip="Colour labelled pixels with their sub-name colour"><input type="checkbox" id="czlabels" checked> Show labels</label>
-      <label data-tip="Rectangle and Polygon only pick pixels of the highlighted zone(s)"><input type="checkbox" id="czonlyz" checked> Select only highlighted zones</label></span>
-    <span class="grp right"><button id="czundo" data-tip="Undo (Ctrl+Z)" disabled>Undo</button><button id="czredo" data-tip="Redo (Ctrl+Y)" disabled>Redo</button>
-      <button id="czsave" data-tip="Save (Ctrl+S): writes data/&lt;game&gt;.zones.json; the tag file only if a tag changed">Save</button>
-      <button id="czdl" data-tip="Download the zones file as JSON">Download zones</button><button id="czhelp" data-tip="How the Colour Zones view works">Help</button></span>
+      <button id="czdesel" data-tip="Clear the selection (Ctrl+D)">Deselect</button></span></span>
+    <span class="grp"><b>Show</b><span class="ctl"><label data-tip="Dim every pixel that is not in a highlighted zone"><input type="checkbox" id="czdim" checked> Dim others</label>
+      <label data-tip="Colour labelled pixels with their sub-name colour"><input type="checkbox" id="czlabels" checked> Labels</label></span></span>
   </div>
   <div id="czbody"><aside id="czside"></aside><div id="czstage"><canvas id="czcv"></canvas><div id="czinfo"></div></div></div>
 </div>
@@ -125,4 +131,5 @@
 <div id="tip"></div>
 <script src="app.js"></script>
 <script src="cz.js"></script>
+<script src="button-icons.js"></script>
 </body></html>
