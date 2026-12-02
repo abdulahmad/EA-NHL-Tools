@@ -16,8 +16,7 @@ with sync_playwright() as p:
         cs=pg.query_selector_all('.cell');cs[0].click();cs[5].click(modifiers=['Shift'])
     shot(p,'02_94g_ambiguous_selected.png','?game=94G&layer=direction&filter=amb',sel)
     shot(p,'03_94g_goalies_orientation.png','?game=94G&layer=orientation&goalies=1')
-    shot(p,'04_95pc_shoulder_patch.png','?game=95PC&layer=shoulder_patch&filter=all',lambda pg:(pg.fill('#zoom','4'),pg.dispatch_event('#zoom','input')))
-    shot(p,'05_95pc_zoom_frame.png','?game=95PC&layer=shoulder_patch&zoomframe=2',lambda pg:pg.click('.szrow'),wait='#zvcanvas')
+    # 04/05/07/08 (95 PC shoulder-patch sub-zones) were removed with that experiment; see Colour Zones (cz_check.py, sample 23).
     def adj(pg):pg.click('#adjbtn')
     shot(p,'06_94g_adjacency.png','?game=94G',adj)
     shot(p,'10_94g_team_CHI_home.png','?game=94G&layer=direction&pal=gteam&team=CHI&side=home')

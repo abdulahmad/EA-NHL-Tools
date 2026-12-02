@@ -1,7 +1,7 @@
 # Sprite Tagger (v1)
 
-A local tool for tagging NHL player and goalie sprite frames: which way each frame faces, its orientation, and
-sub-zones of a colour zone (for example the left and right shoulder patch). Tags start as automatic guesses, you
+A local tool for tagging NHL player and goalie sprite frames: which way each frame faces, its orientation, and what is
+inside each colour zone (the **Colour Zones** view, with per-pixel labels). Tags start as automatic guesses, you
 review and correct them in the browser, and the result is a JSON file you commit with git.
 
 Games: **94G** (Genesis, frames numbered from 1), **95 PC** (frames numbered from 0), **93G exclusives** and **94S exclusives** (only frames that do not exist in 94G; both numbered from 1).
@@ -13,7 +13,7 @@ Games: **94G** (Genesis, frames numbered from 1), **95 PC** (frames numbered fro
 1. You need Python 3 (nothing else to install).
 2. Windows: double-click **`serve.cmd`**. Other systems: `python serve.py`.
 3. The browser opens http://127.0.0.1:8765/. Leave the window running while you tag.
-4. **Save** (or Ctrl+S) writes `data/94g.tags.json` / `data/95pc.tags.json` / `data/93g.tags.json` / `data/94s.tags.json` in place. Then commit them with git.
+4. **Save** (or Ctrl+S) writes `data/94g.tags.json` / `data/95pc.tags.json` / `data/93g.tags.json` / `data/94s.tags.json` in place, and the Colour Zones names and labels to `data/94g.zones.json` / `data/93g.zones.json`. Then commit them with git.
 
 Without the server (opening `index.html` directly) the page cannot read its files. Use **Open files** and pick the
 tag file, the frames file and the zones file. Save then asks where to write (Chrome/Edge) or downloads the file.
@@ -22,7 +22,7 @@ tag file, the frames file and the zones file. Save then asks where to write (Chr
 
 | what | how |
 |---|---|
-| choose what to review | **Layer**: class, direction, orientation, shoulder_patch (95 PC) |
+| choose what to review | **Layer**: class, direction, orientation |
 | see all frames facing one way | **Filter** = a value, e.g. `↑ N`; **Group** puts a heading over each value |
 | work through guesses | **Filter** = *Ambiguous / guessed* or *Low confidence* |
 | players / goalies | **Show** check boxes. Excluded (puck, arrows, siren, glass, crowd...) are hidden unless ticked. **Show Excluded** starts off for every set (your choice is remembered if you change it). Setting a frame to Excluded does not turn the checkbox on; the frame disappears from the grid while Excluded is hidden |
@@ -34,7 +34,7 @@ tag file, the frames file and the zones file. Save then asks where to write (Chr
 | retag | value buttons, or keys 1-8 in button order |
 | accept the auto value | **Accept as correct** or Enter |
 | one frame up close | double-click, or Z. ← / → step through the current list, Esc closes |
-| sprite size | **Size** slider or Ctrl+mouse wheel; scroll to pan |
+| sprite size | **Size** slider (1x-16x) or Ctrl+mouse wheel; scroll to pan. For more zoom use **Colour Zones** (up to 48x) |
 | colours | **Colours**: 95 PC frames default to *95 PC guide palette*; 94G / 93G / 94S default to *Zone-view colours (unique per index)*. Also *Abdul's Genesis palette (fight PSD)*, *95 PC guide palette backported to Genesis*, *Body-part groups* (no red or green), *Team jersey, 94G (C port)* or *Team jersey, 95 PC* (95 PC frames only) |
 | adjacency | **Adjacency**: which zones touch which, over the whole sheet. Column and row labels are short forms (for example T, BLD, BLK, PNTD) with a legend (short form = index + full name + swatch). Each cell is the contact count and that count as a percent of the row zone's total neighbour contacts (each row sums to 100%). Toggle 4-neighbour (up/down/left/right, default) or 8-neighbour (includes diagonals) |
 
@@ -44,17 +44,31 @@ is the player's own. Both describe the frame as stored (unflipped); right-handed
 Badges under each sprite: dashed = automatic, **blue dashed with ?** = ambiguous or low confidence, **white ✔** = reviewed, **gold ?  dir** = direction flagged questionable (value unchanged).
 Hover a sprite for its details at once (source animation tables, candidates, shape-model scores).
 
-### Sub-zones (painting)
+### Colour Zones (Genesis: 94G and 93G)
 
-In the single-frame view, the right panel lists the sub-zones. **+ New** makes one: a name and the parent palette
-zone(s) it refines (for example `goalie_mask` from the helmet and jersey zones). Pick a sub-zone, then:
+**Colour Zones** on the toolbar opens a full-window view for naming what is inside each palette zone, and for
+labelling pixels. It uses the frames the sheet shows (same Show / Filter), or only the selected ones
+(*Selected frames only*, ticked for you when more than one frame is selected). Every sprite is placed on its own
+origin (0,0), the same convention as the animation preview (not the puck hotspot). Frame pixels are never changed.
 
-- **Brush** (size 1-3) paints pixels; only pixels of the parent zone(s) change.
-- **Fill** takes the connected area of one palette value.
-- **Erase** removes pixels from the sub-zone.
-- **Dim other zones** greys every pixel outside the parent zone so the zone stands out.
+![Colour Zones view](samples/23_94g_colour_zones.png)
 
-A pixel belongs to one sub-zone at a time. Painted regions are saved as reviewed. The 95 PC shoulder-patch overlays are violet (player's left) and cyan (player's right): they stay distinct from the guide palette's yellow patch and helmet, and from the green yoke (no red next to green).
+| what | how |
+|---|---|
+| zoom | 1x to 48x, crisp pixels. Mouse wheel (around the cursor), **−** / **+**, the zoom list, Ctrl+= / Ctrl+-; **Fit** (Ctrl+0) fits the columns. A pixel grid shows from 12x |
+| pan | **Hand** tool (H), hold Space and drag, or drag with the middle button |
+| highlight zones | click a zone in the left list; Ctrl/Shift+click for several. Highlighted zones turn yellow, cyan, pink, white, orange, blue (in that order) and everything else is dimmed to grey (**Dim others**). No red or green |
+| name a zone | the clicked zone opens at the top of the panel: an optional zone name, and a list of **sub-names** (what is inside it, e.g. 43: helmet, socks). **+ Add**, rename in place, ✕ deletes (and its labels) |
+| label pixels | pick a sub-name, then **Pencil** (B) for single pixels, or select pixels and press **Apply selection → label**. Only pixels of that sub-name's zone take it; one label per pixel. **Eraser** (E) and **Remove labels** clear them |
+| select | **Rectangle** (M), **Polygon** (L: click points, click the first point / double-click / Enter to close, Backspace drops a point), **Magic** (W: connected pixels of the same zone in one sprite). Modes Replace / Add (Shift, or key +) / Subtract (Alt, or key -). *Select only highlighted zones* limits Rectangle and Polygon to the highlighted zones. Esc or Ctrl+D deselects; Esc again closes |
+| suggested vs approved | your labels are approved. Labels from a later auto-suggest step are *suggested* (darker, with a black dot): click a sprite to list its labels, then **Approve** one or **Approve all in sprite**, or fix it with the tools (an edited label becomes approved). **Next ▶** jumps to the next sprite with suggestions |
+| undo / save | Undo / Redo / Save are shared with the tagger (Ctrl+Z / Ctrl+Y / Ctrl+S). Save writes `data/94g.zones.json` or `data/93g.zones.json`; the tag file is only rewritten when a tag changed |
+
+SNES and PC are not enabled yet (the button is greyed out); the zones file is keyed by palette index, so PC's
+256 indices fit the same format.
+
+The older sub-zone painting experiment (shoulder_patch / gloves region layers) is **hidden**, not removed: its
+layers and the 95 PC shoulder-patch regions are still in the tag files, and the tool leaves them untouched.
 
 ## Files
 
@@ -118,11 +132,38 @@ Sprite-Tagger/
   the `candidates`), `model` (in no table; shape model only), `shape` (bounding box), `table-name` (from the
   animation's name, e.g. falling forward), `auto` (other rule), `human` (set in the tool).
   `reviewed: true` means a person checked it. When you retag, the old guess is kept under `auto`.
-- A **region tag** (sub-zone) lists the pixels as `runs`: `[start, length]` pairs over row-major pixel order
+- A **region tag** (the old sub-zone experiment, hidden in the tool) lists the pixels as `runs`: `[start, length]` pairs over row-major pixel order
   (`index = y * width + x` in the frame from `frames/*.frames.json`).
 - `value: null` = not tagged.
 - Frames file: `frames[n] = {w, h, b64}`; `b64` is the frame's palette values, one byte per pixel, row-major.
   Transparent is 0 on 94G and 255 on 95 PC.
+
+### Colour Zones file format (`nhl-sprite-colour-zones`, version 1)
+
+`data/94g.zones.json` and `data/93g.zones.json`, separate from the tag files:
+
+```json
+{
+ "format": "nhl-sprite-colour-zones", "version": 1, "game": "94G", "frame_base": 1,
+ "palette_zones": "../zones/genesis94.json", "frames_file": "../frames/94g.frames.json",
+ "zones": {
+  "43": {"name": "jersey medium", "subs": [{"id": "s1", "name": "helmet"}, {"id": "s2", "name": "socks"}], "next": 3}
+ },
+ "labels": {
+  "137": {
+   "43/s1": {"runs": [[118, 2], [134, 1]], "state": "approved", "src": "human"},
+   "43/s2": {"runs": [[901, 3]], "state": "suggested", "src": "auto"}
+  }
+ }
+}
+```
+
+- `zones` is keyed by **palette index** (the same values as in `frames/*.frames.json`). `name` is optional; `subs`
+  are the sub-names. A sub-name's `id` never changes, so renaming keeps its labels; `next` is the next free id.
+- `labels[frame]["<index>/<sub id>"]` lists that label's pixels as `runs` (`[start, length]` over
+  `index = y * width + x`, as for region tags). A pixel has at most one label and only pixels of that palette
+  index carry it. `state` is `approved` or `suggested`; `src` is `human` or `auto`.
+- Frames with no labels and zones with no name and no sub-names are left out.
 
 ## Scripts
 
@@ -137,14 +178,15 @@ Run from `Sprite-Tagger/`. Every script keeps tags that a person set or accepted
 | `scripts/build_tags.py` | auto class, direction and orientation from the animation tables and the sprite shapes; writes `frames/` too. Inputs: env vars `NHL_ALL_PKL`, `NHL_CENSUS_CSV`, `NHL94G_FRAMES_ASM`, `NHL95PC_SPA_ASM` (see the file) |
 | `scripts/anim_tables.py` | reads the 94G `frames94.asm` and 95 PC `SPAtab` animation tables |
 | `scripts/team_palettes.py` | writes `palettes/` (env `NHL94G_ROM`, default the disassembly's build; `NHL95_DIR` for the 95 PC game files) |
-| `scripts/subdivide.py` | proposes sub-zones of a zone and writes them as auto region tags (below) |
+| `scripts/subdivide.py` | old sub-zone experiment: writes auto region tags (hidden in the tool now; kept so existing data can be regenerated) |
 | `scripts/adjacency.py` | counts which palette values touch which, 4-neighbour (`pairs`) and 8-neighbour (`pairs8`, includes diagonals), per game and class |
 | `scripts/validate_adjacency.py` | flags pixels whose neighbours break the observed rules, e.g. in backported sprites. `--mode 4` (default) or `--mode 8` |
 | `scripts/screenshots.py` | headless check of the tool and the sample screenshots |
+| `scripts/cz_check.py` | headless check of the Colour Zones view and sample 23 (saves are intercepted; nothing on disk changes) |
 
-### Asking for a new sub-zone rule
+### Old sub-zone rules (hidden experiment)
 
-Commit your tag file, then run (or ask the agent to run) `subdivide.py` with a parent zone and a rule:
+The region layers these write are hidden in the tool; use Colour Zones instead. For reference: commit your tag file, then run (or ask the agent to run) `subdivide.py` with a parent zone and a rule:
 
 ```
 python scripts/subdivide.py --game 95PC --rule lr  --parent 160 --name shoulder_patch
