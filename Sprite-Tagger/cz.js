@@ -174,6 +174,11 @@ function czOnWheel(e){
   if(e.ctrlKey||e.metaKey){czWheelZoom(e,mx,my);return}
   let dx=czWheelPx(e,'x'),dy=czWheelPx(e,'y');
   if(e.shiftKey&&!dx){dx=dy;dy=0}
+  // A mouse wheel is vertical notches (line/page mode, or a large pixel deltaY with no
+  // deltaX). Zoom around the cursor — the same path as pinch / Ctrl+wheel. Trackpad
+  // two-finger scrolls usually carry a deltaX or small pixel deltas, so those still pan,
+  // as do Hand / Space / middle-drag.
+  if(dy&&!dx&&(e.deltaMode!==0||Math.abs(dy)>=80)){czWheelZoom(e,mx,my);return}
   CZ.ox-=Math.round(dx);CZ.oy-=Math.round(dy);czDraw()}
 function czSpriteXY(k,f){const{cw,ch,L,T}=CZ.box;const[ox,oy]=originOf(f,S.frames[f]);return[(k%CZ.cols)*cw+2+L-ox,((k/CZ.cols)|0)*ch+2+T-oy]}
 function czHitAt(k,wx,wy){
@@ -605,7 +610,7 @@ function czInfo(){
   else if(h&&h.i>=0&&h.v!==S.tr){const lab=czGetLab(h.f,h.i);const st=lab&&S.cz.labels[h.f][lab].state;
     s='<b>#'+h.f+'</b>  x '+h.x+', y '+h.y+'  \u2022  zone <b>'+h.v+'</b> '+esc(czZoneName(h.v)||czFileName(h.v))+(lab?'  \u2022  label <b>'+esc(czLabName(lab))+'</b> ('+st+')':'')}
   else if(h)s='<b>#'+h.f+'</b>';
-  else s='Scroll or two-finger drag to pan (including sideways). Pinch or Ctrl+wheel zooms around the cursor. Space / middle-drag / Hand also pan. Shift = add, Alt = subtract.';
+  else s='Mouse wheel zooms around the cursor. Pinch or Ctrl+wheel also zoom. Two-finger drag (including sideways) pans, as do Space / middle-drag / Hand. Shift = add, Alt = subtract.';
   const n=czSelCount();const cur=czSubOf(CZ.sub);
   $('#czinfo').innerHTML='<span class="czleft">'+s+'</span><span class="czright">'+(n?'Selected <b>'+n+'</b> px in '+CZ.sel.size+' sprite(s)  \u2022  ':'')+(cur?'Active sub-name: <b>'+cur.zone+' \u00B7 '+esc(cur.s.name)+'</b> (auto-applies)':'Label: <i>none</i>')+'</span>';
   const ap=$('#czapply');
@@ -615,7 +620,7 @@ function czInfo(){
 function czHelp(){modal('<h2>Colour Zones</h2><ul>'+
  '<li><b>Header stays live</b>: Game, Show (players / goalies / excluded), Layer, Filter and Colours (palette, team, home / away) still work here and the view updates at once. Undo, Redo and Save are the header\'s.</li>'+
  '<li><b>Frames</b>: <b>Prev</b> / <b>Next</b> (or <kbd>\u2190</kbd> / <kbd>\u2192</kbd>) change the active sprite; type a number in the box and press Enter to jump to a frame. <b>All sprites</b> / <b>Active only</b> shows the whole list or just the active sprite. <i>Selected only</i> limits the list to the frames selected in the sheet. <b>Class of active sprite</b> sets Player / Goalie / Excluded (undoable). Each sprite sits on its own origin (0,0), not the puck hotspot.</li>'+
- '<li><b>Zoom</b> 1x to 48x around the cursor with a pinch or <kbd>Ctrl</kbd>+wheel (small trackpad pinches step smoothly through crisp integer zoom), the \u2212 / + buttons, or <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd>. <b>Fit</b> (<kbd>Ctrl</kbd>+<kbd>0</kbd>) fits the columns to the width. A pixel grid appears from 12x. <b>Pan</b>: scroll or two-finger drag (including sideways), the Hand tool (<kbd>H</kbd>), hold <kbd>Space</kbd>, or drag with the middle button.</li>'+
+ '<li><b>Zoom</b> 1x to 48x around the cursor with the mouse wheel, a pinch or <kbd>Ctrl</kbd>+wheel (small trackpad pinches step smoothly through crisp integer zoom), the \u2212 / + buttons, or <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd>. <b>Fit</b> (<kbd>Ctrl</kbd>+<kbd>0</kbd>) fits the columns to the width. A pixel grid appears from 12x. <b>Pan</b>: two-finger drag on a trackpad (including sideways), the Hand tool (<kbd>H</kbd>), hold <kbd>Space</kbd>, or drag with the middle button.</li>'+
  '<li><b>Hover</b>: the zone under the cursor, and every zone you have picked, gets a <b>heavy</b> dotted outline around all of its pixels in every visible sprite (on top of the solid highlight of a picked zone). With the <b>Magic</b> tool, hovering a pixel of a picked zone also draws a <b>lighter</b>, distinct dotted outline around only the 4-connected block a click would select — so the preview is the block, not the whole zone.</li>'+
  '<li><b>Pick a zone</b>: click its swatch in the list, or click a pixel of it with the <b>Zone</b> tool (<kbd>Z</kbd>, the default). Both do exactly the same thing. <kbd>Ctrl</kbd> or <kbd>Shift</kbd>+click adds or removes a zone. With any other tool, <kbd>Ctrl</kbd>+click on a pixel picks its zone (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+click adds). While hovering a sprite pixel, with any tool, <kbd>C</kbd> picks that pixel\'s colour zone (the same as clicking its swatch) and <kbd>Shift</kbd>+<kbd>C</kbd> adds it to the picked zones. These keys are ignored while a text field is focused. Picked zones turn yellow, cyan, pink, white, orange, blue and everything else is dimmed. No red or green is used.</li>'+
  '<li><b>Game-wide names</b>: zone names, sub-names, requests and status belong to the palette index of the whole game, so they apply to every frame of the set, not only the sprites on screen. Pixel labels are per sprite.</li>'+
