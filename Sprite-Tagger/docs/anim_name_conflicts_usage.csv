@@ -1,0 +1,299 @@
+name,role,repo,file,occurrences,kind
+SPAgbutterfly,old,NHL94SNES,docs/HANDOFF.md,1,doc
+SPAgbutterfly,old,NHL94SNES,docs/name_map.csv,1,CSV (name map)
+SPAgbutterfly,old,NHL94SNES,src/data/frames94s.asm,1,asm table label
+SPAgbutterfly,old,NHL94SNES,src/data/tables/assgoalie_list.asm,1,asm table label
+SPAgbutterfly,old,NHL94SNES-C-Port,game/symbols_gen.h,9,C identifier
+SPAgbutterfly,old,NHL95SNES,docs/name_map.csv,4,CSV (name map)
+SPAgbutterfly,old,NHL95SNES,docs/routines95s.csv,1,CSV (name map)
+SPAgbutterfly,old,NHL95SNES,src/banks/bC4_logic_collide.asm,1,asm label / reference
+SPAgbutterfly,old,NHL95SNES,src/data/tables/SPAgbutterfly.asm,1,asm table label
+SPAgbutterfly,old,NHL95SNES,src/frames95s.asm,2,asm table label
+SPAgbutterfly,old,NHL9XStudio,data/frames94snes.asm,1,asm table label
+SPAgbutterfly,old,NHL9XStudio,data/frames95snes.asm,2,asm table label
+SPAgbutterfly,old,NHL9XStudio,tools/build-snes-frames.js,1,JS
+SPAgbutterfly,old,EA-NHL-Tools (Sprite Tagger),data/anims_94s.json,1,JSON
+SPAgbutterfly,old,EA-NHL-Tools (Sprite Tagger),data/anim_map.json,1,JSON
+SPAgbutterfly,old,EA-NHL-Tools (Sprite Tagger),data/94s.tags.json,12,JSON
+SPAgcover,old,NHL94SNES,docs/HANDOFF.md,1,doc
+SPAgcover,old,NHL94SNES,docs/name_map.csv,2,CSV (name map)
+SPAgcover,old,NHL94SNES,src/data/frames94s.asm,2,asm table label
+SPAgcover,old,NHL94SNES,src/routines/logic/assignments/assgoalie.asm,1,asm label / reference
+SPAgcover,old,NHL94SNES-C-Port,game/logic.c,1,C identifier
+SPAgcover,old,NHL94SNES-C-Port,game/symbols_gen.h,9,C identifier
+SPAgcover,old,NHL95SNES,docs/HANDOFF.md,1,doc
+SPAgcover,old,NHL95SNES,docs/name_map.csv,3,CSV (name map)
+SPAgcover,old,NHL95SNES,docs/routines95s.csv,1,CSV (name map)
+SPAgcover,old,NHL95SNES,src/banks/bC4_logic_collide.asm,1,asm label / reference
+SPAgcover,old,NHL95SNES,src/data/tables/SPAgcover.asm,1,asm table label
+SPAgcover,old,NHL95SNES,src/frames95s.asm,2,asm table label
+SPAgcover,old,NHL95SNES,src/routines/engine/logic/GoalieCheckPadDirection.asm,1,asm label / reference
+SPAgcover,old,NHL9XStudio,data/frames94snes.asm,1,asm table label
+SPAgcover,old,NHL9XStudio,data/frames95snes.asm,2,asm table label
+SPAgcover,old,NHL9XStudio,tools/build-snes-frames.js,1,JS
+SPAgcover,old,EA-NHL-Tools (Sprite Tagger),data/anims_94s.json,1,JSON
+SPAgcover,old,EA-NHL-Tools (Sprite Tagger),data/anim_map.json,1,JSON
+SPAgcover,old,EA-NHL-Tools (Sprite Tagger),data/94s.tags.json,15,JSON
+SPAgcover2,old,NHL94SNES,docs/HANDOFF.md,1,doc
+SPAgcover2,old,NHL94SNES,docs/name_map.csv,1,CSV (name map)
+SPAgcover2,old,NHL94SNES,src/data/frames94s.asm,1,asm table label
+SPAgcover2,old,NHL94SNES-C-Port,game/symbols_gen.h,9,C identifier
+SPAgcover2,old,NHL9XStudio,data/frames94snes.asm,1,asm table label
+SPAgcover2,old,NHL9XStudio,tools/build-snes-frames.js,1,JS
+SPAgcover2,old,EA-NHL-Tools (Sprite Tagger),data/anims_94s.json,1,JSON
+SPAgcover2,old,EA-NHL-Tools (Sprite Tagger),data/anim_map.json,1,JSON
+SPAgcover2,old,EA-NHL-Tools (Sprite Tagger),data/94s.tags.json,15,JSON
+SPAgoalieknee,canonical,NHL94Genesis-C-Port,mods/anims.c,1,C identifier
+SPAgoalieknee,canonical,NHL95PC,docs/CONSOLE_LINEAGE.md,2,doc
+SPAgoalieknee,canonical,NHL95PC,src/data/engine/frames.asm,1,asm table label
+SPAgoalieknee,canonical,NHL95PC,src/data/engine/gamelog_lines.asm,1,asm label / reference
+SPAgoalieknee,canonical,NHL95PC,src/inc/spa.inc,1,asm label / reference
+SPAgoalieknee,canonical,NHL95PC,src/include/consts.h,1,C identifier
+SPAgoalieknee,canonical,NHL9XStudio,data/frames95pc.asm,1,asm table label
+SPAgoalieknee,canonical,NHL9XStudio,data/frames96pc.asm,1,asm table label
+SPAgoalieknee,canonical,NHL9XStudio,data/pc96-spa-names.json,1,JSON
+SPAgoalieknee,canonical,EA-NHL-Tools (Sprite Tagger),data/anims_95pc.json,1,JSON
+SPAgoaliepoke,canonical,NHL94Genesis-C-Port,mods/anims.c,1,C identifier
+SPAgoaliepoke,canonical,NHL94Genesis-C-Port,mods/anims.h,1,C identifier
+SPAgoaliepoke,canonical,NHL94Genesis-C-Port,mods/goalie.c,1,C identifier
+SPAgoaliepoke,canonical,NHL95PC,docs/CONSOLE_LINEAGE.md,2,doc
+SPAgoaliepoke,canonical,NHL95PC,src/data/engine/frames.asm,1,asm table label
+SPAgoaliepoke,canonical,NHL95PC,src/data/engine/gamelog_lines.asm,1,asm label / reference
+SPAgoaliepoke,canonical,NHL95PC,src/engine/goalie/assgoalie.c,1,C identifier
+SPAgoaliepoke,canonical,NHL95PC,src/engine/goalie/goalie.asm,1,asm label / reference
+SPAgoaliepoke,canonical,NHL95PC,src/inc/spa.inc,1,asm label / reference
+SPAgoaliepoke,canonical,NHL95PC,src/include/consts.h,1,C identifier
+SPAgoaliepoke,canonical,NHL9XStudio,data/frames95pc.asm,1,asm table label
+SPAgoaliepoke,canonical,NHL9XStudio,data/frames96pc.asm,1,asm table label
+SPAgoaliepoke,canonical,NHL9XStudio,data/pc96-spa-names.json,1,JSON
+SPAgoaliepoke,canonical,EA-NHL-Tools (Sprite Tagger),data/anims_95pc.json,1,JSON
+SPAgofallback,canonical,NHL94Genesis-C-Port,mods/anims.c,1,C identifier
+SPAgofallback,canonical,NHL94Genesis-C-Port,mods/goalie.c,2,C identifier
+SPAgofallback,canonical,NHL95Genesis,docs/function_origins.csv,2,CSV (name map)
+SPAgofallback,canonical,NHL95Genesis,docs/name_map.csv,1,CSV (name map)
+SPAgofallback,canonical,NHL95Genesis,docs/name_review_95.md,2,doc
+SPAgofallback,canonical,NHL95Genesis,src/engine/collide95.asm,1,asm label / reference
+SPAgofallback,canonical,NHL95Genesis,src/engine/logic95.asm,2,asm label / reference
+SPAgofallback,canonical,NHL95Genesis,src/frames95.asm,3,asm table label
+SPAgofallback,canonical,NHL95PC,docs/CONSOLE_LINEAGE.md,2,doc
+SPAgofallback,canonical,NHL95PC,src/data/engine/frames.asm,1,asm table label
+SPAgofallback,canonical,NHL95PC,src/data/engine/game_saveload.asm,1,asm label / reference
+SPAgofallback,canonical,NHL95PC,src/data/engine/gamelog_lines.asm,1,asm label / reference
+SPAgofallback,canonical,NHL95PC,src/engine/pass/PassLaneChk.c,1,C identifier
+SPAgofallback,canonical,NHL95PC,src/engine/puckphys/puckgoalie.c,1,C identifier
+SPAgofallback,canonical,NHL95PC,src/engine/puckphys/puckphys.asm,2,asm label / reference
+SPAgofallback,canonical,NHL95PC,src/inc/spa.inc,1,asm label / reference
+SPAgofallback,canonical,NHL95PC,src/include/consts.h,1,C identifier
+SPAgofallback,canonical,NHL9XStudio,data/frames95.asm,3,asm table label
+SPAgofallback,canonical,NHL9XStudio,data/frames95pc.asm,1,asm table label
+SPAgofallback,canonical,NHL9XStudio,data/frames96pc.asm,1,asm table label
+SPAgofallback,canonical,NHL9XStudio,data/pc96-spa-names.json,1,JSON
+SPAgofallback,canonical,EA-NHL-Tools (Sprite Tagger),data/anims_95pc.json,1,JSON
+SPAgofallglove,canonical,NHL94Genesis-C-Port,mods/goalie.c,2,C identifier
+SPAgofallglove,canonical,NHL95Genesis,docs/function_origins.csv,1,CSV (name map)
+SPAgofallglove,canonical,NHL95Genesis,docs/name_map.csv,1,CSV (name map)
+SPAgofallglove,canonical,NHL95Genesis,docs/name_review_95.md,2,doc
+SPAgofallglove,canonical,NHL95Genesis,src/engine/collide95.asm,2,asm label / reference
+SPAgofallglove,canonical,NHL95Genesis,src/engine/logic95.asm,2,asm label / reference
+SPAgofallglove,canonical,NHL95Genesis,src/frames95.asm,3,asm table label
+SPAgofallglove,canonical,NHL95PC,docs/CONSOLE_LINEAGE.md,2,doc
+SPAgofallglove,canonical,NHL95PC,src/data/engine/frames.asm,1,asm table label
+SPAgofallglove,canonical,NHL95PC,src/data/engine/game_saveload.asm,1,asm label / reference
+SPAgofallglove,canonical,NHL95PC,src/data/engine/gamelog_lines.asm,1,asm label / reference
+SPAgofallglove,canonical,NHL95PC,src/engine/pass/pass.asm,1,asm label / reference
+SPAgofallglove,canonical,NHL95PC,src/inc/spa.inc,1,asm label / reference
+SPAgofallglove,canonical,NHL95PC,src/include/consts.h,1,C identifier
+SPAgofallglove,canonical,NHL9XStudio,data/frames95.asm,3,asm table label
+SPAgofallglove,canonical,NHL9XStudio,data/frames95pc.asm,1,asm table label
+SPAgofallglove,canonical,NHL9XStudio,data/frames96pc.asm,1,asm table label
+SPAgofallglove,canonical,NHL9XStudio,data/pc96-spa-names.json,1,JSON
+SPAgofallglove,canonical,EA-NHL-Tools (Sprite Tagger),data/anims_95pc.json,1,JSON
+SPAgofallstick,canonical,NHL94Genesis-C-Port,mods/anims.c,1,C identifier
+SPAgofallstick,canonical,NHL94Genesis-C-Port,mods/goalie.c,1,C identifier
+SPAgofallstick,canonical,NHL95PC,docs/CONSOLE_LINEAGE.md,2,doc
+SPAgofallstick,canonical,NHL95PC,src/data/engine/frames.asm,1,asm table label
+SPAgofallstick,canonical,NHL95PC,src/data/engine/game_saveload.asm,1,asm label / reference
+SPAgofallstick,canonical,NHL95PC,src/data/engine/gamelog_lines.asm,1,asm label / reference
+SPAgofallstick,canonical,NHL95PC,src/engine/pass/PassLaneChk.c,1,C identifier
+SPAgofallstick,canonical,NHL95PC,src/engine/pass/pass.asm,1,asm label / reference
+SPAgofallstick,canonical,NHL95PC,src/engine/puckphys/puckgoalie.c,1,C identifier
+SPAgofallstick,canonical,NHL95PC,src/engine/puckphys/puckphys.asm,2,asm label / reference
+SPAgofallstick,canonical,NHL95PC,src/inc/spa.inc,1,asm label / reference
+SPAgofallstick,canonical,NHL95PC,src/include/consts.h,1,C identifier
+SPAgofallstick,canonical,NHL9XStudio,data/frames95pc.asm,1,asm table label
+SPAgofallstick,canonical,NHL9XStudio,data/frames96pc.asm,1,asm table label
+SPAgofallstick,canonical,NHL9XStudio,data/pc96-spa-names.json,1,JSON
+SPAgofallstick,canonical,EA-NHL-Tools (Sprite Tagger),data/anims_95pc.json,1,JSON
+SPAgokneehold,canonical,NHL94Genesis-C-Port,mods/anims.c,1,C identifier
+SPAgokneehold,canonical,NHL94Genesis-C-Port,mods/anims.h,1,C identifier
+SPAgokneehold,canonical,NHL94Genesis-C-Port,mods/goalie.c,1,C identifier
+SPAgokneehold,canonical,NHL95PC,docs/CONSOLE_LINEAGE.md,2,doc
+SPAgokneehold,canonical,NHL95PC,src/data/engine/frames.asm,1,asm table label
+SPAgokneehold,canonical,NHL95PC,src/data/engine/gamelog_lines.asm,1,asm label / reference
+SPAgokneehold,canonical,NHL95PC,src/engine/goalie/assgoalie.c,1,C identifier
+SPAgokneehold,canonical,NHL95PC,src/engine/goalie/goalie.asm,1,asm label / reference
+SPAgokneehold,canonical,NHL95PC,src/inc/spa.inc,1,asm label / reference
+SPAgokneehold,canonical,NHL95PC,src/include/consts.h,1,C identifier
+SPAgokneehold,canonical,NHL9XStudio,data/frames95pc.asm,1,asm table label
+SPAgokneehold,canonical,NHL9XStudio,data/frames96pc.asm,1,asm table label
+SPAgokneehold,canonical,NHL9XStudio,data/pc96-spa-names.json,1,JSON
+SPAgokneehold,canonical,EA-NHL-Tools (Sprite Tagger),data/anims_95pc.json,1,JSON
+SPAgpoke,old,NHL94SNES,docs/HANDOFF.md,1,doc
+SPAgpoke,old,NHL94SNES,docs/name_map.csv,1,CSV (name map)
+SPAgpoke,old,NHL94SNES,src/data/frames94s.asm,1,asm table label
+SPAgpoke,old,NHL94SNES,src/routines/logic/assignments/assgoalie.asm,1,asm label / reference
+SPAgpoke,old,NHL94SNES-C-Port,game/logic.c,1,C identifier
+SPAgpoke,old,NHL94SNES-C-Port,game/symbols_gen.h,9,C identifier
+SPAgpoke,old,NHL95SNES,docs/HANDOFF.md,1,doc
+SPAgpoke,old,NHL95SNES,docs/name_map.csv,3,CSV (name map)
+SPAgpoke,old,NHL95SNES,docs/routines95s.csv,1,CSV (name map)
+SPAgpoke,old,NHL95SNES,src/banks/bC4_logic_collide.asm,1,asm label / reference
+SPAgpoke,old,NHL95SNES,src/data/tables/SPAgpoke.asm,1,asm table label
+SPAgpoke,old,NHL95SNES,src/frames95s.asm,2,asm table label
+SPAgpoke,old,NHL95SNES,src/routines/engine/logic/GoalieCheckPadDirection.asm,2,asm label / reference
+SPAgpoke,old,NHL95PC,docs/CONSOLE_LINEAGE.md,2,doc
+SPAgpoke,old,NHL9XStudio,data/frames94snes.asm,1,asm table label
+SPAgpoke,old,NHL9XStudio,data/frames95snes.asm,2,asm table label
+SPAgpoke,old,NHL9XStudio,tools/build-snes-frames.js,1,JS
+SPAgpoke,old,EA-NHL-Tools (Sprite Tagger),data/anims_94s.json,1,JSON
+SPAgpoke,old,EA-NHL-Tools (Sprite Tagger),data/anim_map.json,1,JSON
+SPAgpoke,old,EA-NHL-Tools (Sprite Tagger),data/94s.tags.json,6,JSON
+SPAgsprawll,old,NHL94SNES,docs/HANDOFF.md,1,doc
+SPAgsprawll,old,NHL94SNES,docs/name_map.csv,1,CSV (name map)
+SPAgsprawll,old,NHL94SNES,src/data/frames94s.asm,1,asm table label
+SPAgsprawll,old,NHL94SNES,src/data/tables/assgoalie_list.asm,1,asm table label
+SPAgsprawll,old,NHL94SNES-C-Port,game/symbols_gen.h,9,C identifier
+SPAgsprawll,old,NHL95SNES,docs/name_map.csv,2,CSV (name map)
+SPAgsprawll,old,NHL95SNES,docs/routines95s.csv,1,CSV (name map)
+SPAgsprawll,old,NHL95SNES,src/banks/bC4_logic_collide.asm,1,asm label / reference
+SPAgsprawll,old,NHL95SNES,src/data/tables/SPAgsprawll.asm,1,asm table label
+SPAgsprawll,old,NHL9XStudio,data/frames94snes.asm,1,asm table label
+SPAgsprawll,old,NHL9XStudio,data/frames95snes.asm,1,asm table label
+SPAgsprawll,old,NHL9XStudio,tools/build-snes-frames.js,1,JS
+SPAgsprawll,old,EA-NHL-Tools (Sprite Tagger),data/anims_94s.json,1,JSON
+SPAgsprawll,old,EA-NHL-Tools (Sprite Tagger),data/anim_map.json,1,JSON
+SPAgsprawll,old,EA-NHL-Tools (Sprite Tagger),data/94s.tags.json,18,JSON
+SPAgsprawlr,old,NHL94SNES,docs/HANDOFF.md,1,doc
+SPAgsprawlr,old,NHL94SNES,docs/name_map.csv,1,CSV (name map)
+SPAgsprawlr,old,NHL94SNES,src/data/frames94s.asm,1,asm table label
+SPAgsprawlr,old,NHL94SNES,src/data/tables/assgoalie_list.asm,1,asm table label
+SPAgsprawlr,old,NHL94SNES-C-Port,game/symbols_gen.h,9,C identifier
+SPAgsprawlr,old,NHL95SNES,docs/name_map.csv,4,CSV (name map)
+SPAgsprawlr,old,NHL95SNES,docs/routines95s.csv,1,CSV (name map)
+SPAgsprawlr,old,NHL95SNES,src/banks/bC4_logic_collide.asm,1,asm label / reference
+SPAgsprawlr,old,NHL95SNES,src/data/tables/SPAgsprawlr.asm,1,asm table label
+SPAgsprawlr,old,NHL95SNES,src/frames95s.asm,1,asm table label
+SPAgsprawlr,old,NHL9XStudio,data/frames94snes.asm,1,asm table label
+SPAgsprawlr,old,NHL9XStudio,data/frames95snes.asm,1,asm table label
+SPAgsprawlr,old,NHL9XStudio,tools/build-snes-frames.js,1,JS
+SPAgsprawlr,old,EA-NHL-Tools (Sprite Tagger),data/anims_94s.json,1,JSON
+SPAgsprawlr,old,EA-NHL-Tools (Sprite Tagger),data/anim_map.json,1,JSON
+SPAgsprawlr,old,EA-NHL-Tools (Sprite Tagger),data/94s.tags.json,18,JSON
+SPAonetimeb,canonical,NHL94Genesis-C-Port,mods/anims.h,1,C identifier
+SPAonetimeb,canonical,NHL94SNES,docs/HANDOFF.md,1,doc
+SPAonetimeb,canonical,NHL94SNES,docs/name_map.csv,1,CSV (name map)
+SPAonetimeb,canonical,NHL94SNES,src/data/frames94s.asm,1,asm table label
+SPAonetimeb,canonical,NHL94SNES,src/routines/logic/assbreakaway.asm,1,asm label / reference
+SPAonetimeb,canonical,NHL94SNES,src/routines/logic/assignments/asspassrec.asm,3,asm label / reference
+SPAonetimeb,canonical,NHL94SNES-C-Port,docs/HANDOFF.md,1,doc
+SPAonetimeb,canonical,NHL94SNES-C-Port,game/logic.c,3,C identifier
+SPAonetimeb,canonical,NHL94SNES-C-Port,game/symbols_gen.h,9,C identifier
+SPAonetimeb,canonical,NHL95SNES,docs/HANDOFF.md,1,doc
+SPAonetimeb,canonical,NHL95SNES,docs/name_map.csv,3,CSV (name map)
+SPAonetimeb,canonical,NHL95SNES,docs/routines95s.csv,1,CSV (name map)
+SPAonetimeb,canonical,NHL95SNES,src/banks/bC4_logic_collide.asm,1,asm label / reference
+SPAonetimeb,canonical,NHL95SNES,src/data/tables/SPAonetimeb.asm,1,asm table label
+SPAonetimeb,canonical,NHL95SNES,src/frames95s.asm,1,asm table label
+SPAonetimeb,canonical,NHL95SNES,src/routines/engine/logic/BreakawayFollowPath.asm,1,asm label / reference
+SPAonetimeb,canonical,NHL95SNES,src/routines/engine/logic/PassReceiverOneTimer.asm,2,asm label / reference
+SPAonetimeb,canonical,NHL95PC,src/data/engine/frames.asm,1,asm table label
+SPAonetimeb,canonical,NHL95PC,src/data/engine/gamelog_lines.asm,1,asm label / reference
+SPAonetimeb,canonical,NHL95PC,src/engine/input/CanBlockShot.c,3,C identifier
+SPAonetimeb,canonical,NHL95PC,src/engine/input/input.asm,3,asm label / reference
+SPAonetimeb,canonical,NHL95PC,src/engine/pass/dopass.c,2,C identifier
+SPAonetimeb,canonical,NHL95PC,src/engine/puckphys/puckphys.asm,3,asm label / reference
+SPAonetimeb,canonical,NHL95PC,src/engine/shootoutpath/asspenshooter.c,1,C identifier
+SPAonetimeb,canonical,NHL95PC,src/engine/shootoutpath/shootoutpath.asm,1,asm label / reference
+SPAonetimeb,canonical,NHL95PC,src/inc/spa.inc,1,asm label / reference
+SPAonetimeb,canonical,NHL95PC,src/include/consts.h,1,C identifier
+SPAonetimeb,canonical,NHL96Genesis,docs/name_map.csv,1,CSV (name map)
+SPAonetimeb,canonical,NHL96Genesis,src/engine/input/shot.asm,1,asm label / reference
+SPAonetimeb,canonical,NHL96Genesis,src/frames96.asm,2,asm table label
+SPAonetimeb,canonical,NHL94PC,docs/CONSOLE_LINEAGE.md,1,doc
+SPAonetimeb,canonical,NHL94PC,src/data/frames.asm,1,asm table label
+SPAonetimeb,canonical,NHL94PC,src/engine/input.asm,2,asm label / reference
+SPAonetimeb,canonical,NHL94PC,src/engine/physics.asm,2,asm label / reference
+SPAonetimeb,canonical,NHL94PC,src/ovl/ai_syms.inc,1,asm label / reference
+SPAonetimeb,canonical,NHL9XStudio,data/frames94pc.asm,1,asm table label
+SPAonetimeb,canonical,NHL9XStudio,data/frames95pc.asm,1,asm table label
+SPAonetimeb,canonical,NHL9XStudio,data/frames96.asm,2,asm table label
+SPAonetimeb,canonical,NHL9XStudio,data/frames96pc.asm,1,asm table label
+SPAonetimeb,canonical,NHL9XStudio,data/pc96-spa-names.json,1,JSON
+SPAonetimeb,canonical,EA-NHL-Tools (Sprite Tagger),data/anims_95pc.json,1,JSON
+SPAonetimef,canonical,NHL94Genesis-C-Port,mods/anims.c,1,C identifier
+SPAonetimef,canonical,NHL94Genesis-C-Port,mods/anims.h,1,C identifier
+SPAonetimef,canonical,NHL94SNES,docs/HANDOFF.md,1,doc
+SPAonetimef,canonical,NHL94SNES,docs/MANUAL_FEATURES.md,1,doc
+SPAonetimef,canonical,NHL94SNES,docs/name_map.csv,1,CSV (name map)
+SPAonetimef,canonical,NHL94SNES,src/data/frames94s.asm,1,asm table label
+SPAonetimef,canonical,NHL94SNES,src/routines/logic/assbreakaway.asm,1,asm label / reference
+SPAonetimef,canonical,NHL94SNES,src/routines/logic/assignments/asspassrec.asm,4,asm label / reference
+SPAonetimef,canonical,NHL94SNES,src/routines/logic/puck/dopass.asm,3,asm label / reference
+SPAonetimef,canonical,NHL94SNES-C-Port,docs/HANDOFF.md,1,doc
+SPAonetimef,canonical,NHL94SNES-C-Port,game/logic.c,5,C identifier
+SPAonetimef,canonical,NHL94SNES-C-Port,game/symbols_gen.h,9,C identifier
+SPAonetimef,canonical,NHL95SNES,docs/HANDOFF.md,1,doc
+SPAonetimef,canonical,NHL95SNES,docs/name_map.csv,2,CSV (name map)
+SPAonetimef,canonical,NHL95SNES,docs/routines95s.csv,1,CSV (name map)
+SPAonetimef,canonical,NHL95SNES,src/banks/bC4_logic_collide.asm,1,asm label / reference
+SPAonetimef,canonical,NHL95SNES,src/data/tables/SPAonetimef.asm,1,asm table label
+SPAonetimef,canonical,NHL95SNES,src/frames95s.asm,1,asm table label
+SPAonetimef,canonical,NHL95SNES,src/routines/engine/input/passtoa0.asm,2,asm label / reference
+SPAonetimef,canonical,NHL95SNES,src/routines/engine/logic/BreakawayFollowPath.asm,2,asm label / reference
+SPAonetimef,canonical,NHL95SNES,src/routines/engine/logic/PassReceiverOneTimer.asm,3,asm label / reference
+SPAonetimef,canonical,NHL95PC,src/data/engine/frames.asm,1,asm table label
+SPAonetimef,canonical,NHL95PC,src/data/engine/gamelog_lines.asm,1,asm label / reference
+SPAonetimef,canonical,NHL95PC,src/engine/input/CanBlockShot.c,4,C identifier
+SPAonetimef,canonical,NHL95PC,src/engine/input/input.asm,4,asm label / reference
+SPAonetimef,canonical,NHL95PC,src/engine/pass/dopass.c,1,C identifier
+SPAonetimef,canonical,NHL95PC,src/engine/puckphys/puckphys.asm,2,asm label / reference
+SPAonetimef,canonical,NHL95PC,src/engine/shootoutpath/asspenshooter.c,1,C identifier
+SPAonetimef,canonical,NHL95PC,src/engine/shootoutpath/shootoutpath.asm,1,asm label / reference
+SPAonetimef,canonical,NHL95PC,src/inc/spa.inc,1,asm label / reference
+SPAonetimef,canonical,NHL95PC,src/include/consts.h,1,C identifier
+SPAonetimef,canonical,NHL96Genesis,docs/name_map.csv,1,CSV (name map)
+SPAonetimef,canonical,NHL96Genesis,src/engine/input/shot.asm,1,asm label / reference
+SPAonetimef,canonical,NHL96Genesis,src/frames96.asm,2,asm table label
+SPAonetimef,canonical,NHL94PC,docs/CONSOLE_LINEAGE.md,1,doc
+SPAonetimef,canonical,NHL94PC,src/data/frames.asm,1,asm table label
+SPAonetimef,canonical,NHL94PC,src/engine/input.asm,2,asm label / reference
+SPAonetimef,canonical,NHL94PC,src/engine/physics.asm,1,asm label / reference
+SPAonetimef,canonical,NHL94PC,src/ovl/ai_syms.inc,1,asm label / reference
+SPAonetimef,canonical,NHL9XStudio,data/frames94pc.asm,1,asm table label
+SPAonetimef,canonical,NHL9XStudio,data/frames95pc.asm,1,asm table label
+SPAonetimef,canonical,NHL9XStudio,data/frames96.asm,2,asm table label
+SPAonetimef,canonical,NHL9XStudio,data/frames96pc.asm,1,asm table label
+SPAonetimef,canonical,NHL9XStudio,data/pc96-spa-names.json,1,JSON
+SPAonetimef,canonical,EA-NHL-Tools (Sprite Tagger),data/anims_95pc.json,1,JSON
+SPAonetimerb,old,NHL94SNES,docs/HANDOFF.md,1,doc
+SPAonetimerb,old,NHL94SNES,docs/name_map.csv,1,CSV (name map)
+SPAonetimerb,old,NHL95SNES,docs/HANDOFF.md,1,doc
+SPAonetimerb,old,NHL95SNES,docs/name_map.csv,1,CSV (name map)
+SPAonetimerb,old,NHL95PC,docs/CONSOLE_LINEAGE.md,1,doc
+SPAonetimerb,old,NHL94PC,docs/CONSOLE_LINEAGE.md,1,doc
+SPAonetimerb,old,NHL9XStudio,data/frames94snes.asm,1,asm table label
+SPAonetimerb,old,NHL9XStudio,data/frames95snes.asm,1,asm table label
+SPAonetimerb,old,NHL9XStudio,tools/build-snes-frames.js,1,JS
+SPAonetimerb,old,EA-NHL-Tools (Sprite Tagger),data/anims_94s.json,1,JSON
+SPAonetimerb,old,EA-NHL-Tools (Sprite Tagger),data/anim_map.json,1,JSON
+SPAonetimerf,old,NHL94SNES,docs/HANDOFF.md,1,doc
+SPAonetimerf,old,NHL94SNES,docs/name_map.csv,1,CSV (name map)
+SPAonetimerf,old,NHL95SNES,docs/HANDOFF.md,1,doc
+SPAonetimerf,old,NHL95SNES,docs/name_map.csv,1,CSV (name map)
+SPAonetimerf,old,NHL95PC,docs/CONSOLE_LINEAGE.md,1,doc
+SPAonetimerf,old,NHL94PC,docs/CONSOLE_LINEAGE.md,1,doc
+SPAonetimerf,old,NHL9XStudio,data/frames94snes.asm,1,asm table label
+SPAonetimerf,old,NHL9XStudio,data/frames95snes.asm,1,asm table label
+SPAonetimerf,old,NHL9XStudio,tools/build-snes-frames.js,1,JS
+SPAonetimerf,old,EA-NHL-Tools (Sprite Tagger),data/anims_94s.json,1,JSON
+SPAonetimerf,old,EA-NHL-Tools (Sprite Tagger),data/anim_map.json,1,JSON

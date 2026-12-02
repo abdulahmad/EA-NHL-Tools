@@ -406,6 +406,61 @@ Until those are named, the 95 PC guide on 94S keeps 33 on the confirmed skate-bl
 guide grey (36, 36, 36) for every frame, and team palettes keep 33 on Genesis 33
 (the locked blade grey in the C-port line). Locked stock is unchanged.
 
+## Animation name conflicts in the approved links (GEO-43, phase 1: report only)
+
+Abdul's 151 approved SPA links form 62 link classes (`data/anim_map.json`). In 54 of them every game
+uses the same name. **8 classes carry two different names**, all between 94S and 95 PC (93G and 94G do not
+have these animations). Nothing has been renamed anywhere; this is the list and the proposal.
+
+Files: `docs/anim_name_conflicts.csv` (one row per conflict: names, proposed name, confidence, reason,
+proof, where each name is defined, repos a rename touches, flags), `docs/anim_name_conflicts_usage.csv`
+(every file that mentions any of the 16 names at each repo's origin/main), images
+`samples/56_anim_name_conflicts.png`, `57_anim_name_reasons.png`, `58_anim_name_rename_scope.png`, built by
+`scripts/anim_name_conflicts.py`.
+
+| # | 94S now | 95 PC (EA string) | proposed | sure |
+|---|---|---|---|---|
+| C1 | SPAgbutterfly | SPAgofallback | SPAgofallback | medium |
+| C2 | SPAgcover | SPAgokneehold | SPAgokneehold | high |
+| C3 | SPAgcover2 | SPAgoalieknee | SPAgoalieknee | high |
+| C4 | SPAgpoke | SPAgoaliepoke | SPAgoaliepoke | high |
+| C5 | SPAgsprawll | SPAgofallglove | SPAgofallglove | high |
+| C6 | SPAgsprawlr | SPAgofallstick | SPAgofallstick | high |
+| C7 | SPAonetimerb | SPAonetimeb | SPAonetimeb | high |
+| C8 | SPAonetimerf | SPAonetimef | SPAonetimef | high |
+
+How the names were decided:
+
+- The 95 PC names are EA's: the HOCKEY.EXE debug string table (file offsets `0x109395`-`0x1093CD` for
+  the goalie six, `0x10930C` / `0x109315` for the one-timers). 94S has no strings; its C1-C6 names were
+  chosen by MHopkins in `4295d487` ("Name the last 12 sprite animations", 15 Oct) from the rendered frames.
+- The pairings are confirmed by code, not only by the links. Same save-list slots: 94S `assgoalie_list`
+  entries 6, 7, 8 = sprawlr, sprawll, butterfly; 95 PC `goaliesave_saveanim_m2` entries 7, 8, 9 (after
+  the leading 0) = gofallstick, gofallglove, gofallback. Same triggers: cover when an opponent is within
+  $14 (hold 90 ticks), poke when the carrier is within $23 (cooldown $F0). Tick lists are identical for
+  C2-C6 and C7-C8 (the one-timer hold differs, 55,2,2,2,20 vs 24,4,4,4,20, frames are the same). C1's list
+  is one step shorter in 95 (8,20,4 vs 6,6,20,4): medium.
+- Precedent: on 24 Nov Abdul renamed 94S `SPAonetimerf/b` to `SPAonetimef/b` from the same EXE table
+  (`d4ca2c79`). C7 and C8 are that decision reaching Studio and the tagger, which still read the older
+  94S source. Studio `data/frames94snes.asm` / `frames95snes.asm` and the tagger's `anims_94s.json` were
+  built before it.
+- C1-C6 depart from "the earlier game's name wins": the earlier names are descriptive, not EA's, and the
+  95 PC / 95 G / 96 PC / 94G C port mods already use the EA names. Abdul needs to confirm this.
+
+Not decided, left open:
+
+- 95 Genesis has `SPAgofallback` and `SPAgofallglove` (frames 880-885, holds 20/20/-8 and -40). The same
+  names in 95 PC have different frames and ticks (8/20/4 and 4/4/20/4). 95 G is not in the link map, so
+  its pairing is unjudged.
+- `NHL95PC docs/CONSOLE_LINEAGE.md` lists `SPAgoalieknee`, `SPAgoaliepoke`, `SPAgokneehold`,
+  `SPAgofallstick` as "95 PC only". The links say they are the 94S animations. Doc fix when renaming.
+
+Rename-phase constraints (nothing done yet): NHL94SNES renames must still build MATCH with no hardcoded
+addresses; NHL95PC changes go to main only (only a docs line here); NHL92Genesis is read-only; NHL95SNES is
+McMarkis' (suggestions only); `anim_map.json` node ids and `94s.tags.json` why-text are Abdul's data and
+need his OK to migrate. The only open PR by someone else is NHL94Genesis #239 (Mhopkinsinc, Sega CD); it
+does not touch these names.
+
 ## 95 PC runtime palette and eyes
 
 The palette bytes stored in `RINKPAL.QFS` and in each HOMEPALS / AWAYPALS record are 6-bit VGA
