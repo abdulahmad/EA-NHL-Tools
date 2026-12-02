@@ -158,7 +158,7 @@ port has no PC palettes). 95 PC frames can be shown in any of the Genesis palett
 PC zone -> Genesis zone map (`palettes/pc_to_genesis_map.json`). 94G frames cannot be shown in PC palettes
 (one Genesis zone stands for several PC zones). Shoulder-patch overlays on 95 PC are violet (left) and cyan
 (right), chosen for luminance and hue contrast against the guide palette's yellow patch and helmet, and to
-avoid red next to the green yoke.
+avoid red next to the green yoke. 94S frames default to the *94S guide palette* (`palettes/snes94_guide.json`), built in the style of Abdul's Genesis guide: locked SNES colours (0, 2, 7, 14, 15) are kept, and every other index takes a colour from `abdul_genesis_fight_psd.json` — one hue per part, light/medium/dark as brightness steps. Ambiguous zones (33, 36, 40, 42, 45) use a closest-role colour and are marked `guess`. The earlier unique-per-index palette is not in the picker. The 94S guide, Abdul's Genesis palette, and the 95 PC guide backport apply to every set through `palettes/port_*.json`.
 
 ### Class
 
