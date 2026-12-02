@@ -146,7 +146,7 @@ function buildFilter(){
       const b=document.createElement('button');b.className='val';b.dataset.dir=v;
       b.innerHTML='<span class="arr">'+(ARROW[v]||'')+'</span><span class="dlab">'+v+'</span>';
       b.setAttribute('aria-label',v);
-      b.dataset.tip='Set direction = '+v+' on the selected frames'+(i>=0?' (key '+(i+1)+')':'');
+      b.dataset.tip='Set direction = '+(ARROW[v]?ARROW[v]+' ':'')+v+' on the selected frames'+(i>=0?' (key '+(i+1)+')':'');
       b.onclick=()=>setVal(v);
       compass.appendChild(b);
     });

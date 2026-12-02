@@ -23,29 +23,31 @@ code{font-family:var(--mono);font-size:.92em;color:var(--ice)}
 
 /* header: raised bar with a brand, small uppercase field labels above the controls */
 #top{position:sticky;top:0;z-index:5}
-#bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:stretch;padding:8px 14px;background:linear-gradient(90deg,rgba(226,59,50,.14),transparent 220px),var(--raise);border-bottom:1px solid var(--line)}
+#bar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:stretch;padding:6px 12px;background:linear-gradient(90deg,rgba(226,59,50,.14),transparent 220px),var(--raise);border-bottom:1px solid var(--line)}
 .brand{display:flex;flex-direction:column;justify-content:center;margin-right:6px}
 .brand h1{margin:0;font-size:17px;letter-spacing:.04em;font-weight:700}
 .brand span{font-size:12px;color:var(--muted)}
-.grp{display:flex;flex-direction:column;gap:4px;align-items:stretch;flex:0 0 auto;max-width:100%}
+.grp{display:flex;flex-direction:column;gap:3px;align-items:stretch;flex:0 0 auto;max-width:100%}
 .grp>b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:650;line-height:1.2}
 /* Groups wrap as wholes: the inner control row never wraps. */
 .ctl{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;min-height:46px;flex:1 1 auto}
 .ctl label{display:inline-flex;gap:5px;align-items:center;font-size:14px;white-space:nowrap}
-.bar-acts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:stretch;max-width:100%}
+.bar-acts{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:stretch;max-width:100%}
 #bar select,#bar input[type=number]{min-height:46px}
-#tagbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:stretch;padding:7px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+#tagbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:stretch;padding:4px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
 #tagbar button.val{min-width:52px;font-weight:650}
 
-/* 3x3 direction compass (NW N NE / W · E / SW S SE), never breaks. Sized after NHL9XStudio's .compass.
-   #tagbar is in the selectors so this wins over #tagbar button.val { min-width: 52px }. */
-#tagbar .compass{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,36px);gap:4px;flex:none}
-#tagbar .compass button{display:inline-flex;width:42px;height:36px;min-width:0;min-height:0;max-width:42px;padding:1px 0 0;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:10px;line-height:1.05;font-weight:700;white-space:nowrap}
+/* Compact 3x3 direction compass (NW N NE / W · E / SW S SE). 16px cells + 1px gap = 50px,
+   the height of one stacked-button row, so Class / Direction / Actions share one line.
+   20–22px cells cannot fit three rows in ~46–50px. Letters only, small type; the name
+   and key stay on the instant tooltip. #tagbar wins over #tagbar button.val min-width. */
+#tagbar .compass{display:grid;grid-template-columns:repeat(3,16px);grid-template-rows:repeat(3,16px);gap:1px;flex:none;height:50px;width:50px}
+#tagbar .compass button{display:inline-flex;width:16px;height:16px;min-width:0;min-height:0;max-width:16px;max-height:16px;padding:0;border-radius:3px;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:8px;line-height:1;font-weight:700;white-space:nowrap}
 #tagbar .compass button[data-ico]::before{display:none}
-#tagbar .compass .arr{font-size:13px;line-height:1.1}
-#tagbar .compass .dlab{font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+#tagbar .compass .arr{display:none}
+#tagbar .compass .dlab{font-size:8px;letter-spacing:0;text-transform:uppercase;color:var(--ice-2)}
 #tagbar .compass button:hover .dlab,#tagbar .compass button.on .dlab{color:inherit}
-#tagbar .compass-mid{border-radius:8px;background:var(--raise-2);box-shadow:inset 0 0 0 1px var(--line)}
+#tagbar .compass-mid{border-radius:3px;background:var(--raise-2);box-shadow:inset 0 0 0 1px var(--line)}
 #status{padding:3px 14px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #status b{color:var(--text)}
 #sheetwrap{position:relative;padding:10px 14px 80px;user-select:none}

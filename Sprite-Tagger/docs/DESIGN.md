@@ -107,7 +107,7 @@ The model is per game and per palette index, so SNES and PC (many more zones) ca
   icon); the fallback tooltip goes through `data-tip`, the tagger's instant tooltip. Header and toolbar icon buttons
   use Studio's stacked icon-over-label rule (icon on top, 18px, 56×46 min, 11px label) copied from `viewer.css`.
   Header, tag bar and Colour Zones toolbar are labelled groups (File, Edit, Views, Class, Direction, Actions, …)
-  that wrap as wholes (`flex-wrap: nowrap` inside a group). Direction is a 3×3 compass that does not break.
+  that wrap as wholes (`flex-wrap: nowrap` inside a group). Direction is a compact 3×3 compass (16px cells, 50px overall, in line with a stacked-button row) that does not break.
 - **Header stays**: Colour Zones sits under the main header; Game, Show, Layer, Filter, Colours follow live because
   `render()` ends by refreshing the view when it is open. Sheet-only controls hide (`.sheetonly`).
 - **Pick and hover**: `czPickZone()` is the single entry for a list click and a pixel click (Zone tool, or Ctrl+click
