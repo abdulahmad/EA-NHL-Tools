@@ -1,5 +1,5 @@
 """Headless check of the 95 PC exclusive subset and the Animation Map view + samples
-29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png, 45_unsaved_prompt.png (1000 px wide).
+29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png, 45_unsaved_prompt.png, 46_95pc_shadow_helmet.png (1000 px wide).
 Needs serve.py on 127.0.0.1:8765 and playwright. Save requests are intercepted, so nothing on disk changes."""
 import os,glob,json
 from PIL import Image,ImageDraw,ImageFont
@@ -9,6 +9,34 @@ def ok(c,msg):
     print(('PASS ' if c else 'FAIL ')+msg)
     if not c:raise SystemExit(1)
 EXCL=json.load(open(os.path.join(ROOT,'data','95pc.exclusives.json')))
+# 95 PC shadow + confirmed-role ports (file-level, before the browser)
+SHADOW=[64,160,224]
+HELM_M,HELM_D=[108,108,252],[72,72,252]
+OBJ=json.load(open(os.path.join(ROOT,'palettes','object_palettes.json')))
+ok(OBJ['games']['95PC']['colours']['82']==SHADOW and OBJ['games']['95PC']['colours']['88']==SHADOW and OBJ['games']['95PC']['colours']['99']==SHADOW,
+   'object_palettes 95 PC 82 and 88 display slot 99 %s'%OBJ['games']['95PC']['colours']['82'])
+PCZ={e['index']:e['rgb'] for e in json.load(open(os.path.join(ROOT,'zones','pc95.json')))['entries']}
+SGUIDE=json.load(open(os.path.join(ROOT,'palettes','snes94_guide.json')))['colours']
+ABDUL=json.load(open(os.path.join(ROOT,'palettes','abdul_genesis_fight_psd.json')))['colours']
+p2s=json.load(open(os.path.join(ROOT,'palettes','port_pcguide_to_94s.json')))['colours']
+ok(p2s['36']==PCZ[180] and p2s['37']==PCZ[182] and p2s['40']==PCZ[185] and p2s['42']==PCZ[188],
+   'PC guide -> 94S pants/socks/stripes 36=%s 37=%s 40=%s 42=%s'%(p2s['36'],p2s['37'],p2s['40'],p2s['42']))
+a2s=json.load(open(os.path.join(ROOT,'palettes','port_abdulgen_to_94s.json')))['colours']
+ok(a2s['36']==ABDUL['36'] and a2s['37']==ABDUL['43'],'Abdul -> 94S pants 36=%s socks 37=%s'%(a2s['36'],a2s['37']))
+s2g=json.load(open(os.path.join(ROOT,'palettes','port_snesguide_to_94g.json')))['colours']
+ok(s2g['36']==SGUIDE['36'],'94S guide -> 94G pants 36=%s'%s2g['36'])
+s2p=json.load(open(os.path.join(ROOT,'palettes','port_snesguide_to_95pc.json')))['colours']
+ok(s2p['190']==HELM_M and s2p['191']==HELM_D and s2p['177']==SGUIDE['36'] and s2p['180']==SGUIDE['36'] and s2p['181']==SGUIDE['37'] and s2p['182']==SGUIDE['37'] and s2p['183']==SGUIDE['37'],
+   '94S guide -> 95 PC helmet/pants/socks 190=%s 191=%s 177=%s 181=%s'%(s2p['190'],s2p['191'],s2p['177'],s2p['181']))
+shot46=os.path.join(OUT,'46_95pc_shadow_helmet.png')
+im46=Image.open(shot46)
+ok(im46.size[0]<=1000,'sample 46 is at most 1000 px wide %s'% (im46.size,))
+LS=json.load(open(os.path.join(ROOT,'palettes','locked_stock.json')))['games']
+EYE=[96,56,28]
+ok(LS['95PC']['colours']['140']==EYE,'locked_stock 95 PC eyes 140 is Studio brown %s'%LS['95PC']['colours']['140'])
+ok(LS['94G']['colours']['34']==[0,0,0] and LS['93G']['colours']['33']==LS['94G']['colours']['33'] and LS['94S']['colours']['34']==[0,0,0],
+   'locked_stock 93G/94G/94S share the expected blade/black stock colours')
+
 with sync_playwright() as p:
     ex=os.environ.get('CHROME') or (sorted(glob.glob(os.path.expanduser('~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome')))[-1:] or [None])[0]
     b=p.chromium.launch(executable_path=ex)
@@ -225,7 +253,47 @@ with sync_playwright() as p:
         # player slots are not overwritten by the ice / rink palette
         if mode=='native':
             ok(got['g4']==[0,0,0] and got['p9']!=[9,9,9],'puck is no longer grey / identity-index black (4=%s, PC 9=%s)'%(got['g4'],got['p9']))
+        gotsh=pg.evaluate("()=>({p82:AM.G['95PC'].pal[82],p88:AM.G['95PC'].pal[88],p99:AM.G['95PC'].pal[99]})")
+        ok(gotsh['p82']==SHADOW and gotsh['p88']==SHADOW and gotsh['p99']==SHADOW,
+           '95 PC shadow 82/88 display slot 99 in %s %s'%(msg,gotsh['p82']))
+    # confirmed-role ports in the live palettes
+    pg.select_option('#ampal','snesguide');pg.wait_for_timeout(50)
+    live=pg.evaluate("()=>({h190:AM.G['95PC'].pal[190],h191:AM.G['95PC'].pal[191],p177:AM.G['95PC'].pal[177],p180:AM.G['95PC'].pal[180],s181:AM.G['95PC'].pal[181],s183:AM.G['95PC'].pal[183],g36:AM.G['94G'].pal[36]})")
+    ok(live['h190']==HELM_M and live['h191']==HELM_D,'snesguide on 95 PC helmet 190=%s 191=%s'%(live['h190'],live['h191']))
+    ok(live['p177']==SGUIDE['36'] and live['p180']==SGUIDE['36'] and live['s181']==SGUIDE['37'] and live['s183']==SGUIDE['37'],
+       'snesguide on 95 PC pants/socks 177=%s 181=%s'%(live['p177'],live['s181']))
+    ok(live['g36']==SGUIDE['36'],'snesguide on 94G pants 36=%s'%live['g36'])
+    pg.select_option('#ampal','gpcguide');pg.wait_for_timeout(50)
+    gpc=pg.evaluate("()=>({s36:AM.G['94S'].pal[36],s37:AM.G['94S'].pal[37],s40:AM.G['94S'].pal[40],s42:AM.G['94S'].pal[42],s41:AM.G['94S'].pal[41],p82:AM.G['95PC'].pal[82]})")
+    ok(gpc['s36']==PCZ[180] and gpc['s37']==PCZ[182] and gpc['s40']==PCZ[185] and gpc['s42']==PCZ[188],
+       'gpcguide on 94S pants/socks 36=%s 37=%s 40=%s 42=%s'%(gpc['s36'],gpc['s37'],gpc['s40'],gpc['s42']))
+    ok(gpc['p82']==SHADOW,'gpcguide keeps 95 PC shadow remapped %s'%gpc['p82'])
+    pg.select_option('#ampal','abdulgen');pg.wait_for_timeout(50)
+    ablive=pg.evaluate("()=>({s36:AM.G['94S'].pal[36],s37:AM.G['94S'].pal[37],h190:AM.G['95PC'].pal[190],h191:AM.G['95PC'].pal[191]})")
+    ok(ablive['s36']==ABDUL['36'] and ablive['s37']==ABDUL['43'],'abdulgen on 94S pants/socks 36=%s 37=%s'%(ablive['s36'],ablive['s37']))
+    ok(ablive['h190']==ABDUL['43'] and ablive['h191']==ABDUL['45'],'abdulgen on 95 PC helmet 190=%s 191=%s'%(ablive['h190'],ablive['h191']))
+    pg.select_option('#ampal','gguide');pg.wait_for_timeout(50)
+    gz={e['index']:e['rgb'] for e in json.load(open(os.path.join(ROOT,'zones','genesis94.json')))['entries']}
+    gg=pg.evaluate("()=>({h190:AM.G['95PC'].pal[190],h191:AM.G['95PC'].pal[191]})")
+    ok(gg['h190']==gz[43] and gg['h191']==gz[45],'gguide on 95 PC helmet viaPC 190=%s 191=%s'%(gg['h190'],gg['h191']))
+    # locked / stock colours are identical in every palette mode
+    modes=['native','gteam','snesguide','gpcguide','abdulgen','gguide']
+    seen=None
+    for mode in modes:
+        pg.select_option('#ampal',mode);pg.wait_for_timeout(40)
+        got=pg.evaluate("()=>({p140:AM.G['95PC'].pal[140],p82:AM.G['95PC'].pal[82],p133:AM.G['95PC'].pal[133],g33:AM.G['94G'].pal[33],g34:AM.G['94G'].pal[34],g38:AM.G['94G'].pal[38],g39:AM.G['94G'].pal[39],g46:AM.G['94G'].pal[46],g47:AM.G['94G'].pal[47],y33:AM.G['93G'].pal[33],y34:AM.G['93G'].pal[34],s34:AM.G['94S'].pal[34],s39:AM.G['94S'].pal[39],s46:AM.G['94S'].pal[46],s47:AM.G['94S'].pal[47]})")
+        ok(got['p140']==EYE and got['p82']==SHADOW and got['p133']==LS['95PC']['colours']['133'],
+           '95 PC locked eyes/shadow/skin in %s 140=%s 82=%s'%(mode,got['p140'],got['p82']))
+        ok(got['g33']==LS['94G']['colours']['33'] and got['g34']==[0,0,0] and got['g38']==LS['94G']['colours']['38'] and got['g39']==LS['94G']['colours']['39'] and got['g46']==LS['94G']['colours']['46'] and got['g47']==LS['94G']['colours']['47'],
+           '94G locked stock in %s 33=%s 38=%s'%(mode,got['g33'],got['g38']))
+        ok(got['y33']==LS['94G']['colours']['33'] and got['y34']==[0,0,0],'93G locked stock matches 94G in %s'%mode)
+        ok(got['s34']==[0,0,0] and got['s39']==LS['94S']['colours']['39'] and got['s46']==LS['94S']['colours']['46'] and got['s47']==LS['94S']['colours']['47'],
+           '94S locked stock in %s 39=%s'%(mode,got['s39']))
+        key=(tuple(got['p140']),tuple(got['p82']),tuple(got['g33']),tuple(got['g38']),tuple(got['s39']),tuple(got['s47']))
+        if seen is None: seen=key
+        else: ok(key==seen,'locked colours identical in %s vs earlier modes'%mode)
     pg.select_option('#ampal','native')
+
     # ---------- column dropdown shows a preview card at every level ----------
     pg.evaluate("()=>{AM.level='spa';AM.src={game:'94G',id:'94G|spa|SPAskate'};AM.dir='4';AM.picks={};AM.size=2;AM.playing=true;amSyncPlay();amRestart();amRender();$('#ammain').scrollTop=0}")
     pg.wait_for_timeout(80)

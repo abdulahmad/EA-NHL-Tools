@@ -1,0 +1,271 @@
+{
+  "format": "nhl-locked-stock",
+  "version": 1,
+  "produced_by": "scripts/build_locked_stock.py",
+  "about": "In-game RGB for palette indices the game never changes per team. Applied in every Colours / Animation Map palette mode after the chosen guide or team port, so ports cannot overwrite stock colours. Ice / rink object indices are in object_palettes.json.",
+  "games": {
+    "94G": {
+      "source": "NHL94Genesis-C-Port src/rosters.c TeamList records (same read as scripts/team_palettes.py). An index is locked when every team home and away record has the same RGB. setup.c SetTeamColors writes the 16-colour uniform row to CRAM line 2/3; indices 33, 34, 38, 39, 46, 47 never change. Index 32 (line colour 0) is also identical but is the sprite-line transparent hole.",
+      "indices": [
+        33,
+        34,
+        38,
+        39,
+        46,
+        47
+      ],
+      "names": {
+        "33": "skate blade",
+        "34": "black (outline, gloves, boots)",
+        "38": "skin light",
+        "39": "skin dark",
+        "46": "stick",
+        "47": "ice shadow / spray"
+      },
+      "colours": {
+        "33": [
+          52,
+          52,
+          52
+        ],
+        "34": [
+          0,
+          0,
+          0
+        ],
+        "38": [
+          206,
+          144,
+          144
+        ],
+        "39": [
+          172,
+          116,
+          116
+        ],
+        "46": [
+          206,
+          144,
+          87
+        ],
+        "47": [
+          87,
+          144,
+          172
+        ]
+      }
+    },
+    "93G": {
+      "source": "Same locked uniform indices and RGBs as 94G (the tagger uses the 94G TeamList / C port palettes for 93G team colours).",
+      "indices": [
+        33,
+        34,
+        38,
+        39,
+        46,
+        47
+      ],
+      "names": {
+        "33": "skate blade",
+        "34": "black (outline, gloves, boots)",
+        "38": "skin light",
+        "39": "skin dark",
+        "46": "stick",
+        "47": "ice shadow / spray"
+      },
+      "colours": {
+        "33": [
+          52,
+          52,
+          52
+        ],
+        "34": [
+          0,
+          0,
+          0
+        ],
+        "38": [
+          206,
+          144,
+          144
+        ],
+        "39": [
+          172,
+          116,
+          116
+        ],
+        "46": [
+          206,
+          144,
+          87
+        ],
+        "47": [
+          87,
+          144,
+          172
+        ]
+      },
+      "note": "Ice / rink object colours are in object_palettes.json and match 94G."
+    },
+    "94S": {
+      "source": "NHL94SNES src/routines/setup/setplayercolors.asm SetTeamColors copies the 16-colour HomeUniformPalettes / AwayUniformPalettes row into palbuffer rows 2 and 3. palettes/snes94_guide.json locked_snes_indices (2, 7, 14, 15) are the entries identical in all 56 uniform palettes, at tagger indices 34, 39, 46, 47.",
+      "indices": [
+        34,
+        39,
+        46,
+        47
+      ],
+      "names": {
+        "34": "black (outline, gloves, boots)",
+        "39": "skin dark",
+        "46": "stick",
+        "47": "ice shadow"
+      },
+      "colours": {
+        "34": [
+          0,
+          0,
+          0
+        ],
+        "39": [
+          197,
+          148,
+          131
+        ],
+        "46": [
+          156,
+          115,
+          41
+        ],
+        "47": [
+          74,
+          148,
+          180
+        ]
+      }
+    },
+    "95PC": {
+      "source": "NHL9X Studio public/jed-pals/createjerseyShadowfixed.act, the 0-143 half of PAL-To-ACT createPal (binToAct mergePal at 144). lib/pc95.js buildTeamPalette uses this ACT for player and goalie sprite indexes 0-143; the HOMEPALS low-half map and the 128-143 skin map entries are not used for display, as in the tools and Studio. 6-bit VGA values in the ACT are already scaled *4 (same as Studio to8 and LoadTeamPalette / SetPalette768, which write 6-bit levels to the DAC). This file stores sprite indexes 128-143 (the flesh / eye / stick ramp). Shadow 82/88->99 and ice 0-127 / 251-254 stay in object_palettes.json. On SPAskate S, frames 61-63 (PC numbering from 0, same as Studio) use index 140 for the two eye pixels (RGB 96,56,28); frame 64 uses index 0 (black) instead.",
+      "indices": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143
+      ],
+      "names": {
+        "128": "skin / eyes / stick (createjerseyShadowfixed)",
+        "129": "skin / eyes / stick (createjerseyShadowfixed)",
+        "130": "skin / eyes / stick (createjerseyShadowfixed)",
+        "131": "skin / eyes / stick (createjerseyShadowfixed)",
+        "132": "skin / eyes / stick (createjerseyShadowfixed)",
+        "133": "skin light",
+        "134": "skin medium",
+        "135": "skin dark",
+        "136": "stick / skin darkest",
+        "137": "skin / eyes / stick (createjerseyShadowfixed)",
+        "138": "skin / eyes / stick (createjerseyShadowfixed)",
+        "139": "skin / eyes / stick (createjerseyShadowfixed)",
+        "140": "eyes (and skin shadow)",
+        "141": "skin / eyes / stick (createjerseyShadowfixed)",
+        "142": "skin / eyes / stick (createjerseyShadowfixed)",
+        "143": "skin / eyes / stick (createjerseyShadowfixed)"
+      },
+      "colours": {
+        "128": [
+          252,
+          212,
+          180
+        ],
+        "129": [
+          244,
+          196,
+          164
+        ],
+        "130": [
+          236,
+          184,
+          148
+        ],
+        "131": [
+          232,
+          172,
+          132
+        ],
+        "132": [
+          224,
+          160,
+          116
+        ],
+        "133": [
+          220,
+          148,
+          104
+        ],
+        "134": [
+          200,
+          132,
+          92
+        ],
+        "135": [
+          184,
+          120,
+          80
+        ],
+        "136": [
+          164,
+          108,
+          72
+        ],
+        "137": [
+          148,
+          96,
+          60
+        ],
+        "138": [
+          132,
+          84,
+          52
+        ],
+        "139": [
+          112,
+          68,
+          40
+        ],
+        "140": [
+          96,
+          56,
+          28
+        ],
+        "141": [
+          76,
+          44,
+          20
+        ],
+        "142": [
+          60,
+          32,
+          8
+        ],
+        "143": [
+          44,
+          20,
+          0
+        ]
+      },
+      "act": "palettes/createjerseyShadowfixed.act",
+      "homepals_map_note": "HOMEPALS / AWAYPALS record bytes 192-319 map sprite 128-143 to rink slots (132->71, 133->104, 134->72, 135->6, 136->73, 138->6, 140->74, the rest -> 0). DrawSprite installs that remap (byte_DC9D8 / byte_DC8D8, sub_B4DD4). Studio and PAL-To-ACT still display 128-143 from createjerseyShadowfixed, which is the brown eye colour (96,56,28) Abdul sees in Studio and in-game, not rink slot 74 (160,64,64). The tagger follows Studio for player-sprite display."
+    }
+  }
+}

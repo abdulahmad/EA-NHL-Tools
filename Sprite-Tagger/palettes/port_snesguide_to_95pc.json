@@ -5,7 +5,7 @@
  "source": "snesguide",
  "target": "95PC",
  "produced_by": "scripts/build_palette_ports.py",
- "note": "PC index -> Genesis zone (pc_to_genesis_map.json) -> SNES index -> SNES guide colour; locked PC indices keep the game colour. PC indices with no Genesis zone are left out. Confirmed SNES stripe roles (40/42/41) then override the matching 95 PC stripe zones (arm 1/2/3, waist 1/2/3, socks 1/2, pants stripe 2/1) from zone_map.json stripe_role_map, so waist and arm bands are not collapsed through shared Genesis ramps.",
+ "note": "PC index -> Genesis zone (pc_to_genesis_map.json) -> SNES index -> SNES guide colour; locked PC indices keep the game colour. PC indices with no Genesis zone are left out. Confirmed SNES stripe roles (40/42/41) then override the matching 95 PC stripe zones (arm 1/2/3, waist 1/2/3, socks 1/2, pants stripe 2/1) from zone_map.json stripe_role_map, so waist and arm bands are not collapsed through shared Genesis ramps. helmet_role_map then maps PC 190 / 191 to SNES guide 43 (helmet medium) and 45 (helmet dark), because Genesis 45 has no unique SNES census index. pants_role_map maps PC 177 / 180 to SNES 36 (pants). socks_base_role_map maps PC 181-183 to SNES 37 (socks base).",
  "colours": {
   "0": [
    0,
@@ -877,6 +877,11 @@
    216,
    216
   ],
+  "177": [
+   72,
+   72,
+   72
+  ],
   "178": [
    180,
    180,
@@ -887,14 +892,24 @@
    144,
    144
   ],
+  "180": [
+   72,
+   72,
+   72
+  ],
   "181": [
-   144,
-   144,
+   126,
+   126,
    252
   ],
   "182": [
-   108,
-   108,
+   126,
+   126,
+   252
+  ],
+  "183": [
+   126,
+   126,
    252
   ],
   "184": [
@@ -930,6 +945,11 @@
   "190": [
    108,
    108,
+   252
+  ],
+  "191": [
+   72,
+   72,
    252
   ],
   "192": [
@@ -1264,22 +1284,6 @@
   },
   {
    "index": 167,
-   "why": "Genesis 45 has no SNES index"
-  },
-  {
-   "index": 177,
-   "why": "Genesis 35 has no SNES index"
-  },
-  {
-   "index": 180,
-   "why": "Genesis 36 has no SNES index"
-  },
-  {
-   "index": 183,
-   "why": "Genesis 45 has no SNES index"
-  },
-  {
-   "index": 191,
    "why": "Genesis 45 has no SNES index"
   }
  ]

@@ -5,7 +5,7 @@
  "source": "abdulgen",
  "target": "94S",
  "produced_by": "scripts/build_palette_ports.py",
- "note": "SNES index -> Genesis zone (zone_map.json) -> source colour; locked SNES indices keep the game colour.",
+ "note": "SNES index -> Genesis zone (zone_map.json) -> source colour; locked SNES indices keep the game colour. pants_role_map then sets SNES 36 to Abdul Genesis 36 (confirmed pants).",
  "colours": {
   "34": [
    0,
@@ -16,6 +16,11 @@
    108,
    108,
    252
+  ],
+  "36": [
+   108,
+   108,
+   108
   ],
   "37": [
    108,
@@ -62,10 +67,6 @@
   {
    "index": 33,
    "why": "ambiguous SNES zone [[33, 0.2], [43, 0.18], [41, 0.15]]"
-  },
-  {
-   "index": 36,
-   "why": "ambiguous SNES zone [[36, 0.32], [37, 0.23], [35, 0.21]]"
   },
   {
    "index": 40,
