@@ -1,5 +1,5 @@
 """Headless check of the 95 PC exclusive subset and the Animation Map view + samples
-29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png, 45_unsaved_prompt.png, 46_95pc_shadow_helmet.png (1000 px wide).
+29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png, 45_unsaved_prompt.png, 46_95pc_shadow_helmet.png (1000 px wide), 47_95pc_eyes_frame64.png (1000 px wide).
 Needs serve.py on 127.0.0.1:8765 and playwright. Save requests are intercepted, so nothing on disk changes."""
 import os,glob,json
 from PIL import Image,ImageDraw,ImageFont
@@ -31,6 +31,9 @@ ok(s2p['190']==HELM_M and s2p['191']==HELM_D and s2p['177']==SGUIDE['36'] and s2
 shot46=os.path.join(OUT,'46_95pc_shadow_helmet.png')
 im46=Image.open(shot46)
 ok(im46.size[0]<=1000,'sample 46 is at most 1000 px wide %s'% (im46.size,))
+shot47=os.path.join(OUT,'47_95pc_eyes_frame64.png')
+im47=Image.open(shot47)
+ok(im47.size[0]<=1000,'sample 47 is at most 1000 px wide %s'% (im47.size,))
 LS=json.load(open(os.path.join(ROOT,'palettes','locked_stock.json')))['games']
 EYE=[96,56,28]
 ok(LS['95PC']['colours']['140']==EYE,'locked_stock 95 PC eyes 140 is Studio brown %s'%LS['95PC']['colours']['140'])
