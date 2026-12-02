@@ -25,18 +25,24 @@
   <select id="side" data-tip="Home or away jersey" hidden><option value="home">Home</option><option value="away">Away</option></select></span></span>
   <span class="grp sheetonly"><b>View</b><span class="ctl"><label data-tip="Put a heading above each tag value"><input type="checkbox" id="groupby" checked> Group</label></span></span>
   <span class="grp sheetonly"><b>Size</b><span class="ctl"><input type="range" id="zoom" min="1" max="16" step="1" value="3" data-tip="Sprite size in the sheet (Ctrl + mouse wheel also works)"> <span id="zoomv">3x</span></span></span>
-  <span class="grp right">
-    <button id="undo" data-tip="Undo the last tag edit (Ctrl+Z)" disabled>Undo</button>
-    <button id="redo" data-tip="Redo (Ctrl+Y or Ctrl+Shift+Z)" disabled>Redo</button>
-    <button id="save" data-tip="Write the tag file back into data/ (needs serve.py; otherwise asks where to save)">Save</button>
-    <button id="download" class="sheetonly" data-tip="Download the tag file as JSON">Download</button>
-    <button id="openfiles" class="sheetonly" data-tip="Opened without serve.py? Pick the tag, frames and zones JSON files here">Open files</button>
-    <input type="file" id="filepick" multiple accept=".json" hidden>
-    <button id="czdl" class="czonly" data-tip="Download the Colour Zones file as JSON">Download zones</button>
-    <button id="czbtn" data-tip="Colour Zones">Colour Zones</button>
-    <button id="adjbtn" class="sheetonly" data-tip="Which zones touch which, counted over the whole sheet. Toggle 4-neighbour (up/down/left/right) or 8-neighbour (includes diagonals). Cells show count and % of that row's contacts.">Adjacency</button>
-    <button id="helpbtn" data-tip="Keys and how tagging works">Help</button>
-  </span>
+  <div class="bar-acts">
+    <span class="grp" id="editgrp"><b>Edit</b><span class="ctl">
+      <button id="undo" data-tip="Undo the last tag edit (Ctrl+Z)" disabled>Undo</button>
+      <button id="redo" data-tip="Redo (Ctrl+Y or Ctrl+Shift+Z)" disabled>Redo</button>
+    </span></span>
+    <span class="grp" id="filegrp"><b>File</b><span class="ctl">
+      <button id="save" data-tip="Write the tag file back into data/ (needs serve.py; otherwise asks where to save)">Save</button>
+      <button id="download" class="sheetonly" data-tip="Download the tag file as JSON">Download</button>
+      <button id="openfiles" class="sheetonly" data-tip="Opened without serve.py? Pick the tag, frames and zones JSON files here">Open files</button>
+      <input type="file" id="filepick" multiple accept=".json" hidden>
+      <button id="czdl" class="czonly" data-tip="Download the Colour Zones file as JSON">Download zones</button>
+    </span></span>
+    <span class="grp" id="viewgrp"><b>Views</b><span class="ctl">
+      <button id="czbtn" data-tip="Colour Zones">Colour Zones</button>
+      <button id="adjbtn" class="sheetonly" data-tip="Which zones touch which, counted over the whole sheet. Toggle 4-neighbour (up/down/left/right) or 8-neighbour (includes diagonals). Cells show count and % of that row's contacts.">Adjacency</button>
+      <button id="helpbtn" data-tip="Keys and how tagging works">Help</button>
+    </span></span>
+  </div>
 </header>
 <div id="tagbar"></div></div>
 <div id="status"></div>

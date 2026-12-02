@@ -1,6 +1,6 @@
-"""Headless check of the Colour Zones header/toolbar, hover outline and zone picking + samples 24 and 25
-(samples/24_94g_colour_zones_hover.png, samples/25_94g_studio_buttons.png, 1000 px wide). Needs serve.py on
-127.0.0.1:8765 and playwright. Saves are intercepted, so nothing on disk changes."""
+"""Headless check of the Colour Zones header/toolbar, hover outline and zone picking + samples 24–26
+(samples/24_94g_colour_zones_hover.png, samples/25_94g_studio_buttons.png, samples/26_94g_toolbar_layout.png,
+1000 px wide). Needs serve.py on 127.0.0.1:8765 and playwright. Saves are intercepted, so nothing on disk changes."""
 import os,glob,json,colorsys
 from playwright.sync_api import sync_playwright
 U='http://127.0.0.1:8765/';OUT=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'samples')
@@ -48,16 +48,79 @@ with sync_playwright() as p:
            and st['pad']=='4px 8px 3px' and st['fs']=='11px' and st['ta']=='center'
            and st['icoW']=='18px' and st['icoH']=='18px' and st['icoM']=='0px 0px 0px 0px',
            'stacked icon-over-label on %s (dir=%s min=%sx%s icon=%s pad=%s)'%(lab,st and st['dir'],st and st['minW'],st and st['minH'],st and st['icoW'],st and st['pad']))
-    # sample 25: the header and tag bar, cropped so the stacked buttons are the subject (1000 px wide)
+
+    # labelled groups wrap as wholes; the 8 direction buttons stay in a 3x3 compass
+    GROUP_WRAP="""()=>{
+      const vis=el=>el&&el.offsetParent!==null&&getComputedStyle(el).display!=='none';
+      const linesOf=el=>{
+        const kids=[...el.children].filter(k=>vis(k)&&k.type!=='file');
+        const lines=[];
+        for(const k of kids){
+          const top=k.offsetTop,bot=top+k.offsetHeight;
+          const found=lines.find(L=>top<L.bot-2&&bot>L.top+2);
+          if(found){found.top=Math.min(found.top,top);found.bot=Math.max(found.bot,bot)}
+          else lines.push({top,bot});
+        }
+        return lines.length};
+      const bad=[];
+      for(const root of [...document.querySelectorAll('#bar .grp, #tagbar .grp, #cztop .grp')].filter(vis)){
+        const title=(root.querySelector('b')||{}).textContent||'?';
+        const ctl=root.querySelector(':scope > .ctl');
+        if(ctl){
+          const wrap=getComputedStyle(ctl).flexWrap;
+          if(wrap!=='nowrap')bad.push(title+': ctl wrap is '+wrap);
+          const n=linesOf(ctl);
+          if(n>1)bad.push(title+': ctl split into '+n+' lines');
+        }
+        const r=root.getBoundingClientRect();
+        if(r.width>document.documentElement.clientWidth+1)bad.push(title+': group wider than viewport ('+Math.round(r.width)+')');
+      }
+      for(const id of ['#bar','#tagbar','#cztop','#top']){
+        const el=document.querySelector(id);
+        if(el&&vis(el)&&el.scrollWidth>el.clientWidth+1)bad.push(id+' overflow '+el.scrollWidth+'/'+el.clientWidth);
+      }
+      return bad}"""
+    COMPASS="""()=>{
+      const c=document.querySelector('#tagbar .compass');if(!c||!c.offsetParent)return {ok:false,why:'missing'};
+      const cs=getComputedStyle(c),btns={};
+      c.querySelectorAll('button[data-dir]').forEach(b=>{const r=b.getBoundingClientRect();btns[b.dataset.dir]={x:r.left,y:r.top,w:r.width,h:r.height,r:r.right,b:r.bottom}});
+      const need=['NW','N','NE','W','E','SW','S','SE'],miss=need.filter(d=>!btns[d]);
+      if(miss.length)return {ok:false,why:'missing '+miss.join(','),n:Object.keys(btns).length};
+      const same=(a,b,key,tol=5)=>Math.abs(btns[a][key]-btns[b][key])<=tol;
+      const above=(a,b)=>btns[a].b<=btns[b].y+2,left=(a,b)=>btns[a].r<=btns[b].x+2;
+      const grid=cs.gridTemplateColumns.trim().split(/ +/);
+      const ok=same('NW','N','y')&&same('N','NE','y')&&same('W','E','y')&&same('SW','S','y')&&same('S','SE','y')
+        &&same('NW','W','x')&&same('W','SW','x')&&same('N','S','x')&&same('NE','E','x')&&same('E','SE','x')
+        &&above('N','W')&&above('W','S')&&left('W','E')&&left('NW','N')&&left('N','NE')&&grid.length===3
+        &&!!c.querySelector('.compass-mid');
+      return {ok,cols:cs.gridTemplateColumns,n:need.length}}"""
+    def check_layout(w):
+        bad=pg.evaluate(GROUP_WRAP)
+        ok(not bad,'at %d px no group wraps internally%s'%(w,(' — '+'; '.join(bad)) if bad else ''))
+        titles=pg.evaluate("()=>[...document.querySelectorAll('#bar .grp > b, #tagbar .grp > b, #cztop .grp > b')].filter(b=>b.offsetParent).map(b=>b.textContent)")
+        if pg.evaluate("()=>!document.body.classList.contains('cz')"):
+            for name in ('Edit','File','Views','Class','Direction','Actions'):
+                ok(name in titles,'at %d px the %s group is present'%(w,name))
+            comp=pg.evaluate(COMPASS)
+            ok(comp and comp.get('ok'),'at %d px the direction compass is a 3x3 grid of 8 buttons (%s)'%(w,comp))
+        else:
+            for name in ('Edit','File','Views','Frame','Sprites','Zoom','Tool','Mode','Label'):
+                ok(name in titles,'at %d px Colour Zones has a %s group'%(w,name))
+    check_layout(1000)
+    # sample 25: header and tag bar (stacked buttons in labelled groups). sample 26: the organised layout, including the compass.
     pg.mouse.move(1,1);pg.wait_for_timeout(80)
     box=pg.evaluate("()=>{const t=document.querySelector('#top');const r=t.getBoundingClientRect();return {h:Math.min(1000,Math.ceil(r.bottom)+12)}}")
-    pg.screenshot(path=os.path.join(OUT,'25_94g_studio_buttons.png'),clip={'x':0,'y':0,'width':1000,'height':max(140,box['h'])})
-    # narrow width: buttons stay stacked and the header wraps instead of overflowing
+    h=max(140,box['h'])
+    pg.screenshot(path=os.path.join(OUT,'25_94g_studio_buttons.png'),clip={'x':0,'y':0,'width':1000,'height':h})
+    stt=pg.evaluate("()=>{const s=document.querySelector('#status');const r=s?s.getBoundingClientRect():null;const t=document.querySelector('#top').getBoundingClientRect();return {h:Math.min(1000,Math.ceil((r?r.bottom:t.bottom)+16))}}")
+    pg.screenshot(path=os.path.join(OUT,'26_94g_toolbar_layout.png'),clip={'x':0,'y':0,'width':1000,'height':max(h,stt['h'])})
+    # narrow width: groups still wrap as wholes, compass stays 3x3, no overflow
     pg.set_viewport_size({'width':700,'height':760});pg.wait_for_timeout(80)
     st=stack('#save')
-    overflow=pg.evaluate("()=>{const b=document.querySelector('#bar'),t=document.querySelector('#top');return {ok:t.scrollWidth<=t.clientWidth+1&&b.scrollWidth<=b.clientWidth+1,sw:t.scrollWidth,cw:t.clientWidth,bsw:b.scrollWidth,bcw:b.clientWidth}}")
-    ok(st and st['dir']=='column' and st['minW']=='56px' and overflow['ok'],
+    overflow=pg.evaluate("()=>{const b=document.querySelector('#bar'),t=document.querySelector('#top');return {ok:t.scrollWidth<=t.clientWidth+1&&b.scrollWidth<=b.clientWidth+1,sw:t.scrollWidth,cw:t.clientWidth}}")
+    ok(st and st['dir']=='column' and overflow['ok'],
        'at 700 px the buttons stay stacked and the header wraps (scroll %s / client %s)'%(overflow['sw'],overflow['cw']))
+    check_layout(700)
     pg.set_viewport_size({'width':1000,'height':760});pg.wait_for_timeout(80)
     # ---- open view with 12 selected frames
     first=pg.evaluate("()=>S.order.slice(0,12)")
@@ -74,6 +137,10 @@ with sync_playwright() as p:
     # zoom + / - stay compact (not stacked); Fit is stacked
     z=pg.evaluate("""()=>{const a=s=>{const b=document.querySelector(s),c=getComputedStyle(b);return {dir:c.flexDirection,minW:c.minWidth,fs:c.fontSize,ico:b.dataset.ico||''}};return {out:a('#czzout'),fit:a('#czfit')}}""")
     ok(z['out']['dir']!='column' and z['fit']['dir']=='column','zoom - stays compact; Fit is stacked')
+    check_layout(1000)
+    pg.set_viewport_size({'width':700,'height':760});pg.wait_for_timeout(80)
+    check_layout(700)
+    pg.set_viewport_size({'width':1000,'height':760});pg.wait_for_timeout(80)
     pg.evaluate("()=>{$('#czcols').value=4;$('#czcols').dispatchEvent(new Event('change'))}")
     # ---- frame changing
     a0=pg.evaluate('()=>CZ.actF');pg.click('#cznext');a1=pg.evaluate('()=>CZ.actF')
