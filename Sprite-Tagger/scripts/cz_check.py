@@ -34,7 +34,8 @@ with sync_playwright() as p:
     pg.click('#czbtn');pg.wait_for_selector('#czview:not([hidden])')
     ok(pg.evaluate("()=>CZ.open&&CZ.frames.length")==12,'view opens with the 12 selected frames')
     pg.evaluate("()=>{$('#czcols').value=4;$('#czcols').dispatchEvent(new Event('change'))}");pg.wait_for_timeout(100)
-    # zoom: select + buttons; plain wheel pans; pinch / Ctrl+wheel zooms around the cursor
+    # zoom: select + buttons; mouse wheel zooms around the cursor; trackpad two-finger
+    # (dx,dy or small pixel deltas) and horizontal wheel still pan; pinch / Ctrl+wheel zoom
     pg.select_option('#czzsel','48');ok(pg.evaluate('()=>CZ.z')==48,'zoom 48x via the zoom list')
     pg.click('#czzout');ok(pg.evaluate('()=>CZ.z')==40,'zoom - button steps down (40x)')
     z0,ox0,oy0=pg.evaluate('()=>[CZ.z,CZ.ox,CZ.oy]')
@@ -45,6 +46,20 @@ with sync_playwright() as p:
     ok(pan[0]==z0 and pan[1]==ox0-40 and pan[2]==oy0-80,'plain wheel / two-finger scroll pans (dx,dy) and does not zoom (z %s ox %s oy %s)'%(pan[0],pan[1]-ox0,pan[2]-oy0))
     pg.mouse.wheel(-25,0);pg.wait_for_timeout(30)
     ok(pg.evaluate('()=>CZ.ox')==ox0-15,'horizontal wheel / trackpad deltaX pans the view')
+    # small vertical-only pixel deltas (trackpad) still pan, and do not zoom
+    ox1,oy1,z1=pg.evaluate('()=>[CZ.ox,CZ.oy,CZ.z]')
+    pg.evaluate("""()=>{const cv=$('#czcv'),r=cv.getBoundingClientRect();
+      cv.dispatchEvent(new WheelEvent('wheel',{deltaY:20,deltaX:0,deltaMode:0,ctrlKey:false,clientX:r.left+300,clientY:r.top+200,cancelable:true,bubbles:true}))}""")
+    tiny=pg.evaluate('()=>[CZ.z,CZ.ox,CZ.oy]')
+    ok(tiny[0]==z1 and tiny[1]==ox1 and tiny[2]==oy1-20,'small vertical pixel deltas still pan (z %s oy %+d)'%(tiny[0],tiny[2]-oy1))
+    # Mouse wheel (vertical notches, no deltaX): zoom around the cursor, not pan
+    before=pg.evaluate("()=>{const mx=300,my=200;const wx=(mx-CZ.ox)/CZ.z,wy=(my-CZ.oy)/CZ.z;return {z:CZ.z,wx,wy}}")
+    pg.evaluate("""()=>{const cv=$('#czcv'),r=cv.getBoundingClientRect();
+      cv.dispatchEvent(new WheelEvent('wheel',{deltaY:120,deltaX:0,deltaMode:0,ctrlKey:false,clientX:r.left+300,clientY:r.top+200,cancelable:true,bubbles:true}))}""")
+    after=pg.evaluate("()=>{const mx=300,my=200;const wx=(mx-CZ.ox)/CZ.z,wy=(my-CZ.oy)/CZ.z;return {z:CZ.z,wx,wy}}")
+    ok(after['z']==32,'mouse wheel zooms out one list step around the cursor (40x -> %dx)'%after['z'])
+    ok(abs(after['wx']-before['wx'])<0.6 and abs(after['wy']-before['wy'])<0.6,'mouse wheel zooms around the cursor (world %s,%s stayed near %s,%s)'%(after['wx'],after['wy'],before['wx'],before['wy']))
+    pg.evaluate("()=>czZoomTo(40,300,200)")
     # Ctrl+wheel (and trackpad pinch, which browsers send as a ctrlKey wheel): one large notch steps the allowed list
     pg.keyboard.down('Control');pg.mouse.wheel(0,300);pg.keyboard.up('Control');pg.wait_for_timeout(50)
     ok(pg.evaluate('()=>CZ.z')==32,'Ctrl+wheel zooms out around the cursor (32x)')
@@ -61,7 +76,7 @@ with sync_playwright() as p:
     ok(9<=after['z']<=14 and after['z']==int(after['z']),'small pinch deltas zoom smoothly through integer steps (8x -> %dx)'%after['z'])
     ok(abs(after['wx']-before['wx'])<0.6 and abs(after['wy']-before['wy'])<0.6,'pinch / Ctrl+wheel zooms around the cursor (world %s,%s stayed near %s,%s)'%(after['wx'],after['wy'],before['wx'],before['wy']))
     pg.click('#czfit');z=pg.evaluate('()=>CZ.z');ok(1<=z<=48,'Fit sets %dx'%z)
-    pg.click('#helpbtn');ht=pg.inner_text('#modalbox').lower();ok('pinch' in ht and ('two-finger' in ht or 'scroll' in ht),'Help describes pinch-to-zoom and scroll / two-finger pan');ok('apply immediately' in ht and 'current sprite' in ht and 'heavy' in ht and 'lighter' in ht and 'dim' in ht and 'shared sub-names' in ht and 'shift' in ht and 'no sub-name' in ht and ('cmd' in ht or 'browser' in ht),'Help describes auto-apply, current-sprite px counts, heavy/lighter hover, the Dim slider, shared sub-names, C/S hover keys and Ctrl/Cmd+S');pg.keyboard.press('Escape')
+    pg.click('#helpbtn');ht=pg.inner_text('#modalbox').lower();ok('pinch' in ht and 'mouse' in ht and 'wheel' in ht and 'two-finger' in ht,'Help describes mouse-wheel zoom, pinch-to-zoom and two-finger pan');ok('apply immediately' in ht and 'current sprite' in ht and 'heavy' in ht and 'lighter' in ht and 'dim' in ht and 'shared sub-names' in ht and 'shift' in ht and 'no sub-name' in ht and ('cmd' in ht or 'browser' in ht),'Help describes auto-apply, current-sprite px counts, heavy/lighter hover, the Dim slider, shared sub-names, C/S hover keys and Ctrl/Cmd+S');pg.keyboard.press('Escape')
     sm=pg.evaluate("()=>{const c=$('#czcv').getContext('2d');return c.imageSmoothingEnabled}");ok(sm is False,'nearest-neighbour drawing (imageSmoothingEnabled=false)')
     # pan with Hand tool (Space-drag and middle-drag use the same pan path)
     pg.keyboard.press('h');ox=pg.evaluate('()=>CZ.ox');cv=pg.query_selector('#czcv').bounding_box()
