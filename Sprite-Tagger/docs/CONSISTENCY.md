@@ -485,6 +485,16 @@ Abdul: the mapping on the goalie sprites was not fixed for the arms. Correct: PR
 - **Unchanged, so the glove, blocker and mask are not broken:** 145 → 42, 151/152 → 34, 164 → 33 (lighter mask grey), 185 → 40, 188 → 42. 144-152 stay the glove set. Team slots 33-47 stay unique colours.
 - Sample 72 is the before/after on 95 PC #418 and 94S #546 (`scripts/goalie_arm_35_image.py`).
 
+### GEO-42 follow-up: goalie stripes and the outer yoke (2 Dec 2026)
+
+Abdul, looking at the Animation Map linked-pair view of SPAgready2 (1 step), direction SE: 94S #543 inferred-linked to 95 PC #415 through approved 94G SPAgready2 links (94G↔94S and 94G↔95 PC). Palette mode is the 95 PC guide on both (gpcguide / pcguide): teal pads and mask (SNES 33 ← PC 164), light-blue skates. He asked why the SNES stripes don't match the PC stripes, and where the outer yoke is on SNES.
+
+Census: 361 same-direction 94S / 95 PC goalie-animation frame pairs, silhouette-aligned.
+
+- **Stripes, genuine 16-colour limit, not fixed.** On the 95 PC goalie the visible torso / sleeve bands are mostly the waist family (PC 168-176): a blue ramp. On 94S those bands are the three stripe slots **40 (top), 42 (middle) and 41 (bottom)**, the same slots as on players. In the 95 PC guide on 94S they are coloured from the player-port representatives (40 = PC 185 navy, 41 = PC 160 yellow, and on goalies 42 = PC 145 pink, because 145 is `snes_primary` for the glove). They cannot take the waist colours instead: SNES 40 is also the mask trim (PC 184-186 land on 40 as well as on 33), and SNES 42 is also the glove (145, 152, 147). Recolouring 40 or 42 to match the PC waist stripes would recolour the mask and the glove too. 94S goalies share the 16-colour team line with players.
+
+- **Outer yoke: it is SNES 45, and it was the wrong PC colour on goalies (fixed).** 45 is present on the 94S goalie chest (11 pixels on #543, next to inner yoke 38). Census: SNES 45 is 22.7% PC 161 (yoke 3), then 163 / 165 / 162. SNES 38 is 31.6% PC 163 and 25% 162 (inner yoke). The shared player port colours 45 with PC 162 (yoke 1, bright blue), which looks close to jersey 43/44 and to 38, so the outer yoke did not stand out. On goalie frames only, 45 now takes **PC 161** (yoke 3, (0,230,0)), and 161 takes SNES guide 45 going the other way. Players keep 45 = 162. `snes_primary['45']='161'`. 162/163 stay on 38. Unique colours preserved. Sample 73.
+
 ## Animation name conflicts in the approved links (GEO-43, phase 1: report only; phase 2 below)
 
 Abdul's 151 approved SPA links form 62 link classes (`data/anim_map.json`). In 54 of them every game
