@@ -80,5 +80,11 @@
     "42": "145",
     "35": "146"
   },
-  "snes_primary_note": "Where several PC indices map to one SNES slot, this is the one whose guide colour goes into the slot when the PC guide is ported onto 94S (gpcguide). 34 is locked black and never takes a colour. 42: 145 was confirmed first (glove); 188 shares the slot. Reverse direction needs no pick: pal[pc] = SNES guide slot colour for every mapped PC index. 35: 146 is the only PC index for that slot."
+  "snes_primary_note": "Where several PC indices map to one SNES slot, this is the one whose guide colour goes into the slot when the PC guide is ported onto 94S (gpcguide). 34 is locked black and never takes a colour. 42: 145 was confirmed first (glove); 188 shares the slot. Reverse direction needs no pick: pal[pc] = SNES guide slot colour for every mapped PC index. 35: 146 is the only PC index for that slot.",
+  "goalie_snes_guide_colours": {
+    "note": "2 Dec 2026, Abdul (colour-blind): in the SNES guide palette the goalie mask showed as dark grey / black; in the games it is lighter. SNES 33 is the skate blade on players (guide (36,36,36), unchanged) but the mask and pads on goalies (PC 164 maps to it). On goalie frames only, in the 94S guide on 95 PC and on 94S, slot 33 takes this lighter colour. (252,252,252) is the one grey step of the guide (steps of 36: 0 black, 36, 72 pants, 108, 144 middle stripe, 180 top stripe, 216 bottom stripe, 252) that no other zone uses, so zones stay unique. Player frames, 94G / 93G and the shared ports are unchanged.",
+    "colours": {
+      "33": [252, 252, 252]
+    }
+  }
 }
