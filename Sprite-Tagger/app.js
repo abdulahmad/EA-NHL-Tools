@@ -138,7 +138,7 @@ function buildFilter(){
   const acc=document.createElement('button');acc.textContent='Accept as correct';acc.dataset.tip='Mark the selected frames reviewed and keep their value (Enter)';acc.onclick=accept;B.appendChild(acc);
   const cl=document.createElement('button');cl.textContent='Clear value';cl.dataset.tip='Remove the value on the selected frames (shows as untagged)';cl.onclick=()=>setVal(null);B.appendChild(cl);
   const all=document.createElement('button');all.textContent='Select all shown';all.dataset.tip='Select every frame in the current view (Ctrl+A)';all.onclick=()=>{S.order.forEach(f=>S.sel.add(f));paintSel()};B.appendChild(all);
-  const zm=document.createElement('button');zm.textContent='Zoom frame \uD83D\uDD0D';zm.dataset.tip='Open the selected (or first) frame big, for pixel work (Z or double-click)';zm.onclick=()=>openZoom([...S.sel][0]||S.order[0]);B.appendChild(zm);
+  const zm=document.createElement('button');zm.textContent='Zoom frame';zm.dataset.tip='Open the selected (or first) frame big, for pixel work (Z or double-click)';zm.onclick=()=>openZoom([...S.sel][0]||S.order[0]);B.appendChild(zm);
 }
 function shown(f){
   const e=T(f);if(!$$('.cls').some(c=>c.checked&&c.value===e.class.value))return false;

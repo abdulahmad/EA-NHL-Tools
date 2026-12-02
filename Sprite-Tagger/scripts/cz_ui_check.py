@@ -1,6 +1,6 @@
-"""Headless check of the Colour Zones header/toolbar, hover outline and zone picking + sample 24
-(samples/24_94g_colour_zones_hover.png, 1000 px wide). Needs serve.py on 127.0.0.1:8765 and playwright.
-Saves are intercepted, so nothing on disk changes."""
+"""Headless check of the Colour Zones header/toolbar, hover outline and zone picking + samples 24 and 25
+(samples/24_94g_colour_zones_hover.png, samples/25_94g_studio_buttons.png, 1000 px wide). Needs serve.py on
+127.0.0.1:8765 and playwright. Saves are intercepted, so nothing on disk changes."""
 import os,glob,json,colorsys
 from playwright.sync_api import sync_playwright
 U='http://127.0.0.1:8765/';OUT=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'samples')
@@ -38,6 +38,27 @@ with sync_playwright() as p:
     pg.hover('#save');pg.wait_for_timeout(60);ok(pg.is_visible('#tip') and 'tag file' in pg.inner_text('#tip'),'tooltip shows within 60 ms of hovering a button')
     ok(not pg.evaluate("""()=>{const hue=c=>{const[r,g,b]=c.map(x=>x/255),m=Math.max(r,g,b),n=Math.min(r,g,b),d=m-n;if(!d)return -1;let h=m===r?((g-b)/d)%6:m===g?(b-r)/d+2:(r-g)/d+4;return (h*60+360)%360};
       return [...CZ_HL,...CZ_LC].some(c=>{const h=hue(c);return h>=0&&(h<25||h>345||(h>70&&h<170))})}"""),'overlay colours avoid red and green hues')
+    # stacked icon-over-label buttons (copied from NHL9XStudio public/viewer.css)
+    def stack(sel):
+        return pg.evaluate("""(s)=>{const b=document.querySelector(s);if(!b)return null;const c=getComputedStyle(b),p=getComputedStyle(b,'::before');
+          return {dir:c.flexDirection,gap:c.gap,minW:c.minWidth,minH:c.minHeight,pad:c.padding,fs:c.fontSize,lh:c.lineHeight,ta:c.textAlign,
+                  icoW:p.width,icoH:p.height,icoM:p.marginTop+' '+p.marginRight+' '+p.marginBottom+' '+p.marginLeft}}""",sel)
+    for sel,lab in [('#save','header Save'),('#czbtn','header Colour Zones'),('#tagbar button[data-ico]','tag-bar icon button')]:
+        st=stack(sel);ok(st and st['dir']=='column' and st['gap']=='2px' and st['minW']=='56px' and st['minH']=='46px'
+           and st['pad']=='4px 8px 3px' and st['fs']=='11px' and st['ta']=='center'
+           and st['icoW']=='18px' and st['icoH']=='18px' and st['icoM']=='0px 0px 0px 0px',
+           'stacked icon-over-label on %s (dir=%s min=%sx%s icon=%s pad=%s)'%(lab,st and st['dir'],st and st['minW'],st and st['minH'],st and st['icoW'],st and st['pad']))
+    # sample 25: the header and tag bar, cropped so the stacked buttons are the subject (1000 px wide)
+    pg.mouse.move(1,1);pg.wait_for_timeout(80)
+    box=pg.evaluate("()=>{const t=document.querySelector('#top');const r=t.getBoundingClientRect();return {h:Math.min(1000,Math.ceil(r.bottom)+12)}}")
+    pg.screenshot(path=os.path.join(OUT,'25_94g_studio_buttons.png'),clip={'x':0,'y':0,'width':1000,'height':max(140,box['h'])})
+    # narrow width: buttons stay stacked and the header wraps instead of overflowing
+    pg.set_viewport_size({'width':700,'height':760});pg.wait_for_timeout(80)
+    st=stack('#save')
+    overflow=pg.evaluate("()=>{const b=document.querySelector('#bar'),t=document.querySelector('#top');return {ok:t.scrollWidth<=t.clientWidth+1&&b.scrollWidth<=b.clientWidth+1,sw:t.scrollWidth,cw:t.clientWidth,bsw:b.scrollWidth,bcw:b.clientWidth}}")
+    ok(st and st['dir']=='column' and st['minW']=='56px' and overflow['ok'],
+       'at 700 px the buttons stay stacked and the header wraps (scroll %s / client %s)'%(overflow['sw'],overflow['cw']))
+    pg.set_viewport_size({'width':1000,'height':760});pg.wait_for_timeout(80)
     # ---- open view with 12 selected frames
     first=pg.evaluate("()=>S.order.slice(0,12)")
     pg.evaluate("(fs)=>{S.sel=new Set(fs);paintSel()}",first)
@@ -46,6 +67,13 @@ with sync_playwright() as p:
     ok(vis,'header keeps Game, class Show, Layer, Filter, Colours, Undo, Redo, Save inside Colour Zones')
     ok(pg.is_hidden('#tagbar') and pg.is_hidden('#work'),'sheet-only parts (tag bar, grid, sidebar) are hidden')
     ok(pg.evaluate("()=>$('#czcv').clientHeight")>=300,'canvas keeps at least 300 px of height at 1000x760')
+    st=stack('#czprev');ok(st and st['dir']=='column' and st['minW']=='56px' and st['minH']=='46px' and st['icoW']=='18px',
+       'Colour Zones toolbar Prev is stacked icon-over-label')
+    st=stack('#cztools button');ok(st and st['dir']=='column' and st['minH']=='46px' and st['icoW']=='18px',
+       'Colour Zones tool buttons are stacked icon-over-label')
+    # zoom + / - stay compact (not stacked); Fit is stacked
+    z=pg.evaluate("""()=>{const a=s=>{const b=document.querySelector(s),c=getComputedStyle(b);return {dir:c.flexDirection,minW:c.minWidth,fs:c.fontSize,ico:b.dataset.ico||''}};return {out:a('#czzout'),fit:a('#czfit')}}""")
+    ok(z['out']['dir']!='column' and z['fit']['dir']=='column','zoom - stays compact; Fit is stacked')
     pg.evaluate("()=>{$('#czcols').value=4;$('#czcols').dispatchEvent(new Event('change'))}")
     # ---- frame changing
     a0=pg.evaluate('()=>CZ.actF');pg.click('#cznext');a1=pg.evaluate('()=>CZ.actF')

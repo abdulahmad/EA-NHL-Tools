@@ -8,7 +8,9 @@ Games: **94G** (Genesis, frames numbered from 1), **95 PC** (frames numbered fro
 
 ![94G frames facing up](samples/01_94g_direction_N.png)
 
-The look follows **NHL9XStudio**: its colour tokens, Inter / Segoe UI, outlined 8px buttons with an amber hover, small uppercase field labels, and its line icon set (`button-icons.js` is copied from `NHL9XStudio/public/button-icons.js`, with a few tagger icons added). Tooltips appear instantly. Selection and highlight colours avoid red and green.
+![Header and toolbar buttons, icon on top and text below](samples/25_94g_studio_buttons.png)
+
+The look follows **NHL9XStudio**: its colour tokens, Inter / Segoe UI, outlined 8px buttons with an amber hover, small uppercase field labels, and its line icon set (`button-icons.js` is copied from `NHL9XStudio/public/button-icons.js`, with a few tagger icons added). Header and toolbar icon buttons are stacked the same way as Studio's (icon on top, text below; sizing and spacing copied from `public/viewer.css`) and wrap cleanly at narrow widths. Tooltips appear instantly. Selection and highlight colours avoid red and green.
 
 ## Open it
 
@@ -208,7 +210,7 @@ Run from `Sprite-Tagger/`. Every script keeps tags that a person set or accepted
 | `scripts/validate_adjacency.py` | flags pixels whose neighbours break the observed rules, e.g. in backported sprites. `--mode 4` (default) or `--mode 8` |
 | `scripts/screenshots.py` | headless check of the tool and the sample screenshots |
 | `scripts/cz_check.py` | headless check of the Colour Zones tools, data and sample 23 (saves are intercepted; nothing on disk changes) |
-| `scripts/cz_ui_check.py` | headless check of the Colour Zones header, frame changing, hover outline, zone picking, zone-only tools, status / request, the NHL9XStudio look and sample 24 |
+| `scripts/cz_ui_check.py` | headless check of the Colour Zones header, frame changing, hover outline, zone picking, zone-only tools, status / request, the NHL9XStudio look (including stacked icon-over-label buttons) and samples 24 and 25 |
 
 ### Old sub-zone rules (hidden experiment)
 

@@ -31,9 +31,9 @@ code{font-family:var(--mono);font-size:.92em;color:var(--ice)}
 .grp>b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:650}
 .ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:34px}
 .ctl label{display:inline-flex;gap:5px;align-items:center;font-size:14px}
-.right{margin-left:auto;flex-direction:row;align-items:flex-end;gap:6px;flex-wrap:wrap}
+.right{margin-left:auto;flex-direction:row;align-items:stretch;gap:6px;flex-wrap:wrap;max-width:100%}
 .right .ctl{min-height:0}
-#tagbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+#tagbar{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;padding:7px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
 #tagbar .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:650;margin-right:2px}
 #tagbar button.val{min-width:52px;font-weight:650}
 #status{padding:3px 14px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -146,7 +146,7 @@ body.cz #work,body.cz #tagbar,body.cz #sideopen,body.cz .sheetonly{display:none}
 #czcols{width:56px}
 #czpos{font-family:var(--mono);font-size:13px;color:var(--muted);min-width:96px}
 #czzsel{min-width:66px}
-#czzout,#czzin{min-width:34px;font-weight:700;font-size:17px;padding:2px 8px}
+#czzout,#czzin{min-width:34px;min-height:46px;font-weight:700;font-size:17px;padding:2px 8px;align-self:stretch}
 #czmodes button,#cztools button{padding:5px 9px}
 .czgo{border-color:var(--amber)}
 #czbody{flex:1;display:flex;min-height:0}
@@ -218,3 +218,43 @@ body.cz .czonly{display:inline-flex}
 .czwarn2{color:var(--amber);font-size:13px;margin:4px 0}
 .czn.czempty{color:var(--ice-2);font-style:italic}
 .czscope{margin:6px 0}
+
+
+/* Square icon-over-label buttons, copied from NHL9XStudio public/viewer.css
+   (the ".open-files > .ghost-btn, .modes button, .transport button" rule and
+   the matching [data-ico]::before override). Icon on top, text below, same
+   sizing and spacing. Applied to the header and toolbar icon buttons. */
+#bar .right > button,
+#tagbar button[data-ico],
+#cztop button[data-ico]:not(#czzout):not(#czzin) {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 56px;
+  min-height: 46px;
+  padding: 4px 8px 3px;
+  font-size: 11px;
+  line-height: 1.15;
+  text-align: center;
+  white-space: normal;
+}
+#bar .right > button[data-ico]::before,
+#tagbar button[data-ico]::before,
+#cztop button[data-ico]:not(#czzout):not(#czzin)::before {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  vertical-align: baseline;
+}
+
+/* Narrow widths: wrap groups instead of overflowing; shrink the wide selects. */
+#bar, #cztop, #tagbar { max-width: 100%; }
+@media (max-width: 1100px) {
+  #bar, #cztop { gap: 8px 10px; }
+  #game, #palmode { width: min(216px, 100%); }
+}
+@media (max-width: 720px) {
+  #bar, #cztop, #tagbar { padding-left: 8px; padding-right: 8px; }
+  #game, #palmode, #vfilter, #layer { width: auto; max-width: 100%; }
+}
