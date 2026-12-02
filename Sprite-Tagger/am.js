@@ -248,20 +248,36 @@ function amSyncPal(){if(!$('#ampal')||!$('#palmode'))return;
   AM.palMode=$('#palmode').value;$('#ampal').value=AM.palMode;if(AM.loaded)amApplyPal()}
 function amExtent(g,seq){const G=AM.G[g];let L=1,R=1,T=1,B=1;for(const f of seq.f){const fr=G.frames[f];if(!fr)continue;const[ox,oy]=amOrigin(G,f);
   L=Math.max(L,ox);R=Math.max(R,fr.w-ox);T=Math.max(T,oy);B=Math.max(B,fr.h-oy)}return {hw:Math.max(L,R),hh:Math.max(T,B)}}
+function amProgHTML(){return '<div class="amprog"><div class="amprog-lab"></div><div class="amprog-bar" hidden><div class="amprog-fill"></div><div class="amprog-notches"></div></div></div>'}
+function amBindProg(c){if(!c||!c.cv)return;const root=c.cv.closest('.amcv')||c.cv.closest('#amprevwrap');
+  c.prog=root?root.querySelector('.amprog'):null;
+  if(c.prog){c.progLab=c.prog.querySelector('.amprog-lab');c.progBar=c.prog.querySelector('.amprog-bar');c.progFill=c.prog.querySelector('.amprog-fill');c.progNotch=c.prog.querySelector('.amprog-notches')}
+  amUpdateProg(c,true)}
+function amUpdateProg(c,force){if(!c||!c.prog||!c.seq)return;
+  const n=c.seq.f.length,ts=c.seq.t,tot=ts.reduce((a,b)=>a+b,0)||1,i=Math.max(0,c.i|0);
+  const lab=n<=1?'1 step':(i+1)+' / '+n+' steps';
+  if(c.progLab&&(force||c.progLab.textContent!==lab))c.progLab.textContent=lab;
+  if(n<=1){if(c.progBar)c.progBar.hidden=true;return}
+  if(c.progBar)c.progBar.hidden=false;
+  if(force||c._notchN!==n||c._notchT!==tot){c._notchN=n;c._notchT=tot;let acc=0,h='';
+    for(let k=0;k<n-1;k++){acc+=ts[k];h+='<span class="amprog-notch" style="left:'+(100*acc/tot)+'%"></span>'}
+    if(c.progNotch)c.progNotch.innerHTML=h}
+  const tk=(AM.clock*c.seq.hz/1000)%tot;
+  if(c.progFill){c.progFill.style.width=(100*tk/tot)+'%';c.progFill.dataset.frac=String(tk/tot)}}
 function amMountPreview(cv,k,maxW,maxH){const seq=amSeq(k);const g=amParse(k).game;if(!seq||!seq.f.length){cv.width=40;cv.height=20;return null}
-  const card={cv,k,g,seq,ext:amExtent(g,seq),maxW,maxH,i:-1};AM.cards.push(card);amLayout();return card}
+  const card={cv,k,g,seq,ext:amExtent(g,seq),maxW,maxH,i:-1};AM.cards.push(card);amLayout();amBindProg(card);return card}
 function amLayout(){AM.cards=AM.cards.filter(c=>c.cv.isConnected);if(!AM.cards.length)return;
   let hw=1,hh=1,mw=1e9,mh=1e9;for(const c of AM.cards){hw=Math.max(hw,c.ext.hw);hh=Math.max(hh,c.ext.hh);mw=Math.min(mw,c.maxW);mh=Math.min(mh,c.maxH)}
   const w=2*hw,h=2*hh;const auto=Math.max(1,Math.floor(Math.min(mw/w,mh/h)));const s=AM.size>0?AM.size:auto;AM.scaleNow=s;
   const box={ox:hw,oy:hh,w,h};
   for(const c of AM.cards){c.box=box;c.scale=s;if(c.cv.width!==w)c.cv.width=w;if(c.cv.height!==h)c.cv.height=h;c.cv.style.width=w*s+'px';c.cv.style.height=h*s+'px';c.cv.dataset.scale=s;amDrawCard(c,true)}
   const z=$('#amsizeinfo');if(z)z.textContent=AM.size>0?'':'('+s+'x)'}
-function amDrawCard(c,force){if(!c.box)return;const i=amStepAt(c.seq,AM.clock);if(!force&&i===c.i)return;c.i=i;const ctx=c.cv.getContext('2d');ctx.imageSmoothingEnabled=false;
+function amDrawCard(c,force){if(!c.box)return;const i=amStepAt(c.seq,AM.clock);if(!force&&i===c.i){amUpdateProg(c);return}c.i=i;const ctx=c.cv.getContext('2d');ctx.imageSmoothingEnabled=false;
   ctx.fillStyle='#3a3a3a';ctx.fillRect(0,0,c.box.w,c.box.h);
   ctx.fillStyle='rgba(255,255,255,0.13)';ctx.fillRect(c.box.ox,0,1,c.box.h);ctx.fillRect(0,c.box.oy,c.box.w,1);   // faint crosshair at 0,0
   const f=c.seq.f[i],G=AM.G[c.g],b=amFrameBmp(c.g,f);
   if(b){const[ox,oy]=amOrigin(G,f);ctx.drawImage(b,c.box.ox-ox,c.box.oy-oy)}
-  c.cv.dataset.frame=f;c.cv.dataset.step=i}
+  c.cv.dataset.frame=f;c.cv.dataset.step=i;amUpdateProg(c,force)}
 function amTick(ts){AM.raf=0;if(!AM.open)return;if(AM.playing){if(AM.last)AM.clock+=(ts-AM.last)*AM.speed;AM.last=ts}else AM.last=0;
   for(const c of AM.cards)if(c.cv.isConnected)amDrawCard(c);AM.raf=requestAnimationFrame(amTick)}
 function amRestart(){AM.clock=0;AM.last=0;for(const c of AM.cards)amDrawCard(c,true)}
@@ -310,7 +326,7 @@ function amRenderSide(){
       '<span class="amname">'+esc(it.name)+'</span>'+(it.nospa?'<span class="amchip am-none">no SPA</span>':'')+chips+'</div>'};
   const src=AM.src.id&&amExists(AM.src.id)?AM.src.id:null;
   $('#amsrc').innerHTML='<div class="amsrchead"><b>'+esc(AM_GAMES[g].label)+'</b> \u2022 '+({spa:'SPA animations',spf:'SPF frame groups',loose:'loose frames'}[lv]||lv)+' ('+items.length+')</div>'+
-    '<div id="amprevwrap">'+(src?'<canvas id="amsrccv"></canvas><div class="amprevname">'+esc(amLabel(src))+'</div><div id="amsrcinfo" class="amdim"></div>':'<div class="amdim">Pick a source on the list below.</div>')+'</div>'+
+    '<div id="amprevwrap">'+(src?'<canvas id="amsrccv"></canvas>'+amProgHTML()+'<div class="amprevname">'+esc(amLabel(src))+'</div><div id="amsrcinfo" class="amdim"></div>':'<div class="amdim">Pick a source on the list below.</div>')+'</div>'+
     '<div id="amlist">'+items.map(row).join('')+'</div>';
   if(src){const c=amMountPreview($('#amsrccv'),src,230,230);if(c){c.src=true;const sq=c.seq;
     $('#amsrcinfo').textContent=(sq.dir!=null?'Direction '+AM_DIRN[sq.dir]+(sq.same?'':' (no '+AM_DIRN[AM.dir]+' in this animation)')+' \u2022 ':'')+sq.f.length+' steps \u2022 frames '+amUniq(sq.f).slice(0,10).join(', ')+(amUniq(sq.f).length>10?'\u2026':'')}}
@@ -325,7 +341,7 @@ function amCard(srcKey,it){
     st==='suggested'?'<button class="amappr" data-ico="check" data-ico-lock data-tip="Approve: make this suggestion an explicit link">Approve</button><button class="amrej" data-ico="x" data-ico-lock data-tip="Dismiss this suggestion (remembered in the file)">Dismiss</button>':
     st==='inferred'?'<button class="amlink" data-ico="link" data-ico-lock data-tip="Also store this pair as an explicit link (it is already linked through the chain)">Link</button>':
     '<button class="amlink" data-ico="link" data-ico-lock data-tip="Link this target to the source (approved)">Link</button>';
-  return '<div class="amcard am-c-'+st+(s&&s.conflict?' am-c-conflict':'')+(it.picked?' am-c-picked':'')+'" data-key="'+esc(it.key)+'" data-picked="'+(it.picked?'1':'0')+'"><div class="amcv"><canvas></canvas></div>'+
+  return '<div class="amcard am-c-'+st+(s&&s.conflict?' am-c-conflict':'')+(it.picked?' am-c-picked':'')+'" data-key="'+esc(it.key)+'" data-picked="'+(it.picked?'1':'0')+'"><div class="amcv"><canvas></canvas>'+amProgHTML()+'</div>'+
     '<div class="amcname" data-tip="'+esc(amLabel(it.key)+(extra?'\n'+extra:''))+'">'+esc(it.name)+'</div>'+
     '<div class="amchips">'+amChip(st,extra)+(st==='suggested'&&s&&s.conf?'<span class="amconfc am-conf-'+s.conf+'" data-tip="Auto guess confidence">'+s.conf+'</span>':'')+(s&&s.conflict?amChip('conflict',s.cwhy||''):'')+(st==='inferred'&&it.chain?'<span class="amchain">via '+esc(it.chain.slice(1,-1).map(k=>amLabel(k)).join(' \u2192 '))+'</span>':'')+'</div>'+
     '<div class="ambtns">'+btns+'</div></div>'}
@@ -418,7 +434,7 @@ function amKeyDown(e){
 }
 function amHelp(){modal('<h2>Animation Map</h2><ul>'+
  '<li><b>What it is</b>: links between the animations of 93G, 94G, 94S and 95 PC, in every direction (94G \u2194 93G / 94S / 95 PC, 95 PC \u2194 93G / 94G / 94S, and so on). The 93G set is the 93G exclusives plus the 93G animation tables. 93S was dropped, so a \u201c93S\u201d link in a note means 93G.</li>'+
- '<li><b>Pick a source</b> game and an animation on the left; the preview plays it. The three other games show as columns: <b>Linked</b>, <b>Suggested</b> and <b>Candidates</b> (ranked by census frame matches and by name), each with a preview. Picking an item in a column\'s <b>Other …</b> menu immediately shows and plays it as a <b>Picked</b> preview card with a Link button, at SPA, SPF and Loose levels. All previews use the same direction (compass) and the same clock, so they play in sync. <b>Restart</b> starts them together, <b>Step</b> pauses and steps the source one step.</li>'+
+ '<li><b>Pick a source</b> game and an animation on the left; the preview plays it. The three other games show as columns: <b>Linked</b>, <b>Suggested</b> and <b>Candidates</b> (ranked by census frame matches and by name), each with a preview. Picking an item in a column\'s <b>Other …</b> menu immediately shows and plays it as a <b>Picked</b> preview card with a Link button, at SPA, SPF and Loose levels. All previews use the same direction (compass) and the same clock, so they play in sync. Each preview shows its <b>step count</b>; animations with more than one step also show a timing-aware loop bar with notches at each step, following Pause, Step, Restart and Speed. <b>Restart</b> starts them together, <b>Step</b> pauses and steps the source one step.</li>'+
  '<li><b>SPA, SPF or Loose frames</b>: map whole animations (SPA), frame groups (SPF), or <b>Loose frames</b> (frames not referenced by any SPA in the game data; listed individually even when they sit inside a named SPF range). 95 PC loose frames respect the exclusives filter (the same subset the sheet shows). Named SPF groups come from the game data; frames with no SPF name are shown as frame ranges (<code>frames 406\u2013409</code>, id <code>#406-409</code>).</li>'+
  '<li><b>Link</b> / <b>Unlink</b>: a link is stored as an explicit, approved edge. Links are <b>transitive</b>: the classes are computed with union-find, so 93G\u201394G plus 94G\u201395 PC shows 93G and 95 PC as <i>inferred</i>, with the chain. Unlinking an edge recomputes the classes. An inferred pair cannot be unlinked directly: unlink one link of its chain.</li>'+
  '<li><b>SPA and SPF influence each other</b>: linking two SPAs suggests links between their frames and SPF groups (frames paired in sequence order for each direction both have). Linking SPF groups suggests links for the SPAs that use them when all, or most (at least half both ways), of their groups link. Suggestions show as <i>suggested</i> until you <b>Approve</b> or <b>Dismiss</b> them; a dismissed one is remembered.</li>'+
