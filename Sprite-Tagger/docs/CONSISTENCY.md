@@ -335,8 +335,76 @@ on that system's zone-view; there is no 94G -> PC colour map. Use "95 PC guide (
 (`gpcguide`) when the other columns should follow the 95 PC guide.
 
 Samples: `samples/51_snes_goalie_before_after.png` (gteam TOR, 95 PC guide on 94S, and 94S
-guide on 95 PC, before / after) and `samples/52_snes_goalie_index_overlay.png` (numbered
-94S player #41 and goalies #546 / #534).
+guide on 95 PC, before / after) and `samples/52_snes_goalie_index_overlay.png` (centroid numbers, later replaced
+by the pixel grids in samples 53–55; see the next section).
+
+## 94S goalie pixel grids, and whether they can look like 95 PC
+
+Sample 52's centroid numbers were unreadable. Samples 53–55 are pixel grids instead:
+each pixel is an enlarged cell with grid lines, x/y axis numbers, and the palette
+index printed inside every non-transparent cell (text colour chosen for contrast
+against that cell). A clean enlarged view and a legend (index, swatch, role, pixel
+count) sit above the grid. One image per frame, 1000 px wide.
+
+| Sample | Frame | Path |
+|---|---|---|
+| 53 | 94S #546 SPAgready S | `samples/53_grid_94s_546_gready.png` |
+| 54 | 94S #534 SPFGoalie | `samples/54_grid_94s_534_goalie.png` |
+| 55 | 95 PC #418 SPAgready S (PC indices) | `samples/55_grid_95pc_418_gready.png` |
+
+Built by `scripts/goalie_pixel_grid_image.py`. Zone-view / unique-per-index colours
+(94S: `zones/snes94.json`; 95 PC: the 95 PC guide in `zones/pc95.json`). Frame pixels
+are not modified. Where a 94S zone-file name still follows a Genesis label that
+disagrees with the confirmed / SNES-guide role (for example 35 "pants dark" vs
+sleeves / torso light), the legend shows both.
+
+### Can 94S goalies be coloured more like 95 PC?
+
+**Not as a single shared palette, and not in team-jersey modes, without disagreeing
+with what the game draws.**
+
+95 PC can give pads, mask, blocker, glove, jersey and skate blades different guide
+colours because they are different palette indices. 94S has one 16-colour uniform
+line for players and goalies. `SetTeamColors` in `NHL94SNES src/routines/setup/setplayercolors.asm`
+copies that same 16-colour team record to CGRAM rows 2 and 12 (home) and 3 and 13
+(away). There is no separate goalie palette line. When the game draws a TOR goalie
+and a TOR skater, index 33 is the same CRAM colour.
+
+Index 33 is confirmed as the skate blade on players (2 px on 94S #41). On 94S
+goalies the same slot is the large cream region: the pad faces on #534 (lower
+legs) and, on the crouched #546, much of the torso / mask as well (86 of 426 px).
+A goalie-only colour for 33 in **Team jersey, 94G** would make the tagger disagree
+with the game, so this PR does not add one.
+
+The 95 PC guide on 94S (`gpcguide`) is a tagger visualisation, not a hardware
+palette. Even there, each colour zone must keep one unique colour, and 33's
+player meaning (skate blade) must not be silently changed for every frame. Mapping
+33 to a 95 PC "pad" colour on all frames would recolour player blades. Mapping it
+only on goalie frames would be a class-specific override that the SNES team
+palette does not do. This PR does not add that override.
+
+The 95 PC side also has no confirmed names for the goalie-specific parts, so a
+pad / mask / blocker / glove colour must not be guessed. The open questions,
+each tied to a grid, are:
+
+1. **Sample 53 (#546) and 54 (#534):** On 94S goalies, is 33 the pads (sharing the
+   skate-blade team slot)? On #534 it sits on the lower-leg pad faces; on #546 it
+   also covers much of the torso / mask. 34 is confirmed skate / stick tape; the
+   zone file also names outline, gloves and boots. Does that match how you read
+   pads vs skates vs gloves on these two frames?
+2. **Sample 55 (#418):** 164 is the largest mid-body region (62 px; also 13 px
+   lower down). The zone file only names it "jersey zones (team)" (group
+   rink/other). It is used more on goalies than players (3,730 vs 1,009 px
+   across the tagged set) but it is not exclusive. Is 164 the pads?
+3. **Sample 55 (#418):** Which 95 PC indices are the mask, blocker and glove?
+   On #418 the top-centre is yoke 163 / 161 and jersey 165 (plus 185 / 187,
+   whose zone-file names are sock stripes). The sides are forearm / arm-stripe
+   144–152. Black 0 is heavy at the bottom (skates / stand). 136 is the stick.
+   Please mark these on the grid rather than us guessing.
+
+Until those are named, the 95 PC guide on 94S keeps 33 on the confirmed skate-blade
+guide grey (36, 36, 36) for every frame, and team palettes keep 33 on Genesis 33
+(the locked blade grey in the C-port line). Locked stock is unchanged.
 
 ## 95 PC runtime palette and eyes
 

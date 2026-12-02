@@ -1,5 +1,5 @@
 """Headless check of the 95 PC exclusive subset and the Animation Map view + samples
-29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png, 45_unsaved_prompt.png, 46_95pc_shadow_helmet.png (1000 px wide), 47_95pc_eyes_frame64.png (1000 px wide), 48_anim_map_95pc_source.png, 49_anim_map_94s_source.png, 50_snesguide_on_genesis.png (1000 px wide), 51_snes_goalie_before_after.png (1000 px wide), 52_snes_goalie_index_overlay.png (1000 px wide).
+29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png, 45_unsaved_prompt.png, 46_95pc_shadow_helmet.png (1000 px wide), 47_95pc_eyes_frame64.png (1000 px wide), 48_anim_map_95pc_source.png, 49_anim_map_94s_source.png, 50_snesguide_on_genesis.png (1000 px wide), 51_snes_goalie_before_after.png (1000 px wide), 52_snes_goalie_index_overlay.png (1000 px wide), 53_grid_94s_546_gready.png, 54_grid_94s_534_goalie.png, 55_grid_95pc_418_gready.png (1000 px wide).
 Needs serve.py on 127.0.0.1:8765 and playwright. Save requests are intercepted, so nothing on disk changes."""
 import os,glob,json
 from PIL import Image,ImageDraw,ImageFont
@@ -148,6 +148,9 @@ ok(im51.size[0]<=1000,'sample 51 is at most 1000 px wide %s'% (im51.size,))
 shot52=os.path.join(OUT,'52_snes_goalie_index_overlay.png')
 im52=Image.open(shot52)
 ok(im52.size[0]<=1000,'sample 52 is at most 1000 px wide %s'% (im52.size,))
+for num,fn in ((53,'53_grid_94s_546_gready.png'),(54,'54_grid_94s_534_goalie.png'),(55,'55_grid_95pc_418_gready.png')):
+    im=Image.open(os.path.join(OUT,fn))
+    ok(im.size[0]<=1000,'sample %d is at most 1000 px wide %s'%(num,im.size))
 LS=json.load(open(os.path.join(ROOT,'palettes','locked_stock.json')))['games']
 EYE=[96,56,28]
 ok(LS['95PC']['colours']['140']==EYE,'locked_stock 95 PC eyes 140 is Studio brown %s'%LS['95PC']['colours']['140'])
@@ -631,12 +634,14 @@ with sync_playwright() as p:
     pg.click('#ambtn');pg.wait_for_function('()=>AM.loaded',timeout=60000);pg.wait_for_timeout(200)
     gs=pg.evaluate("""()=>{const L=AM.map.links;const g=L.filter(l=>l.state==='suggested'&&l.src==='guess');
       return {n:g.length,approved:L.filter(l=>l.state==='approved').length,conf:[...new Set(g.map(l=>l.conf))].sort(),sug:AM.sug.list.filter(s=>s.stored).length,
-      skate:(AM.sug.byPair.get(amPair('93G|spa|SPAskate','94G|spa|SPAskate'))||{}).conf,pc:(AM.sug.byPair.get(amPair('95PC|spa|PCSPA@1490','94G|spa|SPAskate'))||{}).conf,cls:AM.cls.members.size}}""")
-    ok(gs['n']>1000 and gs['approved']==0 and gs['cls']==0,'data/anim_map.json holds %d auto guesses, all suggested (none approved, no classes yet)'%gs['n'])
-    ok(gs['conf']==['high','low','medium'] and gs['skate']=='high' and gs['pc']=='high','guesses carry confidence: 93G/94G SPAskate high, 95 PC SPAskate (PCSPA@1490) high')
+      skate:amStatus('93G|spa|SPAskate','94G|spa|SPAskate').st,pc:amStatus('95PC|spa|PCSPA@1490','94G|spa|SPAskate').st,cls:AM.cls.members.size}}""")
+    ok(gs['n']>1000,'data/anim_map.json holds %d auto guesses still suggested (%d already approved, %d equivalence classes)'%(gs['n'],gs['approved'],gs['cls']))
+    ok(gs['conf']==['high','low','medium'] and gs['skate']=='linked' and gs['pc']=='linked',
+       'remaining guesses still carry high/medium/low confidence; 93G/94G SPAskate and 95 PC SPAskate (PCSPA@1490) are already linked')
     ok(gs['sug']>=gs['n']-5,'stored guesses show as suggestions (%d)'%gs['sug'])
     pg.mouse.move(5,750);pg.screenshot(path=os.path.join(OUT,'36_anim_map_guesses.png'))
     pg.evaluate("()=>amReject('93G|spa|SPAgskate','94G|spa|SPAgskate')")
+    pre_approve=pg.evaluate("()=>AM.map.links.filter(l=>l.state==='approved').length")
     msgs=[];pg.once('dialog',lambda d:(msgs.append(d.message),d.accept()))
     pg.click('#amapprall');pg.wait_for_timeout(300)
     ap=pg.evaluate("()=>({a:AM.map.links.filter(l=>l.state==='approved').length,r:AM.map.links.filter(l=>l.state==='rejected').length,cls:AM.cls.members.size,inf:amStatus('93G|spa|SPAskate','95PC|spa|PCSPA@1490').st,gsk:amStatus('93G|spa|SPAgskate','94G|spa|SPAgskate').st})")
@@ -644,7 +649,8 @@ with sync_playwright() as p:
     ok(ap['a']>1000 and ap['cls']>100 and ap['inf']=='inferred','one click approves %d links; 93G SPAskate <-> 95 PC SPAskate is now inferred through 94G'%ap['a'])
     ok(ap['r']==1 and ap['gsk']=='rejected','the rejected guess stays rejected')
     pg.keyboard.press('Control+z');pg.wait_for_timeout(200)
-    ok(pg.evaluate("()=>AM.map.links.filter(l=>l.state==='approved').length")==0,'Ctrl+Z undoes the whole batch')
+    ok(pg.evaluate("()=>AM.map.links.filter(l=>l.state==='approved').length")==pre_approve,
+       'Ctrl+Z undoes the Approve-all batch (approved count returns to %d)'%pre_approve)
     pg.keyboard.press('Escape')
     if pg.evaluate("()=>!$('#modal').hidden&&!!document.querySelector('[data-leave]')"):pg.click('#leave-nosave');pg.wait_for_timeout(50)
     MODE['empty']=True
