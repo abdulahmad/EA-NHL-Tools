@@ -7,7 +7,8 @@ Produces one image per frame, at most 1000 px wide:
   samples/55_grid_95pc_418_gready.png
   samples/60_grid_95pc_406_gready_N.png
   samples/61_grid_94s_534_gready_N.png
-  samples/62_grid_95pc_369_anthem.png
+  samples/62_grid_95pc_369_anthem.png   (grid, rows 4-18, big cells)
+  samples/63_legend_95pc_369_anthem.png (clean view and arm/glove legend)
 
 Zone-view / unique-per-index colours (94S: zones/snes94.json; 95 PC: the 95 PC
 guide in zones/pc95.json). Labels never put red beside green. Locked colours
@@ -101,14 +102,15 @@ def load_goalie_parts():
     return lab
 
 GOALIE_PARTS = load_goalie_parts()
+GLOVE_UNCERTAIN = set(J('palettes/goalie_pc_snes_map.json')['parts']['glove'].get('uncertain') or [])
 
 
 def role_text(game, idx, names, parts_mode=None):
     zname = names[idx] or '(unnamed)'
     extra = ''
-    if game == '95PC' and idx in GOALIE_PARTS and parts_mode:
+    if game == '95PC' and (idx in GOALIE_PARTS or idx in GLOVE_UNCERTAIN) and parts_mode:
         bits = []
-        for b in GOALIE_PARTS[idx]:
+        for b in GOALIE_PARTS.get(idx, []):
             if b in bits:
                 continue
             # On a player anthem frame, only flag glove / arm comparison indices.
@@ -118,6 +120,8 @@ def role_text(game, idx, names, parts_mode=None):
                     bits.append(b)
             elif parts_mode == 'goalie':
                 bits.append(b)
+        if parts_mode == 'anthem' and idx in GLOVE_UNCERTAIN and 'glove/arm?' not in bits:
+            bits.append('glove/arm?')
         if bits:
             extra = '  ·  ' + '; '.join(bits)
     if game != '94S':
@@ -148,10 +152,12 @@ def sprite_nn(w, h, px, pal, trans, scale, bg=BG):
     return im
 
 
-def build(game, fid, frame_rel, zone_rel, title, question, out_name, parts_mode=None):
+def build(game, fid, frame_rel, zone_rel, title, question, out_name, parts_mode=None,
+          big=False, legend_skip=None, rows=None, part='both'):
     w, h, trans, px = load_frame(frame_rel, fid)
     pal, names, groups = zone_pal_names(zone_rel)
     used = collections.Counter(v for v in px if v != trans)
+    legend_used = collections.Counter({k: n for k, n in used.items() if not (legend_skip and legend_skip(k))})
 
     # Cell size: fill the 1000 px width with the grid + y-axis.
     # 3-digit indices (95 PC) need at least 22 px; 2-digit 94S can go larger.
@@ -160,14 +166,17 @@ def build(game, fid, frame_rel, zone_rel, title, question, out_name, parts_mode=
     max_cell = (1000 - axis_y_w - 2) // w
     min_cell = 22 if game == '95PC' else 26
     cell = max(min_cell, min(max_cell, 36 if game != '95PC' else 24))
+    if big:
+        cell = max_cell
     if axis_y_w + w * cell > 1000:
         cell = (1000 - axis_y_w - 2) // w
     grid_w = axis_y_w + w * cell
-    grid_h = axis_x_h + h * cell
+    ry0, ry1 = rows if rows else (0, h)
+    grid_h = axis_x_h + (ry1 - ry0) * cell
 
     # Fonts: index inside the cell, as large as will fit the digits.
     digits = 3 if game == '95PC' else 2
-    idx_font_size = 11 if digits == 3 else 13
+    idx_font_size = (24 if digits == 3 else 26) if big else (11 if digits == 3 else 13)
     # shrink if the cell is tight
     while idx_font_size > 8:
         font = F(idx_font_size)
@@ -181,12 +190,12 @@ def build(game, fid, frame_rel, zone_rel, title, question, out_name, parts_mode=
             break
         idx_font_size -= 1
     idx_font = F(idx_font_size)
-    axis_font = F(10 if cell < 24 else 11)
+    axis_font = F(16 if big else (10 if cell < 24 else 11))
     title_font = F(18)
     sub_font = F(13)
     q_font = F(12)
-    leg_font = F(11)
-    leg_small = F(10)
+    leg_font = F(16 if big else 11)
+    leg_small = F(13 if big else 10)
 
     # ---- header + clean view + legend, then the grid ----
     header_h = 86
@@ -198,10 +207,10 @@ def build(game, fid, frame_rel, zone_rel, title, question, out_name, parts_mode=
     cd.rectangle([0, 0, clean.size[0] - 1, clean.size[1] - 1], outline=(200, 200, 210))
 
     # Legend: 2 columns if many entries.
-    legend_items = used.most_common()
+    legend_items = [] if part == 'grid' else legend_used.most_common()
     nleg = len(legend_items)
     leg_cols = 2 if nleg > 16 else 1
-    row_h = 32
+    row_h = 36 if big else 32
     rows_per_col = (nleg + leg_cols - 1) // leg_cols
     legend_w = 1000 - 16 - clean.size[0] - 16
     if legend_w < 280:
@@ -216,7 +225,9 @@ def build(game, fid, frame_rel, zone_rel, title, question, out_name, parts_mode=
         top_h = header_h + 18 + max(clean.size[1], legend_h) + 12
 
     W = 1000
-    H = top_h + 16 + grid_h + 10
+    if part == 'grid':
+        top_h = header_h
+    H = top_h + 16 + (grid_h if part != 'legend' else 0) + 10
     im = Image.new('RGB', (W, H), BG)
     d = ImageDraw.Draw(im)
 
@@ -236,15 +247,17 @@ def build(game, fid, frame_rel, zone_rel, title, question, out_name, parts_mode=
         d.text((12, 50), q, fill=TITLE, font=q_font)
 
     y0 = header_h
-    d.text((12, y0), 'Clean view', fill=MUTED, font=F(12))
-    im.paste(clean, (12, y0 + 16))
+    if part != 'grid':
+        d.text((12, y0), 'Clean view', fill=MUTED, font=F(12))
+        im.paste(clean, (12, y0 + 16))
 
     # Legend
     if stack_legend:
         lx, ly = 12, y0 + 16 + clean.size[1] + 10
     else:
         lx, ly = 12 + clean.size[0] + 16, y0
-    d.text((lx, ly), 'Index   px    role', fill=MUTED, font=F(12))
+    if part != 'grid':
+      d.text((lx, ly), 'Index   px    role' + ('   (arm and glove indices only)' if legend_skip else ''), fill=MUTED, font=F(12))
     ly += 18
     col_w = legend_w // leg_cols
     for i, (idx, n) in enumerate(legend_items):
@@ -257,7 +270,7 @@ def build(game, fid, frame_rel, zone_rel, title, question, out_name, parts_mode=
         role = role_text(game, idx, names, parts_mode=parts_mode)
         prefix = '%3d   %3d   ' % (idx, n)
         # Wrap at a space if the role is longer than the column.
-        max_chars = max(16, (col_w - 78) // 7)
+        max_chars = max(16, (col_w - 78) // (9 if big else 7))
         line1, line2 = role, ''
         if len(role) > max_chars:
             cut = role.rfind(' ', 0, max_chars)
@@ -268,38 +281,40 @@ def build(game, fid, frame_rel, zone_rel, title, question, out_name, parts_mode=
         if line2:
             d.text((x + 18, y + 14), (' ' * 12) + line2, fill=MUTED, font=leg_small)
 
-    # ---- grid ----
-    gx0 = (W - grid_w) // 2
-    gy0 = top_h + 4
-    d.text((12, gy0 - 16), 'Pixel grid  —  each cell is one pixel; the number is the palette index.',
-           fill=MUTED, font=F(12))
+    if part != 'legend':
+        # ---- grid ----
+        gx0 = (W - grid_w) // 2
+        gy0 = top_h + 4
+        d.text((12, gy0 - 16), 'Pixel grid  —  each cell is one pixel; the number is the palette index.'
+               + ('  Rows %d-%d only (head to hips and arms).' % (ry0, ry1 - 1) if rows else ''),
+               fill=MUTED, font=F(12))
 
-    # x-axis (above)
-    for x in range(w):
-        cx = gx0 + axis_y_w + x * cell + cell // 2
-        d.text((cx, gy0 + axis_x_h // 2), str(x), fill=AXIS, font=axis_font, anchor='mm')
-    # y-axis (left) and cells
-    pix = im.load()
-    for y in range(h):
-        cy_axis = gy0 + axis_x_h + y * cell + cell // 2
-        d.text((gx0 + axis_y_w - 4, cy_axis), str(y), fill=AXIS, font=axis_font, anchor='rm')
+        # x-axis (above)
         for x in range(w):
-            v = px[y * w + x]
-            x0 = gx0 + axis_y_w + x * cell
-            y1 = gy0 + axis_x_h + y * cell
-            if v == trans:
-                fill = TRANS_FILL
-            else:
-                fill = tuple(pal[v])
-            d.rectangle([x0, y1, x0 + cell, y1 + cell], fill=fill, outline=LINE)
-            if v != trans:
-                draw_centered(d, (x0 + cell // 2, y1 + cell // 2 + 1), str(v),
-                              idx_font, text_on(fill), heavy=(digits == 2))
+            cx = gx0 + axis_y_w + x * cell + cell // 2
+            d.text((cx, gy0 + axis_x_h // 2), str(x), fill=AXIS, font=axis_font, anchor='mm')
+        # y-axis (left) and cells
+        pix = im.load()
+        for y in range(ry0, ry1):
+            cy_axis = gy0 + axis_x_h + (y - ry0) * cell + cell // 2
+            d.text((gx0 + axis_y_w - 4, cy_axis), str(y), fill=AXIS, font=axis_font, anchor='rm')
+            for x in range(w):
+                v = px[y * w + x]
+                x0 = gx0 + axis_y_w + x * cell
+                y1 = gy0 + axis_x_h + (y - ry0) * cell
+                if v == trans:
+                    fill = TRANS_FILL
+                else:
+                    fill = tuple(pal[v])
+                d.rectangle([x0, y1, x0 + cell, y1 + cell], fill=fill, outline=LINE)
+                if v != trans:
+                    draw_centered(d, (x0 + cell // 2, y1 + cell // 2 + 1), str(v),
+                                  idx_font, text_on(fill), heavy=(digits == 2))
 
-    # light outer frame around the cell area
-    d.rectangle([gx0 + axis_y_w, gy0 + axis_x_h,
-                 gx0 + axis_y_w + w * cell, gy0 + axis_x_h + h * cell],
-                outline=(200, 200, 210))
+        # light outer frame around the cell area
+        d.rectangle([gx0 + axis_y_w, gy0 + axis_x_h,
+                     gx0 + axis_y_w + w * cell, gy0 + axis_x_h + (ry1 - ry0) * cell],
+                    outline=(200, 200, 210))
 
     path = os.path.join(OUT, out_name)
     if im.size[0] > 1000:
@@ -345,10 +360,18 @@ def main():
     )
     build(
         '95PC', 369, 'frames/95pc.frames.json', 'zones/pc95.json',
-        '95 PC player  #369  SPAanthem1  —  pixel grid (arms and glove)',
-        'Q: Compare the gloves and arms with goalie #418 (sample 55). Are 151, 149, 148 and 147 glove or arm?',
+        '95 PC player  #369  SPAanthem1  —  arms and glove (grid)',
+        'Q: Are 151, 149, 148 and 147 the glove or the arm? Compare with goalie #418 (sample 55). Legend: sample 63.',
         '62_grid_95pc_369_anthem.png',
-        parts_mode='anthem',
+        parts_mode='anthem', big=True, rows=(4, 19), part='grid',
+    )
+    build(
+        '95PC', 369, 'frames/95pc.frames.json', 'zones/pc95.json',
+        '95 PC player  #369  SPAanthem1  —  arms and glove (legend)',
+        'Q: Are 151, 149, 148 and 147 the glove or the arm? Crest rows left out; only arm and glove indices.',
+        '63_legend_95pc_369_anthem.png',
+        parts_mode='anthem', big=True, part='legend',
+        legend_skip=lambda k: not (144 <= k <= 158),
     )
 
 
