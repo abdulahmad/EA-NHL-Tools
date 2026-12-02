@@ -56,17 +56,22 @@ def apply_locked(game, pal):
         pal[int(k)] = list(v)
     return pal
 
-def palettes():
+def palettes(skip=()):
+    """skip: PC indices left out of the map (sample 59 shows the first confirmed map only)."""
     m = J('palettes/goalie_pc_snes_map.json')
+    m['pc_to_snes'] = {k: v for k, v in m['pc_to_snes'].items() if k not in skip}
     pc_guide = zone_base('zones/pc95.json')
     snes_guide = apply(J('palettes/snes94_guide.json'), zone_base('zones/snes94.json'))
     # 94S + 95 PC guide
     s_before = apply_locked('94S', apply(J('palettes/port_pcguide_to_94s.json'), zone_base('zones/snes94.json')))
     s_after = [c[:] for c in s_before]
+    prim = m.get('snes_primary') or {}
+    done = set()
     for pc, snes in m['pc_to_snes'].items():
-        if int(snes) == 34:
+        if int(snes) == 34 or int(snes) in done:
             continue
-        s_after[int(snes)] = list(pc_guide[int(pc)])
+        done.add(int(snes))
+        s_after[int(snes)] = list(pc_guide[int(prim.get(str(snes), pc))])
     s_after = apply_locked('94S', s_after)
     # 95 PC + 94S guide
     p_before = apply_locked('95PC', apply(J('palettes/port_snesguide_to_95pc.json'), zone_base('zones/pc95.json')))
@@ -91,7 +96,7 @@ def sprite(w, h, px, pal, tr, scale, bg=BG):
     return im
 
 def main():
-    s_before, s_after, p_before, p_after = palettes()
+    s_before, s_after, p_before, p_after = palettes(skip=J('palettes/goalie_pc_snes_map.json').get('added_2026_12_02', []))
     rows = [
         ('94S #546  SPAgready S  ·  95 PC guide on 94S',
          'frames/94s.anim.frames.json', 546, s_before, s_after, False),

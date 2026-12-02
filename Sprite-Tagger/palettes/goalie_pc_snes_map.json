@@ -1,22 +1,28 @@
 {
   "format": "nhl-goalie-pc-snes-map",
-  "version": 1,
-  "produced_by": "Sprite-Tagger: Abdul's answers on samples 53-55 (GEO-42)",
+  "version": 2,
+  "produced_by": "Sprite Tagger: Abdul's answers on samples 53-55 and 60-62 (GEO-42)",
   "about": "Confirmed 95 PC <-> 94S goalie palette mappings and 95 PC goalie part labels. Applied only on goalie frames, and only when porting the 95 PC guide onto 94S (gpcguide) or the 94S guide onto 95 PC (snesguide). Team-jersey modes are not overridden: 94S players and goalies share one 16-colour team line (SetTeamColors). Player slot meanings and locked colours are unchanged. zones/pc95.json is not modified (Abdul's zone file keeps its player names); goalie part labels live here.",
-  "confirmed_on": "samples 53 (94S #546), 54 (94S #534), 55 (95 PC #418)",
+  "confirmed_on": "samples 53 (94S #546), 54 (94S #534), 55 (95 PC #418); 2 Dec 2026 follow-up after samples 60 (95 PC #406) and 61 (94S #534)",
   "pc_to_snes": {
     "164": 33,
     "145": 42,
     "0": 34,
     "152": 34,
-    "151": 34
+    "151": 34,
+    "181": 37,
+    "185": 40,
+    "188": 42
   },
   "pc_to_snes_note": {
     "164": "Pads (Q2: yes). 33 is also the player skate-blade slot; colour override is goalie frames only.",
     "145": "Maps to SNES 42 on goalie frames only. On players, 42 stays the bottom sock stripe (PC 188) and 145 stays forearm medium.",
     "0": "Many-to-one onto locked SNES 34 (skate / stick tape, black). Goalie frames only; 0 is already black outline on players.",
     "152": "Many-to-one onto locked SNES 34. Goalie frames only: on players 152 is arm stripe 2 light.",
-    "151": "Many-to-one onto locked SNES 34. Goalie frames only: on players 151 is arm stripe 2 medium."
+    "151": "Many-to-one onto locked SNES 34. Goalie frames only: on players 151 is arm stripe 2 medium.",
+    "181": "TENTATIVE (Abdul said 'maybe/perhaps'): socks light to SNES 37. Applied on goalie frames only like the rest; on players 37 stays PC 182 (socks medium). Drop it here if he says no.",
+    "185": "Abdul: 185 to SNES 40. On players 40 is already PC 185 (arm stripe), so the goalie map and the player port agree.",
+    "188": "Abdul: 188 to SNES 42, which 145 also maps to (two PC zones, one SNES slot). Forward direction (PC guide onto 94S): snes_primary says 145 supplies the colour of slot 42. Reverse (94S guide onto PC): every PC index takes its slot's colour, so 145 and 188 both get SNES 42's."
   },
   "held": {
     "146": {
@@ -25,7 +31,7 @@
     }
   },
   "open": {
-    "37_40": "Abdul needs the back of a 95 PC goalie next to a 94S goalie to judge SNES 37 and 40. See samples 60 (95 PC #406 SPAgready N) and 61 (94S #534 SPAgready N).",
+    "37_40": "Resolved 2 Dec 2026: 185 to SNES 40, 181 to SNES 37 (tentative), 188 to SNES 42. Abdul still said the back of a 95 PC goalie decides 37 and 40: samples 60 and 64 show #406 and #534.",
     "glove_vs_arm": "151, 149, 148 and 147 may be glove or arm. See sample 62 (95 PC #369 SPAanthem1) to compare with the goalie on sample 55."
   },
   "parts": {
@@ -51,5 +57,17 @@
       "note": "Hard to tell whether 151, 149, 148 and 147 are glove or arm. Compare sample 62 (anthem) with sample 55."
     }
   },
-  "not_applied_to": ["gteam", "gguide", "abdulgen", "pcteam", "pcguide", "native", "groups"]
+  "not_applied_to": ["gteam", "gguide", "abdulgen", "pcteam", "pcguide", "native", "groups"],
+  "tentative": {
+    "181": "Abdul said 'maybe/perhaps' (2 Dec 2026)"
+  },
+  "added_2026_12_02": ["181", "185", "188"],
+  "snes_primary": {
+    "33": "164",
+    "34": "0",
+    "37": "181",
+    "40": "185",
+    "42": "145"
+  },
+  "snes_primary_note": "Where several PC indices map to one SNES slot, this is the one whose guide colour goes into the slot when the PC guide is ported onto 94S (gpcguide). 34 is locked black and never takes a colour. 42: 145 was confirmed first (glove); 188 shares the slot. Reverse direction needs no pick: pal[pc] = SNES guide slot colour for every mapped PC index."
 }
