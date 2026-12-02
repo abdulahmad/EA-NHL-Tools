@@ -68,8 +68,8 @@ convention as the animation preview (not the puck hotspot). Frame pixels are nev
 | what | how |
 |---|---|
 | change frames | **Prev** / **Next** (or ← / →) move the active sprite; type a frame number in the box and press Enter; **All sprites / Active only** shows the whole list or just the active sprite; **Class (active)** sets Player / Goalie / Excluded on it (undoable) |
-| zoom | 1x to 48x, crisp pixels. Mouse wheel (around the cursor), **−** / **+**, the zoom list, Ctrl+= / Ctrl+-; **Fit** (Ctrl+0) fits the columns (a single sprite is fitted to the height too). A pixel grid shows from 12x |
-| pan | **Hand** tool (H), hold Space and drag, or drag with the middle button |
+| zoom | 1x to 48x, crisp pixels. Pinch or Ctrl+wheel (around the cursor; small trackpad pinches step smoothly through integer zoom), **−** / **+**, the zoom list, Ctrl+= / Ctrl+-; **Fit** (Ctrl+0) fits the columns (a single sprite is fitted to the height too). A pixel grid shows from 12x |
+| pan | Scroll or two-finger drag (including sideways), the **Hand** tool (H), hold Space and drag, or drag with the middle button |
 | hover | hovering a zone, on a sprite pixel or on its row in the list, draws a light dotted outline around that zone's pixels in every visible sprite (a picked zone is a solid colour instead) |
 | pick a zone | click its swatch in the list, or click a pixel of it with the **Zone** tool (Z, the default). Both do exactly the same thing (same state, same panel). Ctrl/Shift+click adds or removes a zone. With any other tool, **Ctrl+click** on a pixel picks its zone (Ctrl+Shift+click adds). Picked zones turn yellow, cyan, pink, white, orange, blue; everything else is dimmed. No red or green |
 | name a zone | the picked zone opens at the top of the panel: an optional name and a list of **sub-names** (what is inside it, e.g. 43: helmet, socks). Names and sub-names are **game-wide**: they belong to the palette index of the whole game and apply to every frame, not just the sprites on screen |

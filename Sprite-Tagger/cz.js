@@ -8,7 +8,7 @@ const CZ_HL=[[255,212,0],[0,229,255],[255,110,199],[255,255,255],[230,159,0],[77
 const CZ_LC=[[86,180,233],[255,255,255],[230,159,0],[176,124,255],[255,110,199],[40,110,255],[0,229,255],[255,212,0]]; // sub-name labels (sky blue first: unlike the yellow first highlight)
 const CZ_ZL=[1,2,3,4,5,6,8,10,12,16,20,24,32,40,48];
 const CZ_TOOLS=[['zone','Zone','Z','Click a pixel to pick its colour zone (same as clicking the zone in the left list; Ctrl/Shift+click adds more). In every other tool, Ctrl+click on a pixel picks its zone'],
-  ['hand','Hand','H','Pan the view (or hold Space, or drag with the middle button)'],
+  ['hand','Hand','H','Pan the view (or scroll / two-finger drag, hold Space, or drag with the middle button)'],
   ['pencil','Pencil','B','Paint single pixels with the current sub-name label (only pixels of that label\'s zone change)'],
   ['eraser','Eraser','E','Remove the label from single pixels'],
   ['rect','Rectangle','M','Drag a rectangle to select pixels (across several sprites too)'],
@@ -124,12 +124,32 @@ function czFit(){
   const rows=Math.max(1,Math.ceil(CZ.frames.length/CZ.cols));   // a single sprite is fitted to the height as well
   for(const v of CZ_ZL)if(v*need<=W-16&&(!CZ.solo||v*rows*CZ.box.ch<=H-16))z=v;
   CZ.z=z;CZ.ox=8;CZ.oy=8;czZoomUI();czDraw()}
-function czZoomUI(){const s=$('#czzsel');if(!s.options.length)s.innerHTML=CZ_ZL.map(v=>'<option value="'+v+'">'+v+'x</option>').join('');s.value=String(CZ.z)}
-function czZoomTo(z2,mx,my){
-  z2=Math.max(1,Math.min(48,z2));const[W,H]=czStageWH();if(mx==null){mx=W/2;my=H/2}
-  const wx=(mx-CZ.ox)/CZ.z,wy=(my-CZ.oy)/CZ.z;CZ.z=z2;CZ.ox=Math.round(mx-wx*z2);CZ.oy=Math.round(my-wy*z2);czZoomUI();czDraw()}
+function czZoomUI(){
+  const s=$('#czzsel');const zs=CZ_ZL.includes(CZ.z)?CZ_ZL:[...CZ_ZL,CZ.z].sort((a,b)=>a-b);
+  if([...s.options].map(o=>+o.value).join()!==zs.join())s.innerHTML=zs.map(v=>'<option value="'+v+'">'+v+'x</option>').join('');
+  s.value=String(CZ.z)}
+function czZoomTo(z2,mx,my,keepFine){
+  z2=Math.max(1,Math.min(48,Math.round(+z2||1)));const[W,H]=czStageWH();if(mx==null){mx=W/2;my=H/2}
+  const wx=(mx-CZ.ox)/CZ.z,wy=(my-CZ.oy)/CZ.z;CZ.z=z2;if(!keepFine)CZ._zFine=z2;CZ.ox=Math.round(mx-wx*z2);CZ.oy=Math.round(my-wy*z2);czZoomUI();czDraw()}
 function czStep(d,mx,my){let i=CZ_ZL.indexOf(CZ.z);if(i<0)i=CZ_ZL.findIndex(v=>v>CZ.z)-(d>0?1:0);
   i=Math.max(0,Math.min(CZ_ZL.length-1,i+d));czZoomTo(CZ_ZL[i],mx,my)}
+function czWheelPx(e,axis){
+  const d=axis==='x'?e.deltaX:e.deltaY;
+  if(e.deltaMode===1)return d*16;if(e.deltaMode===2)return d*((axis==='x'?e.currentTarget.clientWidth:e.currentTarget.clientHeight)||400);
+  return d}
+function czWheelZoom(e,mx,my){
+  const dy=czWheelPx(e,'y');
+  // Discrete mouse-wheel notches (or line/page mode): one allowed list step.
+  if(e.deltaMode!==0||Math.abs(dy)>=80){czStep(dy<0?1:-1,mx,my);return}
+  // Small trackpad pinch deltas (ctrlKey wheel): scale continuously, snap to a crisp integer 1–48.
+  CZ._zFine=Math.max(1,Math.min(48,(CZ._zFine||CZ.z)*Math.pow(2,-dy/240)));
+  const z2=Math.round(CZ._zFine);if(z2!==CZ.z)czZoomTo(z2,mx,my,true)}
+function czOnWheel(e){
+  e.preventDefault();const[mx,my]=czMXY(e);
+  if(e.ctrlKey||e.metaKey){czWheelZoom(e,mx,my);return}
+  let dx=czWheelPx(e,'x'),dy=czWheelPx(e,'y');
+  if(e.shiftKey&&!dx){dx=dy;dy=0}
+  CZ.ox-=Math.round(dx);CZ.oy-=Math.round(dy);czDraw()}
 function czSpriteXY(k,f){const{cw,ch,L,T}=CZ.box;const[ox,oy]=originOf(f,S.frames[f]);return[(k%CZ.cols)*cw+2+L-ox,((k/CZ.cols)|0)*ch+2+T-oy]}
 function czHit(mx,my){
   const{cw,ch}=CZ.box;const wx=(mx-CZ.ox)/CZ.z,wy=(my-CZ.oy)/CZ.z;if(wx<0||wy<0)return null;
@@ -317,7 +337,7 @@ function czWire(){
     czInfo()};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('dblclick',e=>{if(CZ.tool==='poly'&&CZ.poly)czClosePoly()});
-  cv.addEventListener('wheel',e=>{e.preventDefault();const[mx,my]=czMXY(e);czStep(e.deltaY<0?1:-1,mx,my)},{passive:false});
+  cv.addEventListener('wheel',czOnWheel,{passive:false});
   cv.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});
   // hover on the zone list by delegation: the rows are rebuilt on every pick, so per-row handlers would miss a leave
   const side=$('#czside');side.addEventListener('mouseover',e=>{const r=e.target.closest&&e.target.closest('#czzones .czrow');czSetHover(r?+r.dataset.i:null)});
@@ -444,7 +464,7 @@ function czInfo(){
   else if(h&&h.i>=0&&h.v!==S.tr){const lab=czGetLab(h.f,h.i);const st=lab&&S.cz.labels[h.f][lab].state;
     s='<b>#'+h.f+'</b>  x '+h.x+', y '+h.y+'  \u2022  zone <b>'+h.v+'</b> '+esc(czZoneName(h.v)||czFileName(h.v))+(lab?'  \u2022  label <b>'+esc(czLabName(lab))+'</b> ('+st+')':'')}
   else if(h)s='<b>#'+h.f+'</b>';
-  else s='Wheel = zoom, Space/middle-drag = pan. Shift = add, Alt = subtract.';
+  else s='Scroll or two-finger drag to pan (including sideways). Pinch or Ctrl+wheel zooms around the cursor. Space / middle-drag / Hand also pan. Shift = add, Alt = subtract.';
   const n=czSelCount();const cur=czSubOf(CZ.sub);
   $('#czinfo').innerHTML='<span class="czleft">'+s+'</span><span class="czright">'+(n?'Selected <b>'+n+'</b> px in '+CZ.sel.size+' sprite(s)  \u2022  ':'')+'Label: '+(cur?'<b>'+cur.zone+' \u00B7 '+esc(cur.s.name)+'</b>':'<i>none</i>')+'</span>';
   $('#czapply').textContent=cur?'Apply \u2192 '+(cur.s.name.length>16?cur.s.name.slice(0,15)+'\u2026':cur.s.name):'Apply';
@@ -452,7 +472,7 @@ function czInfo(){
 function czHelp(){modal('<h2>Colour Zones</h2><ul>'+
  '<li><b>Header stays live</b>: Game, Show (players / goalies / excluded), Layer, Filter and Colours (palette, team, home / away) still work here and the view updates at once. Undo, Redo and Save are the header\'s.</li>'+
  '<li><b>Frames</b>: <b>Prev</b> / <b>Next</b> (or <kbd>\u2190</kbd> / <kbd>\u2192</kbd>) change the active sprite; type a number in the box and press Enter to jump to a frame. <b>All sprites</b> / <b>Active only</b> shows the whole list or just the active sprite. <i>Selected only</i> limits the list to the frames selected in the sheet. <b>Class of active sprite</b> sets Player / Goalie / Excluded (undoable). Each sprite sits on its own origin (0,0), not the puck hotspot.</li>'+
- '<li><b>Zoom</b> 1x to 48x with the mouse wheel (around the cursor), the \u2212 / + buttons, or <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd>. <b>Fit</b> (<kbd>Ctrl</kbd>+<kbd>0</kbd>) fits the columns to the width. A pixel grid appears from 12x. <b>Pan</b>: Hand tool (<kbd>H</kbd>), hold <kbd>Space</kbd>, or drag with the middle button.</li>'+
+ '<li><b>Zoom</b> 1x to 48x around the cursor with a pinch or <kbd>Ctrl</kbd>+wheel (small trackpad pinches step smoothly through crisp integer zoom), the \u2212 / + buttons, or <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd>. <b>Fit</b> (<kbd>Ctrl</kbd>+<kbd>0</kbd>) fits the columns to the width. A pixel grid appears from 12x. <b>Pan</b>: scroll or two-finger drag (including sideways), the Hand tool (<kbd>H</kbd>), hold <kbd>Space</kbd>, or drag with the middle button.</li>'+
  '<li><b>Hover</b> a zone, on a sprite pixel or on its row in the list, and a light dotted outline is drawn around that zone\'s pixels in every visible sprite. A zone you have picked is filled with a solid colour instead.</li>'+
  '<li><b>Pick a zone</b>: click its swatch in the list, or click a pixel of it with the <b>Zone</b> tool (<kbd>Z</kbd>, the default). Both do exactly the same thing. <kbd>Ctrl</kbd> or <kbd>Shift</kbd>+click adds or removes a zone. With any other tool, <kbd>Ctrl</kbd>+click on a pixel picks its zone (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+click adds). Picked zones turn yellow, cyan, pink, white, orange, blue and everything else is dimmed. No red or green is used.</li>'+
  '<li><b>Game-wide names</b>: zone names, sub-names, requests and status belong to the palette index of the whole game, so they apply to every frame of the set, not only the sprites on screen. Pixel labels are per sprite.</li>'+
