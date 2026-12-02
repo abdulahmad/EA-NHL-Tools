@@ -418,9 +418,9 @@ Abdul answered the questions on samples 53–55. The confirmed maps, for **goali
 | 145, 188 | 42 | Goalie frames only. Two PC zones, one SNES slot. On players, 42 stays the bottom sock stripe (PC 188). |
 | 0, 151, 152 | 34 | Many-to-one onto locked SNES 34 (skate / stick tape, black). On players, 151/152 are arm stripe 2. |
 | 185 | 40 | On players, 40 is already PC 185, so the goalie map and the player port agree. |
-| 181 | 37 | Tentative: Abdul said “maybe/perhaps”. On players, 37 stays PC 182 (socks medium). |
+| 181 | 37 | Confirmed (was tentative). On players, 37 stays PC 182 (socks medium). |
 
-**Held:** PC 146 → “SNES 31” is not applied. 94S team-recolourable slots are 33–47; 31 is not a team slot, so 146 stays unmapped until Abdul clarifies.
+**Held:** PC 146 → “SNES 31” is not applied. 94S team-recolourable slots are 33–47; 31 is not a team slot, so 146 stays unmapped. Pictures so he can pick a team slot: samples 65–68 (95 PC #193 SPAcelebrate S, arms-up 40-tick hold, PC 146 yellow-ringed, and the comparable 94S #194). 94G #194 census-links to 95 PC #193 (0.82); 94G SPAcelebrate is approved-linked to 95 PC and suggested to 94S; #194 is the same direction’s hold. No mapping is proposed from the pictures.
 
 These are applied only when porting the 95 PC guide onto 94S (`gpcguide`) or the 94S guide onto 95 PC (`snesguide`). They are not applied in team-jersey modes (`gteam`, `gguide`, `pcteam`): 94S players and goalies still share one 16-colour team line (`SetTeamColors`), so a goalie-only colour for 33 in a team palette would not match what the game draws. Locked stock is unchanged (34 stays black on 94S). The shared port files (`port_pcguide_to_94s.json`, `port_snesguide_to_95pc.json`) still describe the player mapping; `buildPal(..., forGoalie)` in `app.js` applies the goalie overrides, and `drawFrame` / Animation Map previews pick that palette when the frame is a goalie (tag class, or membership of an `SPAg*` / `SPAgoalie*` SPA, excluding `SPAglide`, `SPAglideback`, `SPAgetcup`, `SPAgvcup`).
 
@@ -429,11 +429,14 @@ These are applied only when porting the 95 PC guide onto 94S (`gpcguide`) or the
 - **Pads:** 164 (also listed under mask: the cream region can cover both).
 - **Mask:** 189, 185, 186, 184, 187, 164, 0, 188.
 - **Blocker:** 147, 144, 146 (may be other colours on the back).
-- **Glove:** 146, 145, 144, 148, 147, 150. Uncertain, glove or arm: 151, 149, 148, 147.
+- **Glove:** 144, 145, 146, 147, 148, 149, 150, 151, 152 (confirmed from the undotted cells of Abdul's #418 right-side crop). 151, 149, 148 and 147 were previously uncertain.
+- **Arm:** 153, 154, 155, 156, 157, 158 (confirmed from the dotted cells of that crop, the upper bright-red cluster).
+
+On #418, one 152 pixel at (28, 6) sits in the row with arm colours 157/154, immediately above the glove block; the other 26 of 27 pixels of 152 are in the glove. 152 is recorded as glove; that edge pixel is noted, not given a second label. 159 sits at (26, 4) at the top of the same cluster, next to 157, but was not in the dotted colour list and is left untagged. 145 and 146 also appear on the mid-torso next to the pads (164) on this pose, not only the glove.
 
 Source of truth: `palettes/goalie_pc_snes_map.json`. Sample 59 is a before/after of the first confirmed maps (with player controls that stay the same). Samples 60–63 are the back-facing and anthem pixel grids (and the arm/glove legend). Sample 64 is a before/after of the 2 Dec 2026 additions on #406 and #534.
 
-### GEO-42 add-on (2 Dec 2026): 185 → 40, 188 → 42, 181 → 37 (tentative)
+### GEO-42 add-on (2 Dec 2026): 185 → 40, 188 → 42, 181 → 37
 
 Abdul gave three more mappings from the back-facing grids (samples 60 and 61), still for **goalie frames and the two guide ports only**, same mechanism as the first confirmed set (PR #242):
 
@@ -441,11 +444,17 @@ Abdul gave three more mappings from the back-facing grids (samples 60 and 61), s
 - **PC 188 → SNES 42.** Confirmed. Slot 42 is already used by 145 (confirmed first). Two PC zones going to one SNES slot is fine for the port direction.
   - Going to 94S (`gpcguide`): `snes_primary` says **145** supplies the colour of slot 42. 188 does not overwrite it.
   - Going to 95 PC (`snesguide`): every mapped PC index takes its slot's colour, so 145 and 188 both get SNES 42's.
-- **PC 181 → SNES 37.** Tentative: Abdul said “maybe/perhaps”. Recorded and applied like the rest, marked in `tentative` so it can be dropped if he says no.
+- **PC 181 → SNES 37.** Confirmed (Abdul: “181 to 37 looks right”). The earlier tentative flag is dropped.
 
 `app.js` and the sample builders honour `snes_primary`. Sample 59 still shows only the first confirmed map. Sample 64 (`samples/64_goalie_map_add_before_after.png`) is the before/after of these three on 94S #534 and 95 PC #406.
 
-Open: whether 151/149/148/147 are glove or arm (samples 62 and 63); what 146 should map to if not SNES 31; whether 181 → 37 stays.
+### GEO-42: glove vs arm, 181 confirmed, pictures for 146 (2 Dec 2026, later the same day)
+
+- **Glove vs arm** is settled from the dotted crop of 95 PC #418 (almost certainly sample 55, goalie's right side, grid rows 5–16). Dotted cells are arm (153–158); undotted cells below, starting where 151/152/150 first appear, are glove (144–152, including 149). See the part list above. The private markup itself was not readable by the worker; the labels were checked against #418's actual pixels and the written description of the crop.
+- **181 → 37** is confirmed; `tentative` is removed from the map file.
+- **PC 146** is still held unmapped. Samples 65–68 show a 95 PC player celebrating with arms up (#193, SPAcelebrate dir 4 S, 40-tick hold) with 146 yellow-ringed, and the comparable 94S celebration frame (#194), each cropped to head, arms and torso, with a separate legend. No SNES slot is proposed.
+
+Open: what 146 should map to if not SNES 31 (samples 65–68).
 
 ## Animation name conflicts in the approved links (GEO-43, phase 1: report only; phase 2 below)
 

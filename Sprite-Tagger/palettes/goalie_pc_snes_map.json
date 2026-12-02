@@ -1,7 +1,7 @@
 {
   "format": "nhl-goalie-pc-snes-map",
-  "version": 2,
-  "produced_by": "Sprite Tagger: Abdul's answers on samples 53-55 and 60-62 (GEO-42)",
+  "version": 3,
+  "produced_by": "Sprite Tagger: Abdul's answers on samples 53-55, 60-62 and the #418 glove/arm crop (GEO-42)",
   "about": "Confirmed 95 PC <-> 94S goalie palette mappings and 95 PC goalie part labels. Applied only on goalie frames, and only when porting the 95 PC guide onto 94S (gpcguide) or the 94S guide onto 95 PC (snesguide). Team-jersey modes are not overridden: 94S players and goalies share one 16-colour team line (SetTeamColors). Player slot meanings and locked colours are unchanged. zones/pc95.json is not modified (Abdul's zone file keeps its player names); goalie part labels live here.",
   "confirmed_on": "samples 53 (94S #546), 54 (94S #534), 55 (95 PC #418); 2 Dec 2026 follow-up after samples 60 (95 PC #406) and 61 (94S #534)",
   "pc_to_snes": {
@@ -20,19 +20,19 @@
     "0": "Many-to-one onto locked SNES 34 (skate / stick tape, black). Goalie frames only; 0 is already black outline on players.",
     "152": "Many-to-one onto locked SNES 34. Goalie frames only: on players 152 is arm stripe 2 light.",
     "151": "Many-to-one onto locked SNES 34. Goalie frames only: on players 151 is arm stripe 2 medium.",
-    "181": "TENTATIVE (Abdul said 'maybe/perhaps'): socks light to SNES 37. Applied on goalie frames only like the rest; on players 37 stays PC 182 (socks medium). Drop it here if he says no.",
+    "181": "Confirmed (2 Dec 2026, was tentative): socks light to SNES 37. Goalie frames only; on players 37 stays PC 182 (socks medium).",
     "185": "Abdul: 185 to SNES 40. On players 40 is already PC 185 (arm stripe), so the goalie map and the player port agree.",
     "188": "Abdul: 188 to SNES 42, which 145 also maps to (two PC zones, one SNES slot). Forward direction (PC guide onto 94S): snes_primary says 145 supplies the colour of slot 42. Reverse (94S guide onto PC): every PC index takes its slot's colour, so 145 and 188 both get SNES 42's."
   },
   "held": {
     "146": {
       "said": 31,
-      "why": "Abdul said PC 146 maps to SNES 31, but 94S team-recolourable slots are 33-47. 31 is not a team slot, so 146 is left unmapped pending clarification."
+      "why": "Abdul said PC 146 maps to SNES 31, but 94S team-recolourable slots are 33-47. 31 is not a team slot, so 146 is left unmapped. Pictures so he can pick a team slot: samples 65-68 (95 PC #193 SPAcelebrate S arms-up and the comparable 94S #194)."
     }
   },
   "open": {
-    "37_40": "Resolved 2 Dec 2026: 185 to SNES 40, 181 to SNES 37 (tentative), 188 to SNES 42. Abdul still said the back of a 95 PC goalie decides 37 and 40: samples 60 and 64 show #406 and #534.",
-    "glove_vs_arm": "151, 149, 148 and 147 may be glove or arm. See sample 62 (95 PC #369 SPAanthem1) to compare with the goalie on sample 55."
+    "37_40": "Resolved 2 Dec 2026: 185 to SNES 40, 181 to SNES 37 (confirmed), 188 to SNES 42. Samples 60 and 64 show #406 and #534.",
+    "glove_vs_arm": "Resolved 2 Dec 2026 from Abdul's dotted crop of 95 PC #418 (sample 55), right side, rows 5-16: dotted cells (arm) are the upper bright-red cluster 153-158; undotted cells below (glove) start where 151/152/150 first appear and hold 151, 152, 150, 147, 148, 149, 146, 145, 144. See parts.glove and parts.arm. One 152 pixel at (28,6) sits in the row with arm colours 157/154, immediately above the glove block; the other 26 of 27 pixels of 152 on #418 are in the glove. Recorded as glove; that edge pixel is noted, not used as a second label. 159 sits at (26,4) at the top of the same cluster, next to 157, but was not in the dotted colour list and is left untagged. 145 and 146 also appear on the mid-torso next to the pads (164) on this pose, not only the glove."
   },
   "parts": {
     "pads": {
@@ -48,20 +48,33 @@
     "blocker": {
       "indices": [147, 144, 146],
       "status": "confirmed-partial",
-      "note": "May be other colours on the back (see sample 60)."
+      "note": "147, 144, 146 also appear on the glove. May be other colours on the back (see sample 60)."
     },
     "glove": {
-      "indices": [146, 145, 144, 148, 147, 150],
-      "status": "confirmed-partial",
-      "uncertain": [151, 149, 148, 147],
-      "note": "Hard to tell whether 151, 149, 148 and 147 are glove or arm. Compare sample 62 (anthem) with sample 55."
+      "indices": [144, 145, 146, 147, 148, 149, 150, 151, 152],
+      "status": "confirmed",
+      "note": "From the undotted cells of the #418 right-side crop (and the same forearm colours 144-146). 151, 149, 148 and 147 were previously uncertain (glove vs arm). 152 is glove; one edge pixel at (28,6) is noted in open.glove_vs_arm. 144, 146 (and 147) are also in the blocker set. 145/146 also appear next to the pads on #418."
+    },
+    "arm": {
+      "indices": [153, 154, 155, 156, 157, 158],
+      "status": "confirmed",
+      "note": "From the dotted cells of the #418 right-side crop: the upper bright-red cluster (upper arm and arm stripes). Player zone names for 153-158 are arm stripe / upper arm."
     }
   },
-  "not_applied_to": ["gteam", "gguide", "abdulgen", "pcteam", "pcguide", "native", "groups"],
-  "tentative": {
-    "181": "Abdul said 'maybe/perhaps' (2 Dec 2026)"
-  },
-  "added_2026_12_02": ["181", "185", "188"],
+  "not_applied_to": [
+    "gteam",
+    "gguide",
+    "abdulgen",
+    "pcteam",
+    "pcguide",
+    "native",
+    "groups"
+  ],
+  "added_2026_12_02": [
+    "181",
+    "185",
+    "188"
+  ],
   "snes_primary": {
     "33": "164",
     "34": "0",
