@@ -42,7 +42,7 @@ function amText(){if(!AM.map)return null;const x=Object.assign({},AM.map,{format
 // per-game model: anims, frames, origins, palette, SPF groups (named + unnamed frame ranges)
 function amBuildGame(g,an,fr,zn,og,ex){
   const G={game:g,anims:an.anims||[],byName:{},frames:amDecodeFrames(fr),tr:zn.transparent,pal:new Array(256).fill([90,90,90]),
-    origin:(og&&og.origin)||{},hz:an.tick_hz||60,spf:[],groupOf:new Map(),spaGroups:new Map(),spaFrames:new Map(),groupSpas:new Map(),base:an.frame_base};
+    origin:(og&&og.origin)||{},hz:an.tick_hz||60,spf:[],groupOf:new Map(),spaGroups:new Map(),spaFrames:new Map(),groupSpas:new Map(),base:an.frame_base,zn:zn};
   for(const e of zn.entries)G.pal[e.index]=e.rgb;G.base=G.pal.slice();
   for(const a of G.anims){G.byName[a.name]=a;const fs=new Set();for(const d of Object.values(a.dirs||{}))for(const f of d.f)fs.add(f);G.spaFrames.set(a.name,fs)}
   const cov=new Set();
@@ -238,10 +238,14 @@ function amStepAt(seq,clockMs){const tot=seq.t.reduce((a,b)=>a+b,0)||1;let tk=Ma
 // game's frame anchor (Genesis/SNES piece origin, 95 PC SPIT xOffset/yOffset; data/origins_*.json). The box
 // is the largest extent around 0,0 over every frame of every visible preview, so all cards match and nothing
 // jitters. Nearest-neighbour only. AM.size: 0 = auto (largest scale that fits the narrowest card), else 1..6.
-// palette for every column: each system's native or ported version (XP.xpal from app.js loadPalettes)
-function amApplyPal(){for(const g of Object.keys(AM.G)){const G=AM.G[g];G.pal=G.base.slice();
-    if(AM.palMode!=='native'&&typeof XP!=='undefined'&&XP.xpal&&XP.xpal[AM.palMode]){const P=XP.xpal[AM.palMode][sysOf(g)]||{};for(const k in P)G.pal[k]=P[k]}}
+// palette for every column: same choice as the header Colours control (team jerseys included),
+// native or ported per system (buildPal in app.js). Unmapped zones keep that system's zone-view colour.
+function amApplyPal(){if(!AM.G)return;
+  const team=$('#team')?$('#team').value:'',side=$('#side')?$('#side').value:'home';
+  for(const g of Object.keys(AM.G)){const G=AM.G[g];G.pal=buildPal(g, AM.palMode, team, side, G.base, (G.zn&&G.zn.entries)||[])}
   AM.bmp=new Map();for(const c of AM.cards)amDrawCard(c,true)}
+function amSyncPal(){if(!$('#ampal')||!$('#palmode'))return;
+  AM.palMode=$('#palmode').value;$('#ampal').value=AM.palMode;if(AM.loaded)amApplyPal()}
 function amExtent(g,seq){const G=AM.G[g];let L=1,R=1,T=1,B=1;for(const f of seq.f){const fr=G.frames[f];if(!fr)continue;const[ox,oy]=amOrigin(G,f);
   L=Math.max(L,ox);R=Math.max(R,fr.w-ox);T=Math.max(T,oy);B=Math.max(B,fr.h-oy)}return {hw:Math.max(L,R),hh:Math.max(T,B)}}
 function amMountPreview(cv,k,maxW,maxH){const seq=amSeq(k);const g=amParse(k).game;if(!seq||!seq.f.length){cv.width=40;cv.height=20;return null}
@@ -276,7 +280,7 @@ async function amOpen(){
   try{await amLoad()}catch(e){$('#amcols').innerHTML='<div class="amwarn">Could not load the Animation Map files ('+esc(e.message)+'). Run serve.py.</div>';return}
   if(!AM.open)return;
   if(!AM.src.id){const it=amItems(AM.src.game,AM.level);AM.src.id=amDefault(it)}
-  amRender();if(!AM.raf)AM.raf=requestAnimationFrame(amTick)}
+  amSyncPal();amRender();if(!AM.raf)AM.raf=requestAnimationFrame(amTick)}
 function amClose(){AM.open=false;document.body.classList.remove('am');$('#amview').hidden=true;amBtn();if(AM.raf)cancelAnimationFrame(AM.raf);AM.raf=0;render();updateSide()}
 function amBtn(){const b=$('#ambtn');if(!b)return;b.textContent=AM.open?'Back to sheet':'Animation Map';b.classList.toggle('on',AM.open);
   b.dataset.tip=AM.open?'Back to the sheet of frames (Esc)':'Animation Map: link SPA animations, SPF frame groups and loose frames across 93G, 94G, 94S and 95 PC (links are transitive)'}
@@ -385,7 +389,7 @@ function amWire(){
   $('#amplay').onclick=()=>{AM.playing=!AM.playing;AM.last=0;amSyncPlay()};
   $('#amrestart').onclick=()=>amRestart();
   $('#amstep').onclick=()=>amStep();
-  $('#amspeed').onchange=()=>{AM.speed=+$('#amspeed').value||1};$('#ampal').onchange=()=>{AM.palMode=$('#ampal').value;amApplyPal()};$('#amsize').onchange=()=>{AM.size=+$('#amsize').value||0;amLayout()};
+  $('#amspeed').onchange=()=>{AM.speed=+$('#amspeed').value||1};$('#ampal').onchange=()=>{AM.palMode=$('#ampal').value;if($('#palmode')){$('#palmode').value=AM.palMode;S.palPicked=1;setPal()}amApplyPal()};$('#amsize').onchange=()=>{AM.size=+$('#amsize').value||0;amLayout()};
   $('#amdl').onclick=()=>{if(AM.map)dl(AM_FILE,amText())};
 }
 function amKeyDown(e){
@@ -406,5 +410,6 @@ function amHelp(){modal('<h2>Animation Map</h2><ul>'+
  '<li><b>Conflicts</b> are flagged: a node suggested or linked to two different nodes of the same game, or a class holding two members of one game.</li>'+
  '<li><b>Keys</b>: <kbd>\u2191</kbd> / <kbd>\u2193</kbd> step the source list, <kbd>Space</kbd> plays or pauses, <kbd>Esc</kbd> goes back to the sheet, <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo and redo link edits, <kbd>Ctrl</kbd>+<kbd>S</kbd> or <kbd>Cmd</kbd>+<kbd>S</kbd> saves.</li>'+
  '<li><b>Save</b> (header button, <kbd>Ctrl</kbd>+<kbd>S</kbd>) writes <code>data/anim_map.json</code> (only when a link changed). <b>Download map</b> saves a copy. Tag and zones files are not touched.</li>'+
+ '<li><b>Palette</b> stays in sync with the header <b>Colours</b> control, team jerseys included. Each column uses that palette native or ported through <code>palettes/zone_map.json</code> / the PC to Genesis map. Unmapped zones keep that system\'s zone-view colour. A 95 PC team palette has no map onto 94G / 93G / 94S (one Genesis zone stands for several PC zones); those columns stay on zone-view colours \u2014 the tooltip says so.</li>'+
  '<li>Colours: linked = blue, inferred = violet dashed, suggested = amber dashed, conflict = orange with \u26a0. No red or green.</li></ul>')}
 amWire();

@@ -71,8 +71,9 @@ async function loadPalettes(){
   const idx=j=>{const o={};if(j&&j.colours)for(const[k,v]of Object.entries(j.colours))o[k]=v;return o};
   XP.abdulgen=idx(abdul);XP.gpcguide=idx(gpc);
   // cross-system guide palettes (scripts/build_snes_guide.py, build_palette_ports.py): per target system
-  const [sg,a2s,p2s,s2g,s2p,pz]=await Promise.all(['palettes/snes94_guide.json','palettes/port_abdulgen_to_94s.json','palettes/port_pcguide_to_94s.json',
-    'palettes/port_snesguide_to_94g.json','palettes/port_snesguide_to_95pc.json','zones/pc95.json'].map(g));
+  const [sg,a2s,p2s,s2g,s2p,pz,zmap]=await Promise.all(['palettes/snes94_guide.json','palettes/port_abdulgen_to_94s.json','palettes/port_pcguide_to_94s.json',
+    'palettes/port_snesguide_to_94g.json','palettes/port_snesguide_to_95pc.json','zones/pc95.json','palettes/zone_map.json'].map(g));
+  XP.zmap=zmap;
   const pcg={};if(pz)for(const e of pz.entries)pcg[e.index]=e.rgb;
   const viaPC=src=>{const o={};if(XP.map)XP.map.map.forEach((v,i)=>{if(v>=0&&src[v])o[i]=src[v]});return o};
   // XPAL[mode][system] = {index: rgb}; system G = Genesis values (94G, 93G), S = 94S, P = 95 PC
@@ -88,33 +89,65 @@ function palAvail(mode){
   if(mode==='abdulgen'&&!Object.keys(XP.abdulgen||{}).length)return 'palettes/abdul_genesis_fight_psd.json is missing';
   if(mode==='gpcguide'&&!Object.keys(XP.gpcguide||{}).length)return 'palettes/unique_pc_to_genesis.json is missing';
   if(mode==='snesguide'&&!Object.keys((XP.xpal&&XP.xpal.snesguide.S)||{}).length)return 'palettes/snes94_guide.json is missing (run scripts/build_snes_guide.py)';
-  if(S.game==='94S'&&mode==='gteam')return 'No 94S team palettes here yet: 94S zones are not the Genesis zones (see palettes/zone_map.json)';
   if(S.game==='95PC'&&GENMODES.includes(mode)&&!(XP.map&&(mode==='abdulgen'||mode==='gpcguide'||XP.gz)))return 'PC to Genesis map missing';
   return '';
 }
+// Shared builder for the sheet and the Animation Map. base is that game's zone-view colours.
+// Cross-system ports use XP.xpal, pc_to_genesis_map, or zone_map.json (snes_to_genesis). Unmapped
+// indices keep the base colour. A 95 PC team / PC guide palette has no map onto 94G / 93G / 94S.
+function genesisRamp(mode, team, side){
+  const gp={};
+  if(mode==='gguide'||mode==='gteam'){if(XP.gz)for(const e of XP.gz.entries)gp[e.index]=e.rgb}
+  if(mode==='abdulgen')Object.assign(gp,XP.abdulgen);
+  if(mode==='gpcguide')Object.assign(gp,XP.gpcguide);
+  if(mode==='gteam'&&XP.g94&&XP.g94.teams[team]){const t=XP.g94.teams[team][side];if(t)for(let k=1;k<16;k++)gp[32+k]=t[k]}
+  return gp;
+}
+function palTip(mode){
+  if(mode==='gteam')return 'A team\'s 94G jersey palette, as the native C port loads it (home = CRAM line 2, away = line 3). 94G and 93G use it directly. 95 PC is ported through the PC to Genesis zone map. 94S is ported through palettes/zone_map.json (snes_to_genesis) where the map is unique; unmapped SNES zones keep that system\'s zone-view colour.';
+  if(mode==='pcteam')return 'A team\'s 95 PC jersey palette (HOMEPALS / AWAYPALS). 95 PC frames only: there is no cross-system map onto 94G, 93G or 94S (one Genesis zone stands for several PC zones), so those columns keep their zone-view colours.';
+  if(mode==='pcguide')return 'Abdul\'s unique 95 PC guide palette. 95 PC frames only: there is no cross-system map onto 94G, 93G or 94S (one Genesis zone stands for several PC zones), so those columns keep their zone-view colours.';
+  if(mode==='native')return 'Each game uses its own zone-view colours (unique per that system\'s index). No cross-system port.';
+  const o=$('#palmode option[value="'+mode+'"]');return (o&&o.dataset.tip)||'';
+}
+function buildPal(game, mode, team, side, base, zoneEntries){
+  if(mode==='groups'){
+    const pal=new Array(256).fill([90,90,90]);
+    const byG={};for(const e of zoneEntries||[])(byG[e.group]=byG[e.group]||[]).push(e.index);
+    for(const e of zoneEntries||[]){const g=byG[e.group],k=g.indexOf(e.index),n=g.length,c=GROUPC[e.group]||[160,160,160];const f=n>1?1-0.55*k/(n-1):1;
+      pal[e.index]=e.group==='outline'?c:c.map(x=>Math.round(x*f))}
+    return pal;
+  }
+  const pal=(base&&base.slice())||new Array(256).fill([90,90,90]);
+  if(!mode||mode==='native')return pal;
+  if(mode==='snesguide'||mode==='abdulgen'||mode==='gpcguide'){
+    const P=(XP.xpal&&XP.xpal[mode]&&XP.xpal[mode][sysOf(game)])||{};
+    for(const k in P)pal[k]=P[k];
+    return pal;
+  }
+  if(mode==='pcguide')return pal;
+  if(mode==='pcteam'){
+    if(game==='95PC'&&XP.pc95&&XP.pc95.teams[team]){const t=XP.pc95.teams[team][side];if(t)for(let i=0;i<255;i++)if(t[i])pal[i]=t[i]}
+    return pal;
+  }
+  if(GENMODES.includes(mode)){
+    const gp=genesisRamp(mode, team, side);
+    if(game==='95PC'&&XP.map)XP.map.map.forEach((v,i)=>{if(v>=0&&gp[v])pal[i]=gp[v]});
+    else if(game==='94S'){const M=(XP.zmap&&XP.zmap.snes_to_genesis)||{};for(const[k,e]of Object.entries(M)){const gen=e&&e.genesis;if(gen!=null&&gp[gen])pal[k]=gp[gen]}}
+    else{for(const k in gp)pal[k]=gp[k]}
+  }
+  return pal;
+}
 function setPal(){
   const mode=$('#palmode').value;
-  $$('#palmode option').forEach(o=>{const why=palAvail(o.value);o.disabled=!!why;o.title=why});
+  $$('#palmode option').forEach(o=>{const why=palAvail(o.value);o.disabled=!!why;o.title=why||palTip(o.value)});
+  if($('#ampal'))$$('#ampal option').forEach(o=>{o.title=palTip(o.value);if(o.dataset)o.dataset.tip=palTip(o.value)});
   const team=mode==='gteam'||mode==='pcteam';$('#team').hidden=$('#side').hidden=!team;
   if(team){const T=(mode==='gteam'?XP.g94:XP.pc95).teams;const cur=$('#team').value;const ks=Object.keys(T);
     if($('#team').dataset.kind!==mode){$('#team').innerHTML=ks.map(k=>'<option>'+k+'</option>').join('');$('#team').dataset.kind=mode;$('#team').value=ks.includes(cur)?cur:(ks.includes('TOR')?'TOR':ks[0])}}
-  S.pal=new Array(256).fill([90,90,90]);
-  const byG={};for(const e of S.zones.entries)(byG[e.group]=byG[e.group]||[]).push(e.index);
-  const own=S.zones.entries;
-  if(mode==='groups'){for(const e of own){const g=byG[e.group],k=g.indexOf(e.index),n=g.length,c=GROUPC[e.group]||[160,160,160];const f=n>1?1-0.55*k/(n-1):1;
-    S.pal[e.index]=e.group==='outline'?c:c.map(x=>Math.round(x*f))}return}
-  for(const e of own)S.pal[e.index]=e.rgb;                       // own guide colours as the base
-  if((S.game==='94S'&&(mode==='abdulgen'||mode==='gpcguide'))||mode==='snesguide'){const P=XP.xpal[mode][sysOf(S.game)]||{};for(const k in P)S.pal[k]=P[k];return}
-  if(GENMODES.includes(mode)){
-    const gp={};
-    if(mode==='gguide'||mode==='gteam'){if(XP.gz)for(const e of XP.gz.entries)gp[e.index]=e.rgb}
-    if(mode==='abdulgen')Object.assign(gp,XP.abdulgen);
-    if(mode==='gpcguide')Object.assign(gp,XP.gpcguide);
-    if(mode==='gteam'){const t=XP.g94.teams[$('#team').value][$('#side').value];for(let k=1;k<16;k++)gp[32+k]=t[k]}
-    if(S.game==='95PC'){XP.map.map.forEach((v,i)=>{if(v>=0&&gp[v])S.pal[i]=gp[v]})}
-    else{for(const k in gp)S.pal[k]=gp[k]}
-  }
-  if(mode==='pcteam'){const t=XP.pc95.teams[$('#team').value][$('#side').value];for(let i=0;i<255;i++)S.pal[i]=t[i]}
+  const own=(S.zones&&S.zones.entries)||[];
+  const base=new Array(256).fill([90,90,90]);for(const e of own)base[e.index]=e.rgb;
+  S.pal=buildPal(S.game, mode, $('#team').value, $('#side').value, base, own);
 }
 /* ---------- tag helpers ---------- */
 function T(f){return S.tags.frames[f]}
@@ -539,7 +572,7 @@ $('#helpbtn').onclick=()=>(typeof AM!=='undefined'&&AM.open)?amHelp():CZ.open?cz
 /* ---------- wiring ---------- */
 $('#game').onchange=e=>{if(S.dirty&&!confirm('Unsaved changes. Switch game anyway?')){e.target.value=S.game;return}load(e.target.value)};
 $('#layer').onchange=e=>{S.layer=e.target.value;buildFilter();render()};
-const repal=()=>{S.palPicked=1;const o=$('#palmode').selectedOptions[0];$('#palmode').dataset.tip=o?o.dataset.tip:'';setPal();render();if(!$('#zoomview').hidden)drawZoom();drawPlay()};$('#palmode').onchange=repal;$('#team').onchange=repal;$('#side').onchange=repal;$('#vfilter').onchange=render;$('#groupby').onchange=render;$('#zoom').oninput=render;$$('.cls').forEach(c=>c.onchange=()=>{saveCls();pruneHiddenSel();render();updateSide()});
+const repal=()=>{S.palPicked=1;const o=$('#palmode').selectedOptions[0];$('#palmode').dataset.tip=o?o.dataset.tip:'';setPal();if(typeof AM!=='undefined'&&$('#ampal')){$('#ampal').value=$('#palmode').value;AM.palMode=$('#palmode').value;if(AM.open&&AM.loaded)amApplyPal()}render();if(!$('#zoomview').hidden)drawZoom();drawPlay()};$('#palmode').onchange=repal;$('#team').onchange=repal;$('#side').onchange=repal;$('#vfilter').onchange=render;$('#groupby').onchange=render;$('#zoom').oninput=render;$$('.cls').forEach(c=>c.onchange=()=>{saveCls();pruneHiddenSel();render();updateSide()});
 $('#undo').onclick=undo;$('#redo').onclick=redo;$('#save').onclick=save;$('#download').onclick=download;
 $('#openfiles').onclick=()=>$('#filepick').click();
 $('#filepick').onchange=async e=>{let t,f,z,a;for(const file of e.target.files){const j=JSON.parse(await file.text());
