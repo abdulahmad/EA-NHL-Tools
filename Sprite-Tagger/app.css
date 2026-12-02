@@ -180,7 +180,16 @@ body.cz #work,body.cz #tagbar,body.cz #sideopen,body.cz .sheetonly{display:none}
 .czsw{display:inline-block;width:22px;height:18px;border:2px solid #fff;flex:0 0 auto;border-radius:3px}
 .czhl{display:inline-block;width:10px;height:18px;flex:0 0 auto;border-radius:2px}
 .czsub{display:flex;gap:6px;align-items:center;padding:2px 3px;border:2px solid transparent;border-radius:8px;cursor:pointer}
-.czsub.on{border-color:var(--amber);background:#3a2f1c}
+.czsub.on{border-color:var(--amber);background:#3a2f1c;box-shadow:inset 0 0 0 1px var(--amber)}
+.czactchip{background:var(--amber);color:#1a1408;font-weight:700;letter-spacing:.02em}
+.czgrpchip{background:#3a2a55;color:#d2b0ff;border:1px solid #b894f0;font-weight:700}
+.czsw.sm{width:10px;height:10px;min-width:10px;border-radius:2px;flex:0 0 10px}
+#czsubs .czlbl{margin-top:10px}
+#czsubact{margin:8px 0 0;padding:8px 10px;border:2px solid var(--amber);border-radius:8px;background:#3a2f1c;color:var(--text);font-size:13px;line-height:1.35}
+#czsubact b{color:var(--amber)}
+#cztop .czdimamt{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--text);font-size:13px}
+#cztop .czdimamt input[type=range]{width:84px;height:16px;margin:0;padding:0;flex:0 0 84px}
+#cztop #czdimamtv{min-width:3.2em;font-variant-numeric:tabular-nums;color:var(--muted)}
 .czsub .czsubname{flex:1}
 .czsub button{padding:0 7px;min-height:26px}
 .czadd{display:flex;gap:6px;margin-top:6px}.czadd input{flex:1}

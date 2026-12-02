@@ -124,10 +124,11 @@
     <span class="grp"><b>Tool</b><span class="ctl" id="cztools"></span></span>
     <span class="grp"><b>Mode</b><span class="ctl" id="czmodes"></span></span>
     <span class="grp"><b>Label</b><span class="ctl">
-      <button id="czapply" class="czgo" data-tip="Give the selected pixels the current sub-name label (only pixels of that label's zone)">Apply</button>
+      <button id="czapply" class="czgo" data-tip="Give the selected pixels the current sub-name label (only pixels of that label's zone). While a sub-name is active, selections already apply immediately.">Apply</button>
       <button id="czclearlab" data-tip="Remove any label from the selected pixels">Remove labels</button>
       <button id="czdesel" data-tip="Clear the selection (Ctrl+D)">Deselect</button></span></span>
     <span class="grp"><b>Show</b><span class="ctl"><label data-tip="Dim every pixel that is not in a highlighted zone"><input type="checkbox" id="czdim" checked> Dim others</label>
+      <label class="czdimamt" data-tip="How strongly non-picked pixels are dimmed (0% = full colour, 100% = fully dimmed). Saved for next time.">Dim <input type="range" id="czdimamt" min="0" max="100" value="100" step="1"> <span id="czdimamtv">100%</span></label>
       <label data-tip="Colour labelled pixels with their sub-name colour"><input type="checkbox" id="czlabels" checked> Labels</label></span></span>
   </div>
   <div id="czbody"><aside id="czside"></aside><div id="czstage"><canvas id="czcv"></canvas><div id="czinfo"></div></div></div>

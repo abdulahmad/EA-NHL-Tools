@@ -65,22 +65,26 @@ convention as the animation preview (not the puck hotspot). Frame pixels are nev
 
 ![Hover outline next to a picked zone](samples/24_94g_colour_zones_hover.png)
 
+![Magic tool: heavy zone outline and lighter connected-block preview](samples/28_94g_magic_preview.png)
+
 | what | how |
 |---|---|
 | change frames | **Prev** / **Next** (or ← / →) move the active sprite; type a frame number in the box and press Enter; **All sprites / Active only** shows the whole list or just the active sprite; **Class (active)** sets Player / Goalie / Excluded on it (undoable) |
 | zoom | 1x to 48x, crisp pixels. Pinch or Ctrl+wheel (around the cursor; small trackpad pinches step smoothly through integer zoom), **−** / **+**, the zoom list, Ctrl+= / Ctrl+-; **Fit** (Ctrl+0) fits the columns (a single sprite is fitted to the height too). A pixel grid shows from 12x |
 | pan | Scroll or two-finger drag (including sideways), the **Hand** tool (H), hold Space and drag, or drag with the middle button |
-| hover | hovering a zone, on a sprite pixel or on its row in the list, draws a light dotted outline around that zone's pixels in every visible sprite (a picked zone is a solid colour instead) |
-| pick a zone | click its swatch in the list, or click a pixel of it with the **Zone** tool (Z, the default). Both do exactly the same thing (same state, same panel). Ctrl/Shift+click adds or removes a zone. With any other tool, **Ctrl+click** on a pixel picks its zone (Ctrl+Shift+click adds). Picked zones turn yellow, cyan, pink, white, orange, blue; everything else is dimmed. No red or green |
+| Dim others | with a zone picked, the **Dim others** checkbox greys out every other pixel. The **Dim** slider next to it (0–100%) sets how strongly; 0% leaves their colour, 100% is fully dimmed. The value is kept in the browser for next time |
+| hover | the zone under the cursor, and every picked zone, gets a **heavy** dotted outline around all of its pixels in every visible sprite (on top of the solid highlight of a picked zone). With the **Magic** tool, hovering a pixel of a picked zone also draws a **lighter**, distinct dotted outline around only the 4-connected block a click would select (a preview of the selection, not the whole zone) |
+| pick a zone | click its swatch in the list, or click a pixel of it with the **Zone** tool (Z, the default). Both do exactly the same thing (same state, same panel). Ctrl/Shift+click adds or removes a zone. With any other tool, **Ctrl+click** on a pixel picks its zone (Ctrl+Shift+click adds). While hovering a sprite pixel, with any tool, **C** picks that pixel's colour zone (same as the swatch) and **Shift+C** adds it; both are ignored while a text field is focused. Picked zones turn yellow, cyan, pink, white, orange, blue; everything else is dimmed (see Dim others). No red or green |
 | name a zone | the picked zone opens at the top of the panel: an optional name and a list of **sub-names** (what is inside it, e.g. 43: helmet, socks). Names and sub-names are **game-wide**: they belong to the palette index of the whole game and apply to every frame, not just the sprites on screen |
-| sub-zones without pixels | a sub-name does not need any pixels. Create it now (it shows **0 px**) and assign pixels later, by hand or by auto-split |
-| label pixels | pick a sub-name, then **Pencil** (B) for single pixels, or select pixels and press **Apply**. One label per pixel. **Eraser** (E) and **Remove labels** clear them |
+| sub-zones without pixels | a sub-name does not need any pixels. Create it now (it shows **0 px** on the current sprite) and assign pixels later, by hand or by auto-split. The count beside each sub-name is the **current sprite** only; the game-wide total is in its tooltip |
+| label pixels | click a sub-name to make it active (its already-labelled pixels in the visible sprites are selected, and the row is marked **active**). While it is active, **Pencil** (B), **Magic**, **Rectangle** and **Polygon** apply immediately: Replace/Add assign those pixels to the sub-name, Subtract removes them; each action is one undo step. No **Apply** click is needed. If no sub-name is active, the tools only select. One label per pixel. While hovering a labelled pixel, with any tool, **S** activates the sub-name or shared group it is labelled with, picking its zone if needed (same as clicking that row: clears the selection, selects its pixels, auto-applies). If the pixel has no sub-name, a short hint says so. **S** is ignored while a text field is focused. **Eraser** (E) and **Remove labels** clear them |
 | tools stay inside the picked zone(s) | Rectangle, Polygon, Magic, Pencil, Eraser and Add / Subtract only ever touch pixels of the zone(s) currently picked; pixels of other zones are never selected or painted (with no zone picked, nothing is selectable). Changing the picked zones drops anything selected outside them |
-| select | **Rectangle** (M), **Polygon** (L: click points, click the first point / double-click / Enter to close, Backspace drops a point), **Magic** (W: connected pixels of the same zone in one sprite). Modes Replace / Add (Shift, or key +) / Subtract (Alt, or key -). Esc or Ctrl+D deselects; Esc again goes back to the sheet |
+| select | **Rectangle** (M), **Polygon** (L: click points, click the first point / double-click / Enter to close, Backspace drops a point), **Magic** (W: click any pixel of a picked zone to flood-fill its 4-connected block in that sprite). With several zones picked, Magic fills across all of them, so one click can grab a whole blob in every shade. Modes Replace / Add (Shift, or key +) / Subtract (Alt, or key -). Esc or Ctrl+D deselects; Esc again goes back to the sheet |
+| shared sub-names | pick two or more zones (Ctrl+click) and add a name once (e.g. left pant / right pant for light, medium and dark pants). It spans those zones. Selections and the pencil apply it to pixels of any of those shades; each pixel is stored under its own zone, tagged with the shared name. Per-zone sub-names still work as before. The count beside a name is this sprite only; the game-wide total is in its tooltip |
 | zone status | each zone is *not started* (no sub-names), *sub-zones defined*, *suggested* (has suggested labels), *labelled* or *approved*. A summary above the zone list counts zones per status, and each row shows its status |
 | request auto-split | **Request auto-split** on a zone marks it as ready for processing (needs at least one sub-name). The processor reads `request` and `status` in `data/94g.zones.json`, splits that zone's pixels into its sub-names using class, direction, orientation and the labels already approved, and writes them as *suggested* |
 | suggested vs approved | your labels are approved. Suggested labels (from the auto-split step) show darker with a black dot; **Approve** one, **Approve all in sprite**, or **Approve zone** (every suggested label of the zone in all sprites, and the zone becomes approved), or fix them with the tools (an edited label becomes approved). **Next** jumps to the next sprite with suggestions |
-| undo / save | Undo / Redo / Save are the header's (Ctrl+Z / Ctrl+Y / Ctrl+S). Save writes `data/94g.zones.json` or `data/93g.zones.json`; the tag file is only rewritten when a tag changed. **Download zones** is in the header while the view is open |
+| undo / save | Undo / Redo / Save are the header's (Ctrl+Z / Ctrl+Y / Ctrl+S or Cmd+S). Save works in the sheet and in Colour Zones, including while a text field is focused, and stops the browser's save-page dialog. Save writes `data/94g.zones.json` or `data/93g.zones.json`; the tag file is only rewritten when a tag changed. **Download zones** is in the header while the view is open |
 
 **Left and right always mean the player's own body side**, not the side of the screen. A mirrored or flipped frame
 keeps its body-side meaning: the player's left arm is "left" even when it is drawn on the right. Name sub-zones
@@ -163,22 +167,29 @@ Sprite-Tagger/
 - Frames file: `frames[n] = {w, h, b64}`; `b64` is the frame's palette values, one byte per pixel, row-major.
   Transparent is 0 on 94G and 255 on 95 PC.
 
-### Colour Zones file format (`nhl-sprite-colour-zones`, version 1)
+### Colour Zones file format (`nhl-sprite-colour-zones`, version 2)
 
 `data/94g.zones.json` and `data/93g.zones.json`, separate from the tag files:
 
 ```json
 {
- "format": "nhl-sprite-colour-zones", "version": 1, "game": "94G", "frame_base": 1,
+ "format": "nhl-sprite-colour-zones", "version": 2, "game": "94G", "frame_base": 1,
  "palette_zones": "../zones/genesis94.json", "frames_file": "../frames/94g.frames.json",
  "zones": {
   "43": {"name": "jersey medium", "subs": [{"id": "s1", "name": "helmet"}, {"id": "s2", "name": "socks"}], "next": 3,
          "status": "sub-zones defined", "request": {"kind": "auto-split", "at": "2026-12-01T21:00:00.000Z"}}
  },
+ "groups": {
+  "g1": {"id": "g1", "name": "left pant", "zones": [40, 41, 42]},
+  "g2": {"id": "g2", "name": "right pant", "zones": [40, 41, 42]}
+ },
+ "nextGroup": 3,
  "labels": {
   "137": {
    "43/s1": {"runs": [[118, 2], [134, 1]], "state": "approved", "src": "human"},
-   "43/s2": {"runs": [[901, 3]], "state": "suggested", "src": "auto"}
+   "43/s2": {"runs": [[901, 3]], "state": "suggested", "src": "auto"},
+   "40/g1": {"runs": [[200, 4]], "state": "approved", "src": "human"},
+   "41/g1": {"runs": [[240, 3]], "state": "approved", "src": "human"}
   }
  }
 }
@@ -186,9 +197,13 @@ Sprite-Tagger/
 
 - `zones` is keyed by **palette index** (the same values as in `frames/*.frames.json`). `name` is optional; `subs`
   are the sub-names. A sub-name's `id` never changes, so renaming keeps its labels; `next` is the next free id.
-- `labels[frame]["<index>/<sub id>"]` lists that label's pixels as `runs` (`[start, length]` over
-  `index = y * width + x`, as for region tags). A pixel has at most one label and only pixels of that palette
-  index carry it. `state` is `approved` or `suggested`; `src` is `human` or `auto`.
+- `groups` (version 2) is a map of game-wide **shared sub-names**. Each entry is `{id, name, zones: [indices]}`.
+  A shared name (e.g. left pant) spans several palette indices (light / medium / dark of the same part).
+  `nextGroup` is the next free group id (`g1`, `g2`, …). Version 1 files have no `groups` and still load.
+- `labels[frame]["<index>/<sub id>"]` or `labels[frame]["<index>/<group id>"]` lists that label's pixels as
+  `runs` (`[start, length]` over `index = y * width + x`, as for region tags). A pixel has at most one label
+  and only pixels of that palette index carry it — a shared name stores each pixel under its own zone
+  (`40/g1`, `41/g1`, …). `state` is `approved` or `suggested`; `src` is `human` or `auto`.
 - `status` is written by the tool: `none`, `defined` (sub-names, no labelled pixels), `suggested`, `labelled` or
   `approved` (set by **Approve zone**; it drops back if new suggestions arrive). `request` (optional) marks a zone
   as ready for auto-split. `approved: true` is the Approve-zone flag. A sub-name may have no labelled pixels.
@@ -214,7 +229,7 @@ Run from `Sprite-Tagger/`. Every script keeps tags that a person set or accepted
 | `scripts/validate_adjacency.py` | flags pixels whose neighbours break the observed rules, e.g. in backported sprites. `--mode 4` (default) or `--mode 8` |
 | `scripts/screenshots.py` | headless check of the tool and the sample screenshots |
 | `scripts/cz_check.py` | headless check of the Colour Zones tools, data and sample 23 (saves are intercepted; nothing on disk changes) |
-| `scripts/cz_ui_check.py` | headless check of the Colour Zones header, frame changing, hover outline, zone picking, zone-only tools, status / request, the NHL9XStudio look (including stacked icon-over-label buttons) and samples 24–27 |
+| `scripts/cz_ui_check.py` | headless check of the Colour Zones header, frame changing, hover outline, zone picking, zone-only tools, status / request, the NHL9XStudio look (including stacked icon-over-label buttons) and samples 24–28 |
 
 ### Old sub-zone rules (hidden experiment)
 
