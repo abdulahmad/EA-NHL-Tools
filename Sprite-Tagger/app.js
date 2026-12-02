@@ -71,9 +71,9 @@ async function loadPalettes(){
   const idx=j=>{const o={};if(j&&j.colours)for(const[k,v]of Object.entries(j.colours))o[k]=v;return o};
   XP.abdulgen=idx(abdul);XP.gpcguide=idx(gpc);
   // cross-system guide palettes (scripts/build_snes_guide.py, build_palette_ports.py): per target system
-  const [sg,a2s,p2s,s2g,s2p,pz,zmap]=await Promise.all(['palettes/snes94_guide.json','palettes/port_abdulgen_to_94s.json','palettes/port_pcguide_to_94s.json',
-    'palettes/port_snesguide_to_94g.json','palettes/port_snesguide_to_95pc.json','zones/pc95.json','palettes/zone_map.json'].map(g));
-  XP.zmap=zmap;
+  const [sg,a2s,p2s,s2g,s2p,pz,zmap,objpal]=await Promise.all(['palettes/snes94_guide.json','palettes/port_abdulgen_to_94s.json','palettes/port_pcguide_to_94s.json',
+    'palettes/port_snesguide_to_94g.json','palettes/port_snesguide_to_95pc.json','zones/pc95.json','palettes/zone_map.json','palettes/object_palettes.json'].map(g));
+  XP.zmap=zmap;XP.objpal=objpal;
   const pcg={};if(pz)for(const e of pz.entries)pcg[e.index]=e.rgb;
   const viaPC=src=>{const o={};if(XP.map)XP.map.map.forEach((v,i)=>{if(v>=0&&src[v])o[i]=src[v]});return o};
   // XPAL[mode][system] = {index: rgb}; system G = Genesis values (94G, 93G), S = 94S, P = 95 PC
@@ -110,33 +110,35 @@ function palTip(mode){
   if(mode==='native')return 'Each game uses its own zone-view colours (unique per that system\'s index). No cross-system port.';
   const o=$('#palmode option[value="'+mode+'"]');return (o&&o.dataset.tip)||'';
 }
+function applyObjectPal(game, pal){
+  const G=XP.objpal&&XP.objpal.games&&XP.objpal.games[game];
+  const C=G&&G.colours;if(!C)return pal;
+  for(const k in C){const i=+k;if(game!=='95PC'&&(i===0||(i>=32&&i<=47)))continue;pal[i]=C[k]}
+  return pal;
+}
 function buildPal(game, mode, team, side, base, zoneEntries){
   if(mode==='groups'){
     const pal=new Array(256).fill([90,90,90]);
     const byG={};for(const e of zoneEntries||[])(byG[e.group]=byG[e.group]||[]).push(e.index);
     for(const e of zoneEntries||[]){const g=byG[e.group],k=g.indexOf(e.index),n=g.length,c=GROUPC[e.group]||[160,160,160];const f=n>1?1-0.55*k/(n-1):1;
       pal[e.index]=e.group==='outline'?c:c.map(x=>Math.round(x*f))}
-    return pal;
+    return applyObjectPal(game, pal);
   }
   const pal=(base&&base.slice())||new Array(256).fill([90,90,90]);
-  if(!mode||mode==='native')return pal;
-  if(mode==='snesguide'||mode==='abdulgen'||mode==='gpcguide'){
-    const P=(XP.xpal&&XP.xpal[mode]&&XP.xpal[mode][sysOf(game)])||{};
-    for(const k in P)pal[k]=P[k];
-    return pal;
+  if(mode&&mode!=='native'){
+    if(mode==='snesguide'||mode==='abdulgen'||mode==='gpcguide'){
+      const P=(XP.xpal&&XP.xpal[mode]&&XP.xpal[mode][sysOf(game)])||{};
+      for(const k in P)pal[k]=P[k];
+    }else if(mode==='pcteam'){
+      if(game==='95PC'&&XP.pc95&&XP.pc95.teams[team]){const t=XP.pc95.teams[team][side];if(t)for(let i=0;i<255;i++)if(t[i])pal[i]=t[i]}
+    }else if(GENMODES.includes(mode)){
+      const gp=genesisRamp(mode, team, side);
+      if(game==='95PC'&&XP.map)XP.map.map.forEach((v,i)=>{if(v>=0&&gp[v])pal[i]=gp[v]});
+      else if(game==='94S'){const M=(XP.zmap&&XP.zmap.snes_to_genesis)||{};for(const[k,e]of Object.entries(M)){const gen=e&&e.genesis;if(gen!=null&&gp[gen])pal[k]=gp[gen]}}
+      else{for(const k in gp)pal[k]=gp[k]}
+    }
   }
-  if(mode==='pcguide')return pal;
-  if(mode==='pcteam'){
-    if(game==='95PC'&&XP.pc95&&XP.pc95.teams[team]){const t=XP.pc95.teams[team][side];if(t)for(let i=0;i<255;i++)if(t[i])pal[i]=t[i]}
-    return pal;
-  }
-  if(GENMODES.includes(mode)){
-    const gp=genesisRamp(mode, team, side);
-    if(game==='95PC'&&XP.map)XP.map.map.forEach((v,i)=>{if(v>=0&&gp[v])pal[i]=gp[v]});
-    else if(game==='94S'){const M=(XP.zmap&&XP.zmap.snes_to_genesis)||{};for(const[k,e]of Object.entries(M)){const gen=e&&e.genesis;if(gen!=null&&gp[gen])pal[k]=gp[gen]}}
-    else{for(const k in gp)pal[k]=gp[k]}
-  }
-  return pal;
+  return applyObjectPal(game, pal);
 }
 function setPal(){
   const mode=$('#palmode').value;
