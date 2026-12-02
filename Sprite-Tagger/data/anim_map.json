@@ -1,0 +1,28 @@
+{
+ "format": "nhl-anim-map",
+ "version": 1,
+ "about": "Animation Map for the Sprite Tagger. links: explicit links between two nodes of different games, state approved or rejected (a dismissed suggestion). Node id = \"<game>|<kind>|<id>\": kind spa (id = SPA name, e.g. SPAskate or PCSPA@673), spf (id = SPF name, or \"#<start>-<end>\" for an unnamed frame range) or frame (id = frame number in that game's own numbering: 95 PC from 0, consoles from 1). Equivalence classes, inferred links (through a chain) and suggestions are computed from the approved links when the file is read; they are not stored. Game-agnostic: any game key may appear.",
+ "games": {
+  "93G": {
+   "anims": "data/anims_93g.json",
+   "frame_base": 1,
+   "note": "93G exclusives plus the 93G animation tables (every 93G frame is loaded for the previews). Abdul's \"93S\" means this set: 93S was dropped."
+  },
+  "94G": {
+   "anims": "data/anims_94g.json",
+   "frame_base": 1,
+   "note": "NHL 94 Genesis"
+  },
+  "94S": {
+   "anims": "data/anims_94s.json",
+   "frame_base": 1,
+   "note": "NHL 94 SNES (every frame loaded for the previews)"
+  },
+  "95PC": {
+   "anims": "data/anims_95pc.json",
+   "frame_base": 0,
+   "note": "NHL 95 PC (frames from 0, SPAs unnamed, SPF groups by frame range)"
+  }
+ },
+ "links": []
+}

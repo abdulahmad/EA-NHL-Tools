@@ -76,6 +76,8 @@
     // --- Sprite Tagger additions (same style) ---
     hand: P('M8 12.5V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8.5c0 3.5-2.5 6-5.5 6-2.2 0-3.6-1-4.7-2.7L4.5 13.5c-.7-1.2.8-2.4 1.8-1.4L8 14'),
     poly: P('M12 3.5l8 6-3 10H7l-3-10z'),
+    link: P('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'),
+    unlink: P('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1M4 4l16 16'),
     magic: P('M4 20l10-10M14 10l-2-2M17 3v4M15 5h4M20 11v3M18.5 12.5h3M9.5 4v2M8.5 5h2'),
     minus: P('M5 12h14'),
     desel: P('M4 4h16v16H4zM8.5 8.5l7 7M15.5 8.5l-7 7'),
@@ -96,6 +98,8 @@
     [/^colour zones|^zones$/, 'palette', 'Colour Zones: highlight, name and label the palette zones'],
     [/^back to (the )?sheet|^sheet$/, 'grid2', 'Back to the sheet of frames'],
     [/^adjacency/, 'place', 'Which zones touch which'],
+    [/^animation map/, 'film', 'Animation Map: link animations across games'],
+    [/^download map/, 'download', 'Download the Animation Map file'],
     [/^help/, 'help', 'Keys and how it works'],
     [/^eraser/, 'erase', 'Remove labels from single pixels'],
     [/^zone$/, 'pick', 'Zone tool: click a pixel to pick its colour zone'],

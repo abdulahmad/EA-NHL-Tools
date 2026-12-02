@@ -6,7 +6,7 @@
 </head><body>
 <div id="top"><header id="bar">
   <div class="brand"><h1>NHL Sprite Tagger</h1><span>tag, name and label sprite colour zones</span></div>
-  <span class="grp"><b>Game</b><span class="ctl"><select id="game" data-tip="Which tag file to load"><option value="94G">94G (Genesis, frames from 1)</option><option value="95PC">95 PC (frames from 0)</option><option value="93G">93G exclusives (not in 94G; frames from 1)</option><option value="94S">94S exclusives (not in 94G; frames from 1)</option></select></span></span>
+  <span class="grp"><b>Game</b><span class="ctl"><select id="game" data-tip="Which tag file to load"><option value="94G">94G (Genesis, frames from 1)</option><option value="95PC">95 PC exclusives (no 94G equivalent; frames from 0)</option><option value="93G">93G exclusives (not in 94G; frames from 1)</option><option value="94S">94S exclusives (not in 94G; frames from 1)</option></select></span></span>
   <span class="grp"><b>Show</b><span class="ctl"><label data-tip="Player sprites (skaters)"><input type="checkbox" class="cls" value="player" checked> Players</label>
     <label data-tip="Goalie sprites"><input type="checkbox" class="cls" value="goalie"> Goalies</label>
     <label data-tip="Not a player or goalie sprite (puck, arrows, siren, glass...). Hidden unless ticked"><input type="checkbox" class="cls" value="exclude"> Excluded</label></span></span>
@@ -36,9 +36,11 @@
       <button id="openfiles" class="sheetonly" data-tip="Opened without serve.py? Pick the tag, frames and zones JSON files here">Open files</button>
       <input type="file" id="filepick" multiple accept=".json" hidden>
       <button id="czdl" class="czonly" data-tip="Download the Colour Zones file as JSON">Download zones</button>
+      <button id="amdl" class="amonly" data-tip="Download the Animation Map file (anim_map.json)">Download map</button>
     </span></span>
     <span class="grp" id="viewgrp"><b>Views</b><span class="ctl">
       <button id="czbtn" data-tip="Colour Zones">Colour Zones</button>
+      <button id="ambtn" data-tip="Animation Map">Animation Map</button>
       <button id="adjbtn" class="sheetonly" data-tip="Which zones touch which, counted over the whole sheet. Toggle 4-neighbour (up/down/left/right) or 8-neighbour (includes diagonals). Cells show count and % of that row's contacts.">Adjacency</button>
       <button id="helpbtn" data-tip="Keys and how tagging works">Help</button>
     </span></span>
@@ -134,9 +136,28 @@
   <div id="czbody"><aside id="czside"></aside><div id="czstage"><canvas id="czcv"></canvas><div id="czinfo"></div></div></div>
 </div>
 
+<div id="amview" hidden>
+  <div id="amtop">
+    <span class="grp"><b>Level</b><span class="ctl" id="amlevel">
+      <button data-lv="spa" data-ico="film" data-ico-lock data-tip="Map whole animations (SPA scripts)">SPA</button>
+      <button data-lv="spf" data-ico="list" data-ico-lock data-tip="Map frame groups (SPF; unnamed groups are frame ranges)">SPF</button></span></span>
+    <span class="grp"><b>Source</b><span class="ctl"><select id="amgame" data-tip="Source game"></select>
+      <input type="text" id="amfilter" placeholder="Filter" data-tip="Filter the source list by name"></span></span>
+    <span class="grp"><b>Direction</b><span class="ctl"><div class="compass" id="amdirs" role="group" aria-label="Direction"></div></span></span>
+    <span class="grp"><b>Playback</b><span class="ctl">
+      <button id="amplay" data-ico="pause" data-tip="Play or pause every preview (Space)">Pause</button>
+      <button id="amrestart" data-ico="reload" data-ico-lock data-tip="Start every preview from step 1 together">Restart</button>
+      <button id="amstep" data-ico="next" data-ico-lock data-tip="Pause and step the source animation one step (the others follow the same clock)">Step</button>
+      <label data-tip="Playback speed; 1x uses the game ticks (60 per second)">Speed <select id="amspeed"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select></label></span></span>
+  </div>
+  <div id="ambody"><aside id="amsrc"></aside><div id="ammain"><div id="amcols"></div><div id="amlinks"></div></div></div>
+  <div id="aminfo"></div>
+</div>
+
 <div id="modal" hidden><div id="modalbox"></div></div>
 <div id="tip"></div>
 <script src="app.js"></script>
 <script src="cz.js"></script>
+<script src="am.js"></script>
 <script src="button-icons.js"></script>
 </body></html>

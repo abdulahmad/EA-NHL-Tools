@@ -1,0 +1,128 @@
+"""Headless check of the 95 PC exclusive subset and the Animation Map view + samples
+29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png (1000 px wide).
+Needs serve.py on 127.0.0.1:8765 and playwright. Save requests are intercepted, so nothing on disk changes."""
+import os,glob,json
+from playwright.sync_api import sync_playwright
+U='http://127.0.0.1:8765/';ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));OUT=os.path.join(ROOT,'samples')
+def ok(c,msg):
+    print(('PASS ' if c else 'FAIL ')+msg)
+    if not c:raise SystemExit(1)
+EXCL=json.load(open(os.path.join(ROOT,'data','95pc.exclusives.json')))
+with sync_playwright() as p:
+    ex=os.environ.get('CHROME') or (sorted(glob.glob(os.path.expanduser('~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome')))[-1:] or [None])[0]
+    b=p.chromium.launch(executable_path=ex)
+    pg=b.new_page(viewport={'width':1000,'height':760});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text))
+    puts=[]
+    pg.route('**/save/data/**',lambda r:(puts.append((r.request.url.split('/save/data/')[1],r.request.post_data)),r.fulfill(status=200,body='{}',content_type='application/json')))
+    # ---------- 1. 95 PC = exclusives only ----------
+    pg.goto(U+'?game=95PC');pg.wait_for_selector('.cell',timeout=30000)
+    ok(EXCL['stats']['exclusive']==len(EXCL['frames'])==399,'exclusives file lists %d frames (criterion: %s)'%(len(EXCL['frames']),EXCL['criterion']))
+    st=pg.evaluate("()=>({n:Object.keys(S.tags.frames).length,set:setFrames().length,frames:Object.keys(S.frames).length,orderOk:S.order.every(f=>S.only.has(String(f)))})")
+    ok(st['n']==1134 and st['set']==399 and st['orderOk'],'95 PC set shows only the 399 exclusives; the tag file still has all %d frames'%st['n'])
+    pg.evaluate("()=>{$$('.cls').forEach(c=>c.checked=true);$('#layer').value='class';$('#layer').onchange({target:$('#layer')})}")
+    ok(pg.evaluate('()=>S.order.length')==399,'with every class shown (class layer), the sheet has exactly 399 frames')
+    ok(pg.evaluate("()=>S.order.includes(816)&&!S.order.includes(0)&&!S.order.includes(1)"),'PC 816 (new referee art) is shown; PC 0 and 1 (same pose as 94G 1 and 2) are hidden')
+    ok('399 with no 94G equivalent' in pg.inner_text('#status'),'status line explains the subset')
+    ok(pg.evaluate("()=>JSON.stringify(S.tags,null,1)+'\\n'===S.savedTags"),'95 PC tag data unchanged')
+    pg.screenshot(path=os.path.join(OUT,'29_95pc_exclusives.png'))
+    pg.evaluate("()=>{$$('.cls').forEach(c=>c.checked=c.value==='player');$('#layer').value='direction';$('#layer').onchange({target:$('#layer')})}")
+    # ---------- 2. Animation Map loads four games ----------
+    pg.goto(U+'?game=94G');pg.wait_for_selector('.cell',timeout=30000)
+    pg.click('#ambtn');pg.wait_for_function('()=>AM.loaded',timeout=60000);pg.wait_for_timeout(200)
+    info=pg.evaluate("""()=>({games:Object.keys(AM.G),n93:Object.keys(AM.G['93G'].frames).length,n94s:Object.keys(AM.G['94S'].frames).length,
+      pcNamed:AM.G['95PC'].spf.filter(s=>s.named).length,pcRange:AM.G['95PC'].spf.filter(s=>!s.named).length,
+      g94nospa:AM.G['94G'].spf.filter(s=>s.nospa).map(s=>s.id),src:AM.src.id,open:!$('#amview').hidden,sheet:getComputedStyle($('#work')).display})""")
+    ok(sorted(info['games'])==['93G','94G','94S','95PC'] and info['open'] and info['sheet']=='none','Animation Map opens with 93G, 94G, 94S and 95 PC; the sheet is hidden')
+    ok(info['n93']==649 and info['n94s']==976,'93G (exclusives + animation data: all %d frames) and 94S (%d) preview in full'%(info['n93'],info['n94s']))
+    ok(info['pcNamed']==0 and info['pcRange']>100,'95 PC has no named SPF groups; %d frame-range groups instead'%info['pcRange'])
+    ok('#838-845' in info['g94nospa'],'94G frames 838-845 (in no SPA, no SPF) form a frame-range group marked no SPA %s'%info['g94nospa'])
+    ok(info['src']=='94G|spa|SPAskate','default source is 94G SPAskate')
+    ncols=pg.evaluate("()=>$$('#amcols .amcol').map(c=>c.dataset.game)")
+    ok(ncols==['93G','94S','95PC'],'three target columns for the other games %s'%ncols)
+    # ---------- 3. transitivity ----------
+    pc=pg.evaluate("""()=>{const s='94G|spa|SPAskate';const c=amCandidates(s,'95PC').cand;return c.length?c[0].key:null}""")
+    ok(pc is not None,'census ranks a 95 PC candidate for 94G SPAskate: %s'%pc)
+    pg.evaluate("()=>{AM.src={game:'93G',id:'93G|spa|SPAskate'};amRender()}")
+    pg.click('#amcols .amcol[data-game="94G"] .amcard[data-key="94G|spa|SPAskate"] .amlink')
+    pg.evaluate("()=>{AM.src={game:'94G',id:'94G|spa|SPAskate'};amRender()}")
+    pg.click('#amcols .amcol[data-game="95PC"] .amcard[data-key="%s"] .amlink'%pc)
+    tr=pg.evaluate("(pc)=>{const s=amStatus('93G|spa|SPAskate',pc);return {st:s.st,chain:s.chain,size:AM.cls.members.get(AM.cls.root.get(pc)).length}}",pc)
+    ok(tr['st']=='inferred' and tr['chain']==['93G|spa|SPAskate','94G|spa|SPAskate',pc] and tr['size']==3,'93G-94G plus 94G-95PC makes 93G and 95 PC inferred, chain %s'%tr['chain'])
+    pg.evaluate("()=>{AM.src={game:'93G',id:'93G|spa|SPAskate'};amRender()}")
+    card=pg.evaluate("(pc)=>{const c=document.querySelector('#amcols .amcol[data-game=\"95PC\"] .amcard[data-key=\"'+pc+'\"]');return c?{cls:c.className,txt:c.innerText}:null}",pc)
+    ok(card and 'am-c-inferred' in card['cls'] and 'via 94G SPAskate' in card['txt'],'the 95 PC column for 93G SPAskate shows the card as inferred, via 94G SPAskate')
+    lk=pg.inner_text('#amlinks')
+    ok('inferred' in lk and '93G SPAskate' in lk,'the class list shows the inferred pair')
+    pg.mouse.move(5,750);pg.wait_for_timeout(300);pg.screenshot(path=os.path.join(OUT,'30_anim_map_linked.png'))
+    # ---------- 4. unlink recomputes; undo/redo ----------
+    pg.evaluate("()=>{AM.src={game:'94G',id:'94G|spa|SPAskate'};amRender()}")
+    pg.click('#amcols .amcol[data-game="95PC"] .amcard[data-key="%s"] .amunlink'%pc)
+    ok(pg.evaluate("(pc)=>amStatus('93G|spa|SPAskate',pc).st",pc)!='inferred','removing the 94G-95PC edge recomputes: 93G and 95 PC are no longer linked')
+    pg.keyboard.press('Control+z')
+    ok(pg.evaluate("(pc)=>amStatus('93G|spa|SPAskate',pc).st",pc)=='inferred','Ctrl+Z restores the edge (inferred again)')
+    pg.keyboard.press('Control+y')
+    ok(pg.evaluate("(pc)=>amStatus('93G|spa|SPAskate',pc).st",pc)!='inferred','Ctrl+Y removes it again')
+    pg.keyboard.press('Control+z')
+    # ---------- 5. SPA -> SPF + frame suggestions ----------
+    sg=pg.evaluate("""()=>{const L=AM.sug.list;return {spf:L.filter(s=>s.kind==='spf').map(s=>[s.a,s.b,s.n]),frames:L.filter(s=>s.kind==='frame').length,
+      skate:L.find(s=>s.kind==='spf'&&[s.a,s.b].sort().join()==='93G|spf|SPFskate,94G|spf|SPFskate')}}""")
+    ok(sg['skate'] is not None,'linking 93G/94G SPAskate suggests SPF SPFskate <-> SPFskate (%s)'%(sg['skate'] and sg['skate']['why'][0]))
+    ok(sg['frames']>0,'and suggests %d frame links (sequence order per direction)'%sg['frames'])
+    fs=pg.evaluate("()=>AM.sug.list.find(s=>s.kind==='frame'&&[s.a,s.b].some(k=>k.startsWith('93G'))&&[s.a,s.b].some(k=>k.startsWith('94G')))")
+    ok(fs and 'SPAskate' in fs['why'][0] and 'step' in fs['why'][0],'a frame suggestion names its SPA pair and step: %s'%(fs and fs['why'][0]))
+    # approve a suggestion -> explicit approved link (src suggestion); dismiss one -> rejected, gone
+    pg.evaluate("()=>{AM.level='spf';AM.src={game:'93G',id:'93G|spf|SPFskate'};amRender()}")
+    pg.click('#amcols .amcol[data-game="94G"] .amcard[data-key="94G|spf|SPFskate"] .amappr')
+    L=pg.evaluate("()=>AM.map.links.find(l=>l.kind==='spf'&&l.a==='93G|spf|SPFskate')")
+    ok(L and L['state']=='approved' and L['src']=='suggestion','approving the SPF suggestion stores an approved link (src suggestion)')
+    other=pg.evaluate("()=>{const s=AM.sug.list.find(s=>s.kind==='spf');return s?[s.a,s.b]:null}")
+    if other:
+        pg.evaluate("([a,b])=>amReject(a,b)",other)
+        ok(pg.evaluate("([a,b])=>amStatus(a,b).st",other)=='rejected' and pg.evaluate("([a,b])=>!AM.sug.byPair.has(amPair(a,b))",other),'Dismiss stores a rejected edge and the suggestion stays gone')
+    # ---------- 6. SPF -> SPA suggestions ----------
+    pair=pg.evaluate("""()=>{const A=AM.G['94G'],B=AM.G['94S'];
+      for(const a of A.anims){const ga=[...A.spaGroups.get(a.name)];if(ga.length!==1)continue;
+        for(const b of B.anims){const gb=[...B.spaGroups.get(b.name)];if(gb.length===1&&b.name===a.name)return [a.name,ga[0],b.name,gb[0]]}}return null}""")
+    ok(pair is not None,'found a 94G and 94S SPA that each use one SPF group: %s'%pair)
+    pg.evaluate("([a,ga,b,gb])=>amLink('94G|spf|'+ga,'94S|spf|'+gb)",pair)
+    s2=pg.evaluate("([a,ga,b,gb])=>{const s=AM.sug.byPair.get(amPair('94G|spa|'+a,'94S|spa|'+b));return s?{why:s.why,from:s.from}:null}",pair)
+    ok(s2 and s2['from']=='spf' and s2['why'][0].startswith('all of their SPF groups link'),'linking SPF %s <-> %s suggests SPA %s <-> %s: %s'%(pair[1],pair[3],pair[0],pair[2],s2 and s2['why'][0]))
+    # ---------- 7. conflicts ----------
+    pg.evaluate("()=>{amLink('94G|spa|SPAskate','94S|spa|SPAskate');amLink('94G|spa|SPAskate','94S|spa|SPAskatewp')}")
+    cc=pg.evaluate("()=>{const r=AM.cls.root.get('94G|spa|SPAskate');const m=amClassConflicts();return m.has(r)?m.get(r):null}")
+    ok(cc==['94S'],'a class with two 94S animations is flagged as a conflict %s'%cc)
+    pg.evaluate("()=>{AM.level='spa';AM.src={game:'94G',id:'94G|spa|SPAskate'};amRender()}")
+    ok(pg.evaluate("()=>!!document.querySelector('#amlinks .amclass.am-c-conflict .am-conflict')"),'the class list marks it with a conflict chip')
+    ok(pg.evaluate("()=>AM.sug.list.some(s=>s.conflict)"),'suggestions pointing at two nodes of one game are flagged as conflicts')
+    pg.evaluate("()=>amUnlink('94G|spa|SPAskate','94S|spa|SPAskatewp')")
+    sp=pg.evaluate("""()=>{const L=AM.sug.list.filter(s=>s.kind==='spf'&&(s.a==='94G|spf|SPFskate'||s.b==='94G|spf|SPFskate')&&[s.a,s.b].some(k=>k.startsWith('95PC')));return {n:L.length,c:L.filter(s=>s.conflict).length}}""")
+    ok(sp['n']>1 and sp['c']==0,'94G SPFskate split over %d non-overlapping 95 PC frame ranges is not a conflict'%sp['n'])
+    # ---------- 8. synced previews, direction, step ----------
+    pg.click('#amrestart');pg.wait_for_timeout(30)
+    st0=pg.evaluate("()=>AM.cards.filter(c=>c.cv.isConnected).map(c=>c.i)")
+    ok(len(st0)>=4 and all(i==0 for i in st0),'Restart puts every preview on step 1 together (%d previews)'%len(st0))
+    pg.click('#amdirs button[data-d="2"]')
+    ok(pg.evaluate("()=>AM.dir==='2'&&AM.cards.filter(c=>c.cv.isConnected&&c.seq.dir!=null).every(c=>c.seq.dir==='2'||!c.seq.same)"),'the compass sets direction E for every preview')
+    pg.click('#amstep');i1=pg.evaluate("()=>AM.cards.find(c=>c.src).i");pg.click('#amstep');i2=pg.evaluate("()=>AM.cards.find(c=>c.src).i")
+    ok(pg.evaluate('()=>AM.playing')==False and i2!=i1,'Step pauses and advances the source preview (%d -> %d)'%(i1,i2))
+    ok(pg.evaluate("()=>{const c=AM.cards.find(c=>c.src);return c&&c.box.w>0&&c.cv.width===c.box.w}"),'previews use an origin-anchored fixed box')
+    # ---------- 9. Help, Save, Ctrl+S ----------
+    pg.click('#helpbtn');ht=pg.inner_text('#modalbox')
+    ok('transitive' in ht and 'inferred' in ht and '93S' in ht and 'frame ranges' in ht and 'anim_map.json' in ht and 'Cmd' in ht,'Help explains transitivity, inferred, 93S = 93G, frame ranges, the file and Ctrl/Cmd+S')
+    pg.keyboard.press('Escape')
+    puts.clear();pg.click('#amfilter');pg.keyboard.press('Control+s');pg.wait_for_timeout(300)
+    names=[n for n,_ in puts]
+    ok(names==['anim_map.json'],'Ctrl+S (focus in a text field) saves only data/anim_map.json %s'%names)
+    j=json.loads(puts[0][1])
+    ok(j['format']=='nhl-anim-map' and j['version']==1 and set(j['games'])=={'93G','94G','94S','95PC'} and all(set(l)>={'a','b','kind','state','src','at'} for l in j['links']),'saved file: format nhl-anim-map v1, games and links with a, b, kind, state, src, at')
+    ok(any(l['state']=='rejected' for l in j['links']) and not any('inferred' in json.dumps(l) for l in j['links']),'rejected suggestions are stored; inferred links are not (computed)')
+    ok('Saved' in pg.inner_text('#status') and 'saved' in pg.inner_text('#aminfo'),'status says saved')
+    # ---------- sample 31: SPF level with suggestions ----------
+    pg.evaluate("()=>{AM.level='spf';AM.src={game:'94G',id:'94G|spf|SPFskate'};AM.dir='4';amRestart();amRender();$('#ammain').scrollTop=0}")
+    pg.evaluate('()=>document.activeElement.blur()');pg.mouse.move(5,750);pg.wait_for_timeout(400);pg.screenshot(path=os.path.join(OUT,'31_anim_map_spf.png'))
+    pg.click('#amfilter');pg.keyboard.press('Escape')
+    ok(pg.evaluate('()=>AM.open&&document.activeElement!==$("#amfilter")'),'Esc in the filter only leaves the field')
+    pg.keyboard.press('Escape');ok(pg.evaluate('()=>!AM.open')and pg.is_visible('#sheet'),'Esc goes back to the sheet')
+    ok(pg.evaluate("()=>JSON.stringify(S.tags,null,1)+'\\n'===S.savedTags"),'94G tag data unchanged')
+    ok(not errs,'no page errors '+str(errs))
+    b.close()
