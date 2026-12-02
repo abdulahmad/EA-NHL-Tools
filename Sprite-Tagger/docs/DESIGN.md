@@ -224,7 +224,10 @@ is saved unchanged.
 ### Animation Map
 
 `am.js`. Model: nodes `<game>|<kind>|<id>` (kind spa / spf / frame); `data/anim_map.json` stores only explicit
-edges (`approved` or `rejected`). On every edit the view recomputes:
+edges (`approved` or `rejected`). The left-hand source (list, Source dropdown, SPA / SPF / Loose frames) defaults
+to the header Game menu; filtered options such as “95 PC exclusives” map to that base game. The other three
+games are the comparison columns (94G included). Links stay transitive and are stored the same way from every
+game's point of view. On every edit the view recomputes:
 
 1. **Classes**: union-find over approved edges, per kind. A pair in one class with no direct edge is *inferred*; its
    chain is a BFS path over the edges. Unlink removes the edge and recomputes, so the class may split.

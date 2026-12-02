@@ -289,13 +289,31 @@ function amSyncPlay(){const b=$('#amplay');if(b){b.textContent=AM.playing?'Pause
 
 /* ---------- open / close ---------- */
 function amDefault(it){return (it.find(x=>/^(SPA|SPF)skate$/i.test(x.name))||it.find(x=>/skate/i.test(x.name))||it[0]||{}).key||null}
+// Map the header Game menu (including filtered labels like "95 PC exclusives") to an Animation Map game key.
+function amSheetGame(g){
+  g=(g==null?(typeof S!=='undefined'&&S.game):g)||'94G';
+  const raw=String(g);
+  if(AM_GAMES[raw])return raw;
+  const n=raw.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(AM_GAMES[n])return n;
+  if(/95\s*PC/i.test(raw)||n.indexOf('95PC')!==-1)return '95PC';
+  if(/94\s*S/i.test(raw)||n.indexOf('94S')!==-1)return '94S';
+  if(/93\s*G/i.test(raw)||n.indexOf('93G')!==-1)return '93G';
+  if(/94\s*G/i.test(raw)||n.indexOf('94G')!==-1)return '94G';
+  return '94G'}
+function amFollowSheetGame(){
+  const g=amSheetGame();
+  const keep=AM.src.game===g&&AM.src.id&&typeof amExists==='function'&&amExists(AM.src.id)&&amParse(AM.src.id).game===g;
+  if(keep)return;
+  AM.src.game=g;
+  AM.src.id=amDefault(amItems(g,AM.level))}
 async function amOpen(){
   if(CZ.open)czClose();if(!$('#zoomview').hidden)closeZoom();
   AM.open=true;document.body.classList.add('am');$('#amview').hidden=false;amBtn();tip.style.display='none';
   $('#amcols').innerHTML='<div class="amdim">Loading the four games\u2019 animation tables and frames\u2026</div>';
   try{await amLoad()}catch(e){$('#amcols').innerHTML='<div class="amwarn">Could not load the Animation Map files ('+esc(e.message)+'). Run serve.py.</div>';return}
   if(!AM.open)return;
-  if(!AM.src.id){const it=amItems(AM.src.game,AM.level);AM.src.id=amDefault(it)}
+  amFollowSheetGame();
   amSyncPal();amRender();if(!AM.raf)AM.raf=requestAnimationFrame(amTick)}
 function amClose(){AM.open=false;document.body.classList.remove('am');$('#amview').hidden=true;amBtn();if(AM.raf)cancelAnimationFrame(AM.raf);AM.raf=0;render();updateSide()}
 function amBtn(){const b=$('#ambtn');if(!b)return;b.textContent=AM.open?'Back to sheet':'Animation Map';b.classList.toggle('on',AM.open);
@@ -434,7 +452,7 @@ function amKeyDown(e){
 }
 function amHelp(){modal('<h2>Animation Map</h2><ul>'+
  '<li><b>What it is</b>: links between the animations of 93G, 94G, 94S and 95 PC, in every direction (94G \u2194 93G / 94S / 95 PC, 95 PC \u2194 93G / 94G / 94S, and so on). The 93G set is the 93G exclusives plus the 93G animation tables. 93S was dropped, so a \u201c93S\u201d link in a note means 93G.</li>'+
- '<li><b>Pick a source</b> game and an animation on the left; the preview plays it. The three other games show as columns: <b>Linked</b>, <b>Suggested</b> and <b>Candidates</b> (ranked by census frame matches and by name), each with a preview. Picking an item in a column\'s <b>Other …</b> menu immediately shows and plays it as a <b>Picked</b> preview card with a Link button, at SPA, SPF and Loose levels. All previews use the same direction (compass) and the same clock, so they play in sync. Each preview shows its <b>step count</b>; animations with more than one step also show a timing-aware loop bar with notches at each step, following Pause, Step, Restart and Speed. <b>Restart</b> starts them together, <b>Step</b> pauses and steps the source one step.</li>'+
+ '<li><b>Pick a source</b>: the left-hand list, the <b>Source</b> dropdown and the SPA / SPF / Loose frames buttons default to the game in the header <b>Game</b> menu (filtered options such as “95 PC exclusives” map to that base game). The other three games are the comparison columns, 94G included, and every pair can be linked. Source can still be changed in the map without switching the Game menu. The preview plays the source; the three other games show as columns: <b>Linked</b>, <b>Suggested</b> and <b>Candidates</b> (ranked by census frame matches and by name), each with a preview. Picking an item in a column\'s <b>Other …</b> menu immediately shows and plays it as a <b>Picked</b> preview card with a Link button, at SPA, SPF and Loose levels. All previews use the same direction (compass) and the same clock, so they play in sync. Each preview shows its <b>step count</b>; animations with more than one step also show a timing-aware loop bar with notches at each step, following Pause, Step, Restart and Speed. <b>Restart</b> starts them together, <b>Step</b> pauses and steps the source one step.</li>'+
  '<li><b>SPA, SPF or Loose frames</b>: map whole animations (SPA), frame groups (SPF), or <b>Loose frames</b> (frames not referenced by any SPA in the game data; listed individually even when they sit inside a named SPF range). 95 PC loose frames respect the exclusives filter (the same subset the sheet shows). Named SPF groups come from the game data; frames with no SPF name are shown as frame ranges (<code>frames 406\u2013409</code>, id <code>#406-409</code>).</li>'+
  '<li><b>Link</b> / <b>Unlink</b>: a link is stored as an explicit, approved edge. Links are <b>transitive</b>: the classes are computed with union-find, so 93G\u201394G plus 94G\u201395 PC shows 93G and 95 PC as <i>inferred</i>, with the chain. Unlinking an edge recomputes the classes. An inferred pair cannot be unlinked directly: unlink one link of its chain.</li>'+
  '<li><b>SPA and SPF influence each other</b>: linking two SPAs suggests links between their frames and SPF groups (frames paired in sequence order for each direction both have). Linking SPF groups suggests links for the SPAs that use them when all, or most (at least half both ways), of their groups link. Suggestions show as <i>suggested</i> until you <b>Approve</b> or <b>Dismiss</b> them; a dismissed one is remembered.</li>'+

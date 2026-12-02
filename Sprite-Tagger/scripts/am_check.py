@@ -1,5 +1,5 @@
 """Headless check of the 95 PC exclusive subset and the Animation Map view + samples
-29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png, 45_unsaved_prompt.png, 46_95pc_shadow_helmet.png (1000 px wide), 47_95pc_eyes_frame64.png (1000 px wide).
+29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png, 45_unsaved_prompt.png, 46_95pc_shadow_helmet.png (1000 px wide), 47_95pc_eyes_frame64.png (1000 px wide), 48_anim_map_95pc_source.png, 49_anim_map_94s_source.png (1000 px wide).
 Needs serve.py on 127.0.0.1:8765 and playwright. Save requests are intercepted, so nothing on disk changes."""
 import os,glob,json
 from PIL import Image,ImageDraw,ImageFont
@@ -8,6 +8,15 @@ U='http://127.0.0.1:8765/';ROOT=os.path.dirname(os.path.dirname(os.path.abspath(
 def ok(c,msg):
     print(('PASS ' if c else 'FAIL ')+msg)
     if not c:raise SystemExit(1)
+FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+def captioned(path,title,sub):
+    im=Image.open(path).convert('RGB');W,H=im.size;band=88
+    out=Image.new('RGB',(W,H+band),(16,18,24));dr=ImageDraw.Draw(out)
+    f1=ImageFont.truetype(FONT,22);f2=ImageFont.truetype(FONT,15)
+    dr.text((16,8),title,font=f1,fill=(255,230,80))
+    dr.text((16,42),sub,font=f2,fill=(80,220,255))
+    out.paste(im,(0,band));out.save(path)
+    ok(out.size[0]<=1000,'%s is at most 1000 px wide %s'%(os.path.basename(path),out.size))
 EXCL=json.load(open(os.path.join(ROOT,'data','95pc.exclusives.json')))
 # 95 PC shadow + confirmed-role ports (file-level, before the browser)
 SHADOW=[64,160,224]
@@ -90,6 +99,60 @@ with sync_playwright() as p:
     ok(info['src']=='94G|spa|SPAskate','default source is 94G SPAskate')
     ncols=pg.evaluate("()=>$$('#amcols .amcol').map(c=>c.dataset.game)")
     ok(ncols==['93G','94S','95PC'],'three target columns for the other games %s'%ncols)
+    # ---------- 2b. Animation Map source follows the Game menu ----------
+    ok(pg.evaluate("()=>amSheetGame('95PC')==='95PC'&&amSheetGame('95 PC exclusives (no 94G equivalent; frames from 0)')==='95PC'&&amSheetGame('94S exclusives (not in 94G; frames from 1)')==='94S'&&amSheetGame('93G exclusives (not in 94G; frames from 1)')==='93G'&&amSheetGame('94G')==='94G'"),
+       'filtered Game-menu labels map to their base game')
+    pg.evaluate("()=>{const s=$('#game');s.value='95PC';s.dispatchEvent(new Event('change',{bubbles:true}))}")
+    pg.wait_for_function("()=>S.game==='95PC'&&AM.open&&AM.src.game==='95PC'",timeout=30000)
+    from95=pg.evaluate("""()=>({game:$('#game').value,srcGame:AM.src.game,src:AM.src.id,amgame:$('#amgame').value,
+      head:$('#amsrchead, .amsrchead')?($('.amsrchead')||{textContent:''}).textContent:'',
+      cols:$$('#amcols .amcol').map(c=>c.dataset.game),
+      rows:$$('#amlist .amrow .amname').slice(0,3).map(e=>e.textContent)})""")
+    ok(from95['game']=='95PC' and from95['srcGame']=='95PC' and from95['amgame']=='95PC' and from95['src']=='95PC|spa|PCSPA@1490',
+       'GAME 95 PC exclusives puts 95 PC on the left (default SPAskate) %s'%from95)
+    ok(from95['head'].startswith('95 PC') and 'SPA' in from95['head'],
+       'source header is 95 PC SPA list %s'%from95['head'])
+    ok(from95['cols']==['94G','93G','94S'] and '94G' in from95['cols'],
+       'when 95 PC is the source, 94G is a comparison column %s'%from95['cols'])
+    # SOURCE dropdown still works on its own; Game stays 95 PC
+    pg.select_option('#amgame','94G');pg.wait_for_timeout(150)
+    ind=pg.evaluate("()=>({game:$('#game').value,srcGame:AM.src.game,src:AM.src.id,cols:$$('#amcols .amcol').map(c=>c.dataset.game)})")
+    ok(ind['game']=='95PC' and ind['srcGame']=='94G' and ind['src'] and ind['src'].startswith('94G|') and '95PC' in ind['cols'] and '94G' not in ind['cols'],
+       'Source dropdown can switch the left list without changing Game %s'%ind)
+    # closing and reopening follows Game again (still 95 PC)
+    pg.click('#ambtn');pg.wait_for_timeout(80)
+    ok(pg.evaluate('()=>!AM.open') and pg.is_visible('#sheet'),'Back to sheet while Game is 95 PC')
+    pg.click('#ambtn');pg.wait_for_function('()=>AM.open&&AM.loaded&&AM.src.game==="95PC"',timeout=60000)
+    ok(pg.evaluate("()=>AM.src.game==='95PC'&&AM.src.id==='95PC|spa|PCSPA@1490'&&$$('#amcols .amcol').map(c=>c.dataset.game).indexOf('94G')>=0"),
+       'reopening the map with Game still 95 PC puts 95 PC on the left again')
+    pg.evaluate('()=>document.activeElement.blur()');pg.mouse.move(5,750);pg.wait_for_timeout(300)
+    shot48=os.path.join(OUT,'48_anim_map_95pc_source.png')
+    pg.screenshot(path=shot48)
+    captioned(shot48,'Animation Map  ·  GAME = 95 PC exclusives','Source is 95 PC on the left. Comparison columns: 94G, 93G, 94S. Existing links still apply.')
+    # change Game to 94S while the map is open
+    pg.evaluate("()=>{const s=$('#game');s.value='94S';s.dispatchEvent(new Event('change',{bubbles:true}))}")
+    pg.wait_for_function("()=>S.game==='94S'&&AM.open&&AM.src.game==='94S'",timeout=30000)
+    froms=pg.evaluate("""()=>({game:$('#game').value,srcGame:AM.src.game,src:AM.src.id,
+      head:($('.amsrchead')||{textContent:''}).textContent,
+      cols:$$('#amcols .amcol').map(c=>c.dataset.game)})""")
+    ok(froms['game']=='94S' and froms['srcGame']=='94S' and froms['src']=='94S|spa|SPAskate' and froms['head'].startswith('94S'),
+       'changing Game to 94S while the map is open puts 94S on the left %s'%froms)
+    ok(froms['cols']==['94G','93G','95PC'] and '94G' in froms['cols'],
+       'when 94S is the source, 94G is a comparison column %s'%froms['cols'])
+    pg.evaluate('()=>document.activeElement.blur()');pg.mouse.move(5,750);pg.wait_for_timeout(300)
+    shot49=os.path.join(OUT,'49_anim_map_94s_source.png')
+    pg.screenshot(path=shot49)
+    captioned(shot49,'Animation Map  ·  GAME = 94S exclusives','Source is 94S on the left. Comparison columns: 94G, 93G, 95 PC.')
+    # 93G too (same rule)
+    pg.evaluate("()=>{const s=$('#game');s.value='93G';s.dispatchEvent(new Event('change',{bubbles:true}))}")
+    pg.wait_for_function("()=>S.game==='93G'&&AM.open&&AM.src.game==='93G'",timeout=30000)
+    from93=pg.evaluate("()=>({src:AM.src.id,cols:$$('#amcols .amcol').map(c=>c.dataset.game)})")
+    ok(from93['src']=='93G|spa|SPAskate' and from93['cols']==['94G','94S','95PC'],
+       'GAME 93G puts 93G on the left and 94G among the columns %s'%from93)
+    # back to 94G so the transitivity block keeps its page state
+    pg.evaluate("()=>{const s=$('#game');s.value='94G';s.dispatchEvent(new Event('change',{bubbles:true}))}")
+    pg.wait_for_function("()=>S.game==='94G'&&AM.open&&AM.src.game==='94G'",timeout=30000)
+    pg.evaluate("()=>{AM.level='spa';AM.src={game:'94G',id:'94G|spa|SPAskate'};$('#amgame').value='94G';amRender()}")
     # ---------- 3. transitivity ----------
     pc=pg.evaluate("""()=>{const s='94G|spa|SPAskate';const c=amCandidates(s,'95PC').cand;return c.length?c[0].key:null}""")
     ok(pc is not None,'census ranks a 95 PC candidate for 94G SPAskate: %s'%pc)
@@ -104,6 +167,19 @@ with sync_playwright() as p:
     ok(card and 'am-c-inferred' in card['cls'] and 'via 94G SPAskate' in card['txt'],'the 95 PC column for 93G SPAskate shows the card as inferred, via 94G SPAskate')
     lk=pg.inner_text('#amlinks')
     ok('inferred' in lk and '93G SPAskate' in lk,'the class list shows the inferred pair')
+    # same links from 95 PC's point of view (Game stays 94G; only the map source changes)
+    pg.evaluate("(pc)=>{AM.src={game:'95PC',id:pc};amRender()}",pc)
+    frompc=pg.evaluate("""(pc)=>{
+      const col=g=>[...document.querySelectorAll('#amcols .amcol[data-game="'+g+'"] .amcard')].map(c=>({key:c.dataset.key,cls:c.className,txt:c.innerText}));
+      return {src:AM.src.id,game:$('#game').value,cols:$$('#amcols .amcol').map(c=>c.dataset.game),
+        g94:col('94G'),g93:col('93G')}}""",pc)
+    ok(frompc['src']==pc and frompc['game']=='94G' and '94G' in frompc['cols'] and '93G' in frompc['cols'],
+       '95 PC as source still has 94G and 93G as columns %s'%frompc['cols'])
+    ok(any('am-c-linked' in c['cls'] and c['key']=='94G|spa|SPAskate' for c in frompc['g94']),
+       'from 95 PC, the 94G SPAskate card is an explicit link %s'%frompc['g94'][:3])
+    ok(any('am-c-inferred' in c['cls'] and c['key']=='93G|spa|SPAskate' for c in frompc['g93']),
+       'from 95 PC, 93G SPAskate stays inferred through 94G %s'%frompc['g93'][:3])
+    pg.evaluate("()=>{AM.src={game:'93G',id:'93G|spa|SPAskate'};amRender()}")
     pg.mouse.move(5,750);pg.wait_for_timeout(300);pg.screenshot(path=os.path.join(OUT,'30_anim_map_linked.png'))
     # ---------- 4. unlink recomputes; undo/redo ----------
     pg.evaluate("()=>{AM.src={game:'94G',id:'94G|spa|SPAskate'};amRender()}")
