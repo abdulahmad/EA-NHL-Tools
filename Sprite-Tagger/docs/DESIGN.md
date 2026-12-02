@@ -155,8 +155,11 @@ groups* (no red or green); Abdul's 95 PC guide palette (ACT), which is the defau
 94G jersey palette (read from the ROM the way the native C port's `rosters_read` does; home = CRAM line 2,
 away = line 3); and a team's 95 PC jersey palette (HOMEPALS / AWAYPALS from the 95 PC game files; the 94 C
 port has no PC palettes). 95 PC frames can be shown in any of the Genesis palettes through the backport's
-PC zone -> Genesis zone map (`palettes/pc_to_genesis_map.json`). 94G frames cannot be shown in PC palettes
-(one Genesis zone stands for several PC zones). Shoulder-patch overlays on 95 PC are violet (left) and cyan
+PC zone -> Genesis zone map (`palettes/pc_to_genesis_map.json`). 94S frames can be shown in a 94G team
+(or Genesis zone-view) palette through `palettes/zone_map.json` (`snes_to_genesis`) where the map is unique;
+unmapped SNES zones keep their zone-view colours. 94G / 93G frames cannot be shown in PC palettes
+(one Genesis zone stands for several PC zones). The Animation Map Palette control stays in sync with this
+Colours menu, so a team jersey applies to every preview (ported per system the same way). Shoulder-patch overlays on 95 PC are violet (left) and cyan
 (right), chosen for luminance and hue contrast against the guide palette's yellow patch and helmet, and to
 avoid red next to the green yoke. 94S frames default to the *94S guide palette* (`palettes/snes94_guide.json`), built in the style of Abdul's Genesis guide: locked SNES colours (0, 2, 7, 14, 15) are kept, and every other index takes a colour from `abdul_genesis_fight_psd.json` — one hue per part, light/medium/dark as brightness steps. 33 skate blade, 36 pants and 34 skate / stick tape (still the locked black; label only) are confirmed, as are 38 inner yoke, 45 outer yoke, and 40/41/42 stripes (top / middle / bottom arm and waist, top / bottom sock, plus side-pant front and rear) are confirmed roles (t1676u, t1677u, t1679u); 35 and 43 are distinct brightnesses of the jersey blue. The earlier unique-per-index palette is not in the picker. The 94S guide, Abdul's Genesis palette, and the 95 PC guide backport apply to every set through `palettes/port_*.json`. On 95 PC the SNES stripe roles map onto Studio zones arm stripe 1/2/3, waist 1/2/3, socks stripe 1 (40) / 2 (42) and pants stripe 2/1 (front/rear). Genesis has no unique top or bottom waist-stripe index: the one Genesis waist band is ramp B, which is PC waist 2; PC waist 1 is jersey and waist 3 is pants.
 

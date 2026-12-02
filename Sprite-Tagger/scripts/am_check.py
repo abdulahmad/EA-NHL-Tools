@@ -1,7 +1,8 @@
 """Headless check of the 95 PC exclusive subset and the Animation Map view + samples
-29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png (1000 px wide).
+29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png (1000 px wide).
 Needs serve.py on 127.0.0.1:8765 and playwright. Save requests are intercepted, so nothing on disk changes."""
 import os,glob,json
+from PIL import Image,ImageDraw,ImageFont
 from playwright.sync_api import sync_playwright
 U='http://127.0.0.1:8765/';ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));OUT=os.path.join(ROOT,'samples')
 def ok(c,msg):
@@ -143,9 +144,48 @@ with sync_playwright() as p:
     A2S=json.load(open(os.path.join(ROOT,'palettes','port_abdulgen_to_94s.json')))['colours']
     ok(pg.evaluate("()=>AM.G['94S'].pal[44]")==A2S['44'],"Palette = Abdul's Genesis: 94S uses port_abdulgen_to_94s")
     pg.select_option('#ampal','native')
+    # ---------- team palettes, synced with the header Colours control ----------
+    TOR=json.load(open(os.path.join(ROOT,'palettes','teams_94g.json')))['teams']['TOR']['home']
+    pg.select_option('#palmode','gteam');pg.select_option('#team','TOR');pg.select_option('#side','home');pg.wait_for_timeout(100)
+    ok(pg.evaluate("()=>$('#ampal').value")=='gteam' and pg.evaluate("()=>AM.palMode")=='gteam','AM Palette follows the header Colours control (gteam)')
+    tp=pg.evaluate("()=>({g:AM.G['94G'].pal[35],g3:AM.G['93G'].pal[35],s44:AM.G['94S'].pal[44],s33:AM.G['94S'].pal[33],b33:AM.G['94S'].base[33],p:AM.G['95PC'].pal[176],sync:$('#palmode').value+$('#team').value+$('#side').value})")
+    ok(tp['g']==TOR[3] and tp['g3']==TOR[3],'94G and 93G use the C port TOR home colour at index 35 %s'%tp['g'])
+    ok(tp['p']==TOR[3],'95 PC index 176 (maps to Genesis 35) uses the TOR home colour %s'%tp['p'])
+    ok(tp['s44']==TOR[12],'94S index 44 (maps to Genesis 44) uses the TOR home colour %s'%tp['s44'])
+    ok(tp['s33']==tp['b33'],'unmapped 94S index 33 keeps its zone-view colour')
+    tip=pg.evaluate("()=>{const o=document.querySelector('#ampal option[value=gteam]')||document.querySelector('#palmode option[value=gteam]');return (o&&(o.title||o.dataset.tip))||''}")
+    ok(tip and 'zone_map' in tip and 'unmapped' in tip.lower(),'gteam tooltip describes the 94S zone_map port and unmapped zones')
+    pctip=pg.evaluate("()=>{const o=document.querySelector('#ampal option[value=pcteam]')||document.querySelector('#palmode option[value=pcteam]');return (o&&(o.title||o.dataset.tip))||''}")
+    ok(pctip and 'no cross-system map' in pctip and '94G' in pctip,'pcteam tooltip says there is no cross-system map onto 94G / 93G / 94S')
+    pg.select_option('#ampal','snesguide');pg.wait_for_timeout(50)
+    ok(pg.evaluate("()=>$('#palmode').value")=='snesguide','header Colours follows the AM Palette control')
+    pg.select_option('#palmode','gteam');pg.wait_for_timeout(50)
+    ok(pg.evaluate("()=>$('#ampal').value")=='gteam' and pg.evaluate("()=>AM.G['94G'].pal[35]")==TOR[3],'switching Colours back to gteam reapplies TOR home')
+    # holds across SPF, Loose, source and direction
+    for lv,src,d,msg in [('spf',"AM.src={game:'94G',id:'94G|spf|SPFskate'}",'2','SPF / direction E'),
+                         ('loose',"AM.src={game:'94G',id:amItems('94G','loose')[0].key}",'6','Loose / direction SW'),
+                         ('spa',"AM.src={game:'93G',id:'93G|spa|SPAskate'}",'4','SPA / 93G source / direction S')]:
+        pg.evaluate("()=>{AM.level='%s';%s;AM.dir='%s';amRestart();amRender()}"%(lv,src,d));pg.wait_for_timeout(50)
+        hold=pg.evaluate("()=>({mode:$('#ampal').value,g:AM.G['94G'].pal[35],s44:AM.G['94S'].pal[44],p:AM.G['95PC'].pal[176],s33:AM.G['94S'].pal[33],b33:AM.G['94S'].base[33],lv:AM.level,dir:AM.dir})")
+        ok(hold['mode']=='gteam' and hold['g']==TOR[3] and hold['s44']==TOR[12] and hold['p']==TOR[3] and hold['s33']==hold['b33'],
+           'gteam TOR home still applies at %s (lv=%s dir=%s)'%(msg,hold['lv'],hold['dir']))
+    # restore a SPA source preview for the screenshot
+    pg.evaluate("()=>{AM.level='spa';AM.src={game:'94G',id:'94G|spa|SPAskate'};AM.dir='4';amRestart();amRender();$('#ammain').scrollTop=0}")
+    pg.evaluate('()=>document.activeElement.blur()');pg.mouse.move(5,750);pg.wait_for_timeout(400)
+    shot=os.path.join(OUT,'41_anim_map_team_palette.png')
+    pg.screenshot(path=shot)
+    im=Image.open(shot).convert('RGB');W,H=im.size;band=96
+    out=Image.new('RGB',(W,H+band),(16,18,24));dr=ImageDraw.Draw(out)
+    f1=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',22)
+    f2=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',15)
+    dr.text((16,8),'Animation Map  ·  Team jersey, 94G (C port)  ·  TOR Home',font=f1,fill=(255,230,80))
+    dr.text((16,38),'94G / 93G: C port.    94S: zone_map where unique.    95 PC: PC to Genesis map.',font=f2,fill=(230,230,230))
+    dr.text((16,62),"Unmapped zones keep that system's zone-view colours.",font=f2,fill=(230,230,230))
+    out.paste(im,(0,band));out.save(shot)
+    pg.select_option('#ampal','native')
     # ---------- 9. Help, Save, Ctrl+S ----------
     pg.click('#helpbtn');ht=pg.inner_text('#modalbox')
-    ok('transitive' in ht and 'inferred' in ht and '93S' in ht and 'frame ranges' in ht and 'anim_map.json' in ht and 'Cmd' in ht,'Help explains transitivity, inferred, 93S = 93G, frame ranges, the file and Ctrl/Cmd+S')
+    ok('transitive' in ht and 'inferred' in ht and '93S' in ht and 'frame ranges' in ht and 'anim_map.json' in ht and 'Cmd' in ht and 'Palette' in ht and 'team' in ht.lower(),'Help explains transitivity, inferred, 93S = 93G, frame ranges, the file, Ctrl/Cmd+S and synced palettes')
     pg.keyboard.press('Escape')
     puts.clear();pg.click('#amfilter');pg.keyboard.press('Control+s');pg.wait_for_timeout(300)
     names=[n for n,_ in puts]
