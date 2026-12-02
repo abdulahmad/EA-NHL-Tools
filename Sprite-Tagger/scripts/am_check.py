@@ -1,5 +1,5 @@
 """Headless check of the 95 PC exclusive subset and the Animation Map view + samples
-29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png, 45_unsaved_prompt.png, 46_95pc_shadow_helmet.png (1000 px wide), 47_95pc_eyes_frame64.png (1000 px wide), 48_anim_map_95pc_source.png, 49_anim_map_94s_source.png, 50_snesguide_on_genesis.png (1000 px wide).
+29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png, 45_unsaved_prompt.png, 46_95pc_shadow_helmet.png (1000 px wide), 47_95pc_eyes_frame64.png (1000 px wide), 48_anim_map_95pc_source.png, 49_anim_map_94s_source.png, 50_snesguide_on_genesis.png (1000 px wide), 51_snes_goalie_before_after.png (1000 px wide), 52_snes_goalie_index_overlay.png (1000 px wide).
 Needs serve.py on 127.0.0.1:8765 and playwright. Save requests are intercepted, so nothing on disk changes."""
 import os,glob,json
 from PIL import Image,ImageDraw,ImageFont
@@ -43,6 +43,96 @@ for i in (35,37,40,45):
 s2p=json.load(open(os.path.join(ROOT,'palettes','port_snesguide_to_95pc.json')))['colours']
 ok(s2p['190']==HELM_M and s2p['191']==HELM_D and s2p['177']==SGUIDE['36'] and s2p['180']==SGUIDE['36'] and s2p['181']==SGUIDE['37'] and s2p['182']==SGUIDE['37'] and s2p['183']==SGUIDE['37'],
    '94S guide -> 95 PC helmet/pants/socks 190=%s 191=%s 177=%s 181=%s'%(s2p['190'],s2p['191'],s2p['177'],s2p['181']))
+LS=json.load(open(os.path.join(ROOT,'palettes','locked_stock.json')))['games']
+ok(p2s['33']==[36,36,36] and p2s['45']==PCZ[162] and '33' in p2s and '45' in p2s,
+   'PC guide -> 94S skate-blade/pads 33=%s outer yoke 45=%s'%(p2s['33'],p2s['45']))
+ok(sorted(int(k) for k in p2s)==list(range(33,48)),
+   'every 94S player zone 33-47 resolves in the 95 PC guide port %s'%sorted(int(k) for k in p2s))
+SZ={e['index']:e['rgb'] for e in json.load(open(os.path.join(ROOT,'zones','snes94.json')))['entries']}
+for i in (33,45):
+    ok(p2s[str(i)]!=SZ[i],'94S %d in the 95 PC guide port is not the zone-view leftover %s'%(i,p2s[str(i)]))
+ok(a2s['33']==ABDUL['33'] and a2s['40']==ABDUL['40'] and a2s['45']==ABDUL['45'] and '42' not in a2s,
+   'Abdul -> 94S 33=%s 40=%s 45=%s, 42 stays unmapped'% (a2s['33'],a2s['40'],a2s['45']))
+a2s_unm=json.load(open(os.path.join(ROOT,'palettes','port_abdulgen_to_94s.json')))['unmapped']
+ok([u['index'] for u in a2s_unm]==[42],'Abdul -> 94S justified unmapped is only 42 %s'%a2s_unm)
+ok(s2p['144']==SGUIDE['45'] and s2p['158']==SGUIDE['45'] and s2p['167']==SGUIDE['45'] and s2p['191']==HELM_D,
+   '94S guide -> 95 PC Genesis-45 shades 144=%s 158=%s 167=%s'%(s2p['144'],s2p['158'],s2p['167']))
+s2p_unm=json.load(open(os.path.join(ROOT,'palettes','port_snesguide_to_95pc.json')))['unmapped']
+ok(s2p_unm==[],'94S guide -> 95 PC has no unmapped jersey zones %s'%s2p_unm)
+# Every used player/goalie team zone resolves in every applicable mode.
+import base64, collections
+ZMAP=json.load(open(os.path.join(ROOT,'palettes','zone_map.json')))
+ROLE={int(k):v['genesis'] for k,v in ZMAP['snes_from_genesis_role_map'].items() if k!='note'}
+S2GEN={int(k):v.get('genesis') for k,v in ZMAP['snes_to_genesis'].items()}
+def used_indices(game, frame_rel, idlist, trans):
+    fr=json.load(open(os.path.join(ROOT,frame_rel)))['frames']
+    c=collections.Counter()
+    for i in idlist:
+        rec=fr.get(str(i))
+        if not rec: continue
+        c.update(x for x in base64.b64decode(rec['b64']) if x!=trans)
+    return c
+def class_ids(tag_rel):
+    t=json.load(open(os.path.join(ROOT,tag_rel)))
+    out={'player':[],'goalie':[]}
+    for k,e in t['frames'].items():
+        cls=((e or {}).get('class') or {}).get('value')
+        if cls in out: out[cls].append(int(k))
+    return out
+# 94S/93G full anim frames; classes from 94G where shared, SPF ranges for 94S goalies
+ids94=class_ids('data/94g.tags.json')
+ids95=class_ids('data/95pc.tags.json')
+an94s=json.load(open(os.path.join(ROOT,'data','anims_94s.json')))
+s94_g,s94_p=set(),set()
+obj_names={'SPFarrow','SPFpad','SPFreplay','SPFpuck','SPFSiren','SPFsmallfont','SPFzamboni','SPFunused',
+           'SPFboardfront','SPFboardright','SPFboardback','SPFboardleft','SPFbench','SPFbenchcheck',
+           'SPFbigfont','SPFhat','SPFhatshadow','SPFfaceoff','SPFgoal','SPFgwall'}
+for s in an94s['spf']:
+    r=set(range(s['start'],s['end']+1))
+    if s['name'] in obj_names: continue
+    if s['name'].startswith('SPFg') or s['name']=='SPFGoalie': s94_g |= r
+    else: s94_p |= r
+u94g_p=used_indices('94G','frames/94g.frames.json',ids94['player'],0)
+u94g_g=used_indices('94G','frames/94g.frames.json',ids94['goalie'],0)
+u95_p=used_indices('95PC','frames/95pc.frames.json',ids95['player'],255)
+u95_g=used_indices('95PC','frames/95pc.frames.json',ids95['goalie'],255)
+u94s_p=used_indices('94S','frames/94s.anim.frames.json',sorted(s94_p),0)
+u94s_g=used_indices('94S','frames/94s.anim.frames.json',sorted(s94_g),0)
+# 93G: anim frames that exist, class from 94G
+fr93=set(json.load(open(os.path.join(ROOT,'frames/93g.anim.frames.json')))['frames'])
+u93_p=used_indices('93G','frames/93g.anim.frames.json',[i for i in ids94['player'] if str(i) in fr93],0)
+u93_g=used_indices('93G','frames/93g.anim.frames.json',[i for i in ids94['goalie'] if str(i) in fr93],0)
+# resolution sets (team / guide indices only)
+def s94_genesis_resolved():
+    r=set()
+    for k,g in S2GEN.items():
+        if g is not None: r.add(k)
+    for k,g in ROLE.items():
+        if g is not None: r.add(k)
+    for k in LS['94S']['colours']: r.add(int(k))
+    return r
+S94_GEN=s94_genesis_resolved()
+ok(42 not in S94_GEN and 33 in S94_GEN and 36 in S94_GEN and 40 in S94_GEN and 45 in S94_GEN,
+   '94S Genesis-sourced resolution includes 33/36/40/45 and leaves 42 unmapped')
+# applicable: mode -> (game -> resolved set or None meaning "all listed indices must be in this set")
+miss=[]
+for cls,used in (('94G player',u94g_p),('94G goalie',u94g_g),('93G player',u93_p),('93G goalie',u93_g)):
+    for i in used:
+        if 33<=i<=47 and str(i) not in s2g:
+            miss.append((cls,'snesguide',i))
+for cls,used in (('94S player',u94s_p),('94S goalie',u94s_g)):
+    for i in used:
+        if 33<=i<=47 and str(i) not in p2s:
+            miss.append((cls,'gpcguide',i))
+        if 33<=i<=47 and i!=42 and str(i) not in a2s:
+            miss.append((cls,'abdulgen',i))
+        if 33<=i<=47 and i not in S94_GEN and i!=42:
+            miss.append((cls,'gteam/gguide',i))
+for cls,used in (('95PC player',u95_p),('95PC goalie',u95_g)):
+    for i in used:
+        if 144<=i<=191 and str(i) not in s2p:
+            miss.append((cls,'snesguide',i))
+ok(not miss,'every used player and goalie team zone resolves in every applicable mode %s'%miss[:8])
 shot46=os.path.join(OUT,'46_95pc_shadow_helmet.png')
 im46=Image.open(shot46)
 ok(im46.size[0]<=1000,'sample 46 is at most 1000 px wide %s'% (im46.size,))
@@ -52,6 +142,12 @@ ok(im47.size[0]<=1000,'sample 47 is at most 1000 px wide %s'% (im47.size,))
 shot50=os.path.join(OUT,'50_snesguide_on_genesis.png')
 im50=Image.open(shot50)
 ok(im50.size[0]<=1000,'sample 50 is at most 1000 px wide %s'% (im50.size,))
+shot51=os.path.join(OUT,'51_snes_goalie_before_after.png')
+im51=Image.open(shot51)
+ok(im51.size[0]<=1000,'sample 51 is at most 1000 px wide %s'% (im51.size,))
+shot52=os.path.join(OUT,'52_snes_goalie_index_overlay.png')
+im52=Image.open(shot52)
+ok(im52.size[0]<=1000,'sample 52 is at most 1000 px wide %s'% (im52.size,))
 LS=json.load(open(os.path.join(ROOT,'palettes','locked_stock.json')))['games']
 EYE=[96,56,28]
 ok(LS['95PC']['colours']['140']==EYE,'locked_stock 95 PC eyes 140 is Studio brown %s'%LS['95PC']['colours']['140'])
@@ -306,7 +402,7 @@ with sync_playwright() as p:
     ok(tp['g']==TOR[3] and tp['g3']==TOR[3],'94G and 93G use the C port TOR home colour at index 35 %s'%tp['g'])
     ok(tp['p']==TOR[3],'95 PC index 176 (maps to Genesis 35) uses the TOR home colour %s'%tp['p'])
     ok(tp['s44']==TOR[12],'94S index 44 (maps to Genesis 44) uses the TOR home colour %s'%tp['s44'])
-    ok(tp['s33']==tp['b33'],'unmapped 94S index 33 keeps its zone-view colour')
+    ok(tp['s33']==TOR[1] and tp['s33']!=tp['b33'],'gteam TOR fills 94S 33 (pads/blade) from Genesis 33 %s'%tp['s33'])
     tip=pg.evaluate("()=>{const o=document.querySelector('#ampal option[value=gteam]')||document.querySelector('#palmode option[value=gteam]');return (o&&(o.title||o.dataset.tip))||''}")
     ok(tip and 'zone_map' in tip and 'unmapped' in tip.lower(),'gteam tooltip describes the 94S zone_map port and unmapped zones')
     pctip=pg.evaluate("()=>{const o=document.querySelector('#ampal option[value=pcteam]')||document.querySelector('#palmode option[value=pcteam]');return (o&&(o.title||o.dataset.tip))||''}")
@@ -321,7 +417,7 @@ with sync_playwright() as p:
                          ('spa',"AM.src={game:'93G',id:'93G|spa|SPAskate'}",'4','SPA / 93G source / direction S')]:
         pg.evaluate("()=>{AM.level='%s';%s;AM.dir='%s';amRestart();amRender()}"%(lv,src,d));pg.wait_for_timeout(50)
         hold=pg.evaluate("()=>({mode:$('#ampal').value,g:AM.G['94G'].pal[35],s44:AM.G['94S'].pal[44],p:AM.G['95PC'].pal[176],s33:AM.G['94S'].pal[33],b33:AM.G['94S'].base[33],lv:AM.level,dir:AM.dir})")
-        ok(hold['mode']=='gteam' and hold['g']==TOR[3] and hold['s44']==TOR[12] and hold['p']==TOR[3] and hold['s33']==hold['b33'],
+        ok(hold['mode']=='gteam' and hold['g']==TOR[3] and hold['s44']==TOR[12] and hold['p']==TOR[3] and hold['s33']==TOR[1],
            'gteam TOR home still applies at %s (lv=%s dir=%s)'%(msg,hold['lv'],hold['dir']))
     # restore a SPA source preview for the screenshot
     pg.evaluate("()=>{AM.level='spa';AM.src={game:'94G',id:'94G|spa|SPAskate'};AM.dir='4';amRestart();amRender();$('#ammain').scrollTop=0}")
@@ -356,8 +452,10 @@ with sync_playwright() as p:
            '95 PC shadow 82/88 display slot 99 in %s %s'%(msg,gotsh['p82']))
     # confirmed-role ports in the live palettes
     pg.select_option('#ampal','snesguide');pg.wait_for_timeout(50)
-    live=pg.evaluate("()=>({h190:AM.G['95PC'].pal[190],h191:AM.G['95PC'].pal[191],p177:AM.G['95PC'].pal[177],p180:AM.G['95PC'].pal[180],s181:AM.G['95PC'].pal[181],s183:AM.G['95PC'].pal[183],g36:AM.G['94G'].pal[36]})")
+    live=pg.evaluate("()=>({h190:AM.G['95PC'].pal[190],h191:AM.G['95PC'].pal[191],p177:AM.G['95PC'].pal[177],p180:AM.G['95PC'].pal[180],s181:AM.G['95PC'].pal[181],s183:AM.G['95PC'].pal[183],g36:AM.G['94G'].pal[36],c144:AM.G['95PC'].pal[144],c158:AM.G['95PC'].pal[158],c167:AM.G['95PC'].pal[167]})")
     ok(live['h190']==HELM_M and live['h191']==HELM_D,'snesguide on 95 PC helmet 190=%s 191=%s'%(live['h190'],live['h191']))
+    ok(live['c144']==SGUIDE['45'] and live['c158']==SGUIDE['45'] and live['c167']==SGUIDE['45'],
+       'snesguide on 95 PC 144/158/167 use SNES guide 45 %s'%live['c144'])
     ok(live['p177']==SGUIDE['36'] and live['p180']==SGUIDE['36'] and live['s181']==SGUIDE['37'] and live['s183']==SGUIDE['37'],
        'snesguide on 95 PC pants/socks 177=%s 181=%s'%(live['p177'],live['s181']))
     ok(live['g36']==ABDUL['36'] and pg.evaluate("()=>AM.G['94G'].pal[35]")==SGUIDE['36'],
@@ -366,10 +464,16 @@ with sync_playwright() as p:
     gpc=pg.evaluate("()=>({s36:AM.G['94S'].pal[36],s37:AM.G['94S'].pal[37],s40:AM.G['94S'].pal[40],s42:AM.G['94S'].pal[42],s41:AM.G['94S'].pal[41],p82:AM.G['95PC'].pal[82]})")
     ok(gpc['s36']==PCZ[180] and gpc['s37']==PCZ[182] and gpc['s40']==PCZ[185] and gpc['s42']==PCZ[188],
        'gpcguide on 94S pants/socks 36=%s 37=%s 40=%s 42=%s'%(gpc['s36'],gpc['s37'],gpc['s40'],gpc['s42']))
+    gpc2=pg.evaluate("()=>({s33:AM.G['94S'].pal[33],s45:AM.G['94S'].pal[45],b33:AM.G['94S'].base[33],b45:AM.G['94S'].base[45]})")
+    ok(gpc2['s33']==[36,36,36] and gpc2['s33']!=gpc2['b33'] and gpc2['s45']==PCZ[162] and gpc2['s45']!=gpc2['b45'],
+       'gpcguide on 94S 33=%s 45=%s are not zone-view leftovers'%(gpc2['s33'],gpc2['s45']))
     ok(gpc['p82']==SHADOW,'gpcguide keeps 95 PC shadow remapped %s'%gpc['p82'])
     pg.select_option('#ampal','abdulgen');pg.wait_for_timeout(50)
-    ablive=pg.evaluate("()=>({s36:AM.G['94S'].pal[36],s37:AM.G['94S'].pal[37],h190:AM.G['95PC'].pal[190],h191:AM.G['95PC'].pal[191]})")
+    ablive=pg.evaluate("()=>({s36:AM.G['94S'].pal[36],s37:AM.G['94S'].pal[37],s33:AM.G['94S'].pal[33],s40:AM.G['94S'].pal[40],s45:AM.G['94S'].pal[45],s42:AM.G['94S'].pal[42],b42:AM.G['94S'].base[42],h190:AM.G['95PC'].pal[190],h191:AM.G['95PC'].pal[191]})")
     ok(ablive['s36']==ABDUL['36'] and ablive['s37']==ABDUL['43'],'abdulgen on 94S pants/socks 36=%s 37=%s'%(ablive['s36'],ablive['s37']))
+    ok(ablive['s33']==ABDUL['33'] and ablive['s40']==ABDUL['40'] and ablive['s45']==ABDUL['45'],
+       'abdulgen on 94S 33=%s 40=%s 45=%s'%(ablive['s33'],ablive['s40'],ablive['s45']))
+    ok(ablive['s42']==ablive['b42'],'abdulgen leaves 94S 42 unmapped (Genesis colour C is the yoke) %s'%ablive['s42'])
     ok(ablive['h190']==ABDUL['43'] and ablive['h191']==ABDUL['45'],'abdulgen on 95 PC helmet 190=%s 191=%s'%(ablive['h190'],ablive['h191']))
     pg.select_option('#ampal','gguide');pg.wait_for_timeout(50)
     gz={e['index']:e['rgb'] for e in json.load(open(os.path.join(ROOT,'zones','genesis94.json')))['entries']}

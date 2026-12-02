@@ -212,6 +212,10 @@ Genesis 36):
 SNES 40 and 42 also colour arm, waist and pant stripes on a 94S sprite (one SNES index,
 several PC zones); the mapping follows the confirmed sock-stripe roles.
 
+SNES **33** (skate blade, and the large pad region on 94S goalies) and **45** (outer yoke)
+were still unmapped in that port and fell back to zone-view pale gold and navy. They are
+filled now; see the next-but-one section, "94S goalie colours (unmapped 33 / 45 and friends)".
+
 Audit of the other port directions, same confirmed roles:
 
 - **94S guide -> 95 PC.** `pants_role_map` now paints PC 177 and 180 with SNES guide 36
@@ -226,10 +230,11 @@ Audit of the other port directions, same confirmed roles:
   instead of zone-view identity colours. Genesis 36 (pants medium) is the medium step of
   the pants hue (Abdul 36), not the single SNES pants index (which is the dark step, used
   for Genesis 35).
-- **Abdul's Genesis palette -> 94S.** SNES 36 now takes Abdul Genesis 36 (108, 108, 108).
+- **Abdul's Genesis palette -> 94S.** SNES 36 takes Abdul Genesis 36 (108, 108, 108).
   SNES 37 already received Abdul 43 (Genesis socks / jersey medium) through the census;
-  that is kept, because Genesis has no separate sock-base index. SNES 40 and 42 stay
-  unmapped (no unique Genesis sock-stripe index, same as `stripe_role_map`).
+  that is kept, because Genesis has no separate sock-base index. SNES 33, 40 and 45 are
+  now filled from `snes_from_genesis_role_map` (see the 94S goalie section below). SNES 42
+  stays unmapped: Genesis colour C is already the yoke (SNES 38).
 - **Abdul / Genesis zone-view on 95 PC** (`viaPC` / `pc_to_genesis_map`). Helmet 190/191
   already map to Genesis 43/45. Pants 177/180 map to Genesis 35/36. Sock base 181-183 map
   to Genesis 44/43/45 (the shared jersey/socks ramp). No change.
@@ -277,6 +282,61 @@ Genesis 40 itself is a real zone and is not left on zone-view. Every Genesis pla
 
 Sample 50 (`samples/50_snesguide_on_genesis.png`, `scripts/snesguide_genesis_image.py`) is
 the before / after of 94G and 93G frames 2 and 3.
+
+
+## 94S goalie colours (unmapped 33 / 45 and friends)
+
+Abdul reported that in the Animation Map (GAME = 95 PC, source 95 PC SPAgready, frames
+418 / 546 / 547) the 95 PC, 94G and 93G goalies looked navy, white and light blue, but the
+94S SPAgready column looked like a different team: bright yellow/gold and white with dark
+navy, and a green-ish leg area.
+
+Those 94S colours were **not a second team and not bad frame data**. They were the 94S
+zone-view identity colours on census-unmapped indices, the same class of leftover as
+PR #238 on Genesis.
+
+The written description matches **Team jersey, 94G (C port)** with the default team TOR
+home: 95 PC / 94G / 93G receive the navy / white / light-blue TOR line, while 94S only
+applied unique `snes_to_genesis` census maps and left confirmed-but-ambiguous roles on
+zone-view. The 95 PC guide port onto 94S (`gpcguide`, `port_pcguide_to_94s.json`) had a
+smaller hole in the same places (33 and 45). The native 94S guide (`snesguide` on 94S)
+was already complete; it was not the source of the gold.
+
+Index **33** is the one that makes a 94S goalie look "corrupted". Abdul confirmed 33 as
+the skate blade on player frames. On 94S goalies the same team-recolourable slot is the
+large pad (and on SPAgready #546, torso / mask) region: 15,494 pixels across goalie SPFs
+versus 3,179 on players, and 86 of 426 pixels on #546 alone (only 2 pixels on player
+#41). Sample 52 is a numbered overlay. The question for Abdul, not a new mapping we
+invented: **on 94S goalies, is 33 the pads, sharing the skate-blade team colour?** We
+fill 33 from the confirmed skate-blade guide / Genesis 33 colour so it is no longer
+pale gold (255, 240, 180). We did not add a separate pad index.
+
+| 94S index | confirmed role | zone-view leftover | now, when a palette is ported *onto* 94S |
+|---|---|---|---|
+| 33 | skate blade (goalie pads share this slot) | (255, 240, 180) pale gold | 95 PC guide: unique_pc_to_genesis 33 (36, 36, 36). Abdul / gteam: Genesis 33 (Abdul 36,36,36; TOR home locked 52,52,52). PC blade slots 8/28/31 are rink or near-black, not a useful guide colour. |
+| 36 | pants | (60, 60, 60) grey | Already filled for the 95 PC guide and Abdul (PR for pants/socks). gteam / gguide now use Genesis 36 via `snes_from_genesis_role_map`. |
+| 40 | top arm / waist / sock / pant-front stripe (ramp B dark) | (255, 255, 255) white | 95 PC guide already used socks stripe 1. Abdul / gteam now use Genesis 40, the dark step of the same ramp as census-mapped 41. |
+| 45 | outer yoke | (0, 0, 150) navy | 95 PC guide: PC yoke 1 (162) (0, 0, 255), the lighter (0,0,n) step of the same yoke hue already used for inner yoke 38 (PC 163). Abdul / gteam: Genesis 45. Not PC 191: that helmet-dark slot is a unique yellow identifier in the 95 PC guide. |
+| 42 | middle arm / waist / bottom sock / pant-rear stripe | (40, 110, 255) blue | Stays unmapped for Genesis-sourced palettes (Abdul, gteam, gguide). Genesis colour C (42) is already inner yoke (SNES 38). The 95 PC guide still maps 42 to socks stripe 2 (188), which is a unique PC index. This is the justified leftover: Genesis has no unique middle-stripe index. Unique top and bottom waist stripes also have no extra Genesis index (one waist band); 40 is still filled because it is ramp B dark, a real zone, sibling of 41. |
+
+`buildPal` now applies `snes_from_genesis_role_map` after the census when a Genesis
+palette (gteam, gguide) is used on 94S. Locked stock (94S 34, 39, 46, 47) is unchanged
+and stays identical in every mode.
+
+The 94S guide ported *onto* 95 PC had a related hole: PC 144 (forearm dark), 158 (upper
+arm dark) and 167 (jersey dark) go through Genesis 45, which has no unique SNES census
+index, so they stayed on zone-view identity red / red / periwinkle. `genesis_45_pc_shade_map`
+paints them with SNES guide 45 (72, 72, 252), the same dark step `helmet_role_map` already
+uses for helmet dark 191. `port_snesguide_to_95pc.json` now has an empty `unmapped` list
+for those jersey-range zones.
+
+Modes that are *documented* as 95 PC only (`pcguide`, `pcteam`) still leave 94G / 93G / 94S
+on that system's zone-view; there is no 94G -> PC colour map. Use "95 PC guide (on Genesis)"
+(`gpcguide`) when the other columns should follow the 95 PC guide.
+
+Samples: `samples/51_snes_goalie_before_after.png` (gteam TOR, 95 PC guide on 94S, and 94S
+guide on 95 PC, before / after) and `samples/52_snes_goalie_index_overlay.png` (numbered
+94S player #41 and goalies #546 / #534).
 
 ## 95 PC runtime palette and eyes
 

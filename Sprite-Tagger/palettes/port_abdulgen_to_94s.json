@@ -5,8 +5,13 @@
  "source": "abdulgen",
  "target": "94S",
  "produced_by": "scripts/build_palette_ports.py",
- "note": "SNES index -> Genesis zone (zone_map.json) -> source colour; locked SNES indices keep the game colour. pants_role_map then sets SNES 36 to Abdul Genesis 36 (confirmed pants).",
+ "note": "SNES index -> Genesis zone (zone_map.json) -> source colour; locked SNES indices keep the game colour. snes_from_genesis_role_map then sets SNES 33/36/40/45 to Abdul Genesis 33/36/40/45 (confirmed skate blade, pants, ramp B dark, outer yoke). SNES 42 stays unmapped: Genesis colour C is already the yoke (SNES 38).",
  "colours": {
+  "33": [
+   36,
+   36,
+   36
+  ],
   "34": [
    0,
    0,
@@ -37,6 +42,11 @@
    148,
    131
   ],
+  "40": [
+   180,
+   180,
+   180
+  ],
   "41": [
    216,
    216,
@@ -52,6 +62,11 @@
    144,
    252
   ],
+  "45": [
+   72,
+   72,
+   252
+  ],
   "46": [
    156,
    115,
@@ -65,20 +80,8 @@
  },
  "unmapped": [
   {
-   "index": 33,
-   "why": "ambiguous SNES zone [[33, 0.2], [43, 0.18], [41, 0.15]]"
-  },
-  {
-   "index": 40,
-   "why": "ambiguous SNES zone [[43, 0.22], [40, 0.21], [44, 0.16]]"
-  },
-  {
    "index": 42,
    "why": "ambiguous SNES zone [[42, 0.23], [41, 0.17], [40, 0.15]]"
-  },
-  {
-   "index": 45,
-   "why": "ambiguous SNES zone [[41, 0.35], [42, 0.22], [43, 0.12]]"
   }
  ]
 }
