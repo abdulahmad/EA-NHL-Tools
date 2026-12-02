@@ -729,7 +729,17 @@
   }
  },
  "pc_to_snes_role_map": {
-  "note": "PC guide -> 94S was going SNES -> Genesis -> PC index with most pixels. That sent SNES 37 (socks) to jersey medium (PC 166, most pixels of Genesis 43) and left 36 / 40 / 42 unmapped (zone-view grey / white / blue). Overrides: 36 = PC pants medium 180, 37 = PC socks medium 182, 40 = PC socks stripe 1 medium 185 (184-186), 42 = PC socks stripe 2 medium 188 (187-189). SNES 41 has no sock and stays on the census.",
+  "note": "PC guide -> 94S was going SNES -> Genesis -> PC index with most pixels. That sent SNES 37 (socks) to jersey medium (PC 166, most pixels of Genesis 43) and left 33 / 36 / 40 / 42 / 45 unmapped (zone-view pale gold / grey / white / blue / navy). 33 is confirmed skate blade and, on 94S goalies, is also the large pad / torso / mask region (same team-recolourable slot; see sample 52). 45 is confirmed outer yoke. Overrides: 33 = unique_pc_to_genesis skate-blade grey (36,36,36) because PC blade slots 8/28/31 are rink or near-black; 36 = PC pants medium 180; 37 = PC socks medium 182; 40 = PC socks stripe 1 medium 185 (184-186); 42 = PC socks stripe 2 medium 188 (187-189); 45 = PC yoke 1 (162, (0,0,255)), the lighter (0,0,n) step of the same yoke hue already used for inner yoke 38 (PC 163, (0,0,230)), matching the SNES guide 38-dark / 45-lighter relationship. SNES 41 has no sock and stays on the census.",
+  "33": {
+   "role": "skate blade (and the 94S goalie pad slot)",
+   "pc": null,
+   "colour": [
+    36,
+    36,
+    36
+   ],
+   "pc_why": "PC 8/28/31 map to Genesis 33 but are rink / near-black, not a useful guide colour. unique_pc_to_genesis 33 and Abdul Genesis 33 are (36,36,36)."
+  },
   "36": {
    "role": "pants",
    "pc": 180
@@ -745,6 +755,44 @@
   "42": {
    "role": "bottom sock stripe",
    "pc": 188
+  },
+  "45": {
+   "role": "outer yoke",
+   "pc": 162,
+   "pc_why": "Lighter (0,0,n) yoke step (yoke 1). Inner yoke 38 already uses yoke 2 (163). Not PC 191: that helmet-dark slot is a unique yellow identifier in the 95 PC guide, not a yoke colour."
+  }
+ },
+ "snes_from_genesis_role_map": {
+  "note": "When a Genesis palette is ported onto 94S, apply these confirmed roles even though snes_to_genesis lists the SNES index as census-ambiguous. Used by port_abdulgen_to_94s and by buildPal for gteam / gguide. SNES 42 has genesis null (colour C is the yoke) and stays unmapped.",
+  "33": {
+   "role": "skate blade (and the 94S goalie pad slot)",
+   "genesis": 33
+  },
+  "36": {
+   "role": "pants",
+   "genesis": 36
+  },
+  "40": {
+   "role": "top arm / waist / sock stripe / side pant front (ramp B dark)",
+   "genesis": 40,
+   "genesis_why": "Sibling of census-mapped SNES 41 -> Genesis 41 (ramp B light). Genesis 40 is the dark step of the same ramp, a real zone, not a new census map."
+  },
+  "45": {
+   "role": "outer yoke / jersey dark",
+   "genesis": 45,
+   "genesis_why": "Confirmed outer yoke. Genesis 45 is the dark jersey / helmet / socks step and a real team colour. Census genesis_to_snes[45] is None."
+  }
+ },
+ "genesis_45_pc_shade_map": {
+  "note": "Genesis 45 has no unique SNES census index, so PC forearm dark 144, upper arm dark 158 and jersey dark 167 were left on zone-view (identity red / red / periwinkle) when the 94S guide was ported to 95 PC. They take SNES guide 45 (72,72,252), the same dark step already used for helmet dark 191. Not a claim that those pixels are outer yoke.",
+  "45": {
+   "role": "dark step of jersey / arm / helmet",
+   "pc": [
+    144,
+    158,
+    167,
+    191
+   ]
   }
  }
 }

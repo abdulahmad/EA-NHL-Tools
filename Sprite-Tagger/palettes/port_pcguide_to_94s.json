@@ -5,8 +5,13 @@
  "source": "pcguide",
  "target": "94S",
  "produced_by": "scripts/build_palette_ports.py",
- "note": "SNES index -> Genesis zone (zone_map.json) -> source colour via the PC index with most pixels for that Genesis zone; locked SNES indices keep the game colour. pc_to_snes_role_map then sets SNES 36/37/40/42 to the 95 PC pants medium, socks base, socks stripe 1 and socks stripe 2 colours (confirmed SNES roles; 41 has no sock).",
+ "note": "SNES index -> Genesis zone (zone_map.json) -> source colour via the PC index with most pixels for that Genesis zone; locked SNES indices keep the game colour. pc_to_snes_role_map then sets SNES 33/36/37/40/42/45 to the skate-blade guide grey, 95 PC pants medium, socks base, socks stripe 1, socks stripe 2 and yoke 1 colours (confirmed SNES roles; 41 has no sock).",
  "colours": {
+  "33": [
+   36,
+   36,
+   36
+  ],
   "34": [
    0,
    0,
@@ -62,6 +67,11 @@
    210,
    255
   ],
+  "45": [
+   0,
+   0,
+   255
+  ],
   "46": [
    156,
    115,
@@ -73,14 +83,5 @@
    180
   ]
  },
- "unmapped": [
-  {
-   "index": 33,
-   "why": "ambiguous SNES zone [[33, 0.2], [43, 0.18], [41, 0.15]]"
-  },
-  {
-   "index": 45,
-   "why": "ambiguous SNES zone [[41, 0.35], [42, 0.22], [43, 0.12]]"
-  }
- ]
+ "unmapped": []
 }

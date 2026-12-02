@@ -105,7 +105,7 @@ function genesisRamp(mode, team, side){
   return gp;
 }
 function palTip(mode){
-  if(mode==='gteam')return 'A team\'s 94G jersey palette, as the native C port loads it (home = CRAM line 2, away = line 3). 94G and 93G use it directly. 95 PC is ported through the PC to Genesis zone map. 94S is ported through palettes/zone_map.json (snes_to_genesis) where the map is unique; unmapped SNES zones keep that system\'s zone-view colour.';
+  if(mode==='gteam')return 'A team\'s 94G jersey palette, as the native C port loads it (home = CRAM line 2, away = line 3). 94G and 93G use it directly. 95 PC is ported through the PC to Genesis zone map. 94S is ported through palettes/zone_map.json (snes_to_genesis plus snes_from_genesis_role_map for confirmed roles 33/36/40/45). SNES 42 (middle stripe / bottom sock) stays unmapped because Genesis colour C is already the yoke (SNES 38), so that index keeps the 94S zone-view colour.';
   if(mode==='pcteam')return 'A team\'s 95 PC jersey palette (HOMEPALS / AWAYPALS). 95 PC frames only: there is no cross-system map onto 94G, 93G or 94S (one Genesis zone stands for several PC zones), so those columns keep their zone-view colours.';
   if(mode==='pcguide')return 'Abdul\'s unique 95 PC guide palette. 95 PC frames only: there is no cross-system map onto 94G, 93G or 94S (one Genesis zone stands for several PC zones), so those columns keep their zone-view colours.';
   if(mode==='native')return 'Each game uses its own zone-view colours (unique per that system\'s index). No cross-system port.';
@@ -139,7 +139,7 @@ function buildPal(game, mode, team, side, base, zoneEntries){
     }else if(GENMODES.includes(mode)){
       const gp=genesisRamp(mode, team, side);
       if(game==='95PC'&&XP.map)XP.map.map.forEach((v,i)=>{if(v>=0&&gp[v])pal[i]=gp[v]});
-      else if(game==='94S'){const M=(XP.zmap&&XP.zmap.snes_to_genesis)||{};for(const[k,e]of Object.entries(M)){const gen=e&&e.genesis;if(gen!=null&&gp[gen])pal[k]=gp[gen]}}
+      else if(game==='94S'){const M=(XP.zmap&&XP.zmap.snes_to_genesis)||{};for(const[k,e]of Object.entries(M)){const gen=e&&e.genesis;if(gen!=null&&gp[gen])pal[k]=gp[gen]}const R=(XP.zmap&&XP.zmap.snes_from_genesis_role_map)||{};for(const[k,e]of Object.entries(R)){if(k==='note')continue;const gen=e&&e.genesis;if(gen!=null&&gp[gen])pal[k]=gp[gen]}}
       else{for(const k in gp)pal[k]=gp[k]}
     }
   }
