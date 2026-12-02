@@ -122,7 +122,7 @@ exclusives plus all 93G animation data (every 93G frame previews). Abdul's "93S"
 
 | what | how |
 |---|---|
-| level | **SPA** (animations) or **SPF** (frame groups). 95 PC has no SPF names and some frames are in no group, so unnamed groups are **frame ranges** (`frames 41–44`): consecutive frames of one SPA not in a named SPF; frames in no SPA and no SPF are a range marked *no SPA* (94G 838–845) |
+| level | **SPA** (animations) or **SPF** (frame groups). Named groups come from the game data: 94G / 93G / 94S from their disassembly SPF equates; **95 PC from NHL9XStudio `data/frames95pc.asm`** (47 groups, SPFskatewp 0–39 … SPFref95 1128–1133; names are the C strings in HOCKEY.EXE at 0x109030), the same source NHL9X Studio shows. Frames with no real SPF name become **frame ranges** (`frames 41–44`, id `#41-44`): consecutive frames of one SPA not in a named SPF; frames in no SPA and no SPF are a range marked *no SPA* (94G 838–845). Names are never invented. The **Other …** picker sits at the top of every column (named groups first, then frame ranges) |
 | source | game + filter + list on the left, with a preview (the sidebar player: real timings, origin-anchored fixed box) |
 | targets | one column per other game: linked, inferred, suggested, then the best candidates (ranked by census frame matches and name); **Other …** picks any. Same direction (compass), one shared clock: **Play/Pause**, **Restart**, **Step**, **Speed** run every preview in sync |
 | link / unlink | **Link** / **Unlink** on a card. Links are **transitive**: explicit links are edges, classes are computed (union-find). A pair joined only through others is **inferred** and shows its chain (`via 94G SPAskate`). Unlinking an edge recomputes the classes; an inferred pair cannot be unlinked directly (the tooltip names the edges) |
@@ -260,13 +260,13 @@ Sprite-Tagger/
            "95PC": {"anims": "data/anims_95pc.json", "frame_base": 0, "note": "..."}},
  "links": [
   {"a": "93G|spa|SPAskate", "b": "94G|spa|SPAskate", "kind": "spa", "state": "approved", "src": "human", "at": "2026-12-02T04:10:00.000Z"},
-  {"a": "94G|spf|SPFskate", "b": "95PC|spf|#41-44", "kind": "spf", "state": "approved", "src": "suggestion", "at": "...", "why": "94G SPAskate ↔ 95 PC PCSPA@1490 (32 aligned frames)"},
+  {"a": "94G|spf|SPFskate", "b": "95PC|spf|SPFskate", "kind": "spf", "state": "approved", "src": "suggestion", "at": "...", "why": "94G SPAskate ↔ 95 PC SPAskate (32 aligned frames)"},
   {"a": "94G|frame|43", "b": "95PC|frame|42", "kind": "frame", "state": "rejected", "src": "human", "at": "..."}
  ]
 }
 ```
 
-- A node is `<game>|<kind>|<id>`. `spa`: the SPA name (95 PC: `PCSPA@<offset>`). `spf`: the SPF name, or
+- A node is `<game>|<kind>|<id>`. `spa`: the SPA name (95 PC: `PCSPA@<byte offset in HOCKEY.EXE SPAtab>`; the view shows the NHL9X Studio name, e.g. PCSPA@1490 = SPAskate, stored as `alias` in `data/anims_95pc.json`). `spf`: the SPF name, or
   `#<start>-<end>` for an unnamed frame range. `frame`: the frame number in that game's own numbering
   (`frame_base`: 95 PC from 0, consoles from 1).
 - `links` are the explicit edges, both nodes of the same `kind` and of different games. `state`: `approved` (a link)

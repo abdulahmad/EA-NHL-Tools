@@ -339,7 +339,7 @@ body.am .amonly{display:inline-flex}
 .amchain{font-size:11px;color:#d2b0ff}
 .ambtns{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
 .ambtns button,.amother button,.amsugs button,.ammem{padding:2px 7px;font-size:12px;border-radius:6px}
-.amother{display:flex;gap:4px;margin-top:6px}
+.amother{display:flex;gap:4px;margin:2px 0 8px}
 .amother select{flex:1;min-width:0;font-size:12px;padding:3px 4px}
 #amlinks{margin-top:12px}
 .amclass{border:1px solid var(--line);border-radius:8px;padding:5px 7px;margin-bottom:5px;background:var(--raise)}

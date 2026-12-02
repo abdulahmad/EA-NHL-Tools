@@ -70,7 +70,7 @@ function amKey(g,kind,id){return g+'|'+kind+'|'+id}
 function amParse(k){const i=k.indexOf('|'),j=k.indexOf('|',i+1);return {game:k.slice(0,i),kind:k.slice(i+1,j),id:k.slice(j+1)}}
 function amPair(a,b){return a<b?a+'\u0001'+b:b+'\u0001'+a}
 function amLabel(k,short){const p=amParse(k);const G=AM.G[p.game];const gl=(AM_GAMES[p.game]||{}).label||p.game;
-  let n=p.id;if(p.kind==='spf'&&G&&G.spfById[p.id])n=G.spfById[p.id].name;if(p.kind==='frame')n='frame #'+p.id;
+  let n=p.id;if(p.kind==='spa'&&G&&G.byName[p.id]&&G.byName[p.id].alias)n=G.byName[p.id].alias;if(p.kind==='spf'&&G&&G.spfById[p.id])n=G.spfById[p.id].name;if(p.kind==='frame')n='frame #'+p.id;
   return short?n:gl+' '+n}
 function amExists(k){const p=amParse(k),G=AM.G[p.game];if(!G)return false;
   return p.kind==='spa'?!!G.byName[p.id]:p.kind==='spf'?!!G.spfById[p.id]:p.kind==='frame'?!!G.frames[p.id]:false}
@@ -178,7 +178,7 @@ function amDirty(){return !!AM.map&&amText()!==S.amSaved}
 
 /* ---------- source / target items ---------- */
 function amItems(g,level){const G=AM.G[g];if(!G)return [];
-  return level==='spa'?G.anims.map(a=>({key:amKey(g,'spa',a.name),name:a.name,n:Object.keys(a.dirs||{}).length})):
+  return level==='spa'?G.anims.map(a=>({key:amKey(g,'spa',a.name),name:a.alias||a.name,n:Object.keys(a.dirs||{}).length})):
     G.spf.map(s=>({key:amKey(g,'spf',s.id),name:s.name,n:s.end-s.start+1,nospa:s.nospa,named:s.named}))}
 // census frame-match score of target item vs source item (0..1), used to rank candidates only
 function amHintScore(srcKey,tgtKey){const ps=amParse(srcKey),pt=amParse(tgtKey),H=AM.hints&&AM.hints.games[ps.game]&&AM.hints.games[ps.game][pt.game];if(!H)return 0;
@@ -286,6 +286,11 @@ function amCard(srcKey,it){
     '<div class="amcname" data-tip="'+esc(amLabel(it.key)+(extra?'\n'+extra:''))+'">'+esc(it.name)+'</div>'+
     '<div class="amchips">'+amChip(st,extra)+(s&&s.conflict?amChip('conflict',s.cwhy||''):'')+(st==='inferred'&&it.chain?'<span class="amchain">via '+esc(it.chain.slice(1,-1).map(k=>amLabel(k)).join(' \u2192 '))+'</span>':'')+'</div>'+
     '<div class="ambtns">'+btns+'</div></div>'}
+function amOptions(g,all){const G=AM.G[g];const lab=it=>{const p=amParse(it.key);if(p.kind==='spf'){const s=G.spfById[p.id];return it.name+(s&&s.named?' ('+s.start+(s.end>s.start?'\u2013'+s.end:'')+')':'')}return it.name+(it.name!==p.id?' ('+p.id+')':'')};
+  const opt=it=>'<option value="'+esc(it.key)+'">'+esc(lab(it))+'</option>';
+  if(AM.level!=='spf')return all.map(opt).join('');
+  const nm=all.filter(it=>it.named),rg=all.filter(it=>!it.named);
+  return (nm.length?'<optgroup label="Named SPF groups">'+nm.map(opt).join('')+'</optgroup>':'')+(rg.length?'<optgroup label="Frame ranges (no SPF name in the game data)">'+rg.map(opt).join('')+'</optgroup>':'')}
 function amRenderCols(){
   const src=AM.src.id&&amExists(AM.src.id)?AM.src.id:null;const el=$('#amcols');
   if(!src){el.innerHTML='<div class="amdim">Pick a source animation on the left.</div>';return}
@@ -293,10 +298,10 @@ function amRenderCols(){
   el.innerHTML=games.map(g=>{const c=amCandidates(src,g);
     const sec=(t,arr)=>arr.length?'<div class="amsec">'+t+'</div>'+arr.map(it=>amCard(src,it)).join(''):'';
     return '<section class="amcol" data-game="'+g+'"><h3>'+esc(AM_GAMES[g].label)+' <span class="amdim">'+c.linked.length+' linked'+(c.sugg.length?' \u2022 '+c.sugg.length+' suggested':'')+'</span></h3>'+
-      sec('Linked',c.linked)+sec('Suggested',c.sugg)+sec('Candidates',c.cand)+
-      (c.linked.length+c.sugg.length+c.cand.length?'':'<div class="amdim">No candidates yet. Pick one below.</div>')+
       '<div class="amother"><select class="ampick" data-tip="Link any '+esc(AM_GAMES[g].label)+' '+(AM.level==='spa'?'animation':'frame group')+'"><option value="">Other '+esc(AM_GAMES[g].label)+'\u2026</option>'+
-      c.all.map(it=>'<option value="'+esc(it.key)+'">'+esc(it.name)+'</option>').join('')+'</select><button class="amlinkpick" data-ico="link" data-ico-lock data-tip="Link the picked one to the source">Link</button></div></section>'}).join('');
+      amOptions(g,c.all)+'</select><button class="amlinkpick" data-ico="link" data-ico-lock data-tip="Link the picked one to the source">Link</button></div>'+
+      sec('Linked',c.linked)+sec('Suggested',c.sugg)+sec('Candidates',c.cand)+
+      (c.linked.length+c.sugg.length+c.cand.length?'':'<div class="amdim">No candidates yet. Pick one above.</div>')+'</section>'}).join('');
   $$('#amcols .amcard').forEach(card=>{const k=card.dataset.key;amMountPreview(card.querySelector('canvas'),k,200,110);
     const q=s=>card.querySelector(s);
     if(q('.amlink'))q('.amlink').onclick=()=>amLink(src,k);
