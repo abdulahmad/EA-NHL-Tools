@@ -9,7 +9,7 @@ by={e['index']:e for e in d['entries']}
 # one short word per line under the swatch (must fit in 100 px at 16px bold)
 LINE1={32:'',33:'dark',34:'',35:'lighter',36:'dark',37:'mid-light',38:'dark',39:'',
        40:'medium',41:'light',42:'mid-dark',43:'medium',44:'light',45:'mid-dark',46:'',47:''}
-LINE2={32:'transparent',33:'skate blade',34:'black outline',35:'sleeves',36:'pants',
+LINE2={32:'transparent',33:'skate blade',34:'skate/tape',35:'sleeves',36:'pants',
        37:'socks',38:'inner yoke',39:'skin',40:'top stripe',41:'arm/waist',
        42:'mid+sock',43:'jersey',44:'jersey',45:'outer yoke',46:'stick',47:'ice shadow'}
 
@@ -20,7 +20,7 @@ def swatches():
     im=Image.new('RGB',(W,H),(20,22,28));dr=ImageDraw.Draw(im)
     dr.text((18,10),'NHL 94 SNES guide palette',font=F(32),fill=(255,255,255))
     dr.text((18,48),'One hue per part; light / medium / dark are brightness steps of that hue.',font=F(17),fill=(220,220,220))
-    dr.text((18,68),'LOCK = game colour kept.    GUESS = ambiguous zone, closest-role colour from Abdul\'s Genesis guide.',font=F(16),fill=(220,220,220))
+    dr.text((18,68),'LOCK = game colour kept (32 transparent, 34 skate / stick tape, 39 skin, 46 stick, 47 shadow).',font=F(16),fill=(220,220,220))
     y=100
     for g in groups:
         dr.text((18,y),g['part']+'   ·   '+g['hue'],font=F(22),fill=(255,220,80))
@@ -45,7 +45,7 @@ def swatches():
         y+=sw+52
     dr.rectangle([16,H-70,984,H-12],outline=(120,120,120))
     dr.text((26,H-64),'Locked: 32 transparent, 34 black, 39 skin, 46 stick, 47 shadow  (setplayercolors.asm, 56 palettes).',font=F(16),fill=(255,255,255))
-    dr.text((26,H-40),'Guesses: 33 skate, 36 pants.  38 / 45 yoke and 40 / 41 / 42 stripes are confirmed roles.',font=F(16),fill=(220,220,220))
+    dr.text((26,H-40),'33 skate blade and 36 pants confirmed.  34 is still the locked black (skate / stick tape).',font=F(16),fill=(220,220,220))
     im.save('samples/33_snes94_guide_palette.png');print('33',im.size)
 
 def compare():

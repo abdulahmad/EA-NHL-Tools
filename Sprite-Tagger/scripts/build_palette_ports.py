@@ -73,10 +73,15 @@ def main():
         'ambiguous_snes':sorted(amb),'genesis_without_snes':[g for g in range(33,48) if g not in g2s],
         'snes_confirmed_roles':{
             'note':('Abdul confirmed these 94S tagger-index roles (t1676u; waist t1677u; '
-                    'bottom sock is 42, t1679u). Census overlap in snes_to_genesis may still be listed as '
-                    'ambiguous; the SNES guide palette no longer marks 40, 42 or 45 as colour '
-                    'guesses. 38 was already a strong map to Genesis 42 (colour C), which is the '
-                    'Genesis yoke colour (PC yoke 1 and 2).'),
+                    'bottom sock is 42, t1679u; 33 skate blade, 36 pants and 34 skate / stick '
+                    'tape after the sample 40 overlay on frames 194 and 54). Census overlap in '
+                    'snes_to_genesis may still be listed as ambiguous; the SNES guide palette no '
+                    'longer marks 33, 36, 40, 42 or 45 as colour guesses. 34 is still the locked '
+                    'black (label only). 38 was already a strong map to Genesis 42 (colour C), '
+                    'which is the Genesis yoke colour (PC yoke 1 and 2).'),
+            '33':'skate blade',
+            '34':'skate / stick tape (locked black)',
+            '36':'pants',
             '37':'socks',
             '38':'inner yoke',
             '40':'top arm stripe / top waist stripe / top sock stripe / side pant front stripe',
