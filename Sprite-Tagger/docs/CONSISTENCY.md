@@ -476,6 +476,15 @@ Abdul (colour-blind): in the SNES guide palette the goalie mask is dark grey or 
 - New `goalie_snes_guide_colours` in `palettes/goalie_pc_snes_map.json`: on goalie frames only, in the 94S guide (94S frames, and 95 PC frames through the goalie map), slot 33 takes **(252, 252, 252)**. It is the one grey step of the guide (steps of 36) that no other zone uses, so colours stay unique per zone. Player frames, the shared ports, 94G / 93G and the goalie `pc_to_snes` entries are unchanged. `app.js` applies it in `applyGoaliePcSnesMap`; `am_check.py` tests it.
 - The mask stripes on a 95 PC goalie (184–189) keep their stripe greys (180 and 144); only the 33 region changed. Sample 71 is the before/after (`scripts/goalie_mask_image.py`).
 
+### GEO-42 follow-up: goalie arms use the same SNES 35 red as players (2 Dec 2026, after PR #247 and #248)
+
+Abdul: the mapping on the goalie sprites was not fixed for the arms. Correct: PR #247 changed the shared player port so SNES 35 is the whole arm base (PC 157 red going to 94S; PC 144-146 and 156-158 take SNES 35 going to 95 PC) but left `goalie_pc_snes_map.json` with `snes_primary['35']='146'`, so 94S goalie frames still showed pink 146.
+
+- **94S with the 95 PC guide, goalie frames:** slot 35 now takes **PC 157** (upper arm medium, the same red as players). `146 → 35` stays in `pc_to_snes` as a mapping fact (forearm / glove / blocker) but does not supply the slot colour. `snes_primary['35']='157'`.
+- **94S guide on 95 PC, goalie frames:** all confirmed goalie arm indices **153-158** take the SNES guide 35 colour. 153-155 (arm stripe 1 on players, SNES 40) are arm on goalies (Abdul's dotted crop). 156-158 already had 35 from the shared port.
+- **Unchanged, so the glove, blocker and mask are not broken:** 145 → 42, 151/152 → 34, 164 → 33 (lighter mask grey), 185 → 40, 188 → 42. 144-152 stay the glove set. Team slots 33-47 stay unique colours.
+- Sample 72 is the before/after on 95 PC #418 and 94S #546 (`scripts/goalie_arm_35_image.py`).
+
 ## Animation name conflicts in the approved links (GEO-43, phase 1: report only; phase 2 below)
 
 Abdul's 151 approved SPA links form 62 link classes (`data/anim_map.json`). In 54 of them every game
