@@ -497,7 +497,7 @@ Census: 361 same-direction 94S / 95 PC goalie-animation frame pairs, silhouette-
 
 ### SNES 38 and 45 besides the yoke (2 Dec 2026)
 
-Abdul asked where 38 and 45 are used on SNES other than the yoke. 94s.tags.json has no body-part region tags (only class / direction / orientation). Across non-exclude 94S frames, a position heuristic plus looking at the pixels: the main other use is the **helmet** (38: 3,295 px on 528 frames; 45: 1,806 px on 478 frames). Sample 74 is 94S #21 SPAglide S: all 20 pixels of 38 and all 19 of 45 sit on the helmet, around the face; the chest is jersey 43/44. The matching 95 PC #20 pixels are mostly yoke 161-163 (the same colours wrapping the helmet), not PC helmet 190/191. No mapping was changed.
+Abdul asked where 38 and 45 are used on SNES other than the yoke. An earlier sample 74 wrongly treated the 38/45 on 94S #21 SPAglide S as helmet; Abdul corrected that those pixels **are** the inner and outer yoke (they wrap high around the neck/shoulders; the linked 95 PC #20 pixels are yoke 161-163). 94s.tags.json has no body-part region tags, so later frames were checked by looking at the pixels and by the PC census (161-163 is yoke). A genuine other use is the **socks**: 94S #236 SPAhipchkl SE has two 45 pixels in the socks, far from the chest yoke, and they line up with 95 PC #227 socks 181 and 182 (alignment 1.00). The chest 38/45 on that frame remain the yoke. Sample 74. No mapping was changed.
 
 ## Animation name conflicts in the approved links (GEO-43, phase 1: report only; phase 2 below)
 
