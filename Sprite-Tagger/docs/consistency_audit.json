@@ -1,0 +1,169 @@
+{
+ "94G SPF: disassembly vs tagger": {
+  "first": "NHL94Genesis frames94.asm",
+  "second": "tagger anims_94g.json",
+  "n": 0,
+  "diffs": []
+ },
+ "94G SPA: disassembly vs tagger": {
+  "first": "NHL94Genesis frames94.asm",
+  "second": "tagger",
+  "n": 0,
+  "diffs": []
+ },
+ "94G SPF: disassembly vs Studio": {
+  "first": "frames94.asm",
+  "second": "NHL9XStudio data/frames94.asm",
+  "n": 0,
+  "diffs": []
+ },
+ "94G SPA: disassembly vs Studio": {
+  "first": "frames94.asm",
+  "second": "NHL9XStudio data/frames94.asm",
+  "n": 0,
+  "diffs": []
+ },
+ "94G SPF: disassembly vs C port": {
+  "first": "frames94.asm",
+  "second": "NHL94Genesis-C-Port src/anim_gen.h",
+  "n": 2,
+  "diffs": [
+   "SPFHold only in first (345)",
+   "SPFhold only in second (345)"
+  ]
+ },
+ "94G SPA names: disassembly vs C port": {
+  "first": "frames94.asm",
+  "second": "anim_gen.h",
+  "n": 0,
+  "diffs": []
+ },
+ "93G SPF: disassembly vs tagger": {
+  "first": "NHLPA93Genesis frames93.asm",
+  "second": "tagger anims_93g.json",
+  "n": 0,
+  "diffs": []
+ },
+ "93G SPA: disassembly vs tagger": {
+  "first": "frames93.asm",
+  "second": "tagger",
+  "n": 0,
+  "diffs": []
+ },
+ "93G SPF: disassembly vs Studio": {
+  "first": "frames93.asm",
+  "second": "NHL9XStudio data/frames93.asm",
+  "n": 0,
+  "diffs": []
+ },
+ "93G SPA: disassembly vs Studio": {
+  "first": "frames93.asm",
+  "second": "NHL9XStudio data/frames93.asm",
+  "n": 0,
+  "diffs": []
+ },
+ "94S SPF: disassembly vs tagger": {
+  "first": "NHL94SNES frames94s.asm",
+  "second": "tagger anims_94s.json",
+  "n": 0,
+  "diffs": []
+ },
+ "94S SPA: disassembly vs tagger": {
+  "first": "frames94s.asm",
+  "second": "tagger",
+  "n": 0,
+  "diffs": []
+ },
+ "94S SPF: disassembly vs Studio": {
+  "first": "frames94s.asm",
+  "second": "NHL9XStudio data/frames94snes.asm",
+  "n": 50,
+  "diffs": [
+   "SPFcupover only in first (225)",
+   "SPFhipl start 233 vs 225",
+   "SPFhipr start 241 vs 233",
+   "SPFshoulderl start 249 vs 241",
+   "SPFshoulderr start 257 vs 249",
+   "SPFsweep start 265 vs 257",
+   "SPFfallback start 281 vs 273",
+   "SPFfallfwd start 313 vs 305",
+   "SPFduck start 345 vs 337",
+   "SPFHold start 353 vs 345",
+   "SPFgloves only in second (353)",
+   "SPFfight only in second (354)",
+   "SPFPen start 361 vs 377",
+   "SPFgwall only in first (370)",
+   "SPFfinjury only in second (371)",
+   "SPFarrow start 374 vs 384",
+   "SPFpad start 389 vs 390",
+   "SPFreplay only in first (395)",
+   "SPFpuck start 396 vs 393",
+   "SPFlater only in second (406)",
+   "SPFgoal start 407 vs 404",
+   "SPFSiren only in first (409)",
+   "SPFfaceoff only in first (423)",
+   "SPFsmallfont only in first (433)",
+   "SPFzamboni only in first (448)",
+   "SPFflip only in first (449)",
+   "SPFstumble only in first (457)",
+   "SPFhook only in first (481)",
+   "SPFcatch only in first (497)",
+   "SPFbglass only in first (513)",
+   "SPFcrosscheck only in first (518)",
+   "SPFGoalie only in first (534)",
+   "SPFgready only in first (646)",
+   "SPFgdive only in first (662)",
+   "SPFgpoke only in first (678)",
+   "SPFgcover only in first (694)",
+   "SPFgbutterfly only in first (718)",
+   "SPFgsprawll only in first (742)",
+   "SPFgsprawlr only in first (766)",
+   "SPFpump2 only in first (790)",
+   "SPFunused only in first (821)",
+   "SPFboardfront only in first (832)",
+   "SPFboardright only in first (848)",
+   "SPFboardback only in first (864)",
+   "SPFboardleft only in first (880)",
+   "SPFbenchcheck only in first (896)",
+   "SPFbench only in first (917)",
+   "SPFbigfont only in first (929)",
+   "SPFhat only in first (967)",
+   "SPFhatshadow only in first (976)"
+  ]
+ },
+ "94S SPA: disassembly vs Studio": {
+  "first": "frames94s.asm",
+  "second": "NHL9XStudio data/frames94snes.asm",
+  "n": 0,
+  "diffs": []
+ },
+ "95PC SPA: SPAtab vs tagger": {
+  "first": "NHL95PC SPAtab (035_C9078)",
+  "second": "tagger anims_95pc.json",
+  "n": 0,
+  "diffs": []
+ },
+ "95PC SPA names: decompilation consts.h vs Studio": {
+  "first": "NHL95PC src/c/include/consts.h (word offsets)",
+  "second": "NHL9XStudio frames95pc.asm names (via tagger alias)",
+  "n": 10,
+  "diffs": [
+   "SPAsweep (consts.h) vs Studio name SPAsweepchk at PCSPA@2834",
+   "SPAholdchkair (consts.h) vs Studio name SPAHold at PCSPA@3186",
+   "SPAholdchk (consts.h) vs Studio name SPAhook at PCSPA@4326",
+   "SPArefglidesig (consts.h) vs Studio name SPAarmupglide at PCSPA@5782",
+   "SPArefskatesig (consts.h) vs Studio name SPAarmupskate at PCSPA@5830",
+   "SPArefstopsig (consts.h) vs Studio name SPAarmupstop at PCSPA@6070",
+   "SPAblockslide (consts.h) vs Studio name SPAblockleft at PCSPA@10122",
+   "SPAblockslide2 (consts.h) vs Studio name SPAblockright at PCSPA@10298",
+   "SPAblockhigh (consts.h) vs Studio name SPAblockfront at PCSPA@10474",
+   "SPAblocklow (consts.h) vs Studio name SPAblockknee at PCSPA@10586"
+  ]
+ },
+ "95PC SPA: SPAtab vs Studio names by order": {
+  "first": "SPAtab",
+  "second": "NHL9XStudio frames95pc.asm",
+  "n": 0,
+  "diffs": []
+ }
+}

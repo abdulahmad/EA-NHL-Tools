@@ -17,7 +17,7 @@ const AM_ABOUT='Animation Map for the Sprite Tagger. links: explicit links betwe
 const AM_DIRN=['N','NE','E','SE','S','SW','W','NW'];
 const AM_TICK_SPF=8;   // SPF-group preview: ticks per frame
 const AM={open:false,loaded:false,loading:null,G:{},hints:null,map:null,level:'spa',src:{game:'94G',id:null},dir:'4',
-  playing:true,speed:1,clock:0,last:0,cls:null,sug:null,ver:0,hist:[],histI:-1,filter:'',bmp:new Map(),cards:[],raf:0,hint:''};
+  playing:true,speed:1,size:0,clock:0,last:0,cls:null,sug:null,ver:0,hist:[],histI:-1,filter:'',bmp:new Map(),cards:[],raf:0,hint:''};
 
 /* ---------- loading ---------- */
 function amDecodeFrames(j){const out={};for(const[k,v]of Object.entries(j.frames)){const b=atob(v.b64),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);out[k]={w:v.w,h:v.h,px:a}}return out}
@@ -212,11 +212,24 @@ function amSeq(k){const p=amParse(k),G=AM.G[p.game];if(!G)return null;
 function amBox(g,seq){const G=AM.G[g];let L=0,R=1,T=0,B=1;for(const f of seq.f){const fr=G.frames[f];if(!fr)continue;const[ox,oy]=amOrigin(G,f);
   L=Math.max(L,ox);R=Math.max(R,fr.w-ox);T=Math.max(T,oy);B=Math.max(B,fr.h-oy)}return {ox:L,oy:T,w:Math.max(1,L+R),h:Math.max(1,T+B)}}
 function amStepAt(seq,clockMs){const tot=seq.t.reduce((a,b)=>a+b,0)||1;let tk=Math.floor(clockMs*seq.hz/1000)%tot;for(let i=0;i<seq.t.length;i++){if(tk<seq.t[i])return i;tk-=seq.t[i]}return 0}
+// Previews: every card uses one shared integer scale and one box centred on the sprite origin (0,0), the
+// game's frame anchor (Genesis/SNES piece origin, 95 PC SPIT xOffset/yOffset; data/origins_*.json). The box
+// is the largest extent around 0,0 over every frame of every visible preview, so all cards match and nothing
+// jitters. Nearest-neighbour only. AM.size: 0 = auto (largest scale that fits the narrowest card), else 1..6.
+function amExtent(g,seq){const G=AM.G[g];let L=1,R=1,T=1,B=1;for(const f of seq.f){const fr=G.frames[f];if(!fr)continue;const[ox,oy]=amOrigin(G,f);
+  L=Math.max(L,ox);R=Math.max(R,fr.w-ox);T=Math.max(T,oy);B=Math.max(B,fr.h-oy)}return {hw:Math.max(L,R),hh:Math.max(T,B)}}
 function amMountPreview(cv,k,maxW,maxH){const seq=amSeq(k);const g=amParse(k).game;if(!seq||!seq.f.length){cv.width=40;cv.height=20;return null}
-  const box=amBox(g,seq);cv.width=box.w;cv.height=box.h;const s=Math.max(1,Math.floor(Math.min(maxW/box.w,maxH/box.h)));
-  cv.style.width=box.w*s+'px';cv.style.height=box.h*s+'px';const card={cv,k,g,seq,box,i:-1};AM.cards.push(card);amDrawCard(card,true);return card}
-function amDrawCard(c,force){const i=amStepAt(c.seq,AM.clock);if(!force&&i===c.i)return;c.i=i;const ctx=c.cv.getContext('2d');ctx.imageSmoothingEnabled=false;
-  ctx.fillStyle='#3a3a3a';ctx.fillRect(0,0,c.box.w,c.box.h);const f=c.seq.f[i],G=AM.G[c.g],b=amFrameBmp(c.g,f);
+  const card={cv,k,g,seq,ext:amExtent(g,seq),maxW,maxH,i:-1};AM.cards.push(card);amLayout();return card}
+function amLayout(){AM.cards=AM.cards.filter(c=>c.cv.isConnected);if(!AM.cards.length)return;
+  let hw=1,hh=1,mw=1e9,mh=1e9;for(const c of AM.cards){hw=Math.max(hw,c.ext.hw);hh=Math.max(hh,c.ext.hh);mw=Math.min(mw,c.maxW);mh=Math.min(mh,c.maxH)}
+  const w=2*hw,h=2*hh;const auto=Math.max(1,Math.floor(Math.min(mw/w,mh/h)));const s=AM.size>0?AM.size:auto;AM.scaleNow=s;
+  const box={ox:hw,oy:hh,w,h};
+  for(const c of AM.cards){c.box=box;c.scale=s;if(c.cv.width!==w)c.cv.width=w;if(c.cv.height!==h)c.cv.height=h;c.cv.style.width=w*s+'px';c.cv.style.height=h*s+'px';c.cv.dataset.scale=s;amDrawCard(c,true)}
+  const z=$('#amsizeinfo');if(z)z.textContent=AM.size>0?'':'('+s+'x)'}
+function amDrawCard(c,force){if(!c.box)return;const i=amStepAt(c.seq,AM.clock);if(!force&&i===c.i)return;c.i=i;const ctx=c.cv.getContext('2d');ctx.imageSmoothingEnabled=false;
+  ctx.fillStyle='#3a3a3a';ctx.fillRect(0,0,c.box.w,c.box.h);
+  ctx.fillStyle='rgba(255,255,255,0.13)';ctx.fillRect(c.box.ox,0,1,c.box.h);ctx.fillRect(0,c.box.oy,c.box.w,1);   // faint crosshair at 0,0
+  const f=c.seq.f[i],G=AM.G[c.g],b=amFrameBmp(c.g,f);
   if(b){const[ox,oy]=amOrigin(G,f);ctx.drawImage(b,c.box.ox-ox,c.box.oy-oy)}
   c.cv.dataset.frame=f;c.cv.dataset.step=i}
 function amTick(ts){AM.raf=0;if(!AM.open)return;if(AM.playing){if(AM.last)AM.clock+=(ts-AM.last)*AM.speed;AM.last=ts}else AM.last=0;
@@ -269,7 +282,7 @@ function amRenderSide(){
   $('#amsrc').innerHTML='<div class="amsrchead"><b>'+esc(AM_GAMES[g].label)+'</b> \u2022 '+(lv==='spa'?'SPA animations':'SPF frame groups')+' ('+items.length+')</div>'+
     '<div id="amprevwrap">'+(src?'<canvas id="amsrccv"></canvas><div class="amprevname">'+esc(amLabel(src))+'</div><div id="amsrcinfo" class="amdim"></div>':'<div class="amdim">Pick a source on the list below.</div>')+'</div>'+
     '<div id="amlist">'+items.map(row).join('')+'</div>';
-  if(src){const c=amMountPreview($('#amsrccv'),src,230,150);if(c){c.src=true;const sq=c.seq;
+  if(src){const c=amMountPreview($('#amsrccv'),src,230,230);if(c){c.src=true;const sq=c.seq;
     $('#amsrcinfo').textContent=(sq.dir!=null?'Direction '+AM_DIRN[sq.dir]+(sq.same?'':' (no '+AM_DIRN[AM.dir]+' in this animation)')+' \u2022 ':'')+sq.f.length+' steps \u2022 frames '+amUniq(sq.f).slice(0,10).join(', ')+(amUniq(sq.f).length>10?'\u2026':'')}}
   $$('#amlist .amrow').forEach(r=>r.onclick=()=>{AM.src.id=r.dataset.key;amRender()});
   const on=$('#amlist .amrow.on');if(on)on.scrollIntoView({block:'nearest'})}
@@ -302,7 +315,7 @@ function amRenderCols(){
       amOptions(g,c.all)+'</select><button class="amlinkpick" data-ico="link" data-ico-lock data-tip="Link the picked one to the source">Link</button></div>'+
       sec('Linked',c.linked)+sec('Suggested',c.sugg)+sec('Candidates',c.cand)+
       (c.linked.length+c.sugg.length+c.cand.length?'':'<div class="amdim">No candidates yet. Pick one above.</div>')+'</section>'}).join('');
-  $$('#amcols .amcard').forEach(card=>{const k=card.dataset.key;amMountPreview(card.querySelector('canvas'),k,200,110);
+  $$('#amcols .amcard').forEach(card=>{const k=card.dataset.key;amMountPreview(card.querySelector('canvas'),k,200,200);
     const q=s=>card.querySelector(s);
     if(q('.amlink'))q('.amlink').onclick=()=>amLink(src,k);
     if(q('.amunlink'))q('.amunlink').onclick=()=>amUnlink(src,k);
@@ -340,7 +353,7 @@ function amWire(){
   $('#amplay').onclick=()=>{AM.playing=!AM.playing;AM.last=0;amSyncPlay()};
   $('#amrestart').onclick=()=>amRestart();
   $('#amstep').onclick=()=>amStep();
-  $('#amspeed').onchange=()=>{AM.speed=+$('#amspeed').value||1};
+  $('#amspeed').onchange=()=>{AM.speed=+$('#amspeed').value||1};$('#amsize').onchange=()=>{AM.size=+$('#amsize').value||0;amLayout()};
   $('#amdl').onclick=()=>{if(AM.map)dl(AM_FILE,amText())};
 }
 function amKeyDown(e){
