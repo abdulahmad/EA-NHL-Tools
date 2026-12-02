@@ -57,6 +57,7 @@ function setData(t,f,z){
   buildFilter();resetHist();
   if(CZ.open&&!(GAMES[S.game]&&GAMES[S.game].czones))czClose();else if(CZ.open)czBtn();
   render();updateSide();
+  if(typeof AM!=='undefined'&&AM.open&&AM.loaded){amFollowSheetGame();amSyncPal();amRender()}
 }
 
 const GROUPC={outline:[0,0,0],skin:[255,200,160],arm:[255,140,0],yoke:[255,235,0],jersey:[70,130,255],pants:[190,60,255],socks:[0,215,255],
