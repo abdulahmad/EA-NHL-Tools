@@ -6,6 +6,140 @@
  "palette_zones": "../zones/genesis94.json",
  "frames_file": "../frames/94g.frames.json",
  "about": "Colour Zones data for the Sprite Tagger. zones: per palette index, an optional name and a list of sub-names (what is inside that zone). labels: per frame, per \"<index>/<sub id>\", the pixels (runs over the row-major frame bitmap) given that sub-name, with state suggested or approved. Frame pixels are never changed.",
- "zones": {},
- "labels": {}
+ "zones": {
+  "33": {
+   "name": "",
+   "subs": [
+    {
+     "id": "s1",
+     "name": "left skate blade"
+    },
+    {
+     "id": "s2",
+     "name": "right skate blade"
+    }
+   ],
+   "next": 3,
+   "status": "labelled"
+  },
+  "34": {
+   "name": "",
+   "subs": [
+    {
+     "id": "s1",
+     "name": "left glove"
+    },
+    {
+     "id": "s2",
+     "name": "right glove"
+    },
+    {
+     "id": "s3",
+     "name": "left skate"
+    },
+    {
+     "id": "s4",
+     "name": "right skate"
+    },
+    {
+     "id": "s5",
+     "name": "left eye"
+    },
+    {
+     "id": "s6",
+     "name": "right eye"
+    }
+   ],
+   "next": 7,
+   "status": "labelled"
+  },
+  "37": {
+   "name": "",
+   "subs": [
+    {
+     "id": "s1",
+     "name": "left pant"
+    },
+    {
+     "id": "s2",
+     "name": "right pant"
+    }
+   ],
+   "next": 3,
+   "status": "labelled"
+  }
+ },
+ "labels": {
+  "36": {
+   "33/s1": {
+    "runs": [[685,2]],
+    "state": "approved",
+    "src": "human"
+   },
+   "33/s2": {
+    "runs": [[618,2],[644,1]],
+    "state": "approved",
+    "src": "human"
+   }
+  },
+  "37": {
+   "34/s4": {
+    "runs": [[546,3],[571,2]],
+    "state": "approved",
+    "src": "human"
+   },
+   "34/s3": {
+    "runs": [[642,2],[663,6],[686,7]],
+    "state": "approved",
+    "src": "human"
+   },
+   "34/s1": {
+    "runs": [[421,1],[444,2],[468,1]],
+    "state": "approved",
+    "src": "human"
+   }
+  },
+  "349": {
+   "34/s5": {
+    "runs": [[352,1]],
+    "state": "approved",
+    "src": "human"
+   },
+   "34/s6": {
+    "runs": [[350,1]],
+    "state": "approved",
+    "src": "human"
+   },
+   "34/s1": {
+    "runs": [[525,2],[548,4],[572,4],[596,3]],
+    "state": "approved",
+    "src": "human"
+   },
+   "34/s2": {
+    "runs": [[486,2],[510,2],[513,1],[534,4],[559,3]],
+    "state": "approved",
+    "src": "human"
+   },
+   "34/s3": {
+    "runs": [[785,1],[787,1],[809,3],[833,3]],
+    "state": "approved",
+    "src": "human"
+   },
+   "34/s4": {
+    "runs": [[777,1],[779,1],[801,3],[825,3]],
+    "state": "approved",
+    "src": "human"
+   },
+   "37/s1": {
+    "runs": [[618,1],[642,1],[666,1],[690,1]],
+    "state": "approved",
+    "src": "human"
+   },
+   "37/s2": {
+    "runs": [[539,1],[563,1],[586,3],[610,2],[633,2],[657,2],[682,1]],
+    "state": "approved",
+    "src": "human"
+   }
+  }
+ }
 }
