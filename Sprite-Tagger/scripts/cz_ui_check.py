@@ -1,6 +1,7 @@
 """Headless check of the Colour Zones header/toolbar, hover outline and zone picking + samples 24–26
 (samples/24_94g_colour_zones_hover.png, samples/25_94g_studio_buttons.png, samples/26_94g_toolbar_layout.png,
-1000 px wide). Needs serve.py on 127.0.0.1:8765 and playwright. Saves are intercepted, so nothing on disk changes."""
+samples/27_94g_compact_compass.png, 1000 px wide). Needs serve.py on 127.0.0.1:8765 and playwright.
+Saves are intercepted, so nothing on disk changes."""
 import os,glob,json,colorsys
 from playwright.sync_api import sync_playwright
 U='http://127.0.0.1:8765/';OUT=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'samples')
@@ -93,7 +94,9 @@ with sync_playwright() as p:
         &&same('NW','W','x')&&same('W','SW','x')&&same('N','S','x')&&same('NE','E','x')&&same('E','SE','x')
         &&above('N','W')&&above('W','S')&&left('W','E')&&left('NW','N')&&left('N','NE')&&grid.length===3
         &&!!c.querySelector('.compass-mid');
-      return {ok,cols:cs.gridTemplateColumns,n:need.length}}"""
+      const h=c.getBoundingClientRect().height,bh=btns.N.h;
+      const compact=h>=44&&h<=52&&bh>=14&&bh<=18;
+      return {ok:ok&&compact,cols:cs.gridTemplateColumns,n:need.length,h,bh}}"""
     def check_layout(w):
         bad=pg.evaluate(GROUP_WRAP)
         ok(not bad,'at %d px no group wraps internally%s'%(w,(' — '+'; '.join(bad)) if bad else ''))
@@ -102,18 +105,21 @@ with sync_playwright() as p:
             for name in ('Edit','File','Views','Class','Direction','Actions'):
                 ok(name in titles,'at %d px the %s group is present'%(w,name))
             comp=pg.evaluate(COMPASS)
-            ok(comp and comp.get('ok'),'at %d px the direction compass is a 3x3 grid of 8 buttons (%s)'%(w,comp))
+            ok(comp and comp.get('ok'),'at %d px the direction compass is a compact 3x3 grid (~46-50 px tall, 8 buttons) (%s)'%(w,comp))
         else:
             for name in ('Edit','File','Views','Frame','Sprites','Zoom','Tool','Mode','Label'):
                 ok(name in titles,'at %d px Colour Zones has a %s group'%(w,name))
     check_layout(1000)
-    # sample 25: header and tag bar (stacked buttons in labelled groups). sample 26: the organised layout, including the compass.
+    pg.hover('#tagbar .compass button[data-dir="N"]');pg.wait_for_timeout(60)
+    ok(pg.is_visible('#tip') and 'N' in pg.inner_text('#tip'),'compass button shows an instant tooltip')
+    # sample 25: header and tag bar (stacked buttons in labelled groups). sample 26/27: the organised layout, including the compact compass.
     pg.mouse.move(1,1);pg.wait_for_timeout(80)
     box=pg.evaluate("()=>{const t=document.querySelector('#top');const r=t.getBoundingClientRect();return {h:Math.min(1000,Math.ceil(r.bottom)+12)}}")
     h=max(140,box['h'])
     pg.screenshot(path=os.path.join(OUT,'25_94g_studio_buttons.png'),clip={'x':0,'y':0,'width':1000,'height':h})
     stt=pg.evaluate("()=>{const s=document.querySelector('#status');const r=s?s.getBoundingClientRect():null;const t=document.querySelector('#top').getBoundingClientRect();return {h:Math.min(1000,Math.ceil((r?r.bottom:t.bottom)+16))}}")
     pg.screenshot(path=os.path.join(OUT,'26_94g_toolbar_layout.png'),clip={'x':0,'y':0,'width':1000,'height':max(h,stt['h'])})
+    pg.screenshot(path=os.path.join(OUT,'27_94g_compact_compass.png'),clip={'x':0,'y':0,'width':1000,'height':max(h,stt['h'])})
     # narrow width: groups still wrap as wholes, compass stays 3x3, no overflow
     pg.set_viewport_size({'width':700,'height':760});pg.wait_for_timeout(80)
     st=stack('#save')
