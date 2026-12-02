@@ -773,7 +773,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "faces E: SPAgpoke slot 2"
+    "why": "faces E: SPAgoaliepoke slot 2"
    },
    "orientation": {
     "value": null,
@@ -797,7 +797,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "faces S: SPAgpoke slot 4"
+    "why": "faces S: SPAgoaliepoke slot 4"
    },
    "orientation": {
     "value": "in_between",
@@ -817,7 +817,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "faces S: SPAgpoke slot 4"
+    "why": "faces S: SPAgoaliepoke slot 4"
    },
    "orientation": {
     "value": "upright",
@@ -837,7 +837,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SW: SPAgpoke slot 5"
+    "why": "faces SW: SPAgoaliepoke slot 5"
    },
    "orientation": {
     "value": "in_between",
@@ -857,7 +857,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SW: SPAgpoke slot 5"
+    "why": "faces SW: SPAgoaliepoke slot 5"
    },
    "orientation": {
     "value": "in_between",
@@ -877,7 +877,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NW: SPAgpoke slot 7"
+    "why": "faces NW: SPAgoaliepoke slot 7"
    },
    "orientation": {
     "value": null,
@@ -901,7 +901,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "faces N: SPAgcover2 slot 0; SPAgcover slot 0"
+    "why": "faces N: SPAgoalieknee slot 0; SPAgokneehold slot 0"
    },
    "orientation": {
     "value": "in_between",
@@ -921,7 +921,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "faces N: SPAgcover2 slot 0; SPAgcover slot 0"
+    "why": "faces N: SPAgoalieknee slot 0; SPAgokneehold slot 0"
    },
    "orientation": {
     "value": null,
@@ -945,7 +945,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NE: SPAgcover2 slot 1; SPAgcover slot 1"
+    "why": "faces NE: SPAgoalieknee slot 1; SPAgokneehold slot 1"
    },
    "orientation": {
     "value": null,
@@ -969,7 +969,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NE: SPAgcover2 slot 1; SPAgcover slot 1"
+    "why": "faces NE: SPAgoalieknee slot 1; SPAgokneehold slot 1"
    },
    "orientation": {
     "value": null,
@@ -993,7 +993,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "faces E: SPAgcover2 slot 2; SPAgcover slot 2"
+    "why": "faces E: SPAgoalieknee slot 2; SPAgokneehold slot 2"
    },
    "orientation": {
     "value": null,
@@ -1017,7 +1017,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "faces E: SPAgcover2 slot 2; SPAgcover slot 2"
+    "why": "faces E: SPAgoalieknee slot 2; SPAgokneehold slot 2"
    },
    "orientation": {
     "value": null,
@@ -1041,7 +1041,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SE: SPAgcover2 slot 3; SPAgcover slot 3"
+    "why": "faces SE: SPAgoalieknee slot 3; SPAgokneehold slot 3"
    },
    "orientation": {
     "value": null,
@@ -1065,7 +1065,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SE: SPAgcover2 slot 3; SPAgcover slot 3"
+    "why": "faces SE: SPAgoalieknee slot 3; SPAgokneehold slot 3"
    },
    "orientation": {
     "value": null,
@@ -1089,7 +1089,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "faces S: SPAgcover2 slot 4; SPAgcover slot 4"
+    "why": "faces S: SPAgoalieknee slot 4; SPAgokneehold slot 4"
    },
    "orientation": {
     "value": null,
@@ -1113,7 +1113,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "faces S: SPAgcover2 slot 4; SPAgcover slot 4"
+    "why": "faces S: SPAgoalieknee slot 4; SPAgokneehold slot 4"
    },
    "orientation": {
     "value": null,
@@ -1137,7 +1137,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SW: SPAgcover2 slot 5; SPAgcover slot 5"
+    "why": "faces SW: SPAgoalieknee slot 5; SPAgokneehold slot 5"
    },
    "orientation": {
     "value": null,
@@ -1161,7 +1161,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SW: SPAgcover2 slot 5; SPAgcover slot 5"
+    "why": "faces SW: SPAgoalieknee slot 5; SPAgokneehold slot 5"
    },
    "orientation": {
     "value": null,
@@ -1185,7 +1185,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "faces W: SPAgcover2 slot 6; SPAgcover slot 6"
+    "why": "faces W: SPAgoalieknee slot 6; SPAgokneehold slot 6"
    },
    "orientation": {
     "value": null,
@@ -1209,7 +1209,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NW: SPAgcover2 slot 7; SPAgcover slot 7"
+    "why": "faces NW: SPAgoalieknee slot 7; SPAgokneehold slot 7"
    },
    "orientation": {
     "value": null,
@@ -1233,7 +1233,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NW: SPAgcover2 slot 7; SPAgcover slot 7"
+    "why": "faces NW: SPAgoalieknee slot 7; SPAgokneehold slot 7"
    },
    "orientation": {
     "value": null,
@@ -1257,7 +1257,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "faces N: SPAgbutterfly slot 0"
+    "why": "faces N: SPAgofallback slot 0"
    },
    "orientation": {
     "value": "in_between",
@@ -1277,7 +1277,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "faces N: SPAgbutterfly slot 0"
+    "why": "faces N: SPAgofallback slot 0"
    },
    "orientation": {
     "value": null,
@@ -1301,7 +1301,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NE: SPAgbutterfly slot 1"
+    "why": "faces NE: SPAgofallback slot 1"
    },
    "orientation": {
     "value": null,
@@ -1325,7 +1325,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "faces E: SPAgbutterfly slot 2"
+    "why": "faces E: SPAgofallback slot 2"
    },
    "orientation": {
     "value": "in_between",
@@ -1345,7 +1345,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SE: SPAgbutterfly slot 3"
+    "why": "faces SE: SPAgofallback slot 3"
    },
    "orientation": {
     "value": "in_between",
@@ -1365,7 +1365,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SE: SPAgbutterfly slot 3"
+    "why": "faces SE: SPAgofallback slot 3"
    },
    "orientation": {
     "value": "in_between",
@@ -1385,7 +1385,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "faces S: SPAgbutterfly slot 4"
+    "why": "faces S: SPAgofallback slot 4"
    },
    "orientation": {
     "value": "in_between",
@@ -1405,7 +1405,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SW: SPAgbutterfly slot 5"
+    "why": "faces SW: SPAgofallback slot 5"
    },
    "orientation": {
     "value": "in_between",
@@ -1425,7 +1425,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SW: SPAgbutterfly slot 5"
+    "why": "faces SW: SPAgofallback slot 5"
    },
    "orientation": {
     "value": "in_between",
@@ -1445,7 +1445,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SW: SPAgbutterfly slot 5"
+    "why": "faces SW: SPAgofallback slot 5"
    },
    "orientation": {
     "value": null,
@@ -1469,7 +1469,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NW: SPAgbutterfly slot 7"
+    "why": "faces NW: SPAgofallback slot 7"
    },
    "orientation": {
     "value": "in_between",
@@ -1489,7 +1489,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NW: SPAgbutterfly slot 7"
+    "why": "faces NW: SPAgofallback slot 7"
    },
    "orientation": {
     "value": null,
@@ -1513,7 +1513,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "faces N: SPAgsprawll slot 0"
+    "why": "faces N: SPAgofallglove slot 0"
    },
    "orientation": {
     "value": null,
@@ -1537,7 +1537,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "faces N: SPAgsprawll slot 0"
+    "why": "faces N: SPAgofallglove slot 0"
    },
    "orientation": {
     "value": null,
@@ -1561,7 +1561,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "faces N: SPAgsprawll slot 0"
+    "why": "faces N: SPAgofallglove slot 0"
    },
    "orientation": {
     "value": null,
@@ -1585,7 +1585,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NE: SPAgsprawll slot 1"
+    "why": "faces NE: SPAgofallglove slot 1"
    },
    "orientation": {
     "value": null,
@@ -1609,7 +1609,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NE: SPAgsprawll slot 1"
+    "why": "faces NE: SPAgofallglove slot 1"
    },
    "orientation": {
     "value": null,
@@ -1633,7 +1633,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "faces E: SPAgsprawll slot 2"
+    "why": "faces E: SPAgofallglove slot 2"
    },
    "orientation": {
     "value": "in_between",
@@ -1653,7 +1653,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "faces E: SPAgsprawll slot 2"
+    "why": "faces E: SPAgofallglove slot 2"
    },
    "orientation": {
     "value": null,
@@ -1677,7 +1677,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SE: SPAgsprawll slot 3"
+    "why": "faces SE: SPAgofallglove slot 3"
    },
    "orientation": {
     "value": null,
@@ -1701,7 +1701,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SE: SPAgsprawll slot 3"
+    "why": "faces SE: SPAgofallglove slot 3"
    },
    "orientation": {
     "value": null,
@@ -1725,7 +1725,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SE: SPAgsprawll slot 3"
+    "why": "faces SE: SPAgofallglove slot 3"
    },
    "orientation": {
     "value": null,
@@ -1749,7 +1749,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "faces S: SPAgsprawll slot 4"
+    "why": "faces S: SPAgofallglove slot 4"
    },
    "orientation": {
     "value": null,
@@ -1773,7 +1773,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "faces S: SPAgsprawll slot 4"
+    "why": "faces S: SPAgofallglove slot 4"
    },
    "orientation": {
     "value": null,
@@ -1797,7 +1797,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SW: SPAgsprawll slot 5"
+    "why": "faces SW: SPAgofallglove slot 5"
    },
    "orientation": {
     "value": "in_between",
@@ -1817,7 +1817,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SW: SPAgsprawll slot 5"
+    "why": "faces SW: SPAgofallglove slot 5"
    },
    "orientation": {
     "value": null,
@@ -1841,7 +1841,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SW: SPAgsprawll slot 5"
+    "why": "faces SW: SPAgofallglove slot 5"
    },
    "orientation": {
     "value": null,
@@ -1865,7 +1865,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "faces W: SPAgsprawll slot 6"
+    "why": "faces W: SPAgofallglove slot 6"
    },
    "orientation": {
     "value": null,
@@ -1889,7 +1889,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NW: SPAgsprawll slot 7"
+    "why": "faces NW: SPAgofallglove slot 7"
    },
    "orientation": {
     "value": "in_between",
@@ -1909,7 +1909,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NW: SPAgsprawll slot 7"
+    "why": "faces NW: SPAgofallglove slot 7"
    },
    "orientation": {
     "value": null,
@@ -1933,7 +1933,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "faces N: SPAgsprawlr slot 0"
+    "why": "faces N: SPAgofallstick slot 0"
    },
    "orientation": {
     "value": null,
@@ -1957,7 +1957,7 @@
     "value": "N",
     "src": "table",
     "conf": 0.95,
-    "why": "faces N: SPAgsprawlr slot 0"
+    "why": "faces N: SPAgofallstick slot 0"
    },
    "orientation": {
     "value": null,
@@ -1981,7 +1981,7 @@
     "value": "NE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NE: SPAgsprawlr slot 1"
+    "why": "faces NE: SPAgofallstick slot 1"
    },
    "orientation": {
     "value": "in_between",
@@ -2001,7 +2001,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "faces E: SPAgsprawlr slot 2"
+    "why": "faces E: SPAgofallstick slot 2"
    },
    "orientation": {
     "value": "in_between",
@@ -2021,7 +2021,7 @@
     "value": "E",
     "src": "table",
     "conf": 0.95,
-    "why": "faces E: SPAgsprawlr slot 2"
+    "why": "faces E: SPAgofallstick slot 2"
    },
    "orientation": {
     "value": null,
@@ -2045,7 +2045,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SE: SPAgsprawlr slot 3"
+    "why": "faces SE: SPAgofallstick slot 3"
    },
    "orientation": {
     "value": "in_between",
@@ -2065,7 +2065,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SE: SPAgsprawlr slot 3"
+    "why": "faces SE: SPAgofallstick slot 3"
    },
    "orientation": {
     "value": null,
@@ -2089,7 +2089,7 @@
     "value": "SE",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SE: SPAgsprawlr slot 3"
+    "why": "faces SE: SPAgofallstick slot 3"
    },
    "orientation": {
     "value": null,
@@ -2113,7 +2113,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "faces S: SPAgsprawlr slot 4"
+    "why": "faces S: SPAgofallstick slot 4"
    },
    "orientation": {
     "value": "in_between",
@@ -2133,7 +2133,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "faces S: SPAgsprawlr slot 4"
+    "why": "faces S: SPAgofallstick slot 4"
    },
    "orientation": {
     "value": "in_between",
@@ -2153,7 +2153,7 @@
     "value": "S",
     "src": "table",
     "conf": 0.95,
-    "why": "faces S: SPAgsprawlr slot 4"
+    "why": "faces S: SPAgofallstick slot 4"
    },
    "orientation": {
     "value": null,
@@ -2177,7 +2177,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SW: SPAgsprawlr slot 5"
+    "why": "faces SW: SPAgofallstick slot 5"
    },
    "orientation": {
     "value": "in_between",
@@ -2197,7 +2197,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SW: SPAgsprawlr slot 5"
+    "why": "faces SW: SPAgofallstick slot 5"
    },
    "orientation": {
     "value": null,
@@ -2221,7 +2221,7 @@
     "value": "SW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces SW: SPAgsprawlr slot 5"
+    "why": "faces SW: SPAgofallstick slot 5"
    },
    "orientation": {
     "value": null,
@@ -2245,7 +2245,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "faces W: SPAgsprawlr slot 6"
+    "why": "faces W: SPAgofallstick slot 6"
    },
    "orientation": {
     "value": "in_between",
@@ -2265,7 +2265,7 @@
     "value": "W",
     "src": "table",
     "conf": 0.95,
-    "why": "faces W: SPAgsprawlr slot 6"
+    "why": "faces W: SPAgofallstick slot 6"
    },
    "orientation": {
     "value": null,
@@ -2289,7 +2289,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NW: SPAgsprawlr slot 7"
+    "why": "faces NW: SPAgofallstick slot 7"
    },
    "orientation": {
     "value": "in_between",
@@ -2309,7 +2309,7 @@
     "value": "NW",
     "src": "table",
     "conf": 0.95,
-    "why": "faces NW: SPAgsprawlr slot 7"
+    "why": "faces NW: SPAgofallstick slot 7"
    },
    "orientation": {
     "value": null,

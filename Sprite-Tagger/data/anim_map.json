@@ -20653,7 +20653,7 @@
    "at": "2026-12-02T17:59:15.745Z"
   },
   {
-   "a": "94S|spa|SPAgbutterfly",
+   "a": "94S|spa|SPAgofallback",
    "b": "95PC|spa|PCSPA@9018",
    "kind": "spa",
    "state": "approved",
@@ -20661,7 +20661,7 @@
    "at": "2026-12-02T18:04:03.886Z"
   },
   {
-   "a": "94S|spa|SPAgcover2",
+   "a": "94S|spa|SPAgoalieknee",
    "b": "95PC|spa|PCSPA@8602",
    "kind": "spa",
    "state": "approved",
@@ -20669,7 +20669,7 @@
    "at": "2026-12-02T18:02:45.624Z"
   },
   {
-   "a": "94S|spa|SPAgcover",
+   "a": "94S|spa|SPAgokneehold",
    "b": "95PC|spa|PCSPA@8810",
    "kind": "spa",
    "state": "approved",
@@ -20677,7 +20677,7 @@
    "at": "2026-12-02T18:03:00.336Z"
   },
   {
-   "a": "94S|spa|SPAgpoke",
+   "a": "94S|spa|SPAgoaliepoke",
    "b": "95PC|spa|PCSPA@8490",
    "kind": "spa",
    "state": "approved",
@@ -20685,7 +20685,7 @@
    "at": "2026-12-02T18:01:52.010Z"
   },
   {
-   "a": "94S|spa|SPAgsprawll",
+   "a": "94S|spa|SPAgofallglove",
    "b": "95PC|spa|PCSPA@9130",
    "kind": "spa",
    "state": "approved",
@@ -20693,7 +20693,7 @@
    "at": "2026-12-02T18:04:14.656Z"
   },
   {
-   "a": "94S|spa|SPAgsprawlr",
+   "a": "94S|spa|SPAgofallstick",
    "b": "95PC|spa|PCSPA@9274",
    "kind": "spa",
    "state": "approved",
@@ -20717,7 +20717,7 @@
    "at": "2026-12-02T18:06:39.618Z"
   },
   {
-   "a": "94S|spa|SPAonetimerb",
+   "a": "94S|spa|SPAonetimeb",
    "b": "95PC|spa|PCSPA@7254",
    "kind": "spa",
    "state": "approved",
@@ -20725,7 +20725,7 @@
    "at": "2026-12-02T18:08:10.557Z"
   },
   {
-   "a": "94S|spa|SPAonetimerf",
+   "a": "94S|spa|SPAonetimef",
    "b": "95PC|spa|PCSPA@7078",
    "kind": "spa",
    "state": "approved",
