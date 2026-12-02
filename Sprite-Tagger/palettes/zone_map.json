@@ -583,6 +583,7 @@
   "note": "Abdul confirmed these 94S tagger-index roles (t1676u; waist t1677u; bottom sock is 42, t1679u; 33 skate blade, 36 pants and 34 skate / stick tape after the sample 40 overlay on frames 194 and 54). Census overlap in snes_to_genesis may still be listed as ambiguous; the SNES guide palette no longer marks 33, 36, 40, 42 or 45 as colour guesses. 34 is still the locked black (label only). 38 was already a strong map to Genesis 42 (colour C), which is the Genesis yoke colour (PC yoke 1 and 2).",
   "33": "skate blade",
   "34": "skate / stick tape (locked black)",
+  "35": "sleeves / torso light (forearm light, PC 146)",
   "36": "pants",
   "37": "socks",
   "38": "inner yoke",
@@ -729,7 +730,7 @@
   }
  },
  "pc_to_snes_role_map": {
-  "note": "PC guide -> 94S was going SNES -> Genesis -> PC index with most pixels. That sent SNES 37 (socks) to jersey medium (PC 166, most pixels of Genesis 43) and left 33 / 36 / 40 / 42 / 45 unmapped (zone-view pale gold / grey / white / blue / navy). 33 is confirmed skate blade and, on 94S goalies, is also the large pad / torso / mask region (same team-recolourable slot; see sample 52). 45 is confirmed outer yoke. Overrides: 33 = unique_pc_to_genesis skate-blade grey (36,36,36) because PC blade slots 8/28/31 are rink or near-black; 36 = PC pants medium 180; 37 = PC socks medium 182; 40 = PC socks stripe 1 medium 185 (184-186); 42 = PC socks stripe 2 medium 188 (187-189); 45 = PC yoke 1 (162, (0,0,255)), the lighter (0,0,n) step of the same yoke hue already used for inner yoke 38 (PC 163, (0,0,230)), matching the SNES guide 38-dark / 45-lighter relationship. SNES 41 has no sock and stays on the census.",
+  "note": "PC guide -> 94S was going SNES -> Genesis -> PC index with most pixels. That sent SNES 37 (socks) to jersey medium (PC 166, most pixels of Genesis 43) and left 33 / 36 / 40 / 42 / 45 unmapped (zone-view pale gold / grey / white / blue / navy). 35 was getting jersey medium (PC 166) through Genesis 43, the same colour SNES 43 already holds; Abdul then confirmed SNES 35 is PC 146 (forearm light) on the player celebrate pair #193/#194, so 35 is a shared player-port mapping. 33 is confirmed skate blade and, on 94S goalies, is also the large pad / torso / mask region (same team-recolourable slot; see sample 52). 45 is confirmed outer yoke. Overrides: 33 = unique_pc_to_genesis skate-blade grey (36,36,36) because PC blade slots 8/28/31 are rink or near-black; 36 = PC pants medium 180; 37 = PC socks medium 182; 40 = PC socks stripe 1 medium 185 (184-186); 42 = PC socks stripe 2 medium 188 (187-189); 45 = PC yoke 1 (162, (0,0,255)), the lighter (0,0,n) step of the same yoke hue already used for inner yoke 38 (PC 163, (0,0,230)), matching the SNES guide 38-dark / 45-lighter relationship. SNES 41 has no sock and stays on the census. 35 = PC forearm light 146 (Abdul, 2 Dec 2026, #193 vs #194).",
   "33": {
    "role": "skate blade (and the 94S goalie pad slot)",
    "pc": null,
@@ -739,6 +740,12 @@
     36
    ],
    "pc_why": "PC 8/28/31 map to Genesis 33 but are rink / near-black, not a useful guide colour. unique_pc_to_genesis 33 and Abdul Genesis 33 are (36,36,36)."
+  },
+  "35": {
+   "role": "sleeves / torso light (forearm light)",
+   "pc": 146,
+   "reverse": true,
+   "pc_why": "Abdul, 2 Dec 2026, on 95 PC #193 SPAcelebrate S vs 94S #194: SNES 35 maps to PC 146. Replaces the census assignment of SNES 35 to PC 166 (jersey medium, via Genesis 43). SNES 43 already holds 166. Confirmed on a player frame, so this is a shared player-port mapping, not goalie-only."
   },
   "36": {
    "role": "pants",

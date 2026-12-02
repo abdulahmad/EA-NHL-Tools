@@ -130,6 +130,13 @@ def role_text(game, idx, names, parts_mode=None):
             bits.append('glove/arm?')
         if bits:
             extra = '  ·  ' + '; '.join(bits)
+    # Shared player-port maps only (146→35) on player / anthem legends.
+    # Goalie-only maps (145→42, 151→34, …) stay off those frames; goalie grids already
+    # get every arrow from load_goalie_parts when parts_mode is 'goalie'.
+    if game == '95PC' and parts_mode != 'goalie':
+        shared = {146: '→35'}
+        if idx in shared and shared[idx] not in (extra or ''):
+            extra = (extra + '; ' if extra else '  ·  ') + shared[idx]
     if game != '94S':
         return zname + extra
     guide = GUIDE_ROLES.get(idx) or CONFIRMED.get(idx) or ''
@@ -141,8 +148,14 @@ def role_text(game, idx, names, parts_mode=None):
     if zlow == glow or glow in zlow or zlow in glow or all(w in zlow for w in guide_words):
         # Prefer the longer zone-file name when it already includes the guide role
         # (e.g. "jersey / helmet / socks light" vs "jersey light").
-        return zname if len(zname) >= len(guide) else guide
-    return '%s  (zone file still says “%s”)' % (guide, zname)
+        text = zname if len(zname) >= len(guide) else guide
+    else:
+        text = '%s  (zone file still says “%s”)' % (guide, zname)
+    prim = J('palettes/goalie_pc_snes_map.json').get('snes_primary') or {}
+    # Only annotate the new 35 ← 146 mapping here; older confirmed slots already have their own labels.
+    if str(idx) == '35' and str(idx) in prim:
+        text += '  ·  PC %s' % prim[str(idx)]
+    return text
 
 
 def sprite_nn(w, h, px, pal, trans, scale, bg=BG):
@@ -390,7 +403,7 @@ def main():
     build(
         '95PC', 406, 'frames/95pc.frames.json', 'zones/pc95.json',
         '95 PC goalie  #406  SPAgready N (back)  —  pixel grid (PC indices)',
-        'Q: This is the back of the matching 95 PC ready pose (see 94S #534 next). Which indices match 94S 37 and 40? 146 is still unmapped (SNES 31 is not a team slot).',
+        'Q: This is the back of the matching 95 PC ready pose (see 94S #534 next). 181→37 and 185→40 are confirmed; 146 maps to 35 (shared port).',
         '60_grid_95pc_406_gready_N.png',
         parts_mode='goalie',
     )
@@ -421,14 +434,14 @@ def main():
     build(
         '95PC', 193, 'frames/95pc.frames.json', 'zones/pc95.json',
         '95 PC player  #193  SPAcelebrate S  —  arms up, PC 146 ringed (grid)',
-        'Q: Which 94S team slot does PC 146 (yellow rings) map to? Compare the inner forearm with 94S #194 (sample 67). 146 is unmapped (SNES 31 is not a team slot).',
+        'Q: Settled: PC 146 (yellow rings) maps to 94S 35. Shared player port. Compare the inner forearm with 94S #194 (sample 67).',
         '65_grid_95pc_193_celebrate.png',
         big=True, rows=(19, 42), cols=(3, 29), part='grid', highlight=(146,), cell_size=36,
     )
     build(
         '95PC', 193, 'frames/95pc.frames.json', 'zones/pc95.json',
         '95 PC player  #193  SPAcelebrate S  —  arms up, PC 146 ringed (legend)',
-        'Q: 146 is the light forearm, yellow-ringed on sample 65. Compare the same place on 94S #194 (samples 67-68). Crop is head, arms and torso (rows 19-41, cols 3-28).',
+        'Q: Settled: 146 (forearm light, yellow-ringed on sample 65) maps to 94S 35. Crop is head, arms and torso (rows 19-41, cols 3-28).',
         '66_legend_95pc_193_celebrate.png',
         big=True, rows=(19, 42), cols=(3, 29), part='legend', highlight=(146,),
         legend_skip=lambda k: k not in {0, 133, 134, 135, 136, 140, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 160},
@@ -436,14 +449,14 @@ def main():
     build(
         '94S', 194, 'frames/94s.anim.frames.json', 'zones/snes94.json',
         '94S player  #194  SPAcelebrate S  —  arms up (grid)',
-        'Q: Same pose as 95 PC #193 (sample 65): same celebration SPA and direction, 40-tick hold. The inner forearm is the band just inside the glove; which index sits where PC 146 is?',
+        'Q: Settled: the inner forearm (just inside the glove) is 35, and maps to 95 PC 146. Same pose as #193 (sample 65).',
         '67_grid_94s_194_celebrate.png',
         big=True, rows=(16, 39), part='grid', cell_size=36,
     )
     build(
         '94S', 194, 'frames/94s.anim.frames.json', 'zones/snes94.json',
         '94S player  #194  SPAcelebrate S  —  arms up (legend)',
-        'Q: Comparable frame to 95 PC #193 (samples 65-66). No mapping is proposed; the inner forearm is the band just inside the glove.',
+        'Q: Comparable frame to 95 PC #193 (samples 65-66). Settled: SNES 35 (inner forearm) maps to PC 146.',
         '68_legend_94s_194_celebrate.png',
         big=True, rows=(16, 39), part='legend', cell_size=36,
     )

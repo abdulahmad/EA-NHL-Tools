@@ -129,6 +129,7 @@ def main():
     f1, f2, fh = F(20), F(14), F(13)
     d.text((12, 8), 'Goalie palette maps, 95 PC ↔ 94S  —  before / after', fill=TITLE, font=f1)
     d.text((12, 36), 'Goalie frames only, and only the guide ports (gpcguide / snesguide). Team jerseys are unchanged.', fill=SUB, font=f2)
+    # Caption as drawn on sample 59 (2 Dec 2026, before 146→35). Do not regenerate 59; see sample 69.
     d.text((12, 56), 'Confirmed: 164→33 (pads), 145→42, 0/151/152→34 (locked black). 146 is unmapped (SNES 31 is not a team slot).', fill=SUB, font=f2)
     d.text((12, 76), 'Player controls on the right look the same in both columns — player slot meanings are not changed.', fill=CYAN, font=fh)
     d.text((12, 96), 'Locked 34 stays black. Nothing in the frame pixels or Abdul’s data was edited.', fill=MUTED, font=fh)

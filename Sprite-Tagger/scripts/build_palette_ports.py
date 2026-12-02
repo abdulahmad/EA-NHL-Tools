@@ -81,6 +81,7 @@ def main():
                     'which is the Genesis yoke colour (PC yoke 1 and 2).'),
             '33':'skate blade',
             '34':'skate / stick tape (locked black)',
+            '35':'sleeves / torso light (forearm light, PC 146)',
             '36':'pants',
             '37':'socks',
             '38':'inner yoke',
@@ -186,7 +187,10 @@ def main():
             'note':('PC guide -> 94S was going SNES -> Genesis -> PC index with most pixels. '
                     'That sent SNES 37 (socks) to jersey medium (PC 166, most pixels of Genesis 43) '
                     'and left 33 / 36 / 40 / 42 / 45 unmapped (zone-view pale gold / grey / white / '
-                    'blue / navy). 33 is confirmed skate blade and, on 94S goalies, is also the '
+                    'blue / navy). 35 was getting jersey medium (PC 166) through Genesis 43, the same '
+                    'colour SNES 43 already holds; Abdul then confirmed SNES 35 is PC 146 (forearm light) '
+                    'on the player celebrate pair #193/#194, so 35 is a shared player-port mapping. '
+                    '33 is confirmed skate blade and, on 94S goalies, is also the '
                     'large pad / torso / mask region (same team-recolourable slot; see sample 52). '
                     '45 is confirmed outer yoke. Overrides: 33 = unique_pc_to_genesis skate-blade '
                     'grey (36,36,36) because PC blade slots 8/28/31 are rink or near-black; '
@@ -195,11 +199,17 @@ def main():
                     '45 = PC yoke 1 (162, (0,0,255)), the lighter (0,0,n) step of the same yoke '
                     'hue already used for inner yoke 38 (PC 163, (0,0,230)), matching the SNES '
                     'guide 38-dark / 45-lighter relationship. SNES 41 has no sock and stays on '
-                    'the census.'),
+                    'the census. 35 = PC forearm light 146 (Abdul, 2 Dec 2026, #193 vs #194).'),
             '33':{'role':'skate blade (and the 94S goalie pad slot)','pc':None,
                   'colour':[36,36,36],
                   'pc_why':('PC 8/28/31 map to Genesis 33 but are rink / near-black, not a useful '
                             'guide colour. unique_pc_to_genesis 33 and Abdul Genesis 33 are (36,36,36).')},
+            '35':{'role':'sleeves / torso light (forearm light)','pc':146,'reverse':True,
+                  'pc_why':('Abdul, 2 Dec 2026, on 95 PC #193 SPAcelebrate S vs 94S #194: '
+                            'SNES 35 maps to PC 146. Replaces the census assignment of SNES 35 to '
+                            'PC 166 (jersey medium, via Genesis 43). SNES 43 already holds 166. '
+                            'Confirmed on a player frame, so this is a shared player-port mapping, '
+                            'not goalie-only.')},
             '36':{'role':'pants','pc':180},
             '37':{'role':'socks base','pc':182},
             '40':{'role':'top sock stripe','pc':185},
@@ -279,8 +289,8 @@ def main():
         note=('SNES index -> Genesis zone (zone_map.json) -> source colour%s; locked SNES '
               'indices keep the game colour.'%(' via the PC index with most pixels for that Genesis zone' if srcname=='pcguide' else ''))
         if srcname=='pcguide':
-            note+=(' pc_to_snes_role_map then sets SNES 33/36/37/40/42/45 to the skate-blade '
-                   'guide grey, 95 PC pants medium, socks base, socks stripe 1, socks stripe 2 '
+            note+=(' pc_to_snes_role_map then sets SNES 33/35/36/37/40/42/45 to the skate-blade '
+                   'guide grey, 95 PC forearm light (146), pants medium, socks base, socks stripe 1, socks stripe 2 '
                    'and yoke 1 colours (confirmed SNES roles; 41 has no sock).')
         elif srcname=='abdulgen':
             note+=(' snes_from_genesis_role_map then sets SNES 33/36/40/45 to Abdul Genesis '
@@ -362,6 +372,12 @@ def main():
             prev=col.get(p);col[p]=sguide[int(snes)]
             unm[:]=[u for u in unm if u['index']!=p]
             if prev!=col[p]:g45_over.append(p)
+    shared_over=[]
+    for snes,rec in zm['pc_to_snes_role_map'].items():
+        if snes=='note' or not rec.get('reverse') or rec.get('pc') is None:continue
+        p=rec['pc'];prev=col.get(p);col[p]=sguide[int(snes)]
+        unm[:]=[u for u in unm if u['index']!=p]
+        if prev!=col[p]:shared_over.append(p)
     note=('PC index -> Genesis zone (pc_to_genesis_map.json) -> SNES index -> SNES guide colour; '
           'locked PC indices keep the game colour. PC indices with no Genesis zone are left out. '
           'Confirmed SNES stripe roles (40/42/41) then override the matching 95 PC stripe zones '
@@ -372,13 +388,15 @@ def main():
           'pants_role_map maps PC 177 / 180 to SNES 36 (pants). socks_base_role_map maps '
           'PC 181-183 to SNES 37 (socks base). genesis_45_pc_shade_map maps PC 144 / 158 / 167 '
           '(and 191) to SNES guide 45, the dark step of that hue, so forearm / upper-arm / '
-          'jersey dark are not left on zone-view.')
+          'jersey dark are not left on zone-view. pc_to_snes_role_map entries marked reverse '
+          'then map that PC index to the SNES guide colour (PC 146 takes SNES 35).')
     R.append(port('94S guide palette on 95 PC','snesguide','95PC',col,unm,note))
     print('stripe role overrides on 95 PC',overridden)
     print('helmet role overrides on 95 PC',helm_over)
     print('pants role overrides on 95 PC',pants_over)
     print('socks base role overrides on 95 PC',sock_over)
     print('genesis-45 PC shade overrides on 95 PC',g45_over)
+    print('shared pc_to_snes reverse overrides on 95 PC',shared_over)
     for fn,n,u in R:print(fn,'colours',n,'unmapped',[x['index'] for x in u])
     print('locked 94G',sorted(gl),'94S',sorted(sl),'95PC',len(pl))
     for v,r in s2g.items():print(v,'->',r['genesis'],r['evidence'],r['overlap'][:2],r['team_colour_closest'])
