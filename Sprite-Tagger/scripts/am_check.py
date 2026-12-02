@@ -37,7 +37,7 @@ with sync_playwright() as p:
     ok(info['pcNamed']==47,'95 PC has the 47 named SPF groups from NHL9XStudio data/frames95pc.asm (%d frame ranges left)'%info['pcRange'])
     pcs=pg.evaluate("()=>{const G=AM.G['95PC'];const s=G.spfById['SPFskatewp'],t=G.spfById['SPFskate'],r=G.spfById['SPFref95'];return [s.start,s.end,t.start,t.end,r.start,r.end,G.anims.filter(a=>a.alias).length,amLabel('95PC|spa|PCSPA@1490')]}")
     ok(pcs[:6]==[0,39,40,79,1128,1133],'95 PC SPF ranges match Studio (SPFskatewp 0-39, SPFskate 40-79, SPFref95 1128-1133)')
-    ok(pcs[6]==118 and pcs[7]=='95 PC SPAskate','118 of 119 95 PC SPAs carry their Studio names (PCSPA@1490 = SPAskate)')
+    ok(pcs[6]==119 and pcs[7]=='95 PC SPAskate','all 119 95 PC SPAs carry their Studio names (PCSPA@1490 = SPAskate; frame lists agree)')
     # 95 PC as source at SPF level; picker at the top of the 95 PC column
     pg.evaluate("()=>{AM.level='spf';AM.src={game:'94G',id:'94G|spf|SPFskatewp'};amRender()}")
     col=pg.evaluate("""()=>{const c=document.querySelector('#amcols .amcol[data-game="95PC"]');const kids=[...c.children].map(e=>e.className||e.tagName);
@@ -123,6 +123,11 @@ with sync_playwright() as p:
     pg.click('#amstep');i1=pg.evaluate("()=>AM.cards.find(c=>c.src).i");pg.click('#amstep');i2=pg.evaluate("()=>AM.cards.find(c=>c.src).i")
     ok(pg.evaluate('()=>AM.playing')==False and i2!=i1,'Step pauses and advances the source preview (%d -> %d)'%(i1,i2))
     ok(pg.evaluate("()=>{const c=AM.cards.find(c=>c.src);return c&&c.box.w>0&&c.cv.width===c.box.w}"),'previews use an origin-anchored fixed box')
+    u=pg.evaluate("()=>{const C=AM.cards.filter(c=>c.cv.isConnected);return {n:C.length,games:[...new Set(C.map(c=>c.g))].length,scales:[...new Set(C.map(c=>c.cv.dataset.scale))],ws:[...new Set(C.map(c=>c.cv.style.width+'x'+c.cv.style.height))],centre:C.every(c=>c.box.ox*2===c.box.w&&c.box.oy*2===c.box.h)}}")
+    ok(u['n']>=4 and u['games']==4 and len(u['scales'])==1 and len(u['ws'])==1 and u['centre'],'every preview (4 games, %d cards) shares one scale %s and one box %s, with 0,0 at the centre'%(u['n'],u['scales'],u['ws']))
+    pg.select_option('#amsize','2');pg.wait_for_timeout(50)
+    ok(pg.evaluate("()=>AM.cards.filter(c=>c.cv.isConnected).every(c=>c.cv.dataset.scale==='2')"),'Size 2x applies to every preview')
+    pg.select_option('#amsize','0')
     # ---------- 9. Help, Save, Ctrl+S ----------
     pg.click('#helpbtn');ht=pg.inner_text('#modalbox')
     ok('transitive' in ht and 'inferred' in ht and '93S' in ht and 'frame ranges' in ht and 'anim_map.json' in ht and 'Cmd' in ht,'Help explains transitivity, inferred, 93S = 93G, frame ranges, the file and Ctrl/Cmd+S')

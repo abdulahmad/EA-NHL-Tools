@@ -66,10 +66,17 @@ def g94(path,timed=False):
 def pc95(path,timed=False):
     L=open(path,encoding='latin1').read().split('\n')
     i=[k for k,l in enumerate(L) if l.startswith('SPAtab:')][0];by=[]
+    k=i+1
     for l in L[i+1:]:
+        k+=1
         if not l.startswith('db'):break
         for v in l[2:].split(','):
             v=v.strip().split(';')[0].strip();by.append(int(v[:-1],16) if v.endswith('h') else int(v))
+    # SPAtab's last word straddles the next label: the disassembly puts `priolist:` one byte before the end
+    # of the final SPA step (705, -12 = 0FFF4h), so its high byte is priolist's first byte (0FFh). Read it.
+    if len(by)%2:
+        for l in L[k-1:k+3]:
+            if l.startswith('db'):v=l[2:].split(',')[0].strip();by.append(int(v[:-1],16) if v.endswith('h') else int(v));break
     b=bytes(by);w=struct.unpack('<%dh'%(len(b)//2),b[:len(b)//2*2])
     pos=1;T=collections.OrderedDict()
     while pos+8<len(w):
