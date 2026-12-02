@@ -1,0 +1,395 @@
+{
+ "format": "nhl-guide-palette",
+ "version": 1,
+ "game": "94S",
+ "name": "NHL 94 SNES guide palette (unique per index)",
+ "about": "Unique guide colours for 94S sprite palette indices (tagger values 32+index). Locked indices keep the game colour: the value is identical in every team uniform palette. Changeable indices get unique colour-blind-safe colours (no red or green) placed for maximum luminance contrast between touching zones.",
+ "source": "NHL94SNES src/routines/setup/setplayercolors.asm (SetTeamColors), src/data/gfx/HomeUniformPalettes.asm, AwayUniformPalettes.asm, Extracted/data/gfx/Pals/*.pal; adjacency from frames/94s.anim.frames.json",
+ "produced_by": "scripts/build_snes_guide.py",
+ "locked_snes_indices": [
+  0,
+  2,
+  7,
+  14,
+  15
+ ],
+ "colours": {
+  "32": [
+   148,
+   255,
+   255
+  ],
+  "33": [
+   0,
+   225,
+   255
+  ],
+  "34": [
+   0,
+   0,
+   0
+  ],
+  "35": [
+   255,
+   150,
+   0
+  ],
+  "36": [
+   255,
+   120,
+   210
+  ],
+  "37": [
+   190,
+   90,
+   255
+  ],
+  "38": [
+   150,
+   150,
+   150
+  ],
+  "39": [
+   197,
+   148,
+   131
+  ],
+  "40": [
+   0,
+   60,
+   140
+  ],
+  "41": [
+   110,
+   60,
+   0
+  ],
+  "42": [
+   255,
+   255,
+   255
+  ],
+  "43": [
+   255,
+   230,
+   0
+  ],
+  "44": [
+   0,
+   110,
+   255
+  ],
+  "45": [
+   0,
+   150,
+   170
+  ],
+  "46": [
+   156,
+   115,
+   41
+  ],
+  "47": [
+   74,
+   148,
+   180
+  ]
+ },
+ "entries": [
+  {
+   "index": 32,
+   "snes_index": 0,
+   "locked": true,
+   "rgb": [
+    148,
+    255,
+    255
+   ],
+   "role": "transparent (sprite colour 0, never drawn)",
+   "source": "colour 0 of an SNES sprite palette is transparent"
+  },
+  {
+   "index": 33,
+   "snes_index": 1,
+   "locked": false,
+   "rgb": [
+    0,
+    225,
+    255
+   ],
+   "team_colours": 2,
+   "source": "changeable: 2 different colours across the 56 team palettes"
+  },
+  {
+   "index": 34,
+   "snes_index": 2,
+   "locked": true,
+   "rgb": [
+    0,
+    0,
+    0
+   ],
+   "source": "same colour in all 56 Home/AwayUniformPalettes entries (Extracted/data/gfx/Pals/<team>h.pal, <team>v.pal), copied to CGRAM rows 12/13 by SetTeamColors in src/routines/setup/setplayercolors.asm",
+   "role": "black (outline)"
+  },
+  {
+   "index": 35,
+   "snes_index": 3,
+   "locked": false,
+   "rgb": [
+    255,
+    150,
+    0
+   ],
+   "team_colours": 17,
+   "source": "changeable: 17 different colours across the 56 team palettes"
+  },
+  {
+   "index": 36,
+   "snes_index": 4,
+   "locked": false,
+   "rgb": [
+    255,
+    120,
+    210
+   ],
+   "team_colours": 17,
+   "source": "changeable: 17 different colours across the 56 team palettes"
+  },
+  {
+   "index": 37,
+   "snes_index": 5,
+   "locked": false,
+   "rgb": [
+    190,
+    90,
+    255
+   ],
+   "team_colours": 20,
+   "source": "changeable: 20 different colours across the 56 team palettes"
+  },
+  {
+   "index": 38,
+   "snes_index": 6,
+   "locked": false,
+   "rgb": [
+    150,
+    150,
+    150
+   ],
+   "team_colours": 26,
+   "source": "changeable: 26 different colours across the 56 team palettes"
+  },
+  {
+   "index": 39,
+   "snes_index": 7,
+   "locked": true,
+   "rgb": [
+    197,
+    148,
+    131
+   ],
+   "source": "same colour in all 56 Home/AwayUniformPalettes entries (Extracted/data/gfx/Pals/<team>h.pal, <team>v.pal), copied to CGRAM rows 12/13 by SetTeamColors in src/routines/setup/setplayercolors.asm",
+   "role": "skin"
+  },
+  {
+   "index": 40,
+   "snes_index": 8,
+   "locked": false,
+   "rgb": [
+    0,
+    60,
+    140
+   ],
+   "team_colours": 35,
+   "source": "changeable: 35 different colours across the 56 team palettes"
+  },
+  {
+   "index": 41,
+   "snes_index": 9,
+   "locked": false,
+   "rgb": [
+    110,
+    60,
+    0
+   ],
+   "team_colours": 35,
+   "source": "changeable: 35 different colours across the 56 team palettes"
+  },
+  {
+   "index": 42,
+   "snes_index": 10,
+   "locked": false,
+   "rgb": [
+    255,
+    255,
+    255
+   ],
+   "team_colours": 35,
+   "source": "changeable: 35 different colours across the 56 team palettes"
+  },
+  {
+   "index": 43,
+   "snes_index": 11,
+   "locked": false,
+   "rgb": [
+    255,
+    230,
+    0
+   ],
+   "team_colours": 18,
+   "source": "changeable: 18 different colours across the 56 team palettes"
+  },
+  {
+   "index": 44,
+   "snes_index": 12,
+   "locked": false,
+   "rgb": [
+    0,
+    110,
+    255
+   ],
+   "team_colours": 17,
+   "source": "changeable: 17 different colours across the 56 team palettes"
+  },
+  {
+   "index": 45,
+   "snes_index": 13,
+   "locked": false,
+   "rgb": [
+    0,
+    150,
+    170
+   ],
+   "team_colours": 24,
+   "source": "changeable: 24 different colours across the 56 team palettes"
+  },
+  {
+   "index": 46,
+   "snes_index": 14,
+   "locked": true,
+   "rgb": [
+    156,
+    115,
+    41
+   ],
+   "source": "same colour in all 56 Home/AwayUniformPalettes entries (Extracted/data/gfx/Pals/<team>h.pal, <team>v.pal), copied to CGRAM rows 12/13 by SetTeamColors in src/routines/setup/setplayercolors.asm",
+   "role": "stick"
+  },
+  {
+   "index": 47,
+   "snes_index": 15,
+   "locked": true,
+   "rgb": [
+    74,
+    148,
+    180
+   ],
+   "source": "same colour in all 56 Home/AwayUniformPalettes entries (Extracted/data/gfx/Pals/<team>h.pal, <team>v.pal), copied to CGRAM rows 12/13 by SetTeamColors in src/routines/setup/setplayercolors.asm",
+   "role": "ice shadow / spray"
+  }
+ ],
+ "adjacency_top": [
+  [
+   33,
+   34,
+   24125
+  ],
+  [
+   43,
+   44,
+   20470
+  ],
+  [
+   40,
+   42,
+   16787
+  ],
+  [
+   41,
+   42,
+   12908
+  ],
+  [
+   38,
+   45,
+   10381
+  ],
+  [
+   34,
+   47,
+   8158
+  ],
+  [
+   34,
+   46,
+   7103
+  ],
+  [
+   34,
+   37,
+   6847
+  ],
+  [
+   36,
+   41,
+   5708
+  ],
+  [
+   33,
+   47,
+   5303
+  ],
+  [
+   40,
+   43,
+   5227
+  ],
+  [
+   35,
+   41,
+   5183
+  ],
+  [
+   35,
+   40,
+   4937
+  ],
+  [
+   34,
+   35,
+   4870
+  ],
+  [
+   35,
+   43,
+   4587
+  ],
+  [
+   37,
+   42,
+   4294
+  ],
+  [
+   35,
+   45,
+   4292
+  ],
+  [
+   37,
+   40,
+   4000
+  ],
+  [
+   33,
+   40,
+   3926
+  ],
+  [
+   44,
+   45,
+   3904
+  ]
+ ],
+ "min_luminance_gap_top20": 0.058
+}

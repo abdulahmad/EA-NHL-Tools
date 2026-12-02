@@ -166,6 +166,7 @@ Sprite-Tagger/
   palettes/pc_to_genesis_map.json   95 PC index -> 94G value (the backport's zone map)
   palettes/abdul_genesis_fight_psd.json  Abdul's Genesis palette, extracted from abdul_expanded.psd
   palettes/unique_pc_to_genesis.json    unique 95 PC guide palette backported to Genesis indices
+  palettes/snes94_guide.json  unique NHL 94 SNES guide palette (locked game colours kept; scripts/build_snes_guide.py)
   scripts/                    auto-tagging and checks (Python 3 + numpy, scipy, scikit-learn, Pillow)
   docs/DESIGN.md              tag model, how auto tags feed review, roadmap
   samples/                    screenshots
@@ -297,6 +298,7 @@ Run from `Sprite-Tagger/`. Every script keeps tags that a person set or accepted
 | `scripts/screenshots.py` | headless check of the tool and the sample screenshots |
 | `scripts/cz_check.py` | headless check of the Colour Zones tools, data and sample 23 (saves are intercepted; nothing on disk changes) |
 | `scripts/cz_ui_check.py` | headless check of the Colour Zones header, frame changing, hover outline, zone picking, zone-only tools, status / request, the NHL9XStudio look (including stacked icon-over-label buttons) and samples 24–28 |
+| `scripts/build_snes_guide.py` | `palettes/snes94_guide.json`. SNES indices **0, 2, 7, 14, 15 are locked**: transparent, black, skin, stick and shadow have the same colour in all 56 team uniform palettes (NHL94SNES `setplayercolors.asm` SetTeamColors copies Home/AwayUniformPalettes into sprite CGRAM rows 12/13; nothing else writes those rows). The other 11 indices get unique colour-blind-safe colours (no red or green), placed for maximum luminance contrast between zones that touch in the 94S frames. `scripts/snes_guide_image.py` draws sample 33 |
 | `scripts/consistency_audit.py` | read-only audit of SPF / SPA names, starts and frame lists: disassembly / decompilation vs native C port vs NHL9X Studio vs tagger (see `docs/CONSISTENCY.md`) |
 | `scripts/am_check.py` | headless check of the 95 PC exclusive set and the Animation Map: transitivity (inferred with chain, unlink recomputes, undo/redo), SPA→SPF/frame and SPF→SPA suggestions, approve/dismiss, conflicts, synced previews, Help, Save/Ctrl+S (intercepted) and samples 29–31 |
 
