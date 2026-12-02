@@ -495,6 +495,10 @@ Census: 361 same-direction 94S / 95 PC goalie-animation frame pairs, silhouette-
 
 - **Outer yoke: it is SNES 45, and it was the wrong PC colour on goalies (fixed).** 45 is present on the 94S goalie chest (11 pixels on #543, next to inner yoke 38). Census: SNES 45 is 22.7% PC 161 (yoke 3), then 163 / 165 / 162. SNES 38 is 31.6% PC 163 and 25% 162 (inner yoke). The shared player port colours 45 with PC 162 (yoke 1, bright blue), which looks close to jersey 43/44 and to 38, so the outer yoke did not stand out. On goalie frames only, 45 now takes **PC 161** (yoke 3, (0,230,0)), and 161 takes SNES guide 45 going the other way. Players keep 45 = 162. `snes_primary['45']='161'`. 162/163 stay on 38. Unique colours preserved. Sample 73.
 
+### SNES 38 and 45 besides the yoke (2 Dec 2026)
+
+Abdul asked where 38 and 45 are used on SNES other than the yoke. 94s.tags.json has no body-part region tags (only class / direction / orientation). Across non-exclude 94S frames, a position heuristic plus looking at the pixels: the main other use is the **helmet** (38: 3,295 px on 528 frames; 45: 1,806 px on 478 frames). Sample 74 is 94S #21 SPAglide S: all 20 pixels of 38 and all 19 of 45 sit on the helmet, around the face; the chest is jersey 43/44. The matching 95 PC #20 pixels are mostly yoke 161-163 (the same colours wrapping the helmet), not PC helmet 190/191. No mapping was changed.
+
 ## Animation name conflicts in the approved links (GEO-43, phase 1: report only; phase 2 below)
 
 Abdul's 151 approved SPA links form 62 link classes (`data/anim_map.json`). In 54 of them every game
