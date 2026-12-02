@@ -468,6 +468,14 @@ Abdul (colour-blind) saw 94S #194 in the 95 PC guide with cream / pink forearms 
 - The role text for 35 is "sleeves / arm base: forearm and upper arm (PC 144-146, 156-158)"; the zone file's own label for 35 on 94S ("pants dark") is still the Genesis leftover and is flagged in the grids.
 - Changed by editing `build_palette_ports.py` and running it (`pc_to_snes_role_map` 35 / 41, `reverse_pc`); sample 70 and `scripts/arm_zone_35_image.py`.
 
+### GEO-42 follow-up: lighter goalie mask in the SNES guide palette (2 Dec 2026)
+
+Abdul (colour-blind): in the SNES guide palette the goalie mask is dark grey or black, and in the games it is usually lighter.
+
+- On 94S goalies the mask and the pads are both **SNES 33** (sample 71: the mask rows 1–5 and the pads rows 9–17 on #546 are all 33). 95 PC goalie PC 164 (pads / mask) already maps to SNES 33 in the goalie map. In the guide, 33 is the skate-blade grey (36, 36, 36), which is right for players and stays.
+- New `goalie_snes_guide_colours` in `palettes/goalie_pc_snes_map.json`: on goalie frames only, in the 94S guide (94S frames, and 95 PC frames through the goalie map), slot 33 takes **(252, 252, 252)**. It is the one grey step of the guide (steps of 36) that no other zone uses, so colours stay unique per zone. Player frames, the shared ports, 94G / 93G and the goalie `pc_to_snes` entries are unchanged. `app.js` applies it in `applyGoaliePcSnesMap`; `am_check.py` tests it.
+- The mask stripes on a 95 PC goalie (184–189) keep their stripe greys (180 and 144); only the 33 region changed. Sample 71 is the before/after (`scripts/goalie_mask_image.py`).
+
 ## Animation name conflicts in the approved links (GEO-43, phase 1: report only; phase 2 below)
 
 Abdul's 151 approved SPA links form 62 link classes (`data/anim_map.json`). In 54 of them every game

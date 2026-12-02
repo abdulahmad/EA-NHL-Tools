@@ -145,6 +145,10 @@ function isGoalieFrame(game,f,tags,goalieSet){
 // only gpcguide on 94S and snesguide on 95 PC. Locked colours still win in applyObjectPal.
 function applyGoaliePcSnesMap(game, mode, pal){
   const M=XP.goalieMap,map=M&&M.pc_to_snes;if(!map)return pal;
+  // Goalie frames only: SNES 33 is the skate blade on players (dark grey) but the mask / pads on goalies,
+  // where the games use a lighter colour. goalie_snes_guide_colours replaces the guide colour of that slot.
+  const GC=(M.goalie_snes_guide_colours&&M.goalie_snes_guide_colours.colours)||{};
+  if(game==='94S'&&mode==='snesguide')for(const[k,c]of Object.entries(GC))pal[+k]=c;
   if(game==='94S'&&mode==='gpcguide'){
     const src=(XP.xpal&&XP.xpal.gpcguide&&XP.xpal.gpcguide.P)||{};
     const prim=M.snes_primary||{},done=new Set();
@@ -155,7 +159,7 @@ function applyGoaliePcSnesMap(game, mode, pal){
     }
   }else if(game==='95PC'&&mode==='snesguide'){
     const src=(XP.xpal&&XP.xpal.snesguide&&XP.xpal.snesguide.S)||{};
-    for(const[pc,snes]of Object.entries(map)){const c=src[+snes];if(c)pal[+pc]=c}
+    for(const[pc,snes]of Object.entries(map)){const c=GC[+snes]||src[+snes];if(c)pal[+pc]=c}
   }
   return pal;
 }
