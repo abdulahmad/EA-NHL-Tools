@@ -43,7 +43,7 @@ function setData(t,f,z){
   S.tags=t;S.zones=z;S.frames={};
   for(const[k,v]of Object.entries(f.frames)){const b=atob(v.b64),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);S.frames[k]={w:v.w,h:v.h,px:a}}
   S.zname={};for(const e of z.entries)S.zname[e.index]=e;
-  if(!S.palPicked)$('#palmode').value=z.game==='95PC'?'pcguide':'gguide';if(palAvail($('#palmode').value))$('#palmode').value='groups';setPal();
+  if(!S.palPicked)$('#palmode').value=z.game==='95PC'?'pcguide':z.game==='94S'?'snesguide':'gguide';if(palAvail($('#palmode').value))$('#palmode').value='groups';setPal();
   S.tr=z.transparent;
   // Baseline text of the tag file as loaded: Save only rewrites it when a tag really changed (never just reformats it).
   S.savedTags=JSON.stringify(t,null,1)+'\n';
@@ -70,7 +70,16 @@ async function loadPalettes(){
   XP.g94=g94;XP.pc95=pc95;XP.map=map;XP.gz=gz;
   const idx=j=>{const o={};if(j&&j.colours)for(const[k,v]of Object.entries(j.colours))o[k]=v;return o};
   XP.abdulgen=idx(abdul);XP.gpcguide=idx(gpc);
+  // cross-system guide palettes (scripts/build_snes_guide.py, build_palette_ports.py): per target system
+  const [sg,a2s,p2s,s2g,s2p,pz]=await Promise.all(['palettes/snes94_guide.json','palettes/port_abdulgen_to_94s.json','palettes/port_pcguide_to_94s.json',
+    'palettes/port_snesguide_to_94g.json','palettes/port_snesguide_to_95pc.json','zones/pc95.json'].map(g));
+  const pcg={};if(pz)for(const e of pz.entries)pcg[e.index]=e.rgb;
+  const viaPC=src=>{const o={};if(XP.map)XP.map.map.forEach((v,i)=>{if(v>=0&&src[v])o[i]=src[v]});return o};
+  // XPAL[mode][system] = {index: rgb}; system G = Genesis values (94G, 93G), S = 94S, P = 95 PC
+  XP.xpal={abdulgen:{G:XP.abdulgen,S:idx(a2s),P:viaPC(XP.abdulgen)},gpcguide:{G:XP.gpcguide,S:idx(p2s),P:pcg},
+    snesguide:{G:idx(s2g),S:idx(sg),P:idx(s2p)}};
 }
+function sysOf(game){return game==='94S'?'S':game==='95PC'?'P':'G'}
 const GENMODES=['gguide','gteam','abdulgen','gpcguide'];
 function palAvail(mode){
   if(S.game!=='95PC'&&(mode==='pcguide'||mode==='pcteam'))return 'Not for '+S.game+' frames: one Genesis (or SNES) zone stands for several PC zones, so there is no '+S.game+' -> PC colour map';
@@ -78,6 +87,8 @@ function palAvail(mode){
   if(mode==='pcteam'&&!XP.pc95)return 'palettes/teams_95pc.json is missing (run scripts/team_palettes.py)';
   if(mode==='abdulgen'&&!Object.keys(XP.abdulgen||{}).length)return 'palettes/abdul_genesis_fight_psd.json is missing';
   if(mode==='gpcguide'&&!Object.keys(XP.gpcguide||{}).length)return 'palettes/unique_pc_to_genesis.json is missing';
+  if(mode==='snesguide'&&!Object.keys((XP.xpal&&XP.xpal.snesguide.S)||{}).length)return 'palettes/snes94_guide.json is missing (run scripts/build_snes_guide.py)';
+  if(S.game==='94S'&&mode==='gteam')return 'No 94S team palettes here yet: 94S zones are not the Genesis zones (see palettes/zone_map.json)';
   if(S.game==='95PC'&&GENMODES.includes(mode)&&!(XP.map&&(mode==='abdulgen'||mode==='gpcguide'||XP.gz)))return 'PC to Genesis map missing';
   return '';
 }
@@ -93,6 +104,7 @@ function setPal(){
   if(mode==='groups'){for(const e of own){const g=byG[e.group],k=g.indexOf(e.index),n=g.length,c=GROUPC[e.group]||[160,160,160];const f=n>1?1-0.55*k/(n-1):1;
     S.pal[e.index]=e.group==='outline'?c:c.map(x=>Math.round(x*f))}return}
   for(const e of own)S.pal[e.index]=e.rgb;                       // own guide colours as the base
+  if((S.game==='94S'&&(mode==='abdulgen'||mode==='gpcguide'))||mode==='snesguide'){const P=XP.xpal[mode][sysOf(S.game)]||{};for(const k in P)S.pal[k]=P[k];return}
   if(GENMODES.includes(mode)){
     const gp={};
     if(mode==='gguide'||mode==='gteam'){if(XP.gz)for(const e of XP.gz.entries)gp[e.index]=e.rgb}

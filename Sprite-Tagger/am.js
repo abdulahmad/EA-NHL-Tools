@@ -17,7 +17,7 @@ const AM_ABOUT='Animation Map for the Sprite Tagger. links: explicit links betwe
 const AM_DIRN=['N','NE','E','SE','S','SW','W','NW'];
 const AM_TICK_SPF=8;   // SPF-group preview: ticks per frame
 const AM={open:false,loaded:false,loading:null,G:{},hints:null,map:null,level:'spa',src:{game:'94G',id:null},dir:'4',
-  playing:true,speed:1,size:0,clock:0,last:0,cls:null,sug:null,ver:0,hist:[],histI:-1,filter:'',bmp:new Map(),cards:[],raf:0,hint:''};
+  playing:true,speed:1,size:0,palMode:'native',clock:0,last:0,cls:null,sug:null,ver:0,hist:[],histI:-1,filter:'',bmp:new Map(),cards:[],raf:0,hint:''};
 
 /* ---------- loading ---------- */
 function amDecodeFrames(j){const out={};for(const[k,v]of Object.entries(j.frames)){const b=atob(v.b64),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);out[k]={w:v.w,h:v.h,px:a}}return out}
@@ -43,7 +43,7 @@ function amText(){if(!AM.map)return null;const x=Object.assign({},AM.map,{format
 function amBuildGame(g,an,fr,zn,og){
   const G={game:g,anims:an.anims||[],byName:{},frames:amDecodeFrames(fr),tr:zn.transparent,pal:new Array(256).fill([90,90,90]),
     origin:(og&&og.origin)||{},hz:an.tick_hz||60,spf:[],groupOf:new Map(),spaGroups:new Map(),spaFrames:new Map(),groupSpas:new Map(),base:an.frame_base};
-  for(const e of zn.entries)G.pal[e.index]=e.rgb;
+  for(const e of zn.entries)G.pal[e.index]=e.rgb;G.base=G.pal.slice();
   for(const a of G.anims){G.byName[a.name]=a;const fs=new Set();for(const d of Object.values(a.dirs||{}))for(const f of d.f)fs.add(f);G.spaFrames.set(a.name,fs)}
   const cov=new Set();
   for(const s of an.spf||[]){const e=s.end==null?s.start:s.end;G.spf.push({id:s.name,name:s.name,start:s.start,end:e,named:true});for(let f=s.start;f<=e;f++)cov.add(f)}
@@ -216,6 +216,10 @@ function amStepAt(seq,clockMs){const tot=seq.t.reduce((a,b)=>a+b,0)||1;let tk=Ma
 // game's frame anchor (Genesis/SNES piece origin, 95 PC SPIT xOffset/yOffset; data/origins_*.json). The box
 // is the largest extent around 0,0 over every frame of every visible preview, so all cards match and nothing
 // jitters. Nearest-neighbour only. AM.size: 0 = auto (largest scale that fits the narrowest card), else 1..6.
+// palette for every column: each system's native or ported version (XP.xpal from app.js loadPalettes)
+function amApplyPal(){for(const g of Object.keys(AM.G)){const G=AM.G[g];G.pal=G.base.slice();
+    if(AM.palMode!=='native'&&typeof XP!=='undefined'&&XP.xpal&&XP.xpal[AM.palMode]){const P=XP.xpal[AM.palMode][sysOf(g)]||{};for(const k in P)G.pal[k]=P[k]}}
+  AM.bmp=new Map();for(const c of AM.cards)amDrawCard(c,true)}
 function amExtent(g,seq){const G=AM.G[g];let L=1,R=1,T=1,B=1;for(const f of seq.f){const fr=G.frames[f];if(!fr)continue;const[ox,oy]=amOrigin(G,f);
   L=Math.max(L,ox);R=Math.max(R,fr.w-ox);T=Math.max(T,oy);B=Math.max(B,fr.h-oy)}return {hw:Math.max(L,R),hh:Math.max(T,B)}}
 function amMountPreview(cv,k,maxW,maxH){const seq=amSeq(k);const g=amParse(k).game;if(!seq||!seq.f.length){cv.width=40;cv.height=20;return null}
@@ -353,7 +357,7 @@ function amWire(){
   $('#amplay').onclick=()=>{AM.playing=!AM.playing;AM.last=0;amSyncPlay()};
   $('#amrestart').onclick=()=>amRestart();
   $('#amstep').onclick=()=>amStep();
-  $('#amspeed').onchange=()=>{AM.speed=+$('#amspeed').value||1};$('#amsize').onchange=()=>{AM.size=+$('#amsize').value||0;amLayout()};
+  $('#amspeed').onchange=()=>{AM.speed=+$('#amspeed').value||1};$('#ampal').onchange=()=>{AM.palMode=$('#ampal').value;amApplyPal()};$('#amsize').onchange=()=>{AM.size=+$('#amsize').value||0;amLayout()};
   $('#amdl').onclick=()=>{if(AM.map)dl(AM_FILE,amText())};
 }
 function amKeyDown(e){
