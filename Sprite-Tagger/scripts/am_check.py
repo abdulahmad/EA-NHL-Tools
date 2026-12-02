@@ -13,6 +13,9 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path=ex)
     pg=b.new_page(viewport={'width':1000,'height':760});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text))
     puts=[]
+    REAL=json.load(open(os.path.join(ROOT,'data','anim_map.json')));EMPTY=dict(REAL,links=[]);MODE={'empty':True}
+    # most checks start from an empty map; the guesses block below loads the real file (with auto guesses)
+    pg.route('**/data/anim_map.json*',lambda r:r.fulfill(status=200,content_type='application/json',body=json.dumps(EMPTY if MODE['empty'] else REAL)))
     pg.route('**/save/data/**',lambda r:(puts.append((r.request.url.split('/save/data/')[1],r.request.post_data)),r.fulfill(status=200,body='{}',content_type='application/json')))
     # ---------- 1. 95 PC = exclusives only ----------
     pg.goto(U+'?game=95PC');pg.wait_for_selector('.cell',timeout=30000)
@@ -158,6 +161,26 @@ with sync_playwright() as p:
     ok(pg.evaluate('()=>AM.open&&document.activeElement!==$("#amfilter")'),'Esc in the filter only leaves the field')
     pg.keyboard.press('Escape');ok(pg.evaluate('()=>!AM.open')and pg.is_visible('#sheet'),'Esc goes back to the sheet')
     ok(pg.evaluate("()=>JSON.stringify(S.tags,null,1)+'\\n'===S.savedTags"),'94G tag data unchanged')
+    # ---------- auto guesses: stored as suggested, approve all in one undo step ----------
+    MODE['empty']=False;pg.goto(U+'?game=94G');pg.wait_for_selector('.cell',timeout=30000)
+    pg.click('#ambtn');pg.wait_for_function('()=>AM.loaded',timeout=60000);pg.wait_for_timeout(200)
+    gs=pg.evaluate("""()=>{const L=AM.map.links;const g=L.filter(l=>l.state==='suggested'&&l.src==='guess');
+      return {n:g.length,approved:L.filter(l=>l.state==='approved').length,conf:[...new Set(g.map(l=>l.conf))].sort(),sug:AM.sug.list.filter(s=>s.stored).length,
+      skate:(AM.sug.byPair.get(amPair('93G|spa|SPAskate','94G|spa|SPAskate'))||{}).conf,pc:(AM.sug.byPair.get(amPair('95PC|spa|PCSPA@1490','94G|spa|SPAskate'))||{}).conf,cls:AM.cls.members.size}}""")
+    ok(gs['n']>1000 and gs['approved']==0 and gs['cls']==0,'data/anim_map.json holds %d auto guesses, all suggested (none approved, no classes yet)'%gs['n'])
+    ok(gs['conf']==['high','low','medium'] and gs['skate']=='high' and gs['pc']=='high','guesses carry confidence: 93G/94G SPAskate high, 95 PC SPAskate (PCSPA@1490) high')
+    ok(gs['sug']>=gs['n']-5,'stored guesses show as suggestions (%d)'%gs['sug'])
+    pg.mouse.move(5,750);pg.screenshot(path=os.path.join(OUT,'36_anim_map_guesses.png'))
+    pg.evaluate("()=>amReject('93G|spa|SPAgskate','94G|spa|SPAgskate')")
+    msgs=[];pg.once('dialog',lambda d:(msgs.append(d.message),d.accept()))
+    pg.click('#amapprall');pg.wait_for_timeout(300)
+    ap=pg.evaluate("()=>({a:AM.map.links.filter(l=>l.state==='approved').length,r:AM.map.links.filter(l=>l.state==='rejected').length,cls:AM.cls.members.size,inf:amStatus('93G|spa|SPAskate','95PC|spa|PCSPA@1490').st,gsk:amStatus('93G|spa|SPAgskate','94G|spa|SPAgskate').st})")
+    ok(msgs and 'Approve' in msgs[0] and 'high' in msgs[0],'Approve all asks first with the count by confidence: %s'%(msgs[0].split(chr(10))[0] if msgs else None))
+    ok(ap['a']>1000 and ap['cls']>100 and ap['inf']=='inferred','one click approves %d links; 93G SPAskate <-> 95 PC SPAskate is now inferred through 94G'%ap['a'])
+    ok(ap['r']==1 and ap['gsk']=='rejected','the rejected guess stays rejected')
+    pg.keyboard.press('Control+z');pg.wait_for_timeout(200)
+    ok(pg.evaluate("()=>AM.map.links.filter(l=>l.state==='approved').length")==0,'Ctrl+Z undoes the whole batch')
+    pg.keyboard.press('Escape');MODE['empty']=True
     pg.goto(U+'?game=94S');pg.wait_for_selector('.cell',timeout=30000)
     ok(pg.evaluate("()=>$('#palmode').value")=='snesguide' and pg.evaluate("()=>S.pal[33]")==SG['33'],'tagger: 94S opens in the 94S guide palette')
     pg.select_option('#palmode','gpcguide');ok(pg.evaluate("()=>S.pal[44]")==json.load(open(os.path.join(ROOT,'palettes','port_pcguide_to_94s.json')))['colours']['44'],'tagger: 94S with the 95 PC guide uses port_pcguide_to_94s')

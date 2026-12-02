@@ -355,3 +355,6 @@ body.am .amonly{display:inline-flex}
 #aminfo .amleft{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .amhint{color:var(--amber)}.amconf{color:#ff8c1a}.amdirty{color:var(--amber)}
 #ampal{max-width:150px}
+
+.amconfc{font-size:11px;padding:0 5px;border-radius:8px;border:1px solid #f0b429;color:#f0b429}.am-conf-high{background:#f0b429;color:#000}.am-conf-low{border-style:dashed}
+#amapprall,#amapprlv{font-size:12px;padding:2px 8px;margin-left:6px;vertical-align:middle}
