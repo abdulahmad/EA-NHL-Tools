@@ -72,9 +72,9 @@ async function loadPalettes(){
   const idx=j=>{const o={};if(j&&j.colours)for(const[k,v]of Object.entries(j.colours))o[k]=v;return o};
   XP.abdulgen=idx(abdul);XP.gpcguide=idx(gpc);
   // cross-system guide palettes (scripts/build_snes_guide.py, build_palette_ports.py): per target system
-  const [sg,a2s,p2s,s2g,s2p,pz,zmap,objpal,locked]=await Promise.all(['palettes/snes94_guide.json','palettes/port_abdulgen_to_94s.json','palettes/port_pcguide_to_94s.json',
-    'palettes/port_snesguide_to_94g.json','palettes/port_snesguide_to_95pc.json','zones/pc95.json','palettes/zone_map.json','palettes/object_palettes.json','palettes/locked_stock.json'].map(g));
-  XP.zmap=zmap;XP.objpal=objpal;XP.locked=locked;
+  const [sg,a2s,p2s,s2g,s2p,pz,zmap,objpal,locked,gmap]=await Promise.all(['palettes/snes94_guide.json','palettes/port_abdulgen_to_94s.json','palettes/port_pcguide_to_94s.json',
+    'palettes/port_snesguide_to_94g.json','palettes/port_snesguide_to_95pc.json','zones/pc95.json','palettes/zone_map.json','palettes/object_palettes.json','palettes/locked_stock.json','palettes/goalie_pc_snes_map.json'].map(g));
+  XP.zmap=zmap;XP.objpal=objpal;XP.locked=locked;XP.goalieMap=gmap||null;
   const pcg={};if(pz)for(const e of pz.entries)pcg[e.index]=e.rgb;
   const viaPC=src=>{const o={};if(XP.map)XP.map.map.forEach((v,i)=>{if(v>=0&&src[v])o[i]=src[v]});return o};
   // XPAL[mode][system] = {index: rgb}; system G = Genesis values (94G, 93G), S = 94S, P = 95 PC
@@ -121,7 +121,43 @@ function applyObjectPal(game, pal){
   const LC=L&&L.colours;if(LC)for(const k in LC)pal[+k]=LC[k];
   return pal;
 }
-function buildPal(game, mode, team, side, base, zoneEntries){
+function spaIsGoalie(name, alias){
+  const n=alias||name||'';
+  if(n==='SPAglide'||n==='SPAglideback'||n==='SPAgetcup'||n==='SPAgvcup')return false;
+  return n.indexOf('SPAg')===0||n.indexOf('SPAgoalie')===0;
+}
+function goalieFrameSet(anims){
+  const s=new Set();
+  for(const an of (anims&&anims.anims)||[]){
+    if(!spaIsGoalie(an.name,an.alias))continue;
+    for(const seq of Object.values(an.dirs||{}))for(const f of seq.f||[])s.add(+f);
+  }
+  return s;
+}
+function isGoalieFrame(game,f,tags,goalieSet){
+  const F=tags&&tags.frames;const e=F&&(F[f]||F[String(f)]);
+  const c=e&&e.class&&e.class.value;
+  if(c==='goalie')return true;
+  if(c==='player'||c==='exclude')return false;
+  return !!(goalieSet&&goalieSet.has(+f));
+}
+// Confirmed 95 PC <-> 94S goalie maps (palettes/goalie_pc_snes_map.json). Goalie frames only;
+// only gpcguide on 94S and snesguide on 95 PC. Locked colours still win in applyObjectPal.
+function applyGoaliePcSnesMap(game, mode, pal){
+  const M=XP.goalieMap,map=M&&M.pc_to_snes;if(!map)return pal;
+  if(game==='94S'&&mode==='gpcguide'){
+    const src=(XP.xpal&&XP.xpal.gpcguide&&XP.xpal.gpcguide.P)||{};
+    for(const[pc,snes]of Object.entries(map)){
+      if(+snes===34)continue; // locked black; do not take a many-to-one arm-stripe colour
+      const c=src[+pc];if(c)pal[+snes]=c;
+    }
+  }else if(game==='95PC'&&mode==='snesguide'){
+    const src=(XP.xpal&&XP.xpal.snesguide&&XP.xpal.snesguide.S)||{};
+    for(const[pc,snes]of Object.entries(map)){const c=src[+snes];if(c)pal[+pc]=c}
+  }
+  return pal;
+}
+function buildPal(game, mode, team, side, base, zoneEntries, forGoalie){
   if(mode==='groups'){
     const pal=new Array(256).fill([90,90,90]);
     const byG={};for(const e of zoneEntries||[])(byG[e.group]=byG[e.group]||[]).push(e.index);
@@ -143,7 +179,11 @@ function buildPal(game, mode, team, side, base, zoneEntries){
       else{for(const k in gp)pal[k]=gp[k]}
     }
   }
+  if(forGoalie)applyGoaliePcSnesMap(game, mode, pal);
   return applyObjectPal(game, pal);
+}
+function framePal(f){
+  return (S.palGoalie&&isGoalieFrame(S.game,f,S.tags,S.goalieFrames))?S.palGoalie:S.pal;
 }
 function setPal(){
   const mode=$('#palmode').value;
@@ -155,6 +195,7 @@ function setPal(){
   const own=(S.zones&&S.zones.entries)||[];
   const base=new Array(256).fill([90,90,90]);for(const e of own)base[e.index]=e.rgb;
   S.pal=buildPal(S.game, mode, $('#team').value, $('#side').value, base, own);
+  S.palGoalie=buildPal(S.game, mode, $('#team').value, $('#side').value, base, own, true);
 }
 /* ---------- tag helpers ---------- */
 function T(f){return S.tags.frames[f]}
@@ -238,7 +279,7 @@ function drawFrame(cv,f,scale,opt={}){
   const masks=subs.map(s=>decodeRuns(reg[s].runs,fr.w*fr.h));
   for(let i=0;i<fr.px.length;i++){const v=fr.px[i];let c;
     if(v===S.tr){d[i*4+3]=0;continue}
-    c=S.pal[v];let a=255;
+    c=framePal(f)[v];let a=255;
     if(opt.dim&&!opt.dim.has(v)){c=[c[0]*.25+20,c[1]*.25+20,c[2]*.25+20]}
     for(let k=0;k<subs.length;k++)if(masks[k][i]){const sc=(S.tags.subzones[subs[k]]||{}).rgb||[255,255,255];
       c=sc}
@@ -714,7 +755,7 @@ function syncQBtn(){
 /* ---------- animation sidebar ---------- */
 const SPEED=[0.25,0.5,1,2,4];
 function indexAnims(){
-  const A=S.anims;if(!A||!A.anims)return;
+  const A=S.anims;S.goalieFrames=goalieFrameSet(A);if(!A||!A.anims)return;
   A.by={};
   for(const an of A.anims){
     for(const[d,seq]of Object.entries(an.dirs||{})){
@@ -918,7 +959,7 @@ function blitFrame(ctx,f,dx,dy){
   for(let i=0;i<fr.px.length;i++){
     const v=fr.px[i];
     if(v===S.tr){d[i*4+3]=0;continue}
-    const c=S.pal[v]||[90,90,90];
+    const c=framePal(f)[v]||[90,90,90];
     d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=255;
   }
   ctx.putImageData(im,dx,dy);
