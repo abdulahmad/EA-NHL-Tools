@@ -1,5 +1,5 @@
 """Headless check of the 95 PC exclusive subset and the Animation Map view + samples
-29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png (1000 px wide).
+29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png (1000 px wide).
 Needs serve.py on 127.0.0.1:8765 and playwright. Save requests are intercepted, so nothing on disk changes."""
 import os,glob,json
 from playwright.sync_api import sync_playwright
@@ -161,6 +161,33 @@ with sync_playwright() as p:
     ok(pg.evaluate('()=>AM.open&&document.activeElement!==$("#amfilter")'),'Esc in the filter only leaves the field')
     pg.keyboard.press('Escape');ok(pg.evaluate('()=>!AM.open')and pg.is_visible('#sheet'),'Esc goes back to the sheet')
     ok(pg.evaluate("()=>JSON.stringify(S.tags,null,1)+'\\n'===S.savedTags"),'94G tag data unchanged')
+    # ---------- loose frames (not referenced by any SPA) ----------
+    pg.click('#ambtn');pg.wait_for_function('()=>AM.loaded',timeout=60000)
+    lf=pg.evaluate("""()=>{const n=g=>AM.G[g].loose.length,has=(g,f)=>AM.G[g].looseSet.has(f);
+      return {n93:n('93G'),n94g:n('94G'),n94s:n('94S'),n95:n('95PC'),
+        g94_838:has('94G',838),g94_1:has('94G',1),g93_353:has('93G',353),
+        pc352:has('95PC',352),pc1123:has('95PC',1123),pc356:has('95PC',356)}}""")
+    ok(lf['n93']==14 and lf['n94g']==69 and lf['n94s']==120 and lf['n95']==16,
+       'loose frames (not in any SPA): 93G %d, 94G %d, 94S %d, 95 PC %d (exclusives)'%(lf['n93'],lf['n94g'],lf['n94s'],lf['n95']))
+    ok(lf['g94_838'] and not lf['g94_1'] and lf['g93_353'],'94G 838 and 93G 353 are loose; 94G 1 (in SPAskate) is not')
+    ok(lf['pc352'] and not lf['pc1123'] and not lf['pc356'],'95 PC loose list is exclusives only (352 yes; 356 and 1123 are no-SPA but not exclusives)')
+    pg.evaluate("()=>{AM.level='loose';AM.src={game:'94G',id:'94G|frame|353'};$('#amgame').value='94G';amRender()}")
+    side=pg.evaluate("""()=>({lv:AM.level,src:AM.src.id,n:$$('#amlist .amrow').length,head:$('.amsrchead').textContent,on:$('#amlevel button.on').dataset.lv,
+      tip:document.querySelector('.ampick').dataset.tip,pickers:$$('.amother').length,opt:document.querySelector('.amcol[data-game="93G"] .ampick').options.length})""")
+    ok(side['lv']=='loose' and side['src']=='94G|frame|353' and side['on']=='loose' and side['n']==69,'Loose frames level opens on 94G frame #353 with all 69 loose frames in the source list')
+    ok('loose frames' in side['head'].lower() and 'loose frame' in (side['tip'] or '').lower() and side['pickers']>=3,'the source header says loose frames and every column has an Other … picker for a loose frame')
+    ok(side['opt']>=15,'the 93G picker lists the 14 loose frames plus the placeholder (%d options)'%side['opt'])
+    pg.evaluate("()=>amLink('94G|frame|353','93G|frame|353')")
+    pg.evaluate("()=>amLink('94G|frame|353','95PC|frame|352')")
+    tr=pg.evaluate("()=>{const s=amStatus('93G|frame|353','95PC|frame|352');return {st:s.st,chain:s.chain}}")
+    ok(tr['st']=='inferred' and tr['chain']==['93G|frame|353','94G|frame|353','95PC|frame|352'],'loose-frame links are transitive: 93G #353 <-> 95 PC #352 is inferred through 94G #353 %s'%tr)
+    u=pg.evaluate("()=>{const C=AM.cards.filter(c=>c.cv.isConnected);return {n:C.length,scales:[...new Set(C.map(c=>c.cv.dataset.scale))],centre:C.every(c=>c.box.ox*2===c.box.w&&c.box.oy*2===c.box.h)}}")
+    ok(u['n']>=3 and len(u['scales'])==1 and u['centre'],'loose-frame previews (%d cards) share one scale %s and sit on 0,0 at the card centre'%(u['n'],u['scales']))
+    pg.evaluate("()=>document.activeElement.blur()");pg.mouse.move(5,750);pg.wait_for_timeout(300)
+    pg.screenshot(path=os.path.join(OUT,'38_anim_map_loose_frames.png'))
+    pg.evaluate("()=>{amUnlink('94G|frame|353','93G|frame|353');amUnlink('94G|frame|353','95PC|frame|352')}")
+    ok(pg.evaluate("()=>amStatus('93G|frame|353','95PC|frame|352').st")=='none','unlinking the edges drops the inferred loose-frame pair')
+    pg.keyboard.press('Escape');ok(pg.evaluate('()=>!AM.open')and pg.is_visible('#sheet'),'Esc from Loose frames goes back to the sheet')
     # ---------- auto guesses: stored as suggested, approve all in one undo step ----------
     MODE['empty']=False;pg.goto(U+'?game=94G');pg.wait_for_selector('.cell',timeout=30000)
     pg.click('#ambtn');pg.wait_for_function('()=>AM.loaded',timeout=60000);pg.wait_for_timeout(200)
