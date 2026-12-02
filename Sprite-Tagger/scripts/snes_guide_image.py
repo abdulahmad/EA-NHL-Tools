@@ -10,8 +10,8 @@ by={e['index']:e for e in d['entries']}
 LINE1={32:'',33:'dark',34:'',35:'lighter',36:'dark',37:'mid-light',38:'dark',39:'',
        40:'medium',41:'light',42:'mid-dark',43:'medium',44:'light',45:'mid-dark',46:'',47:''}
 LINE2={32:'transparent',33:'skate blade',34:'black outline',35:'sleeves',36:'pants',
-       37:'socks',38:'inner yoke',39:'skin',40:'top stripe',41:'bot. stripe',
-       42:'mid stripe',43:'jersey',44:'jersey',45:'outer yoke',46:'stick',47:'ice shadow'}
+       37:'socks',38:'inner yoke',39:'skin',40:'top stripe',41:'arm/waist',
+       42:'mid+sock',43:'jersey',44:'jersey',45:'outer yoke',46:'stick',47:'ice shadow'}
 
 def swatches():
     W=1000;sw,gap=100,28

@@ -72,16 +72,16 @@ def main():
         'locked':{'94G':sorted(gl),'94S':sorted(sl),'95PC':sorted(pl)},'matched_frame_pairs_94S_94G':npairs,
         'ambiguous_snes':sorted(amb),'genesis_without_snes':[g for g in range(33,48) if g not in g2s],
         'snes_confirmed_roles':{
-            'note':('Abdul confirmed these 94S tagger-index roles (t1676u; waist and sock-band '
-                    'placement t1677u). Census overlap in snes_to_genesis may still be listed as '
+            'note':('Abdul confirmed these 94S tagger-index roles (t1676u; waist t1677u; '
+                    'bottom sock is 42, t1679u). Census overlap in snes_to_genesis may still be listed as '
                     'ambiguous; the SNES guide palette no longer marks 40, 42 or 45 as colour '
                     'guesses. 38 was already a strong map to Genesis 42 (colour C), which is the '
                     'Genesis yoke colour (PC yoke 1 and 2).'),
             '37':'socks',
             '38':'inner yoke',
             '40':'top arm stripe / top waist stripe / top sock stripe / side pant front stripe',
-            '41':'bottom arm stripe / bottom waist stripe / bottom sock stripe',
-            '42':'middle arm stripe / middle waist stripe / side pant rear stripe',
+            '41':'bottom arm stripe / bottom waist stripe',
+            '42':'middle arm stripe / middle waist stripe / side pant rear stripe / bottom sock stripe',
             '45':'outer yoke'},
         # Role-based SNES stripe -> 95 PC zones (and why Genesis often has no 1:1 equivalent).
         # PC zone names: NHL9X Studio pc-jersey.js. Stacking (top -> bottom) is the approved
@@ -105,23 +105,21 @@ def main():
                                '(44/43/45), not a stripe index. pants stripe 2 maps to colour C (42), '
                                'already the Genesis yoke (SNES 38).')},
             '42':{
-                'role':'middle arm stripe / middle waist stripe / side pant rear stripe',
+                'role':'middle arm stripe / middle waist stripe / side pant rear stripe / bottom sock stripe',
                 'pc':{'arm stripe 2':[150,151,152],'waist 2':[171,172,173],
-                      'pants stripe 1 (rear)':[179]},
+                      'pants stripe 1 (rear)':[179],'socks stripe 2':[187,188,189]},
                 'genesis':None,
                 'genesis_why':('ambiguous: arm stripe 2 and socks stripe 2 map to colour C (Genesis 42), '
                                'already taken by inner yoke (SNES 38, strong overlap 0.62). The Genesis '
                                'waist band is waist 2, which uses shared ramp B (40/41) with the top and '
                                'bottom arm stripes. There is no unique Genesis middle-stripe index.')},
             '41':{
-                'role':'bottom arm stripe / bottom waist stripe / bottom sock stripe',
-                'pc':{'arm stripe 3':[147,148,149],'waist 3':[174,175,176],
-                      'socks stripe 2':[187,188,189]},
+                'role':'bottom arm stripe / bottom waist stripe',
+                'pc':{'arm stripe 3':[147,148,149],'waist 3':[174,175,176]},
                 'genesis':41,
                 'genesis_why':('Census maps SNES 41 to Genesis 41 (ramp B light). That is a clear '
                                'equivalent for shared ramp-B light trim, not a unique bottom-waist index: '
-                               'PC waist 3 maps to pants ramp A (37/36/35), and socks stripe 2 maps to '
-                               'colour C (42).')}}}
+                               'PC waist 3 maps to pants ramp A (37/36/35). Socks stripe 2 belongs to SNES 42.')}}}
     json.dump(zm,open(os.path.join(PAL,'zone_map.json'),'w'),indent=1)
     pcguide={i:e['rgb'] for i,e in pz.items()}
     sguide={int(k):v for k,v in sg['colours'].items()}

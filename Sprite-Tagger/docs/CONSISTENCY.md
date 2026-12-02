@@ -74,9 +74,9 @@ Scope so far: SPF group names and starts, SPA names, and the per-direction frame
 
 ## Palette roles (partial)
 
-94S stripe roles (tagger index = 32 + SNES index) are confirmed (t1676u, waist and sock bands t1677u):
-40 top arm / top waist / top sock / side pant front; 42 middle arm / middle waist / side pant rear;
-41 bottom arm / bottom waist / bottom sock. Clear 95 PC equivalents (Studio zone names, texture row
+94S stripe roles (tagger index = 32 + SNES index) are confirmed (t1676u, waist t1677u, bottom sock t1679u):
+40 top arm / top waist / top sock / side pant front; 42 middle arm / middle waist / side pant rear / bottom sock;
+41 bottom arm / bottom waist (no sock). Clear 95 PC equivalents (Studio zone names, texture row
 order, approved `pc_to_genesis_backport` table) are in `palettes/zone_map.json` `stripe_role_map`.
 Genesis has no separate top or bottom waist-stripe index: the one Genesis waist band is ramp B
 (the middle waist). Census overlap figures are unchanged. A full palette-zone audit is still open.
