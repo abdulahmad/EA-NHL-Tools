@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """GEO-43 phase 1: animation names that conflict inside Abdul's approved links (data/anim_map.json).
 
-Read-only report. Nothing is renamed anywhere. Writes:
+Read-only report (phase 1; the 8 names it found were renamed in phase 2, after which it only prints "0 conflicts").
+With --check it only prints the conflict count and exits 1 if any remain. Otherwise, while conflicts exist, it writes:
   docs/anim_name_conflicts.csv        one row per conflicting link class, with a proposed canonical name
   docs/anim_name_conflicts_usage.csv  one row per (name, repo, file): every place a name is used, at origin/main
   samples/56_anim_name_conflicts.png  the list (names, proposal, confidence)
@@ -278,6 +279,14 @@ def img_scope(usage, path):
     im.crop((0, 0, W, y + 12)).save(path)
 
 if __name__ == '__main__':
+    import sys
+    if '--check' in sys.argv or not conflicts():
+        # Phase 2 (renamed 2 Dec 2026): the approved SPA links have one name per class. Read-only; the phase-1 report
+        # files (docs/anim_name_conflicts*.csv, samples 56-58) stay as the record of the 8 renames.
+        left = conflicts()
+        print(len(left), 'conflicts in', len([1 for n, i in classes()]), 'approved SPA link classes')
+        for n, i in left: print('  still conflicting:', n)
+        sys.exit(1 if left else 0)
     conf, usage, defs = build()
     print(len(conf), 'conflicts; usage rows', len(usage))
     write_csv(conf, usage, defs)

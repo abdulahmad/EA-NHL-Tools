@@ -157,6 +157,12 @@ ok(LS['95PC']['colours']['140']==EYE,'locked_stock 95 PC eyes 140 is Studio brow
 ok(LS['94G']['colours']['34']==[0,0,0] and LS['93G']['colours']['33']==LS['94G']['colours']['33'] and LS['94S']['colours']['34']==[0,0,0],
    'locked_stock 93G/94G/94S share the expected blade/black stock colours')
 GM=json.load(open(os.path.join(ROOT,'palettes','goalie_pc_snes_map.json')))
+import subprocess,sys
+_AM=json.load(open(os.path.join(ROOT,'data','anim_map.json')))['links']
+ok(len(_AM)==2007 and sum(1 for l in _AM if l['state']=='approved')==151,
+   'anim_map.json still has 2007 links, 151 approved (GEO-43 rename moved ids only)')
+_rc=subprocess.run([sys.executable,os.path.join(ROOT,'scripts','anim_name_conflicts.py'),'--check'],capture_output=True,text=True)
+ok(_rc.returncode==0 and _rc.stdout.startswith('0 conflicts'),'approved SPA links: 0 name conflicts (%s)'%_rc.stdout.strip().splitlines()[0])
 ok(GM['pc_to_snes']=={'164':33,'145':42,'0':34,'152':34,'151':34},
    'confirmed goalie map is 164→33, 145→42, 0/151/152→34 %s'%GM['pc_to_snes'])
 ok('146' not in GM['pc_to_snes'] and GM.get('held',{}).get('146',{}).get('said')==31,
