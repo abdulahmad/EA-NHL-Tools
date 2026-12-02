@@ -1,7 +1,14 @@
-"""Draw samples/39_snes94_guide_index_overlay.png: one 94S celebration-south frame in the
-SNES guide palette, with palette-index numbers on every jersey/yoke/socks pixel (panel A)
-and every armband/stripes pixel (panel B). Also a clean unannotated copy and a swatch legend.
-Run from Sprite-Tagger/ after build_snes_guide.py. Kept under ~2000 px tall, at most 1000 wide.
+"""Draw SNES guide-palette index overlays, at most 1000 px wide, kept under ~2000 px tall.
+
+samples/39_snes94_guide_index_overlay.png: 94S celebration-south frame, numbers on every
+jersey/yoke/socks pixel (panel A) and every armband/stripes pixel (panel B), plus a clean
+copy and a swatch legend.
+
+samples/40_snes94_pants_skate_overlay.png: frames 194 (SPAcelebrate S) and 54 (SPAskate E),
+numbers on every pixel of the still-guessed indices 33 and 36, with neighbouring 34 (black)
+and 37/40/42 numbered smaller for context. Other zones are dimmed.
+
+Run from Sprite-Tagger/ after build_snes_guide.py.
 """
 import json, base64
 from PIL import Image, ImageDraw, ImageFont
@@ -15,6 +22,7 @@ ROLE = {
     45: 'outer yoke', 35: 'sleeves', 43: 'jersey mid',
     37: 'socks', 44: 'jersey light', 38: 'inner yoke',
     42: 'mid + sock', 40: 'top stripe', 41: 'arm / waist',
+    33: 'GUESS skate', 36: 'GUESS pants', 34: 'black',
 }
 BG = (20, 22, 28)
 GRID = (70, 74, 84)
@@ -41,15 +49,16 @@ def ink_for(c):
     cb = (L + 0.05) / 0.05
     return (0, 0, 0) if cb >= cw else (255, 255, 255)
 
-def load():
+def load(frame=None):
     d = json.load(open('palettes/snes94_guide.json'))
     pal = {int(k): tuple(v) for k, v in d['colours'].items()}
-    f = json.load(open('frames/94s.anim.frames.json'))['frames'][str(FRAME)]
+    fid = FRAME if frame is None else frame
+    f = json.load(open('frames/94s.anim.frames.json'))['frames'][str(fid)]
     w, h, px = f['w'], f['h'], base64.b64decode(f['b64'])
     grid = [[px[y * w + x] for x in range(w)] for y in range(h)]
     return pal, w, h, grid
 
-def sprite(pal, w, h, grid, focus, cell, number, font):
+def sprite(pal, w, h, grid, focus, cell, number, font, context=None, context_font=None, outlines=None):
     L, T, R, Btm = 32, 18, 8, 20
     im = Image.new('RGB', (L + w * cell + R, T + h * cell + Btm), BG)
     dr = ImageDraw.Draw(im)
@@ -60,22 +69,40 @@ def sprite(pal, w, h, grid, focus, cell, number, font):
                 col = BG
             else:
                 c = pal.get(v, (90, 90, 90))
-                col = c if (focus is None or v in focus) else dim(c)
+                bright = None if focus is None else (set(focus) | set(context or ()))
+                col = c if (bright is None or v in bright) else dim(c)
             x0, y0 = L + x * cell, T + y * cell
             dr.rectangle([x0, y0, x0 + cell - 1, y0 + cell - 1], fill=col)
-            if number and focus and v in focus:
-                ink = ink_for(col)
-                s = str(v)
-                bb = dr.textbbox((0, 0), s, font=font)
-                tw, th = bb[2] - bb[0], bb[3] - bb[1]
-                dr.text((x0 + (cell - tw) // 2 - bb[0],
-                         y0 + (cell - th) // 2 - bb[1]), s, font=font, fill=ink)
+            bright = None if focus is None else (set(focus) | set(context or ()))
+            # (bright already applied above when filling; numbers below)
+            if number and v not in (0, 32):
+                if focus and v in focus:
+                    use, fn = True, font
+                elif context and v in context:
+                    use, fn = True, context_font or font
+                else:
+                    use, fn = False, font
+                if use:
+                    ink = ink_for(col)
+                    s = str(v)
+                    bb = dr.textbbox((0, 0), s, font=fn)
+                    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+                    dr.text((x0 + (cell - tw) // 2 - bb[0],
+                             y0 + (cell - th) // 2 - bb[1]), s, font=fn, fill=ink)
     for x in range(w + 1):
         xx = L + x * cell
         dr.line([(xx, T), (xx, T + h * cell)], fill=GRID, width=1)
     for y in range(h + 1):
         yy = T + y * cell
         dr.line([(L, yy), (L + w * cell, yy)], fill=GRID, width=1)
+    if outlines:
+        for y in range(h):
+            for x in range(w):
+                v = grid[y][x]
+                if v in outlines:
+                    x0, y0 = L + x * cell, T + y * cell
+                    dr.rectangle([x0, y0, x0 + cell - 1, y0 + cell - 1],
+                                 outline=outlines[v], width=1)
     af = F(max(10, min(13, cell // 2)))
     def ticks(n):
         t = list(range(0, n, 5))
@@ -177,5 +204,101 @@ def main():
     im.save(out)
     print(out, im.size, 'cell', cell, 'frame', w, h)
 
+
+# 33 (guessed skate) and 36 (guessed pants), plus neighbouring 34 / 37 / 40 / 42.
+# Frame 194 (celebrate S) shows the pants clearly but only a few skate pixels;
+# frame 54 (SPAskate E, a side stride) shows both.
+PS_FRAMES = (
+    (194, 'SPAcelebrate S'),
+    (54, 'SPAskate E'),
+)
+PS_FOCUS = (33, 36)
+PS_CTX = (34, 37, 40, 42)
+# Gold / cyan outlines tell 33 and 36 apart (similar dark greys). Light ring on 34
+# so the black outline is visible on the dark background. No red next to green.
+PS_OUT = {33: GOLD, 36: (0, 220, 255), 34: (210, 210, 210)}
+
+def pants_skate():
+    pal, _, _, _ = load(194)
+    W = 1000
+    gap, side_pad = 10, 8
+    # two numbered panels; width is driven by frame 54 (26 px) + frame 194 (22 px)
+    widths = []
+    frs = []
+    for fid, lab in PS_FRAMES:
+        pal, w, h, grid = load(fid)
+        frs.append((fid, lab, w, h, grid))
+        widths.append(w)
+    cell = min(18, (W - 2 * side_pad - gap - 2 * (32 + 8)) // sum(widths))
+    nf = F(max(11, min(14, cell - 5)))
+    cf = F(max(8, min(11, cell - 9)))
+    panels = []
+    cleans = []
+    for fid, lab, w, h, grid in frs:
+        panels.append(sprite(pal, w, h, grid, set(PS_FOCUS), cell, True, nf,
+                             context=set(PS_CTX), context_font=cf, outlines=PS_OUT))
+        cleans.append(sprite(pal, w, h, grid, None, 4, False, nf))
+
+    # Three title lines, then unannotated thumbnails + legend, then the numbered pair.
+    title_h = 80
+    lab_font = F(16)
+    thumb_labs = []
+    thumb_w = []
+    for (fid, lab, *_), clean in zip(frs, cleans):
+        # short labels so they fit above the small copies
+        short = 'f%d  %s' % (fid, lab.replace('SPA', ''))
+        thumb_labs.append(short)
+        bb = ImageDraw.Draw(Image.new('RGB', (1, 1))).textbbox((0, 0), short, font=lab_font)
+        thumb_w.append(max(clean.size[0], bb[2] - bb[0]) + 20)
+    clean_h = 22 + max(c.size[1] for c in cleans) + 4
+    leg_h = 22 + 50 + 22 + 22 + 50 + 22
+    head_h = max(clean_h, leg_h)
+    cap_h = 48
+    H = title_h + head_h + 10 + cap_h + max(p.size[1] for p in panels) + 28
+    print('layout40', 'W', W, 'H', H, 'cell', cell, 'cleans', [c.size for c in cleans],
+          'panels', [p.size for p in panels], 'thumb_w', thumb_w)
+    im = Image.new('RGB', (W, H), BG)
+    dr = ImageDraw.Draw(im)
+    dr.text((12, 6), '94S  pants / skate guesses   (33 and 36)', font=F(28), fill=TITLE)
+    dr.text((12, 40),
+            'SNES guide palette.  Big numbers: 33 and 36 (still guesses).  Smaller numbers: 34 black, 37 socks, 40 / 42 stripes.',
+            font=F(15), fill=MUTED)
+    dr.text((12, 58),
+            'Gold outline = 33.   Cyan outline = 36.   Light outline = 34, so the black is visible.  Other pixels are dimmed.',
+            font=F(15), fill=MUTED)
+
+    y = title_h
+    x = 12
+    for short, tw, clean in zip(thumb_labs, thumb_w, cleans):
+        dr.text((x, y), short, font=lab_font, fill=GOLD)
+        im.paste(clean, (x, y + 20))
+        x += tw
+    lx = x + 4
+    dr.text((lx, y), 'GUESS', font=F(18), fill=GOLD)
+    swatch_row(dr, pal, lx, y + 22, PS_FOCUS, sw=50, col_w=100)
+    yb = y + 22 + 50 + 20
+    dr.text((lx, yb), 'neighbours', font=F(18), fill=GOLD)
+    swatch_row(dr, pal, lx, yb + 22, PS_CTX, sw=50, col_w=80)
+
+    y = title_h + head_h + 8
+    pair_w = panels[0].size[0] + gap + panels[1].size[0]
+    x0 = max(side_pad, (W - pair_w) // 2)
+    x = x0
+    letters = 'AB'
+    for i, ((fid, lab, *_), pan) in enumerate(zip(frs, panels)):
+        dr.text((x, y), letters[i], font=F(34), fill=GOLD)
+        dr.text((x + 40, y + 8), 'frame %d   %s' % (fid, lab), font=F(18), fill=TITLE)
+        x += pan.size[0] + gap
+    y += cap_h
+    im.paste(panels[0], (x0, y))
+    im.paste(panels[1], (x0 + panels[0].size[0] + gap, y))
+    dr.text((12, H - 22),
+            '33 is guessed as skate blade, 36 as pants.  These numbers are so the roles can be named from the pixels.',
+            font=F(13), fill=(180, 180, 180))
+    out = 'samples/40_snes94_pants_skate_overlay.png'
+    im.save(out)
+    print(out, im.size, 'cell', cell)
+
 if __name__ == '__main__':
     main()
+    pants_skate()
