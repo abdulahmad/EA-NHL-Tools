@@ -1,5 +1,5 @@
 """Headless check of the 95 PC exclusive subset and the Animation Map view + samples
-29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png (1000 px wide).
+29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png (1000 px wide).
 Needs serve.py on 127.0.0.1:8765 and playwright. Save requests are intercepted, so nothing on disk changes."""
 import os,glob,json
 from PIL import Image,ImageDraw,ImageFont
@@ -198,6 +198,71 @@ with sync_playwright() as p:
         if mode=='native':
             ok(got['g4']==[0,0,0] and got['p9']!=[9,9,9],'puck is no longer grey / identity-index black (4=%s, PC 9=%s)'%(got['g4'],got['p9']))
     pg.select_option('#ampal','native')
+    # ---------- column dropdown shows a preview card at every level ----------
+    pg.evaluate("()=>{AM.level='spa';AM.src={game:'94G',id:'94G|spa|SPAskate'};AM.dir='4';AM.picks={};AM.size=2;AM.playing=true;amSyncPlay();amRestart();amRender();$('#ammain').scrollTop=0}")
+    pg.wait_for_timeout(80)
+    before=pg.evaluate("""()=>{const col=document.querySelector('.amcol[data-game="94S"]');
+      const cards=[...col.querySelectorAll('.amcard')].map(c=>({key:c.dataset.key,name:c.querySelector('.amcname').textContent,picked:c.dataset.picked,link:!!c.querySelector('.amlink,.amappr,.amunlink')}));
+      return {cards,val:col.querySelector('.ampick').value,keys:cards.map(c=>c.key)}}""")
+    ok('94S|spa|SPAshoulderchkr' not in before['keys'] or not any(c['picked']=='1' for c in before['cards']),
+       'before the pick, 94S has no Picked card for SPAshoulderchkr %s'%before['keys'][:6])
+    pg.select_option('.amcol[data-game="94S"] .ampick','94S|spa|SPAshoulderchkr')
+    pg.wait_for_timeout(80)
+    spa=pg.evaluate("""()=>{const col=document.querySelector('.amcol[data-game="94S"]');
+      const card=col.querySelector('.amcard[data-key="94S|spa|SPAshoulderchkr"]');
+      const mounted=AM.cards.some(c=>c.cv.isConnected&&c.k==='94S|spa|SPAshoulderchkr'&&c.seq&&c.seq.f.length);
+      const cand=[...col.querySelectorAll('.amcard')].map(c=>c.dataset.key);
+      return {has:!!card,picked:card&&card.dataset.picked,sec:[...col.querySelectorAll('.amsec')].map(x=>x.textContent),
+        name:card&&card.querySelector('.amcname').textContent,link:!!(card&&card.querySelector('.amlink')),
+        playing:AM.playing,mounted:mounted,val:col.querySelector('.ampick').value,cand:cand}}""")
+    ok(spa['has'] and spa['picked']=='1' and spa['name']=='SPAshoulderchkr' and spa['link'] and spa['mounted'] and spa['playing'] and spa['val']=='94S|spa|SPAshoulderchkr',
+       'SPA: picking 94S SPAshoulderchkr shows and plays a Picked card with a Link button %s'%spa)
+    ok('Picked' in spa['sec'] and '94S|spa|SPAshoulderchkr' in spa['cand'] and len(spa['cand'])>=1,'SPA column has a Picked section and keeps the picked key %s'%spa['cand'])
+    # emptying the dropdown hides the picked card
+    pg.select_option('.amcol[data-game="94S"] .ampick','')
+    pg.wait_for_timeout(80)
+    ok(pg.evaluate("()=>!document.querySelector('.amcol[data-game=\"94S\"] .am-c-picked')"),'clearing the 94S dropdown removes the Picked card')
+    # SPF
+    pg.evaluate("()=>{AM.level='spf';AM.src={game:'94G',id:'94G|spf|SPFskate'};AM.picks={};amRestart();amRender()}")
+    pg.select_option('.amcol[data-game="94S"] .ampick','94S|spf|SPFgoal')
+    pg.wait_for_timeout(80)
+    spf=pg.evaluate("""()=>{const card=document.querySelector('.amcol[data-game="94S"] .amcard[data-key="94S|spf|SPFgoal"]');
+      return {has:!!card,picked:card&&card.dataset.picked,link:!!(card&&card.querySelector('.amlink')),
+        mounted:AM.cards.some(c=>c.cv.isConnected&&c.k==='94S|spf|SPFgoal'&&c.seq&&c.seq.f.length),
+        val:document.querySelector('.amcol[data-game="94S"] .ampick').value,lv:AM.level}}""")
+    ok(spf['has'] and spf['picked']=='1' and spf['link'] and spf['mounted'] and spf['val']=='94S|spf|SPFgoal' and spf['lv']=='spf',
+       'SPF: picking 94S SPFgoal shows and plays a Picked card with a Link button %s'%spf)
+    # Loose
+    loose_tgt=pg.evaluate("()=>{AM.level='loose';AM.src={game:'94G',id:'94G|frame|353'};AM.picks={};amRestart();amRender();const items=amItems('94S','loose');return items[Math.min(5,items.length-1)].key}")
+    pg.select_option('.amcol[data-game="94S"] .ampick',loose_tgt)
+    pg.wait_for_timeout(80)
+    loose=pg.evaluate("""(k)=>{const card=document.querySelector('.amcol[data-game="94S"] .amcard[data-key="'+k+'"]');
+      return {has:!!card,picked:card&&card.dataset.picked,link:!!(card&&card.querySelector('.amlink')),
+        mounted:AM.cards.some(c=>c.cv.isConnected&&c.k===k&&c.seq&&c.seq.f.length),
+        val:document.querySelector('.amcol[data-game="94S"] .ampick').value,lv:AM.level}}""",loose_tgt)
+    ok(loose['has'] and loose['picked']=='1' and loose['link'] and loose['mounted'] and loose['val']==loose_tgt and loose['lv']=='loose',
+       'Loose: picking %s shows and plays a Picked card with a Link button %s'%(loose_tgt,loose))
+    # sample 43: the original report (94S dropdown SPAshoulderchkr vs candidate)
+    pg.evaluate("""()=>{AM._shot={links:JSON.stringify(AM.map.links),hist:AM.hist.slice(),histI:AM.histI,hint:AM.hint};
+      AM.map.links=[];amRecompute();AM.hist=[JSON.stringify([])];AM.histI=0;AM.hint='';
+      AM.level='spa';AM.src={game:'94G',id:'94G|spa|SPAshoulderchkr'};AM.dir='4';AM.size=2;
+      if($('#amsize'))$('#amsize').value='2';AM.playing=false;amSyncPlay();
+      AM.picks={'94S':'94S|spa|SPAshoulderchkr'};amRestart();amRender();$('#ammain').scrollTop=0}""")
+    pg.evaluate('()=>document.activeElement.blur()');pg.mouse.move(5,750);pg.wait_for_timeout(400)
+    shot=os.path.join(OUT,'43_anim_map_dropdown_preview.png')
+    pg.screenshot(path=shot)
+    im=Image.open(shot).convert('RGB');W,H=im.size;band=96
+    out=Image.new('RGB',(W,H+band),(16,18,24));dr=ImageDraw.Draw(out)
+    f1=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',20)
+    f2=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',15)
+    dr.text((16,8),'Animation Map  ·  Other… dropdown shows a Picked preview',font=f1,fill=(255,230,80))
+    dr.text((16,38),'Source: 94G SPAshoulderchkr.  94S dropdown: SPAshoulderchkr.',font=f2,fill=(230,230,230))
+    dr.text((16,62),'The Picked card plays immediately and has a Link button (SPA, SPF, Loose).',font=f2,fill=(230,230,230))
+    out.paste(im,(0,band));out.save(shot)
+    # restore links and a SPA source for Help / later shots (Save must still see unsaved work)
+    pg.evaluate("""()=>{const s=AM._shot||{};if(s.links!=null){AM.map.links=JSON.parse(s.links);AM.hist=s.hist;AM.histI=s.histI;AM.hint=s.hint||'';amRecompute()}
+      AM._shot=null;AM.level='spa';AM.src={game:'94G',id:'94G|spa|SPAskate'};AM.dir='4';AM.size=0;
+      if($('#amsize'))$('#amsize').value='0';AM.picks={};AM.playing=true;amSyncPlay();amRestart();amRender();$('#ammain').scrollTop=0}""")
     # ---------- 9. Help, Save, Ctrl+S ----------
     pg.click('#helpbtn');ht=pg.inner_text('#modalbox')
     ok('transitive' in ht and 'inferred' in ht and '93S' in ht and 'frame ranges' in ht and 'anim_map.json' in ht and 'Cmd' in ht and 'Palette' in ht and 'team' in ht.lower(),'Help explains transitivity, inferred, 93S = 93G, frame ranges, the file, Ctrl/Cmd+S and synced palettes')
