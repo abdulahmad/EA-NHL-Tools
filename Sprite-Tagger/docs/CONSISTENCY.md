@@ -72,6 +72,15 @@ Scope so far: SPF group names and starts, SPA names, and the per-direction frame
   origin, 95 PC SPIT xOffset/yOffset. That is the anchor Studio's preview lines frames up on. It is not the
   GetHot puck or stick hotspot.
 
+## Palette roles (partial)
+
+94S stripe roles (tagger index = 32 + SNES index) are confirmed (t1676u, waist and sock bands t1677u):
+40 top arm / top waist / top sock / side pant front; 42 middle arm / middle waist / side pant rear;
+41 bottom arm / bottom waist / bottom sock. Clear 95 PC equivalents (Studio zone names, texture row
+order, approved `pc_to_genesis_backport` table) are in `palettes/zone_map.json` `stripe_role_map`.
+Genesis has no separate top or bottom waist-stripe index: the one Genesis waist band is ramp B
+(the middle waist). Census overlap figures are unchanged. A full palette-zone audit is still open.
+
 ## Not audited yet
 
 Palettes and classes (the palette phases add the SNES side), 95 SNES and 92 Genesis (read-only repos), the

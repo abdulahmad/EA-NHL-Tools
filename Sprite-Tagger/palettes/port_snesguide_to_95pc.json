@@ -5,7 +5,7 @@
  "source": "snesguide",
  "target": "95PC",
  "produced_by": "scripts/build_palette_ports.py",
- "note": "PC index -> Genesis zone (pc_to_genesis_map.json) -> SNES index -> SNES guide colour; locked PC indices keep the game colour. PC indices with no Genesis zone are left out.",
+ "note": "PC index -> Genesis zone (pc_to_genesis_map.json) -> SNES index -> SNES guide colour; locked PC indices keep the game colour. PC indices with no Genesis zone are left out. Confirmed SNES stripe roles (40/42/41) then override the matching 95 PC stripe zones (arm 1/2/3, waist 1/2/3, socks 1/2, pants stripe 2/1) from zone_map.json stripe_role_map, so waist and arm bands are not collapsed through shared Genesis ramps.",
  "colours": {
   "0": [
    0,
@@ -747,30 +747,40 @@
    216,
    216
   ],
+  "149": [
+   216,
+   216,
+   216
+  ],
   "150": [
-   36,
-   36,
-   252
+   144,
+   144,
+   144
   ],
   "151": [
-   36,
-   36,
-   252
+   144,
+   144,
+   144
   ],
   "152": [
-   36,
-   36,
-   252
+   144,
+   144,
+   144
   ],
   "153": [
-   216,
-   216,
-   216
+   180,
+   180,
+   180
   ],
   "154": [
-   216,
-   216,
-   216
+   180,
+   180,
+   180
+  ],
+  "155": [
+   180,
+   180,
+   180
   ],
   "156": [
    144,
@@ -823,34 +833,59 @@
    252
   ],
   "168": [
-   144,
-   144,
-   252
+   180,
+   180,
+   180
   ],
   "169": [
-   108,
-   108,
-   252
+   180,
+   180,
+   180
+  ],
+  "170": [
+   180,
+   180,
+   180
   ],
   "171": [
+   144,
+   144,
+   144
+  ],
+  "172": [
+   144,
+   144,
+   144
+  ],
+  "173": [
+   144,
+   144,
+   144
+  ],
+  "174": [
    216,
    216,
    216
   ],
-  "172": [
+  "175": [
+   216,
+   216,
+   216
+  ],
+  "176": [
    216,
    216,
    216
   ],
   "178": [
-   36,
-   36,
-   252
+   180,
+   180,
+   180
   ],
   "179": [
-   216,
-   216,
-   216
+   144,
+   144,
+   144
   ],
   "181": [
    144,
@@ -863,29 +898,34 @@
    252
   ],
   "184": [
-   216,
-   216,
-   216
+   180,
+   180,
+   180
   ],
   "185": [
+   180,
+   180,
+   180
+  ],
+  "186": [
+   180,
+   180,
+   180
+  ],
+  "187": [
    216,
    216,
    216
   ],
-  "187": [
-   36,
-   36,
-   252
-  ],
   "188": [
-   36,
-   36,
-   252
+   216,
+   216,
+   216
   ],
   "189": [
-   36,
-   36,
-   252
+   216,
+   216,
+   216
   ],
   "190": [
    108,
@@ -1219,40 +1259,12 @@
    "why": "Genesis 45 has no SNES index"
   },
   {
-   "index": 149,
-   "why": "Genesis 40 has no SNES index"
-  },
-  {
-   "index": 155,
-   "why": "Genesis 40 has no SNES index"
-  },
-  {
    "index": 158,
    "why": "Genesis 45 has no SNES index"
   },
   {
    "index": 167,
    "why": "Genesis 45 has no SNES index"
-  },
-  {
-   "index": 170,
-   "why": "Genesis 45 has no SNES index"
-  },
-  {
-   "index": 173,
-   "why": "Genesis 40 has no SNES index"
-  },
-  {
-   "index": 174,
-   "why": "Genesis 37 has no SNES index"
-  },
-  {
-   "index": 175,
-   "why": "Genesis 36 has no SNES index"
-  },
-  {
-   "index": 176,
-   "why": "Genesis 35 has no SNES index"
   },
   {
    "index": 177,
@@ -1265,10 +1277,6 @@
   {
    "index": 183,
    "why": "Genesis 45 has no SNES index"
-  },
-  {
-   "index": 186,
-   "why": "Genesis 40 has no SNES index"
   },
   {
    "index": 191,

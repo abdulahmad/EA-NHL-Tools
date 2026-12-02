@@ -14,7 +14,7 @@ B_LAB = 'armband / stripes'
 ROLE = {
     45: 'outer yoke', 35: 'sleeves', 43: 'jersey mid',
     37: 'socks', 44: 'jersey light', 38: 'inner yoke',
-    42: 'mid stripe', 40: 'top stripe', 41: 'bottom arm',
+    42: 'mid stripe', 40: 'top stripe', 41: 'bottom stripe',
 }
 BG = (20, 22, 28)
 GRID = (70, 74, 84)

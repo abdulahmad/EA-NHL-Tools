@@ -63,15 +63,15 @@ def main():
         6: dict(rgb=abdul[42], role='inner yoke', shade='dark', part='yoke',
                 guess=False, genesis_colour=42,
                 source='Abdul confirmed 38 = inner yoke (t1676u). zone_map 38 -> Genesis 42 (colour C, strong overlap 0.62). Genesis colour C is the yoke colour: the approved PC-to-Genesis table maps yoke 1 and yoke 2 (PC 162, 163) to Genesis 42. Colour is Abdul Genesis 42 (36,36,252).'),
-        8: dict(rgb=abdul[40], role='top arm stripe / side pant front stripe / top sock stripe', shade='medium', part='armband / stripes',
+        8: dict(rgb=abdul[40], role='top arm stripe / top waist stripe / top sock stripe / side pant front stripe', shade='medium', part='armband / stripes',
                 guess=False, genesis_colour=40,
-                source='Abdul confirmed 40 = top arm stripe / side pant front stripe / top sock stripe (t1676u). zone_map lists 40 as census-ambiguous (overlap 0.22/0.21/0.16 with Genesis 43/40/44; team colours closest to 40 and 41, ramp B). Colour is Abdul Genesis 40, ramp B dark (180,180,180).'),
-        9: dict(rgb=abdul[41], role='bottom arm stripe', shade='light', part='armband / stripes',
+                source='Abdul confirmed 40 = top arm stripe / top waist stripe / top sock stripe / side pant front stripe (t1676u, waist confirmed t1677u). zone_map lists 40 as census-ambiguous (overlap 0.22/0.21/0.16 with Genesis 43/40/44; team colours closest to 40 and 41, ramp B). Colour is Abdul Genesis 40, ramp B dark (180,180,180). On 95 PC this is arm stripe 1, waist 1, socks stripe 1 and pants stripe 2 (front). Genesis has no unique top-waist index (PC waist 1 maps to jersey ramp D).'),
+        9: dict(rgb=abdul[41], role='bottom arm stripe / bottom waist stripe / bottom sock stripe', shade='light', part='armband / stripes',
                 guess=False, genesis_colour=41,
-                source='Abdul confirmed 41 = bottom arm stripe (t1676u). zone_map 41 -> Genesis 41 (ramp B light, overlap corroborated by team colours). Colour is Abdul Genesis 41 (216,216,216).'),
-        10: dict(rgb=abdul[37], role='middle arm stripe / side pant rear stripe / bottom sock stripe', shade='medium-dark', part='armband / stripes',
+                source='Abdul confirmed 41 = bottom arm stripe / bottom waist stripe / bottom sock stripe (t1676u arm, t1677u waist and bottom sock). zone_map 41 -> Genesis 41 (ramp B light, overlap corroborated by team colours). Colour is Abdul Genesis 41 (216,216,216). On 95 PC this is arm stripe 3, waist 3 and socks stripe 2. Genesis has no unique bottom-waist index (PC waist 3 maps to pants ramp A).'),
+        10: dict(rgb=abdul[37], role='middle arm stripe / middle waist stripe / side pant rear stripe', shade='medium-dark', part='armband / stripes',
                  guess=False, genesis_colour=37,
-                 source='Abdul confirmed 42 = middle arm stripe / side pant rear stripe / bottom sock stripe (t1676u). zone_map lists 42 as census-ambiguous (overlap 0.23/0.17/0.15 with Genesis 42/41/40). Abdul\'s ramp B only has two greys (180 and 216); the next darker grey in his palette is Genesis 37, pants light (144,144,144), used here as the darker step of the stripe hue so 40, 41 and 42 stay one hue, differentiated by brightness.'),
+                 source='Abdul confirmed 42 = middle arm stripe / middle waist stripe / side pant rear stripe (t1676u arm and pant rear; t1677u added middle waist and moved bottom sock to 41). zone_map lists 42 as census-ambiguous (overlap 0.23/0.17/0.15 with Genesis 42/41/40). Abdul\'s ramp B only has two greys (180 and 216); the next darker grey in his palette is Genesis 37, pants light (144,144,144), used here as the darker step of the stripe hue so 40, 41 and 42 stay one hue, differentiated by brightness. On 95 PC this is arm stripe 2, waist 2 and pants stripe 1 (rear). Genesis has no unique middle-stripe index: arm stripe 2 maps to colour C (already SNES 38 inner yoke); the Genesis waist band is waist 2, which uses shared ramp B.'),
         11: dict(rgb=abdul[43], role='jersey medium', shade='medium', part='jersey / sleeves / socks',
                  guess=False, genesis_colour=43,
                  source='zone_map 43 -> Genesis 43 (jersey medium, overlap corroborated by team colours). Always the same hue as 44 and darker than 44 in all 56 team palettes (the darker jersey shade). Colour is Abdul Genesis 43 (108,108,252). Distinct from sleeves 35 and socks 37 by brightness.'),
@@ -109,9 +109,9 @@ def main():
          'indices': [43, 37, 44, 35],
          'shades': {'43': 'medium (jersey)', '37': 'mid-light (socks)', '44': 'light (jersey)', '35': 'lighter (sleeves)'}},
         {'part': 'armband / stripes', 'hue': 'grey (Abdul Genesis 37 / 40 / 41)', 'indices': [40, 42, 41],
-         'shades': {'40': 'medium (top arm / pant front / top sock)',
-                    '42': 'medium-dark (mid arm / pant rear / bottom sock)',
-                    '41': 'light (bottom arm)'}},
+         'shades': {'40': 'medium (top arm / top waist / top sock / pant front)',
+                    '42': 'medium-dark (mid arm / mid waist / pant rear)',
+                    '41': 'light (bottom arm / bottom waist / bottom sock)'}},
         {'part': 'pants', 'hue': 'grey (Abdul Genesis 35)', 'indices': [36],
          'shades': {'36': 'dark (guess); only pants index on SNES'}},
         {'part': 'skate', 'hue': 'grey (Abdul Genesis 33)', 'indices': [33],
@@ -129,14 +129,15 @@ def main():
                   'looks normally shaded and each zone stays distinct enough to tell apart. Locked indices keep '
                   "the SNES game colour. Mapped indices use Abdul's Genesis guide colour via zone_map.json, or a "
                   'brightness step of that hue when several SNES indices share one Genesis colour. '
-                  'Remaining guesses are 33 (skate) and 36 (pants). Abdul confirmed (t1676u): 38 inner yoke, '
-                  '45 outer yoke, 37 socks, 40 top arm / side pant front / top sock stripe, 42 middle arm / '
-                  'side pant rear / bottom sock stripe, 41 bottom arm stripe. 35 and 43 are distinct brightnesses '
+                  'Remaining guesses are 33 (skate) and 36 (pants). Abdul confirmed (t1676u, waist and sock '
+                  'bands t1677u): 38 inner yoke, 45 outer yoke, 37 socks, 40 top arm / top waist / top sock / '
+                  'side pant front stripe, 42 middle arm / middle waist / side pant rear stripe, 41 bottom arm / '
+                  'bottom waist / bottom sock stripe. 35 and 43 are distinct brightnesses '
                   'of the jersey blue. The previous unique-per-index "corrupted" palette is not kept in the picker.'),
         'source': ('Abdul Genesis colours: palettes/abdul_genesis_fight_psd.json (from NHL-exclusive-sprites-PC-colors/'
                    'abdul/abdul_expanded.psd). Mapping: palettes/zone_map.json. Locked colours: NHL94SNES '
                    'src/routines/setup/setplayercolors.asm (SetTeamColors), Extracted/data/gfx/Pals/*.pal. '
-                   'Roles: Abdul t1676u for yoke and stripes; team-palette ramps across the 56 uniforms, plus where '
+                   'Roles: Abdul t1676u / t1677u for yoke and stripes; team-palette ramps across the 56 uniforms, plus where '
                    'each index sits on 94S frames (frames/94s.anim.frames.json).'),
         'produced_by': 'scripts/build_snes_guide.py',
         'locked_snes_indices': sorted(locked),

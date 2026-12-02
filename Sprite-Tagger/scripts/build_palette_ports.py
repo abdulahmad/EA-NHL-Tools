@@ -72,16 +72,56 @@ def main():
         'locked':{'94G':sorted(gl),'94S':sorted(sl),'95PC':sorted(pl)},'matched_frame_pairs_94S_94G':npairs,
         'ambiguous_snes':sorted(amb),'genesis_without_snes':[g for g in range(33,48) if g not in g2s],
         'snes_confirmed_roles':{
-            'note':('Abdul confirmed these 94S tagger-index roles (t1676u). Census overlap in '
-                    'snes_to_genesis may still be listed as ambiguous; the SNES guide palette no '
-                    'longer marks 40, 42 or 45 as colour guesses. 38 was already a strong map to '
-                    'Genesis 42 (colour C), which is the Genesis yoke colour (PC yoke 1 and 2).'),
+            'note':('Abdul confirmed these 94S tagger-index roles (t1676u; waist and sock-band '
+                    'placement t1677u). Census overlap in snes_to_genesis may still be listed as '
+                    'ambiguous; the SNES guide palette no longer marks 40, 42 or 45 as colour '
+                    'guesses. 38 was already a strong map to Genesis 42 (colour C), which is the '
+                    'Genesis yoke colour (PC yoke 1 and 2).'),
             '37':'socks',
             '38':'inner yoke',
-            '40':'top arm stripe / side pant front stripe / top sock stripe',
-            '41':'bottom arm stripe',
-            '42':'middle arm stripe / side pant rear stripe / bottom sock stripe',
-            '45':'outer yoke'}}
+            '40':'top arm stripe / top waist stripe / top sock stripe / side pant front stripe',
+            '41':'bottom arm stripe / bottom waist stripe / bottom sock stripe',
+            '42':'middle arm stripe / middle waist stripe / side pant rear stripe',
+            '45':'outer yoke'},
+        # Role-based SNES stripe -> 95 PC zones (and why Genesis often has no 1:1 equivalent).
+        # PC zone names: NHL9X Studio pc-jersey.js. Stacking (top -> bottom) is the approved
+        # skater texture grid: arm stripes 1/2/3, waist 1/2/3, socks stripe 1 then 2
+        # (sprite-textures/scripts/playerlayout/textures_v5.py). pants stripe 2 is the front
+        # stripe and pants stripe 1 the rear (sprite-textures/PER_PIXEL_MAP.md). Genesis ramps
+        # are the approved pc_to_genesis_backport table (direct_map.py): A=37/36/35, B=41/41/40,
+        # C=42, D=44/43/45. Census snes_to_genesis / genesis_to_snes are unchanged.
+        'stripe_role_map':{
+            'note':('Clear 95 PC equivalents for SNES 40/42/41. Genesis top and bottom waist, '
+                    'and a unique Genesis middle-stripe index, stay ambiguous: the one Genesis '
+                    'waist band is ramp B (PC waist 2); PC waist 1 is jersey D and waist 3 is '
+                    'pants A; colour C is already the yoke (SNES 38).'),
+            '40':{
+                'role':'top arm stripe / top waist stripe / top sock stripe / side pant front stripe',
+                'pc':{'arm stripe 1':[153,154,155],'waist 1':[168,169,170],
+                      'socks stripe 1':[184,185,186],'pants stripe 2 (front)':[178]},
+                'genesis':None,
+                'genesis_why':('ambiguous: arm stripe 1 and socks stripe 1 use shared ramp B (40/41), '
+                               'also used for arm stripe 3 and waist 2. PC waist 1 maps to jersey ramp D '
+                               '(44/43/45), not a stripe index. pants stripe 2 maps to colour C (42), '
+                               'already the Genesis yoke (SNES 38).')},
+            '42':{
+                'role':'middle arm stripe / middle waist stripe / side pant rear stripe',
+                'pc':{'arm stripe 2':[150,151,152],'waist 2':[171,172,173],
+                      'pants stripe 1 (rear)':[179]},
+                'genesis':None,
+                'genesis_why':('ambiguous: arm stripe 2 and socks stripe 2 map to colour C (Genesis 42), '
+                               'already taken by inner yoke (SNES 38, strong overlap 0.62). The Genesis '
+                               'waist band is waist 2, which uses shared ramp B (40/41) with the top and '
+                               'bottom arm stripes. There is no unique Genesis middle-stripe index.')},
+            '41':{
+                'role':'bottom arm stripe / bottom waist stripe / bottom sock stripe',
+                'pc':{'arm stripe 3':[147,148,149],'waist 3':[174,175,176],
+                      'socks stripe 2':[187,188,189]},
+                'genesis':41,
+                'genesis_why':('Census maps SNES 41 to Genesis 41 (ramp B light). That is a clear '
+                               'equivalent for shared ramp-B light trim, not a unique bottom-waist index: '
+                               'PC waist 3 maps to pants ramp A (37/36/35), and socks stripe 2 maps to '
+                               'colour C (42).')}}}
     json.dump(zm,open(os.path.join(PAL,'zone_map.json'),'w'),indent=1)
     pcguide={i:e['rgb'] for i,e in pz.items()}
     sguide={int(k):v for k,v in sg['colours'].items()}
@@ -107,7 +147,7 @@ def main():
         if s:col[g]=sguide[s]
         else:unm.append({'index':g,'why':'no SNES index maps to this Genesis zone'})
     R.append(port('94S guide palette on 94G','snesguide','94G',col,unm,'Genesis zone -> SNES index (inverse of zone_map.json) -> SNES guide colour; locked Genesis indices keep the game colour.'))
-    # SNES guide -> PC
+    # SNES guide -> PC (Genesis path, then role overrides for confirmed stripe zones)
     col={};unm=[]
     for p,g in enumerate(pmap):
         if p not in pz:continue
@@ -116,7 +156,23 @@ def main():
         s=g2s.get(g)
         if s:col[p]=sguide[s]
         else:unm.append({'index':p,'why':'Genesis %d has no SNES index'%g})
-    R.append(port('94S guide palette on 95 PC','snesguide','95PC',col,unm,'PC index -> Genesis zone (pc_to_genesis_map.json) -> SNES index -> SNES guide colour; locked PC indices keep the game colour. PC indices with no Genesis zone are left out.'))
+    role_pc={}
+    for snes,rec in zm['stripe_role_map'].items():
+        if snes=='note':continue
+        for idxs in rec['pc'].values():
+            for p in idxs:role_pc[p]=int(snes)
+    overridden=[]
+    for p,snes in sorted(role_pc.items()):
+        prev=col.get(p);col[p]=sguide[snes]
+        unm[:]=[u for u in unm if u['index']!=p]
+        if prev!=col[p]:overridden.append(p)
+    note=('PC index -> Genesis zone (pc_to_genesis_map.json) -> SNES index -> SNES guide colour; '
+          'locked PC indices keep the game colour. PC indices with no Genesis zone are left out. '
+          'Confirmed SNES stripe roles (40/42/41) then override the matching 95 PC stripe zones '
+          '(arm 1/2/3, waist 1/2/3, socks 1/2, pants stripe 2/1) from zone_map.json stripe_role_map, '
+          'so waist and arm bands are not collapsed through shared Genesis ramps.')
+    R.append(port('94S guide palette on 95 PC','snesguide','95PC',col,unm,note))
+    print('stripe role overrides on 95 PC',overridden)
     for fn,n,u in R:print(fn,'colours',n,'unmapped',[x['index'] for x in u])
     print('locked 94G',sorted(gl),'94S',sorted(sl),'95PC',len(pl))
     for v,r in s2g.items():print(v,'->',r['genesis'],r['evidence'],r['overlap'][:2],r['team_colour_closest'])
