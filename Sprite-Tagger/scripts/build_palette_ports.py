@@ -70,7 +70,18 @@ def main():
         'snes_to_genesis':{str(k):v for k,v in s2g.items()},'genesis_to_snes':{str(k):v for k,v in sorted(g2s.items())},
         'pc_to_genesis':'palettes/pc_to_genesis_map.json','genesis_to_pc_most_pixels':{str(k):v for k,v in sorted(g2p.items())},
         'locked':{'94G':sorted(gl),'94S':sorted(sl),'95PC':sorted(pl)},'matched_frame_pairs_94S_94G':npairs,
-        'ambiguous_snes':sorted(amb),'genesis_without_snes':[g for g in range(33,48) if g not in g2s]}
+        'ambiguous_snes':sorted(amb),'genesis_without_snes':[g for g in range(33,48) if g not in g2s],
+        'snes_confirmed_roles':{
+            'note':('Abdul confirmed these 94S tagger-index roles (t1676u). Census overlap in '
+                    'snes_to_genesis may still be listed as ambiguous; the SNES guide palette no '
+                    'longer marks 40, 42 or 45 as colour guesses. 38 was already a strong map to '
+                    'Genesis 42 (colour C), which is the Genesis yoke colour (PC yoke 1 and 2).'),
+            '37':'socks',
+            '38':'inner yoke',
+            '40':'top arm stripe / side pant front stripe / top sock stripe',
+            '41':'bottom arm stripe',
+            '42':'middle arm stripe / side pant rear stripe / bottom sock stripe',
+            '45':'outer yoke'}}
     json.dump(zm,open(os.path.join(PAL,'zone_map.json'),'w'),indent=1)
     pcguide={i:e['rgb'] for i,e in pz.items()}
     sguide={int(k):v for k,v in sg['colours'].items()}
