@@ -297,6 +297,10 @@ addEventListener('mouseup',()=>{
 wrap.addEventListener('dblclick',e=>{const c=e.target.closest('.cell');if(c)openZoom(+c.dataset.f)});
 wrap.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const z=$('#zoom');z.value=Math.max(1,Math.min(16,+z.value+(e.deltaY<0?1:-1)));render()},{passive:false});
 addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S')){e.preventDefault();save()}
+},true);
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S'))return;
   if(e.target.tagName==='INPUT'&&(e.target.type==='text'||e.target.type==='number'))return;
   if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z'||e.key==='y'||e.key==='Y')){
     e.preventDefault();if(e.key==='y'||e.key==='Y'||e.shiftKey)redo();else undo();return}
@@ -308,7 +312,6 @@ addEventListener('keydown',e=>{
   if(e.key==='Enter')accept();if(e.key==='Escape'){S.sel.clear();paintSel()}
   if(e.key==='z'||e.key==='Z')openZoom([...S.sel][0]||S.order[0]);
   if(e.key==='a'&&(e.ctrlKey||e.metaKey)){e.preventDefault();S.order.forEach(f=>S.sel.add(f));paintSel()}
-  if(e.key==='s'&&(e.ctrlKey||e.metaKey)){e.preventDefault();save()}
 });
 
 /* ---------- single-frame zoom: pixel info + sub-zone painting ---------- */
@@ -511,7 +514,7 @@ $('#helpbtn').onclick=()=>CZ.open?czHelp():modal('<h2>How to tag</h2><ul>'+
  '<li><b>Zoom a frame</b>: double-click or <kbd>Z</kbd> (not Ctrl+Z, which is Undo). Hover pixels to see their palette zone. <kbd>\u2190</kbd>/<kbd>\u2192</kbd> step frames.</li>'+
  '<li><b>Colour Zones</b> (toolbar button, Genesis sets): many sprites at up to 48x, highlight palette zones, name what is inside each zone, and label pixels with pencil / rectangle / polygon / magic select. Its <b>Help</b> (same button while the view is open) lists the keys. Saved to <code>data/&lt;game&gt;.zones.json</code>, not the tag file. Zone and sub-names are game-wide. <b>Left / right always means the player\'s own body side</b>, not the screen side, also on mirrored or flipped frames.</li>'+
  '<li><b>Size</b>: slider (up to 16x) or <kbd>Ctrl</kbd>+wheel. Scroll to pan. For more zoom use Colour Zones (48x).</li>'+
- '<li><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) writes data/*.tags.json (only if a tag changed) and data/*.zones.json (only if zone names or labels changed) through serve.py. Then commit with git.</li></ul>');
+ '<li><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd> or <kbd>Cmd</kbd>+<kbd>S</kbd>) writes data/*.tags.json (only if a tag changed) and data/*.zones.json (only if zone names or labels changed) through serve.py, in both the sheet and Colour Zones. It works even when a text field is focused and stops the browser\'s save-page dialog. Then commit with git.</li></ul>');
 
 /* ---------- wiring ---------- */
 $('#game').onchange=e=>{if(S.dirty&&!confirm('Unsaved changes. Switch game anyway?')){e.target.value=S.game;return}load(e.target.value)};

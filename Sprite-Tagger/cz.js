@@ -9,34 +9,36 @@ const CZ_LC=[[86,180,233],[255,255,255],[230,159,0],[176,124,255],[255,110,199],
 const CZ_ZL=[1,2,3,4,5,6,8,10,12,16,20,24,32,40,48];
 const CZ_TOOLS=[['zone','Zone','Z','Click a pixel to pick its colour zone (same as clicking the zone in the left list; Ctrl/Shift+click adds more). In every other tool, Ctrl+click on a pixel picks its zone'],
   ['hand','Hand','H','Pan the view (or scroll / two-finger drag, hold Space, or drag with the middle button)'],
-  ['pencil','Pencil','B','Paint single pixels with the current sub-name label (only pixels of that label\'s zone change)'],
+  ['pencil','Pencil','B','Paint single pixels with the current sub-name or shared sub-name (only pixels of that label\'s zone(s) change)'],
   ['eraser','Eraser','E','Remove the label from single pixels'],
   ['rect','Rectangle','M','Drag a rectangle to select pixels (across several sprites too)'],
   ['poly','Polygon','L','Click points, then click the first point, double-click or press Enter to close. Esc cancels'],
-  ['magic','Magic','W','Select the connected pixels of the same zone (4-neighbour) in one sprite']];
+  ['magic','Magic','W','Select the connected pixels of the picked zone(s) (4-neighbour flood fill) in one sprite. With several zones picked, one click fills across all of them (every shade of a blob). Click any pixel of a picked zone']];
 const CZ_MODES=[['replace','Replace','New selection replaces the old one'],['add','Add','Add to the selection (hold Shift, or key +)'],['sub','Subtract','Remove from the selection (hold Alt, or key -)']];
 const CZ={open:false,frames:[],kof:new Map(),cols:8,z:6,ox:8,oy:8,hl:[],act:null,sub:null,tool:'zone',mode:'replace',all:[],solo:false,hz:null,edges:new Map(),
   sel:new Map(),poly:null,drag:null,hover:null,actF:null,cache:new Map(),ver:0,lab:new Map(),need:false,space:false,cnt:{},box:{L:0,T:0,cw:8,ch:8},hint:''};
 
 /* ---------- data ---------- */
 function czGameOK(g){return !!(GAMES[g]&&GAMES[g].czones)}
-function czEmpty(game,base){const g=GAMES[game];return{format:'nhl-sprite-colour-zones',version:1,game,frame_base:base??1,
+const CZ_FMT=2;
+const CZ_ABOUT='Colour Zones data for the Sprite Tagger. zones: per palette index, an optional name and a list of sub-names (what is inside that zone). groups: game-wide shared sub-names that span several palette indices ({id, name, zones}). labels: per frame, per "<index>/<sub id>" or "<index>/<group id>", the pixels (runs over the row-major frame bitmap) given that sub-name, with state suggested or approved. Frame pixels are never changed. Version 2 adds groups; version 1 files (no groups) still load.';
+function czEmpty(game,base){const g=GAMES[game];return{format:'nhl-sprite-colour-zones',version:CZ_FMT,game,frame_base:base??1,
   palette_zones:'../zones/'+g.zones.split('/').pop(),frames_file:'../'+g.frames,
-  about:'Colour Zones data for the Sprite Tagger. zones: per palette index, an optional name and a list of sub-names (what is inside that zone). labels: per frame, per "<index>/<sub id>", the pixels (runs over the row-major frame bitmap) given that sub-name, with state suggested or approved. Frame pixels are never changed.',
-  zones:{},labels:{}}}
-function czText(o){return JSON.stringify(o,(k,v)=>k==='runs'?'\u0000'+JSON.stringify(v):v,1).replace(/"\\u0000([^"]*)"/g,'$1')+'\n'}
-function czReset(){CZ.edges.clear();CZ.hz=null;CZ.all=[];CZ.hl=[];CZ.act=null;CZ.sub=null;CZ.sel=new Map();CZ.poly=null;CZ.actF=null;CZ.lab.clear();CZ.cache.clear();CZ.ver++}
+  about:CZ_ABOUT,zones:{},groups:{},nextGroup:1,labels:{}}}
+function czText(o){const x=Object.assign({},o,{version:CZ_FMT,about:CZ_ABOUT});if(!x.groups)x.groups={};if(x.nextGroup==null)x.nextGroup=1;
+  return JSON.stringify(x,(k,v)=>k==='runs'?'\u0000'+JSON.stringify(v):v,1).replace(/"\\u0000([^"]*)"/g,'$1')+'\n'}
+function czReset(){CZ.edges.clear();CZ.hz=null;CZ.magic=null;CZ.all=[];CZ.hl=[];CZ.act=null;CZ.sub=null;CZ.sel=new Map();CZ.poly=null;CZ.actF=null;CZ.lab.clear();CZ.cache.clear();CZ.ver++}
 function czZone(i,make){let z=S.cz.zones[i];if(!z&&make)z=S.cz.zones[i]={name:'',subs:[],next:1};return z}
-function czZoneKeep(i){const z=S.cz.zones[i];if(z&&!z.name&&!z.subs.length&&!z.request&&!z.approved)delete S.cz.zones[i]}
+function czZoneKeep(i){const z=S.cz.zones[i];if(z&&!z.name&&!z.subs.length&&!z.request&&!z.approved&&!czZoneInGroup(i))delete S.cz.zones[i]}
 // Zone status for the tagger and for whoever processes the file:
 //  not started -> sub-zones defined (>=1 sub-name, no pixels labelled) -> suggested (any suggested label) -> approved
 //  (every label approved and the zone was marked approved with "Approve zone"). 'request' is a separate marker.
 const CZ_ST=[['none','not started'],['defined','sub-zones defined'],['suggested','suggested'],['labelled','labelled'],['approved','approved']];
 function czStatus(i){
-  const z=S.cz.zones[i];if(!z||!z.subs.length)return 'none';
+  const z=S.cz.zones[i];if((!z||!z.subs.length)&&!czZoneInGroup(i))return 'none';
   let lab=0,sug=0;const pre=i+'/';
   for(const L of Object.values(S.cz.labels))for(const[k,e]of Object.entries(L))if(k.startsWith(pre)){lab++;if(e.state==='suggested')sug++}
-  if(sug)return 'suggested';if(!lab)return 'defined';return z.approved?'approved':'labelled'}
+  if(sug)return 'suggested';if(!lab)return 'defined';return (z&&z.approved)?'approved':'labelled'}
 function czStatusName(st){return(CZ_ST.find(x=>x[0]===st)||[0,st])[1]}
 // Writes the derived status into every zone entry so the data file shows it (called before each edit snapshot).
 function czSyncStatus(){for(const i of Object.keys(S.cz.zones)){const z=S.cz.zones[i],st=czStatus(+i);if(z.approved&&(st==='suggested'||st==='defined'))delete z.approved;z.status=st}}
@@ -44,8 +46,30 @@ function czApproveZone(i){let n=0;const pre=i+'/';
   for(const[f,L]of Object.entries(S.cz.labels)){let ch=false;const c={};for(const[k,e]of Object.entries(L)){if(k.startsWith(pre)&&e.state!=='approved'){c[k]={...e,state:'approved'};ch=true;n++}else c[k]=e}if(ch)S.cz.labels[f]=c}
   const z=czZone(i,true);z.approved=true;return n}
 function czKey(i,id){return i+'/'+id}
-function czParse(k){const j=k.indexOf('/');return{zone:+k.slice(0,j),id:k.slice(j+1)}}
-function czSubOf(k){if(!k)return null;const p=czParse(k);const z=S.cz.zones[p.zone];const s=z&&z.subs.find(s=>s.id===p.id);return s?{zone:p.zone,id:p.id,s,n:z.subs.indexOf(s)}:null}
+function czParse(k){const j=k.indexOf('/');return j<0?{zone:NaN,id:k}:{zone:+k.slice(0,j),id:k.slice(j+1)}}
+function czGroups(){return S.cz.groups||(S.cz.groups={})}
+function czGroup(id){return (S.cz.groups||{})[id]||null}
+function czZoneInGroup(i){i=+i;return Object.values(S.cz.groups||{}).some(g=>g.zones.map(Number).includes(i))}
+function czNormZones(zs){return [...new Set((zs||[]).map(Number).filter(n=>n===n))].sort((a,b)=>a-b)}
+function czAddGroup(name,zones){
+  const gs=czGroups();if(S.cz.nextGroup==null)S.cz.nextGroup=1;const id='g'+S.cz.nextGroup;S.cz.nextGroup++;
+  gs[id]={id,name,zones:czNormZones(zones)};for(const i of gs[id].zones)czZone(i,true);S.cz.version=CZ_FMT;return id}
+function czDelGroup(id){
+  const keys=new Set(czLabelKeysForSub(id));
+  for(const[f,L]of Object.entries(S.cz.labels)){const c={};let ch=0;for(const[k,e]of Object.entries(L)){if(keys.has(k))ch=1;else c[k]=e}if(ch){if(Object.keys(c).length)S.cz.labels[f]=c;else delete S.cz.labels[f]}}
+  delete czGroups()[id]}
+function czGroupIds(){return Object.keys(S.cz.groups||{})}
+function czSubOf(k){
+  if(!k)return null;
+  if(czGroup(k)){const g=czGroup(k);return {group:true,id:k,s:{id:k,name:g.name},zones:g.zones.map(Number),n:czGroupIds().indexOf(k),key:k}}
+  const p=czParse(k);if(czGroup(p.id)){const g=czGroup(p.id);return {group:true,id:p.id,s:{id:p.id,name:g.name},zones:g.zones.map(Number),n:czGroupIds().indexOf(p.id),key:p.id,zone:p.zone}}
+  if(!Number.isFinite(p.zone)||!p.id)return null;
+  const z=S.cz.zones[p.zone];const s=z&&z.subs.find(s=>s.id===p.id);
+  return s?{group:false,zone:p.zone,id:p.id,s,n:z.subs.indexOf(s),key:k}:null}
+function czSubZones(k){const o=czSubOf(k);return o?o.group?o.zones:[o.zone]:[]}
+function czLabelKeysForSub(k){const o=czSubOf(k);if(!o)return [];return o.group?o.zones.map(z=>czKey(z,o.id)):[o.key]}
+function czPixForSub(v,k){return czSubZones(k).includes(v)}
+function czWriteKey(v,k){const o=czSubOf(k);if(!o)return null;return o.group?czKey(v,o.id):o.key}
 function czLabCol(k){const o=czSubOf(k);return CZ_LC[(o?o.n:0)%CZ_LC.length]}
 function czLabName(k){const o=czSubOf(k);return o?o.s.name:k}
 function czZoneName(i){const z=S.cz&&S.cz.zones[i];return (z&&z.name)||''}
@@ -151,12 +175,27 @@ function czOnWheel(e){
   if(e.shiftKey&&!dx){dx=dy;dy=0}
   CZ.ox-=Math.round(dx);CZ.oy-=Math.round(dy);czDraw()}
 function czSpriteXY(k,f){const{cw,ch,L,T}=CZ.box;const[ox,oy]=originOf(f,S.frames[f]);return[(k%CZ.cols)*cw+2+L-ox,((k/CZ.cols)|0)*ch+2+T-oy]}
-function czHit(mx,my){
-  const{cw,ch}=CZ.box;const wx=(mx-CZ.ox)/CZ.z,wy=(my-CZ.oy)/CZ.z;if(wx<0||wy<0)return null;
-  const c=Math.floor(wx/cw),r=Math.floor(wy/ch);if(c>=CZ.cols)return null;const k=r*CZ.cols+c;if(k>=CZ.frames.length)return null;
-  const f=CZ.frames[k],fr=S.frames[f];const[sx,sy]=czSpriteXY(k,f);const x=Math.floor(wx-sx),y=Math.floor(wy-sy);
+function czHitAt(k,wx,wy){
+  if(k<0||k>=CZ.frames.length)return null;
+  const f=CZ.frames[k],fr=S.frames[f];const[sx,sy]=czSpriteXY(k,f);
+  const x=Math.floor(wx-sx),y=Math.floor(wy-sy);
   const ins=x>=0&&y>=0&&x<fr.w&&y<fr.h;const i=ins?y*fr.w+x:-1;
   return{f,k,x,y,i,v:ins?fr.px[i]:null,wx,wy,ins:ins&&fr.px[i]!==S.tr}}
+// Hit-test the sprite whose pixels actually contain the cursor, not only the grid cell the
+// cursor sits in: a sprite can hang into a neighbour cell because of its origin, and a click
+// at high zoom after panning must still land on the pixel you see.
+function czHit(mx,my){
+  const{cw,ch}=CZ.box,cols=CZ.cols;const wx=(mx-CZ.ox)/CZ.z,wy=(my-CZ.oy)/CZ.z;
+  const c=Math.floor(wx/cw),r=Math.floor(wy/ch);
+  let best=null,bestD=1e9;
+  for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+    const cc=c+dc,rr=r+dr;if(cc<0||cc>=cols||rr<0)continue;
+    const h=czHitAt(rr*cols+cc,wx,wy);if(!h||!h.ins)continue;
+    const d=Math.hypot(h.x+.5-(wx-(czSpriteXY(h.k,h.f)[0])),h.y+.5-(wy-(czSpriteXY(h.k,h.f)[1])));
+    if(d<bestD){best=h;bestD=d}}
+  if(best)return best;
+  if(wx<0||wy<0||c<0||c>=cols||r<0)return null;
+  return czHitAt(r*cols+c,wx,wy)}
 function czReveal(f){const k=CZ.kof.get(f);if(k==null)return;const[W,H]=czStageWH();const{cw,ch}=CZ.box;
   const x=(k%CZ.cols)*cw*CZ.z,y=((k/CZ.cols)|0)*ch*CZ.z;
   if(CZ.ox+x<0||CZ.ox+x+cw*CZ.z>W)CZ.ox=Math.round(W/2-x-cw*CZ.z/2);
@@ -171,18 +210,49 @@ function czEdges(f,zone){
     if(y===0||px[i-w]!==zone)a.push(x,y,x+1,y);if(y===h-1||px[i+w]!==zone)a.push(x,y+1,x+1,y+1);
     if(x===0||px[i-1]!==zone)a.push(x,y,x,y+1);if(x===w-1||px[i+1]!==zone)a.push(x+1,y,x+1,y+1)}
   CZ.edges.set(key,a);return a}
-function czSetHover(z){
-  if(z===CZ.hz)return;CZ.hz=z;
-  $$('#czzones .czrow').forEach(r=>r.classList.toggle('hov',z!=null&&+r.dataset.i===z));
+// 4-connected flood fill of the same zone, starting at pixel i of frame f. Used by Magic and its hover preview.
+function czFlood(f,i){
+  const fr=S.frames[f],v=fr.px[i],m=new Uint8Array(fr.px.length),st=[i];
+  if(v===S.tr)return m;
+  const multi=CZ.hl.length>1,ok=j=>{const x=fr.px[j];return x!==S.tr&&(multi?CZ.hl.includes(x):x===v)};
+  while(st.length){const j=st.pop();if(m[j]||!ok(j))continue;m[j]=1;const x=j%fr.w;
+    if(x>0)st.push(j-1);if(x<fr.w-1)st.push(j+1);if(j>=fr.w)st.push(j-fr.w);if(j+fr.w<fr.px.length)st.push(j+fr.w)}
+  return m}
+function czMaskIdx(m){const a=[];for(let i=0;i<m.length;i++)if(m[i])a.push(i);return a}
+function czMaskEdges(fr,m){
+  const w=fr.w,h=fr.h,a=[];
+  for(let i=0;i<m.length;i++){if(!m[i])continue;const x=i%w,y=(i/w)|0;
+    if(y===0||!m[i-w])a.push(x,y,x+1,y);if(y===h-1||!m[i+w])a.push(x,y+1,x+1,y+1);
+    if(x===0||!m[i-1])a.push(x,y,x,y+1);if(x===w-1||!m[i+1])a.push(x+1,y,x+1,y+1)}
+  return a}
+// hz: zone under the cursor (or from a list hover). hit: canvas hit, used for the Magic preview.
+// Heavy dotted outline = the hovered zone and every picked zone (all their pixels).
+// When Magic is on and the cursor is over a picked-zone pixel, a lighter distinct outline previews the 4-connected block a click would select.
+function czApplyHover(hz,hit){
+  let magic=null;
+  if(CZ.tool==='magic'&&hit&&hit.ins&&czPixOK(hit.v)){
+    if(CZ.magic&&CZ.magic.f===hit.f&&CZ.magic.m[hit.i])magic=CZ.magic;
+    else magic={f:hit.f,i:hit.i,v:hit.v,m:czFlood(hit.f,hit.i)}}
+  const sameM=(!magic&&!CZ.magic)||(magic&&CZ.magic&&magic.f===CZ.magic.f&&magic.m===CZ.magic.m);
+  if(hz===CZ.hz&&sameM)return;
+  CZ.hz=hz;CZ.magic=magic;
+  $$('#czzones .czrow').forEach(r=>r.classList.toggle('hov',hz!=null&&+r.dataset.i===hz));
   czDraw()}
+function czSetHover(z){czApplyHover(z,null)}
 // The one place a zone gets picked: used by a click on its swatch in the list and by a click on a pixel of it.
 function czPickZone(i,additive){
   if(additive){const j=CZ.hl.indexOf(i);if(j>=0)CZ.hl.splice(j,1);else CZ.hl.push(i)}
   else CZ.hl=CZ.hl.length===1&&CZ.hl[0]===i?[]:[i];
   CZ.act=CZ.hl.includes(i)?i:(CZ.hl.at(-1)??i);
-  if(CZ.sub&&czParse(CZ.sub).zone!==CZ.act)CZ.sub=null;
+  if(CZ.sub){const o=czSubOf(CZ.sub);if(!o)CZ.sub=null;else if(o.group){if(!o.zones.some(z=>CZ.hl.includes(z)))CZ.sub=null}else if(!CZ.hl.includes(o.zone))CZ.sub=null}
   czPruneSel();CZ.ver++;czPanel();czDraw();czInfo();
   const r=$('#czzones .czrow[data-i="'+CZ.act+'"]');if(r)r.scrollIntoView({block:'nearest'})}
+
+/* ---------- dim strength (0–100%, persisted) ---------- */
+const CZ_DIM_KEY='nhl-sprite-tagger-cz-dim';
+function czDimAmt(){const el=$('#czdimamt');let v=el?+el.value:100;if(!Number.isFinite(v))v=100;return Math.max(0,Math.min(100,v))/100}
+function czSyncDimUI(){const a=$('#czdimamt'),c=$('#czdim'),v=$('#czdimamtv');if(v&&a)v.textContent=Math.round(+a.value)+'%';if(a&&c)a.disabled=!c.checked}
+function czLoadDim(){try{const s=localStorage.getItem(CZ_DIM_KEY);if(s!=null){const n=Math.round(Math.max(0,Math.min(100,+s)));if(Number.isFinite(n))$('#czdimamt').value=String(n)}}catch(e){}czSyncDimUI()}
 
 /* ---------- drawing ---------- */
 function czSprite1x(f){
@@ -193,7 +263,7 @@ function czSprite1x(f){
   const lab=showL?czMasks(f):null;const lc=lab?lab.keys.map(czLabCol):null;const sug=lab?lab.keys.map(k=>S.cz.labels[f][k].state==='suggested'):null;
   for(let i=0;i<fr.px.length;i++){const v=fr.px[i];if(v===S.tr){d[i*4+3]=0;continue}
     let c=S.pal[v];const h=hl.length?hl.indexOf(v):-1;
-    if(h>=0)c=CZ_HL[h%CZ_HL.length];else if(dim){const y=(c[0]*.3+c[1]*.59+c[2]*.11)*.28+16;c=[y,y,y]}
+    if(h>=0)c=CZ_HL[h%CZ_HL.length];else if(dim){const y=(c[0]*.3+c[1]*.59+c[2]*.11)*.28+16,a=czDimAmt();c=a>=1?[y,y,y]:a<=0?c:c.map(ch=>ch+(y-ch)*a)}
     if(lab&&lab.m[i]&&(!hl.length||h>=0||!dim)){const j=lab.m[i]-1;c=lc[j];if(sug[j])c=c.map(x=>x*.55)}
     d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=255}
   ctx.putImageData(im,0,0);CZ.cache.set(f,{ver:CZ.ver,cv});return cv}
@@ -219,7 +289,9 @@ function czPaint(){
     if(showL&&z>=6&&S.cz.labels[f]){const o=czMasks(f);const sug=o.keys.map(k=>S.cz.labels[f][k].state==='suggested');const d=Math.max(2,z>>2);
       ctx.fillStyle='#000';for(let i=0;i<o.m.length;i++)if(o.m[i]&&sug[o.m[i]-1]){const px=i%fr.w,py=(i/fr.w)|0;ctx.fillRect(sx+px*z+(z-d)/2,sy+py*z+(z-d)/2,d,d)}}
     const m=CZ.sel.get(f);if(m)czOutline(ctx,m,fr,sx,sy,z);
-    if(CZ.hz!=null)czHoverOutline(ctx,czEdges(f,CZ.hz),sx,sy,z);
+    const heavy=new Set(CZ.hl);if(CZ.hz!=null)heavy.add(CZ.hz);
+    for(const zi of heavy)czDotOutline(ctx,czEdges(f,zi),sx,sy,z,'heavy');
+    if(CZ.magic&&CZ.magic.f===f){czMagicFill(ctx,CZ.magic.m,fr,sx,sy,z);czDotOutline(ctx,czMaskEdges(fr,CZ.magic.m),sx,sy,z,'light')}
     if(f===CZ.actF){ctx.strokeStyle='#ffd400';ctx.lineWidth=3;ctx.strokeRect(x+z+1.5,y+z+1.5,(cw-2)*z-3,(ch-2)*z-3)}
     const t='#'+f;const tw=ctx.measureText(t).width;ctx.fillStyle='rgba(0,0,0,.8)';ctx.fillRect(x+z+2,y+z+2,tw+8,20);ctx.fillStyle='#fff';ctx.fillText(t,x+z+6,y+z+4);
   }
@@ -230,13 +302,24 @@ function czPaint(){
     ctx.lineWidth=1.5;ctx.strokeStyle='#fff';ctx.stroke();
     P.forEach((p,i)=>{ctx.fillStyle=i?'#fff':'#ffd400';ctx.strokeStyle='#000';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p[0],p[1],i?4:6,0,7);ctx.fill();ctx.stroke()})}
 }
-// hover: light round dots on a dark under-line, so it reads differently from the solid colour of a picked zone
-// and from the dashed black/white line of a pixel selection
-function czHoverOutline(ctx,e,sx,sy,z){
+// Two dotted outlines, both with a dark under-stroke so they read on any fill (colour-blind safe, no red/green):
+//  'heavy' — the whole hovered or picked zone: thick tight white dots.
+//  'light' — Magic preview of the 4-connected block a click would select: thinner, airier violet dots.
+function czDotOutline(ctx,e,sx,sy,z,kind){
   if(!e.length)return;ctx.save();ctx.beginPath();
   for(let i=0;i<e.length;i+=4){ctx.moveTo(sx+e[i]*z,sy+e[i+1]*z);ctx.lineTo(sx+e[i+2]*z,sy+e[i+3]*z)}
-  const w=z>=8?3:2;ctx.lineCap='round';ctx.setLineDash([]);ctx.lineWidth=w+2;ctx.strokeStyle='rgba(0,0,0,.75)';ctx.stroke();
-  ctx.lineWidth=w;ctx.strokeStyle='#eaf6ff';ctx.setLineDash([.1,w*2.2]);ctx.stroke();ctx.restore()}
+  ctx.lineCap='round';ctx.lineJoin='round';
+  const heavy=kind==='heavy';
+  // Keep the stroke thinner than a sprite pixel so the fill (and colour checks) stay visible at 4x.
+  const w=heavy?(z>=16?5:z>=12?4:z>=8?3:z>=6?2:1.25):(z>=16?2.5:z>=12?2:z>=8?1.75:1.15);
+  const under=heavy?(z>=8?2:1):(z>=8?1.5:.85);
+  ctx.setLineDash([]);ctx.lineWidth=w+under;ctx.strokeStyle=heavy?'rgba(0,0,0,.92)':'rgba(0,0,0,.88)';ctx.stroke();
+  ctx.lineWidth=w;ctx.strokeStyle=heavy?'#ffffff':'#d2b0ff';
+  ctx.setLineDash([.1,w*(heavy?1.55:3.15)]);ctx.stroke();ctx.restore()}
+function czHoverOutline(ctx,e,sx,sy,z){czDotOutline(ctx,e,sx,sy,z,'heavy')}
+function czMagicFill(ctx,m,fr,sx,sy,z){
+  ctx.fillStyle='rgba(180,130,255,.26)';ctx.beginPath();
+  for(let i=0;i<m.length;i++)if(m[i])ctx.rect(sx+(i%fr.w)*z,sy+((i/fr.w)|0)*z,z,z);ctx.fill()}
 // marching-ants style outline of a pixel mask: black + white dashed edges, light fill inside
 function czOutline(ctx,m,fr,sx,sy,z){
   ctx.fillStyle='rgba(255,255,255,.22)';ctx.beginPath();const w=fr.w,h=fr.h;
@@ -257,7 +340,32 @@ function czApplySel(hits,mode){
   if(mode==='replace')CZ.sel.clear();
   for(const[f,idx]of hits){let m=CZ.sel.get(f);if(!m){if(mode==='sub')continue;m=new Uint8Array(S.frames[f].px.length);CZ.sel.set(f,m)}
     for(const i of idx)m[i]=mode==='sub'?0:1;if(!m.some(x=>x))CZ.sel.delete(f)}
+  if(czSubOf(CZ.sub)&&hits&&hits.size)czAutoLabel(hits,mode);
   czInfo();czDraw()}
+// While a sub-name is active, each selection action is applied to it immediately (one undo step):
+// Replace/Add assign the pixels of this action, Subtract removes them. No Apply click needed.
+function czWriteHits(hits,mode){
+  const o=czSubOf(CZ.sub);if(!o)return [0,0];
+  let n=0,skip=0;
+  for(const[f,idx]of hits){const fr=S.frames[f];
+    if(mode==='sub'){const a=[];for(const i of idx){if(czPixForSub(fr.px[i],CZ.sub)&&czPixOK(fr.px[i]))a.push(i);else skip++}if(a.length)n+=czWrite(f,a,null)}
+    else if(o.group){const by={};for(const i of idx){const v=fr.px[i];if(czPixForSub(v,CZ.sub)&&czPixOK(v))(by[v]||(by[v]=[])).push(i);else skip++}for(const[z,a]of Object.entries(by))n+=czWrite(f,a,czKey(+z,o.id))}
+    else{const a=[];for(const i of idx){if(fr.px[i]===o.zone&&czPixOK(fr.px[i]))a.push(i);else skip++}if(a.length)n+=czWrite(f,a,o.key)}}
+  return [n,skip]}
+function czAutoLabel(hits,mode){
+  const [n,skip]=czWriteHits(hits,mode);if(n)czEdited();
+  const name=czLabName(CZ.sub),zs=czSubZones(CZ.sub);
+  czHint((mode==='sub'?'Removed '+n+' pixel(s) from "':'Labelled '+n+' pixel(s) as "')+name+'"'+(skip?' \u2022 '+skip+' selected pixel(s) are not in this sub-name\'s zone'+(zs.length>1?'s':'')+' and were left alone':''))}
+function czSelKey(key){
+  CZ.sel.clear();if(!key)return;
+  const keys=czLabelKeysForSub(key);
+  for(const f of CZ.frames){const L=S.cz.labels[f];if(!L)continue;
+    const m=new Uint8Array(S.frames[f].px.length);let any=0;
+    for(const k of keys){const e=L[k];if(!e)continue;any=1;for(const[a,l]of e.runs||[])for(let i=0;i<l;i++)m[a+i]=1}
+    if(any&&m.some(x=>x))CZ.sel.set(f,m)}}
+function czPickSub(key,toggle){
+  if(toggle&&CZ.sub===key){CZ.sub=null;czPanel();czInfo();return}
+  CZ.sub=key;czSelKey(key);czPanel();czInfo();czDraw()}
 function czRegion(x0,y0,x1,y1,test){const hits=new Map();if(czNeedZone())return hits;const{cw,ch}=CZ.box;
   const c0=Math.max(0,Math.floor(x0/cw)),c1=Math.min(CZ.cols-1,Math.floor(x1/cw)),r0=Math.max(0,Math.floor(y0/ch)),r1=Math.floor(y1/ch);
   for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const k=r*CZ.cols+c;if(k>=CZ.frames.length)continue;const f=CZ.frames[k],fr=S.frames[f];const[sx,sy]=czSpriteXY(k,f);
@@ -269,20 +377,19 @@ function czInPoly(P,x,y){let ins=false;for(let i=0,j=P.length-1;i<P.length;j=i++
 function czClosePoly(){const p=CZ.poly;CZ.poly=null;if(!p||p.pts.length<3){czDraw();return}
   const xs=p.pts.map(q=>q[0]),ys=p.pts.map(q=>q[1]);
   czApplySel(czRegion(Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys),(x,y)=>czInPoly(p.pts,x,y)),p.mode)}
-function czMagic(h,mode){const fr=S.frames[h.f];const v=fr.px[h.i];if(v===S.tr||czNeedZone())return czApplySel(new Map(),mode);
+function czMagic(h,mode){const v=h.v;if(v===S.tr||czNeedZone())return czApplySel(new Map(),mode);
   if(!czPixOK(v)){czHint('That pixel is zone '+v+', which is not picked. Magic select only works inside the picked zone(s).');return czApplySel(new Map(),mode)}
-  const seen=new Uint8Array(fr.px.length),st=[h.i],a=[];
-  while(st.length){const i=st.pop();if(seen[i]||fr.px[i]!==v)continue;seen[i]=1;a.push(i);const x=i%fr.w;
-    if(x>0)st.push(i-1);if(x<fr.w-1)st.push(i+1);if(i>=fr.w)st.push(i-fr.w);if(i+fr.w<fr.px.length)st.push(i+fr.w)}
-  czApplySel(new Map([[h.f,a]]),mode)}
+  const m=(CZ.magic&&CZ.magic.f===h.f&&CZ.magic.m[h.i])?CZ.magic.m:czFlood(h.f,h.i);
+  czApplySel(new Map([[h.f,czMaskIdx(m)]]),mode)}
 function czSelCount(){let n=0;for(const m of CZ.sel.values())for(const x of m)n+=x;return n}
 function czDeselect(){CZ.sel.clear();CZ.poly=null;czInfo();czDraw()}
 function czApplyLabel(){
   if(!CZ.sub)return czHint('Pick a sub-name first (left panel), then Apply.');
   if(!CZ.sel.size)return czHint('Select pixels first (Rectangle, Polygon or Magic).');
-  const zone=czParse(CZ.sub).zone;let n=0,skip=0;
-  for(const[f,m]of CZ.sel){const fr=S.frames[f];const a=[];for(let i=0;i<m.length;i++)if(m[i]){if(fr.px[i]===zone&&czPixOK(fr.px[i]))a.push(i);else skip++}n+=czWrite(f,a,CZ.sub)}
-  czEdited();czHint('Labelled '+n+' pixel(s) as "'+czLabName(CZ.sub)+'"'+(skip?' \u2022 '+skip+' selected pixel(s) are not zone '+zone+' and were left alone':''))}
+  const hits=new Map();for(const[f,m]of CZ.sel){const a=[];for(let i=0;i<m.length;i++)if(m[i])a.push(i);if(a.length)hits.set(f,a)}
+  const [n,skip]=czWriteHits(hits,'add');czEdited();
+  const zs=czSubZones(CZ.sub);
+  czHint('Labelled '+n+' pixel(s) as "'+czLabName(CZ.sub)+'"'+(skip?' \u2022 '+skip+' selected pixel(s) are not in this sub-name\'s zone'+(zs.length>1?'s':'')+' and were left alone':''))}
 function czClearLabels(){if(!CZ.sel.size)return czHint('Select pixels first.');let n=0;
   for(const[f,m]of CZ.sel){const px=S.frames[f].px;const a=[];for(let i=0;i<m.length;i++)if(m[i]&&czPixOK(px[i]))a.push(i);n+=czWrite(f,a,null)}
   czEdited();czHint('Removed labels from '+n+' pixel(s).')}
@@ -296,8 +403,9 @@ function czPaintPix(h){
   if(!h||!h.ins)return;
   if(!czPixOK(h.v)){czNeedZone()||czHint('That pixel is zone '+h.v+', which is not picked. The '+(CZ.tool==='eraser'?'eraser':'pencil')+' only works inside the picked zone(s).');return}
   if(CZ.tool==='eraser'){if(czWrite(h.f,[h.i],null))CZ.drag.n++;return}
-  const zone=czParse(CZ.sub).zone;if(h.v!==zone){czHint('That pixel is zone '+h.v+'; the label "'+czLabName(CZ.sub)+'" is for zone '+zone+'.');return}
-  if(czWrite(h.f,[h.i],CZ.sub))CZ.drag.n++}
+  const o=czSubOf(CZ.sub);if(!o)return;
+  if(!czPixForSub(h.v,CZ.sub)){czHint('That pixel is zone '+h.v+'; the label "'+czLabName(CZ.sub)+'" is for zone'+((o.group&&o.zones.length>1)?'s '+o.zones.join(', '):' '+czSubZones(CZ.sub)[0])+'.');return}
+  if(czWrite(h.f,[h.i],czWriteKey(h.v,CZ.sub)))CZ.drag.n++}
 function czWire(){
   const cv=$('#czcv');
   cv.addEventListener('pointerdown',e=>{
@@ -323,7 +431,7 @@ function czWire(){
   cv.addEventListener('pointermove',e=>{
     const[mx,my]=czMXY(e);const d=CZ.drag;
     if(d&&d.kind==='pan'){CZ.ox=d.ox+Math.round(mx-d.mx);CZ.oy=d.oy+Math.round(my-d.my);d.moved=1;czDraw();return}
-    const h=czHit(mx,my);CZ.hover=h;czSetHover(h&&h.ins?h.v:null);
+    const h=czHit(mx,my);CZ.hover=h;czApplyHover(h&&h.ins?h.v:null,h);
     if(d&&d.kind==='paint'&&h&&h.i!==d.last){d.last=h.i;czPaintPix(h);czDraw()}
     if(d&&d.kind==='rect'){d.x1=mx;d.y1=my;czDraw()}
     if(CZ.poly){CZ.poly.cur=[mx,my];czDraw()}
@@ -340,9 +448,9 @@ function czWire(){
   cv.addEventListener('wheel',czOnWheel,{passive:false});
   cv.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});
   // hover on the zone list by delegation: the rows are rebuilt on every pick, so per-row handlers would miss a leave
-  const side=$('#czside');side.addEventListener('mouseover',e=>{const r=e.target.closest&&e.target.closest('#czzones .czrow');czSetHover(r?+r.dataset.i:null)});
-  side.addEventListener('mouseleave',()=>czSetHover(null));
-  cv.addEventListener('pointerleave',()=>{CZ.hover=null;czSetHover(null);czInfo()});
+  const side=$('#czside');side.addEventListener('mouseover',e=>{const r=e.target.closest&&e.target.closest('#czzones .czrow');czApplyHover(r?+r.dataset.i:null,null)});
+  side.addEventListener('mouseleave',()=>czApplyHover(null,null));
+  cv.addEventListener('pointerleave',()=>{CZ.hover=null;czApplyHover(null,null);czInfo()});
   new ResizeObserver(()=>czDraw()).observe(cv);
   $('#czbtn').onclick=()=>CZ.open?czClose():czOpen();
   $('#czprev').onclick=()=>czStepFrame(-1);$('#cznext').onclick=()=>czStepFrame(1);$('#czsolo').onclick=()=>czSetSolo(!CZ.solo);
@@ -350,7 +458,9 @@ function czWire(){
   $$('#czclass button').forEach(b=>b.onclick=()=>{if(CZ.actF==null)return;const keep=S.sel;S.sel=new Set([CZ.actF]);setClass(b.dataset.cls);S.sel=keep;pruneHiddenSel();czFramesUI()});
   $('#czzin').onclick=()=>czStep(1);$('#czzout').onclick=()=>czStep(-1);$('#czfit').onclick=czFit;$('#czzsel').onchange=e=>czZoomTo(+e.target.value);
   $('#czonlysel').onchange=()=>{czSetFrames();czPanel()};$('#czcols').onchange=()=>{czSetFrames();czFit()};
-  $('#czdim').onchange=$('#czlabels').onchange=()=>{CZ.ver++;czDraw()};
+  czLoadDim();
+  $('#czdim').onchange=$('#czlabels').onchange=()=>{czSyncDimUI();CZ.ver++;czDraw()};
+  $('#czdimamt').oninput=()=>{czSyncDimUI();try{localStorage.setItem(CZ_DIM_KEY,$('#czdimamt').value)}catch(e){}CZ.ver++;czDraw()};
   $('#czapply').onclick=czApplyLabel;$('#czclearlab').onclick=czClearLabels;$('#czdesel').onclick=czDeselect;
   $('#czdl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([czText(S.cz)],{type:'application/json'}));a.download=GAMES[S.game].czones.split('/').pop();a.click()};
   addEventListener('keyup',e=>{if(e.key===' '&&CZ.space){CZ.space=false;$('#czcv').style.cursor=''}});
@@ -361,13 +471,13 @@ function czTools(){
   $$('#cztools button').forEach(b=>b.onclick=()=>{CZ.tool=b.dataset.tool;if(CZ.tool!=='poly')CZ.poly=null;czTools();czDraw()});
   $$('#czmodes button').forEach(b=>b.onclick=()=>{CZ.mode=b.dataset.mode;czTools()});
   $('#czcv').dataset.tool=CZ.tool;
+  czApplyHover(CZ.hz,CZ.hover);
 }
 // keyboard while the view is open. Returns nothing; the caller stops after this.
 function czKeyDown(e){
   if(!e.key)return;
   if(!$('#modal').hidden){if(e.key==='Escape')$('#modal').hidden=true;return}
   const k=e.key;
-  if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='S')){e.preventDefault();save();return}
   if((e.ctrlKey||e.metaKey)&&(k==='d'||k==='D')){e.preventDefault();czDeselect();return}
   if((e.ctrlKey||e.metaKey)&&(k==='='||k==='+')){e.preventDefault();czStep(1);return}
   if((e.ctrlKey||e.metaKey)&&k==='-'){e.preventDefault();czStep(-1);return}
@@ -382,11 +492,26 @@ function czKeyDown(e){
   if(k==='Backspace'&&CZ.poly){CZ.poly.pts.pop();if(!CZ.poly.pts.length)CZ.poly=null;czDraw();return}
   if(k==='+'||k==='='){CZ.mode='add';czTools();return}
   if(k==='-'||k==='_'){CZ.mode='sub';czTools();return}
+  const typ=e.target&&(e.target.isContentEditable||e.target.tagName==='TEXTAREA'||(e.target.tagName==='INPUT'&&!/^(checkbox|radio|button|submit|reset|range|file|color)$/i.test(e.target.type||'')));
+  if(typ)return;
+  if((k==='c'||k==='C')&&!e.altKey){e.preventDefault();const h=CZ.hover;if(h&&h.ins&&h.v!==S.tr)czPickZone(h.v,!!e.shiftKey);return}
+  if((k==='s'||k==='S')&&!e.altKey&&!e.shiftKey){
+    e.preventDefault();const h=CZ.hover;if(!h||!h.ins||h.v===S.tr)return;
+    const lab=czGetLab(h.f,h.i);if(!lab){czHint('This pixel has no sub-name yet.');return}
+    if(!CZ.hl.includes(h.v))czPickZone(h.v,CZ.hl.length>0);
+    const o=czSubOf(lab);if(!o){czHint('This pixel has no sub-name yet.');return}
+    czPickSub(o.key,false);return}
   const t=CZ_TOOLS.find(x=>x[2].toLowerCase()===k.toLowerCase());if(t){CZ.tool=t[0];if(t[0]!=='poly')CZ.poly=null;czTools();czDraw()}
 }
 
 /* ---------- side panel ---------- */
-function czLabPx(key){let n=0,s=0;for(const L of Object.values(S.cz.labels)){if(L[key]){s++;for(const r of L[key].runs)n+=r[1]}}return[n,s]}
+function czLabPx(key){const keys=czLabelKeysForSub(key);let n=0,s=0;for(const L of Object.values(S.cz.labels)){let here=0;for(const k of keys)if(L[k])for(const r of L[k].runs)here+=r[1];if(here){n+=here;s++}}return[n,s]}
+function czLabPxAt(key,f){if(f==null)return 0;const L=S.cz.labels[f];if(!L)return 0;let n=0;for(const k of czLabelKeysForSub(key))if(L[k])for(const r of L[k].runs)n+=r[1];return n}
+function czSubPxHTML(key){
+  const here=czLabPxAt(key,CZ.actF),[all,ns]=czLabPx(key);
+  const fr=CZ.actF!=null?'this sprite (#'+CZ.actF+')':'the active sprite';
+  const tip=!here&&!all?'Empty: no pixels in '+fr+' yet (0 game-wide). That is fine, pixels can be assigned later.':(here?here+' px in '+fr+'.':'None in '+fr+'.')+' Game-wide: '+all+' pixel(s) in '+ns+' sprite(s).';
+  return '<span class="czn'+(here?'':' czempty')+'" data-tip="'+esc(tip)+'">'+here+' px</span>'}
 function czZoneStatusHTML(i,z){
   const st=czStatus(i),req=!!z.request;
   return '<h3>Status of zone '+i+'</h3><div class="czstat"><span class="czchip st-'+st+'">'+czStatusName(st)+'</span>'+(req?'<span class="czchip st-req">auto-split requested</span>':'')+'</div>'+
@@ -401,16 +526,26 @@ function czPanel(){
   if(!CZ.open)return;const P=$('#czside');const act=CZ.act;let h='';
   // active zone editor
   if(act==null){h+='<h3>Zone names</h3><p class="czdim">Click a zone below to highlight its pixels in every sprite (Ctrl/Shift+click to add more). Then name the zone and list what is inside it.</p>'}
-  else{const z=czZone(act)||{name:'',subs:[]};
-    h+='<h3>Zone '+act+' <span class="czsw" style="background:'+rgb(S.pal[act])+'"></span></h3><div class="czdim">'+esc(czFileName(act))+'</div>'+
-      '<div class="czdim czscope">Names and sub-names are game-wide: they apply to every frame of '+esc(S.game)+', not just the sprites shown here.</div>'+
-      '<label class="czfield">Zone name (optional) <input type="text" id="czzname" value="'+esc(z.name)+'" placeholder="e.g. jersey"></label>'+
-      '<div class="czlbl">Sub-names: what is inside zone '+act+'. Pick one to label pixels with it.</div><div id="czsubs">'+
-      z.subs.map((s,n)=>{const key=czKey(act,s.id);return '<div class="czsub'+(CZ.sub===key?' on':'')+'" data-key="'+key+'"><span class="czsw" style="background:'+rgb(CZ_LC[n%CZ_LC.length])+'"></span>'+
-        '<input type="text" class="czsubname" value="'+esc(s.name)+'">'+(px=>'<span class="czn'+(px[0]?'':' czempty')+'" data-tip="'+(px[0]?px[0]+' pixel(s) in '+px[1]+' sprite(s)':'Empty: no pixels yet. That is fine, pixels can be assigned later.')+'">'+px[0]+' px</span>')(czLabPx(key))+'<button class="czdel" data-ico="trash" data-ico-lock data-tip="Delete this sub-name (and its pixel labels)"></button></div>'}).join('')+
-      (z.subs.length?'':'<div class="czdim">None yet.</div>')+'</div>'+
-      '<div class="czadd"><input type="text" id="cznewsub" placeholder="e.g. skate boot"><button id="czaddsub">Add</button></div>'+
-      '<div class="czdim">A sub-name does not need any pixels: add it now (0 px) and assign pixels later, by hand or by auto-split.</div>'+
+  else{const z=czZone(act)||{name:'',subs:[]};const picked=CZ.hl.slice(),multi=picked.length>1;
+    const shared=Object.values(S.cz.groups||{}).filter(g=>g.zones.some(i=>picked.includes(+i)));
+    h+=(multi?'<h3>'+picked.length+' zones picked '+picked.map(i=>'<span class="czsw" title="'+i+'" style="background:'+rgb(S.pal[i])+'"></span>').join('')+'</h3><div class="czdim">Active zone <b>'+act+'</b> ('+esc(czFileName(act))+'). Ctrl/Shift+click in the list to add or remove a zone.</div>':'<h3>Zone '+act+' <span class="czsw" style="background:'+rgb(S.pal[act])+'"></span></h3><div class="czdim">'+esc(czFileName(act))+'</div>')+
+      '<div class="czdim czscope">Names and sub-names are game-wide: they apply to every frame of '+esc(S.game)+', not just the sprites shown here. A shared sub-name spans several zones (for example light, medium and dark pants) and is also game-wide.</div>'+
+      '<label class="czfield">Zone name (optional) <input type="text" id="czzname" value="'+esc(z.name)+'" placeholder="e.g. jersey"></label>';
+    const row=(key,name,n,chip)=>'<div class="czsub'+(CZ.sub===key?' on':'')+'" data-key="'+key+'"><span class="czsw" style="background:'+rgb(CZ_LC[n%CZ_LC.length])+'"></span>'+
+      '<input type="text" class="czsubname" value="'+esc(name)+'">'+(chip||'')+(CZ.sub===key?'<span class="czchip sm czactchip">active</span>':'')+czSubPxHTML(key)+'<button class="czdel" data-ico="trash" data-ico-lock data-tip="Delete this sub-name (and its pixel labels)"></button></div>';
+    const gchip=g=>'<span class="czchip sm czgrpchip" data-tip="Shared across zones '+g.zones.join(', ')+'">shared</span>'+g.zones.map(i=>'<span class="czsw sm" title="'+i+'" style="background:'+rgb(S.pal[i])+'"></span>').join('');
+    h+='<div id="czsubs"><div class="czlbl">'+(multi?'Shared sub-names spanning the picked zones':'Shared sub-names that include this zone')+'</div>'+
+      shared.map(g=>row(g.id,g.name,czGroupIds().indexOf(g.id),gchip(g))).join('')+
+      (shared.length?'':'<div class="czdim">None yet'+(multi?' — add one name to use it across every picked shade.':' — pick several zones (Ctrl+click) and add a shared name (e.g. left pant).')+'</div>')+
+      (multi?'<div class="czadd"><input type="text" id="cznewsub" placeholder="e.g. left pant"><button id="czaddsub">Add shared</button></div><div class="czdim">This sub-name spans zones '+picked.join(', ')+'. Selecting pixels (Magic, Rectangle, Polygon, Pencil) on any of those shades tags each pixel under its own zone with this shared name. Magic flood-fills across all picked zones, so one click can grab a whole blob in every shade. The count is this sprite only; the game-wide total is in the tooltip.</div>':'')+
+      '<div class="czlbl">Sub-names of zone '+act+' only</div>'+
+      z.subs.map((s,n)=>row(czKey(act,s.id),s.name,n,'')).join('')+
+      (z.subs.length?'':'<div class="czdim">None yet.</div>')+
+      (multi?picked.filter(i=>i!==act&&(S.cz.zones[i]||{}).subs&&S.cz.zones[i].subs.length).map(i=>{const zz=S.cz.zones[i];return '<div class="czlbl">Sub-names of zone '+i+' only</div>'+zz.subs.map((s,n)=>row(czKey(i,s.id),s.name,n,'')).join('')}):'')+
+      '</div>'+
+      (multi?'<div class="czadd"><input type="text" id="cznewsubz" placeholder="e.g. skate boot"><button id="czaddsubz">Add to zone '+act+' only</button></div>':'<div class="czadd"><input type="text" id="cznewsub" placeholder="e.g. skate boot"><button id="czaddsub">Add</button></div>')+
+      '<div class="czdim">A sub-name does not need any pixels: add it now (0 px) and assign pixels later, by hand or by auto-split. The count beside each name is this sprite only; the game-wide total is in its tooltip.</div>'+
+      (czSubOf(CZ.sub)?'<div id="czsubact" data-tip="Click the active sub-name again to stop auto-apply (tools then only select, as before).">Labelling <b>'+esc(czSubOf(CZ.sub).s.name)+'</b>'+(czSubOf(CZ.sub).group?' (shared across zones '+czSubOf(CZ.sub).zones.join(', ')+')':'')+' — selections apply immediately (Replace/Add assign, Subtract removes). No Apply click needed.</div>':'')+
       '<div class="czdim czscope"><b>Left / right means the player\'s own body side</b>, not the screen side. A mirrored or flipped frame keeps its body-side meaning (the player\'s left arm stays \u201cleft\u201d even when it is drawn on the right).</div>'+
       czZoneStatusHTML(act,z)}
   // active sprite labels
@@ -436,14 +571,19 @@ function czPanel(){
   const zn=$('#czzname');if(zn)zn.onchange=()=>{const z=czZone(act,true);z.name=zn.value.trim();czZoneKeep(act);czEdited()};
   const rq=$('#czreq');if(rq)rq.onclick=()=>{const z=czZone(act,true);if(z.request)delete z.request;else if(!z.subs.length){czHint('Add at least one sub-name to zone '+act+' first: auto-split needs sub-zones to split into.');czZoneKeep(act);return}else z.request={kind:'auto-split',at:new Date().toISOString()};czZoneKeep(act);czEdited()};
   const az=$('#czapprzone');if(az)az.onclick=()=>{const n=czApproveZone(act);czEdited();czHint('Approved zone '+act+': '+n+' suggested label(s) approved.')};
-  const add=()=>{const inp=$('#cznewsub');const nm=inp.value.trim();if(!nm)return;const z=czZone(act,true);const id='s'+(z.next||1);z.next=(z.next||1)+1;z.subs.push({id,name:nm});CZ.sub=czKey(act,id);czEdited();setTimeout(()=>{const i=$('#cznewsub');if(i)i.focus()},0)};
+  const addShared=()=>{const inp=$('#cznewsub');const nm=inp.value.trim();if(!nm||CZ.hl.length<2)return;const id=czAddGroup(nm,CZ.hl);CZ.sub=id;czSelKey(id);czEdited();setTimeout(()=>{const i=$('#cznewsub');if(i)i.focus()},0)};
+  const addZone=(inpSel)=>{const inp=$(inpSel||'#cznewsub');const nm=inp&&inp.value.trim();if(!nm||act==null)return;const z=czZone(act,true);const id='s'+(z.next||1);z.next=(z.next||1)+1;z.subs.push({id,name:nm});CZ.sub=czKey(act,id);czSelKey(CZ.sub);czEdited();setTimeout(()=>{const i=$(inpSel||'#cznewsub');if(i)i.focus()},0)};
+  const add=()=>CZ.hl.length>1?addShared():addZone('#cznewsub');
   if($('#czaddsub')){$('#czaddsub').onclick=add;$('#cznewsub').onkeydown=e=>{if(e.key==='Enter')add()}}
-  $$('#czsubs .czsub').forEach(r=>{const key=r.dataset.key;
-    r.onclick=e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;CZ.sub=CZ.sub===key?null:key;czPanel();czInfo()};
-    r.querySelector('.czsubname').onfocus=()=>{if(CZ.sub!==key){CZ.sub=key;$$('#czsubs .czsub').forEach(x=>x.classList.toggle('on',x.dataset.key===key));czInfo()}};
-    r.querySelector('.czsubname').onchange=e=>{const o=czSubOf(key);const v=e.target.value.trim();if(!o||!v){e.target.value=o?o.s.name:'';return}o.s.name=v;czEdited()};
-    r.querySelector('.czdel').onclick=()=>{const o=czSubOf(key);if(!o)return;let n=0;for(const L of Object.values(S.cz.labels))if(L[key])n++;
+  if($('#czaddsubz')){$('#czaddsubz').onclick=()=>addZone('#cznewsubz');$('#cznewsubz').onkeydown=e=>{if(e.key==='Enter')addZone('#cznewsubz')}}
+  $$('#czside .czsub').forEach(r=>{const key=r.dataset.key;
+    r.onclick=e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;czPickSub(key,true)};
+    r.querySelector('.czsubname').onfocus=()=>{if(CZ.sub!==key)czPickSub(key,false)};
+    r.querySelector('.czsubname').onchange=e=>{const o=czSubOf(key);const v=e.target.value.trim();if(!o||!v){e.target.value=o?o.s.name:'';return}if(o.group)czGroup(o.id).name=v;else o.s.name=v;czEdited()};
+    r.querySelector('.czdel').onclick=()=>{const o=czSubOf(key);if(!o)return;
+      const keys=o.group?czLabelKeysForSub(o.id):[key];let n=0;for(const L of Object.values(S.cz.labels))if(keys.some(k=>L[k]))n++;
       if(n&&!confirm('Delete "'+o.s.name+'" and its labels in '+n+' sprite(s)?'))return;
+      if(o.group){czDelGroup(o.id);if(CZ.sub===key)CZ.sub=null;czEdited();return}
       for(const[f,L]of Object.entries(S.cz.labels)){if(L[key]){const c={...L};delete c[key];if(Object.keys(c).length)S.cz.labels[f]=c;else delete S.cz.labels[f]}}
       const z=S.cz.zones[o.zone];z.subs.splice(o.n,1);czZoneKeep(o.zone);if(CZ.sub===key)CZ.sub=null;czEdited()}});
   $$('#czside .czlab tr').forEach(r=>{const b=r.querySelector('.czappr');if(b)b.onclick=()=>{const L=S.cz.labels[CZ.actF];L[r.dataset.key]={...L[r.dataset.key],state:'approved'};S.cz.labels[CZ.actF]={...L};czEdited()}});
@@ -466,21 +606,25 @@ function czInfo(){
   else if(h)s='<b>#'+h.f+'</b>';
   else s='Scroll or two-finger drag to pan (including sideways). Pinch or Ctrl+wheel zooms around the cursor. Space / middle-drag / Hand also pan. Shift = add, Alt = subtract.';
   const n=czSelCount();const cur=czSubOf(CZ.sub);
-  $('#czinfo').innerHTML='<span class="czleft">'+s+'</span><span class="czright">'+(n?'Selected <b>'+n+'</b> px in '+CZ.sel.size+' sprite(s)  \u2022  ':'')+'Label: '+(cur?'<b>'+cur.zone+' \u00B7 '+esc(cur.s.name)+'</b>':'<i>none</i>')+'</span>';
-  $('#czapply').textContent=cur?'Apply \u2192 '+(cur.s.name.length>16?cur.s.name.slice(0,15)+'\u2026':cur.s.name):'Apply';
+  $('#czinfo').innerHTML='<span class="czleft">'+s+'</span><span class="czright">'+(n?'Selected <b>'+n+'</b> px in '+CZ.sel.size+' sprite(s)  \u2022  ':'')+(cur?'Active sub-name: <b>'+cur.zone+' \u00B7 '+esc(cur.s.name)+'</b> (auto-applies)':'Label: <i>none</i>')+'</span>';
+  const ap=$('#czapply');
+  ap.textContent=cur?'Auto \u2192 '+(cur.s.name.length>16?cur.s.name.slice(0,15)+'\u2026':cur.s.name):'Apply';
+  ap.dataset.tip=cur?'"'+cur.s.name+'" is active: Rectangle, Polygon and Magic apply to it immediately (Replace/Add assign, Subtract removes). Apply is optional if you already have a selection.':'Give the selected pixels the current sub-name label (only pixels of that label\'s zone)';
 }
 function czHelp(){modal('<h2>Colour Zones</h2><ul>'+
  '<li><b>Header stays live</b>: Game, Show (players / goalies / excluded), Layer, Filter and Colours (palette, team, home / away) still work here and the view updates at once. Undo, Redo and Save are the header\'s.</li>'+
  '<li><b>Frames</b>: <b>Prev</b> / <b>Next</b> (or <kbd>\u2190</kbd> / <kbd>\u2192</kbd>) change the active sprite; type a number in the box and press Enter to jump to a frame. <b>All sprites</b> / <b>Active only</b> shows the whole list or just the active sprite. <i>Selected only</i> limits the list to the frames selected in the sheet. <b>Class of active sprite</b> sets Player / Goalie / Excluded (undoable). Each sprite sits on its own origin (0,0), not the puck hotspot.</li>'+
  '<li><b>Zoom</b> 1x to 48x around the cursor with a pinch or <kbd>Ctrl</kbd>+wheel (small trackpad pinches step smoothly through crisp integer zoom), the \u2212 / + buttons, or <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd>. <b>Fit</b> (<kbd>Ctrl</kbd>+<kbd>0</kbd>) fits the columns to the width. A pixel grid appears from 12x. <b>Pan</b>: scroll or two-finger drag (including sideways), the Hand tool (<kbd>H</kbd>), hold <kbd>Space</kbd>, or drag with the middle button.</li>'+
- '<li><b>Hover</b> a zone, on a sprite pixel or on its row in the list, and a light dotted outline is drawn around that zone\'s pixels in every visible sprite. A zone you have picked is filled with a solid colour instead.</li>'+
- '<li><b>Pick a zone</b>: click its swatch in the list, or click a pixel of it with the <b>Zone</b> tool (<kbd>Z</kbd>, the default). Both do exactly the same thing. <kbd>Ctrl</kbd> or <kbd>Shift</kbd>+click adds or removes a zone. With any other tool, <kbd>Ctrl</kbd>+click on a pixel picks its zone (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+click adds). Picked zones turn yellow, cyan, pink, white, orange, blue and everything else is dimmed. No red or green is used.</li>'+
+ '<li><b>Hover</b>: the zone under the cursor, and every zone you have picked, gets a <b>heavy</b> dotted outline around all of its pixels in every visible sprite (on top of the solid highlight of a picked zone). With the <b>Magic</b> tool, hovering a pixel of a picked zone also draws a <b>lighter</b>, distinct dotted outline around only the 4-connected block a click would select — so the preview is the block, not the whole zone.</li>'+
+ '<li><b>Pick a zone</b>: click its swatch in the list, or click a pixel of it with the <b>Zone</b> tool (<kbd>Z</kbd>, the default). Both do exactly the same thing. <kbd>Ctrl</kbd> or <kbd>Shift</kbd>+click adds or removes a zone. With any other tool, <kbd>Ctrl</kbd>+click on a pixel picks its zone (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+click adds). While hovering a sprite pixel, with any tool, <kbd>C</kbd> picks that pixel\'s colour zone (the same as clicking its swatch) and <kbd>Shift</kbd>+<kbd>C</kbd> adds it to the picked zones. These keys are ignored while a text field is focused. Picked zones turn yellow, cyan, pink, white, orange, blue and everything else is dimmed. No red or green is used.</li>'+
  '<li><b>Game-wide names</b>: zone names, sub-names, requests and status belong to the palette index of the whole game, so they apply to every frame of the set, not only the sprites on screen. Pixel labels are per sprite.</li>'+
  '<li><b>Left / right = the player\'s own body side</b>, not the side of the screen. Mirrored or flipped frames keep the body-side meaning: name sub-zones \u201cleft yoke\u201d / \u201cright yoke\u201d for the player\'s left / right, whichever way the frame is drawn.</li>'+
  '<li><b>Name it</b>: the picked zone opens at the top of the panel. Give it an optional name and add sub-names for what is inside it (e.g. 43: skate boot, helmet stripe). Rename in place; the bin deletes.</li>'+
- '<li><b>Label pixels</b>: pick a sub-name, then use the <b>Pencil</b> (<kbd>B</kbd>) or select pixels and press <b>Apply</b>. Every tool works <b>only inside the picked zone(s)</b>: pixels of other zones can never be selected or painted, so a zone is only ever split into its own sub-names. A sub-name can exist with 0 px and get its pixels later. Only pixels of that sub-name\'s zone take the label; a pixel has at most one label. <b>Eraser</b> (<kbd>E</kbd>) removes labels.</li>'+
- '<li><b>Select</b>: <b>Rectangle</b> (<kbd>M</kbd>), <b>Polygon</b> (<kbd>L</kbd>; click points, click the first point / double-click / <kbd>Enter</kbd> to close, <kbd>Backspace</kbd> removes a point), <b>Magic</b> (<kbd>W</kbd>; the connected pixels of the same zone). Mode Replace / Add (<kbd>Shift</kbd> or <kbd>+</kbd>) / Subtract (<kbd>Alt</kbd> or <kbd>-</kbd>). <kbd>Ctrl</kbd>+<kbd>D</kbd> or <kbd>Esc</kbd> deselects.</li>'+
+ '<li><b>Label pixels</b>: click a sub-name to make it active (its row is marked <i>active</i> and the pixels it already covers in the visible sprites are selected). While it is active, <b>Pencil</b> (<kbd>B</kbd>), <b>Magic</b>, <b>Rectangle</b> and <b>Polygon</b> apply immediately: Replace/Add assign the pixels to that sub-name, Subtract removes them; each action is one undo step. No <b>Apply</b> click is needed (the button still works if you already have a selection). If no sub-name is active, the tools only select. Every tool works <b>only inside the picked zone(s)</b>. A sub-name can exist with 0 px and get its pixels later. The count beside each sub-name is the <b>current sprite</b> only; the game-wide total is in its tooltip. A pixel has at most one label. While hovering a labelled pixel, with any tool, <kbd>S</kbd> activates the sub-name or shared group it is labelled with, picking its zone if needed \u2014 the same as clicking that row (clears the selection, selects its pixels, and auto-applies from then on). If the pixel has no sub-name, a short hint says so. <kbd>S</kbd> is ignored while a text field is focused. <b>Eraser</b> (<kbd>E</kbd>) removes labels.</li>'+
+ '<li><b>Select</b>: <b>Rectangle</b> (<kbd>M</kbd>), <b>Polygon</b> (<kbd>L</kbd>; click points, click the first point / double-click / <kbd>Enter</kbd> to close, <kbd>Backspace</kbd> removes a point), <b>Magic</b> (<kbd>W</kbd>; click any pixel of a picked zone to flood-fill the 4-connected block). With several zones picked, Magic fills across all of them, so one click can grab a whole blob in every shade. Mode Replace / Add (<kbd>Shift</kbd> or <kbd>+</kbd>) / Subtract (<kbd>Alt</kbd> or <kbd>-</kbd>). <kbd>Ctrl</kbd>+<kbd>D</kbd> or <kbd>Esc</kbd> deselects.</li>'+
+ '<li><b>Shared sub-names</b>: pick two or more zones (Ctrl+click) and add a name once (e.g. left pant / right pant for light, medium and dark pants). It spans those zones. Selections and the pencil apply it to pixels of any of those shades; each pixel is stored under its own zone, tagged with the shared name (<code>40/g1</code>, <code>41/g1</code>, &hellip;). Per-zone sub-names still work as before. The count beside a name is this sprite only.</li>'+
+ '<li><b>Dim others</b>: when a zone is picked, other pixels are dimmed. The <b>Dim</b> slider (0–100%) next to the checkbox sets how strongly; 0% leaves their colour, 100% is fully dimmed. The value is kept for next time.</li>'+
  '<li><b>Zone status and auto-split</b>: each zone is <i>not started</i> (no sub-names), <i>sub-zones defined</i>, <i>suggested</i> (has suggested labels), <i>labelled</i> or <i>approved</i> (<b>Approve zone</b> approves all its suggested labels). <b>Request auto-split</b> marks a zone as ready: the suggestions will be made from the sub-names, class, direction, orientation and the labels you approved, then you correct and approve them zone by zone. The summary above the zone list counts zones per status.</li>'+
  '<li><b>Suggested vs approved</b>: labels you make are approved. Labels from a future auto-suggest step show darker with a black dot; approve them one by one or with <b>Approve all in sprite</b>, or fix them with the tools (an edited label becomes approved). <b>Next</b> jumps to the next sprite with suggestions.</li>'+
- '<li><b>Save</b> writes <code>data/'+esc((GAMES[S.game].czones||'').split('/').pop())+'</code>; the tag file is only rewritten if a tag changed.</li></ul>')}
+ '<li><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd> or <kbd>Cmd</kbd>+<kbd>S</kbd>) writes <code>data/'+esc((GAMES[S.game].czones||'').split('/').pop())+'</code>; the tag file is only rewritten if a tag changed. It works in the sheet and in Colour Zones, including while a text field is focused, and stops the browser\'s save-page dialog.</li></ul>')}
 czWire();

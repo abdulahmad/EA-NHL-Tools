@@ -93,11 +93,16 @@ The model is per game and per palette index, so SNES and PC (many more zones) ca
   at 1x into an offscreen canvas and scaled with smoothing off; cells share one box built from the sprites'
   origins (`data/origins_*.json`), so every sprite stands on its own 0,0.
 - **Highlight**: chosen zones get a fixed colour each (yellow, cyan, pink, white, orange, blue); other pixels become
-  dark grey. Label colours start with sky blue / white / orange so they stay apart from the first highlight
-  (yellow). No red or green.
+  dark grey, with a **Dim** slider (0–100%, in `localStorage`) controlling the strength. Label colours start with
+  sky blue / white / orange so they stay apart from the first highlight (yellow). No red or green.
 - **Labels**: a label is a sub-name of one zone (`"<index>/<sub id>"`). Pixels of other zones are refused, and a
-  pixel has one label at most. Selection (rectangle, polygon, magic = 4-connected same index; replace / add /
-  subtract) is kept per sprite and is not saved.
+  pixel has one label at most. Selection (rectangle, polygon, magic = 4-connected same index of a picked zone;
+  replace / add / subtract) is kept per sprite and is not saved. Clicking a sub-name selects the pixels already
+  assigned to it in the visible sprites. While a sub-name is active, those selection tools auto-apply to it
+  (each action is one undo step); with none active they only select. The px count beside a sub-name is the
+  active frame only; the game-wide total lives in the tooltip. Shared sub-names (`groups` in the v2 zones
+  file) span several palette indices; labels are still stored per zone as `"<index>/<group id>"`. Magic with
+  several zones picked flood-fills across all of them.
 - **Suggested vs approved**: every label carries `state`. A later auto-suggest step (from the sub-names Abdul
   enters) writes `suggested` labels; the view shows them darker with a dot, lets him approve one, all in a
   sprite, or edit them (an edited label becomes `approved`). `czSuggest(frame, key, pixels)` in `cz.js` is the
@@ -111,7 +116,10 @@ The model is per game and per palette index, so SNES and PC (many more zones) ca
 - **Header stays**: Colour Zones sits under the main header; Game, Show, Layer, Filter, Colours follow live because
   `render()` ends by refreshing the view when it is open. Sheet-only controls hide (`.sheetonly`).
 - **Pick and hover**: `czPickZone()` is the single entry for a list click and a pixel click (Zone tool, or Ctrl+click
-  with another tool). Hover draws cached zone edges as light dots (`czEdges`, `czHoverOutline`).
+  with another tool). While hovering a sprite pixel, **C** / **Shift+C** pick or add that zone with any tool, and **S** activates the sub-name or shared group the pixel is labelled with (or a short hint if it has none); those keys are ignored in a text field. **Ctrl+S** / **Cmd+S** save in both views, even with focus in an input, and prevent the browser save dialog. The hovered zone and every picked zone get a heavy dotted outline around all their pixels
+  (`czEdges`, `czDotOutline(..., 'heavy')`). With the Magic tool, hovering a picked-zone pixel also draws a lighter,
+  distinct dotted outline around only the 4-connected block a click would select (`czFlood`, `czDotOutline(..., 'light')`).
+  Both outlines use a dark under-stroke (colour-blind safe, no red or green).
 - **Zone-only tools**: `czPixOK()` admits only pixels of the picked zones; every selection and paint path uses it, and
   picking prunes the selection.
 - **Zone status** (`czStatus`): none / defined / suggested / labelled / approved, derived from the sub-names and

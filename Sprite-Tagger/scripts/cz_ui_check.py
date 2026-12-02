@@ -1,6 +1,6 @@
 """Headless check of the Colour Zones header/toolbar, hover outline and zone picking + samples 24–26
 (samples/24_94g_colour_zones_hover.png, samples/25_94g_studio_buttons.png, samples/26_94g_toolbar_layout.png,
-samples/27_94g_compact_compass.png, 1000 px wide). Needs serve.py on 127.0.0.1:8765 and playwright.
+samples/27_94g_compact_compass.png, samples/28_94g_magic_preview.png, 1000 px wide). Needs serve.py on 127.0.0.1:8765 and playwright.
 Saves are intercepted, so nothing on disk changes."""
 import os,glob,json,colorsys
 from playwright.sync_api import sync_playwright
@@ -15,11 +15,17 @@ def ok(c,msg):
 # canvas position of the centre of pixel i of frame f
 POS="""([f,i])=>{const k=CZ.kof.get(f);const[sx,sy]=czSpriteXY(k,f);const fr=S.frames[f];const x=i%fr.w,y=(i/fr.w)|0;
   return [CZ.ox+(sx+x+.5)*CZ.z, CZ.oy+(sy+y+.5)*CZ.z]}"""
-# number of canvas pixels that are "hover light" (#eaf6ff-ish) inside the box of frame f
+# number of canvas pixels that are "heavy hover" white-ish dots inside the box of frame f
 LIGHT="""(f)=>{const k=CZ.kof.get(f);const[sx,sy]=czSpriteXY(k,f);const fr=S.frames[f];const c=$('#czcv'),d=devicePixelRatio||1;
   const x0=Math.max(0,Math.floor((CZ.ox+(sx-1)*CZ.z)*d)),y0=Math.max(0,Math.floor((CZ.oy+(sy-1)*CZ.z)*d));
   const w=Math.min(c.width-x0,Math.ceil((fr.w+2)*CZ.z*d)),h=Math.min(c.height-y0,Math.ceil((fr.h+2)*CZ.z*d));if(w<=0||h<=0)return -1;
-  const im=c.getContext('2d').getImageData(x0,y0,w,h).data;let n=0;for(let i=0;i<im.length;i+=4)if(im[i]>215&&im[i+1]>230&&im[i+2]>240)n++;return n}"""
+  const im=c.getContext('2d').getImageData(x0,y0,w,h).data;let n=0;for(let i=0;i<im.length;i+=4)if(im[i]>200&&im[i+1]>200&&im[i+2]>200)n++;return n}"""
+# violet Magic-preview dots (#d2b0ff-ish), not the heavy white zone outline
+PREV="""(f)=>{const k=CZ.kof.get(f);const[sx,sy]=czSpriteXY(k,f);const fr=S.frames[f];const c=$('#czcv'),d=devicePixelRatio||1;
+  const x0=Math.max(0,Math.floor((CZ.ox+(sx-1)*CZ.z)*d)),y0=Math.max(0,Math.floor((CZ.oy+(sy-1)*CZ.z)*d));
+  const w=Math.min(c.width-x0,Math.ceil((fr.w+2)*CZ.z*d)),h=Math.min(c.height-y0,Math.ceil((fr.h+2)*CZ.z*d));if(w<=0||h<=0)return -1;
+  const im=c.getContext('2d').getImageData(x0,y0,w,h).data;let n=0;
+  for(let i=0;i<im.length;i+=4){const r=im[i],g=im[i+1],b=im[i+2];if(b>210&&r>150&&r<240&&g>110&&g<210&&b-g>40&&b-r>10)n++}return n}"""
 SNAP="""()=>JSON.stringify({hl:CZ.hl,act:CZ.act,sub:CZ.sub,head:($('#czside h3')||{}).textContent,zname:($('#czzname')||{}).value,
   rows:$$('#czzones .czrow').map(r=>r.dataset.i+':'+r.className.replace(/ ?hov/,'')).join(','),
   sel:[...CZ.sel.keys()].join()})"""
@@ -27,6 +33,7 @@ with sync_playwright() as p:
     ex=os.environ.get('CHROME') or (sorted(glob.glob(os.path.expanduser('~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome')))[-1:] or [None])[0]
     b=p.chromium.launch(executable_path=ex)
     pg=b.new_page(viewport={'width':1000,'height':760});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text))
+    pg.add_init_script("try{localStorage.removeItem('nhl-sprite-tagger-cz-dim')}catch(e){}")
     puts=[];bodies=[];pg.route('**/save/data/**',lambda r:(puts.append(r.request.url),bodies.append(r.request.post_data),r.fulfill(status=200,body='{}')))
     pg.goto(U+'?game=94G');pg.wait_for_selector('.cell',timeout=30000)
     # ---- look: NHL9XStudio tokens, font, icons, instant tooltip
@@ -182,10 +189,17 @@ with sync_playwright() as p:
     ok(c0!=c1 and c1!=c2 and c2!=c3,'palette, team and home/away change sprite colours live %s %s %s %s'%(c0,c1,c2,c3))
     pg.select_option('#palmode','gguide')
     pg.evaluate("()=>{CZ.solo=false;czSetFrames();czFit()}")
-    # ---- hover outline on a sprite pixel
+    # ---- hover outline on a sprite pixel (8x so the heavy dotted outline is clearly countable)
+    pg.evaluate("""()=>{
+      const c=$('#czcols');if(c){c.value=3;czSetFrames()}
+      czZoomTo(8);CZ.actF=CZ.frames[0];czReveal(CZ.frames[0]);
+      const [W]=czStageWH(),{cw}=CZ.box;
+      const x1=CZ.ox+(1%CZ.cols)*cw*CZ.z;
+      if(x1+cw*CZ.z>W||x1<0){CZ.ox=8;CZ.oy=8}
+      czPaint()}""")
     pg.mouse.move(500,4)
     cvb=pg.query_selector('#czcv').bounding_box();cx,cy=cvb['x'],cvb['y']
-    fs=pg.evaluate('()=>CZ.frames');fA,fB=fs[0],fs[3]
+    fs=pg.evaluate('()=>CZ.frames');fA,fB=fs[0],fs[1]
     base=pg.evaluate(LIGHT,fB)
     ia=pg.evaluate("(f)=>S.frames[f].px.findIndex(v=>v===43)",fA);x,y=pg.evaluate(POS,[fA,ia])
     pg.mouse.move(cx+x,cy+y);pg.wait_for_timeout(150)
@@ -197,6 +211,39 @@ with sync_playwright() as p:
     # hover on the swatch
     pg.hover('#czzones .czrow[data-i="34"]');pg.wait_for_timeout(150)
     ok(pg.evaluate('()=>CZ.hz')==34 and pg.evaluate(LIGHT,fB)>base+10,'hovering the swatch of zone 34 outlines it in every sprite')
+    # ---- Magic hover preview: heavy zone outline + lighter connected-block preview
+    pg.mouse.move(500,4);pg.wait_for_timeout(80)
+    pg.evaluate("()=>{CZ.hl=[43];CZ.act=43;CZ.tool='magic';czPanel();czPaint()}")
+    # find a zone-43 component that is smaller than the whole zone in fA
+    comp=pg.evaluate('''()=>{
+      const f=CZ.frames[0],fr=S.frames[f],w=fr.w;let total=0,best=[],bestI=-1;
+      const seen=new Uint8Array(fr.px.length);
+      for(let i=0;i<fr.px.length;i++)if(fr.px[i]===43)total++;
+      for(let i=0;i<fr.px.length;i++){
+        if(seen[i]||fr.px[i]!==43)continue;const st=[i],a=[];
+        while(st.length){const j=st.pop();if(seen[j]||fr.px[j]!==43)continue;seen[j]=1;a.push(j);const x=j%w;
+          if(x>0)st.push(j-1);if(x<w-1)st.push(j+1);if(j>=w)st.push(j-w);if(j+w<fr.px.length)st.push(j+w)}
+        if(a.length>1&&a.length<total&&a.length>best.length){best=a;bestI=a[0]}}
+      return {f,total,n:best.length,i:bestI,allSame:best.length===total}}''')
+    # picked zone keeps a heavy outline on another sprite even with no hover on that sprite
+    heavy_picked=pg.evaluate(LIGHT,fB)
+    ok(heavy_picked>base+10,'a picked zone keeps a heavy dotted outline in every visible sprite (%d)'%heavy_picked)
+    x,y=pg.evaluate(POS,[comp['f'],comp['i']])
+    pg.mouse.move(cx+x,cy+y);pg.wait_for_timeout(150)
+    prev=pg.evaluate("()=>CZ.magic&&{f:CZ.magic.f,n:[...CZ.magic.m].reduce((s,v)=>s+v,0),v:CZ.magic.v}")
+    ok(prev and prev['f']==comp['f'] and prev['v']==43 and prev['n']==comp['n'] and comp['n']>1 and comp['n']<comp['total'],
+       'Magic hover previews the %d-px connected block, not the whole %d-px zone %s'%(comp['n'],comp['total'],prev))
+    pvA=pg.evaluate(PREV,fA);pvB=pg.evaluate(PREV,fB)
+    ok(pvA>8,'lighter Magic-preview outline is drawn on the hovered sprite (%d violet px)'%pvA)
+    ok(pvB<=2,'Magic preview is only on the hovered sprite, not the whole zone in other sprites (%d)'%pvB)
+    # click selects exactly the previewed block
+    pg.mouse.click(cx+x,cy+y)
+    ok(pg.evaluate('()=>czSelCount()')==comp['n'],'a Magic click selects the same %d px the preview showed'%comp['n'])
+    pg.keyboard.press('Control+d');pg.keyboard.press('z');pg.evaluate("()=>{CZ.hl=[];CZ.act=null;CZ.sub=null;CZ.sel.clear();czPanel();czDraw()}")
+    pg.mouse.move(500,4);pg.wait_for_timeout(50)
+    # Dim slider is next to Dim others
+    ok(pg.evaluate("()=>{const a=$('#czdimamt'),c=$('#czdim');return !!(a&&c&&a.closest('.ctl')===c.closest('.ctl')&&+a.min===0&&+a.max===100)}"),
+       'Dim slider sits next to the Dim others checkbox and is 0-100')
     # ---- clicking swatch == clicking sprite pixel
     pg.mouse.move(500,4)
     def reset():
@@ -248,7 +295,7 @@ with sync_playwright() as p:
     side_txt=pg.inner_text('#czside')
     ok('game-wide' in side_txt and 'every frame of 94G' in side_txt,'panel says names apply to every frame of the game')
     ok("player's own body side" in side_txt,'panel says left/right is the player\'s body side')
-    pg.click('#helpbtn');ok("player's own body side" in pg.inner_text('#modalbox') and 'Game-wide names' in pg.inner_text('#modalbox') and 'Pinch' in pg.inner_text('#modalbox') and 'two-finger' in pg.inner_text('#modalbox'),'Help (while the view is open) carries body-side, game-wide, pinch-zoom and two-finger pan notes');pg.keyboard.press('Escape')
+    pg.click('#helpbtn');ht=pg.inner_text('#modalbox');ok("player's own body side" in ht and 'Game-wide names' in ht and 'pinch' in ht.lower() and 'two-finger' in ht and 'apply immediately' in ht and 'current sprite' in ht and 'heavy' in ht.lower() and 'lighter' in ht.lower() and 'Dim' in ht and 'Shared sub-names' in ht and 'Shift' in ht and 'no sub-name' in ht.lower() and ('Cmd' in ht or 'save-page' in ht),'Help (while the view is open) carries body-side, game-wide, pinch-zoom, auto-apply, current-sprite counts, heavy/lighter hover, Dim, shared sub-names, C/S hover keys and Ctrl/Cmd+S');pg.keyboard.press('Escape')
     # ---- (c) status + request
     ok(pg.evaluate('()=>czStatus(43)')=='defined' and 'sub-zones defined' in pg.inner_text('#czside .czstat'),'zone 43 status: sub-zones defined')
     ok(pg.evaluate("()=>czStatus(44)")=='none','zone 44 status: not started')
@@ -280,5 +327,22 @@ with sync_playwright() as p:
     cvb=pg.query_selector('#czcv').bounding_box();cx,cy=cvb['x'],cvb['y'];fs=pg.evaluate('()=>CZ.frames');fh=fs[1]
     ih=pg.evaluate("(f)=>S.frames[f].px.findIndex(v=>v===34)",fh);x,y=pg.evaluate(POS,[fh,ih]);pg.mouse.move(cx+x,cy+y);pg.evaluate("()=>{$('#czside').scrollTop=0}");pg.wait_for_timeout(250)
     pg.screenshot(path=os.path.join(OUT,'24_94g_colour_zones_hover.png'))
+    # sample 28: Magic preview — heavy zone outline + lighter connected-block preview
+    pg.evaluate("()=>{CZ.sub=null;CZ.sel.clear();CZ.hl=[43];CZ.act=43;CZ.tool='magic';czTools();czPanel();czDraw()}")
+    pg.click('#czfit');pg.evaluate("()=>{CZ.z=Math.max(CZ.z,8);if(CZ.z<8)czZoomTo(8);czDraw()}")
+    fs=pg.evaluate('()=>CZ.frames');fh=fs[1]
+    comp=pg.evaluate('''(f)=>{const fr=S.frames[f],w=fr.w;let total=0,bestI=-1,bestN=0;
+      const seen=new Uint8Array(fr.px.length);
+      for(let i=0;i<fr.px.length;i++)if(fr.px[i]===43)total++;
+      for(let i=0;i<fr.px.length;i++){
+        if(seen[i]||fr.px[i]!==43)continue;const st=[i],a=[];
+        while(st.length){const j=st.pop();if(seen[j]||fr.px[j]!==43)continue;seen[j]=1;a.push(j);const x=j%w;
+          if(x>0)st.push(j-1);if(x<w-1)st.push(j+1);if(j>=w)st.push(j-w);if(j+w<fr.px.length)st.push(j+w)}
+        if(a.length>bestN&&a.length<total){bestN=a.length;bestI=a[0]}}
+      return {i:bestI,n:bestN,total}}''',fh)
+    cvb=pg.query_selector('#czcv').bounding_box();cx,cy=cvb['x'],cvb['y']
+    x,y=pg.evaluate(POS,[fh,comp['i']])
+    pg.mouse.move(cx+x,cy+y);pg.evaluate("()=>{$('#czside').scrollTop=0}");pg.wait_for_timeout(250)
+    pg.screenshot(path=os.path.join(OUT,'28_94g_magic_preview.png'))
     ok(not errs,'no page errors '+str(errs))
     b.close()
