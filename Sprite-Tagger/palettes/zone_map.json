@@ -578,5 +578,14 @@
   38,
   40,
   45
- ]
+ ],
+ "snes_confirmed_roles": {
+  "note": "Abdul confirmed these 94S tagger-index roles (t1676u). Census overlap in snes_to_genesis may still be listed as ambiguous; the SNES guide palette no longer marks 40, 42 or 45 as colour guesses. 38 was already a strong map to Genesis 42 (colour C), which is the Genesis yoke colour (PC yoke 1 and 2).",
+  "37": "socks",
+  "38": "inner yoke",
+  "40": "top arm stripe / side pant front stripe / top sock stripe",
+  "41": "bottom arm stripe",
+  "42": "middle arm stripe / side pant rear stripe / bottom sock stripe",
+  "45": "outer yoke"
+ }
 }
