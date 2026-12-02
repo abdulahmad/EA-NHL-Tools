@@ -1,0 +1,55 @@
+{
+  "format": "nhl-goalie-pc-snes-map",
+  "version": 1,
+  "produced_by": "Sprite-Tagger: Abdul's answers on samples 53-55 (GEO-42)",
+  "about": "Confirmed 95 PC <-> 94S goalie palette mappings and 95 PC goalie part labels. Applied only on goalie frames, and only when porting the 95 PC guide onto 94S (gpcguide) or the 94S guide onto 95 PC (snesguide). Team-jersey modes are not overridden: 94S players and goalies share one 16-colour team line (SetTeamColors). Player slot meanings and locked colours are unchanged. zones/pc95.json is not modified (Abdul's zone file keeps its player names); goalie part labels live here.",
+  "confirmed_on": "samples 53 (94S #546), 54 (94S #534), 55 (95 PC #418)",
+  "pc_to_snes": {
+    "164": 33,
+    "145": 42,
+    "0": 34,
+    "152": 34,
+    "151": 34
+  },
+  "pc_to_snes_note": {
+    "164": "Pads (Q2: yes). 33 is also the player skate-blade slot; colour override is goalie frames only.",
+    "145": "Maps to SNES 42 on goalie frames only. On players, 42 stays the bottom sock stripe (PC 188) and 145 stays forearm medium.",
+    "0": "Many-to-one onto locked SNES 34 (skate / stick tape, black). Goalie frames only; 0 is already black outline on players.",
+    "152": "Many-to-one onto locked SNES 34. Goalie frames only: on players 152 is arm stripe 2 light.",
+    "151": "Many-to-one onto locked SNES 34. Goalie frames only: on players 151 is arm stripe 2 medium."
+  },
+  "held": {
+    "146": {
+      "said": 31,
+      "why": "Abdul said PC 146 maps to SNES 31, but 94S team-recolourable slots are 33-47. 31 is not a team slot, so 146 is left unmapped pending clarification."
+    }
+  },
+  "open": {
+    "37_40": "Abdul needs the back of a 95 PC goalie next to a 94S goalie to judge SNES 37 and 40. See samples 60 (95 PC #406 SPAgready N) and 61 (94S #534 SPAgready N).",
+    "glove_vs_arm": "151, 149, 148 and 147 may be glove or arm. See sample 62 (95 PC #369 SPAanthem1) to compare with the goalie on sample 55."
+  },
+  "parts": {
+    "pads": {
+      "indices": [164],
+      "status": "confirmed",
+      "note": "Q2: 164 is the pads. 164 also appears in the mask set (the cream region can cover both on some poses)."
+    },
+    "mask": {
+      "indices": [189, 185, 186, 184, 187, 164, 0, 188],
+      "status": "confirmed",
+      "note": "164 is also the pads; 0 is also outline and maps to SNES 34 on goalie frames."
+    },
+    "blocker": {
+      "indices": [147, 144, 146],
+      "status": "confirmed-partial",
+      "note": "May be other colours on the back (see sample 60)."
+    },
+    "glove": {
+      "indices": [146, 145, 144, 148, 147, 150],
+      "status": "confirmed-partial",
+      "uncertain": [151, 149, 148, 147],
+      "note": "Hard to tell whether 151, 149, 148 and 147 are glove or arm. Compare sample 62 (anthem) with sample 55."
+    }
+  },
+  "not_applied_to": ["gteam", "gguide", "abdulgen", "pcteam", "pcguide", "native", "groups"]
+}

@@ -44,6 +44,7 @@ function amBuildGame(g,an,fr,zn,og,ex){
   const G={game:g,anims:an.anims||[],byName:{},frames:amDecodeFrames(fr),tr:zn.transparent,pal:new Array(256).fill([90,90,90]),
     origin:(og&&og.origin)||{},hz:an.tick_hz||60,spf:[],groupOf:new Map(),spaGroups:new Map(),spaFrames:new Map(),groupSpas:new Map(),base:an.frame_base,zn:zn};
   for(const e of zn.entries)G.pal[e.index]=e.rgb;G.base=G.pal.slice();
+  G.goalieFrames=goalieFrameSet(an);
   for(const a of G.anims){G.byName[a.name]=a;const fs=new Set();for(const d of Object.values(a.dirs||{}))for(const f of d.f)fs.add(f);G.spaFrames.set(a.name,fs)}
   const cov=new Set();
   for(const s of an.spf||[]){const e=s.end==null?s.start:s.end;G.spf.push({id:s.name,name:s.name,start:s.start,end:e,named:true});for(let f=s.start;f<=e;f++)cov.add(f)}
@@ -223,7 +224,8 @@ function amCandidates(srcKey,g){const lv=amParse(srcKey).kind;const ps=amParse(s
 /* ---------- preview drawing (same origin-anchored box and tick timing as the sidebar player) ---------- */
 function amFrameBmp(g,f){const k=g+'|'+f;let c=AM.bmp.get(k);if(c)return c;const G=AM.G[g],fr=G&&G.frames[f];if(!fr)return null;
   c=document.createElement('canvas');c.width=fr.w;c.height=fr.h;const ctx=c.getContext('2d'),im=ctx.createImageData(fr.w,fr.h),d=im.data;
-  for(let i=0;i<fr.px.length;i++){const v=fr.px[i];if(v===G.tr){d[i*4+3]=0;continue}const col=G.pal[v]||[90,90,90];d[i*4]=col[0];d[i*4+1]=col[1];d[i*4+2]=col[2];d[i*4+3]=255}
+  const pal=(G.palGoalie&&isGoalieFrame(g,f,G.tags,G.goalieFrames))?G.palGoalie:G.pal;
+  for(let i=0;i<fr.px.length;i++){const v=fr.px[i];if(v===G.tr){d[i*4+3]=0;continue}const col=pal[v]||[90,90,90];d[i*4]=col[0];d[i*4+1]=col[1];d[i*4+2]=col[2];d[i*4+3]=255}
   ctx.putImageData(im,0,0);AM.bmp.set(k,c);return c}
 function amOrigin(G,f){const o=G.origin[f];const fr=G.frames[f];return o?o:[fr?fr.w>>1:0,fr?fr.h:0]}
 // a node's playable sequence: {f:[...],t:[...],hz,dir}
@@ -242,7 +244,7 @@ function amStepAt(seq,clockMs){const tot=seq.t.reduce((a,b)=>a+b,0)||1;let tk=Ma
 // native or ported per system (buildPal in app.js). Unmapped zones keep that system's zone-view colour.
 function amApplyPal(){if(!AM.G)return;
   const team=$('#team')?$('#team').value:'',side=$('#side')?$('#side').value:'home';
-  for(const g of Object.keys(AM.G)){const G=AM.G[g];G.pal=buildPal(g, AM.palMode, team, side, G.base, (G.zn&&G.zn.entries)||[])}
+  for(const g of Object.keys(AM.G)){const G=AM.G[g];G.pal=buildPal(g, AM.palMode, team, side, G.base, (G.zn&&G.zn.entries)||[]);G.palGoalie=buildPal(g, AM.palMode, team, side, G.base, (G.zn&&G.zn.entries)||[], true)}
   AM.bmp=new Map();for(const c of AM.cards)amDrawCard(c,true)}
 function amSyncPal(){if(!$('#ampal')||!$('#palmode'))return;
   AM.palMode=$('#palmode').value;$('#ampal').value=AM.palMode;if(AM.loaded)amApplyPal()}

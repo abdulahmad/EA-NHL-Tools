@@ -5,6 +5,9 @@ Produces one image per frame, at most 1000 px wide:
   samples/53_grid_94s_546_gready.png
   samples/54_grid_94s_534_goalie.png
   samples/55_grid_95pc_418_gready.png
+  samples/60_grid_95pc_406_gready_N.png
+  samples/61_grid_94s_534_gready_N.png
+  samples/62_grid_95pc_369_anthem.png
 
 Zone-view / unique-per-index colours (94S: zones/snes94.json; 95 PC: the 95 PC
 guide in zones/pc95.json). Labels never put red beside green. Locked colours
@@ -80,10 +83,45 @@ def zone_pal_names(zone_rel):
     return pal, names, groups
 
 
-def role_text(game, idx, names):
+def load_goalie_parts():
+    m = J('palettes/goalie_pc_snes_map.json')
+    lab = {}
+    for part, rec in (m.get('parts') or {}).items():
+        uncertain = set(rec.get('uncertain') or [])
+        for i in rec.get('indices') or []:
+            tag = 'glove/arm?' if (part == 'glove' and i in uncertain) else (
+                part + '?' if i in uncertain else part)
+            lab.setdefault(int(i), []).append(tag)
+    held = m.get('held') or {}
+    for k, rec in held.items():
+        lab.setdefault(int(k), []).append('unmapped (not SNES %s)' % rec.get('said'))
+    mapped = m.get('pc_to_snes') or {}
+    for k, snes in mapped.items():
+        lab.setdefault(int(k), []).append('→%s' % snes)
+    return lab
+
+GOALIE_PARTS = load_goalie_parts()
+
+
+def role_text(game, idx, names, parts_mode=None):
     zname = names[idx] or '(unnamed)'
+    extra = ''
+    if game == '95PC' and idx in GOALIE_PARTS and parts_mode:
+        bits = []
+        for b in GOALIE_PARTS[idx]:
+            if b in bits:
+                continue
+            # On a player anthem frame, only flag glove / arm comparison indices.
+            # Do not attach goalie-only maps or mask/pads labels.
+            if parts_mode == 'anthem':
+                if b in ('glove', 'glove/arm?', 'blocker'):
+                    bits.append(b)
+            elif parts_mode == 'goalie':
+                bits.append(b)
+        if bits:
+            extra = '  ·  ' + '; '.join(bits)
     if game != '94S':
-        return zname
+        return zname + extra
     guide = GUIDE_ROLES.get(idx) or CONFIRMED.get(idx) or ''
     if not guide:
         return zname
@@ -110,7 +148,7 @@ def sprite_nn(w, h, px, pal, trans, scale, bg=BG):
     return im
 
 
-def build(game, fid, frame_rel, zone_rel, title, question, out_name):
+def build(game, fid, frame_rel, zone_rel, title, question, out_name, parts_mode=None):
     w, h, trans, px = load_frame(frame_rel, fid)
     pal, names, groups = zone_pal_names(zone_rel)
     used = collections.Counter(v for v in px if v != trans)
@@ -163,7 +201,7 @@ def build(game, fid, frame_rel, zone_rel, title, question, out_name):
     legend_items = used.most_common()
     nleg = len(legend_items)
     leg_cols = 2 if nleg > 16 else 1
-    row_h = 32 if game == '94S' else 18
+    row_h = 32
     rows_per_col = (nleg + leg_cols - 1) // leg_cols
     legend_w = 1000 - 16 - clean.size[0] - 16
     if legend_w < 280:
@@ -216,7 +254,7 @@ def build(game, fid, frame_rel, zone_rel, title, question, out_name):
         y = ly + row * row_h
         colr = tuple(pal[idx])
         d.rectangle([x, y, x + 14, y + 14], fill=colr, outline=(255, 255, 255))
-        role = role_text(game, idx, names)
+        role = role_text(game, idx, names, parts_mode=parts_mode)
         prefix = '%3d   %3d   ' % (idx, n)
         # Wrap at a space if the role is longer than the column.
         max_chars = max(16, (col_w - 78) // 7)
@@ -290,6 +328,27 @@ def main():
         '95 PC goalie  #418  SPAgready S  —  pixel grid (PC indices)',
         'Q: 164 is the largest mid-body region, named only “jersey zones (team)”. Is 164 the pads? Which indices are the mask, blocker and glove?',
         '55_grid_95pc_418_gready.png',
+        parts_mode='goalie',
+    )
+    build(
+        '95PC', 406, 'frames/95pc.frames.json', 'zones/pc95.json',
+        '95 PC goalie  #406  SPAgready N (back)  —  pixel grid (PC indices)',
+        'Q: This is the back of the matching 95 PC ready pose (see 94S #534 next). Which indices match 94S 37 and 40? 146 is still unmapped (SNES 31 is not a team slot).',
+        '60_grid_95pc_406_gready_N.png',
+        parts_mode='goalie',
+    )
+    build(
+        '94S', 534, 'frames/94s.anim.frames.json', 'zones/snes94.json',
+        '94S goalie  #534  SPAgready N (back)  —  pixel grid',
+        'Q: Back view, matched to 95 PC #406. Where are 37 and 40, and do they have a 95 PC counterpart on the back?',
+        '61_grid_94s_534_gready_N.png',
+    )
+    build(
+        '95PC', 369, 'frames/95pc.frames.json', 'zones/pc95.json',
+        '95 PC player  #369  SPAanthem1  —  pixel grid (arms and glove)',
+        'Q: Compare the gloves and arms with goalie #418 (sample 55). Are 151, 149, 148 and 147 glove or arm?',
+        '62_grid_95pc_369_anthem.png',
+        parts_mode='anthem',
     )
 
 
