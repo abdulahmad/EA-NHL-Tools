@@ -458,7 +458,7 @@ function czWire(){
   side.addEventListener('mouseleave',()=>czApplyHover(null,null));
   cv.addEventListener('pointerleave',()=>{CZ.hover=null;czApplyHover(null,null);czInfo()});
   new ResizeObserver(()=>czDraw()).observe(cv);
-  $('#czbtn').onclick=()=>CZ.open?czClose():czOpen();
+  $('#czbtn').onclick=()=>CZ.open?requestView('sheet'):requestView('cz');
   $('#czprev').onclick=()=>czStepFrame(-1);$('#cznext').onclick=()=>czStepFrame(1);$('#czsolo').onclick=()=>czSetSolo(!CZ.solo);
   $('#czgoto').onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();czGoto(parseInt($('#czgoto').value,10));$('#czgoto').blur()}};
   $$('#czclass button').forEach(b=>b.onclick=()=>{if(CZ.actF==null)return;const keep=S.sel;S.sel=new Set([CZ.actF]);setClass(b.dataset.cls);S.sel=keep;pruneHiddenSel();czFramesUI()});
@@ -482,7 +482,7 @@ function czTools(){
 // keyboard while the view is open. Returns nothing; the caller stops after this.
 function czKeyDown(e){
   if(!e.key)return;
-  if(!$('#modal').hidden){if(e.key==='Escape')$('#modal').hidden=true;return}
+  if(!$('#modal').hidden){if(leaveModalKey(e))return;if(e.key==='Escape')$('#modal').hidden=true;return}
   const k=e.key;
   if((e.ctrlKey||e.metaKey)&&(k==='d'||k==='D')){e.preventDefault();czDeselect();return}
   if((e.ctrlKey||e.metaKey)&&(k==='='||k==='+')){e.preventDefault();czStep(1);return}
@@ -493,7 +493,7 @@ function czKeyDown(e){
   if(e.target.tagName==='SELECT'&&k.startsWith('Arrow'))return;
   if(k==='ArrowLeft'||k==='ArrowRight'||k==='PageUp'||k==='PageDown'){e.preventDefault();czStepFrame(k==='ArrowLeft'||k==='PageUp'?-1:1);return}
   if(k===' '){e.preventDefault();if(!CZ.space){CZ.space=true;$('#czcv').style.cursor='grab'}return}
-  if(k==='Escape'){if(CZ.poly){CZ.poly=null;czDraw()}else if(CZ.sel.size)czDeselect();else czClose();return}
+  if(k==='Escape'){if(CZ.poly){CZ.poly=null;czDraw()}else if(CZ.sel.size)czDeselect();else requestView('sheet');return}
   if(k==='Enter'){if(CZ.poly)czClosePoly();return}
   if(k==='Backspace'&&CZ.poly){CZ.poly.pts.pop();if(!CZ.poly.pts.length)CZ.poly=null;czDraw();return}
   if(k==='+'||k==='='){CZ.mode='add';czTools();return}

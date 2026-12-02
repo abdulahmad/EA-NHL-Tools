@@ -402,7 +402,7 @@ function amRenderLinks(){
 
 /* ---------- wiring ---------- */
 function amWire(){
-  $('#ambtn').onclick=()=>AM.open?amClose():amOpen();
+  $('#ambtn').onclick=()=>AM.open?requestView('sheet'):requestView('am');
   $$('#amlevel button').forEach(b=>b.onclick=()=>{if(AM.level===b.dataset.lv)return;AM.level=b.dataset.lv;
     if(AM.src.id){const p=amParse(AM.src.id);const G=AM.G[p.game];let k=null;
       if(G&&AM.level==='spf'&&p.kind==='spa'){const gs=[...(G.spaGroups.get(p.id)||[])];if(gs.length)k=amKey(p.game,'spf',gs[0])}
@@ -424,10 +424,10 @@ function amWire(){
   $('#amdl').onclick=()=>{if(AM.map)dl(AM_FILE,amText())};
 }
 function amKeyDown(e){
-  if(!$('#modal').hidden){if(e.key==='Escape')$('#modal').hidden=true;return}
+  if(!$('#modal').hidden){if(leaveModalKey(e))return;if(e.key==='Escape')$('#modal').hidden=true;return}
   const typ=e.target&&(e.target.tagName==='INPUT'&&e.target.type==='text'||e.target.tagName==='TEXTAREA');if(typ){if(e.key==='Escape')e.target.blur();return}
   if(e.ctrlKey||e.metaKey)return;
-  if(e.key==='Escape'){amClose();return}
+  if(e.key==='Escape'){requestView('sheet');return}
   if(e.key===' '){e.preventDefault();AM.playing=!AM.playing;AM.last=0;amSyncPlay();return}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const rows=$$('#amlist .amrow');const i=rows.findIndex(r=>r.dataset.key===AM.src.id);
     const j=Math.max(0,Math.min(rows.length-1,i+(e.key==='ArrowDown'?1:-1)));if(rows[j]){AM.src.id=rows[j].dataset.key;amRender()}return}
@@ -439,7 +439,7 @@ function amHelp(){modal('<h2>Animation Map</h2><ul>'+
  '<li><b>Link</b> / <b>Unlink</b>: a link is stored as an explicit, approved edge. Links are <b>transitive</b>: the classes are computed with union-find, so 93G\u201394G plus 94G\u201395 PC shows 93G and 95 PC as <i>inferred</i>, with the chain. Unlinking an edge recomputes the classes. An inferred pair cannot be unlinked directly: unlink one link of its chain.</li>'+
  '<li><b>SPA and SPF influence each other</b>: linking two SPAs suggests links between their frames and SPF groups (frames paired in sequence order for each direction both have). Linking SPF groups suggests links for the SPAs that use them when all, or most (at least half both ways), of their groups link. Suggestions show as <i>suggested</i> until you <b>Approve</b> or <b>Dismiss</b> them; a dismissed one is remembered.</li>'+
  '<li><b>Conflicts</b> are flagged: a node suggested or linked to two different nodes of the same game, or a class holding two members of one game.</li>'+
- '<li><b>Keys</b>: <kbd>\u2191</kbd> / <kbd>\u2193</kbd> step the source list, <kbd>Space</kbd> plays or pauses, <kbd>Esc</kbd> goes back to the sheet, <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo and redo link edits, <kbd>Ctrl</kbd>+<kbd>S</kbd> or <kbd>Cmd</kbd>+<kbd>S</kbd> saves.</li>'+
+ '<li><b>Keys</b>: <kbd>\u2191</kbd> / <kbd>\u2193</kbd> step the source list, <kbd>Space</kbd> plays or pauses, <kbd>Esc</kbd> goes back to the sheet (and asks to save if there is unsaved work), <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo and redo link edits, <kbd>Ctrl</kbd>+<kbd>S</kbd> or <kbd>Cmd</kbd>+<kbd>S</kbd> saves.</li>'+
  '<li><b>Save</b> (header button, <kbd>Ctrl</kbd>+<kbd>S</kbd>) writes <code>data/anim_map.json</code> (only when a link changed). <b>Download map</b> saves a copy. Tag and zones files are not touched.</li>'+
  '<li><b>Palette</b> stays in sync with the header <b>Colours</b> control, team jerseys included. Each column uses that palette native or ported through <code>palettes/zone_map.json</code> / the PC to Genesis map. Unmapped zones keep that system\'s zone-view colour. A 95 PC team palette has no map onto 94G / 93G / 94S (one Genesis zone stands for several PC zones); those columns stay on zone-view colours \u2014 the tooltip says so.</li>'+
  '<li>Colours: linked = blue, inferred = violet dashed, suggested = amber dashed, conflict = orange with \u26a0. No red or green.</li></ul>')}

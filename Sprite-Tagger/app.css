@@ -366,3 +366,10 @@ body.am .amonly{display:inline-flex}
 
 .amconfc{font-size:11px;padding:0 5px;border-radius:8px;border:1px solid #f0b429;color:#f0b429}.am-conf-high{background:#f0b429;color:#000}.am-conf-low{border-style:dashed}
 #amapprall,#amapprlv{font-size:12px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+
+.leave-dialog h2{font-size:28px;font-weight:800;color:#f0d060;margin:0 0 12px}
+.leave-dialog p{font-size:18px;line-height:1.45;margin:0 0 18px;color:#f2f2f2}
+.leave-actions{display:flex;gap:12px;flex-wrap:wrap}
+.leave-actions button{font-size:18px;font-weight:800;padding:12px 20px;border-radius:8px;min-width:140px}
+#leave-save{background:#f0d060;color:#161616;border-color:#f0d060}
+#leave-nosave,#leave-cancel{background:#2a2e38;color:#f2f2f2}

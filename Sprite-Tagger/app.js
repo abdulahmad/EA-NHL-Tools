@@ -269,7 +269,7 @@ function status(msg){
   if(msg){$('#status').innerHTML=msg;return}
   const ks=setFrames(),all=ks.length;const rv=ks.filter(f=>isRev(layerVal(f))).length;
   $('#status').innerHTML='<b>'+S.game+'</b>'+(S.only?' exclusives':'')+' \u2022 showing <b>'+S.order.length+'</b> of '+all+' frames'+(S.only?' <span data-tip="'+esc((S.onlyInfo&&S.onlyInfo.criterion)||'')+'">(only the '+all+' with no 94G equivalent; the other '+(Object.keys(S.tags.frames).length-all)+' are hidden, their tags stay in the file)</span>':'')+' \u2022 selected <b>'+S.sel.size+'</b> \u2022 '+S.layer+' reviewed '+rv+'/'+all+
-   ' \u2022 badge: dashed = auto, <span style="color:#5ab4ff">blue dashed = ambiguous / low confidence</span>, white = reviewed \u2714 \u2022 '+(S.dirty?'<b style="color:#f0b429">'+S.dirty+' unsaved change(s)</b>':'saved');
+   ' \u2022 badge: dashed = auto, <span style="color:#5ab4ff">blue dashed = ambiguous / low confidence</span>, white = reviewed \u2714 \u2022 '+unsavedStatusHTML();
 }
 function paintSel(){$$('.cell').forEach(c=>c.classList.toggle('sel',S.sel.has(+c.dataset.f)));status();syncQBtn();updateSide()}
 
@@ -299,6 +299,50 @@ function swapLR(){
   afterEdit();render();updateSide();
 }
 const CZBTN_TIP='Colour Zones: highlight palette zones across many sprites (zoom to 48x), name what is inside each zone, and label pixels (Genesis)';
+// Unsaved work: tags (S.dirty / saved text), Colour Zones, and the Animation Map.
+function tagsDirty(){return !!(S.dirty||(S.tags&&S.savedTags&&(JSON.stringify(S.tags,null,1)+'\n')!==S.savedTags))}
+function czDirty(){return !!(S.cz&&S.savedCz!=null&&typeof czText==='function'&&czText(S.cz)!==S.savedCz)}
+function workDirty(){return tagsDirty()||czDirty()||(typeof amDirty==='function'&&amDirty())}
+function unsavedWhat(){const a=[];if(tagsDirty())a.push('tags');if(czDirty())a.push('Colour Zones');if(typeof amDirty==='function'&&amDirty())a.push('Animation Map');return a}
+function unsavedStatusHTML(){
+  if(!workDirty())return 'saved';
+  if(S.dirty&&!czDirty()&&!(typeof amDirty==='function'&&amDirty()))return '<b style="color:#f0b429">'+S.dirty+' unsaved change(s)</b>';
+  return '<b style="color:#f0b429">unsaved</b> ('+esc(unsavedWhat().join(', '))+')'}
+function closeLeaveDialog(how){
+  const go=S.leaveGo;S.leaveGo=null;
+  if(!$('#modal').hidden)$('#modal').hidden=true;
+  return go}
+async function finishLeave(how){
+  const go=S.leaveGo;
+  if(how==='cancel'||!go){closeLeaveDialog();return}
+  if(how==='save'){closeLeaveDialog();await save();if(workDirty())return;go();return}
+  closeLeaveDialog();go()}
+function askLeave(go){
+  if(!workDirty()){go();return}
+  if(S.leaveGo)return;
+  S.leaveGo=go;
+  const what=unsavedWhat();
+  const list=what.length?what.join(', '):'edits';
+  modal('<div class="leave-dialog" data-leave="1"><h2>Unsaved work</h2><p>You have unsaved changes ('+esc(list)+'). Save before leaving this view or switching game?</p>'+
+    '<div class="leave-actions"><button type="button" id="leave-save" class="on">Save</button>'+
+    '<button type="button" id="leave-nosave">Don\'t save</button>'+
+    '<button type="button" id="leave-cancel">Cancel</button></div></div>');
+  $('#leave-save').onclick=()=>finishLeave('save');
+  $('#leave-nosave').onclick=()=>finishLeave('discard');
+  $('#leave-cancel').onclick=()=>finishLeave('cancel')}
+function leaveModalKey(e){
+  if(!S.leaveGo||$('#modal').hidden)return false;
+  if(e.key==='Escape'){e.preventDefault();finishLeave('cancel');return true}
+  if(e.key==='Enter'&&e.target&&e.target.id!=='leave-nosave'&&e.target.id!=='leave-cancel'){e.preventDefault();finishLeave('save');return true}
+  return false}
+function requestView(which){
+  if(which==='am'&&typeof AM!=='undefined'&&AM.open)return;
+  if(which==='cz'&&typeof CZ!=='undefined'&&CZ.open)return;
+  if(which==='sheet'&&!(typeof AM!=='undefined'&&AM.open)&&!(typeof CZ!=='undefined'&&CZ.open))return;
+  askLeave(()=>{
+    if(which==='sheet'){if(typeof AM!=='undefined'&&AM.open)amClose();if(typeof CZ!=='undefined'&&CZ.open)czClose();return}
+    if(which==='am'){if(typeof CZ!=='undefined'&&CZ.open)czClose();amOpen();return}
+    if(typeof AM!=='undefined'&&AM.open)amClose();czOpen()})}
 // Save writes only the files that changed: data/<game>.tags.json and/or data/<game>.zones.json.
 async function save(){
   const g=GAMES[S.game];const jobs=[];
@@ -359,7 +403,7 @@ addEventListener('keydown',e=>{
   if(typeof AM!=='undefined'&&AM.open){amKeyDown(e);return}
   if(CZ.open){czKeyDown(e);return}
   if(!$('#zoomview').hidden){if(e.key==='Escape')closeZoom();if(e.key==='ArrowLeft')stepZoom(-1);if(e.key==='ArrowRight')stepZoom(1);return}
-  if(!$('#modal').hidden){if(e.key==='Escape')$('#modal').hidden=true;return}
+  if(!$('#modal').hidden){if(leaveModalKey(e))return;if(e.key==='Escape')$('#modal').hidden=true;return}
   const L=S.tags&&S.tags.layers[S.layer];if(!L)return;
   if(/^[1-9]$/.test(e.key)&&L.values&&L.values[+e.key-1]!==undefined)setVal(L.values[+e.key-1]);
   if(e.key==='Enter')accept();if(e.key==='Escape'){S.sel.clear();paintSel()}
@@ -436,7 +480,7 @@ $('#newsz').onclick=()=>{
     S.sz=n;afterEdit();$('#modal').hidden=true;drawZoom()};
 };
 function modal(h){tip.style.display='none';$('#modalbox').innerHTML=h;$('#modal').hidden=false}
-$('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')$('#modal').hidden=true});
+$('#modal').addEventListener('mousedown',e=>{if(e.target.id!=='modal')return;if(S.leaveGo){finishLeave('cancel');return}$('#modal').hidden=true});
 
 /* ---------- adjacency view ---------- */
 const ZONE_SHORT={transparent:'T',blade:'BLD',black:'BLK',pants_dark:'PNTD',pants_med:'PNTM',pants_light:'PNTL',
@@ -560,6 +604,7 @@ $('#helpbtn').onclick=()=>(typeof AM!=='undefined'&&AM.open)?amHelp():CZ.open?cz
  '<li><b>Pick a layer</b> (class, direction, orientation). Each frame shows its value under it. Dashed = auto guess, <span style="color:#5ab4ff">blue dashed</span> = ambiguous or low confidence, white \u2714 = reviewed.</li>'+
  '<li><b>Set class</b> on the selected frames with the Player / Goalie / Excluded buttons on the toolbar (or in the zoom view). Multi-select works. The change is marked reviewed (white badge) and saved in the tag file; <code>build_tags.py</code> / <code>build_exclusives.py</code> will not overwrite a reviewed class. <b>Show Excluded</b> is off by default for every set (your choice is remembered if you tick it). Setting a frame to Excluded does <i>not</i> turn that checkbox on; while Excluded is hidden the frame simply disappears from the grid.</li>'+
  '<li><b>Questionable</b> flags a frame\'s direction as something to revisit. It is stored separately (<code>dir_questionable</code>) and does not change the direction value or reviewed state. The gold <b>?  dir</b> badge marks it. Filter <i>Direction: questionable</i> lists them. The button is on the toolbar, the zoom view, and the animation sidebar, and works on a multi-selection.</li>'+
+ '<li><b>Unsaved work</b>: if the status shows unsaved, leaving a view, switching game, or closing or reloading the page asks first. An in-app box offers <b>Save</b>, <b>Don\'t save</b> and <b>Cancel</b> (Back to sheet, Colour Zones, Animation Map, and the Game menu). Closing or reloading uses the browser\'s own leave prompt.</li>'+
  '<li><b>Undo / Redo</b> (toolbar, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>) steps through every tag edit in this session (class, direction, questionable, accept, clear, paint, and bulk changes as one step). Undo still works after Save; unsaved is measured against the last save.</li>'+
  '<li><b>Filter</b> to one value (e.g. \u2191 N) to check all frames facing up at a glance, or to <i>Ambiguous</i> to work through the guesses, or <i>Direction: questionable</i>.</li>'+
  '<li><b>Select</b>: click, <kbd>Shift</kbd>+click for a range, <kbd>Ctrl</kbd>+click to add/remove, or drag a box on empty space. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all shown, <kbd>Esc</kbd> clears. Click a frame to fill the <b>right-hand Animations sidebar</b> (collapsible): SPF groups, SPA animations, a direction rose (solid = this frame belongs to that direction, hatched = it does not), and a playable preview that uses the current Colours palette and the table timings. The preview starts on its own when you click a frame or pick an animation or direction (Pause is still there). Its box stays a fixed size for that animation and direction, with each frame anchored on the sprite origin (0,0), not the puck hotspot; it scales to the sidebar width. Drag the left edge of the sidebar to resize it.</li>'+
@@ -572,7 +617,7 @@ $('#helpbtn').onclick=()=>(typeof AM!=='undefined'&&AM.open)?amHelp():CZ.open?cz
  '<li><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd> or <kbd>Cmd</kbd>+<kbd>S</kbd>) writes data/*.tags.json (only if a tag changed) and data/*.zones.json (only if zone names or labels changed) through serve.py, in both the sheet and Colour Zones. It works even when a text field is focused and stops the browser\'s save-page dialog. Then commit with git.</li></ul>');
 
 /* ---------- wiring ---------- */
-$('#game').onchange=e=>{if(S.dirty&&!confirm('Unsaved changes. Switch game anyway?')){e.target.value=S.game;return}load(e.target.value)};
+$('#game').onchange=e=>{const want=e.target.value;if(want===S.game)return;e.target.value=S.game;askLeave(()=>{if($('#game').value!==want)$('#game').value=want;load(want)})};
 $('#layer').onchange=e=>{S.layer=e.target.value;buildFilter();render()};
 const repal=()=>{S.palPicked=1;const o=$('#palmode').selectedOptions[0];$('#palmode').dataset.tip=o?o.dataset.tip:'';setPal();if(typeof AM!=='undefined'&&$('#ampal')){$('#ampal').value=$('#palmode').value;AM.palMode=$('#palmode').value;if(AM.open&&AM.loaded)amApplyPal()}render();if(!$('#zoomview').hidden)drawZoom();drawPlay()};$('#palmode').onchange=repal;$('#team').onchange=repal;$('#side').onchange=repal;$('#vfilter').onchange=render;$('#groupby').onchange=render;$('#zoom').oninput=render;$$('.cls').forEach(c=>c.onchange=()=>{saveCls();pruneHiddenSel();render();updateSide()});
 $('#undo').onclick=undo;$('#redo').onclick=redo;$('#save').onclick=save;$('#download').onclick=download;
@@ -586,7 +631,7 @@ $('#filepick').onchange=async e=>{let t,f,z,a;for(const file of e.target.files){
   S.cz=S.czPick&&S.czPick.game===t.game?S.czPick:(g&&g.czones?await getJSON(g.czones).catch(()=>null):null);S.czPick=null;
   setData(t,f,z)};
 $('#zvclose').onclick=closeZoom;$('#zvprev').onclick=()=>stepZoom(-1);$('#zvnext').onclick=()=>stepZoom(1);$('#zvscale').oninput=drawZoom;$('#dimother').onchange=drawZoom;
-addEventListener('beforeunload',e=>{if(S.dirty){e.preventDefault();e.returnValue=''}});
+addEventListener('beforeunload',e=>{if(workDirty()){e.preventDefault();e.returnValue=''}});
 const qp=new URLSearchParams(location.search);if(qp.get('game'))$('#game').value=qp.get('game');
 if(qp.get('layer'))S.layer=qp.get('layer');
 loadPalettes().then(()=>load($('#game').value)).then(()=>{if(qp.get('pal')){$('#palmode').value=qp.get('pal');if(qp.get('team')){setPal();$('#team').value=qp.get('team')}if(qp.get('side'))$('#side').value=qp.get('side');repal()}if(qp.get('filter')){$('#vfilter').value=qp.get('filter');render()}if(qp.get('goalies')){$$('.cls').forEach(c=>c.checked=c.value==='goalie');render()}if(qp.get('zoomframe'))openZoom(+qp.get('zoomframe'))});
