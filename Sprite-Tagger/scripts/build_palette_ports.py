@@ -150,10 +150,27 @@ def main():
             'note':('SNES 36 is confirmed pants. 95 PC pants base is 177 (dark) and 180 '
                     '(medium); stripes 178/179 stay on stripe_role_map. The PC -> SNES '
                     'representative is 180 (pants medium), the same colour unique_pc_to_genesis '
-                    'uses for Genesis 36. Genesis 36 is pants medium and takes the SNES guide '
-                    '36 colour; Genesis 35 / 37 stay on the census (37 is socks on SNES, not '
-                    'pants light). Abdul Genesis 36 is the pants colour when Abdul is ported to SNES.'),
+                    'uses for Genesis 36. When the 94S guide is ported to Genesis, 35 / 36 / 37 '
+                    '(pants dark / medium / light) take brightness steps of the pants hue: SNES '
+                    'guide 36 is Abdul pants dark (72,72,72) and is used for Genesis 35; 36 and 37 '
+                    'take Abdul medium and light (108 and 144). Abdul Genesis 36 is the pants '
+                    'colour when Abdul is ported to SNES.'),
             '36':{'role':'pants base','pc':[177,180],'pc_representative':180,'genesis':36}},
+        'genesis_snesguide_shade_map':{
+            'note':('Census leaves Genesis 35, 37, 40 and 45 with no SNES index, so the 94S guide '
+                    'used to leave them on zone-view identity colours (sky-blue pants, orange, '
+                    'white, dark blue) and the sprite looked corrupted. These are brightness '
+                    'steps of confirmed part hues from the same Abdul Genesis ramps the SNES '
+                    'guide uses, not new census maps. SNES 37 is socks (not pants light); SNES 45 '
+                    'is outer yoke (not Genesis jersey dark). Genesis has one waist band: unique '
+                    'top and bottom waist-stripe indices stay unmapped when porting onto 94S, '
+                    'but Genesis 40 itself (ramp B dark, the one waist / stripe band) is a real '
+                    'zone and takes SNES 40, the dark of the same grey hue as mapped 41.'),
+            '35':{'role':'pants dark','colour':'snes_guide 36 / Abdul Genesis 35'},
+            '36':{'role':'pants medium','colour':'Abdul Genesis 36 (medium step of the pants hue)'},
+            '37':{'role':'pants light','colour':'Abdul Genesis 37 (light step of the pants hue)'},
+            '40':{'role':'ramp B dark (the one waist / stripe band)','colour':'snes_guide 40 / Abdul Genesis 40'},
+            '45':{'role':'jersey / helmet / socks dark','colour':'Abdul Genesis 45, (n,n,252) step 72'}},
         'socks_base_role_map':{
             'note':('SNES 37 is confirmed socks base. 95 PC sock base is 181-183 (light / '
                     'medium / dark). The PC -> SNES representative is 182 (medium). Genesis '
@@ -223,16 +240,26 @@ def main():
         s=g2s.get(g)
         if s:col[g]=sguide[s]
         else:unm.append({'index':g,'why':'no SNES index maps to this Genesis zone'})
-    # Confirmed SNES 36 = pants = Genesis 36 (pants medium)
-    prev=col.get(36);col[36]=sguide[36]
-    unm[:]=[u for u in unm if u['index']!=36]
-    print('pants role override on 94G',[36] if prev!=col[36] else [])
+    # Brightness steps of confirmed part hues (genesis_snesguide_shade_map).
+    # SNES 36 is the one pants index (= Abdul pants dark). Genesis 35/36/37 are the
+    # dark/medium/light steps of that hue. 40 is ramp B dark (same hue as mapped 41).
+    # 45 is jersey dark, the dark (n,n,252) step of mapped 43/44.
+    shade={35:abdul[35],36:abdul[36],37:abdul[37],40:sguide[40],45:abdul[45]}
+    shade_over=[]
+    for g,rgb in shade.items():
+        prev=col.get(g);col[g]=rgb
+        unm[:]=[u for u in unm if u['index']!=g]
+        if prev!=rgb:shade_over.append(g)
+    print('snesguide shade overrides on 94G',shade_over)
     R.append(port('94S guide palette on 94G','snesguide','94G',col,unm,
                   'Genesis zone -> SNES index (inverse of zone_map.json) -> SNES guide colour; '
-                  'locked Genesis indices keep the game colour. pants_role_map then sets '
-                  'Genesis 36 to SNES guide 36 (confirmed pants). Genesis 35 and 37 stay on '
-                  'the census: SNES 37 is socks, not pants light. Genesis socks share 43/44/45 '
-                  'with jersey and helmet, so there is no unique sock-base index.'))
+                  'locked Genesis indices keep the game colour. genesis_snesguide_shade_map then '
+                  'paints the census-unmapped Genesis ramps as brightness steps of the confirmed '
+                  'part hue: pants 35/36/37 (SNES 36 / Abdul dark, medium, light), ramp B dark 40 '
+                  '(SNES 40, same hue as mapped 41), and jersey dark 45 (Abdul 45). Genesis socks '
+                  'share 43/44/45 with jersey and helmet, so there is no unique sock-base index. '
+                  'Genesis has one waist band: unique top and bottom waist-stripe indices stay '
+                  'unmapped when porting onto 94S, not on these Genesis zones.'))
     # SNES guide -> PC (Genesis path, then role overrides for confirmed stripe zones)
     col={};unm=[]
     for p,g in enumerate(pmap):
