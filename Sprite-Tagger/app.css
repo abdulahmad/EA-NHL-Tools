@@ -110,3 +110,50 @@ table.adj .adjz{color:#777}
 .adjmode{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:6px 0 8px}
 .adjmode label{display:inline-flex;gap:6px;align-items:center;font-weight:bold}
 #adjnote{font-size:13px;color:var(--dim);margin:6px 0 8px;max-width:52rem}
+/* ---------- Colour Zones view ---------- */
+#czview{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column}
+#czview[hidden]{display:none}
+#cztop{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;padding:5px 8px;background:var(--panel);border-bottom:2px solid var(--line)}
+#cztop .grp{display:flex;gap:4px 8px;align-items:center;flex-wrap:wrap}
+#cztop .right{margin-left:auto}
+#cztitle{font-size:18px}
+#czcols{width:52px;margin-left:2px;background:#2b2b2b;color:#fff;border:2px solid #9a9a9a;border-radius:6px;padding:2px 4px;font-size:15px}
+#czzsel{min-width:62px}
+#czzout,#czzin{min-width:34px;font-weight:bold;font-size:18px;padding:0 8px}
+.czgo{border-color:#ffd400}
+#czbody{flex:1;display:flex;min-height:0}
+#czside{flex:0 0 330px;width:330px;overflow:auto;padding:4px 10px 10px;background:var(--panel);border-right:2px solid var(--line);font-size:15px}
+#czside h3{margin:10px 0 4px;font-size:18px;display:flex;align-items:center;gap:8px}
+#czside input[type=text]{background:#2b2b2b;color:#fff;border:2px solid #9a9a9a;border-radius:5px;padding:3px 6px;font-size:15px;min-width:0}
+#czside input[type=text]:focus{border-color:#ffd400;outline:none}
+#czstage{flex:1;min-width:0;display:flex;flex-direction:column}
+#czcv{flex:1;width:100%;min-height:0;display:block;cursor:crosshair;touch-action:none}
+#czcv[data-tool=hand]{cursor:grab}
+#czinfo{flex:0 0 26px;height:26px;line-height:26px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;background:#151515;border-top:2px solid var(--line);font-size:15px;display:flex;gap:12px}
+#czinfo .czleft{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#czinfo .czright{flex:0 0 auto}
+.czwarn{color:#ffd400}
+.czdim{color:var(--dim);font-size:14px}
+.czfield{display:flex;flex-direction:column;gap:2px;margin:6px 0}
+.czlbl{margin:6px 0 2px;color:var(--dim);font-size:14px}
+.czsw{display:inline-block;width:20px;height:16px;border:2px solid #fff;flex:0 0 auto}
+.czhl{display:inline-block;width:12px;height:16px;flex:0 0 auto}
+.czsub{display:flex;gap:6px;align-items:center;padding:2px 3px;border:2px solid transparent;border-radius:5px;cursor:pointer}
+.czsub.on{border-color:#ffd400;background:#2a2a10}
+.czsub .czsubname{flex:1}
+.czsub button{padding:0 6px}
+.czadd{display:flex;gap:6px;margin-top:6px}.czadd input{flex:1}
+.czrow{display:flex;align-items:center;gap:6px;padding:1px 4px;border:2px solid transparent;border-radius:5px;cursor:pointer}
+.czrow:hover{border-color:#777}
+.czrow.on{border-color:#ffd400;background:#2a2a10}
+.czrow.act{box-shadow:inset 4px 0 0 #fff}
+.czidx{font-weight:bold;min-width:30px;text-align:right;font-size:17px;font-variant-numeric:tabular-nums}
+.czname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.czname i{color:var(--dim);font-style:normal}
+.czcnt{font-size:12px;color:#000;background:#56b4e9;border-radius:4px;padding:0 4px}
+.czn{color:var(--dim);font-variant-numeric:tabular-nums;font-size:14px}
+table.czlab{border-collapse:collapse;width:100%}table.czlab td{padding:2px 4px;border-bottom:1px solid #333}
+.czst{font-size:13px;padding:0 5px;border-radius:4px;border:2px dashed #56b4e9;color:#56b4e9;white-space:nowrap}
+.czst.ok{border:2px solid #fff;color:#fff}
+.czsugbar{display:flex;align-items:center;gap:8px;margin:8px 0;color:var(--dim);font-size:14px}
+#czapprall{margin-top:6px}

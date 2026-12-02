@@ -1,0 +1,11 @@
+{
+ "format": "nhl-sprite-colour-zones",
+ "version": 1,
+ "game": "94G",
+ "frame_base": 1,
+ "palette_zones": "../zones/genesis94.json",
+ "frames_file": "../frames/94g.frames.json",
+ "about": "Colour Zones data for the Sprite Tagger. zones: per palette index, an optional name and a list of sub-names (what is inside that zone). labels: per frame, per \"<index>/<sub id>\", the pixels (runs over the row-major frame bitmap) given that sub-name, with state suggested or approved. Frame pixels are never changed.",
+ "zones": {},
+ "labels": {}
+}

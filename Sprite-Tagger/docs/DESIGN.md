@@ -82,9 +82,33 @@ mirrors (E <-> W, NE <-> NW, SE <-> SW) and so do left and right.
 - Otherwise from the bounding box: tall = upright (0.6), wide = lying with front/back unknown (left untagged,
   candidates face_down / face_up), in between = in_between (0.3).
 
-### Sub-zones
+### Colour Zones (zone contents and pixel labels)
 
-Left and right are always the **player's own** left and right (confirmed by Abdul), on the stored frame.
+The first step after class / direction / orientation: say what is inside each palette zone, then label pixels.
+Data is `data/<game>.zones.json` (format in the README), never the tag file, so Abdul's tags are not rewritten.
+The model is per game and per palette index, so SNES and PC (many more zones) can use it later; v1 enables 94G and
+93G only.
+
+- **View**: one canvas for many sprites (viewport drawing, so 48x does not need a huge DOM). Each sprite is drawn
+  at 1x into an offscreen canvas and scaled with smoothing off; cells share one box built from the sprites'
+  origins (`data/origins_*.json`), so every sprite stands on its own 0,0.
+- **Highlight**: chosen zones get a fixed colour each (yellow, cyan, pink, white, orange, blue); other pixels become
+  dark grey. Label colours start with sky blue / white / orange so they stay apart from the first highlight
+  (yellow). No red or green.
+- **Labels**: a label is a sub-name of one zone (`"<index>/<sub id>"`). Pixels of other zones are refused, and a
+  pixel has one label at most. Selection (rectangle, polygon, magic = 4-connected same index; replace / add /
+  subtract) is kept per sprite and is not saved.
+- **Suggested vs approved**: every label carries `state`. A later auto-suggest step (from the sub-names Abdul
+  enters) writes `suggested` labels; the view shows them darker with a dot, lets him approve one, all in a
+  sprite, or edit them (an edited label becomes `approved`). `czSuggest(frame, key, pixels)` in `cz.js` is the
+  hook for that step.
+- **Undo** snapshots include the zones data, so one history covers tags and zones. **Save** writes each file only
+  when its text changed.
+
+### Sub-zones (old experiment, hidden)
+
+The region layers below (shoulder_patch, gloves) are hidden in the tool since Colour Zones; their data stays in the
+tag files untouched. Left and right are always the **player's own** left and right (confirmed by Abdul), on the stored frame.
 
 `subdivide.py` turns a rule into auto region tags. v1 rules: `lr` (player's own left/right from the direction:
 each connected piece of the zone is placed left or right of the torso along the player's right-hand vector),
@@ -180,8 +204,9 @@ left glove when facing E).
 
 1. **Direction** (v1: auto + review).
 2. **Orientation** (v1: auto guess + review).
-3. **Shoulder patches** L/R (v1: 95 PC auto proposal + review; 94G has no shoulder-patch zone, so needs sub-zones of
-   the jersey zones).
+3. **Colour Zones** (v1, Genesis): name what is inside each zone, label pixels per sprite. Next: auto-suggest labels
+   from the sub-names (left/right halves, stick blade vs shaft, eyes, armbands), Abdul approves or corrects them;
+   then SNES and PC. The old shoulder-patch region layer is hidden.
 4. **Gloves** L/R (black zone on Genesis; glove indices on PC). Planned layer.
 5. **Zone subdivision** everywhere: goalie mask vs helmet, pads, blocker, numbers, stripes per limb.
    Batch apply in the tool (paint on one frame, copy to its neighbours in the same animation).
@@ -191,7 +216,9 @@ left glove when facing E).
 
 ## v1 limits / stubs
 
-- Painting is single-frame only; no batch copy of regions between frames yet.
+- Colour Zones: no auto-suggest yet (the `suggested` state and approve buttons are ready for it); no copy of
+  labels between frames of one animation yet; a sub-name belongs to one palette index (a part that spans several
+  shades needs the sub-name on each index); SNES and PC not enabled.
 - Gloves layer is declared but not built.
 - 95 PC class (player / goalie / exclude) comes from the census and is noisy for PC-only frames. Check it with the
   class layer.

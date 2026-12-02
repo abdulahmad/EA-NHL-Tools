@@ -1,8 +1,8 @@
 /* NHL Sprite Tagger v1. Plain JS, no build step. See README.md and docs/DESIGN.md. */
 'use strict';
-const GAMES={'94G':{tags:'data/94g.tags.json',frames:'frames/94g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_94g.json',anims:'data/anims_94g.json',origins:'data/origins_94g.json'},
+const GAMES={'94G':{tags:'data/94g.tags.json',frames:'frames/94g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_94g.json',anims:'data/anims_94g.json',origins:'data/origins_94g.json',czones:'data/94g.zones.json'},
              '95PC':{tags:'data/95pc.tags.json',frames:'frames/95pc.frames.json',zones:'zones/pc95.json',adj:'data/adjacency_95pc.json',anims:'data/anims_95pc.json',origins:'data/origins_95pc.json'},
-             '93G':{tags:'data/93g.tags.json',frames:'frames/93g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_93g.json',anims:'data/anims_93g.json',origins:'data/origins_93g.json'},
+             '93G':{tags:'data/93g.tags.json',frames:'frames/93g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_93g.json',anims:'data/anims_93g.json',origins:'data/origins_93g.json',czones:'data/93g.zones.json'},
              '94S':{tags:'data/94s.tags.json',frames:'frames/94s.frames.json',zones:'zones/snes94.json',adj:'data/adjacency_94s.json',anims:'data/anims_94s.json',origins:'data/origins_94s.json'}};
 const ARROW={N:'\u2191',NE:'\u2197',E:'\u2192',SE:'\u2198',S:'\u2193',SW:'\u2199',W:'\u2190',NW:'\u2196'};
 const OLAB={upright:'UPRIGHT',face_down:'FACE DOWN',face_up:'FACE UP',in_between:'IN BETWEEN'};
@@ -33,6 +33,7 @@ async function load(game){
     S.anims=await getJSON(g.anims).catch(()=>null);
     indexAnims();
     const orig=await getJSON(g.origins).catch(()=>null);S.origins=indexOrigins(orig);
+    S.cz=g.czones?(await getJSON(g.czones).catch(()=>null)):null;
     setData(t,f,z);
   }catch(err){status('<b>Could not load the files ('+err.message+').</b> Start <b>serve.py</b> (or serve.cmd on Windows) and open http://127.0.0.1:8765/ , or use <b>Open files</b>.');}
 }
@@ -41,10 +42,16 @@ function setData(t,f,z){
   for(const[k,v]of Object.entries(f.frames)){const b=atob(v.b64),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);S.frames[k]={w:v.w,h:v.h,px:a}}
   S.zname={};for(const e of z.entries)S.zname[e.index]=e;
   if(!S.palPicked)$('#palmode').value=z.game==='95PC'?'pcguide':'gguide';if(palAvail($('#palmode').value))$('#palmode').value='groups';setPal();
-  S.tr=z.transparent;S.tags.subzones=S.tags.subzones||{};
+  S.tr=z.transparent;
+  // Baseline text of the tag file as loaded: Save only rewrites it when a tag really changed (never just reformats it).
+  S.savedTags=JSON.stringify(t,null,1)+'\n';
+  const g=GAMES[S.game]||{};if(g.czones&&!(S.cz&&S.cz.format==='nhl-sprite-colour-zones'))S.cz=czEmpty(S.game,t.frame_base);if(!g.czones)S.cz=null;
+  S.savedCz=S.cz?czText(S.cz):null;czReset();
+  $('#czbtn').disabled=!g.czones;$('#czbtn').dataset.tip=g.czones?CZBTN_TIP:'Colour Zones is for the Genesis sets (94G, 93G) for now. SNES and PC come later.';
+  // Region layers (the old shoulder_patch / gloves sub-zone experiment) are hidden. Their data stays in the tag file untouched.
   const L=$('#layer');L.innerHTML='';
-  for(const[k,v]of Object.entries(S.tags.layers)){if(v.status==='planned')continue;const o=document.createElement('option');o.value=k;o.textContent=k;L.appendChild(o)}
-  if(!S.tags.layers[S.layer])S.layer='direction';L.value=S.layer;
+  for(const[k,v]of Object.entries(S.tags.layers)){if(v.status==='planned'||v.kind==='region')continue;const o=document.createElement('option');o.value=k;o.textContent=k;L.appendChild(o)}
+  if(!S.tags.layers[S.layer]||S.tags.layers[S.layer].kind==='region')S.layer='direction';L.value=S.layer;
   buildFilter();resetHist();render();updateSide();
 }
 
@@ -211,14 +218,24 @@ function swapLR(){
     T(f).regions=n}
   afterEdit();render();updateSide();
 }
+const CZBTN_TIP='Colour Zones: highlight palette zones across many sprites (zoom to 48x), name what is inside each zone, and label pixels (Genesis)';
+// Save writes only the files that changed: data/<game>.tags.json and/or data/<game>.zones.json.
 async function save(){
-  const txt=JSON.stringify(S.tags,null,1)+'\n';const name=GAMES[S.game].tags.split('/').pop();
-  if(S.served){try{const r=await fetch('save/data/'+name,{method:'PUT',body:txt});if(!r.ok)throw new Error(r.status);S.saveI=S.histI;S.dirty=0;updHistBtns();status();status('<b>Saved data/'+name+'.</b> Commit it with git when you are happy.');return}catch(e){}}
-  if(window.showSaveFilePicker){try{const h=S.fileHandle||await showSaveFilePicker({suggestedName:name,types:[{description:'JSON',accept:{'application/json':['.json']}}]});
-    const w=await h.createWritable();await w.write(txt);await w.close();S.fileHandle=h;S.saveI=S.histI;S.dirty=0;updHistBtns();status('<b>Saved '+h.name+'.</b>');return}catch(e){if(e.name==='AbortError')return}}
-  download();
+  const g=GAMES[S.game];const jobs=[];
+  const ttxt=JSON.stringify(S.tags,null,1)+'\n';if(ttxt!==S.savedTags)jobs.push({name:g.tags.split('/').pop(),txt:ttxt,k:'savedTags'});
+  if(S.cz&&g.czones){const ctxt=czText(S.cz);if(ctxt!==S.savedCz)jobs.push({name:g.czones.split('/').pop(),txt:ctxt,k:'savedCz'})}
+  const done=()=>{S.saveI=S.histI;S.dirty=0;updHistBtns();status()};
+  if(!jobs.length){done();status('<b>Nothing to save:</b> no tag or zone changes since the last save.');return}
+  if(S.served){try{for(const j of jobs){const r=await fetch('save/data/'+j.name,{method:'PUT',body:j.txt});if(!r.ok)throw new Error(r.status);S[j.k]=j.txt}
+    done();status('<b>Saved '+jobs.map(j=>'data/'+j.name).join(' and ')+'.</b> Commit with git when you are happy.');return}catch(e){}}
+  if(window.showSaveFilePicker){try{S.fileHandles=S.fileHandles||{};
+    for(const j of jobs){const h=S.fileHandles[j.name]||await showSaveFilePicker({suggestedName:j.name,types:[{description:'JSON',accept:{'application/json':['.json']}}]});
+      const w=await h.createWritable();await w.write(j.txt);await w.close();S.fileHandles[j.name]=h;S[j.k]=j.txt}
+    done();status('<b>Saved '+jobs.map(j=>j.name).join(' and ')+'.</b>');return}catch(e){if(e.name==='AbortError')return}}
+  for(const j of jobs)dl(j.name,j.txt);
 }
-function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S.tags,null,1)+'\n'],{type:'application/json'}));a.download=GAMES[S.game].tags.split('/').pop();a.click()}
+function dl(name,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;a.click()}
+function download(){dl(GAMES[S.game].tags.split('/').pop(),JSON.stringify(S.tags,null,1)+'\n')}
 
 /* ---------- selection: click / shift / ctrl / drag box ---------- */
 const wrap=$('#sheetwrap'),band=$('#band');let drag=null;
@@ -242,7 +259,6 @@ addEventListener('mousemove',e=>{
     let s='Frame '+f+'  ('+e2.class.value+', '+(e2.class.why||e2.class.src)+')';
     if(d)s+='\nDirection: '+label('direction',d.value)+'  ['+d.src+(d.conf!=null?', conf '+d.conf:'')+(isRev(d)?', reviewed':'')+']'+(d.candidates?'\n  candidates: '+d.candidates.join(' '):'')+(d.why?'\n  '+d.why:'')+(d.model?'\n  shape model: '+Object.entries(d.model).filter(x=>x[1]>=0.1).map(x=>x[0]+' '+x[1]).join(', '):'');
     if(o)s+='\nOrientation: '+label('orientation',o.value)+'  ['+o.src+(o.conf!=null?', conf '+o.conf:'')+']'+(o.why?'  '+o.why:'');
-    if(e2.regions)s+='\nRegions: '+Object.entries(e2.regions).map(([k,v])=>k+' ('+v.src+(v.conf!=null?' '+v.conf:'')+')').join(', ');
     showTip(s,e)}
 });
 addEventListener('mouseup',()=>{
@@ -250,11 +266,12 @@ addEventListener('mouseup',()=>{
   if(drag){band.style.display='none';drag=null;paintSel()}
 });
 wrap.addEventListener('dblclick',e=>{const c=e.target.closest('.cell');if(c)openZoom(+c.dataset.f)});
-wrap.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const z=$('#zoom');z.value=Math.max(1,Math.min(8,+z.value+(e.deltaY<0?1:-1)));render()},{passive:false});
+wrap.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const z=$('#zoom');z.value=Math.max(1,Math.min(16,+z.value+(e.deltaY<0?1:-1)));render()},{passive:false});
 addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT'&&e.target.type==='text')return;
   if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z'||e.key==='y'||e.key==='Y')){
     e.preventDefault();if(e.key==='y'||e.key==='Y'||e.shiftKey)redo();else undo();return}
+  if(CZ.open){czKeyDown(e);return}
   if(!$('#zoomview').hidden){if(e.key==='Escape')closeZoom();if(e.key==='ArrowLeft')stepZoom(-1);if(e.key==='ArrowRight')stepZoom(1);return}
   if(!$('#modal').hidden){if(e.key==='Escape')$('#modal').hidden=true;return}
   const L=S.tags&&S.tags.layers[S.layer];if(!L)return;
@@ -272,8 +289,7 @@ function stepZoom(d){const i=S.order.indexOf(S.zv);const j=Math.max(0,Math.min(S
 function drawZoom(){
   const f=S.zv,e=T(f),fr=S.frames[f];const sc=+$('#zvscale').value;
   $('#zvtitle').textContent=S.game+' frame #'+f+' \u2022 '+label('class',e.class.value)+(e.direction?' \u2022 '+label('direction',e.direction.value):'')+(e.orientation?' \u2022 '+label('orientation',e.orientation.value):'');
-  const sz=S.sz&&S.tags.subzones[S.sz];const dim=($('#dimother').checked&&sz&&sz.parent&&sz.parent.length)?new Set(sz.parent):null;
-  drawFrame($('#zvcanvas'),f,sc,{regions:e.regions,dim});
+  drawFrame($('#zvcanvas'),f,sc,{});
   // tags summary
   let h='<table class="z">';for(const k of Object.keys(S.tags.layers)){if(S.tags.layers[k].kind==='region'||!e[k])continue;const t=e[k];
     h+='<tr><th>'+k+'</th><td><b>'+label(k,t.value)+'</b> '+(isRev(t)?'\u2714 reviewed':'('+t.src+(t.conf!=null?' '+t.conf:'')+')')+'</td></tr>'}
@@ -286,12 +302,12 @@ function drawZoom(){
   const zvq=$('#zvq');if(zvq)zvq.onclick=()=>{S.sel=new Set([S.zv]);S.last=S.zv;toggleQ()};
   // sub-zone list
   const L=$('#szlist');L.innerHTML='';
-  for(const[k,v]of Object.entries(S.tags.subzones)){const r=(e.regions||{})[k];const n=r?r.runs.reduce((a,b)=>a+b[1],0):0;
+  for(const[k,v]of Object.entries(S.tags.subzones||{})){const r=(e.regions||{})[k];const n=r?r.runs.reduce((a,b)=>a+b[1],0):0;
     const d=document.createElement('div');d.className='szrow'+(S.sz===k?' on':'');
     d.innerHTML='<span class="sw" style="background:rgb('+v.rgb+')"></span><b>'+k+'</b> <span>'+n+' px'+(r?' \u2022 '+(isRev(r)?'\u2714':r.src+(r.conf!=null?' '+r.conf:'')):'')+'</span>';
     d.dataset.tip=(v.label||k)+'\nparent zone(s): '+(v.parent||[]).map(i=>i+' '+((S.zname[i]||{}).name||'')).join(', ');
     d.onclick=()=>{S.sz=k;drawZoom()};L.appendChild(d)}
-  if(!Object.keys(S.tags.subzones).length)L.innerHTML='<i>No sub-zones yet. Press + New.</i>';
+  if(!Object.keys(S.tags.subzones||{}).length)L.innerHTML='<i>No sub-zones yet. Press + New.</i>';
     const acc=document.createElement('button');acc.textContent='\u2714 Accept regions on this frame';acc.onclick=()=>{for(const r of Object.values(e.regions||{}))r.reviewed=true;afterEdit();drawZoom()};L.appendChild(acc);
   // zones present
   const cnt={};for(const v of fr.px)if(v!==S.tr)cnt[v]=(cnt[v]||0)+1;
@@ -302,10 +318,10 @@ function zvPix(e){const cv=$('#zvcanvas'),b=cv.getBoundingClientRect(),fr=S.fram
   if(x<0||y<0||x>=fr.w||y>=fr.h)return null;return{x,y,i:y*fr.w+x,v:fr.px[y*fr.w+x]}}
 let painting=false;
 $('#zvcanvas').addEventListener('mousemove',e=>{const p=zvPix(e);if(!p)return;
-  const z=S.zname[p.v]||{};const regs=Object.entries(T(S.zv).regions||{}).filter(([k,r])=>decodeRuns(r.runs,S.frames[S.zv].px.length)[p.i]).map(x=>x[0]);
-  const txt='x '+p.x+', y '+p.y+'\nvalue '+p.v+': '+(z.name||'?')+(z.group?' ('+z.group+')':'')+(regs.length?'\nsub-zone: '+regs.join(', '):'');
+  const z=S.zname[p.v]||{};
+  const txt='x '+p.x+', y '+p.y+'\nvalue '+p.v+': '+(z.name||'?')+(z.group?' ('+z.group+')':'');
   $('#zvpixel').textContent=txt;showTip(txt,e);if(painting)paint(p)});
-$('#zvcanvas').addEventListener('mousedown',e=>{const p=zvPix(e);if(!p)return;painting=true;paint(p,true)});
+$('#zvcanvas').addEventListener('mousedown',e=>{if($('#zvsubzones').hidden)return;const p=zvPix(e);if(!p)return;painting=true;paint(p,true)});
 addEventListener('mouseup',()=>{if(painting){painting=false;if(S._paintEdit){afterEdit();S._paintEdit=0}drawZoom()}});
 $('#zvcanvas').addEventListener('mouseleave',()=>tip.style.display='none');
 function paint(p,first){
@@ -456,16 +472,17 @@ $('#adjbtn').onclick=()=>{
 };
 
 $('#helpbtn').onclick=()=>modal('<h2>How to tag</h2><ul>'+
- '<li><b>Pick a layer</b> (direction, orientation, class, shoulder_patch...). Each frame shows its value under it. Dashed = auto guess, <span style="color:#3fa9ff">blue dashed</span> = ambiguous or low confidence, white \u2714 = reviewed.</li>'+
+ '<li><b>Pick a layer</b> (class, direction, orientation). Each frame shows its value under it. Dashed = auto guess, <span style="color:#3fa9ff">blue dashed</span> = ambiguous or low confidence, white \u2714 = reviewed.</li>'+
  '<li><b>Set class</b> on the selected frames with the Player / Goalie / Excluded buttons on the toolbar (or in the zoom view). Multi-select works. The change is marked reviewed (white badge) and saved in the tag file; <code>build_tags.py</code> / <code>build_exclusives.py</code> will not overwrite a reviewed class. <b>Show Excluded</b> is off by default for every set (your choice is remembered if you tick it). Setting a frame to Excluded does <i>not</i> turn that checkbox on; while Excluded is hidden the frame simply disappears from the grid.</li>'+
  '<li><b>Questionable</b> flags a frame\'s direction as something to revisit. It is stored separately (<code>dir_questionable</code>) and does not change the direction value or reviewed state. The gold <b>?  dir</b> badge marks it. Filter <i>Direction: questionable</i> lists them. The button is on the toolbar, the zoom view, and the animation sidebar, and works on a multi-selection.</li>'+
  '<li><b>Undo / Redo</b> (toolbar, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>) steps through every tag edit in this session (class, direction, questionable, accept, clear, paint, and bulk changes as one step). Undo still works after Save; unsaved is measured against the last save.</li>'+
  '<li><b>Filter</b> to one value (e.g. \u2191 N) to check all frames facing up at a glance, or to <i>Ambiguous</i> to work through the guesses, or <i>Direction: questionable</i>.</li>'+
  '<li><b>Select</b>: click, <kbd>Shift</kbd>+click for a range, <kbd>Ctrl</kbd>+click to add/remove, or drag a box on empty space. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all shown, <kbd>Esc</kbd> clears. Click a frame to fill the <b>right-hand Animations sidebar</b> (collapsible): SPF groups, SPA animations, a direction rose (solid = this frame belongs to that direction, hatched = it does not), and a playable preview that uses the current Colours palette and the table timings. The preview starts on its own when you click a frame or pick an animation or direction (Pause is still there). Its box stays a fixed size for that animation and direction, with each frame anchored on the sprite origin (0,0), not the puck hotspot; it scales to the sidebar width. Drag the left edge of the sidebar to resize it.</li>'+
  '<li><b>Retag</b>: the value buttons or keys <kbd>1</kbd>-<kbd>8</kbd>. <kbd>Enter</kbd> accepts the current values as correct.</li>'+
- '<li><b>Zoom a frame</b>: double-click or <kbd>Z</kbd> (not Ctrl+Z, which is Undo). Hover pixels to see their palette zone. Make sub-zones with <b>+ New</b>; paint with Brush/Fill/Erase. <kbd>\u2190</kbd>/<kbd>\u2192</kbd> step frames.</li>'+
- '<li><b>Size</b>: slider or <kbd>Ctrl</kbd>+wheel. Scroll to pan.</li>'+
- '<li><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) writes data/*.tags.json through serve.py. Then commit with git.</li></ul>');
+ '<li><b>Zoom a frame</b>: double-click or <kbd>Z</kbd> (not Ctrl+Z, which is Undo). Hover pixels to see their palette zone. <kbd>\u2190</kbd>/<kbd>\u2192</kbd> step frames.</li>'+
+ '<li><b>Colour Zones</b> (toolbar button, Genesis sets): many sprites at up to 48x, highlight palette zones, name what is inside each zone, and label pixels with pencil / rectangle / polygon / magic select. Its own <b>Help</b> lists the keys. Saved to <code>data/&lt;game&gt;.zones.json</code>, not the tag file.</li>'+
+ '<li><b>Size</b>: slider (up to 16x) or <kbd>Ctrl</kbd>+wheel. Scroll to pan. For more zoom use Colour Zones (48x).</li>'+
+ '<li><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) writes data/*.tags.json (only if a tag changed) and data/*.zones.json (only if zone names or labels changed) through serve.py. Then commit with git.</li></ul>');
 
 /* ---------- wiring ---------- */
 $('#game').onchange=e=>{if(S.dirty&&!confirm('Unsaved changes. Switch game anyway?')){e.target.value=S.game;return}load(e.target.value)};
@@ -474,11 +491,12 @@ const repal=()=>{S.palPicked=1;const o=$('#palmode').selectedOptions[0];$('#palm
 $('#undo').onclick=undo;$('#redo').onclick=redo;$('#save').onclick=save;$('#download').onclick=download;
 $('#openfiles').onclick=()=>$('#filepick').click();
 $('#filepick').onchange=async e=>{let t,f,z,a;for(const file of e.target.files){const j=JSON.parse(await file.text());
-  if(j.format==='nhl-sprite-tags')t=j;else if(j.frames&&j.frame_base!==undefined)f=j;else if(j.entries)z=j;else if(j.classes)a=j}
+  if(j.format==='nhl-sprite-tags')t=j;else if(j.format==='nhl-sprite-colour-zones')S.czPick=j;else if(j.frames&&j.frame_base!==undefined)f=j;else if(j.entries)z=j;else if(j.classes)a=j}
   if(!(t&&f&&z))return status('<b>Pick three files:</b> data/xx.tags.json, frames/xx.frames.json and zones/xx.json (adjacency optional).');
   S.adj=a||null;S.game=t.game;$('#game').value=t.game;
   const g=GAMES[t.game];S.anims=null;if(g&&g.anims)S.anims=await getJSON(g.anims).catch(()=>null);indexAnims();
   S.origins={};if(g&&g.origins){const orig=await getJSON(g.origins).catch(()=>null);S.origins=indexOrigins(orig)}
+  S.cz=S.czPick&&S.czPick.game===t.game?S.czPick:(g&&g.czones?await getJSON(g.czones).catch(()=>null):null);S.czPick=null;
   setData(t,f,z)};
 $('#zvclose').onclick=closeZoom;$('#zvprev').onclick=()=>stepZoom(-1);$('#zvnext').onclick=()=>stepZoom(1);$('#zvscale').oninput=drawZoom;$('#dimother').onchange=drawZoom;
 addEventListener('beforeunload',e=>{if(S.dirty){e.preventDefault();e.returnValue=''}});
@@ -506,11 +524,12 @@ function pruneHiddenSel(){
 
 /* ---------- undo / redo (per session; measured against last save) ---------- */
 const HISTMAX=80;
-function snapTags(){return JSON.parse(JSON.stringify({frames:S.tags.frames,subzones:S.tags.subzones,layers:S.tags.layers}))}
+function snapTags(){return JSON.parse(JSON.stringify({frames:S.tags.frames,subzones:S.tags.subzones,layers:S.tags.layers,cz:S.cz}))}
 function applySnap(s){
   S.tags.frames=JSON.parse(JSON.stringify(s.frames));
-  S.tags.subzones=JSON.parse(JSON.stringify(s.subzones||{}));
+  if(s.subzones)S.tags.subzones=JSON.parse(JSON.stringify(s.subzones));else delete S.tags.subzones;
   if(s.layers)S.tags.layers=JSON.parse(JSON.stringify(s.layers));
+  if(s.cz)S.cz=JSON.parse(JSON.stringify(s.cz));
 }
 function resetHist(){S.hist=[snapTags()];S.histI=0;S.saveI=0;S.dirty=0;updHistBtns()}
 function afterEdit(){
@@ -527,16 +546,17 @@ function afterEdit(){
 function undo(){
   if(S.histI<=0)return;
   S.histI--;applySnap(S.hist[S.histI]);S.dirty=S.histI!==S.saveI?1:0;
-  pruneHiddenSel();updHistBtns();render();updateSide();if(!$('#zoomview').hidden)drawZoom();
+  pruneHiddenSel();updHistBtns();render();updateSide();if(!$('#zoomview').hidden)drawZoom();czRefresh();
 }
 function redo(){
   if(S.histI>=S.hist.length-1)return;
   S.histI++;applySnap(S.hist[S.histI]);S.dirty=S.histI!==S.saveI?1:0;
-  pruneHiddenSel();updHistBtns();render();updateSide();if(!$('#zoomview').hidden)drawZoom();
+  pruneHiddenSel();updHistBtns();render();updateSide();if(!$('#zoomview').hidden)drawZoom();czRefresh();
 }
 function updHistBtns(){
   const u=$('#undo'),r=$('#redo');if(!u)return;
   u.disabled=!(S.histI>0);r.disabled=!(S.histI>=0&&S.histI<S.hist.length-1);
+  const cu=$('#czundo'),cr=$('#czredo');if(cu){cu.disabled=u.disabled;cr.disabled=r.disabled}
 }
 
 /* ---------- direction: questionable flag (separate from value / reviewed) ---------- */
