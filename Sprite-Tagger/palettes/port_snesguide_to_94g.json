@@ -1,0 +1,83 @@
+{
+ "format": "nhl-palette-port",
+ "version": 1,
+ "name": "94S guide palette on 94G",
+ "source": "snesguide",
+ "target": "94G",
+ "produced_by": "scripts/build_palette_ports.py",
+ "note": "Genesis zone -> SNES index (inverse of zone_map.json) -> SNES guide colour; locked Genesis indices keep the game colour.",
+ "colours": {
+  "33": [
+   52,
+   52,
+   52
+  ],
+  "34": [
+   0,
+   0,
+   0
+  ],
+  "38": [
+   206,
+   144,
+   144
+  ],
+  "39": [
+   172,
+   116,
+   116
+  ],
+  "41": [
+   110,
+   60,
+   0
+  ],
+  "42": [
+   150,
+   150,
+   150
+  ],
+  "43": [
+   255,
+   230,
+   0
+  ],
+  "44": [
+   0,
+   110,
+   255
+  ],
+  "46": [
+   206,
+   144,
+   87
+  ],
+  "47": [
+   87,
+   144,
+   172
+  ]
+ },
+ "unmapped": [
+  {
+   "index": 35,
+   "why": "no SNES index maps to this Genesis zone"
+  },
+  {
+   "index": 36,
+   "why": "no SNES index maps to this Genesis zone"
+  },
+  {
+   "index": 37,
+   "why": "no SNES index maps to this Genesis zone"
+  },
+  {
+   "index": 40,
+   "why": "no SNES index maps to this Genesis zone"
+  },
+  {
+   "index": 45,
+   "why": "no SNES index maps to this Genesis zone"
+  }
+ ]
+}
