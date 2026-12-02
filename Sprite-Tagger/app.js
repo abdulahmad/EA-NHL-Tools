@@ -1,7 +1,7 @@
 /* NHL Sprite Tagger v1. Plain JS, no build step. See README.md and docs/DESIGN.md. */
 'use strict';
 const GAMES={'94G':{tags:'data/94g.tags.json',frames:'frames/94g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_94g.json',anims:'data/anims_94g.json',origins:'data/origins_94g.json',czones:'data/94g.zones.json'},
-             '95PC':{tags:'data/95pc.tags.json',frames:'frames/95pc.frames.json',zones:'zones/pc95.json',adj:'data/adjacency_95pc.json',anims:'data/anims_95pc.json',origins:'data/origins_95pc.json'},
+             '95PC':{tags:'data/95pc.tags.json',frames:'frames/95pc.frames.json',zones:'zones/pc95.json',adj:'data/adjacency_95pc.json',anims:'data/anims_95pc.json',origins:'data/origins_95pc.json',only:'data/95pc.exclusives.json'},
              '93G':{tags:'data/93g.tags.json',frames:'frames/93g.frames.json',zones:'zones/genesis94.json',adj:'data/adjacency_93g.json',anims:'data/anims_93g.json',origins:'data/origins_93g.json',czones:'data/93g.zones.json'},
              '94S':{tags:'data/94s.tags.json',frames:'frames/94s.frames.json',zones:'zones/snes94.json',adj:'data/adjacency_94s.json',anims:'data/anims_94s.json',origins:'data/origins_94s.json'}};
 const ARROW={N:'\u2191',NE:'\u2197',E:'\u2192',SE:'\u2198',S:'\u2193',SW:'\u2199',W:'\u2190',NW:'\u2196'};
@@ -34,6 +34,8 @@ async function load(game){
     indexAnims();
     const orig=await getJSON(g.origins).catch(()=>null);S.origins=indexOrigins(orig);
     S.cz=g.czones?(await getJSON(g.czones).catch(()=>null)):null;
+    // 95 PC: show only the exclusives (no 94G equivalent). The tag file keeps every frame; the rest are just hidden.
+    const only=g.only?await getJSON(g.only).catch(()=>null):null;S.only=only&&Array.isArray(only.frames)?new Set(only.frames.map(String)):null;S.onlyInfo=only;
     setData(t,f,z);
   }catch(err){status('<b>Could not load the files ('+err.message+').</b> Start <b>serve.py</b> (or serve.cmd on Windows) and open http://127.0.0.1:8765/ , or use <b>Open files</b>.');}
 }
@@ -195,7 +197,7 @@ function decodeRuns(runs,n){const m=new Uint8Array(n);for(const[a,l]of runs||[])
 function encodeRuns(m){const r=[];let i=0;while(i<m.length){if(m[i]){let j=i;while(j<m.length&&m[j])j++;r.push([i,j-i]);i=j}else i++}return r}
 function render(){
   const sheet=$('#sheet');sheet.innerHTML='';const sc=+$('#zoom').value;$('#zoomv').textContent=sc+'x';
-  let fs=Object.keys(S.tags.frames).map(Number).sort((a,b)=>a-b).filter(shown);
+  let fs=setFrames().map(Number).sort((a,b)=>a-b).filter(shown);
   const L=S.tags.layers[S.layer];const grp=$('#groupby').checked;
   if(grp){const key=f=>{const v=layerVal(f).value;return v==null?'~':(L.values?String(L.values.indexOf(v)).padStart(3,'0'):v)};fs.sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:a-b)}
   S.order=fs;let prev=undefined;const showReg=L.kind==='region';
@@ -214,10 +216,12 @@ function render(){
   status();
   if(CZ.open){CZ.ver++;czSetFrames();czPanel()}   // Colour Zones follows Show / Filter / Layer / Colours live
 }
+// frames of the current set: every tagged frame, or for 95 PC only the exclusives (data/95pc.exclusives.json)
+function setFrames(){const ks=Object.keys(S.tags.frames);return S.only?ks.filter(k=>S.only.has(k)):ks}
 function status(msg){
   if(msg){$('#status').innerHTML=msg;return}
-  const all=Object.keys(S.tags.frames).length;const rv=Object.keys(S.tags.frames).filter(f=>isRev(layerVal(f))).length;
-  $('#status').innerHTML='<b>'+S.game+'</b> \u2022 showing <b>'+S.order.length+'</b> of '+all+' frames \u2022 selected <b>'+S.sel.size+'</b> \u2022 '+S.layer+' reviewed '+rv+'/'+all+
+  const ks=setFrames(),all=ks.length;const rv=ks.filter(f=>isRev(layerVal(f))).length;
+  $('#status').innerHTML='<b>'+S.game+'</b>'+(S.only?' exclusives':'')+' \u2022 showing <b>'+S.order.length+'</b> of '+all+' frames'+(S.only?' <span data-tip="'+esc((S.onlyInfo&&S.onlyInfo.criterion)||'')+'">(only the '+all+' with no 94G equivalent; the other '+(Object.keys(S.tags.frames).length-all)+' are hidden, their tags stay in the file)</span>':'')+' \u2022 selected <b>'+S.sel.size+'</b> \u2022 '+S.layer+' reviewed '+rv+'/'+all+
    ' \u2022 badge: dashed = auto, <span style="color:#5ab4ff">blue dashed = ambiguous / low confidence</span>, white = reviewed \u2714 \u2022 '+(S.dirty?'<b style="color:#f0b429">'+S.dirty+' unsaved change(s)</b>':'saved');
 }
 function paintSel(){$$('.cell').forEach(c=>c.classList.toggle('sel',S.sel.has(+c.dataset.f)));status();syncQBtn();updateSide()}
@@ -253,8 +257,9 @@ async function save(){
   const g=GAMES[S.game];const jobs=[];
   const ttxt=JSON.stringify(S.tags,null,1)+'\n';if(ttxt!==S.savedTags)jobs.push({name:g.tags.split('/').pop(),txt:ttxt,k:'savedTags'});
   if(S.cz&&g.czones){const ctxt=czText(S.cz);if(ctxt!==S.savedCz)jobs.push({name:g.czones.split('/').pop(),txt:ctxt,k:'savedCz'})}
-  const done=()=>{S.saveI=S.histI;S.dirty=0;updHistBtns();status()};
-  if(!jobs.length){done();status('<b>Nothing to save:</b> no tag or zone changes since the last save.');return}
+  if(typeof AM!=='undefined'&&AM.map){const atxt=amText();if(atxt!==S.amSaved)jobs.push({name:AM_FILE,txt:atxt,k:'amSaved'})}
+  const done=()=>{S.saveI=S.histI;S.dirty=0;updHistBtns();status();if(typeof AM!=='undefined'&&AM.open)amInfo()};
+  if(!jobs.length){done();status('<b>Nothing to save:</b> no tag, zone or animation-map changes since the last save.');return}
   if(S.served){try{for(const j of jobs){const r=await fetch('save/data/'+j.name,{method:'PUT',body:j.txt});if(!r.ok)throw new Error(r.status);S[j.k]=j.txt}
     done();status('<b>Saved '+jobs.map(j=>'data/'+j.name).join(' and ')+'.</b> Commit with git when you are happy.');return}catch(e){}}
   if(window.showSaveFilePicker){try{S.fileHandles=S.fileHandles||{};
@@ -304,6 +309,7 @@ addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT'&&(e.target.type==='text'||e.target.type==='number'))return;
   if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z'||e.key==='y'||e.key==='Y')){
     e.preventDefault();if(e.key==='y'||e.key==='Y'||e.shiftKey)redo();else undo();return}
+  if(typeof AM!=='undefined'&&AM.open){amKeyDown(e);return}
   if(CZ.open){czKeyDown(e);return}
   if(!$('#zoomview').hidden){if(e.key==='Escape')closeZoom();if(e.key==='ArrowLeft')stepZoom(-1);if(e.key==='ArrowRight')stepZoom(1);return}
   if(!$('#modal').hidden){if(e.key==='Escape')$('#modal').hidden=true;return}
@@ -503,7 +509,7 @@ $('#adjbtn').onclick=()=>{
   modal('');showAdj(k,'4');
 };
 
-$('#helpbtn').onclick=()=>CZ.open?czHelp():modal('<h2>How to tag</h2><ul>'+
+$('#helpbtn').onclick=()=>(typeof AM!=='undefined'&&AM.open)?amHelp():CZ.open?czHelp():modal('<h2>How to tag</h2><ul>'+
  '<li><b>Pick a layer</b> (class, direction, orientation). Each frame shows its value under it. Dashed = auto guess, <span style="color:#5ab4ff">blue dashed</span> = ambiguous or low confidence, white \u2714 = reviewed.</li>'+
  '<li><b>Set class</b> on the selected frames with the Player / Goalie / Excluded buttons on the toolbar (or in the zoom view). Multi-select works. The change is marked reviewed (white badge) and saved in the tag file; <code>build_tags.py</code> / <code>build_exclusives.py</code> will not overwrite a reviewed class. <b>Show Excluded</b> is off by default for every set (your choice is remembered if you tick it). Setting a frame to Excluded does <i>not</i> turn that checkbox on; while Excluded is hidden the frame simply disappears from the grid.</li>'+
  '<li><b>Questionable</b> flags a frame\'s direction as something to revisit. It is stored separately (<code>dir_questionable</code>) and does not change the direction value or reviewed state. The gold <b>?  dir</b> badge marks it. Filter <i>Direction: questionable</i> lists them. The button is on the toolbar, the zoom view, and the animation sidebar, and works on a multi-selection.</li>'+
@@ -513,6 +519,8 @@ $('#helpbtn').onclick=()=>CZ.open?czHelp():modal('<h2>How to tag</h2><ul>'+
  '<li><b>Retag</b>: the Direction group is a 3\u00d73 compass (NW N NE / W \u00b7 E / SW S SE) that stays together; or the value buttons for other layers; or keys <kbd>1</kbd>-<kbd>8</kbd>. <kbd>Enter</kbd> accepts the current values as correct.</li>'+
  '<li><b>Zoom a frame</b>: double-click or <kbd>Z</kbd> (not Ctrl+Z, which is Undo). Hover pixels to see their palette zone. <kbd>\u2190</kbd>/<kbd>\u2192</kbd> step frames.</li>'+
  '<li><b>Colour Zones</b> (toolbar button, Genesis sets): many sprites at up to 48x, highlight palette zones, name what is inside each zone, and label pixels with pencil / rectangle / polygon / magic select. Its <b>Help</b> (same button while the view is open) lists the keys. Saved to <code>data/&lt;game&gt;.zones.json</code>, not the tag file. Zone and sub-names are game-wide. <b>Left / right always means the player\'s own body side</b>, not the screen side, also on mirrored or flipped frames.</li>'+
+ '<li><b>Animation Map</b> (toolbar button): link SPA animations and SPF frame groups across 93G, 94G, 94S and 95 PC. Links are transitive (inferred through a chain); SPA links suggest SPF and frame links and the other way round. Saved to <code>data/anim_map.json</code>. Its <b>Help</b> explains it.</li>'+
+ '<li><b>95 PC</b> shows only its exclusives: the frames with no 94G equivalent (see <code>data/95pc.exclusives.json</code>). The other frames stay in the tag file, just hidden.</li>'+
  '<li><b>Size</b>: slider (up to 16x) or <kbd>Ctrl</kbd>+wheel. Scroll to pan. For more zoom use Colour Zones (48x).</li>'+
  '<li><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd> or <kbd>Cmd</kbd>+<kbd>S</kbd>) writes data/*.tags.json (only if a tag changed) and data/*.zones.json (only if zone names or labels changed) through serve.py, in both the sheet and Colour Zones. It works even when a text field is focused and stops the browser\'s save-page dialog. Then commit with git.</li></ul>');
 
@@ -576,11 +584,13 @@ function afterEdit(){
   updHistBtns();
 }
 function undo(){
+  if(typeof AM!=='undefined'&&AM.open){amUndo();return}
   if(S.histI<=0)return;
   S.histI--;applySnap(S.hist[S.histI]);S.dirty=S.histI!==S.saveI?1:0;
   pruneHiddenSel();updHistBtns();render();updateSide();if(!$('#zoomview').hidden)drawZoom();czRefresh();
 }
 function redo(){
+  if(typeof AM!=='undefined'&&AM.open){amRedo();return}
   if(S.histI>=S.hist.length-1)return;
   S.histI++;applySnap(S.hist[S.histI]);S.dirty=S.histI!==S.saveI?1:0;
   pruneHiddenSel();updHistBtns();render();updateSide();if(!$('#zoomview').hidden)drawZoom();czRefresh();

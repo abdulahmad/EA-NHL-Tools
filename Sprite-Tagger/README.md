@@ -99,6 +99,40 @@ SNES and PC are not enabled yet; the zones file is keyed by palette index, so PC
 The older sub-zone painting experiment (shoulder_patch / gloves region layers) is **hidden**, not removed: its
 layers and the 95 PC shoulder-patch regions are still in the tag files, and the tool leaves them untouched.
 
+### 95 PC exclusives
+
+The **95 PC** set shows only the **399** PC frames with **no 94G equivalent** (of 1134). Criterion, from the
+platform census (`frames_matrix.csv`, PC numbers 0-based like the game), in `data/95pc.exclusives.json`:
+
+- the census `G94_class` of the PC frame is `none` (its best 94G candidate scored below the ambiguous threshold, so
+  there is no 94G match and no ambiguous match), **and**
+- no 94G frame names it as its PC match or ambiguous match (reverse check; this drops no extra frames), **and**
+- the frame is not empty (PC 393 is blank).
+
+The other 734 PC frames have a 94G equivalent (481 of them at the usual 94G N = PC N−1). Of the 399: 174 are
+census "exclusive" (in no other set), 225 have no 94G equivalent but appear in 93G or 94S. Two weak N−1 pairs
+(PC 389, 809) score below the match threshold and are kept. By class: 177 player, 178 goalie, 28 non-player,
+15 celebration, 1 fight. **`data/95pc.tags.json` is not changed**: every 95 PC tag stays in it, the other frames
+are only hidden (the status line says how many). Rebuild the list with `scripts/build_pc_exclusives.py`.
+
+### Animation Map (93G, 94G, 94S, 95 PC)
+
+**Animation Map** (Views) links animations across the four games, in every direction. "93G" is the 93G
+exclusives plus all 93G animation data (every 93G frame previews). Abdul's "93S" is this set: 93S was dropped.
+
+| what | how |
+|---|---|
+| level | **SPA** (animations) or **SPF** (frame groups). 95 PC has no SPF names and some frames are in no group, so unnamed groups are **frame ranges** (`frames 41–44`): consecutive frames of one SPA not in a named SPF; frames in no SPA and no SPF are a range marked *no SPA* (94G 838–845) |
+| source | game + filter + list on the left, with a preview (the sidebar player: real timings, origin-anchored fixed box) |
+| targets | one column per other game: linked, inferred, suggested, then the best candidates (ranked by census frame matches and name); **Other …** picks any. Same direction (compass), one shared clock: **Play/Pause**, **Restart**, **Step**, **Speed** run every preview in sync |
+| link / unlink | **Link** / **Unlink** on a card. Links are **transitive**: explicit links are edges, classes are computed (union-find). A pair joined only through others is **inferred** and shows its chain (`via 94G SPAskate`). Unlinking an edge recomputes the classes; an inferred pair cannot be unlinked directly (the tooltip names the edges) |
+| suggestions | Linking two SPAs suggests links between their SPF groups and frames, per direction in sequence order (1:1 when the lengths match, otherwise proportional). Linked frames suggest their SPF groups. Linking SPF groups suggests the SPAs that use them when **all** or **most** (≥ half, both ways) of their groups link. **Approve** makes a suggestion an approved link; **Dismiss** stores it as rejected so it stays gone |
+| conflicts | orange ⚠: a class holding two members of one game, a suggestion that would create one, or one node suggested to two different nodes of one game (for SPF groups only when their frame ranges overlap, so one 94G group split over several PC ranges is fine) |
+| classes | **Linked classes** lists every class at the current level with its members (click to make one the source) and its inferred pairs with chains |
+| save | **Save** or Ctrl+S / Cmd+S writes `data/anim_map.json`; **Download map**; Undo/Redo (Ctrl+Z / Ctrl+Y). Esc returns to the sheet; Space plays/pauses; ↑/↓ step the source list |
+
+Colours: linked = blue, inferred = violet dashed, suggested = amber dashed, conflict = orange ⚠ (no red or green).
+
 ## Files
 
 ```
@@ -118,6 +152,10 @@ Sprite-Tagger/
   data/anims_95pc.json
   data/anims_93g.json
   data/anims_94s.json
+  data/95pc.exclusives.json   the 399 95 PC frames shown (no 94G equivalent); criterion inside
+  data/anim_map.json          Animation Map links                  <- you edit this through the tool
+  data/frame_matches.json     census frame matches between the 4 games (ranks Animation Map candidates)
+  frames/93g.anim.frames.json, frames/94s.anim.frames.json   every 93G / 94S frame, for Animation Map previews
   frames/*.frames.json        pixel values of every frame (read-only input for the tool)
   zones/genesis94.json        what every Genesis sprite palette value means
   zones/pc95.json             what every 95 PC sprite palette index means
@@ -211,6 +249,32 @@ Sprite-Tagger/
   means the player's body side.
 - Frames with no labels and zones with no name, sub-names, request or approval are left out.
 
+### Animation Map file format (`nhl-anim-map`, version 1)
+
+`data/anim_map.json`, game-agnostic (any game key may appear):
+
+```json
+{
+ "format": "nhl-anim-map", "version": 1, "about": "...",
+ "games": {"94G": {"anims": "data/anims_94g.json", "frame_base": 1, "note": "NHL 94 Genesis"},
+           "95PC": {"anims": "data/anims_95pc.json", "frame_base": 0, "note": "..."}},
+ "links": [
+  {"a": "93G|spa|SPAskate", "b": "94G|spa|SPAskate", "kind": "spa", "state": "approved", "src": "human", "at": "2026-12-02T04:10:00.000Z"},
+  {"a": "94G|spf|SPFskate", "b": "95PC|spf|#41-44", "kind": "spf", "state": "approved", "src": "suggestion", "at": "...", "why": "94G SPAskate ↔ 95 PC PCSPA@1490 (32 aligned frames)"},
+  {"a": "94G|frame|43", "b": "95PC|frame|42", "kind": "frame", "state": "rejected", "src": "human", "at": "..."}
+ ]
+}
+```
+
+- A node is `<game>|<kind>|<id>`. `spa`: the SPA name (95 PC: `PCSPA@<offset>`). `spf`: the SPF name, or
+  `#<start>-<end>` for an unnamed frame range. `frame`: the frame number in that game's own numbering
+  (`frame_base`: 95 PC from 0, consoles from 1).
+- `links` are the explicit edges, both nodes of the same `kind` and of different games. `state`: `approved` (a link)
+  or `rejected` (a dismissed suggestion). `src`: `human` (Link button) or `suggestion` (Approve); `why` keeps the
+  suggestion's reason. `at` is a UTC timestamp.
+- Classes, inferred links and suggestions are **computed** when the file is read (union-find over approved
+  links); they are never stored. Removing an edge removes it from `links`.
+
 ## Scripts
 
 Run from `Sprite-Tagger/`. Every script keeps tags that a person set or accepted.
@@ -227,9 +291,12 @@ Run from `Sprite-Tagger/`. Every script keeps tags that a person set or accepted
 | `scripts/subdivide.py` | old sub-zone experiment: writes auto region tags (hidden in the tool now; kept so existing data can be regenerated) |
 | `scripts/adjacency.py` | counts which palette values touch which, 4-neighbour (`pairs`) and 8-neighbour (`pairs8`, includes diagonals), per game and class |
 | `scripts/validate_adjacency.py` | flags pixels whose neighbours break the observed rules, e.g. in backported sprites. `--mode 4` (default) or `--mode 8` |
+| `scripts/build_pc_exclusives.py` | `data/95pc.exclusives.json` from the census (env `NHL_CENSUS_CSV`); does not touch `95pc.tags.json` |
+| `scripts/build_anim_map_data.py` | `frames/93g.anim.frames.json`, `frames/94s.anim.frames.json` (every frame, from all.pkl) and `data/frame_matches.json` (env `NHL_ALL_PKL`, `NHL_CENSUS_CSV`); no tag or zones files |
 | `scripts/screenshots.py` | headless check of the tool and the sample screenshots |
 | `scripts/cz_check.py` | headless check of the Colour Zones tools, data and sample 23 (saves are intercepted; nothing on disk changes) |
 | `scripts/cz_ui_check.py` | headless check of the Colour Zones header, frame changing, hover outline, zone picking, zone-only tools, status / request, the NHL9XStudio look (including stacked icon-over-label buttons) and samples 24–28 |
+| `scripts/am_check.py` | headless check of the 95 PC exclusive set and the Animation Map: transitivity (inferred with chain, unlink recomputes, undo/redo), SPA→SPF/frame and SPF→SPA suggestions, approve/dismiss, conflicts, synced previews, Help, Save/Ctrl+S (intercepted) and samples 29–31 |
 
 ### Old sub-zone rules (hidden experiment)
 

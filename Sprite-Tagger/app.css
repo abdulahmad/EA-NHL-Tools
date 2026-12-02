@@ -281,3 +281,75 @@ body.cz .czonly{display:inline-flex}
   /* Keep Colour Zones tool/mode/label groups on one line by tightening buttons slightly. */
   #cztop button[data-ico]:not(#czzout):not(#czzin) { min-width: 48px; padding: 4px 4px 3px; }
 }
+
+/* ---------- Animation Map view (same header; colour-blind safe: blue / violet / amber / orange, no red or green) ---------- */
+body.am #work,body.am #tagbar,body.am #sideopen,body.am .sheetonly{display:none}
+body.am .brand{display:none}
+.amonly{display:none}
+body.am .amonly{display:inline-flex}
+#amview{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
+#amview[hidden]{display:none}
+#amtop{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:stretch;padding:5px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+#amtop .ctl{gap:4px;min-height:46px}
+#amtop .ctl label{font-size:13px}
+#amtop select,#amtop input[type=text]{padding:4px 8px;font-size:13px}
+#amfilter{width:110px}
+#amtop .ctl>button[data-ico]{flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:56px;min-height:46px;padding:4px 8px 3px;font-size:11px;line-height:1.15;text-align:center;white-space:normal}
+#amtop .ctl>button[data-ico]::before{width:18px;height:18px;margin:0;vertical-align:baseline}
+#amtop .compass{display:grid;grid-template-columns:repeat(3,16px);grid-template-rows:repeat(3,16px);gap:1px;flex:none;height:50px;width:50px}
+#amtop .compass button{display:inline-flex;width:16px;height:16px;min-width:0;min-height:0;padding:0;border-radius:3px;align-items:center;justify-content:center;font-size:8px;line-height:1;font-weight:700}
+#amtop .compass button::before{display:none}
+#amtop .compass .dlab{font-size:8px;text-transform:uppercase;color:var(--ice-2)}
+#amtop .compass button.on .dlab,#amtop .compass button:hover .dlab{color:inherit}
+#amtop .compass-mid{border-radius:3px;background:var(--raise-2);box-shadow:inset 0 0 0 1px var(--line)}
+#ambody{flex:1;display:flex;min-height:0}
+#amsrc{flex:0 0 260px;width:260px;display:flex;flex-direction:column;min-height:0;background:var(--raise);border-right:1px solid var(--line);padding:6px 10px;font-size:13px}
+.amsrchead{color:var(--muted);margin-bottom:4px}
+.amsrchead b{color:var(--text)}
+#amprevwrap{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px;margin-bottom:6px;text-align:center}
+#amprevwrap canvas,.amcv canvas{image-rendering:pixelated;image-rendering:crisp-edges;background:#3a3a3a;border-radius:3px;display:inline-block}
+.amprevname{font-weight:650;margin-top:3px}
+#amsrcinfo{font-size:12px}
+#amlist{flex:1;overflow:auto;min-height:80px}
+.amrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:3px 6px;border-radius:6px;cursor:pointer;border:1px solid transparent}
+.amrow:hover{background:var(--raise-2)}
+.amrow.on{border-color:var(--amber);background:#3a2f1c}
+.amname{font-family:var(--mono);font-size:12px;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ammain{flex:1;min-width:0;overflow:auto;padding:8px 10px}
+#amcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.amcol{background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.amcol h3,#amlinks h3{margin:2px 0 6px;font-size:14px}
+.amsec{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:6px 0 3px}
+.amcard{border:1px solid var(--line-2);border-radius:8px;padding:5px;margin-bottom:6px;background:var(--bg)}
+.amcard.am-c-linked{border:2px solid var(--acc)}
+.amcard.am-c-inferred{border:2px dashed #b48cff}
+.amcard.am-c-suggested{border:2px dashed var(--amber)}
+.amcard.am-c-conflict{box-shadow:inset 0 0 0 2px #ff8c1a}
+.amcv{text-align:center;min-height:30px}
+.amcname{font-family:var(--mono);font-size:12px;margin:3px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amchips{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.amchip{font-size:11px;padding:0 6px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
+.amchip.am-linked{background:var(--acc);color:#04121f;border-color:var(--acc);font-weight:650}
+.amchip.am-inferred{border:1px dashed #b48cff;color:#d2b0ff}
+.amchip.am-suggested{border:1px dashed var(--amber);color:var(--amber)}
+.amchip.am-candidate{color:var(--ice-2)}
+.amchip.am-conflict{background:#ff8c1a;color:#000;border-color:#ff8c1a;font-weight:650}
+.amchip.am-conflict::before{content:"\26a0  "}
+.amchip.am-none{font-style:italic}
+.amchain{font-size:11px;color:#d2b0ff}
+.ambtns{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.ambtns button,.amother button,.amsugs button,.ammem{padding:2px 7px;font-size:12px;border-radius:6px}
+.amother{display:flex;gap:4px;margin-top:6px}
+.amother select{flex:1;min-width:0;font-size:12px;padding:3px 4px}
+#amlinks{margin-top:12px}
+.amclass{border:1px solid var(--line);border-radius:8px;padding:5px 7px;margin-bottom:5px;background:var(--raise)}
+.amclass.am-c-conflict{border-color:#ff8c1a}
+.ammembers{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.amclass ul,.amsugs{margin:4px 0 0;padding-left:18px;font-size:12px}
+.amsugs li{margin:2px 0}
+.amkind{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.amdim{color:var(--muted);font-size:12px}
+.amwarn{color:var(--amber)}
+#aminfo{flex:0 0 28px;height:28px;line-height:28px;padding:0 14px;white-space:nowrap;overflow:hidden;background:var(--raise);border-top:1px solid var(--line);font-size:13px;display:flex;gap:12px}
+#aminfo .amleft{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.amhint{color:var(--amber)}.amconf{color:#ff8c1a}.amdirty{color:var(--amber)}

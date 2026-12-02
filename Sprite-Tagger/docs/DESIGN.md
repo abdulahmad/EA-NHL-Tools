@@ -211,6 +211,34 @@ meanings, plus other indices seen in exclusive frames). Direction is filled from
 where a frame appears. Palette options are the Genesis ones (zone-view, Abdul's fight-PSD palette, backported
 95 PC guide, body-part groups, 94G team jerseys). 95 PC palettes are disabled (no 93/94S → PC map).
 
+### 95 PC exclusives
+
+The 95 PC set is filtered, not rebuilt: `data/95pc.exclusives.json` (`nhl-sprite-frame-subset` v1) lists the 399
+frames with no 94G equivalent (census `G94_class = none`, not named by any 94G frame as its PC match, not empty).
+`app.js` loads it as `S.only`; the sheet, counts and status use only those frames, while `S.tags` (all 1134 frames)
+is saved unchanged.
+
+### Animation Map
+
+`am.js`. Model: nodes `<game>|<kind>|<id>` (kind spa / spf / frame); `data/anim_map.json` stores only explicit
+edges (`approved` or `rejected`). On every edit the view recomputes:
+
+1. **Classes**: union-find over approved edges, per kind. A pair in one class with no direct edge is *inferred*; its
+   chain is a BFS path over the edges. Unlink removes the edge and recomputes, so the class may split.
+2. **Suggestions** (never stored): for every same-class SPA pair across games, each shared direction's unique
+   frame sequences are aligned (1:1 if equal length, else proportional) → frame suggestions, and the SPF groups
+   of the aligned frames → SPF suggestions. Linked frames → SPF suggestions. For SPF classes, two SPAs whose
+   groups link with ratio ≥ 0.5 both ways → SPA suggestion (`all` at 1/1). Pairs already linked or rejected are
+   skipped.
+3. **Conflicts**: a class with two members of one game; a suggestion whose other side's class already has a
+   member of its game; one node suggested to two nodes of one game (SPF ranges only when they overlap).
+
+Unnamed groups: per SPA, maximal runs of consecutive frames not in a named SPF (merged where SPAs overlap) become
+`#start-end` groups; frames in no SPA and no SPF become `no SPA` ranges. 95 PC: 202 + 6; 94G: one (838–845).
+Candidates are ranked by census frame matches (`data/frame_matches.json`) plus name similarity. Previews reuse
+the sidebar player's origin-anchored union box and tick timing; one clock (`AM.clock`) drives every card.
+93G uses all 93G frames (`frames/93g.anim.frames.json`); "93S" in Abdul's request means this set.
+
 ### Adjacency rules
 
 `adjacency.py` counts, over all player frames and all goalie frames of a game, which palette values touch which
@@ -238,6 +266,8 @@ left glove when facing E).
 6. **Zone definitions**: Genesis done; 94S uses `zones/snes94.json` (line 2 plus extras); Genesis 93/95 can reuse the 94G file.
 7. **Use**: drive 94G → PC zone expansion and PC → Genesis backport per sub-zone; validate backports with adjacency
    rules per class, direction and sub-zone.
+8. **Animation Map** (v1: SPA / SPF / frame links across 93G, 94G, 94S, 95 PC, transitive, with suggestions). Next:
+   bulk-approve a pair's suggestions, use frame links to carry direction tags and colour-zone labels across games.
 
 ## v1 limits / stubs
 

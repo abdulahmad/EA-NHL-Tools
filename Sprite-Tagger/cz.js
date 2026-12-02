@@ -102,6 +102,7 @@ function czOpen(){
   if(!S.tags)return;
   if(!czGameOK(S.game))return status('<b>Colour Zones</b> is for the Genesis sets (94G, 93G) for now.');
   if(!$('#zoomview').hidden)closeZoom();
+  if(typeof AM!=='undefined'&&AM.open)amClose();
   CZ.open=true;$('#czview').hidden=false;document.body.classList.add('cz');tip.style.display='none';czBtn();
   $('#czonlysel').checked=S.sel.size>1;czSetFrames();czFit();czPanel();czTools();updHistBtns();
 }
