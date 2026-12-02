@@ -221,9 +221,11 @@ Audit of the other port directions, same confirmed roles:
   `helmet_role_map`). The SNES guide's own colour for 37 is still the brightness step the
   guide builder derived from the census (a light jersey-hue blue); this PR does not
   re-author `snes94_guide.json`.
-- **94S guide -> 94G.** Genesis 36 (pants medium) now takes SNES guide 36. Genesis 35 and 37
-  stay on the census: SNES 37 is socks, not pants light. Genesis socks share 43/44/45 with
-  jersey and helmet, so there is no unique sock-base index.
+- **94S guide -> 94G.** See the section below. Census still has no SNES index for Genesis
+  35, 37, 40 and 45, but those zones now take brightness steps of the confirmed part hue
+  instead of zone-view identity colours. Genesis 36 (pants medium) is the medium step of
+  the pants hue (Abdul 36), not the single SNES pants index (which is the dark step, used
+  for Genesis 35).
 - **Abdul's Genesis palette -> 94S.** SNES 36 now takes Abdul Genesis 36 (108, 108, 108).
   SNES 37 already received Abdul 43 (Genesis socks / jersey medium) through the census;
   that is kept, because Genesis has no separate sock-base index. SNES 40 and 42 stay
@@ -236,6 +238,45 @@ Audit of the other port directions, same confirmed roles:
   show a distinct sock base (shared 43/44/45). Unchanged.
 
 Sample 46 also shows the 94S SPAskate S frame under the 95 PC guide port, before and after.
+
+## 94S guide on Genesis sprites (94G and 93G)
+
+The 94S guide palette (`snesguide`) is the only SNES colour mode that applies to Genesis
+sprites (there is no separate SNES team-jersey mode; **Team jersey, 94G** uses the C-port
+94G palettes directly). 93G uses the same Genesis zones and the same port
+(`palettes/port_snesguide_to_94g.json`).
+
+A bug made that mode look corrupted on 94G / 93G frames (for example frames 2 and 3): the
+jersey was lavender with navy blotches, the waist and shoulders picked up a white band,
+the hips had bright orange patches, and the pants were pale sky blue, while the stick,
+skates and shadow looked fine.
+
+Those last three were already locked stock (46 tan, 34 black, 47 grey-blue). The rest was
+**unmapped zones falling back to zone-view identity colours**, not a bad SNES-to-Genesis
+census swap and not a change to the frame pixels.
+
+`genesis_to_snes` only has eight census maps (34, 39, 41, 42->38, 43, 44, 46, 47).
+PR #235 then set Genesis 36 (pants medium) to SNES guide 36. That still left four player
+zones with no colour in the port:
+
+| Genesis zone | role | zone-view leftover (the "corrupted" colour) | now |
+|---|---|---|---|
+| 35 | pants dark | (150, 215, 255) sky blue | SNES guide 36 / Abdul 35 (72, 72, 72), the dark pants step |
+| 36 | pants medium | was SNES 36 (72, 72, 72), the dark step | Abdul 36 (108, 108, 108), the medium step of the same hue |
+| 37 | pants light | (255, 128, 0) orange | Abdul 37 (144, 144, 144), the light step |
+| 40 | ramp B dark (the one waist / stripe band) | (255, 255, 255) white | SNES guide 40 (180, 180, 180), same grey hue as mapped 41 |
+| 45 | jersey / helmet / socks dark | (0, 0, 150) navy | Abdul 45 (72, 72, 252), the dark (n,n,252) step of jersey 43/44 |
+
+These are not new census maps. SNES 37 is socks, not pants light; SNES 45 is outer yoke,
+not Genesis jersey dark. The colours are brightness steps of the same Abdul Genesis ramps
+the SNES guide already uses (`build_snes_guide.py`). Genesis has one waist band, so unique
+top and bottom waist-stripe indices stay unmapped when a palette is ported *onto 94S*;
+Genesis 40 itself is a real zone and is not left on zone-view. Every Genesis player index
+33-47 now has a colour in `port_snesguide_to_94g.json` (`unmapped` is empty). Locked stock
+(33, 34, 38, 39, 46, 47) is unchanged and stays identical in every palette mode.
+
+Sample 50 (`samples/50_snesguide_on_genesis.png`, `scripts/snesguide_genesis_image.py`) is
+the before / after of 94G and 93G frames 2 and 3.
 
 ## 95 PC runtime palette and eyes
 

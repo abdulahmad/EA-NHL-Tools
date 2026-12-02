@@ -5,7 +5,7 @@
  "source": "snesguide",
  "target": "94G",
  "produced_by": "scripts/build_palette_ports.py",
- "note": "Genesis zone -> SNES index (inverse of zone_map.json) -> SNES guide colour; locked Genesis indices keep the game colour. pants_role_map then sets Genesis 36 to SNES guide 36 (confirmed pants). Genesis 35 and 37 stay on the census: SNES 37 is socks, not pants light. Genesis socks share 43/44/45 with jersey and helmet, so there is no unique sock-base index.",
+ "note": "Genesis zone -> SNES index (inverse of zone_map.json) -> SNES guide colour; locked Genesis indices keep the game colour. genesis_snesguide_shade_map then paints the census-unmapped Genesis ramps as brightness steps of the confirmed part hue: pants 35/36/37 (SNES 36 / Abdul dark, medium, light), ramp B dark 40 (SNES 40, same hue as mapped 41), and jersey dark 45 (Abdul 45). Genesis socks share 43/44/45 with jersey and helmet, so there is no unique sock-base index. Genesis has one waist band: unique top and bottom waist-stripe indices stay unmapped when porting onto 94S, not on these Genesis zones.",
  "colours": {
   "33": [
    52,
@@ -17,10 +17,20 @@
    0,
    0
   ],
-  "36": [
+  "35": [
    72,
    72,
    72
+  ],
+  "36": [
+   108,
+   108,
+   108
+  ],
+  "37": [
+   144,
+   144,
+   144
   ],
   "38": [
    206,
@@ -31,6 +41,11 @@
    172,
    116,
    116
+  ],
+  "40": [
+   180,
+   180,
+   180
   ],
   "41": [
    216,
@@ -52,6 +67,11 @@
    144,
    252
   ],
+  "45": [
+   72,
+   72,
+   252
+  ],
   "46": [
    206,
    144,
@@ -63,22 +83,5 @@
    172
   ]
  },
- "unmapped": [
-  {
-   "index": 35,
-   "why": "no SNES index maps to this Genesis zone"
-  },
-  {
-   "index": 37,
-   "why": "no SNES index maps to this Genesis zone"
-  },
-  {
-   "index": 40,
-   "why": "no SNES index maps to this Genesis zone"
-  },
-  {
-   "index": 45,
-   "why": "no SNES index maps to this Genesis zone"
-  }
- ]
+ "unmapped": []
 }

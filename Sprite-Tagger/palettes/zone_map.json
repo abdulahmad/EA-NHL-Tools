@@ -680,7 +680,7 @@
   }
  },
  "pants_role_map": {
-  "note": "SNES 36 is confirmed pants. 95 PC pants base is 177 (dark) and 180 (medium); stripes 178/179 stay on stripe_role_map. The PC -> SNES representative is 180 (pants medium), the same colour unique_pc_to_genesis uses for Genesis 36. Genesis 36 is pants medium and takes the SNES guide 36 colour; Genesis 35 / 37 stay on the census (37 is socks on SNES, not pants light). Abdul Genesis 36 is the pants colour when Abdul is ported to SNES.",
+  "note": "SNES 36 is confirmed pants. 95 PC pants base is 177 (dark) and 180 (medium); stripes 178/179 stay on stripe_role_map. The PC -> SNES representative is 180 (pants medium), the same colour unique_pc_to_genesis uses for Genesis 36. When the 94S guide is ported to Genesis, 35 / 36 / 37 (pants dark / medium / light) take brightness steps of the pants hue: SNES guide 36 is Abdul pants dark (72,72,72) and is used for Genesis 35; 36 and 37 take Abdul medium and light (108 and 144). Abdul Genesis 36 is the pants colour when Abdul is ported to SNES.",
   "36": {
    "role": "pants base",
    "pc": [
@@ -689,6 +689,29 @@
    ],
    "pc_representative": 180,
    "genesis": 36
+  }
+ },
+ "genesis_snesguide_shade_map": {
+  "note": "Census leaves Genesis 35, 37, 40 and 45 with no SNES index, so the 94S guide used to leave them on zone-view identity colours (sky-blue pants, orange, white, dark blue) and the sprite looked corrupted. These are brightness steps of confirmed part hues from the same Abdul Genesis ramps the SNES guide uses, not new census maps. SNES 37 is socks (not pants light); SNES 45 is outer yoke (not Genesis jersey dark). Genesis has one waist band: unique top and bottom waist-stripe indices stay unmapped when porting onto 94S, but Genesis 40 itself (ramp B dark, the one waist / stripe band) is a real zone and takes SNES 40, the dark of the same grey hue as mapped 41.",
+  "35": {
+   "role": "pants dark",
+   "colour": "snes_guide 36 / Abdul Genesis 35"
+  },
+  "36": {
+   "role": "pants medium",
+   "colour": "Abdul Genesis 36 (medium step of the pants hue)"
+  },
+  "37": {
+   "role": "pants light",
+   "colour": "Abdul Genesis 37 (light step of the pants hue)"
+  },
+  "40": {
+   "role": "ramp B dark (the one waist / stripe band)",
+   "colour": "snes_guide 40 / Abdul Genesis 40"
+  },
+  "45": {
+   "role": "jersey / helmet / socks dark",
+   "colour": "Abdul Genesis 45, (n,n,252) step 72"
   }
  },
  "socks_base_role_map": {
