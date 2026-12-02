@@ -1,0 +1,15 @@
+ASR read-back (faster-whisper small.en int8, beam 5, temperature 0) of the final game files and masters.
+format: file | unprompted | with a hockey-context prompt ('Hockey arena. Teams: Czechia, Slovakia, Canada, Finland. SAP Center, San Jose Sharks.')
+rink-announcer/game/CZE_TEA.wav | Check here | Czechia.
+rink-announcer/master/CZE_TEA.wav | Check it out | Czechia.
+rink-announcer/game/CZE_FRM.wav | From Czechia | From Czechia.
+highlights-host/game/SJS_RNK.wav | SAP Center at San Jose. | SAP Center at San Jose.
+highlights-host/master/SJS_RNK.wav | SAP Center at San Jose | SAP Center at San Jose.
+scouting-host/game/NOW_SJS.wav | Welcome to a sold-out S.A.P. center at San Jose, home of the sharks. | Welcome to a sold-out SAP Center at San Jose, home of the sharks.
+scouting-host/master/NOW_SJS.wav | Welcome to a sold-out S.A.P. center at San Jose, home of the sharks. | Welcome to a sold-out SAP Center at San Jose, home of the sharks.
+scouting-host/game/OLY_USA.wav | Welcome to a sold-out Milano Santa Julia ice hockey arena for the United States game in the Olympic Tournament. | Welcome to a sold-out Milano Santa Julia ice hockey arena for the United States Game in the Olympic Tournament.
+
+CZE.TEA respelling trials (unprompted | prompted), rink announcer x1.0 and x1.1:
+  Czechia / Chekia / Chek-ee-uh / Cheh-kee-uh / Czech-ee-ah / Checkee-ah: unprompted ASR hears 'Check here', 'Check it out', 'Checky-up', 'Shakia', "Check y'all" (plain-English guesses of the same sound); with the prompt every variant is heard as 'Czechia.' The current take (spoken 'Checkia') was kept.
+
+SJS.RNK trials: 'S A P Center' was heard unprompted as 'as a Peace Center' / 'As a piece of the title say'; 'S. A. P. Center at San Jose,' is heard as 'SAP Center at San Jose' unprompted and prompted. Re-rendered (1.79 s, limit 2.3 s).
