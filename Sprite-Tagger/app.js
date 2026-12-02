@@ -147,9 +147,11 @@ function applyGoaliePcSnesMap(game, mode, pal){
   const M=XP.goalieMap,map=M&&M.pc_to_snes;if(!map)return pal;
   if(game==='94S'&&mode==='gpcguide'){
     const src=(XP.xpal&&XP.xpal.gpcguide&&XP.xpal.gpcguide.P)||{};
+    const prim=M.snes_primary||{},done=new Set();
     for(const[pc,snes]of Object.entries(map)){
-      if(+snes===34)continue; // locked black; do not take a many-to-one arm-stripe colour
-      const c=src[+pc];if(c)pal[+snes]=c;
+      if(+snes===34||done.has(+snes))continue; // locked black; do not take a many-to-one arm-stripe colour
+      done.add(+snes); // two PC zones can share a slot (145 and 188 on 42): snes_primary says which one supplies it
+      const from=prim[snes]!=null?prim[snes]:pc,c=src[+from];if(c)pal[+snes]=c;
     }
   }else if(game==='95PC'&&mode==='snesguide'){
     const src=(XP.xpal&&XP.xpal.snesguide&&XP.xpal.snesguide.S)||{};
