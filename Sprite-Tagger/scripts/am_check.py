@@ -128,6 +128,18 @@ with sync_playwright() as p:
     pg.select_option('#amsize','2');pg.wait_for_timeout(50)
     ok(pg.evaluate("()=>AM.cards.filter(c=>c.cv.isConnected).every(c=>c.cv.dataset.scale==='2')"),'Size 2x applies to every preview')
     pg.select_option('#amsize','0')
+    # ---------- palettes across systems ----------
+    SG=json.load(open(os.path.join(ROOT,'palettes','snes94_guide.json')))['colours'];P2G=json.load(open(os.path.join(ROOT,'palettes','port_snesguide_to_94g.json')))['colours']
+    P2P=json.load(open(os.path.join(ROOT,'palettes','port_snesguide_to_95pc.json')))['colours']
+    pg.select_option('#ampal','snesguide');pg.wait_for_timeout(100)
+    pp=pg.evaluate("()=>({s:AM.G['94S'].pal[33],g:AM.G['94G'].pal[44],p:AM.G['95PC'].pal[145],g35:AM.G['94G'].pal[35],b35:AM.G['94G'].base[35],cards:AM.cards.filter(c=>c.cv.isConnected).length})")
+    ok(pp['s']==SG['33'] and pp['g']==P2G['44'] and pp['p']==P2P['145'],'Palette = 94S guide: 94S native, 94G and 95 PC use their ports (94S 33 %s, 94G 44 %s, PC 145 %s)'%(pp['s'],pp['g'],pp['p']))
+    ok(pp['g35']==pp['b35'],'an unmapped Genesis zone (35, pants) keeps its zone-view colour')
+    pg.mouse.move(5,750);pg.wait_for_timeout(200);pg.screenshot(path=os.path.join(OUT,'35_anim_map_snes_guide.png'))
+    pg.select_option('#ampal','abdulgen');pg.wait_for_timeout(50)
+    A2S=json.load(open(os.path.join(ROOT,'palettes','port_abdulgen_to_94s.json')))['colours']
+    ok(pg.evaluate("()=>AM.G['94S'].pal[44]")==A2S['44'],"Palette = Abdul's Genesis: 94S uses port_abdulgen_to_94s")
+    pg.select_option('#ampal','native')
     # ---------- 9. Help, Save, Ctrl+S ----------
     pg.click('#helpbtn');ht=pg.inner_text('#modalbox')
     ok('transitive' in ht and 'inferred' in ht and '93S' in ht and 'frame ranges' in ht and 'anim_map.json' in ht and 'Cmd' in ht,'Help explains transitivity, inferred, 93S = 93G, frame ranges, the file and Ctrl/Cmd+S')
@@ -146,5 +158,10 @@ with sync_playwright() as p:
     ok(pg.evaluate('()=>AM.open&&document.activeElement!==$("#amfilter")'),'Esc in the filter only leaves the field')
     pg.keyboard.press('Escape');ok(pg.evaluate('()=>!AM.open')and pg.is_visible('#sheet'),'Esc goes back to the sheet')
     ok(pg.evaluate("()=>JSON.stringify(S.tags,null,1)+'\\n'===S.savedTags"),'94G tag data unchanged')
+    pg.goto(U+'?game=94S');pg.wait_for_selector('.cell',timeout=30000)
+    ok(pg.evaluate("()=>$('#palmode').value")=='snesguide' and pg.evaluate("()=>S.pal[33]")==SG['33'],'tagger: 94S opens in the 94S guide palette')
+    pg.select_option('#palmode','gpcguide');ok(pg.evaluate("()=>S.pal[44]")==json.load(open(os.path.join(ROOT,'palettes','port_pcguide_to_94s.json')))['colours']['44'],'tagger: 94S with the 95 PC guide uses port_pcguide_to_94s')
+    pg.goto(U+'?game=93G');pg.wait_for_selector('.cell',timeout=30000);pg.select_option('#palmode','snesguide')
+    ok(pg.evaluate("()=>S.pal[44]")==P2G['44'],'tagger: 93G with the 94S guide uses the Genesis port')
     ok(not errs,'no page errors '+str(errs))
     b.close()

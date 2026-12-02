@@ -354,3 +354,4 @@ body.am .amonly{display:inline-flex}
 #aminfo{flex:0 0 28px;height:28px;line-height:28px;padding:0 14px;white-space:nowrap;overflow:hidden;background:var(--raise);border-top:1px solid var(--line);font-size:13px;display:flex;gap:12px}
 #aminfo .amleft{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .amhint{color:var(--amber)}.amconf{color:#ff8c1a}.amdirty{color:var(--amber)}
+#ampal{max-width:150px}
