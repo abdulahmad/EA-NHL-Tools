@@ -9,7 +9,7 @@ const AM_GAMES={
          note:'93G exclusives plus the 93G animation tables (every 93G frame is loaded for the previews). Abdul\'s "93S" means this set: 93S was dropped.'},
   '94G':{anims:'data/anims_94g.json',frames:'frames/94g.frames.json',zones:'zones/genesis94.json',origins:'data/origins_94g.json',label:'94G',note:'NHL 94 Genesis'},
   '94S':{anims:'data/anims_94s.json',frames:'frames/94s.anim.frames.json',zones:'zones/snes94.json',origins:'data/origins_94s.json',label:'94S',note:'NHL 94 SNES (every frame loaded for the previews)'},
-  '95PC':{anims:'data/anims_95pc.json',frames:'frames/95pc.frames.json',zones:'zones/pc95.json',origins:'data/origins_95pc.json',label:'95 PC',note:'NHL 95 PC (frames from 0, SPAs unnamed, SPF groups by frame range)'}};
+  '95PC':{anims:'data/anims_95pc.json',frames:'frames/95pc.frames.json',zones:'zones/pc95.json',origins:'data/origins_95pc.json',exclusives:'data/95pc.exclusives.json',label:'95 PC',note:'NHL 95 PC (frames from 0; loose-frame list respects the exclusives filter)'}};
 const AM_ORDER=['94G','93G','94S','95PC'];
 const AM_FILE='anim_map.json';
 const AM_FMT=1;
@@ -25,8 +25,8 @@ async function amLoad(){
   if(AM.loaded)return;if(AM.loading)return AM.loading;
   AM.loading=(async()=>{
     for(const g of AM_ORDER){const c=AM_GAMES[g];
-      const [an,fr,zn,og]=await Promise.all([getJSON(c.anims),getJSON(c.frames),getJSON(c.zones),getJSON(c.origins).catch(()=>null)]);
-      AM.G[g]=amBuildGame(g,an,fr,zn,og)}
+      const [an,fr,zn,og,ex]=await Promise.all([getJSON(c.anims),getJSON(c.frames),getJSON(c.zones),getJSON(c.origins).catch(()=>null),c.exclusives?getJSON(c.exclusives).catch(()=>null):Promise.resolve(null)]);
+      AM.G[g]=amBuildGame(g,an,fr,zn,og,ex)}
     AM.hints=await getJSON('data/frame_matches.json').catch(()=>null);
     const m=await getJSON('data/'+AM_FILE).catch(()=>null);
     AM.map=m&&m.format==='nhl-anim-map'?m:amEmpty();if(!Array.isArray(AM.map.links))AM.map.links=[];
@@ -40,7 +40,7 @@ function amText(){if(!AM.map)return null;const x=Object.assign({},AM.map,{format
   x.links=[...x.links].sort((a,b)=>(a.kind+a.a+a.b)<(b.kind+b.a+b.b)?-1:1);
   return JSON.stringify(x,(k,v)=>v,1)+'\n'}
 // per-game model: anims, frames, origins, palette, SPF groups (named + unnamed frame ranges)
-function amBuildGame(g,an,fr,zn,og){
+function amBuildGame(g,an,fr,zn,og,ex){
   const G={game:g,anims:an.anims||[],byName:{},frames:amDecodeFrames(fr),tr:zn.transparent,pal:new Array(256).fill([90,90,90]),
     origin:(og&&og.origin)||{},hz:an.tick_hz||60,spf:[],groupOf:new Map(),spaGroups:new Map(),spaFrames:new Map(),groupSpas:new Map(),base:an.frame_base};
   for(const e of zn.entries)G.pal[e.index]=e.rgb;G.base=G.pal.slice();
@@ -63,6 +63,12 @@ function amBuildGame(g,an,fr,zn,og){
     for(const x of gs){if(!G.groupSpas.has(x))G.groupSpas.set(x,new Set());G.groupSpas.get(x).add(a.name)}}
   for(const s of G.spf)s.nospa=s.nospa||![...Array(s.end-s.start+1)].some((_,i)=>used.has(s.start+i));
   G.spfById=Object.fromEntries(G.spf.map(s=>[s.id,s]));
+  // Loose frames: not referenced by any SPA (from the game's animation tables). Some still sit inside a named
+  // SPF range; they are listed individually here so they can be linked one-by-one. 95 PC keeps the exclusives
+  // filter (data/95pc.exclusives.json), the same subset the sheet shows.
+  let loose=Object.keys(G.frames).map(Number).filter(f=>!used.has(f)).sort((a,b)=>a-b);
+  if(ex&&ex.frames){const xs=new Set((Array.isArray(ex.frames)?ex.frames:Object.keys(ex.frames)).map(Number));loose=loose.filter(f=>xs.has(f))}
+  G.loose=loose;G.looseSet=new Set(loose);
   return G}
 
 /* ---------- node ids ---------- */
@@ -190,9 +196,12 @@ function amRedo(){if(AM.histI>=AM.hist.length-1)return;AM.histI++;AM.map.links=J
 function amDirty(){return !!AM.map&&amText()!==S.amSaved}
 
 /* ---------- source / target items ---------- */
+function amKind(level){return level==='loose'?'frame':level}
+function amIsLoose(k){const p=amParse(k),G=AM.G[p.game];return p.kind==='frame'&&!!(G&&G.looseSet.has(+p.id))}
 function amItems(g,level){const G=AM.G[g];if(!G)return [];
-  return level==='spa'?G.anims.map(a=>({key:amKey(g,'spa',a.name),name:a.alias||a.name,n:Object.keys(a.dirs||{}).length})):
-    G.spf.map(s=>({key:amKey(g,'spf',s.id),name:s.name,n:s.end-s.start+1,nospa:s.nospa,named:s.named}))}
+  if(level==='spa')return G.anims.map(a=>({key:amKey(g,'spa',a.name),name:a.alias||a.name,n:Object.keys(a.dirs||{}).length}));
+  if(level==='spf')return G.spf.map(s=>({key:amKey(g,'spf',s.id),name:s.name,n:s.end-s.start+1,nospa:s.nospa,named:s.named}));
+  return G.loose.map(f=>({key:amKey(g,'frame',f),name:'frame #'+f,n:1,loose:true}))}
 // census frame-match score of target item vs source item (0..1), used to rank candidates only
 function amHintScore(srcKey,tgtKey){const ps=amParse(srcKey),pt=amParse(tgtKey),H=AM.hints&&AM.hints.games[ps.game]&&AM.hints.games[ps.game][pt.game];if(!H)return 0;
   const sf=amNodeFrames(srcKey),tf=amNodeFrames(tgtKey);if(!sf.length||!tf.length)return 0;const T=new Set(tf);let n=0;
@@ -270,7 +279,7 @@ async function amOpen(){
   amRender();if(!AM.raf)AM.raf=requestAnimationFrame(amTick)}
 function amClose(){AM.open=false;document.body.classList.remove('am');$('#amview').hidden=true;amBtn();if(AM.raf)cancelAnimationFrame(AM.raf);AM.raf=0;render();updateSide()}
 function amBtn(){const b=$('#ambtn');if(!b)return;b.textContent=AM.open?'Back to sheet':'Animation Map';b.classList.toggle('on',AM.open);
-  b.dataset.tip=AM.open?'Back to the sheet of frames (Esc)':'Animation Map: link SPA animations and SPF frame groups across 93G, 94G, 94S and 95 PC (links are transitive)'}
+  b.dataset.tip=AM.open?'Back to the sheet of frames (Esc)':'Animation Map: link SPA animations, SPF frame groups and loose frames across 93G, 94G, 94S and 95 PC (links are transitive)'}
 function amHint(t){AM.hint=t;amInfo();clearTimeout(AM.hintT);AM.hintT=setTimeout(()=>{AM.hint='';amInfo()},6000)}
 function amInfo(){const el=$('#aminfo');if(!el||!AM.map)return;const nA=AM.map.links.filter(L=>L.state==='approved').length;
   const cc=amClassConflicts().size,ns=AM.sug.list.length,nc=AM.sug.list.filter(s=>s.conflict).length;
@@ -296,7 +305,7 @@ function amRenderSide(){
     return '<div class="amrow'+(it.key===AM.src.id?' on':'')+'" data-key="'+esc(it.key)+'" data-tip="'+esc(amLabel(it.key)+(it.nospa?'\nNot used by any SPA':'')+(lv==='spa'?'\n'+it.n+' direction(s)':'\n'+it.n+' frame(s)'))+'">'+
       '<span class="amname">'+esc(it.name)+'</span>'+(it.nospa?'<span class="amchip am-none">no SPA</span>':'')+chips+'</div>'};
   const src=AM.src.id&&amExists(AM.src.id)?AM.src.id:null;
-  $('#amsrc').innerHTML='<div class="amsrchead"><b>'+esc(AM_GAMES[g].label)+'</b> \u2022 '+(lv==='spa'?'SPA animations':'SPF frame groups')+' ('+items.length+')</div>'+
+  $('#amsrc').innerHTML='<div class="amsrchead"><b>'+esc(AM_GAMES[g].label)+'</b> \u2022 '+({spa:'SPA animations',spf:'SPF frame groups',loose:'loose frames'}[lv]||lv)+' ('+items.length+')</div>'+
     '<div id="amprevwrap">'+(src?'<canvas id="amsrccv"></canvas><div class="amprevname">'+esc(amLabel(src))+'</div><div id="amsrcinfo" class="amdim"></div>':'<div class="amdim">Pick a source on the list below.</div>')+'</div>'+
     '<div id="amlist">'+items.map(row).join('')+'</div>';
   if(src){const c=amMountPreview($('#amsrccv'),src,230,230);if(c){c.src=true;const sq=c.seq;
@@ -328,7 +337,7 @@ function amRenderCols(){
   el.innerHTML=games.map(g=>{const c=amCandidates(src,g);
     const sec=(t,arr)=>arr.length?'<div class="amsec">'+t+'</div>'+arr.map(it=>amCard(src,it)).join(''):'';
     return '<section class="amcol" data-game="'+g+'"><h3>'+esc(AM_GAMES[g].label)+' <span class="amdim">'+c.linked.length+' linked'+(c.sugg.length?' \u2022 '+c.sugg.length+' suggested':'')+'</span></h3>'+
-      '<div class="amother"><select class="ampick" data-tip="Link any '+esc(AM_GAMES[g].label)+' '+(AM.level==='spa'?'animation':'frame group')+'"><option value="">Other '+esc(AM_GAMES[g].label)+'\u2026</option>'+
+      '<div class="amother"><select class="ampick" data-tip="Link any '+esc(AM_GAMES[g].label)+' '+({spa:'animation',spf:'frame group',loose:'loose frame'}[AM.level]||'item')+'"><option value="">Other '+esc(AM_GAMES[g].label)+'\u2026</option>'+
       amOptions(g,c.all)+'</select><button class="amlinkpick" data-ico="link" data-ico-lock data-tip="Link the picked one to the source">Link</button></div>'+
       sec('Linked',c.linked)+sec('Suggested',c.sugg)+sec('Candidates',c.cand)+
       (c.linked.length+c.sugg.length+c.cand.length?'':'<div class="amdim">No candidates yet. Pick one above.</div>')+'</section>'}).join('');
@@ -340,19 +349,19 @@ function amRenderCols(){
     if(q('.amrej'))q('.amrej').onclick=()=>amReject(src,k)});
   $$('#amcols .amcol').forEach(col=>{const b=col.querySelector('.amlinkpick'),s=col.querySelector('.ampick');b.onclick=()=>{if(s.value)amLink(src,s.value);else amHint('Pick a target in the list first.')}})}
 function amRenderLinks(){
-  const C=AM.cls,lv=AM.level,cc=amClassConflicts();
-  const cls=[...C.members.entries()].filter(([,m])=>amParse(m[0]).kind===lv);
+  const C=AM.cls,lv=AM.level,kind=amKind(lv),cc=amClassConflicts();
+  const cls=[...C.members.entries()].filter(([,m])=>amParse(m[0]).kind===kind);
   const clsHTML=cls.map(([r,m])=>{const inf=[];for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){if(!C.direct.has(amPair(m[i],m[j]))&&amParse(m[i]).game!==amParse(m[j]).game){const ch=amChain(m[i],m[j]);inf.push('<li>'+amChip('inferred')+' '+esc(amLabel(m[i]))+' \u2194 '+esc(amLabel(m[j]))+' <span class="amchain">via '+esc(ch.slice(1,-1).map(k=>amLabel(k)).join(' \u2192 '))+'</span></li>')}}
     return '<div class="amclass'+(cc.has(r)?' am-c-conflict':'')+'"><div class="ammembers">'+m.map(k=>'<button class="ammem" data-key="'+esc(k)+'" data-ico-lock data-tip="Show '+esc(amLabel(k))+' as the source">'+esc(amLabel(k))+'</button>').join('')+(cc.has(r)?amChip('conflict','two or more members from '+cc.get(r).join(', ')):'')+'</div>'+(inf.length?'<ul>'+inf.join('')+'</ul>':'')+'</div>'}).join('');
-  const sug=AM.sug.list.filter(s=>s.kind===lv||(lv==='spf'&&s.kind==='frame'));
+  const sug=AM.sug.list.filter(s=>lv==='loose'?(s.kind==='frame'&&amIsLoose(s.a)&&amIsLoose(s.b)):(s.kind===kind||(lv==='spf'&&s.kind==='frame')));
   const show=sug.slice(0,60);
   const sugHTML=show.map(s=>'<li data-pair="'+esc(amPair(s.a,s.b))+'">'+amChip('suggested',s.why.join('\n'))+(s.conflict?amChip('conflict',s.cwhy||''):'')+(s.conf?' <span class="amconfc am-conf-'+s.conf+'" data-tip="Auto guess confidence">'+s.conf+'</span>':'')+' <span class="amkind">'+s.kind.toUpperCase()+'</span> '+esc(amLabel(s.a))+' \u2194 '+esc(amLabel(s.b))+' <span class="amdim">'+esc(s.why[0]||'')+'</span> '+
     '<button class="amsappr" data-ico="check" data-ico-lock data-tip="Approve this suggestion">Approve</button><button class="amsrej" data-ico="x" data-ico-lock data-tip="Dismiss this suggestion">Dismiss</button></li>').join('');
-  $('#amlinks').innerHTML='<h3>Linked classes ('+(lv==='spa'?'SPA':'SPF')+') <span class="amdim">'+cls.length+'</span></h3>'+(clsHTML||'<div class="amdim">No links at this level yet.</div>')+
+  $('#amlinks').innerHTML='<h3>Linked classes ('+({spa:'SPA',spf:'SPF',loose:'loose frames'}[lv]||lv)+') <span class="amdim">'+cls.length+'</span></h3>'+(clsHTML||'<div class="amdim">No links at this level yet.</div>')+
     '<h3>Suggestions <span class="amdim">'+sug.length+(sug.length>show.length?' (first '+show.length+')':'')+'</span> '+
       '<button id="amapprall" data-ico="check" data-ico-lock data-tip="Approve every suggestion at every level (SPA, SPF and frame) that is not in conflict. Asks first with the count; Ctrl+Z undoes the batch">Approve all ('+AM.sug.list.filter(s=>!s.conflict).length+')</button>'+
-      '<button id="amapprlv" data-ico="check" data-ico-lock data-tip="Approve the suggestions listed here (this level) that are not in conflict">Approve this level ('+sug.filter(s=>!s.conflict).length+')</button></h3>'+(sugHTML?'<ul class="amsugs">'+sugHTML+'</ul>':'<div class="amdim">None. Link two animations (or SPF groups) and the related links are suggested here.</div>');
-  $$('#amlinks .ammem').forEach(b=>b.onclick=()=>{const p=amParse(b.dataset.key);AM.src={game:p.game,id:b.dataset.key};if(p.kind!=='frame')AM.level=p.kind;amRender()});
+      '<button id="amapprlv" data-ico="check" data-ico-lock data-tip="Approve the suggestions listed here (this level) that are not in conflict">Approve this level ('+sug.filter(s=>!s.conflict).length+')</button></h3>'+(sugHTML?'<ul class="amsugs">'+sugHTML+'</ul>':'<div class="amdim">None. Link two animations, SPF groups or loose frames and the related links are suggested here.</div>');
+  $$('#amlinks .ammem').forEach(b=>b.onclick=()=>{const p=amParse(b.dataset.key);AM.src={game:p.game,id:b.dataset.key};AM.level=p.kind==='frame'?'loose':p.kind;amRender()});
   $('#amapprall').onclick=()=>amApproveAll(null);$('#amapprlv').onclick=()=>amApproveAll(null,sug);
   $$('#amlinks .amsugs li').forEach(li=>{const s=AM.sug.byPair.get(li.dataset.pair);li.querySelector('.amsappr').onclick=()=>amApproveSug(s);li.querySelector('.amsrej').onclick=()=>amReject(s.a,s.b)})}
 
@@ -363,6 +372,9 @@ function amWire(){
     if(AM.src.id){const p=amParse(AM.src.id);const G=AM.G[p.game];let k=null;
       if(G&&AM.level==='spf'&&p.kind==='spa'){const gs=[...(G.spaGroups.get(p.id)||[])];if(gs.length)k=amKey(p.game,'spf',gs[0])}
       if(G&&AM.level==='spa'&&p.kind==='spf'){const ss=[...(G.groupSpas.get(p.id)||[])];if(ss.length)k=amKey(p.game,'spa',ss[0])}
+      if(G&&AM.level==='spf'&&p.kind==='frame'){const id=G.groupOf.get(+p.id);if(id)k=amKey(p.game,'spf',id)}
+      if(G&&AM.level==='loose'&&p.kind==='frame'&&G.looseSet.has(+p.id))k=AM.src.id;
+      if(G&&AM.level==='loose'&&p.kind==='spf'){const s=G.spfById[p.id];if(s){const f=G.loose.find(x=>x>=s.start&&x<=s.end);if(f!=null)k=amKey(p.game,'frame',f)}}
       AM.src.id=k||(amItems(AM.src.game,AM.level)[0]||{}).key||null}
     amRender()});
   $('#amgame').onchange=()=>{AM.src.game=$('#amgame').value;const it=amItems(AM.src.game,AM.level);AM.src.id=amDefault(it);amRender()};
@@ -388,7 +400,7 @@ function amKeyDown(e){
 function amHelp(){modal('<h2>Animation Map</h2><ul>'+
  '<li><b>What it is</b>: links between the animations of 93G, 94G, 94S and 95 PC, in every direction (94G \u2194 93G / 94S / 95 PC, 95 PC \u2194 93G / 94G / 94S, and so on). The 93G set is the 93G exclusives plus the 93G animation tables. 93S was dropped, so a \u201c93S\u201d link in a note means 93G.</li>'+
  '<li><b>Pick a source</b> game and an animation on the left; the preview plays it. The three other games show as columns: <b>Linked</b>, <b>Suggested</b> and <b>Candidates</b> (ranked by census frame matches and by name), each with a preview. All previews use the same direction (compass) and the same clock, so they play in sync. <b>Restart</b> starts them together, <b>Step</b> pauses and steps the source one step.</li>'+
- '<li><b>SPA or SPF</b>: map whole animations (SPA) or frame groups (SPF). 95 PC has no named SPF groups and some 94G frames are in no SPA, so those groups are shown as frame ranges (<code>frames 406\u2013409</code>, id <code>#406-409</code>).</li>'+
+ '<li><b>SPA, SPF or Loose frames</b>: map whole animations (SPA), frame groups (SPF), or <b>Loose frames</b> (frames not referenced by any SPA in the game data; listed individually even when they sit inside a named SPF range). 95 PC loose frames respect the exclusives filter (the same subset the sheet shows). Named SPF groups come from the game data; frames with no SPF name are shown as frame ranges (<code>frames 406\u2013409</code>, id <code>#406-409</code>).</li>'+
  '<li><b>Link</b> / <b>Unlink</b>: a link is stored as an explicit, approved edge. Links are <b>transitive</b>: the classes are computed with union-find, so 93G\u201394G plus 94G\u201395 PC shows 93G and 95 PC as <i>inferred</i>, with the chain. Unlinking an edge recomputes the classes. An inferred pair cannot be unlinked directly: unlink one link of its chain.</li>'+
  '<li><b>SPA and SPF influence each other</b>: linking two SPAs suggests links between their frames and SPF groups (frames paired in sequence order for each direction both have). Linking SPF groups suggests links for the SPAs that use them when all, or most (at least half both ways), of their groups link. Suggestions show as <i>suggested</i> until you <b>Approve</b> or <b>Dismiss</b> them; a dismissed one is remembered.</li>'+
  '<li><b>Conflicts</b> are flagged: a node suggested or linked to two different nodes of the same game, or a class holding two members of one game.</li>'+
