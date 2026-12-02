@@ -17,7 +17,7 @@ const AM_ABOUT='Animation Map for the Sprite Tagger. links: explicit links betwe
 const AM_DIRN=['N','NE','E','SE','S','SW','W','NW'];
 const AM_TICK_SPF=8;   // SPF-group preview: ticks per frame
 const AM={open:false,loaded:false,loading:null,G:{},hints:null,map:null,level:'spa',src:{game:'94G',id:null},dir:'4',
-  playing:true,speed:1,size:0,palMode:'native',clock:0,last:0,cls:null,sug:null,ver:0,hist:[],histI:-1,filter:'',bmp:new Map(),cards:[],raf:0,hint:''};
+  playing:true,speed:1,size:0,palMode:'native',clock:0,last:0,cls:null,sug:null,ver:0,hist:[],histI:-1,filter:'',bmp:new Map(),cards:[],raf:0,hint:'',picks:{}};
 
 /* ---------- loading ---------- */
 function amDecodeFrames(j){const out={};for(const[k,v]of Object.entries(j.frames)){const b=atob(v.b64),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);out[k]={w:v.w,h:v.h,px:a}}return out}
@@ -325,7 +325,7 @@ function amCard(srcKey,it){
     st==='suggested'?'<button class="amappr" data-ico="check" data-ico-lock data-tip="Approve: make this suggestion an explicit link">Approve</button><button class="amrej" data-ico="x" data-ico-lock data-tip="Dismiss this suggestion (remembered in the file)">Dismiss</button>':
     st==='inferred'?'<button class="amlink" data-ico="link" data-ico-lock data-tip="Also store this pair as an explicit link (it is already linked through the chain)">Link</button>':
     '<button class="amlink" data-ico="link" data-ico-lock data-tip="Link this target to the source (approved)">Link</button>';
-  return '<div class="amcard am-c-'+st+(s&&s.conflict?' am-c-conflict':'')+'" data-key="'+esc(it.key)+'"><div class="amcv"><canvas></canvas></div>'+
+  return '<div class="amcard am-c-'+st+(s&&s.conflict?' am-c-conflict':'')+(it.picked?' am-c-picked':'')+'" data-key="'+esc(it.key)+'" data-picked="'+(it.picked?'1':'0')+'"><div class="amcv"><canvas></canvas></div>'+
     '<div class="amcname" data-tip="'+esc(amLabel(it.key)+(extra?'\n'+extra:''))+'">'+esc(it.name)+'</div>'+
     '<div class="amchips">'+amChip(st,extra)+(st==='suggested'&&s&&s.conf?'<span class="amconfc am-conf-'+s.conf+'" data-tip="Auto guess confidence">'+s.conf+'</span>':'')+(s&&s.conflict?amChip('conflict',s.cwhy||''):'')+(st==='inferred'&&it.chain?'<span class="amchain">via '+esc(it.chain.slice(1,-1).map(k=>amLabel(k)).join(' \u2192 '))+'</span>':'')+'</div>'+
     '<div class="ambtns">'+btns+'</div></div>'}
@@ -334,24 +334,39 @@ function amOptions(g,all){const G=AM.G[g];const lab=it=>{const p=amParse(it.key)
   if(AM.level!=='spf')return all.map(opt).join('');
   const nm=all.filter(it=>it.named),rg=all.filter(it=>!it.named);
   return (nm.length?'<optgroup label="Named SPF groups">'+nm.map(opt).join('')+'</optgroup>':'')+(rg.length?'<optgroup label="Frame ranges (no SPF name in the game data)">'+rg.map(opt).join('')+'</optgroup>':'')}
+function amPickedItem(src,g){
+  const key=AM.picks&&AM.picks[g];if(!key)return null;
+  const ps=amParse(src),p=amParse(key);
+  if(p.game!==g||p.kind!==ps.kind||!amExists(key))return null;
+  const it=amItems(g,AM.level).find(x=>x.key===key);if(!it)return null;
+  const st=amStatus(src,key);
+  if(!st.st||st.st==='none')st.st='candidate';
+  const score=amHintScore(src,key)+(amBase(it.name)===amBase(ps.id)?0.6:0);
+  return {...it,...st,score,picked:true}}
 function amRenderCols(){
   const src=AM.src.id&&amExists(AM.src.id)?AM.src.id:null;const el=$('#amcols');
   if(!src){el.innerHTML='<div class="amdim">Pick a source animation on the left.</div>';return}
+  const kind=amParse(src).kind;
+  if(AM.picks)for(const g of Object.keys(AM.picks)){const k=AM.picks[g],p=amParse(k);if(p.kind!==kind||!amExists(k))delete AM.picks[g]}
   const games=AM_ORDER.filter(g=>g!==AM.src.game);
-  el.innerHTML=games.map(g=>{const c=amCandidates(src,g);
+  el.innerHTML=games.map(g=>{const c=amCandidates(src,g);const picked=amPickedItem(src,g);const pk=picked&&picked.key;
+    const drop=arr=>pk?arr.filter(it=>it.key!==pk):arr;
     const sec=(t,arr)=>arr.length?'<div class="amsec">'+t+'</div>'+arr.map(it=>amCard(src,it)).join(''):'';
     return '<section class="amcol" data-game="'+g+'"><h3>'+esc(AM_GAMES[g].label)+' <span class="amdim">'+c.linked.length+' linked'+(c.sugg.length?' \u2022 '+c.sugg.length+' suggested':'')+'</span></h3>'+
-      '<div class="amother"><select class="ampick" data-tip="Link any '+esc(AM_GAMES[g].label)+' '+({spa:'animation',spf:'frame group',loose:'loose frame'}[AM.level]||'item')+'"><option value="">Other '+esc(AM_GAMES[g].label)+'\u2026</option>'+
+      '<div class="amother"><select class="ampick" data-tip="Show and play any '+esc(AM_GAMES[g].label)+' '+({spa:'animation',spf:'frame group',loose:'loose frame'}[AM.level]||'item')+', then Link it"><option value="">Other '+esc(AM_GAMES[g].label)+'\u2026</option>'+
       amOptions(g,c.all)+'</select><button class="amlinkpick" data-ico="link" data-ico-lock data-tip="Link the picked one to the source">Link</button></div>'+
-      sec('Linked',c.linked)+sec('Suggested',c.sugg)+sec('Candidates',c.cand)+
-      (c.linked.length+c.sugg.length+c.cand.length?'':'<div class="amdim">No candidates yet. Pick one above.</div>')+'</section>'}).join('');
+      sec('Picked',picked?[picked]:[])+sec('Linked',drop(c.linked))+sec('Suggested',drop(c.sugg))+sec('Candidates',drop(c.cand))+
+      (c.linked.length+c.sugg.length+c.cand.length+(picked?1:0)?'':'<div class="amdim">No candidates yet. Pick one above.</div>')+'</section>'}).join('');
   $$('#amcols .amcard').forEach(card=>{const k=card.dataset.key;amMountPreview(card.querySelector('canvas'),k,200,200);
     const q=s=>card.querySelector(s);
     if(q('.amlink'))q('.amlink').onclick=()=>amLink(src,k);
     if(q('.amunlink'))q('.amunlink').onclick=()=>amUnlink(src,k);
     if(q('.amappr'))q('.amappr').onclick=()=>{const s=AM.sug.byPair.get(amPair(src,k));if(s)amApproveSug(s)};
     if(q('.amrej'))q('.amrej').onclick=()=>amReject(src,k)});
-  $$('#amcols .amcol').forEach(col=>{const b=col.querySelector('.amlinkpick'),s=col.querySelector('.ampick');b.onclick=()=>{if(s.value)amLink(src,s.value);else amHint('Pick a target in the list first.')}})}
+  $$('#amcols .amcol').forEach(col=>{const g=col.dataset.game,b=col.querySelector('.amlinkpick'),s=col.querySelector('.ampick');
+    if(AM.picks[g]&&[...s.options].some(o=>o.value===AM.picks[g]))s.value=AM.picks[g];
+    s.onchange=()=>{if(s.value)AM.picks[g]=s.value;else delete AM.picks[g];amRender()};
+    b.onclick=()=>{if(s.value)amLink(src,s.value);else amHint('Pick a target in the list first.')}})}
 function amRenderLinks(){
   const C=AM.cls,lv=AM.level,kind=amKind(lv),cc=amClassConflicts();
   const cls=[...C.members.entries()].filter(([,m])=>amParse(m[0]).kind===kind);
@@ -403,7 +418,7 @@ function amKeyDown(e){
 }
 function amHelp(){modal('<h2>Animation Map</h2><ul>'+
  '<li><b>What it is</b>: links between the animations of 93G, 94G, 94S and 95 PC, in every direction (94G \u2194 93G / 94S / 95 PC, 95 PC \u2194 93G / 94G / 94S, and so on). The 93G set is the 93G exclusives plus the 93G animation tables. 93S was dropped, so a \u201c93S\u201d link in a note means 93G.</li>'+
- '<li><b>Pick a source</b> game and an animation on the left; the preview plays it. The three other games show as columns: <b>Linked</b>, <b>Suggested</b> and <b>Candidates</b> (ranked by census frame matches and by name), each with a preview. All previews use the same direction (compass) and the same clock, so they play in sync. <b>Restart</b> starts them together, <b>Step</b> pauses and steps the source one step.</li>'+
+ '<li><b>Pick a source</b> game and an animation on the left; the preview plays it. The three other games show as columns: <b>Linked</b>, <b>Suggested</b> and <b>Candidates</b> (ranked by census frame matches and by name), each with a preview. Picking an item in a column\'s <b>Other …</b> menu immediately shows and plays it as a <b>Picked</b> preview card with a Link button, at SPA, SPF and Loose levels. All previews use the same direction (compass) and the same clock, so they play in sync. <b>Restart</b> starts them together, <b>Step</b> pauses and steps the source one step.</li>'+
  '<li><b>SPA, SPF or Loose frames</b>: map whole animations (SPA), frame groups (SPF), or <b>Loose frames</b> (frames not referenced by any SPA in the game data; listed individually even when they sit inside a named SPF range). 95 PC loose frames respect the exclusives filter (the same subset the sheet shows). Named SPF groups come from the game data; frames with no SPF name are shown as frame ranges (<code>frames 406\u2013409</code>, id <code>#406-409</code>).</li>'+
  '<li><b>Link</b> / <b>Unlink</b>: a link is stored as an explicit, approved edge. Links are <b>transitive</b>: the classes are computed with union-find, so 93G\u201394G plus 94G\u201395 PC shows 93G and 95 PC as <i>inferred</i>, with the chain. Unlinking an edge recomputes the classes. An inferred pair cannot be unlinked directly: unlink one link of its chain.</li>'+
  '<li><b>SPA and SPF influence each other</b>: linking two SPAs suggests links between their frames and SPF groups (frames paired in sequence order for each direction both have). Linking SPF groups suggests links for the SPAs that use them when all, or most (at least half both ways), of their groups link. Suggestions show as <i>suggested</i> until you <b>Approve</b> or <b>Dismiss</b> them; a dismissed one is remembered.</li>'+
