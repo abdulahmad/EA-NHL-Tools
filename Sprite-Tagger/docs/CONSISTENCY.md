@@ -269,17 +269,63 @@ HOMEPALS-mapped rink colour (160, 64, 64) for 140 (and the matching zone-view va
 133-136), and in Genesis-ported modes `viaPC` overwrote 140 with Genesis 39 (skin dark).
 The eyes on SPAskate therefore were not brown.
 
-On SPAskate direction S (PC numbering from 0, the same as Studio):
+On SPAskate direction S (PC numbering from 0, the same as Studio). Coordinates are
+full-sprite (x, y) from the ISO picture, origin at the top-left:
 
-| frame | eye pixels | index | colour |
+| frame | eye pixels | stored index | on-screen colour |
 |---|---|---|---|
-| 61, 62, 63 | two pixels in the face (e.g. frame 61 at (8,4) and (10,4)) | **140** | (96, 56, 28) brown |
-| 64 | the same face holes | **0** | (0, 0, 0) black |
+| 60, 61, 62, 63, 65, 66 | 61: (7,4) (9,4); 62: (18,4) (20,4); 63: (9,4) (11,4); 65: (3,4) (5,4) | **140** (literal 140 in the RLE) | (96, 56, 28) brown |
+| 64 | (7,4) and (9,4) | **0** (literal 0x00 in the RLE) | **(0, 0, 0) black** |
+
+This was checked again against the retail ISO and the HOCKEY.EXE / C-port draw path,
+because a black frame in a four-frame skate cycle is easy to doubt if you remember the
+eyes as always brown. What the game draws is what matters, not only the stored index.
+The stored index on frame 64 is 0, and the draw path leaves it as black. It is not a
+tagger or Studio rendering bug, and the frame / pixel data was not changed.
+
+1. `050_099.PPV` tag `0064` (and `0060`–`0066`) decoded with the same signed-count SPIT
+   RLE the VGA blitter uses (`ppv95.decode_pic`, which matches `lib/pc95.js` `decodeSpit`
+   and `196_B4CD8_vga_blitters.asm`). The tagger cache `frames/95pc.frames.json` is
+   byte-identical to that ISO decode. Type 251, not raw type 123.
+2. A signed count of 0 ends the sprite (`or al, al` / `ret` at `loc_B4EB4`). A positive
+   count repeats the next colour; **only colour 0xFF is skipped** (`cmp al, 0FFh` / `je
+   loc_B4EFB`, which does `add edi, ecx` and does not write). A negative count is a
+   literal run. Index 0 is a colour, not a skip. Player-sprite transparent is 255;
+   Studio `lib/pc95.js` states the same: "The blitter skips index 255, and index 0 is
+   equipment black."
+3. The two eye holes on frame 64 are **literal 0x00** in a 10-byte literal run at
+   picture offset 54, description `0xF6` (signed -10):
+   `[156, 157, 165, 133, 0, 133, 0, 135, 162, 162]`. They are not 0xFF, and they are
+   not decoder fill (the bytes are in the file). Frame 64 has **no** pixel of index 140.
+   Neighbours 60–63 and 65–66 store literal 140 at the matching face holes.
+4. `DrawSprite` (`DrawSprite.c`), when `pal >= 0`, calls `sub_B4DD4` to copy the 256-byte
+   team remap (`byte_DC9D8` home, `byte_DC8D8` away) into `byte_D42E4` (`rep movsd`
+   ecx=0x40). The away table only shifts entries 0x90–0xFF by +0x40; the low half is
+   unchanged.
+5. The HOMEPALS remap (record bytes 192–447), in all 28 team records, has **map[0] = 0**.
+   (map[140] = 74 is the unused rink remap for eyes; display of 0–143 follows
+   `createjerseyShadowfixed.act`, as above. Index 0 is black in both the ACT and RINKPAL.)
+6. The remapped blitter is `sub_B4E50`. Frame 64's eye pixels take the literal path
+   `loc_B4F1F` / `loc_B4F2A`: `lodsb`; `mov al, [ebx+byte_D42E4]`; `stosb`. There is no
+   skip for colour 0.
+7. `LoadTeamPalette` (matched at 673C5) copies RINKPAL `Pal30` into `pal[0..0x17F]`.
+   `SetPalette768` / `sub_B4B88` writes that buffer to the VGA DAC. RINKPAL slot 0 is
+   (0, 0, 0) after the 6-bit `v * 4` scale.
+
+So the final on-screen colour of those two pixels on frame 64 is black. SPAskate
+(`PCSPA@1490`) direction S is frames 61–64 at 10 ticks each (60 Hz), so frame 64 is a
+regular 25 % of that cycle, not a dropped or unused picture.
+
+Census of all 1,134 player pictures in the retail PPV banks: 385 frames contain at least
+one 140 (160 of them have exactly two, the typical visible face); 749 have none (backs,
+goalie masks, refs, and other poses with no visible eyes). 0-coded eyes in a helmeted
+face slot are rare; frame 64 is the clear skate-south case.
 
 `palettes/locked_stock.json` (built by `scripts/build_locked_stock.py` from
 `createjerseyShadowfixed.act`) now writes 128-143 in every palette mode, after the chosen
 guide or team port, the same way `applyObjectPal` writes the other locked rink colours.
-`zones/pc95.json` is unchanged.
+`zones/pc95.json` is unchanged. Tagger and Studio already render index 0 as equipment
+black and 255 as transparent, which is what the game draws.
 
 ## Locked / stock colours (all four games)
 
@@ -306,7 +352,10 @@ ports) and are not locked. 95 PC 144-250 are team / crest / helmet / jersey zone
 locked.
 
 Sample 46 includes 95 PC frames 61-64 so the brown eyes (61-63) and the black eyes (64) are
-visible next to the helmet and shadow fixes.
+visible next to the helmet and shadow fixes. Sample 47 (`samples/47_95pc_eyes_frame64.png`,
+`scripts/pc95_eyes_frame64_image.py`) is the evidence sheet for the frame-64 check: ISO
+face grids with every raw index labelled, neighbours 61-65, the literal RLE run, and the
+draw-path functions and remap table above.
 
 ## Not audited yet
 
