@@ -119,26 +119,52 @@ function buildFilter(){
   const opts=[['all','All'],['untagged','Untagged (no value)'],['auto','Not reviewed yet'],['amb','Ambiguous / guessed'],['low','Low confidence (< 0.5)'],['rev','Reviewed'],['dirq','Direction: questionable']];
   if(L.values)for(const v of L.values)opts.push(['v:'+v,'= '+label(S.layer,v)]);
   for(const[v,t]of opts){const o=document.createElement('option');o.value=v;o.textContent=t;F.appendChild(o)}
-  // tag buttons
+  // tag buttons, in labelled groups that wrap as wholes (never split internally)
   const B=$('#tagbar');B.innerHTML='';
-  const csp=document.createElement('span');csp.className='lbl';csp.textContent='Set class on selected:';B.appendChild(csp);
+  const grp=(title)=>{
+    const g=document.createElement('span');g.className='grp';
+    const h=document.createElement('b');h.textContent=title;g.appendChild(h);
+    const c=document.createElement('span');c.className='ctl';g.appendChild(c);
+    B.appendChild(g);return c};
+  const btn=(parent,text,tip,fn,cls)=>{
+    const b=document.createElement('button');if(cls)b.className=cls;b.textContent=text;
+    if(tip)b.dataset.tip=tip;if(fn)b.onclick=fn;parent.appendChild(b);return b};
+
+  const classCtl=grp('Class');
   [['player','Player'],['goalie','Goalie'],['exclude','Excluded']].forEach(([v,lab])=>{
-    const b=document.createElement('button');b.className='val';b.textContent=lab;
-    b.dataset.tip='Set class = '+lab+' on the selected frames (reviewed; rebuilds will keep this)';
-    b.onclick=()=>setClass(v);B.appendChild(b)});
-  const qb=document.createElement('button');qb.id='qbtn';qb.textContent='Questionable';
-  qb.dataset.tip='Toggle a questionable flag on the direction of the selected frames. Does not change the direction value or the reviewed state.';
-  qb.onclick=toggleQ;B.appendChild(qb);
-  if(S.layer!=='class'){const sp=document.createElement('span');sp.className='lbl';sp.style.marginLeft='12px';sp.textContent='Set '+S.layer+' on selected:';B.appendChild(sp)}
-  const vals=L.kind==='region'||S.layer==='class'?[]:L.values;
-  vals.forEach((v,i)=>{const b=document.createElement('button');b.className='val';b.textContent=label(S.layer,v);b.dataset.tip='Set '+S.layer+' = '+v+' on the selected frames (key '+(i+1)+')';b.onclick=()=>setVal(v);B.appendChild(b)});
-  if(L.kind==='region'){
-    const sw=document.createElement('button');sw.textContent='Swap L \u21C4 R';sw.dataset.tip='Swap the _L and _R sub-zones on the selected frames';sw.onclick=swapLR;B.appendChild(sw);
+    btn(classCtl,lab,'Set class = '+lab+' on the selected frames (reviewed; rebuilds will keep this)',()=>setClass(v),'val')});
+
+  const vals=L.kind==='region'||S.layer==='class'?[]:L.values||[];
+  if(S.layer==='direction'&&vals.length){
+    const dirCtl=grp('Direction');
+    const compass=document.createElement('div');compass.className='compass';compass.setAttribute('role','group');compass.setAttribute('aria-label','Direction');
+    // 3x3 body-facing compass; the centre is a spacer so the eight directions never wrap.
+    const cells=['NW','N','NE','W',null,'E','SW','S','SE'];
+    cells.forEach(v=>{
+      if(!v){const mid=document.createElement('span');mid.className='compass-mid';mid.setAttribute('aria-hidden','true');compass.appendChild(mid);return}
+      const i=vals.indexOf(v);
+      const b=document.createElement('button');b.className='val';b.dataset.dir=v;
+      b.innerHTML='<span class="arr">'+(ARROW[v]||'')+'</span><span class="dlab">'+v+'</span>';
+      b.setAttribute('aria-label',v);
+      b.dataset.tip='Set direction = '+v+' on the selected frames'+(i>=0?' (key '+(i+1)+')':'');
+      b.onclick=()=>setVal(v);
+      compass.appendChild(b);
+    });
+    dirCtl.appendChild(compass);
+  }else if(vals.length){
+    const title=S.layer==='orientation'?'Orientation':('Set '+S.layer);
+    const ctl=grp(title);
+    vals.forEach((v,i)=>btn(ctl,label(S.layer,v),'Set '+S.layer+' = '+v+' on the selected frames (key '+(i+1)+')',()=>setVal(v),'val'));
   }
-  const acc=document.createElement('button');acc.textContent='Accept as correct';acc.dataset.tip='Mark the selected frames reviewed and keep their value (Enter)';acc.onclick=accept;B.appendChild(acc);
-  const cl=document.createElement('button');cl.textContent='Clear value';cl.dataset.tip='Remove the value on the selected frames (shows as untagged)';cl.onclick=()=>setVal(null);B.appendChild(cl);
-  const all=document.createElement('button');all.textContent='Select all shown';all.dataset.tip='Select every frame in the current view (Ctrl+A)';all.onclick=()=>{S.order.forEach(f=>S.sel.add(f));paintSel()};B.appendChild(all);
-  const zm=document.createElement('button');zm.textContent='Zoom frame';zm.dataset.tip='Open the selected (or first) frame big, for pixel work (Z or double-click)';zm.onclick=()=>openZoom([...S.sel][0]||S.order[0]);B.appendChild(zm);
+
+  const act=grp('Actions');
+  const qb=btn(act,'Questionable','Toggle a questionable flag on the direction of the selected frames. Does not change the direction value or the reviewed state.',toggleQ);
+  qb.id='qbtn';
+  if(L.kind==='region')btn(act,'Swap L \u21C4 R','Swap the _L and _R sub-zones on the selected frames',swapLR);
+  btn(act,'Accept as correct','Mark the selected frames reviewed and keep their value (Enter)',accept);
+  btn(act,'Clear value','Remove the value on the selected frames (shows as untagged)',()=>setVal(null));
+  btn(act,'Select all shown','Select every frame in the current view (Ctrl+A)',()=>{S.order.forEach(f=>S.sel.add(f));paintSel()});
+  btn(act,'Zoom frame','Open the selected (or first) frame big, for pixel work (Z or double-click)',()=>openZoom([...S.sel][0]||S.order[0]));
 }
 function shown(f){
   const e=T(f);if(!$$('.cls').some(c=>c.checked&&c.value===e.class.value))return false;
@@ -481,7 +507,7 @@ $('#helpbtn').onclick=()=>CZ.open?czHelp():modal('<h2>How to tag</h2><ul>'+
  '<li><b>Undo / Redo</b> (toolbar, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>) steps through every tag edit in this session (class, direction, questionable, accept, clear, paint, and bulk changes as one step). Undo still works after Save; unsaved is measured against the last save.</li>'+
  '<li><b>Filter</b> to one value (e.g. \u2191 N) to check all frames facing up at a glance, or to <i>Ambiguous</i> to work through the guesses, or <i>Direction: questionable</i>.</li>'+
  '<li><b>Select</b>: click, <kbd>Shift</kbd>+click for a range, <kbd>Ctrl</kbd>+click to add/remove, or drag a box on empty space. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all shown, <kbd>Esc</kbd> clears. Click a frame to fill the <b>right-hand Animations sidebar</b> (collapsible): SPF groups, SPA animations, a direction rose (solid = this frame belongs to that direction, hatched = it does not), and a playable preview that uses the current Colours palette and the table timings. The preview starts on its own when you click a frame or pick an animation or direction (Pause is still there). Its box stays a fixed size for that animation and direction, with each frame anchored on the sprite origin (0,0), not the puck hotspot; it scales to the sidebar width. Drag the left edge of the sidebar to resize it.</li>'+
- '<li><b>Retag</b>: the value buttons or keys <kbd>1</kbd>-<kbd>8</kbd>. <kbd>Enter</kbd> accepts the current values as correct.</li>'+
+ '<li><b>Retag</b>: the Direction group is a 3\u00d73 compass (NW N NE / W \u00b7 E / SW S SE) that stays together; or the value buttons for other layers; or keys <kbd>1</kbd>-<kbd>8</kbd>. <kbd>Enter</kbd> accepts the current values as correct.</li>'+
  '<li><b>Zoom a frame</b>: double-click or <kbd>Z</kbd> (not Ctrl+Z, which is Undo). Hover pixels to see their palette zone. <kbd>\u2190</kbd>/<kbd>\u2192</kbd> step frames.</li>'+
  '<li><b>Colour Zones</b> (toolbar button, Genesis sets): many sprites at up to 48x, highlight palette zones, name what is inside each zone, and label pixels with pencil / rectangle / polygon / magic select. Its <b>Help</b> (same button while the view is open) lists the keys. Saved to <code>data/&lt;game&gt;.zones.json</code>, not the tag file. Zone and sub-names are game-wide. <b>Left / right always means the player\'s own body side</b>, not the screen side, also on mirrored or flipped frames.</li>'+
  '<li><b>Size</b>: slider (up to 16x) or <kbd>Ctrl</kbd>+wheel. Scroll to pan. For more zoom use Colour Zones (48x).</li>'+

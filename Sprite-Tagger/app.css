@@ -23,19 +23,29 @@ code{font-family:var(--mono);font-size:.92em;color:var(--ice)}
 
 /* header: raised bar with a brand, small uppercase field labels above the controls */
 #top{position:sticky;top:0;z-index:5}
-#bar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-end;padding:8px 14px;background:linear-gradient(90deg,rgba(226,59,50,.14),transparent 220px),var(--raise);border-bottom:1px solid var(--line)}
+#bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:stretch;padding:8px 14px;background:linear-gradient(90deg,rgba(226,59,50,.14),transparent 220px),var(--raise);border-bottom:1px solid var(--line)}
 .brand{display:flex;flex-direction:column;justify-content:center;margin-right:6px}
 .brand h1{margin:0;font-size:17px;letter-spacing:.04em;font-weight:700}
 .brand span{font-size:12px;color:var(--muted)}
-.grp{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
-.grp>b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:650}
-.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:34px}
-.ctl label{display:inline-flex;gap:5px;align-items:center;font-size:14px}
-.right{margin-left:auto;flex-direction:row;align-items:stretch;gap:6px;flex-wrap:wrap;max-width:100%}
-.right .ctl{min-height:0}
-#tagbar{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;padding:7px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
-#tagbar .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:650;margin-right:2px}
+.grp{display:flex;flex-direction:column;gap:4px;align-items:stretch;flex:0 0 auto;max-width:100%}
+.grp>b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:650;line-height:1.2}
+/* Groups wrap as wholes: the inner control row never wraps. */
+.ctl{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;min-height:46px;flex:1 1 auto}
+.ctl label{display:inline-flex;gap:5px;align-items:center;font-size:14px;white-space:nowrap}
+.bar-acts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:stretch;max-width:100%}
+#bar select,#bar input[type=number]{min-height:46px}
+#tagbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:stretch;padding:7px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
 #tagbar button.val{min-width:52px;font-weight:650}
+
+/* 3x3 direction compass (NW N NE / W · E / SW S SE), never breaks. Sized after NHL9XStudio's .compass.
+   #tagbar is in the selectors so this wins over #tagbar button.val { min-width: 52px }. */
+#tagbar .compass{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,36px);gap:4px;flex:none}
+#tagbar .compass button{display:inline-flex;width:42px;height:36px;min-width:0;min-height:0;max-width:42px;padding:1px 0 0;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:10px;line-height:1.05;font-weight:700;white-space:nowrap}
+#tagbar .compass button[data-ico]::before{display:none}
+#tagbar .compass .arr{font-size:13px;line-height:1.1}
+#tagbar .compass .dlab{font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+#tagbar .compass button:hover .dlab,#tagbar .compass button.on .dlab{color:inherit}
+#tagbar .compass-mid{border-radius:8px;background:var(--raise-2);box-shadow:inset 0 0 0 1px var(--line)}
 #status{padding:3px 14px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #status b{color:var(--text)}
 #sheetwrap{position:relative;padding:10px 14px 80px;user-select:none}
@@ -138,9 +148,9 @@ table.adj .adjz{color:#7d8c98}
 body.cz #work,body.cz #tagbar,body.cz #sideopen,body.cz .sheetonly{display:none}
 #czview{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
 #czview[hidden]{display:none}
-#cztop{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-end;padding:7px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+#cztop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:stretch;padding:7px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
 #cztop .grp{gap:3px}
-#cztop .ctl{min-height:32px}
+#cztop .ctl{min-height:46px}
 #cztop button{padding:5px 9px}
 #czgoto{width:76px}
 #czcols{width:56px}
@@ -193,7 +203,7 @@ table.czlab{border-collapse:collapse;width:100%}table.czlab td{padding:2px 4px;b
 #game{width:208px}#palmode{width:216px}#vfilter{width:150px}#layer{width:116px}#team,#side{width:84px}
 body.cz .brand{display:none}
 body.cz #bar{padding:5px 14px;gap:4px 14px}
-body.cz .ctl{min-height:30px}
+body.cz .ctl{min-height:46px}
 #cztop{padding:5px 14px;gap:4px 12px}
 #cztop button,#cztop select,#cztop input[type=number]{padding:4px 8px;font-size:13px}
 #cztop .ctl{gap:4px}
@@ -224,8 +234,8 @@ body.cz .czonly{display:inline-flex}
    (the ".open-files > .ghost-btn, .modes button, .transport button" rule and
    the matching [data-ico]::before override). Icon on top, text below, same
    sizing and spacing. Applied to the header and toolbar icon buttons. */
-#bar .right > button,
-#tagbar button[data-ico],
+#bar .grp > .ctl > button,
+#tagbar > .grp > .ctl > button[data-ico],
 #cztop button[data-ico]:not(#czzout):not(#czzin) {
   flex-direction: column;
   align-items: center;
@@ -239,8 +249,8 @@ body.cz .czonly{display:inline-flex}
   text-align: center;
   white-space: normal;
 }
-#bar .right > button[data-ico]::before,
-#tagbar button[data-ico]::before,
+#bar .grp > .ctl > button[data-ico]::before,
+#tagbar > .grp > .ctl > button[data-ico]::before,
 #cztop button[data-ico]:not(#czzout):not(#czzin)::before {
   width: 18px;
   height: 18px;
@@ -248,13 +258,15 @@ body.cz .czonly{display:inline-flex}
   vertical-align: baseline;
 }
 
-/* Narrow widths: wrap groups instead of overflowing; shrink the wide selects. */
-#bar, #cztop, #tagbar { max-width: 100%; }
+/* Narrow widths: wrap whole groups, never the controls inside a group. Shrink the wide selects. */
+#bar, #cztop, #tagbar, .bar-acts { max-width: 100%; }
 @media (max-width: 1100px) {
-  #bar, #cztop { gap: 8px 10px; }
+  #bar, #cztop, #tagbar, .bar-acts { gap: 8px 12px; }
   #game, #palmode { width: min(216px, 100%); }
 }
 @media (max-width: 720px) {
   #bar, #cztop, #tagbar { padding-left: 8px; padding-right: 8px; }
   #game, #palmode, #vfilter, #layer { width: auto; max-width: 100%; }
+  /* Keep Colour Zones tool/mode/label groups on one line by tightening buttons slightly. */
+  #cztop button[data-ico]:not(#czzout):not(#czzin) { min-width: 48px; padding: 4px 4px 3px; }
 }
