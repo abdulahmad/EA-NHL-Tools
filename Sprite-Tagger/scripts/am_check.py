@@ -1,5 +1,5 @@
 """Headless check of the 95 PC exclusive subset and the Animation Map view + samples
-29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png (1000 px wide).
+29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png, 45_unsaved_prompt.png (1000 px wide).
 Needs serve.py on 127.0.0.1:8765 and playwright. Save requests are intercepted, so nothing on disk changes."""
 import os,glob,json
 from PIL import Image,ImageDraw,ImageFont
@@ -374,11 +374,76 @@ with sync_playwright() as p:
     ok(ap['r']==1 and ap['gsk']=='rejected','the rejected guess stays rejected')
     pg.keyboard.press('Control+z');pg.wait_for_timeout(200)
     ok(pg.evaluate("()=>AM.map.links.filter(l=>l.state==='approved').length")==0,'Ctrl+Z undoes the whole batch')
-    pg.keyboard.press('Escape');MODE['empty']=True
+    pg.keyboard.press('Escape')
+    if pg.evaluate("()=>!$('#modal').hidden&&!!document.querySelector('[data-leave]')"):pg.click('#leave-nosave');pg.wait_for_timeout(50)
+    MODE['empty']=True
     pg.goto(U+'?game=94S');pg.wait_for_selector('.cell',timeout=30000)
     ok(pg.evaluate("()=>$('#palmode').value")=='snesguide' and pg.evaluate("()=>S.pal[33]")==SG['33'],'tagger: 94S opens in the 94S guide palette')
     pg.select_option('#palmode','gpcguide');ok(pg.evaluate("()=>S.pal[44]")==json.load(open(os.path.join(ROOT,'palettes','port_pcguide_to_94s.json')))['colours']['44'],'tagger: 94S with the 95 PC guide uses port_pcguide_to_94s')
     pg.goto(U+'?game=93G');pg.wait_for_selector('.cell',timeout=30000);pg.select_option('#palmode','snesguide')
     ok(pg.evaluate("()=>S.pal[44]")==P2G['44'],'tagger: 93G with the 94S guide uses the Genesis port')
+    # ---------- unsaved-work prompt (views, game, beforeunload) ----------
+    pg.goto(U+'?game=94G');pg.wait_for_selector('.cell',timeout=30000)
+    ok(pg.evaluate('()=>workDirty()')==False and 'saved' in pg.inner_text('#status').lower(),'a freshly loaded 94G sheet is not unsaved')
+    blocked=pg.evaluate("()=>{const e=new Event('beforeunload',{cancelable:true});window.dispatchEvent(e);return e.defaultPrevented}")
+    ok(blocked==False,'beforeunload does not block when there is nothing unsaved')
+    pg.evaluate("""()=>{const f=S.order[0];S.sel=new Set([f]);const e=T(f);
+      e.class={value:'goalie',src:'human',conf:1,reviewed:true};afterEdit();render();paintSel()}""")
+    ok(pg.evaluate('()=>workDirty()&&tagsDirty()') and 'unsaved' in pg.inner_text('#status').lower(),
+       'editing a tag marks the status unsaved')
+    blocked=pg.evaluate("()=>{const e=new Event('beforeunload',{cancelable:true});window.dispatchEvent(e);return e.defaultPrevented}")
+    ok(blocked,'beforeunload is armed when the status shows unsaved')
+    pg.click('#czbtn');pg.wait_for_timeout(80)
+    dlg=pg.evaluate("""()=>({leave:!!document.querySelector('[data-leave]'),open:!$('#modal').hidden,
+      title:($('.leave-dialog h2')||{}).textContent,btns:[...document.querySelectorAll('.leave-actions button')].map(b=>b.textContent),
+      cz:CZ.open,am:AM.open,game:$('#game').value})""")
+    ok(dlg['leave'] and dlg['open'] and dlg['title']=='Unsaved work' and dlg['btns']==['Save',"Don't save",'Cancel']
+       and (not dlg['cz']) and (not dlg['am']) and dlg['game']=='94G',
+       'switching to Colour Zones with unsaved tags shows Save / Don\'t save / Cancel and stays on the sheet %s'%dlg)
+    pg.click('#leave-cancel');pg.wait_for_timeout(50)
+    ok(pg.evaluate("()=>!CZ.open&&!AM.open&&workDirty()&&$('#game').value==='94G'"),
+       'Cancel leaves unsaved work on the sheet')
+    # change game
+    pg.evaluate("()=>{const s=$('#game');s.value='93G';s.dispatchEvent(new Event('change',{bubbles:true}))}");pg.wait_for_timeout(80)
+    ok(pg.evaluate("()=>!$('#modal').hidden&&!!document.querySelector('[data-leave]')&&$('#game').value==='94G'&&S.game==='94G'"),
+       'changing game with unsaved work shows the dialog and keeps 94G')
+    pg.click('#leave-cancel');pg.wait_for_timeout(50)
+    ok(pg.evaluate("()=>S.game==='94G'&&$('#game').value==='94G'&&workDirty()"),'Cancel keeps the current game')
+    pg.evaluate("()=>{const s=$('#game');s.value='93G';s.dispatchEvent(new Event('change',{bubbles:true}))}");pg.click('#leave-nosave');pg.wait_for_function("()=>S.game==='93G'&&!workDirty()&&S.tags&&S.tags.game==='93G'",timeout=30000)
+    ok(pg.evaluate("()=>S.game==='93G'&&!workDirty()"),"Don't save switches game and loads 93G clean")
+    # Save, then a view switch proceeds
+    pg.goto(U+'?game=94G');pg.wait_for_selector('.cell',timeout=30000)
+    pg.evaluate("""()=>{const f=S.order[0];S.sel=new Set([f]);const e=T(f);
+      e.class={value:'goalie',src:'human',conf:1,reviewed:true};afterEdit();render()}""")
+    puts.clear();pg.click('#czbtn');pg.wait_for_selector('[data-leave]')
+    # screenshot the dialog
+    pg.evaluate('()=>document.activeElement.blur()');pg.mouse.move(5,5);pg.wait_for_timeout(200)
+    shot=os.path.join(OUT,'45_unsaved_prompt.png')
+    pg.screenshot(path=shot)
+    im=Image.open(shot).convert('RGB');W,H=im.size;band=96
+    out=Image.new('RGB',(W,H+band),(16,18,24));dr=ImageDraw.Draw(out)
+    f1=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',22)
+    f2=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',16)
+    dr.text((16,8),'Unsaved work  ·  Save / Don\'t save / Cancel',font=f1,fill=(255,230,80))
+    dr.text((16,40),'Shown before Back to sheet, Colour Zones, Animation Map, or changing game.',font=f2,fill=(230,230,230))
+    dr.text((16,64),'Reload or close still uses the browser leave prompt.',font=f2,fill=(230,230,230))
+    out.paste(im,(0,band));out.save(shot)
+    pg.click('#leave-save');pg.wait_for_timeout(300)
+    ok(pg.evaluate("()=>CZ.open&&!workDirty()") and any(n=='94g.tags.json' for n,_ in puts),
+       'Save writes the tags and then opens Colour Zones %s'%[n for n,_ in puts])
+    # AM unsaved -> Back to sheet
+    pg.click('#ambtn');pg.wait_for_function('()=>AM.loaded',timeout=60000);pg.wait_for_timeout(100)
+    pg.evaluate("()=>amLink('94G|spa|SPAskate','93G|spa|SPAskate')")
+    ok(pg.evaluate('()=>amDirty()&&workDirty()'),'a new Animation Map link is unsaved')
+    pg.keyboard.press('Escape');pg.wait_for_timeout(80)
+    ok(pg.evaluate("()=>AM.open&&!$('#modal').hidden&&!!document.querySelector('[data-leave]')"),
+       'Esc with unsaved Animation Map work shows the leave dialog and stays in the view')
+    pg.click('#leave-cancel');pg.wait_for_timeout(50)
+    ok(pg.evaluate("()=>AM.open&&$('#modal').hidden"),'Cancel on the leave dialog keeps Animation Map open')
+    pg.click('#ambtn');pg.wait_for_timeout(80)
+    ok(pg.evaluate("()=>AM.open&&!$('#modal').hidden&&!!document.querySelector('[data-leave]')"),
+       'Back to sheet with unsaved Animation Map work shows the leave dialog')
+    pg.click('#leave-nosave');pg.wait_for_timeout(50)
+    ok(pg.evaluate('()=>!AM.open')and pg.is_visible('#sheet'),"Don't save on Back to sheet returns to the sheet")
     ok(not errs,'no page errors '+str(errs))
     b.close()
