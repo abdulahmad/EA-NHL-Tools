@@ -1,10 +1,10 @@
-"""94S #236 SPAhipchkl SE: SNES 45 appears on the socks, not only the yoke.
+"""94S #236 SPAhipchkl SE: two stray 45 pixels in the socks (original-art slips).
 
 samples/74_snes_38_45_socks.png, at most 1000 px wide, kept short.
-The chest 38/45 on this frame are the inner and outer yoke (as on #21).
-Two 45 pixels sit in the socks, far from the shoulders/chest; those are
-ringed in bright yellow. Zone-view colours (high contrast).
-Frame pixels are not modified.
+SNES 38 and 45 are yoke-only. The chest 38/45 on this frame are the inner
+and outer yoke (as on #21). Two 45 pixels sit in the socks; Abdul judged
+them as artist errors, left untouched because frame pixels are never altered.
+Those two are ringed in bright yellow. Zone-view colours (high contrast).
 """
 import os
 from PIL import Image, ImageDraw
@@ -75,10 +75,10 @@ def main():
     H = header + body + legend
     im = Image.new('RGB', (W, H), G.BG)
     d = ImageDraw.Draw(im)
-    d.text((12, 6), 'SOCKS  —  SNES 45 is used here, not only on the yoke', fill=G.TITLE, font=F(22))
-    d.text((12, 38), '94S #236  SPAhipchkl SE. Zone-view colours. Yellow rings = 45 on the socks.', fill=G.SUB, font=F(16))
+    d.text((12, 6), 'STRAY 45s  —  original-art slips; SNES 38 / 45 are yoke-only', fill=G.TITLE, font=F(22))
+    d.text((12, 38), '94S #236  SPAhipchkl SE. Zone-view colours. Yellow rings = two stray 45s in the socks.', fill=G.SUB, font=F(16))
     d.text((12, 62), 'Chest 38 / 45 (not ringed) are the inner and outer yoke, as on #21.', fill=G.SUB, font=F(16))
-    d.text((12, 84), 'These two 45 pixels sit in the socks. They line up with 95 PC #227 socks 181 and 182.', fill=G.CYAN, font=F(15))
+    d.text((12, 84), 'Abdul judged these as artist errors. Left untouched: frame pixels are never altered.', fill=G.CYAN, font=F(15))
     y = header
     d.rectangle([0, y, W, y + body - 6], fill=(24, 27, 36))
     d.text((left, y + 4), 'Clean view', fill=G.MUTED, font=F(15))
@@ -88,7 +88,7 @@ def main():
     im.paste(grid, (gx, y + 24))
     y = header + body
     d.rectangle([0, y, W, H], fill=(22, 26, 34))
-    A.chip(d, 12, y + 8, pal[45], '45', 'outer yoke colour, here on the socks')
+    A.chip(d, 12, y + 8, pal[45], '45', 'outer yoke colour, here a stray on the socks')
     A.chip(d, 420, y + 8, pal[38], '38', 'inner yoke, on the chest only in this frame')
     if im.size[0] > 1000:
         raise SystemExit('too wide %s' % (im.size,))
