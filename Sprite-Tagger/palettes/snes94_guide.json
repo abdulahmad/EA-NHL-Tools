@@ -1,10 +1,10 @@
 {
  "format": "nhl-guide-palette",
- "version": 1,
+ "version": 2,
  "game": "94S",
- "name": "NHL 94 SNES guide palette (unique per index)",
- "about": "Unique guide colours for 94S sprite palette indices (tagger values 32+index). Locked indices keep the game colour: the value is identical in every team uniform palette. Changeable indices get unique colour-blind-safe colours (no red or green) placed for maximum luminance contrast between touching zones.",
- "source": "NHL94SNES src/routines/setup/setplayercolors.asm (SetTeamColors), src/data/gfx/HomeUniformPalettes.asm, AwayUniformPalettes.asm, Extracted/data/gfx/Pals/*.pal; adjacency from frames/94s.anim.frames.json",
+ "name": "NHL 94 SNES guide palette (shaded parts, Abdul Genesis hues)",
+ "about": "Guide colours for 94S sprite palette indices (tagger values 32+index), in the style of Abdul's Genesis guide: each part (jersey, pants, socks, helmet, armband/stripes) uses one hue, with light / medium / dark indices as brightness steps of that hue, so a sprite still looks normally shaded and each zone stays distinct enough to tell apart. Locked indices keep the SNES game colour. Mapped indices use Abdul's Genesis guide colour via zone_map.json. Ambiguous indices use the closest-role colour from his palettes and are marked guess. The previous unique-per-index \"corrupted\" palette is not kept in the picker.",
+ "source": "Abdul Genesis colours: palettes/abdul_genesis_fight_psd.json (from NHL-exclusive-sprites-PC-colors/abdul/abdul_expanded.psd). Mapping: palettes/zone_map.json. Locked colours: NHL94SNES src/routines/setup/setplayercolors.asm (SetTeamColors), Extracted/data/gfx/Pals/*.pal. Roles: team-palette ramps across the 56 uniforms, plus where each index sits on 94S frames (frames/94s.anim.frames.json).",
  "produced_by": "scripts/build_snes_guide.py",
  "locked_snes_indices": [
   0,
@@ -13,6 +13,95 @@
   14,
   15
  ],
+ "guesses": [
+  33,
+  36,
+  40,
+  42,
+  45
+ ],
+ "shade_groups": [
+  {
+   "part": "jersey / helmet / socks",
+   "hue": "blue (Abdul Genesis 45 / 43 / 44)",
+   "indices": [
+    45,
+    35,
+    43,
+    37,
+    44
+   ],
+   "shades": {
+    "45": "dark (guess)",
+    "35": "medium",
+    "43": "medium",
+    "37": "medium (socks)",
+    "44": "light"
+   }
+  },
+  {
+   "part": "armband / stripes (ramp B)",
+   "hue": "grey (Abdul Genesis 37 / 40 / 41)",
+   "indices": [
+    42,
+    40,
+    41
+   ],
+   "shades": {
+    "42": "medium-dark (guess)",
+    "40": "dark (guess)",
+    "41": "light"
+   }
+  },
+  {
+   "part": "colour C (helmet stripe)",
+   "hue": "dark blue (Abdul Genesis 42)",
+   "indices": [
+    38
+   ],
+   "shades": {
+    "38": "dark"
+   }
+  },
+  {
+   "part": "pants",
+   "hue": "grey (Abdul Genesis 35)",
+   "indices": [
+    36
+   ],
+   "shades": {
+    "36": "dark (guess); only pants index on SNES"
+   }
+  },
+  {
+   "part": "skate",
+   "hue": "grey (Abdul Genesis 33)",
+   "indices": [
+    33
+   ],
+   "shades": {
+    "33": "dark (guess)"
+   }
+  },
+  {
+   "part": "locked (game colours kept)",
+   "hue": "SNES stock",
+   "indices": [
+    32,
+    34,
+    39,
+    46,
+    47
+   ],
+   "shades": {
+    "32": "transparent",
+    "34": "black",
+    "39": "skin",
+    "46": "stick",
+    "47": "ice shadow"
+   }
+  }
+ ],
  "colours": {
   "32": [
    148,
@@ -20,9 +109,9 @@
    255
   ],
   "33": [
-   0,
-   225,
-   255
+   36,
+   36,
+   36
   ],
   "34": [
    0,
@@ -30,24 +119,24 @@
    0
   ],
   "35": [
-   255,
-   150,
-   0
+   108,
+   108,
+   252
   ],
   "36": [
-   255,
-   120,
-   210
+   72,
+   72,
+   72
   ],
   "37": [
-   190,
-   90,
-   255
+   108,
+   108,
+   252
   ],
   "38": [
-   150,
-   150,
-   150
+   36,
+   36,
+   252
   ],
   "39": [
    197,
@@ -55,34 +144,34 @@
    131
   ],
   "40": [
-   0,
-   60,
-   140
+   180,
+   180,
+   180
   ],
   "41": [
-   110,
-   60,
-   0
+   216,
+   216,
+   216
   ],
   "42": [
-   255,
-   255,
-   255
+   144,
+   144,
+   144
   ],
   "43": [
-   255,
-   230,
-   0
+   108,
+   108,
+   252
   ],
   "44": [
-   0,
-   110,
-   255
+   144,
+   144,
+   252
   ],
   "45": [
-   0,
-   150,
-   170
+   72,
+   72,
+   252
   ],
   "46": [
    156,
@@ -106,6 +195,8 @@
     255
    ],
    "role": "transparent (sprite colour 0, never drawn)",
+   "part": "transparent",
+   "guess": false,
    "source": "colour 0 of an SNES sprite palette is transparent"
   },
   {
@@ -113,12 +204,40 @@
    "snes_index": 1,
    "locked": false,
    "rgb": [
-    0,
-    225,
-    255
+    36,
+    36,
+    36
    ],
+   "role": "skate blade",
+   "shade": "dark",
+   "part": "skate",
+   "guess": true,
+   "genesis_colour": 33,
+   "source": "guess: zone_map lists 33 as ambiguous (overlap 0.20 with Genesis 33). Closest role is skate blade: the index is a near-locked light grey in 55/56 team palettes (BOSh is the one darker grey), sits on the skates, and is the most frequent neighbour of the black outline (34). Colour is Abdul Genesis 33 (36,36,36), not the in-game light grey.",
    "team_colours": 2,
-   "source": "changeable: 2 different colours across the 56 team palettes"
+   "zone_map": {
+    "overlap": [
+     [
+      33,
+      0.2
+     ],
+     [
+      43,
+      0.18
+     ],
+     [
+      41,
+      0.15
+     ]
+    ],
+    "team_colour_closest": [
+     38,
+     46
+    ],
+    "pixels": 7259,
+    "genesis": null,
+    "evidence": "ambiguous"
+   }
   },
   {
    "index": 34,
@@ -129,56 +248,170 @@
     0,
     0
    ],
-   "source": "same colour in all 56 Home/AwayUniformPalettes entries (Extracted/data/gfx/Pals/<team>h.pal, <team>v.pal), copied to CGRAM rows 12/13 by SetTeamColors in src/routines/setup/setplayercolors.asm",
-   "role": "black (outline)"
+   "role": "black (outline, gloves, boots, eyes on some frames)",
+   "part": "black",
+   "guess": false,
+   "source": "same colour in all 56 Home/AwayUniformPalettes entries (Extracted/data/gfx/Pals/<team>h.pal, <team>v.pal), copied to CGRAM rows 12/13 by SetTeamColors in src/routines/setup/setplayercolors.asm"
   },
   {
    "index": 35,
    "snes_index": 3,
    "locked": false,
    "rgb": [
-    255,
-    150,
-    0
+    108,
+    108,
+    252
    ],
+   "role": "jersey / sleeves medium",
+   "shade": "medium",
+   "part": "jersey / helmet / socks",
+   "guess": false,
+   "genesis_colour": 43,
+   "source": "zone_map 35 -> Genesis 43 (jersey medium, overlap corroborated by team colours). Spatially the sleeves and sides of the torso. Same blue as 43; in team palettes 35 equals jersey light (44) in 55/56 cases, so the guide uses the mapped medium step so this zone stays a distinct shade of the jersey hue.",
    "team_colours": 17,
-   "source": "changeable: 17 different colours across the 56 team palettes"
+   "zone_map": {
+    "overlap": [
+     [
+      43,
+      0.31
+     ],
+     [
+      44,
+      0.3
+     ],
+     [
+      41,
+      0.09
+     ]
+    ],
+    "team_colour_closest": [
+     44,
+     43
+    ],
+    "pixels": 9463,
+    "genesis": 43,
+    "evidence": "overlap corroborated by team colours"
+   }
   },
   {
    "index": 36,
    "snes_index": 4,
    "locked": false,
    "rgb": [
-    255,
-    120,
-    210
+    72,
+    72,
+    72
    ],
+   "role": "pants dark",
+   "shade": "dark",
+   "part": "pants",
+   "guess": true,
+   "genesis_colour": 35,
+   "source": "guess: zone_map lists 36 as ambiguous (overlap 0.32/0.23/0.21 with Genesis pants 36/37/35; team colours closest to 35 and 34). Role is pants: pixels sit on the hips and legs (median relative y 0.57), and the colour is very dark (equal to black in 27/56 palettes, median luminance 0.004). Closest role colour is Abdul Genesis 35, pants dark (72,72,72). SNES has only this one pants index.",
    "team_colours": 17,
-   "source": "changeable: 17 different colours across the 56 team palettes"
+   "zone_map": {
+    "overlap": [
+     [
+      36,
+      0.32
+     ],
+     [
+      37,
+      0.23
+     ],
+     [
+      35,
+      0.21
+     ]
+    ],
+    "team_colour_closest": [
+     35,
+     34
+    ],
+    "pixels": 12579,
+    "genesis": null,
+    "evidence": "ambiguous"
+   }
   },
   {
    "index": 37,
    "snes_index": 5,
    "locked": false,
    "rgb": [
-    190,
-    90,
-    255
+    108,
+    108,
+    252
    ],
+   "role": "socks (jersey hue, medium)",
+   "shade": "medium",
+   "part": "jersey / helmet / socks",
+   "guess": false,
+   "genesis_colour": 43,
+   "source": "zone_map 37 -> Genesis 43 (jersey medium, overlap corroborated by team colours). Spatially the socks (median relative y 0.70). Genesis paints socks with the jersey indices, so the guide uses that same blue at the medium step; team palettes usually give 37 the jersey-light colour.",
    "team_colours": 20,
-   "source": "changeable: 20 different colours across the 56 team palettes"
+   "zone_map": {
+    "overlap": [
+     [
+      43,
+      0.21
+     ],
+     [
+      44,
+      0.14
+     ],
+     [
+      42,
+      0.14
+     ]
+    ],
+    "team_colour_closest": [
+     44,
+     43
+    ],
+    "pixels": 8198,
+    "genesis": 43,
+    "evidence": "overlap corroborated by team colours"
+   }
   },
   {
    "index": 38,
    "snes_index": 6,
    "locked": false,
    "rgb": [
-    150,
-    150,
-    150
+    36,
+    36,
+    252
    ],
+   "role": "helmet stripe (colour C)",
+   "shade": "dark",
+   "part": "colour C (trim)",
+   "guess": false,
+   "genesis_colour": 42,
+   "source": "zone_map 38 -> Genesis 42 (colour C / stripes, strong overlap 0.62). Spatially a stripe on top of the helmet (median relative y 0.22). Colour is Abdul Genesis 42 (36,36,252), a darker step of the jersey blue, so the stripe reads as shading on the helmet.",
    "team_colours": 26,
-   "source": "changeable: 26 different colours across the 56 team palettes"
+   "zone_map": {
+    "overlap": [
+     [
+      42,
+      0.62
+     ],
+     [
+      41,
+      0.1
+     ],
+     [
+      43,
+      0.07
+     ]
+    ],
+    "team_colour_closest": [
+     42,
+     44
+    ],
+    "pixels": 5569,
+    "genesis": 42,
+    "evidence": "strong overlap"
+   }
   },
   {
    "index": 39,
@@ -189,80 +422,250 @@
     148,
     131
    ],
-   "source": "same colour in all 56 Home/AwayUniformPalettes entries (Extracted/data/gfx/Pals/<team>h.pal, <team>v.pal), copied to CGRAM rows 12/13 by SetTeamColors in src/routines/setup/setplayercolors.asm",
-   "role": "skin"
+   "role": "skin",
+   "part": "skin",
+   "guess": false,
+   "source": "same colour in all 56 Home/AwayUniformPalettes entries (Extracted/data/gfx/Pals/<team>h.pal, <team>v.pal), copied to CGRAM rows 12/13 by SetTeamColors in src/routines/setup/setplayercolors.asm"
   },
   {
    "index": 40,
    "snes_index": 8,
    "locked": false,
    "rgb": [
-    0,
-    60,
-    140
+    180,
+    180,
+    180
    ],
+   "role": "armband / stripes dark (ramp B)",
+   "shade": "dark",
+   "part": "armband / stripes (ramp B)",
+   "guess": true,
+   "genesis_colour": 40,
+   "source": "guess: zone_map lists 40 as ambiguous (overlap 0.22/0.21/0.16 with Genesis 43/40/44; team colours closest to 40 and 41, ramp B). With 41 and 42 it forms the light/medium/dark bands of the armband and waist stripe (visible as three stacked bands on the back and arm). Closest role colour is Abdul Genesis 40, ramp B dark (180,180,180).",
    "team_colours": 35,
-   "source": "changeable: 35 different colours across the 56 team palettes"
+   "zone_map": {
+    "overlap": [
+     [
+      43,
+      0.22
+     ],
+     [
+      40,
+      0.21
+     ],
+     [
+      44,
+      0.16
+     ]
+    ],
+    "team_colour_closest": [
+     40,
+     41
+    ],
+    "pixels": 7449,
+    "genesis": null,
+    "evidence": "ambiguous"
+   }
   },
   {
    "index": 41,
    "snes_index": 9,
    "locked": false,
    "rgb": [
-    110,
-    60,
-    0
+    216,
+    216,
+    216
    ],
+   "role": "armband / stripes light (ramp B)",
+   "shade": "light",
+   "part": "armband / stripes (ramp B)",
+   "guess": false,
+   "genesis_colour": 41,
+   "source": "zone_map 41 -> Genesis 41 (ramp B light, overlap corroborated by team colours). Spatially the light band of the armband and waist stripe. Colour is Abdul Genesis 41 (216,216,216).",
    "team_colours": 35,
-   "source": "changeable: 35 different colours across the 56 team palettes"
+   "zone_map": {
+    "overlap": [
+     [
+      41,
+      0.26
+     ],
+     [
+      40,
+      0.19
+     ],
+     [
+      43,
+      0.13
+     ]
+    ],
+    "team_colour_closest": [
+     40,
+     41
+    ],
+    "pixels": 4607,
+    "genesis": 41,
+    "evidence": "overlap corroborated by team colours"
+   }
   },
   {
    "index": 42,
    "snes_index": 10,
    "locked": false,
    "rgb": [
-    255,
-    255,
-    255
+    144,
+    144,
+    144
    ],
+   "role": "armband / stripes medium-dark (ramp B)",
+   "shade": "medium-dark",
+   "part": "armband / stripes (ramp B)",
+   "guess": true,
+   "genesis_colour": 37,
+   "source": "guess: zone_map lists 42 as ambiguous (overlap 0.23/0.17/0.15 with Genesis 42/41/40). Role analysis puts it in the same part as 40 and 41: it is the lowest of the three stacked waist/arm stripe bands. Abdul's ramp B only has two greys (180 and 216); the next darker grey in his palette is Genesis 37, pants light (144,144,144), used here as the dark step of the armband so the three bands stay one hue, differentiated by brightness.",
    "team_colours": 35,
-   "source": "changeable: 35 different colours across the 56 team palettes"
+   "zone_map": {
+    "overlap": [
+     [
+      42,
+      0.23
+     ],
+     [
+      41,
+      0.17
+     ],
+     [
+      40,
+      0.15
+     ]
+    ],
+    "team_colour_closest": [
+     39,
+     41
+    ],
+    "pixels": 8048,
+    "genesis": null,
+    "evidence": "ambiguous"
+   }
   },
   {
    "index": 43,
    "snes_index": 11,
    "locked": false,
    "rgb": [
-    255,
-    230,
-    0
+    108,
+    108,
+    252
    ],
+   "role": "jersey / helmet medium",
+   "shade": "medium",
+   "part": "jersey / helmet / socks",
+   "guess": false,
+   "genesis_colour": 43,
+   "source": "zone_map 43 -> Genesis 43 (jersey medium, overlap corroborated by team colours). Always the same hue as 44 and darker than 44 in all 56 team palettes (the darker jersey/helmet shade). Colour is Abdul Genesis 43 (108,108,252).",
    "team_colours": 18,
-   "source": "changeable: 18 different colours across the 56 team palettes"
+   "zone_map": {
+    "overlap": [
+     [
+      43,
+      0.36
+     ],
+     [
+      44,
+      0.29
+     ],
+     [
+      45,
+      0.18
+     ]
+    ],
+    "team_colour_closest": [
+     45,
+     43
+    ],
+    "pixels": 10624,
+    "genesis": 43,
+    "evidence": "overlap corroborated by team colours"
+   }
   },
   {
    "index": 44,
    "snes_index": 12,
    "locked": false,
    "rgb": [
-    0,
-    110,
-    255
+    144,
+    144,
+    252
    ],
+   "role": "jersey / helmet light",
+   "shade": "light",
+   "part": "jersey / helmet / socks",
+   "guess": false,
+   "genesis_colour": 44,
+   "source": "zone_map 44 -> Genesis 44 (jersey light, strong overlap 0.57). Highlights on the helmet and jersey, and the back panel. Colour is Abdul Genesis 44 (144,144,252).",
    "team_colours": 17,
-   "source": "changeable: 17 different colours across the 56 team palettes"
+   "zone_map": {
+    "overlap": [
+     [
+      44,
+      0.57
+     ],
+     [
+      43,
+      0.21
+     ],
+     [
+      41,
+      0.06
+     ]
+    ],
+    "team_colour_closest": [
+     44,
+     43
+    ],
+    "pixels": 9544,
+    "genesis": 44,
+    "evidence": "strong overlap"
+   }
   },
   {
    "index": 45,
    "snes_index": 13,
    "locked": false,
    "rgb": [
-    0,
-    150,
-    170
+    72,
+    72,
+    252
    ],
+   "role": "jersey / helmet dark",
+   "shade": "dark",
+   "part": "jersey / helmet / socks",
+   "guess": true,
+   "genesis_colour": 45,
+   "source": "guess: zone_map lists 45 as ambiguous (overlap 0.35/0.22/0.12 with Genesis 41/42/43; team colours closest to 44 and 43, the jersey pair). Spatially on the helmet (median relative y 0.26) and a frequent neighbour of the helmet stripe (38). Closest role colour is Abdul Genesis 45, jersey / helmet dark (72,72,252), the dark step of the jersey blue.",
    "team_colours": 24,
-   "source": "changeable: 24 different colours across the 56 team palettes"
+   "zone_map": {
+    "overlap": [
+     [
+      41,
+      0.35
+     ],
+     [
+      42,
+      0.22
+     ],
+     [
+      43,
+      0.12
+     ]
+    ],
+    "team_colour_closest": [
+     44,
+     43
+    ],
+    "pixels": 4387,
+    "genesis": null,
+    "evidence": "ambiguous"
+   }
   },
   {
    "index": 46,
@@ -273,8 +676,10 @@
     115,
     41
    ],
-   "source": "same colour in all 56 Home/AwayUniformPalettes entries (Extracted/data/gfx/Pals/<team>h.pal, <team>v.pal), copied to CGRAM rows 12/13 by SetTeamColors in src/routines/setup/setplayercolors.asm",
-   "role": "stick"
+   "role": "stick",
+   "part": "stick",
+   "guess": false,
+   "source": "same colour in all 56 Home/AwayUniformPalettes entries (Extracted/data/gfx/Pals/<team>h.pal, <team>v.pal), copied to CGRAM rows 12/13 by SetTeamColors in src/routines/setup/setplayercolors.asm"
   },
   {
    "index": 47,
@@ -285,111 +690,10 @@
     148,
     180
    ],
-   "source": "same colour in all 56 Home/AwayUniformPalettes entries (Extracted/data/gfx/Pals/<team>h.pal, <team>v.pal), copied to CGRAM rows 12/13 by SetTeamColors in src/routines/setup/setplayercolors.asm",
-   "role": "ice shadow / spray"
+   "role": "ice shadow / spray",
+   "part": "ice",
+   "guess": false,
+   "source": "same colour in all 56 Home/AwayUniformPalettes entries (Extracted/data/gfx/Pals/<team>h.pal, <team>v.pal), copied to CGRAM rows 12/13 by SetTeamColors in src/routines/setup/setplayercolors.asm"
   }
- ],
- "adjacency_top": [
-  [
-   33,
-   34,
-   24125
-  ],
-  [
-   43,
-   44,
-   20470
-  ],
-  [
-   40,
-   42,
-   16787
-  ],
-  [
-   41,
-   42,
-   12908
-  ],
-  [
-   38,
-   45,
-   10381
-  ],
-  [
-   34,
-   47,
-   8158
-  ],
-  [
-   34,
-   46,
-   7103
-  ],
-  [
-   34,
-   37,
-   6847
-  ],
-  [
-   36,
-   41,
-   5708
-  ],
-  [
-   33,
-   47,
-   5303
-  ],
-  [
-   40,
-   43,
-   5227
-  ],
-  [
-   35,
-   41,
-   5183
-  ],
-  [
-   35,
-   40,
-   4937
-  ],
-  [
-   34,
-   35,
-   4870
-  ],
-  [
-   35,
-   43,
-   4587
-  ],
-  [
-   37,
-   42,
-   4294
-  ],
-  [
-   35,
-   45,
-   4292
-  ],
-  [
-   37,
-   40,
-   4000
-  ],
-  [
-   33,
-   40,
-   3926
-  ],
-  [
-   44,
-   45,
-   3904
-  ]
- ],
- "min_luminance_gap_top20": 0.058
+ ]
 }

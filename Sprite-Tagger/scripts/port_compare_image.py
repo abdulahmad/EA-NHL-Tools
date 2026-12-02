@@ -16,7 +16,7 @@ sg=cols('palettes/snes94_guide.json');pmap=J('palettes/pc_to_genesis_map.json')[
 pc_from_gen=lambda P:{p:P[g] for p,g in enumerate(pmap) if g>=0 and g in P}
 ROWS=[("Abdul's Genesis",{'94G':abd,'94S':cols('palettes/port_abdulgen_to_94s.json'),'95PC':pc_from_gen(abd)}),
       ('95 PC guide',{'94G':cols('palettes/unique_pc_to_genesis.json'),'94S':cols('palettes/port_pcguide_to_94s.json'),'95PC':pcg}),
-      ('94S guide (new)',{'94G':cols('palettes/port_snesguide_to_94g.json'),'94S':sg,'95PC':cols('palettes/port_snesguide_to_95pc.json')})]
+      ('94S guide',{'94G':cols('palettes/port_snesguide_to_94g.json'),'94S':sg,'95PC':cols('palettes/port_snesguide_to_95pc.json')})]
 NOTE={'94G':'native / ported','94S':'','95PC':''}
 S=4;CW=300;RH=236;W=1000;H=110+RH*3+50
 im=Image.new('RGB',(W,H),(20,22,28));dr=ImageDraw.Draw(im)
