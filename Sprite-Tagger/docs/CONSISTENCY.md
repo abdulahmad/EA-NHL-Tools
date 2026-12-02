@@ -419,7 +419,7 @@ Abdul answered the questions on samples 53–55. The confirmed maps, for **goali
 | 0, 151, 152 | 34 | Many-to-one onto locked SNES 34 (skate / stick tape, black). On players, 151/152 are arm stripe 2. |
 | 185 | 40 | On players, 40 is already PC 185, so the goalie map and the player port agree. |
 | 181 | 37 | Confirmed (was tentative). On players, 37 stays PC 182 (socks medium). |
-| 146 | 35 | Forearm light on players; also glove/blocker on goalies. Shared player port (not goalie-only). |
+| 146 | 35 | Forearm light on players; also glove/blocker on goalies. 35 is the whole arm base (144-146 and 156-158); see the follow-up below. |
 
 **146 → 35 (shared player port):** Abdul confirmed “SNES 35 maps to PC 146” on the player celebrate pair (samples 65–68, 95 PC #193 vs 94S #194). 146 is forearm light on players and also appears on goalies as glove/blocker, so the mapping is in the shared 95 PC ↔ 94S player ports (`port_pcguide_to_94s.json` slot 35, `port_snesguide_to_95pc.json` index 146) as well as `goalie_pc_snes_map.json`. It does not collide with a confirmed player-port mapping: slot 35 had been getting PC 166 (jersey medium) only through the census path SNES 35 → Genesis 43 → most-pixel PC 166, and SNES 43 already holds 166. The earlier hold (“SNES 31”, which is not a team slot) is cleared. **Reverse direction:** 146 is the only PC index that supplies SNES 35.
 
@@ -456,6 +456,17 @@ Abdul gave three more mappings from the back-facing grids (samples 60 and 61), s
 - **PC 146 → SNES 35**, confirmed on that celebrate pair. Applied to the shared player port and the goalie map. Sample 69 is a before/after of the new mapping on #193, #194 and goalie #418.
 
 Open: none from this crop. 159 on #418 is still untagged (see the glove/arm note above).
+
+### GEO-42 follow-up: SNES 35 is the arm base, and the three stripe zones (2 Dec 2026, after PR #246)
+
+Abdul (colour-blind) saw 94S #194 in the 95 PC guide with cream / pink forearms that looked like a separate zone, and top and bottom stripes that looked the same. Findings, from the code and the frame census (457 linked 94S / 95 PC pairs, aligned by silhouette; sample 70):
+
+- **SNES 35 is the whole arm base**, forearm and upper arm (sleeves), one SNES zone for six PC indices: PC 144–146 (forearm) and 156–158 (upper arm). 35 is 37–64% of each of those PC indices and only 3–9% of jersey 165–167, so it is **not** the torso sides and not jersey dark. The torso sides on #194 are 43 / 44. On #194 itself: 35 ×35 on the arms (forearm rows 17, upper arm 18), 43 ×29 and 44 ×19 on the torso.
+- **Wrong side fixed:** #246 coloured 35 with PC 146 (pink) only because Abdul confirmed 35 = 146; 146 is one of six PC indices in that zone. Going to 94S, slot 35 now takes a red from the upper-arm area (**PC 157**, upper arm medium, as Abdul suggested). Going to 95 PC, all six arm indices (144, 145, 146, 156, 157, 158) take the SNES guide 35 colour; before, 144 / 158 were the 45 shade and 145 / 157 the 43 shade, 156 the 44 shade (jersey blues), which the census does not support. `genesis_45_pc_shade_map` still covers 167 and 191. The Genesis 94G port is unchanged.
+- **Goalie map unchanged:** 146 → 35 (`snes_primary['35']='146'`) only decides goalie frames, and there is no conflict: it is the same zone (arm / glove), coloured by the goalie map on goalie frames and by the shared port on players, as 33 is.
+- **Stripes:** SNES has three stripe zones, 40 (top), 42 (middle), 41 (bottom). In the PC guide on 94S they were navy (PC 185), orange (PC 188) and dark red (147, via the census). They were three different RGB values, but 41 and 40 were both very dark, and with the new red arm zone next to it 41 was too close to 35. 41 is now PC 160 (shoulder patch, (210, 210, 0)), a light colour no other 94S zone uses (the PC bottom-stripe families, arm stripe 3 and waist 3, are dark red and saturated blue). Top, middle and bottom now differ in hue and in lightness. A test checks that the 94S PC-guide team zones are unique. The 94S guide on 95 PC keeps its three grey steps (40 = 180, 42 = 144, 41 = 216); not changed here.
+- The role text for 35 is "sleeves / arm base: forearm and upper arm (PC 144-146, 156-158)"; the zone file's own label for 35 on 94S ("pants dark") is still the Genesis leftover and is flagged in the grids.
+- Changed by editing `build_palette_ports.py` and running it (`pc_to_snes_role_map` 35 / 41, `reverse_pc`); sample 70 and `scripts/arm_zone_35_image.py`.
 
 ## Animation name conflicts in the approved links (GEO-43, phase 1: report only; phase 2 below)
 
