@@ -5,7 +5,7 @@
  "source": "snesguide",
  "target": "95PC",
  "produced_by": "scripts/build_palette_ports.py",
- "note": "PC index -> Genesis zone (pc_to_genesis_map.json) -> SNES index -> SNES guide colour; locked PC indices keep the game colour. PC indices with no Genesis zone are left out. Confirmed SNES stripe roles (40/42/41) then override the matching 95 PC stripe zones (arm 1/2/3, waist 1/2/3, socks 1/2, pants stripe 2/1) from zone_map.json stripe_role_map, so waist and arm bands are not collapsed through shared Genesis ramps. helmet_role_map then maps PC 190 / 191 to SNES guide 43 (helmet medium) and 45 (helmet dark), because Genesis 45 has no unique SNES census index. pants_role_map maps PC 177 / 180 to SNES 36 (pants). socks_base_role_map maps PC 181-183 to SNES 37 (socks base). genesis_45_pc_shade_map maps PC 144 / 158 / 167 (and 191) to SNES guide 45, the dark step of that hue, so forearm / upper-arm / jersey dark are not left on zone-view. pc_to_snes_role_map entries marked reverse then map that PC index to the SNES guide colour (PC 146 takes SNES 35).",
+ "note": "PC index -> Genesis zone (pc_to_genesis_map.json) -> SNES index -> SNES guide colour; locked PC indices keep the game colour. PC indices with no Genesis zone are left out. Confirmed SNES stripe roles (40/42/41) then override the matching 95 PC stripe zones (arm 1/2/3, waist 1/2/3, socks 1/2, pants stripe 2/1) from zone_map.json stripe_role_map, so waist and arm bands are not collapsed through shared Genesis ramps. helmet_role_map then maps PC 190 / 191 to SNES guide 43 (helmet medium) and 45 (helmet dark), because Genesis 45 has no unique SNES census index. pants_role_map maps PC 177 / 180 to SNES 36 (pants). socks_base_role_map maps PC 181-183 to SNES 37 (socks base). genesis_45_pc_shade_map maps PC 144 / 158 / 167 (and 191) to SNES guide 45, the dark step of that hue, so forearm / upper-arm / jersey dark are not left on zone-view. pc_to_snes_role_map reverse_pc lists then map those PC indices to the SNES guide colour (PC 144/145/146 and 156/157/158 take SNES 35, the arm base).",
  "colours": {
   "0": [
    0,
@@ -728,13 +728,13 @@
    0
   ],
   "144": [
-   72,
-   72,
+   180,
+   180,
    252
   ],
   "145": [
-   108,
-   108,
+   180,
+   180,
    252
   ],
   "146": [
@@ -788,18 +788,18 @@
    180
   ],
   "156": [
-   144,
-   144,
+   180,
+   180,
    252
   ],
   "157": [
-   108,
-   108,
+   180,
+   180,
    252
   ],
   "158": [
-   72,
-   72,
+   180,
+   180,
    252
   ],
   "159": [

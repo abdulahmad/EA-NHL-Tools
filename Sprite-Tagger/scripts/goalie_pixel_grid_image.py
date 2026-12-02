@@ -134,7 +134,7 @@ def role_text(game, idx, names, parts_mode=None):
     # Goalie-only maps (145→42, 151→34, …) stay off those frames; goalie grids already
     # get every arrow from load_goalie_parts when parts_mode is 'goalie'.
     if game == '95PC' and parts_mode != 'goalie':
-        shared = {146: '→35'}
+        shared = {i: '→35' for i in (144, 145, 146, 156, 157, 158)}  # arm base: one SNES zone
         if idx in shared and shared[idx] not in (extra or ''):
             extra = (extra + '; ' if extra else '  ·  ') + shared[idx]
     if game != '94S':
@@ -153,8 +153,8 @@ def role_text(game, idx, names, parts_mode=None):
         text = '%s  (zone file still says “%s”)' % (guide, zname)
     prim = J('palettes/goalie_pc_snes_map.json').get('snes_primary') or {}
     # Only annotate the new 35 ← 146 mapping here; older confirmed slots already have their own labels.
-    if str(idx) == '35' and str(idx) in prim:
-        text += '  ·  PC %s' % prim[str(idx)]
+    if str(idx) == '35':
+        text += '  ·  arm base: PC 144-146, 156-158'
     return text
 
 
