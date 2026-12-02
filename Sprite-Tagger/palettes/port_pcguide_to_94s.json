@@ -1,0 +1,83 @@
+{
+ "format": "nhl-palette-port",
+ "version": 1,
+ "name": "95 PC guide palette on 94S",
+ "source": "pcguide",
+ "target": "94S",
+ "produced_by": "scripts/build_palette_ports.py",
+ "note": "SNES index -> Genesis zone (zone_map.json) -> source colour via the PC index with most pixels for that Genesis zone; locked SNES indices keep the game colour.",
+ "colours": {
+  "34": [
+   0,
+   0,
+   0
+  ],
+  "35": [
+   185,
+   185,
+   255
+  ],
+  "37": [
+   185,
+   185,
+   255
+  ],
+  "38": [
+   0,
+   0,
+   230
+  ],
+  "39": [
+   197,
+   148,
+   131
+  ],
+  "41": [
+   110,
+   0,
+   0
+  ],
+  "43": [
+   185,
+   185,
+   255
+  ],
+  "44": [
+   210,
+   210,
+   255
+  ],
+  "46": [
+   156,
+   115,
+   41
+  ],
+  "47": [
+   74,
+   148,
+   180
+  ]
+ },
+ "unmapped": [
+  {
+   "index": 33,
+   "why": "ambiguous SNES zone [[33, 0.2], [43, 0.18], [41, 0.15]]"
+  },
+  {
+   "index": 36,
+   "why": "ambiguous SNES zone [[36, 0.32], [37, 0.23], [35, 0.21]]"
+  },
+  {
+   "index": 40,
+   "why": "ambiguous SNES zone [[43, 0.22], [40, 0.21], [44, 0.16]]"
+  },
+  {
+   "index": 42,
+   "why": "ambiguous SNES zone [[42, 0.23], [41, 0.17], [40, 0.15]]"
+  },
+  {
+   "index": 45,
+   "why": "ambiguous SNES zone [[41, 0.35], [42, 0.22], [43, 0.12]]"
+  }
+ ]
+}
