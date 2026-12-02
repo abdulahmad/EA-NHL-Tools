@@ -248,7 +248,7 @@ with sync_playwright() as p:
     side_txt=pg.inner_text('#czside')
     ok('game-wide' in side_txt and 'every frame of 94G' in side_txt,'panel says names apply to every frame of the game')
     ok("player's own body side" in side_txt,'panel says left/right is the player\'s body side')
-    pg.click('#helpbtn');ok("player's own body side" in pg.inner_text('#modalbox') and 'Game-wide names' in pg.inner_text('#modalbox'),'Help (while the view is open) carries both notes');pg.keyboard.press('Escape')
+    pg.click('#helpbtn');ok("player's own body side" in pg.inner_text('#modalbox') and 'Game-wide names' in pg.inner_text('#modalbox') and 'Pinch' in pg.inner_text('#modalbox') and 'two-finger' in pg.inner_text('#modalbox'),'Help (while the view is open) carries body-side, game-wide, pinch-zoom and two-finger pan notes');pg.keyboard.press('Escape')
     # ---- (c) status + request
     ok(pg.evaluate('()=>czStatus(43)')=='defined' and 'sub-zones defined' in pg.inner_text('#czside .czstat'),'zone 43 status: sub-zones defined')
     ok(pg.evaluate("()=>czStatus(44)")=='none','zone 44 status: not started')

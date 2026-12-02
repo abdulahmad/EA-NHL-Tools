@@ -33,13 +33,36 @@ with sync_playwright() as p:
     pg.click('#czbtn');pg.wait_for_selector('#czview:not([hidden])')
     ok(pg.evaluate("()=>CZ.open&&CZ.frames.length")==12,'view opens with the 12 selected frames')
     pg.evaluate("()=>{$('#czcols').value=4;$('#czcols').dispatchEvent(new Event('change'))}");pg.wait_for_timeout(100)
-    # zoom: select + buttons + wheel
+    # zoom: select + buttons; plain wheel pans; pinch / Ctrl+wheel zooms around the cursor
     pg.select_option('#czzsel','48');ok(pg.evaluate('()=>CZ.z')==48,'zoom 48x via the zoom list')
     pg.click('#czzout');ok(pg.evaluate('()=>CZ.z')==40,'zoom - button steps down (40x)')
-    pg.mouse.move(500,400);pg.mouse.wheel(0,300);pg.wait_for_timeout(50);ok(pg.evaluate('()=>CZ.z')==32,'mouse wheel zooms out around the cursor (32x)')
+    z0,ox0,oy0=pg.evaluate('()=>[CZ.z,CZ.ox,CZ.oy]')
+    box=pg.query_selector('#czcv').bounding_box()
+    pg.mouse.move(box['x']+300,box['y']+200)
+    pg.mouse.wheel(40,80);pg.wait_for_timeout(50)
+    pan=pg.evaluate('()=>[CZ.z,CZ.ox,CZ.oy]')
+    ok(pan[0]==z0 and pan[1]==ox0-40 and pan[2]==oy0-80,'plain wheel / two-finger scroll pans (dx,dy) and does not zoom (z %s ox %s oy %s)'%(pan[0],pan[1]-ox0,pan[2]-oy0))
+    pg.mouse.wheel(-25,0);pg.wait_for_timeout(30)
+    ok(pg.evaluate('()=>CZ.ox')==ox0-15,'horizontal wheel / trackpad deltaX pans the view')
+    # Ctrl+wheel (and trackpad pinch, which browsers send as a ctrlKey wheel): one large notch steps the allowed list
+    pg.keyboard.down('Control');pg.mouse.wheel(0,300);pg.keyboard.up('Control');pg.wait_for_timeout(50)
+    ok(pg.evaluate('()=>CZ.z')==32,'Ctrl+wheel zooms out around the cursor (32x)')
+    # small pinch-like ctrlKey deltas accumulate and pass through integer zoom, not a whole list step
+    pg.evaluate("()=>czZoomTo(8,200,200)")
+    before=pg.evaluate("()=>{const wx=(200-CZ.ox)/CZ.z,wy=(200-CZ.oy)/CZ.z;return {z:CZ.z,wx,wy,ox:CZ.ox,oy:CZ.oy}}")
+    pg.evaluate("""()=>{const cv=$('#czcv'),r=cv.getBoundingClientRect();
+      for(let i=0;i<3;i++)cv.dispatchEvent(new WheelEvent('wheel',{deltaY:-15,deltaX:0,deltaMode:0,ctrlKey:true,clientX:r.left+200,clientY:r.top+200,cancelable:true,bubbles:true}))}""")
+    mid=pg.evaluate('()=>CZ.z')
+    ok(mid in (8,9),'small pinch deltas do not jump a whole zoom-list step from 8x (now %dx)'%mid)
+    pg.evaluate("""()=>{const cv=$('#czcv'),r=cv.getBoundingClientRect();
+      for(let i=0;i<8;i++)cv.dispatchEvent(new WheelEvent('wheel',{deltaY:-15,deltaX:0,deltaMode:0,ctrlKey:true,clientX:r.left+200,clientY:r.top+200,cancelable:true,bubbles:true}))}""")
+    after=pg.evaluate("()=>{const wx=(200-CZ.ox)/CZ.z,wy=(200-CZ.oy)/CZ.z;return {z:CZ.z,wx,wy}}")
+    ok(9<=after['z']<=14 and after['z']==int(after['z']),'small pinch deltas zoom smoothly through integer steps (8x -> %dx)'%after['z'])
+    ok(abs(after['wx']-before['wx'])<0.6 and abs(after['wy']-before['wy'])<0.6,'pinch / Ctrl+wheel zooms around the cursor (world %s,%s stayed near %s,%s)'%(after['wx'],after['wy'],before['wx'],before['wy']))
     pg.click('#czfit');z=pg.evaluate('()=>CZ.z');ok(1<=z<=48,'Fit sets %dx'%z)
+    pg.click('#helpbtn');ht=pg.inner_text('#modalbox').lower();ok('pinch' in ht and ('two-finger' in ht or 'scroll' in ht),'Help describes pinch-to-zoom and scroll / two-finger pan');pg.keyboard.press('Escape')
     sm=pg.evaluate("()=>{const c=$('#czcv').getContext('2d');return c.imageSmoothingEnabled}");ok(sm is False,'nearest-neighbour drawing (imageSmoothingEnabled=false)')
-    # pan with Hand tool
+    # pan with Hand tool (Space-drag and middle-drag use the same pan path)
     pg.keyboard.press('h');ox=pg.evaluate('()=>CZ.ox');cv=pg.query_selector('#czcv').bounding_box()
     pg.mouse.move(cv['x']+300,cv['y']+300);pg.mouse.down();pg.mouse.move(cv['x']+260,cv['y']+280,steps=4);pg.mouse.up()
     ok(pg.evaluate('()=>CZ.ox')==ox-40,'Hand tool pans the view')
