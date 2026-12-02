@@ -495,9 +495,11 @@ Census: 361 same-direction 94S / 95 PC goalie-animation frame pairs, silhouette-
 
 - **Outer yoke: it is SNES 45, and it was the wrong PC colour on goalies (fixed).** 45 is present on the 94S goalie chest (11 pixels on #543, next to inner yoke 38). Census: SNES 45 is 22.7% PC 161 (yoke 3), then 163 / 165 / 162. SNES 38 is 31.6% PC 163 and 25% 162 (inner yoke). The shared player port colours 45 with PC 162 (yoke 1, bright blue), which looks close to jersey 43/44 and to 38, so the outer yoke did not stand out. On goalie frames only, 45 now takes **PC 161** (yoke 3, (0,230,0)), and 161 takes SNES guide 45 going the other way. Players keep 45 = 162. `snes_primary['45']='161'`. 162/163 stay on 38. Unique colours preserved. Sample 73.
 
-### SNES 38 and 45 besides the yoke (2 Dec 2026)
+### SNES 38 and 45 are yoke-only (2 Dec 2026)
 
-Abdul asked where 38 and 45 are used on SNES other than the yoke. An earlier sample 74 wrongly treated the 38/45 on 94S #21 SPAglide S as helmet; Abdul corrected that those pixels **are** the inner and outer yoke (they wrap high around the neck/shoulders; the linked 95 PC #20 pixels are yoke 161-163). 94s.tags.json has no body-part region tags, so later frames were checked by looking at the pixels and by the PC census (161-163 is yoke). A genuine other use is the **socks**: 94S #236 SPAhipchkl SE has two 45 pixels in the socks, far from the chest yoke, and they line up with 95 PC #227 socks 181 and 182 (alignment 1.00). The chest 38/45 on that frame remain the yoke. Sample 74. No mapping was changed.
+Abdul asked where 38 and 45 are used on SNES other than the yoke. An earlier sample 74 wrongly treated the 38/45 on 94S #21 SPAglide S as helmet; Abdul corrected that those pixels **are** the inner and outer yoke (they wrap high around the neck/shoulders; the linked 95 PC #20 pixels are yoke 161-163). 94s.tags.json has no body-part region tags, so later frames were checked by looking at the pixels and by the PC census (161-163 is yoke).
+
+A few 45 pixels sit off the yoke: two in the socks on 94S #236 SPAhipchkl SE (they line up with 95 PC #227 socks 181 and 182), one sock pixel on #114, and one on the pads on goalie #578. Abdul judged these as original-art slips, not a real use. **SNES 38 and 45 are yoke-only.** The stray pixels are left untouched because frame pixels are never altered. Sample 74 shows the two on #236. No mapping was changed.
 
 ## Animation name conflicts in the approved links (GEO-43, phase 1: report only; phase 2 below)
 
