@@ -1,5 +1,5 @@
 """Headless check of the 95 PC exclusive subset and the Animation Map view + samples
-29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png (1000 px wide).
+29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png (1000 px wide).
 Needs serve.py on 127.0.0.1:8765 and playwright. Save requests are intercepted, so nothing on disk changes."""
 import os,glob,json
 from PIL import Image,ImageDraw,ImageFont
@@ -131,6 +131,34 @@ with sync_playwright() as p:
     ok(u['n']>=4 and u['games']==4 and len(u['scales'])==1 and len(u['ws'])==1 and u['centre'],'every preview (4 games, %d cards) shares one scale %s and one box %s, with 0,0 at the centre'%(u['n'],u['scales'],u['ws']))
     pg.select_option('#amsize','2');pg.wait_for_timeout(50)
     ok(pg.evaluate("()=>AM.cards.filter(c=>c.cv.isConnected).every(c=>c.cv.dataset.scale==='2')"),'Size 2x applies to every preview')
+    # ---------- preview step count and loop bar ----------
+    bars=pg.evaluate("""()=>{const cards=AM.cards.filter(c=>c.cv.isConnected);
+      return cards.map(c=>{const n=c.seq.f.length;
+        return {k:c.k,src:!!c.src,n,lab:c.progLab&&c.progLab.textContent,hidden:!c.progBar||c.progBar.hidden,
+          notches:c.progNotch?c.progNotch.querySelectorAll('.amprog-notch').length:0};})}""")
+    ok(bars and all(x['lab'] for x in bars),'every preview shows a step-count label %s'%[x['lab'] for x in bars])
+    src=[x for x in bars if x['src']][0]
+    ok(src['n']>1 and src['lab'].endswith(' / %d steps'%src['n']) and (not src['hidden']) and src['notches']==src['n']-1,
+       'source preview has a loop bar with notches at each step (%s)'%src)
+    ones=[x for x in bars if x['n']==1]
+    if ones:
+        ok(all(x['hidden'] and x['lab']=='1 step' for x in ones),'one-step previews show 1 step and hide the bar')
+    pg.evaluate('()=>amRestart()')
+    ok(pg.evaluate("()=>{const c=AM.cards.find(x=>x.src);return +((c.progFill&&c.progFill.dataset.frac)||0)}")==0,'Restart puts the loop bar at the start')
+    step=pg.evaluate("""()=>{const c=AM.cards.find(x=>x.src);const tot=c.seq.t.reduce((a,b)=>a+b,0)||1;const want=c.seq.t[0]/tot;amStep();
+      return {frac:+c.progFill.dataset.frac,want,lab:c.progLab.textContent,i:c.i,playing:AM.playing}}""")
+    ok(0<=step['frac']-step['want']<0.01 and step['i']==1 and (not step['playing']) and step['lab'].startswith('2 /'),
+       'Step pauses and moves the bar to the next step boundary %s'%step)
+    hold=pg.evaluate("""()=>{const c=AM.cards.find(x=>x.src);const tot=c.seq.t.reduce((a,b)=>a+b,0)||1;
+      AM.playing=false;AM.clock=(0.4*tot)*1000/c.seq.hz;amDrawCard(c,true);return +c.progFill.dataset.frac}""")
+    pg.wait_for_timeout(80)
+    hold2=pg.evaluate("()=>{const c=AM.cards.find(x=>x.src);return +c.progFill.dataset.frac}")
+    ok(abs(hold-hold2)<1e-9 and 0.3<hold<0.5,'Pause holds the loop bar in place (frac %s -> %s)'%(hold,hold2))
+    notch=pg.evaluate("""()=>{const c=AM.cards.find(x=>x.src);const tot=c.seq.t.reduce((a,b)=>a+b,0)||1;
+      const first=100*c.seq.t[0]/tot,left=parseFloat(c.progNotch.querySelector('.amprog-notch').style.left);
+      return {first,left,times:c.seq.t,even:100/c.seq.f.length}}""")
+    ok(abs(notch['left']-notch['first'])<0.05,'notches sit at timing-aware step boundaries, not equal widths %s'%notch)
+    pg.evaluate("()=>{AM.playing=true;amSyncPlay();amRestart()}")
     pg.select_option('#amsize','0')
     # ---------- palettes across systems ----------
     SG=json.load(open(os.path.join(ROOT,'palettes','snes94_guide.json')))['colours'];P2G=json.load(open(os.path.join(ROOT,'palettes','port_snesguide_to_94g.json')))['colours']
@@ -261,11 +289,30 @@ with sync_playwright() as p:
     out.paste(im,(0,band));out.save(shot)
     # restore links and a SPA source for Help / later shots (Save must still see unsaved work)
     pg.evaluate("""()=>{const s=AM._shot||{};if(s.links!=null){AM.map.links=JSON.parse(s.links);AM.hist=s.hist;AM.histI=s.histI;AM.hint=s.hint||'';amRecompute()}
-      AM._shot=null;AM.level='spa';AM.src={game:'94G',id:'94G|spa|SPAskate'};AM.dir='4';AM.size=0;
-      if($('#amsize'))$('#amsize').value='0';AM.picks={};AM.playing=true;amSyncPlay();amRestart();amRender();$('#ammain').scrollTop=0}""")
+      AM._shot2={links:JSON.stringify(AM.map.links),hist:AM.hist.slice(),histI:AM.histI,hint:AM.hint};
+      AM.map.links=[];amRecompute();AM.hist=[JSON.stringify([])];AM.histI=0;AM.hint='';
+      AM._shot=null;AM.level='spa';AM.src={game:'94G',id:'94G|spa|SPAskate'};AM.dir='4';AM.size=2;
+      if($('#amsize'))$('#amsize').value='2';AM.picks={};AM.playing=false;amSyncPlay();
+      const c=()=>AM.cards.find(x=>x.src);amRestart();amRender();
+      const src=c();if(src){const tot=src.seq.t.reduce((a,b)=>a+b,0)||1;AM.clock=(0.45*tot)*1000/src.seq.hz;AM.cards.forEach(x=>amDrawCard(x,true))}
+      $('#ammain').scrollTop=0}""")
+    pg.evaluate('()=>document.activeElement.blur()');pg.mouse.move(5,750);pg.wait_for_timeout(300)
+    shot=os.path.join(OUT,'44_anim_map_preview_progress.png')
+    pg.screenshot(path=shot)
+    im=Image.open(shot).convert('RGB');W,H=im.size;band=96
+    out=Image.new('RGB',(W,H+band),(16,18,24));dr=ImageDraw.Draw(out)
+    f1=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',20)
+    f2=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',15)
+    dr.text((16,8),'Animation Map  ·  Step count and loop progress bar',font=f1,fill=(255,230,80))
+    dr.text((16,38),'Every preview shows its step count.  Multi-step: timing-aware bar with notches.',font=f2,fill=(230,230,230))
+    dr.text((16,62),'Follows Pause, Step, Restart and Speed.  94G SPAskate, paused mid-loop.',font=f2,fill=(230,230,230))
+    out.paste(im,(0,band));out.save(shot)
+    pg.evaluate("""()=>{const s=AM._shot2||{};if(s.links!=null){AM.map.links=JSON.parse(s.links);AM.hist=s.hist;AM.histI=s.histI;AM.hint=s.hint||'';amRecompute()}
+      AM._shot2=null;AM.size=0;if($('#amsize'))$('#amsize').value='0';AM.playing=true;amSyncPlay();amRestart();amRender();$('#ammain').scrollTop=0}""")
     # ---------- 9. Help, Save, Ctrl+S ----------
     pg.click('#helpbtn');ht=pg.inner_text('#modalbox')
     ok('transitive' in ht and 'inferred' in ht and '93S' in ht and 'frame ranges' in ht and 'anim_map.json' in ht and 'Cmd' in ht and 'Palette' in ht and 'team' in ht.lower(),'Help explains transitivity, inferred, 93S = 93G, frame ranges, the file, Ctrl/Cmd+S and synced palettes')
+    ok('step count' in ht.lower() and 'notches' in ht.lower() and 'Pause' in ht,'Help mentions the step count, notch bar, and Pause')
     pg.keyboard.press('Escape')
     puts.clear();pg.click('#amfilter');pg.keyboard.press('Control+s');pg.wait_for_timeout(300)
     names=[n for n,_ in puts]

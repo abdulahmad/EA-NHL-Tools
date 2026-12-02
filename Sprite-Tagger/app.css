@@ -329,6 +329,13 @@ body.am .amonly{display:inline-flex}
 .amcv{text-align:center;min-height:30px;overflow:auto}
 #amprevwrap{overflow:auto}
 .amcname{font-family:var(--mono);font-size:12px;margin:3px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amprog{margin:4px 2px 1px;text-align:center}
+.amprog-lab{font-size:12px;font-weight:700;color:#f0d060;letter-spacing:.02em}
+.amprog-bar{position:relative;height:8px;margin-top:3px;background:#14161c;border:1px solid #8a90a0;border-radius:4px;overflow:hidden}
+.amprog-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#7ec8ff}
+.amprog-notches{position:absolute;inset:0;pointer-events:none}
+.amprog-notch{position:absolute;top:0;bottom:0;width:2px;background:#fff;transform:translateX(-1px)}
+
 .amchips{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
 .amchip{font-size:11px;padding:0 6px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
 .amchip.am-linked{background:var(--acc);color:#04121f;border-color:var(--acc);font-weight:650}
