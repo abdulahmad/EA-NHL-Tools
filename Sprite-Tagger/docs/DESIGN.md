@@ -234,7 +234,7 @@ edges (`approved` or `rejected`). On every edit the view recomputes:
    member of its game; one node suggested to two nodes of one game (SPF ranges only when they overlap).
 
 Unnamed groups: per SPA, maximal runs of consecutive frames not in a named SPF (merged where SPAs overlap) become
-`#start-end` groups; frames in no SPA and no SPF become `no SPA` ranges. 95 PC: 202 + 6; 94G: one (838–845).
+`#start-end` groups; frames in no SPA and no SPF become `no SPA` ranges. 95 PC: none (its 47 named groups from NHL9XStudio `data/frames95pc.asm` cover frames 0–1133); 94G: one (838–845). `scripts/build_anims.py 95PC` reads the SPF names and ranges (Studio symbols are 1-based, so start = symbol − 1) and the SPA names, matched to SPAtab by order and kept only when every direction's frame list agrees (118 of 119; PCSPA@10738 ≠ Studio SPArefhistick, see the consistency audit).
 Candidates are ranked by census frame matches (`data/frame_matches.json`) plus name similarity. Previews reuse
 the sidebar player's origin-anchored union box and tick timing; one clock (`AM.clock`) drives every card.
 93G uses all 93G frames (`frames/93g.anim.frames.json`); "93S" in Abdul's request means this set.

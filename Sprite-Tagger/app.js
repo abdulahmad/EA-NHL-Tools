@@ -719,7 +719,7 @@ function fillAnimList(){
     const inc=!!spa[a.name];
     const b=document.createElement('button');b.type='button';b.className='animrow'+(S.play&&S.play.anim===a.name?' on':'');
     const dnames=(inc?spa[a.name]:Object.keys(a.dirs).filter(d=>(a.dirs[d].f||[]).length).map(Number)).sort((x,y)=>x-y).map(d=>(S.anims.dirs||['N','NE','E','SE','S','SW','W','NW'])[d]||d);
-    b.innerHTML=(inc?'<span class="mark">this frame</span> ':'')+'<span class="aname">'+a.name+'</span>'+
+    b.innerHTML=(inc?'<span class="mark">this frame</span> ':'')+'<span class="aname">'+(a.alias?a.alias+' <span class="dim">'+a.name+'</span>':a.name)+'</span>'+
       '<span class="adirs">'+(inc?'in '+dnames.join(', '):(dnames.length?dnames.join(', '):'no direction lists'))+'</span>';
     b.onclick=()=>selectAnim(a.name);
     L.appendChild(b);
