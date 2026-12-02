@@ -1,5 +1,5 @@
 """Headless check of the 95 PC exclusive subset and the Animation Map view + samples
-29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png (1000 px wide).
+29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png (1000 px wide).
 Needs serve.py on 127.0.0.1:8765 and playwright. Save requests are intercepted, so nothing on disk changes."""
 import os,glob,json
 from PIL import Image,ImageDraw,ImageFont
@@ -182,6 +182,21 @@ with sync_playwright() as p:
     dr.text((16,38),'94G / 93G: C port.    94S: zone_map where unique.    95 PC: PC to Genesis map.',font=f2,fill=(230,230,230))
     dr.text((16,62),"Unmapped zones keep that system's zone-view colours.",font=f2,fill=(230,230,230))
     out.paste(im,(0,band));out.save(shot)
+    pg.select_option('#ampal','native')
+    # ---------- object / ice palettes in every mode ----------
+    OBJ=json.load(open(os.path.join(ROOT,'palettes','object_palettes.json')))
+    def obj_rgb(game, idx):
+        return OBJ['games'][game]['colours'][str(idx)]
+    for mode,msg in (('native','Zone view'),('gteam','Team jersey 94G'),('snesguide','94S guide')):
+        pg.select_option('#ampal',mode);pg.wait_for_timeout(50)
+        got=pg.evaluate("()=>({g4:AM.G['94G'].pal[4],g11:AM.G['94G'].pal[11],s4:AM.G['94S'].pal[4],s11:AM.G['94S'].pal[11],p9:AM.G['95PC'].pal[9],g3:AM.G['93G'].pal[4],g44:AM.G['94G'].pal[44],p145:AM.G['95PC'].pal[145]})")
+        ok(got['g4']==obj_rgb('94G',4) and got['g11']==obj_rgb('94G',11) and got['g3']==obj_rgb('93G',4),
+           '94G/93G puck indices 4 and 11 use ice palette in %s %s %s'%(msg,got['g4'],got['g11']))
+        ok(got['s4']==obj_rgb('94S',4) and got['s11']==obj_rgb('94S',11),'94S puck indices 4 and 11 use RinkPalette in %s %s'%(msg,got['s4']))
+        ok(got['p9']==obj_rgb('95PC',9),'95 PC puck index 9 uses RINKPAL in %s %s'%(msg,got['p9']))
+        # player slots are not overwritten by the ice / rink palette
+        if mode=='native':
+            ok(got['g4']==[0,0,0] and got['p9']!=[9,9,9],'puck is no longer grey / identity-index black (4=%s, PC 9=%s)'%(got['g4'],got['p9']))
     pg.select_option('#ampal','native')
     # ---------- 9. Help, Save, Ctrl+S ----------
     pg.click('#helpbtn');ht=pg.inner_text('#modalbox')

@@ -83,6 +83,43 @@ order, approved `pc_to_genesis_backport` table) are in `palettes/zone_map.json` 
 Genesis has no separate top or bottom waist-stripe index: the one Genesis waist band is ramp B
 (the middle waist). Census overlap figures are unchanged. A full palette-zone audit is still open.
 
+## Object palettes (ice / rink)
+
+Non-player sprites were being drawn with zone-view leftovers or guide colours: the puck was grey on
+94G/93G, light blue on 94S and nearly black on 95 PC; the cup, broken glass, siren, net, arrows, pads
+and replay mark were similarly wrong. Those pixels are not on the player uniform line.
+
+The tagger now applies the game's ice / rink palette to those indices in every Colours / Animation Map
+mode (`palettes/object_palettes.json`, built by `scripts/build_object_palettes.py`). Player uniform
+indices (Genesis/SNES 32-47, 95 PC team slots 128-250) still follow the chosen guide or team palette.
+
+| object | games | evidence |
+|---|---|---|
+| SPApflip / SPFpuck | 93G, 94G, 94S, 95 PC | 94G art attribute bits 14-13 = line 0 (`video.c` addframe2). Pixels 1, 4, 11, 13. |
+| SPAstanley / SPFcup | 93G, 94G, 94S, 95 PC | 94G cup pieces line 0/1, player line 2, same frames (217-224). 94S: the cup is a separate overlay, `SPFcupover` 225-232; `frames94s.asm` and `setsortcords.asm` draw it in palette 0. `StanleyCupPalette.asm` is the playoff-tree screen only. 95 PC cup pixels are rink slots on the same frames as the player. |
+| SPAgetcup / SPFcupaccept / SPFcupskate | 95 PC | Rink slots for the cup, team slots for the player. |
+| SPAbglass / SPFbglass / SPFglass | 93G, 94G, 94S, 95 PC | 94G pieces use lines 0 and 1 (frames 653-657). 94S 513-517 on palettes 0/1. 95 PC 644-648 are rink slots. |
+| SPAsiren / SPFSiren | 93G, 94G, 94S, 95 PC | 94G 563-576, all line 0. 94S 409-422 palette 0. 95 PC 554-567 rink slots. |
+| SPFgoal / SPFnet (the net) | 93G, 94G, 94S, 95 PC | 94G 405-406 line 0. 94S 407-408. 95 PC 405-406 mostly rink slots. |
+| SPFarrow / SPFdosarrow | 93G, 94G, 94S, 95 PC | 94G 384-389 lines 0 and 1. 94S 374-388. 95 PC 383-388 and 352-355, rink slots. |
+| SPFpad | 93G, 94G, 94S, 95 PC | 94G 390-392 lines 0 and 1. 94S 389-394. 95 PC 389-391, rink slots. |
+| SPFreplay | 93G, 94G, 94S, 95 PC | 94G 393 line 1. 94S 395. 95 PC 392, rink slots. |
+| SPFref / SPFrefui / SPFref95, SPFmouse | 95 PC | All observed pixels are rink slots or transparent. |
+| Ice chips, blood, fight sparks on player frames | 93G, 94G, 94S | Indices 1-3, 14, 17-25, 28-31 mixed into SPAstop, SPApump, SPAinjury1, SPFfight, SPFfinjury, etc. Same ice lines, not the jersey. |
+
+Sources (ground truth = disassembly / C port / Studio / game files):
+
+- 94G: `setupIceRinkPal` in NHL94Genesis-C-Port `src/setup.c` loads 32 colours from `ART(Rinktilelist)`
+  into CRAM lines 0 and 1. `defaultsprites_0` sets the puck object's attribute to 0; piece attributes
+  in the sprite art select the line.
+- 93G: `setupIceRinkPal` in NHLPA93Genesis `src/hockey93.asm` loads palettes 0 and 1 from `IceRinkMap`.
+  The 32 words are identical to 94G.
+- 94S: `setupice.asm` copies `RinkPalette` (128 colours) into `palbuffer` and `palbuffer+$100` (sprite
+  palettes 0-7). Object sprites use palettes 0 and 1 (tagger 1-31).
+- 95 PC: `RINKPAL.QFS` (`PALETTE95.md`): indices 0-127 and 251-254. 255 is transparent.
+
+Sample 42 (`samples/42_anim_map_object_palettes.png`) shows each object in all four games.
+
 ## Not audited yet
 
 Palettes and classes (the palette phases add the SNES side), 95 SNES and 92 Genesis (read-only repos), the
