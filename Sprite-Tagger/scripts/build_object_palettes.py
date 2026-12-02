@@ -9,6 +9,7 @@
      (and 1): frames94s.asm says setsortcords draws SPFcupover+n in palette 0.
 95 PC: RINKPAL.QFS !pal (256 x 6-bit RGB, x4), as in PALETTE95.md / team_palettes.py.
      Sprite indices 0-127 and 251-254 are rink colours; 255 is transparent.
+     Player-sprite shadow indices 82 and 88 are remapped to slot 99 (64, 160, 224).
 
 Tagger: Genesis/SNES player uniforms stay at 32-47. Object/ice pixels are 1-31
 (0 is transparent). 95 PC rink slots are 0-127 and 251-254.
@@ -134,11 +135,23 @@ def pc95():
             continue
         if i < 128 or i >= 251:
             cols[str(i)] = [int(x) for x in rink[i]]
+    # Player sprites are drawn through the HOMEPALS / AWAYPALS low map (record bytes 192-319,
+    # sprite indices 0-127): 8 -> 16 (blade side), 82 and 88 -> 99 (shadow). Confirmed on every
+    # team in the NHL 95 PC ISO HOMEPALS.BIN (28 records) and on NHL 94 PC. NHL9X Studio
+    # (lib/pc-jersey.js) and rinkpalShadowfixed.act apply the same remap, so 82 and 88 display
+    # slot 99's colour (64, 160, 224). Raw RINKPAL.QFS keeps 82=(128,0,0) and 88=(64,0,0); the
+    # in-game player draw uses 99. applyObjectPal writes these remapped colours in every
+    # palette mode, the same way as the other locked rink colours. 8 -> 16 is the same map
+    # (blade) and is documented, but not applied here: this fix is the shadow only.
+    for src in (82, 88):
+        cols[str(src)] = list(cols['99'])
     return {
         'source': (
             '95 PC game file RINKPAL.QFS (!pal picture, 256 x 6-bit RGB, scaled x4), the same read as '
             'Sprite-Tagger/scripts/team_palettes.py and NHL-exclusive-sprites-PC-colors/PALETTE95.md. '
-            'Sprite indices 0-127 and 251-254 are rink colours; 255 is transparent (the blitter skips it).'
+            'Sprite indices 0-127 and 251-254 are rink colours; 255 is transparent (the blitter skips it). '
+            'Player-sprite shadow indices 82 and 88 are remapped to slot 99 (64, 160, 224), matching '
+            'the HOMEPALS/AWAYPALS map, rinkpalShadowfixed.act, and NHL9X Studio lib/pc-jersey.js.'
         ),
         'applies_to': 'tagger indices 0-127 and 251-254. 128-250 stay team / guide colours. 255 stays transparent.',
         'colours': cols,

@@ -71,9 +71,9 @@ async function loadPalettes(){
   const idx=j=>{const o={};if(j&&j.colours)for(const[k,v]of Object.entries(j.colours))o[k]=v;return o};
   XP.abdulgen=idx(abdul);XP.gpcguide=idx(gpc);
   // cross-system guide palettes (scripts/build_snes_guide.py, build_palette_ports.py): per target system
-  const [sg,a2s,p2s,s2g,s2p,pz,zmap,objpal]=await Promise.all(['palettes/snes94_guide.json','palettes/port_abdulgen_to_94s.json','palettes/port_pcguide_to_94s.json',
-    'palettes/port_snesguide_to_94g.json','palettes/port_snesguide_to_95pc.json','zones/pc95.json','palettes/zone_map.json','palettes/object_palettes.json'].map(g));
-  XP.zmap=zmap;XP.objpal=objpal;
+  const [sg,a2s,p2s,s2g,s2p,pz,zmap,objpal,locked]=await Promise.all(['palettes/snes94_guide.json','palettes/port_abdulgen_to_94s.json','palettes/port_pcguide_to_94s.json',
+    'palettes/port_snesguide_to_94g.json','palettes/port_snesguide_to_95pc.json','zones/pc95.json','palettes/zone_map.json','palettes/object_palettes.json','palettes/locked_stock.json'].map(g));
+  XP.zmap=zmap;XP.objpal=objpal;XP.locked=locked;
   const pcg={};if(pz)for(const e of pz.entries)pcg[e.index]=e.rgb;
   const viaPC=src=>{const o={};if(XP.map)XP.map.map.forEach((v,i)=>{if(v>=0&&src[v])o[i]=src[v]});return o};
   // XPAL[mode][system] = {index: rgb}; system G = Genesis values (94G, 93G), S = 94S, P = 95 PC
@@ -112,8 +112,12 @@ function palTip(mode){
 }
 function applyObjectPal(game, pal){
   const G=XP.objpal&&XP.objpal.games&&XP.objpal.games[game];
-  const C=G&&G.colours;if(!C)return pal;
-  for(const k in C){const i=+k;if(game!=='95PC'&&(i===0||(i>=32&&i<=47)))continue;pal[i]=C[k]}
+  const C=G&&G.colours;if(C){
+    for(const k in C){const i=+k;if(game!=='95PC'&&(i===0||(i>=32&&i<=47)))continue;pal[i]=C[k]}
+  }
+  // Stock / locked colours (never change per team) always override the chosen guide or team port.
+  const L=XP.locked&&XP.locked.games&&XP.locked.games[game];
+  const LC=L&&L.colours;if(LC)for(const k in LC)pal[+k]=LC[k];
   return pal;
 }
 function buildPal(game, mode, team, side, base, zoneEntries){

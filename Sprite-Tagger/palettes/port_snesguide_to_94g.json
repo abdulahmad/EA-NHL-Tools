@@ -5,7 +5,7 @@
  "source": "snesguide",
  "target": "94G",
  "produced_by": "scripts/build_palette_ports.py",
- "note": "Genesis zone -> SNES index (inverse of zone_map.json) -> SNES guide colour; locked Genesis indices keep the game colour.",
+ "note": "Genesis zone -> SNES index (inverse of zone_map.json) -> SNES guide colour; locked Genesis indices keep the game colour. pants_role_map then sets Genesis 36 to SNES guide 36 (confirmed pants). Genesis 35 and 37 stay on the census: SNES 37 is socks, not pants light. Genesis socks share 43/44/45 with jersey and helmet, so there is no unique sock-base index.",
  "colours": {
   "33": [
    52,
@@ -16,6 +16,11 @@
    0,
    0,
    0
+  ],
+  "36": [
+   72,
+   72,
+   72
   ],
   "38": [
    206,
@@ -61,10 +66,6 @@
  "unmapped": [
   {
    "index": 35,
-   "why": "no SNES index maps to this Genesis zone"
-  },
-  {
-   "index": 36,
    "why": "no SNES index maps to this Genesis zone"
   },
   {

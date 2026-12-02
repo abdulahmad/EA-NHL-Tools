@@ -117,8 +117,196 @@ Sources (ground truth = disassembly / C port / Studio / game files):
 - 94S: `setupice.asm` copies `RinkPalette` (128 colours) into `palbuffer` and `palbuffer+$100` (sprite
   palettes 0-7). Object sprites use palettes 0 and 1 (tagger 1-31).
 - 95 PC: `RINKPAL.QFS` (`PALETTE95.md`): indices 0-127 and 251-254. 255 is transparent.
+  Player-sprite shadow indices 82 and 88 display slot 99, (64, 160, 224); see the next section.
+
 
 Sample 42 (`samples/42_anim_map_object_palettes.png`) shows each object in all four games.
+
+## 95 PC player-sprite shadow (82 / 88 -> 99)
+
+The tagger was painting 95 PC ground-shadow pixels with the raw `RINKPAL.QFS` colours:
+index 82 = (128, 0, 0) dark red / maroon, and 88 = (64, 0, 0). That is what RINKPAL stores,
+and what a static rink picture uses, but it is not what the game shows on a player sprite.
+
+In-game, every HOMEPALS / AWAYPALS record maps sprite pixels 0-127 (record bytes 192-319)
+almost as identity, except **8 -> 16** (blade side) and **82 and 88 -> 99** (shadow). Slot 99
+in RINKPAL is **(64, 160, 224)**. Confirmed on all 28 teams in the NHL 95 PC ISO
+`HOMEPALS.BIN`, and on NHL 94 PC HOMEPALS as well (same low map).
+
+NHL9X Studio already agrees with the game:
+
+- `lib/pc-jersey.js` documents the low map as "8 -> 16 blade side, 82 and 88 -> 99 shadow".
+- `public/jed-pals/rinkpalShadowfixed.act` (and the PAL-To-ACT fixture of the same name)
+  patches slots 82 and 88 to slot 99's colour (64, 160, 224). Plain `rinkpal.act` keeps the
+  raw maroon values, which is why a tool that displayed RINKPAL without the map looked wrong.
+- `test/pc-jersey.js` asserts `map[88] === 99` (the 82 -> 99 entry is in the same map).
+
+The C-port / `PALETTE95.md` notes and `rinkpalShadowfixed.act` describe the same remap.
+The Sprite Tagger was the side that was wrong: `applyObjectPal` wrote the raw RINKPAL
+entries. `scripts/build_object_palettes.py` now copies slot 99's RGB onto 82 and 88, and
+those colours are applied in every palette mode, the same way as the other locked rink
+colours. The zone file (`zones/pc95.json`) is unchanged (82 is still named "shadow
+(remapped to 99)"; its zone-view identity colour is not used for display once the object
+palette is applied). 8 -> 16 is the same map and is documented here; this change does not
+recolour slot 8.
+
+SPAskate direction S (frames 61-64, PC numbering from 0) uses index **82** for the ground
+shadow under the skates, not index 99 and not skin-shadow 140.
+
+## 94S guide port: 95 PC helmet (190 medium, 191 dark)
+
+On a 95 PC helmet the only two helmet zones are 190 (medium) and 191 (dark). On south-facing
+SPAskate frames, 191 is exactly three pixels (the "three dots" on the cap) and every other
+helmet pixel is 190. Face-hole skin and yoke pixels beside the cap are not helmet zones.
+
+With the 94S guide ported to PC, 190 already became SNES 43 (jersey / helmet / socks medium,
+(108, 108, 252)) through the census (190 -> Genesis 43 -> SNES 43). 191 maps to Genesis 45,
+but `genesis_to_snes[45]` is None (census ambiguous: SNES 45 is also the outer-yoke role),
+so the port left 191 out and the helmet kept the zone-view yellow (230, 230, 0) next to the
+blue medium. That is the mix of yellow, blue and other colours on the cap.
+
+`zone_map.json` `helmet_role_map` and `scripts/build_palette_ports.py` now override PC 190 and
+191 to the SNES guide medium (43) and dark (45, (72, 72, 252)) — the medium and dark steps of
+that ramp, not a claim that SNES 45 pixels are helmet. After the port the helmet is exactly
+those two colours.
+
+The other guide ports to PC were already correct and are unchanged:
+
+- Abdul's Genesis palette (`abdulgen`) and the Genesis zone-view guide (`gguide`) use
+  `viaPC` / `pc_to_genesis_map` directly (190 -> 43, 191 -> 45), so 191 already received
+  Genesis 45's colour (Abdul (72, 72, 252); zone-view (0, 0, 150)).
+- A 95 PC team palette on PC is native, so helmet 190 / 191 stay the team's helmet medium
+  and dark.
+
+Sample 46 (`samples/46_95pc_shadow_helmet.png`) is a before / after of SPAskate S frame 61
+with an x/y grid and the palette beside the sprite.
+
+## 95 PC guide ported to 94S: pants, socks and sock stripes
+
+With Colours set to "95 PC guide palette backported to Genesis" (`gpcguide`), the 94S column
+uses `port_pcguide_to_94s.json`. That port used to walk SNES -> Genesis (census) -> the PC
+index with the most pixels for that Genesis zone. Confirmed SNES roles do not follow that
+path:
+
+- SNES **36** is pants. The census left it ambiguous, so 94S pants stayed on the zone-view
+  grey (60, 60, 60) instead of a 95 PC pants colour.
+- SNES **37** is socks base. The census maps 37 to Genesis 43 (jersey / helmet / socks
+  medium), and the most-pixel PC index for Genesis 43 is jersey medium **166** (185, 185, 255),
+  not a sock. Socks rendered in the jersey blue.
+- SNES **40** is the top sock stripe (also arm / waist / pant-front stripes) and **42** is
+  the bottom sock stripe. Both were unmapped (ambiguous census), so they stayed on the
+  zone-view white (255, 255, 255) and blue (40, 110, 255). That is the "mostly white/blue"
+  sock-stripe look. SNES **41** has no sock and is left on the census.
+
+`pc_to_snes_role_map` now sets those 94S indices to a representative 95 PC guide colour
+(medium of the ramp, and for pants the same colour `unique_pc_to_genesis` already uses for
+Genesis 36):
+
+| SNES | role | PC representative | RGB |
+|---|---|---|---|
+| 36 | pants | 180 pants medium (base is 177 and 180; stripes 178/179 stay on stripe_role_map) | (255, 0, 255) |
+| 37 | socks base | 182 socks medium (181-183) | (240, 240, 195) |
+| 40 | top sock stripe | 185 socks stripe 1 medium (184-186) | (75, 75, 150) |
+| 42 | bottom sock stripe | 188 socks stripe 2 medium (187-189) | (211, 105, 47) |
+
+SNES 40 and 42 also colour arm, waist and pant stripes on a 94S sprite (one SNES index,
+several PC zones); the mapping follows the confirmed sock-stripe roles.
+
+Audit of the other port directions, same confirmed roles:
+
+- **94S guide -> 95 PC.** `pants_role_map` now paints PC 177 and 180 with SNES guide 36
+  (they were unmapped and kept the zone-view magenta). `socks_base_role_map` paints PC
+  181-183 with SNES guide 37 (183 was unmapped; 181/182 had followed jersey 44/43 through
+  Genesis). Stripe, waist and helmet overrides were already in place (`stripe_role_map`,
+  `helmet_role_map`). The SNES guide's own colour for 37 is still the brightness step the
+  guide builder derived from the census (a light jersey-hue blue); this PR does not
+  re-author `snes94_guide.json`.
+- **94S guide -> 94G.** Genesis 36 (pants medium) now takes SNES guide 36. Genesis 35 and 37
+  stay on the census: SNES 37 is socks, not pants light. Genesis socks share 43/44/45 with
+  jersey and helmet, so there is no unique sock-base index.
+- **Abdul's Genesis palette -> 94S.** SNES 36 now takes Abdul Genesis 36 (108, 108, 108).
+  SNES 37 already received Abdul 43 (Genesis socks / jersey medium) through the census;
+  that is kept, because Genesis has no separate sock-base index. SNES 40 and 42 stay
+  unmapped (no unique Genesis sock-stripe index, same as `stripe_role_map`).
+- **Abdul / Genesis zone-view on 95 PC** (`viaPC` / `pc_to_genesis_map`). Helmet 190/191
+  already map to Genesis 43/45. Pants 177/180 map to Genesis 35/36. Sock base 181-183 map
+  to Genesis 44/43/45 (the shared jersey/socks ramp). No change.
+- **95 PC guide on Genesis** (`unique_pc_to_genesis.json`, `gpcguide`). Already has pants
+  medium / light as (252, 0, 252) (PC 180) and pants dark as (216, 0, 216). Genesis cannot
+  show a distinct sock base (shared 43/44/45). Unchanged.
+
+Sample 46 also shows the 94S SPAskate S frame under the 95 PC guide port, before and after.
+
+## 95 PC runtime palette and eyes
+
+The palette bytes stored in `RINKPAL.QFS` and in each HOMEPALS / AWAYPALS record are 6-bit VGA
+DAC values. They are not, by themselves, the colours a player sprite shows on screen.
+
+How HOCKEY.EXE / the 95 PC C port builds the VGA palette (`LoadTeamPalette.c`, matched at
+`673C5`; `SetPalette768.c`):
+
+1. Copy RINKPAL `Pal30` (!pal + 16) into `pal[0..0x17F]` — game indices 0-127, 6-bit RGB.
+2. Copy the home team's 64 colours into `pal[0x180..0x23F]` — indices 128-191.
+3. Copy the away team's 64 colours into `pal[0x240..0x2FF]` — indices 192-255, then overwrite
+   `pal[0x2F1..0x2FF]` (indices 251-255) with RINKPAL's last five colours. Away colours 59-63
+   never reach the screen. Studio `lib/pc-jersey.js` documents the same step.
+4. Install the team's 256-byte sprite remap (`byte_DC9D8` home, `byte_DC8D8` away with
+   entries 0x90-0xFF shifted +0x40). `DrawSprite` calls `sub_B4DD4` with that table before a
+   remapped blit.
+5. `SetPalette768` writes the 768-byte buffer to the VGA DAC in two 128-entry halves
+   (`sub_B4B88`). The DAC is 6-bit; Studio and PAL-To-ACT scale to 8-bit as `v * 4` (`to8`),
+   and so does the tagger.
+
+Player-sprite pixels 0-143 are a special case. The HOMEPALS map sends 128-143 to rink slots
+(133->104, 134->72, 135->6, 136->73, 140->74, most others -> 0). Slot 74 in RINKPAL is
+(160, 64, 64). NHL9X Studio and PAL-To-ACT `createPal` do **not** use that map for 0-143:
+`lib/pc95.js` `buildTeamPalette` and `binToAct` take `createjerseyShadowfixed.act` for those
+indexes (the low-half map and the skin map entries are not used, "as in the tools and the
+Studio"). That ACT has a 16-step flesh ramp. **Index 140 is (96, 56, 28)**, a clear brown.
+
+Abdul trusts Studio's 95 PC rendering as matching the game. The tagger was showing the
+HOMEPALS-mapped rink colour (160, 64, 64) for 140 (and the matching zone-view values for
+133-136), and in Genesis-ported modes `viaPC` overwrote 140 with Genesis 39 (skin dark).
+The eyes on SPAskate therefore were not brown.
+
+On SPAskate direction S (PC numbering from 0, the same as Studio):
+
+| frame | eye pixels | index | colour |
+|---|---|---|---|
+| 61, 62, 63 | two pixels in the face (e.g. frame 61 at (8,4) and (10,4)) | **140** | (96, 56, 28) brown |
+| 64 | the same face holes | **0** | (0, 0, 0) black |
+
+`palettes/locked_stock.json` (built by `scripts/build_locked_stock.py` from
+`createjerseyShadowfixed.act`) now writes 128-143 in every palette mode, after the chosen
+guide or team port, the same way `applyObjectPal` writes the other locked rink colours.
+`zones/pc95.json` is unchanged.
+
+## Locked / stock colours (all four games)
+
+An index is locked when the game code never changes it per team. Ice / rink object indices
+(puck, cup, glass, siren, net, …) are already in `object_palettes.json`. The uniform stock
+colours below are in `locked_stock.json` and are applied in every palette mode and every port.
+A regression in `am_check.py` asserts they are identical across modes.
+
+| game | locked indices | in-game RGB (8-bit) | source |
+|---|---|---|---|
+| 93G | 33 skate blade | (52, 52, 52) | Same TeamList / C port records as 94G |
+| 93G | 34 black (outline, gloves, boots) | (0, 0, 0) | same |
+| 93G | 38 skin light, 39 skin dark | (206, 144, 144), (172, 116, 116) | same |
+| 93G | 46 stick, 47 ice shadow | (206, 144, 87), (87, 144, 172) | same |
+| 94G | 33, 34, 38, 39, 46, 47 | same RGBs as 93G | `rosters.c` TeamList; identical in every home and away record. `SetTeamColors` writes the 16-colour row to CRAM lines 2/3. Index 32 (line colour 0) is also identical but is the sprite-line transparent hole and is not forced. |
+| 94S | 34 black | (0, 0, 0) | `setplayercolors.asm` SetTeamColors; `snes94_guide.json` locked_snes_indices 2, 7, 14, 15 |
+| 94S | 39 skin dark, 46 stick, 47 ice shadow | (197, 148, 131), (156, 115, 41), (74, 148, 180) | same, identical in all 56 uniform palettes |
+| 95 PC | 82, 88 (shadow) displayed as 99 | (64, 160, 224) | HOMEPALS map; `rinkpalShadowfixed.act`; see the shadow section. In `object_palettes.json`. |
+| 95 PC | 128-143 skin / eyes / stick | flesh ramp; **140 = (96, 56, 28)** | Studio / PAL-To-ACT `createjerseyShadowfixed.act` (see above) |
+| 95 PC | 0-127 and 251-254 ice / rink (except the 82/88 remap) | RINKPAL * 4 | `object_palettes.json`. 255 is transparent. |
+
+Genesis 35-37 and 40-45, and SNES 33, 35-38, 40-45, change with the team (or are ambiguous
+ports) and are not locked. 95 PC 144-250 are team / crest / helmet / jersey zones and are not
+locked.
+
+Sample 46 includes 95 PC frames 61-64 so the brown eyes (61-63) and the black eyes (64) are
+visible next to the helmet and shadow fixes.
 
 ## Not audited yet
 

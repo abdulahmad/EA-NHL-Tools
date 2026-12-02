@@ -591,7 +591,7 @@
    }
   },
   "95PC": {
-   "source": "95 PC game file RINKPAL.QFS (!pal picture, 256 x 6-bit RGB, scaled x4), the same read as Sprite-Tagger/scripts/team_palettes.py and NHL-exclusive-sprites-PC-colors/PALETTE95.md. Sprite indices 0-127 and 251-254 are rink colours; 255 is transparent (the blitter skips it).",
+   "source": "95 PC game file RINKPAL.QFS (!pal picture, 256 x 6-bit RGB, scaled x4), the same read as Sprite-Tagger/scripts/team_palettes.py and NHL-exclusive-sprites-PC-colors/PALETTE95.md. Sprite indices 0-127 and 251-254 are rink colours; 255 is transparent (the blitter skips it). Player-sprite shadow indices 82 and 88 are remapped to slot 99 (64, 160, 224), matching the HOMEPALS/AWAYPALS map, rinkpalShadowfixed.act, and NHL9X Studio lib/pc-jersey.js.",
    "applies_to": "tagger indices 0-127 and 251-254. 128-250 stay team / guide colours. 255 stays transparent.",
    "colours": {
     "0": [
@@ -1005,9 +1005,9 @@
      0
     ],
     "82": [
-     128,
-     0,
-     0
+     64,
+     160,
+     224
     ],
     "83": [
      96,
@@ -1036,8 +1036,8 @@
     ],
     "88": [
      64,
-     0,
-     0
+     160,
+     224
     ],
     "89": [
      224,

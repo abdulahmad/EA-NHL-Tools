@@ -660,5 +660,68 @@
    "genesis": 41,
    "genesis_why": "Census maps SNES 41 to Genesis 41 (ramp B light). That is a clear equivalent for shared ramp-B light trim, not a unique bottom-waist index: PC waist 3 maps to pants ramp A (37/36/35). Socks stripe 2 belongs to SNES 42."
   }
+ },
+ "helmet_role_map": {
+  "note": "95 PC helmet zones 190 (medium) and 191 (dark) take the SNES guide jersey/helmet medium (43) and dark (45) colours when the 94S guide is ported to PC. 190 already reaches 43 through the census (190 -> Genesis 43 -> SNES 43). 191 needs the override because Genesis 45 has no unique SNES index. Abdul Genesis palette and the Genesis zone-view guide already colour 190 and 191 correctly via pc_to_genesis_map (190 -> 43, 191 -> 45).",
+  "43": {
+   "role": "helmet medium",
+   "pc": [
+    190
+   ],
+   "genesis": 43
+  },
+  "45": {
+   "role": "helmet dark",
+   "pc": [
+    191
+   ],
+   "genesis": 45,
+   "genesis_why": "Census genesis_to_snes[45] is None (ambiguous). The RGB is still the SNES guide dark step (45)."
+  }
+ },
+ "pants_role_map": {
+  "note": "SNES 36 is confirmed pants. 95 PC pants base is 177 (dark) and 180 (medium); stripes 178/179 stay on stripe_role_map. The PC -> SNES representative is 180 (pants medium), the same colour unique_pc_to_genesis uses for Genesis 36. Genesis 36 is pants medium and takes the SNES guide 36 colour; Genesis 35 / 37 stay on the census (37 is socks on SNES, not pants light). Abdul Genesis 36 is the pants colour when Abdul is ported to SNES.",
+  "36": {
+   "role": "pants base",
+   "pc": [
+    177,
+    180
+   ],
+   "pc_representative": 180,
+   "genesis": 36
+  }
+ },
+ "socks_base_role_map": {
+  "note": "SNES 37 is confirmed socks base. 95 PC sock base is 181-183 (light / medium / dark). The PC -> SNES representative is 182 (medium). Genesis socks share 43/44/45 with jersey and helmet, so there is no unique Genesis sock-base index: Abdul / Genesis-guide ports keep the census (SNES 37 -> Genesis 43).",
+  "37": {
+   "role": "socks base",
+   "pc": [
+    181,
+    182,
+    183
+   ],
+   "pc_representative": 182,
+   "genesis": null,
+   "genesis_why": "Genesis socks share 43/44/45 with jersey and helmet."
+  }
+ },
+ "pc_to_snes_role_map": {
+  "note": "PC guide -> 94S was going SNES -> Genesis -> PC index with most pixels. That sent SNES 37 (socks) to jersey medium (PC 166, most pixels of Genesis 43) and left 36 / 40 / 42 unmapped (zone-view grey / white / blue). Overrides: 36 = PC pants medium 180, 37 = PC socks medium 182, 40 = PC socks stripe 1 medium 185 (184-186), 42 = PC socks stripe 2 medium 188 (187-189). SNES 41 has no sock and stays on the census.",
+  "36": {
+   "role": "pants",
+   "pc": 180
+  },
+  "37": {
+   "role": "socks base",
+   "pc": 182
+  },
+  "40": {
+   "role": "top sock stripe",
+   "pc": 185
+  },
+  "42": {
+   "role": "bottom sock stripe",
+   "pc": 188
+  }
  }
 }
