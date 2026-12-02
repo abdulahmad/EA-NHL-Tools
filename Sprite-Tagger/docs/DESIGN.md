@@ -102,6 +102,20 @@ The model is per game and per palette index, so SNES and PC (many more zones) ca
   enters) writes `suggested` labels; the view shows them darker with a dot, lets him approve one, all in a
   sprite, or edit them (an edited label becomes `approved`). `czSuggest(frame, key, pixels)` in `cz.js` is the
   hook for that step.
+- **Look**: the tokens, fonts and icon approach come from NHL9XStudio (`public/viewer.css`,
+  `public/button-icons.js`). Icons are CSS masks keyed by `data-ico` (so code that rewrites a button's text keeps its
+  icon); the fallback tooltip goes through `data-tip`, the tagger's instant tooltip.
+- **Header stays**: Colour Zones sits under the main header; Game, Show, Layer, Filter, Colours follow live because
+  `render()` ends by refreshing the view when it is open. Sheet-only controls hide (`.sheetonly`).
+- **Pick and hover**: `czPickZone()` is the single entry for a list click and a pixel click (Zone tool, or Ctrl+click
+  with another tool). Hover draws cached zone edges as light dots (`czEdges`, `czHoverOutline`).
+- **Zone-only tools**: `czPixOK()` admits only pixels of the picked zones; every selection and paint path uses it, and
+  picking prunes the selection.
+- **Zone status** (`czStatus`): none / defined / suggested / labelled / approved, derived from the sub-names and
+  labels and written into each zone entry (`czSyncStatus`). `request` is the hand-off marker for the auto-split step;
+  **Approve zone** approves a zone's suggested labels everywhere. Next phase (not built): propagate labels within an
+  animation from the nearest approved frame, a confidence score and a review queue sorted by it.
+- Left / right in names is the player's body side, never the screen side, including for mirrored or flipped frames.
 - **Undo** snapshots include the zones data, so one history covers tags and zones. **Save** writes each file only
   when its text changed.
 

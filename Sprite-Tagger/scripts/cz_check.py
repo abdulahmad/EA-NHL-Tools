@@ -49,7 +49,7 @@ with sync_playwright() as p:
     pg.click('#czzones .czrow[data-i="34"]',modifiers=['Control']);ok(pg.evaluate('()=>CZ.hl')==[43,34],'Ctrl+click adds zone 34 (multi-select)')
     pg.click('#czzones .czrow[data-i="43"]',modifiers=['Control']);pg.click('#czzones .czrow[data-i="43"]',modifiers=['Control'])
     f=first[0];i43=pg.evaluate(FIND,[f,43]);i34=pg.evaluate(FIND,[f,34]);i38=pg.evaluate(FIND,[f,38])
-    pg.wait_for_timeout(100)
+    pg.mouse.move(500,4);pg.wait_for_timeout(100)
     def px(i,ff=None):
         x,y=pg.evaluate(POS,[ff or f,i]);return pg.evaluate("([x,y])=>{const c=$('#czcv');const d=c.getContext('2d').getImageData(Math.floor(x*devicePixelRatio),Math.floor(y*devicePixelRatio),1,1).data;return [d[0],d[1],d[2]]}",[x,y]),(x,y)
     c34,_=px(i34);c43,_=px(i43);c38,_=px(i38)
