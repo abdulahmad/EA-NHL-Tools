@@ -878,3 +878,9 @@ The Skeleton viewer and `skel.pred` export these points (the 3D chain is glove �
 - 93G `SPAgready2` ↔ 94G `SPAgready2` ↔ 94S `SPAgready2` and 95 PC `PCSPA@306` (alias `SPAgready2`).
 
 Both 95 PC animations have all 8 directions. Unique frames pair 1:1 with the 93G frames (93G id = 95 PC id + 1). A direction is not a game-data gap when the linked 95 PC animation covers it. The tagger catalog `frames/93g.frames.json` lists all 24 exclusive gready frames so every direction shows; the pixels are copied unchanged from `frames/93g.anim.frames.json`.
+
+## Model viewer (previous 95 PC model)
+
+- The viewer shows the Nov 2026 model's per-frame fitted poses (`3D-Player-Model-EXPERIMENTAL/nhl95pc/v5_mesh/fit6r.json`, built with `scripts/tmpl.py`) for 18 sprites. Frame numbers there count from 1; the tagger and the viewer count from 0 (frame n there is n-1 here). A frame with no fitted pose shows no model; no pose is invented for it.
+- SPA names, frame lists and times come from `data/anims_95pc.json` (NHL95PC SPAtab, names from NHL9XStudio `frames95pc.asm`); nothing is renamed.
+- The old model's camera pitch is 25 deg; the viewer uses the tagger squash 0.45 (sin 25 deg = 0.42), so outlines differ by under a pixel.
