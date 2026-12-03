@@ -47,4 +47,4 @@ for g in ['G94','G93','S94']:
     for n in sorted({x for x in S[g].spa.fillna('').str.split().explode() if isinstance(x,str) and x.startswith('SPA')}):
         sp.setdefault(n,{})[g+'_1based']=[int(f) for f in M.frames_of(g,n)]
 json.dump(sp,open(OUT+'spa_frame_lists.json','w'),indent=0)
-print({k:len(v) for k,v in sp.items() if k in ('SPAghighl','SPAfight','SPAgbutterfly')})
+print({k:len(v) for k,v in sp.items() if k in ('SPAghighl','SPAfight','SPAgofallback')})

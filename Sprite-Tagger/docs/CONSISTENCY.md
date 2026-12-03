@@ -563,8 +563,7 @@ Not decided, left open:
   `SPAgofallstick` as "95 PC only". The links say they are the 94S animations. Doc fix when renaming.
 
 Rename-phase constraints (kept for the record; phase 2 followed them): NHL94SNES renames must still build MATCH with no hardcoded
-addresses; NHL95PC changes go to main only (only a docs line here); NHL92Genesis is read-only; NHL95SNES is
-McMarkis' (suggestions only); `anim_map.json` node ids and `94s.tags.json` why-text are Abdul's data and
+addresses; NHL95PC changes go to main only (only a docs line here); NHL92Genesis is read-only; NHL95SNES is Abdul's; `anim_map.json` node ids and `94s.tags.json` why-text are Abdul's data and
 need his OK to migrate. The only open PR by someone else is NHL94Genesis #239 (Mhopkinsinc, Sega CD); it
 does not touch these names.
 
@@ -578,21 +577,18 @@ Abdul approved "rename all 8 to PC names". Every repo that owns one of the names
 |---|---|---|
 | NHL94SNES | #400, merge `d6399e8e` | `./build.sh` prints MATCH; `check_scope.py` scope OK; old names in `docs/name_map.csv` ("Formerly ...") and `docs/HANDOFF.md`, none in code comments |
 | NHL94SNES-C-Port | #60, merge `ae15920b` | `symbols_gen.h` + `logic.c`; `make` builds snes94 and golden; `test/check.sh` 7 of 7 identical; names gate PASS; vanilla PASS |
-| NHL9XStudio | #255, merge `5f0e6fff` | `data/frames94snes.asm`, `tools/build-snes-frames.js`; `test/core.js`, `snes95.js`, `frame-number.js` pass; `frames95snes.asm` is generated from NHL95SNES and was left alone |
+| NHL9XStudio | #255, merge `5f0e6fff`; #257, merge `03a3f111` | #255: `data/frames94snes.asm`, `tools/build-snes-frames.js`. #257: 94S SPF groups and `frames95snes.asm` regenerated from NHL95SNES (`SPAgoaliepoke` etc., `SPAonetimef/b`, `SPFhip`). |
 | Sprite Tagger | this PR | `anims_94s.json`, `anim_map.json` ids and `94s.tags.json` why-text changed by text substitution only (parsed JSON identical after applying the rename); no link, tag or colour was touched |
 | NHL95PC | #440, merge `732cb341` (main only) | `docs/CONSOLE_LINEAGE.md`: knee hold, falls and poke are in 94S too |
-| NHL95SNES (McMarkis) | none | suggestion note only (below) |
+| NHL95SNES | #15, merge `331ca861` | five leftover goalie SPA lists and `SPFgbutterfly` renamed to the 95PC names; table files renamed; no `SPAgcover2` / `SPAgoalieknee` in this game |
 
 Left open on purpose:
 
 - 95 Genesis has `SPAgofallback` / `SPAgofallglove` with different data. Which 94S/95 PC animation each one
   matches is not judged here.
-- NHL95SNES keeps `SPAgpoke`, `SPAgcover`, `SPAgbutterfly`, `SPAgsprawll`, `SPAgsprawlr` (McMarkis owns it).
-  Suggested renames, if he wants them: `SPAgpoke` to `SPAgoaliepoke`, `SPAgcover` to `SPAgokneehold`,
-  `SPAgsprawlr` to `SPAgofallstick`, `SPAgsprawll` to `SPAgofallglove`, `SPAgbutterfly` to `SPAgofallback`
-  (files: `src/data/tables/SPAg*.asm`, `src/frames95s.asm`, `src/banks/bC4_logic_collide.asm`,
-  `src/routines/engine/logic/GoalieCheckPadDirection.asm`, `docs/name_map.csv`, `docs/routines95s.csv`,
-  `docs/HANDOFF.md`). There is no `SPAgcover2` there. Its `SPAonetimeb/f` already match.
+- NHL95SNES (Abdul's repo) was later renamed in PR #15 (merge `331ca861`): `SPAgpoke` is `SPAgoaliepoke`,
+  `SPAgcover` is `SPAgokneehold`, `SPAgsprawlr` is `SPAgofallstick`, `SPAgsprawll` is `SPAgofallglove`,
+  `SPAgbutterfly` is `SPAgofallback`, and `SPFgbutterfly` is `SPFgofallback`. There is no `SPAgcover2`.
 - `docs/anim_name_conflicts*.csv` and samples 56-58 stay as the phase-1 record (they describe the old names).
   The script now only prints the count once no conflicts remain.
 
@@ -602,7 +598,7 @@ Abdul asked whether the SPA / SPF names renamed from the cross-platform links we
 
 - **SPA.** The only cross-game name conflicts in the links were the 8 between 94S and 95 PC (C1-C8), now renamed. 93G and 94G do not contain those animations (no `SPAgcover`, `SPAgpoke`, `SPAgbutterfly`, `SPAgsprawll/r`, `SPAonetimerf/b`, nor the PC names), so there was nothing to rename there. 95 Genesis already uses the EA names `SPAgofallback` / `SPAgofallglove` (frames and ticks differ from 95 PC; still unjudged, as listed above), 96 Genesis and the 94G C port (`mods/anims.c`) already use the EA names, and 92G / 93G / 94G / 95G / 96G contain none of the 94S-only names. Across all links, every pair of linked SPA names is identical (0 differences, including the 29 suggested SPA links).
 - **94G-only SPA names** (`SPAfake`, `SPAgglovel2`, `SPAghighl/r`, `SPAgslambot`, `SPAgslamtop`, `SPAgstick2l/r`, `SPAinjuryfall`) have no differently-named counterpart: their frames either match nothing in 94S / 95 PC, or match the frames of a different animation of the same pose (for example `SPAinjuryfall` frames are also in `SPAfallback` and `SPAinjury1`), so they are different animations, not renames.
-- **SPF.** All 96 SPF links are suggested (none approved) and none pairs two different names. 94S keeps the goalie SPF groups `SPFgbutterfly`, `SPFgcover`, `SPFgpoke`, `SPFgsprawll`, `SPFgsprawlr` (NHL94SNES, NHL95SNES, Studio). 95 PC has no matching SPF groups (its goalie frames are in `SPFgoalie`), 94G has none, and 95 Genesis calls its group `SPFgofall`. So the links give no counterpart to align them to, and the code does not decide a different name. Left as is; if Abdul wants the SPF groups named after their SPAs (`SPFgoalieknee` etc.), that is a separate rename in NHL94SNES / Studio / NHL95SNES (McMarkis).
+- **SPF.** All 96 SPF links are suggested (none approved) and none pairs two different names. The 94S goalie SPF groups were later renamed to match their SPAs (NHL94SNES PR #401, Studio #257): `SPFgpoke` is `SPFgoaliepoke`, `SPFgcover` is `SPFgokneehold` (shared by `SPAgokneehold` and `SPAgoalieknee`), `SPFgsprawlr` is `SPFgofallstick`, `SPFgsprawll` is `SPFgofallglove` and `SPFgbutterfly` is `SPFgofallback`. 95 PC has no matching SPF groups (its goalie frames are in `SPFgoalie`), 94G has none, and 95 Genesis calls its group `SPFgofall`.
 
 ## Sub-zones of the black colour zone (GEO-45 step 1, 2 Dec 2026)
 

@@ -13,7 +13,7 @@ d=pd.read_csv(V+'frames_matrix.csv');s=d[d.set=='S94']
 x=s[(s.G94_class!='match')&(s.PC_class!='match')]
 x[['frame','category','label','animation_spf' if 'animation_spf' in x else 'spa','used','G94_class','G94_best','G94_score','PC_class','PC_best','PC_score','exclusive']].to_csv(OUT+'snes_exclusive_list.csv',index=False)
 FR=[('boardback',864),('boardfront',840),('boardright',848),('boardleft',888),('crosscheck',519),('benchcheckl',896),('stanley',217),('pump2',790),('celebrate+1',185),('skatewp',2),('stumble',475),
-    ('gbutterfly',718),('gcover+1',694),('gpoke',679),('gskate',619),('gsprawll',742)]
+    ('gofallback',718),('gokneehold+1',694),('goaliepoke',679),('gskate',619),('gofallglove',742)]
 GOAL={718,694,679,619,742}
 GPAL=np.zeros((256,3),np.uint8);GPAL[:]=GPB
 def g_rt(a,path):

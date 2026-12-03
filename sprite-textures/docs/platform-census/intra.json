@@ -1944,24 +1944,24 @@
     "Goalie",
     "gready"
    ],
-   "gbutterfly": [
-    "gbutterfly",
+   "gofallback": [
+    "gofallback",
     "gready"
    ],
-   "gsprawlr": [
+   "gofallstick": [
     "gready",
-    "gsprawlr"
+    "gofallstick"
    ],
-   "gsprawll": [
+   "gofallglove": [
     "gready",
-    "gsprawll"
+    "gofallglove"
    ],
-   "gcover2": [
-    "gcover",
+   "goalieknee": [
+    "gokneehold",
     "gready"
    ],
-   "gcover": [
-    "gcover",
+   "gokneehold": [
+    "gokneehold",
     "gready"
    ],
    "gglover": [
@@ -1997,8 +1997,8 @@
    "gdive": [
     "gdive"
    ],
-   "gpoke": [
-    "gpoke"
+   "goaliepoke": [
+    "goaliepoke"
    ],
    "wallleft": [
     "Pen"
@@ -2054,7 +2054,7 @@
    "passf": [
     "swing"
    ],
-   "onetimerf": [
+   "onetimef": [
     "swing"
    ],
    "shotf": [
@@ -2066,7 +2066,7 @@
    "shotb": [
     "swing"
    ],
-   "onetimerb": [
+   "onetimeb": [
     "swing"
    ],
    "skateback": [

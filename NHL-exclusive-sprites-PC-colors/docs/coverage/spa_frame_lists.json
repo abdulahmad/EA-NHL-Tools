@@ -5465,7 +5465,7 @@
 366
 ]
 },
-"SPAgbutterfly": {
+"SPAgofallback": {
 "S94_1based": [
 646,
 648,
@@ -5501,7 +5501,7 @@
 741
 ]
 },
-"SPAgcover": {
+"SPAgokneehold": {
 "S94_1based": [
 646,
 648,
@@ -5537,7 +5537,7 @@
 717
 ]
 },
-"SPAgcover2": {
+"SPAgoalieknee": {
 "S94_1based": [
 646,
 648,
@@ -5573,7 +5573,7 @@
 717
 ]
 },
-"SPAgpoke": {
+"SPAgoaliepoke": {
 "S94_1based": [
 678,
 679,
@@ -5593,7 +5593,7 @@
 693
 ]
 },
-"SPAgsprawll": {
+"SPAgofallglove": {
 "S94_1based": [
 646,
 648,
@@ -5629,7 +5629,7 @@
 765
 ]
 },
-"SPAgsprawlr": {
+"SPAgofallstick": {
 "S94_1based": [
 646,
 648,
@@ -5665,7 +5665,7 @@
 789
 ]
 },
-"SPAonetimerb": {
+"SPAonetimeb": {
 "S94_1based": [
 98,
 99,
@@ -5709,7 +5709,7 @@
 144
 ]
 },
-"SPAonetimerf": {
+"SPAonetimef": {
 "S94_1based": [
 98,
 99,

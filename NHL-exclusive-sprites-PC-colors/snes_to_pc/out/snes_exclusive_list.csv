@@ -112,126 +112,126 @@ frame,category,label,spa,used,G94_class,G94_best,G94_score,PC_class,PC_best,PC_s
 641,goalie,gskate,SPAgskate,True,ambiguous,32.0,0.672,ambiguous,678.0,0.663,False
 643,goalie,gskate,SPAgskate,True,ambiguous,589.0,0.667,ambiguous,581.0,0.684,False
 645,goalie,gskate,SPAgskate,True,ambiguous,723.0,0.645,ambiguous,490.0,0.659,False
-646,goalie,gbutterfly+5,SPAgbutterfly SPAgcover SPAgcover2 SPAgready SPAgsprawll SPAgsprawlr,True,ambiguous,193.0,0.622,ambiguous,995.0,0.694,False
+646,goalie,gofallback+5,SPAgofallback SPAgokneehold SPAgoalieknee SPAgready SPAgofallglove SPAgofallstick,True,ambiguous,193.0,0.622,ambiguous,995.0,0.694,False
 647,goalie,gready,SPAgready,True,ambiguous,407.0,0.682,ambiguous,995.0,0.738,False
-648,goalie,gbutterfly+5,SPAgbutterfly SPAgcover SPAgcover2 SPAgready SPAgsprawll SPAgsprawlr,True,ambiguous,723.0,0.678,ambiguous,686.0,0.703,False
+648,goalie,gofallback+5,SPAgofallback SPAgokneehold SPAgoalieknee SPAgready SPAgofallglove SPAgofallstick,True,ambiguous,723.0,0.678,ambiguous,686.0,0.703,False
 649,goalie,gready,SPAgready,True,ambiguous,579.0,0.684,ambiguous,686.0,0.712,False
-650,goalie,gbutterfly+5,SPAgbutterfly SPAgcover SPAgcover2 SPAgready SPAgsprawll SPAgsprawlr,True,ambiguous,413.0,0.691,ambiguous,413.0,0.687,False
+650,goalie,gofallback+5,SPAgofallback SPAgokneehold SPAgoalieknee SPAgready SPAgofallglove SPAgofallstick,True,ambiguous,413.0,0.691,ambiguous,413.0,0.687,False
 651,goalie,gready,SPAgready,True,ambiguous,547.0,0.727,ambiguous,1059.0,0.703,False
-652,goalie,gbutterfly+5,SPAgbutterfly SPAgcover SPAgcover2 SPAgready SPAgsprawll SPAgsprawlr,True,ambiguous,416.0,0.688,ambiguous,416.0,0.697,False
+652,goalie,gofallback+5,SPAgofallback SPAgokneehold SPAgoalieknee SPAgready SPAgofallglove SPAgofallstick,True,ambiguous,416.0,0.688,ambiguous,416.0,0.697,False
 653,goalie,gready,SPAgready,True,ambiguous,500.0,0.678,ambiguous,676.0,0.696,False
-654,goalie,gbutterfly+5,SPAgbutterfly SPAgcover SPAgcover2 SPAgready SPAgsprawll SPAgsprawlr,True,ambiguous,419.0,0.66,ambiguous,802.0,0.649,False
+654,goalie,gofallback+5,SPAgofallback SPAgokneehold SPAgoalieknee SPAgready SPAgofallglove SPAgofallstick,True,ambiguous,419.0,0.66,ambiguous,802.0,0.649,False
 655,goalie,gready,SPAgready,True,ambiguous,552.0,0.649,ambiguous,802.0,0.647,False
-656,goalie,gbutterfly+5,SPAgbutterfly SPAgcover SPAgcover2 SPAgready SPAgsprawll SPAgsprawlr,True,ambiguous,422.0,0.684,ambiguous,422.0,0.644,False
+656,goalie,gofallback+5,SPAgofallback SPAgokneehold SPAgoalieknee SPAgready SPAgofallglove SPAgofallstick,True,ambiguous,422.0,0.684,ambiguous,422.0,0.644,False
 657,goalie,gready,SPAgready,True,ambiguous,555.0,0.701,ambiguous,422.0,0.675,False
-658,goalie,gbutterfly+5,SPAgbutterfly SPAgcover SPAgcover2 SPAgready SPAgsprawll SPAgsprawlr,True,ambiguous,558.0,0.716,ambiguous,425.0,0.718,False
+658,goalie,gofallback+5,SPAgofallback SPAgokneehold SPAgoalieknee SPAgready SPAgofallglove SPAgofallstick,True,ambiguous,558.0,0.716,ambiguous,425.0,0.718,False
 659,goalie,gready,SPAgready,True,ambiguous,558.0,0.718,ambiguous,425.0,0.713,False
-660,goalie,gbutterfly+5,SPAgbutterfly SPAgcover SPAgcover2 SPAgready SPAgsprawll SPAgsprawlr,True,ambiguous,46.0,0.653,ambiguous,656.0,0.744,False
-678,goalie,gpoke,SPAgpoke,True,ambiguous,540.0,0.655,ambiguous,995.0,0.714,False
-679,goalie,gpoke,SPAgpoke,True,ambiguous,543.0,0.662,ambiguous,407.0,0.708,False
-680,goalie,gpoke,SPAgpoke,True,ambiguous,539.0,0.674,ambiguous,539.0,0.728,False
-681,goalie,gpoke,SPAgpoke,True,ambiguous,164.0,0.664,ambiguous,539.0,0.704,False
-683,goalie,gpoke,SPAgpoke,True,none,783.0,0.557,ambiguous,984.0,0.636,False
-684,goalie,gpoke,SPAgpoke,True,ambiguous,20.0,0.677,ambiguous,686.0,0.663,False
-685,goalie,gpoke,SPAgpoke,True,ambiguous,603.0,0.641,ambiguous,986.0,0.598,False
-686,goalie,gpoke,SPAgpoke,True,none,691.0,0.611,none,694.0,0.605,True
-687,goalie,gpoke,SPAgpoke,True,none,504.0,0.603,ambiguous,698.0,0.581,False
-688,goalie,gpoke,SPAgpoke,True,none,723.0,0.617,ambiguous,699.0,0.657,False
-689,goalie,gpoke,SPAgpoke,True,none,29.0,0.577,none,990.0,0.559,True
-690,goalie,gpoke,SPAgpoke,True,ambiguous,15.0,0.633,ambiguous,847.0,0.652,False
-691,goalie,gpoke,SPAgpoke,True,ambiguous,605.0,0.636,none,228.0,0.575,False
-692,goalie,gpoke,SPAgpoke,True,ambiguous,1.0,0.629,ambiguous,686.0,0.645,False
-693,goalie,gpoke,SPAgpoke,True,none,246.0,0.589,none,168.0,0.59,True
-694,goalie,gcover+1,SPAgcover SPAgcover2,True,none,165.0,0.614,ambiguous,996.0,0.692,False
-696,goalie,gcover+1,SPAgcover SPAgcover2,True,none,634.0,0.589,ambiguous,997.0,0.648,False
-697,goalie,gcover+1,SPAgcover SPAgcover2,True,ambiguous,40.0,0.628,none,982.0,0.618,False
-698,goalie,gcover+1,SPAgcover SPAgcover2,True,none,273.0,0.545,ambiguous,1013.0,0.627,False
-699,goalie,gcover+1,SPAgcover SPAgcover2,True,none,634.0,0.541,none,997.0,0.599,True
-700,goalie,gcover+1,SPAgcover SPAgcover2,True,ambiguous,547.0,0.647,ambiguous,678.0,0.692,False
-701,goalie,gcover+1,SPAgcover SPAgcover2,True,none,472.0,0.615,ambiguous,478.0,0.662,False
-702,goalie,gcover+1,SPAgcover SPAgcover2,True,none,524.0,0.576,ambiguous,532.0,0.635,False
-703,goalie,gcover+1,SPAgcover SPAgcover2,True,ambiguous,20.0,0.626,ambiguous,1053.0,0.653,False
-704,goalie,gcover+1,SPAgcover SPAgcover2,True,none,271.0,0.594,ambiguous,697.0,0.617,False
-705,goalie,gcover+1,SPAgcover SPAgcover2,True,none,532.0,0.53,none,1012.0,0.551,True
-706,goalie,gcover+1,SPAgcover SPAgcover2,True,ambiguous,419.0,0.692,ambiguous,699.0,0.636,False
-707,goalie,gcover+1,SPAgcover SPAgcover2,True,none,251.0,0.596,ambiguous,968.0,0.661,False
-708,goalie,gcover+1,SPAgcover SPAgcover2,True,none,273.0,0.552,ambiguous,788.0,0.624,False
-709,goalie,gcover+1,SPAgcover SPAgcover2,True,ambiguous,704.0,0.625,ambiguous,1029.0,0.654,False
-710,goalie,gcover+1,SPAgcover SPAgcover2,True,none,531.0,0.572,none,968.0,0.615,True
-711,goalie,gcover+1,SPAgcover SPAgcover2,True,none,524.0,0.53,none,1004.0,0.609,True
-712,goalie,gcover+1,SPAgcover SPAgcover2,True,ambiguous,514.0,0.652,ambiguous,678.0,0.681,False
-713,goalie,gcover+1,SPAgcover SPAgcover2,True,ambiguous,478.0,0.66,ambiguous,478.0,0.679,False
-714,goalie,gcover+1,SPAgcover SPAgcover2,True,none,524.0,0.59,ambiguous,532.0,0.654,False
-715,goalie,gcover+1,SPAgcover SPAgcover2,True,ambiguous,699.0,0.623,ambiguous,540.0,0.646,False
-716,goalie,gcover+1,SPAgcover SPAgcover2,True,none,251.0,0.572,none,536.0,0.611,True
-717,goalie,gcover+1,SPAgcover SPAgcover2,True,none,524.0,0.531,ambiguous,1012.0,0.642,False
-718,goalie,gbutterfly,SPAgbutterfly,True,ambiguous,407.0,0.676,ambiguous,407.0,0.727,False
-721,goalie,gbutterfly,SPAgbutterfly,True,ambiguous,183.0,0.621,ambiguous,539.0,0.651,False
-722,goalie,gbutterfly,SPAgbutterfly,True,ambiguous,382.0,0.635,ambiguous,1028.0,0.641,False
-723,goalie,gbutterfly,SPAgbutterfly,True,none,382.0,0.588,ambiguous,1028.0,0.703,False
-724,goalie,gbutterfly,SPAgbutterfly,True,ambiguous,6.0,0.632,ambiguous,542.0,0.644,False
-725,goalie,gbutterfly,SPAgbutterfly,True,none,825.0,0.569,ambiguous,808.0,0.717,False
-726,goalie,gbutterfly,SPAgbutterfly,True,ambiguous,382.0,0.621,ambiguous,1028.0,0.651,False
-727,goalie,gbutterfly,SPAgbutterfly,True,ambiguous,59.0,0.628,ambiguous,533.0,0.626,False
-728,goalie,gbutterfly,SPAgbutterfly,True,none,161.0,0.599,ambiguous,805.0,0.632,False
-729,goalie,gbutterfly,SPAgbutterfly,True,none,246.0,0.588,none,1016.0,0.614,True
-730,goalie,gbutterfly,SPAgbutterfly,True,ambiguous,453.0,0.649,ambiguous,684.0,0.647,False
-731,goalie,gbutterfly,SPAgbutterfly,True,none,634.0,0.598,ambiguous,968.0,0.652,False
-732,goalie,gbutterfly,SPAgbutterfly,True,ambiguous,634.0,0.628,ambiguous,964.0,0.723,False
-733,goalie,gbutterfly,SPAgbutterfly,True,none,407.0,0.611,none,767.0,0.618,True
-734,goalie,gbutterfly,SPAgbutterfly,True,none,449.0,0.58,none,793.0,0.596,True
-735,goalie,gbutterfly,SPAgbutterfly,True,none,382.0,0.593,ambiguous,808.0,0.62,False
-736,goalie,gbutterfly,SPAgbutterfly,True,ambiguous,66.0,0.623,ambiguous,771.0,0.68,False
-737,goalie,gbutterfly,SPAgbutterfly,True,ambiguous,825.0,0.637,none,1018.0,0.591,False
-738,goalie,gbutterfly,SPAgbutterfly,True,ambiguous,382.0,0.661,ambiguous,793.0,0.651,False
-739,goalie,gbutterfly,SPAgbutterfly,True,none,2.0,0.617,ambiguous,863.0,0.668,False
-740,goalie,gbutterfly,SPAgbutterfly,True,ambiguous,825.0,0.626,ambiguous,1028.0,0.636,False
-742,goalie,gsprawll,SPAgsprawll,True,none,308.0,0.613,ambiguous,1029.0,0.644,False
-743,goalie,gsprawll,SPAgsprawll,True,none,826.0,0.583,none,792.0,0.605,True
-744,goalie,gsprawll,SPAgsprawll,True,none,283.0,0.54,none,316.0,0.558,True
-745,goalie,gsprawll,SPAgsprawll,True,ambiguous,661.0,0.645,ambiguous,539.0,0.665,False
-746,goalie,gsprawll,SPAgsprawll,True,none,382.0,0.583,ambiguous,1028.0,0.625,False
-747,goalie,gsprawll,SPAgsprawll,True,none,810.0,0.505,none,968.0,0.598,True
-748,goalie,gsprawll,SPAgsprawll,True,ambiguous,5.0,0.584,ambiguous,655.0,0.646,False
-749,goalie,gsprawll,SPAgsprawll,True,none,6.0,0.607,none,1033.0,0.615,True
-750,goalie,gsprawll,SPAgsprawll,True,none,382.0,0.581,none,1028.0,0.576,True
-751,goalie,gsprawll,SPAgsprawll,True,none,596.0,0.492,none,391.0,0.575,True
-752,goalie,gsprawll,SPAgsprawll,True,none,531.0,0.542,none,391.0,0.579,True
-753,goalie,gsprawll,SPAgsprawll,True,none,532.0,0.542,none,532.0,0.57,True
-754,goalie,gsprawll,SPAgsprawll,True,ambiguous,308.0,0.626,ambiguous,996.0,0.637,False
-755,goalie,gsprawll,SPAgsprawll,True,none,332.0,0.559,none,977.0,0.582,True
-756,goalie,gsprawll,SPAgsprawll,True,none,330.0,0.534,none,694.0,0.573,True
-757,goalie,gsprawll,SPAgsprawll,True,none,672.0,0.613,ambiguous,996.0,0.661,False
-758,goalie,gsprawll,SPAgsprawll,True,none,314.0,0.545,none,314.0,0.548,True
-759,goalie,gsprawll,SPAgsprawll,True,none,199.0,0.517,none,804.0,0.556,True
-760,goalie,gsprawll,SPAgsprawll,True,ambiguous,723.0,0.66,ambiguous,655.0,0.68,False
-761,goalie,gsprawll,SPAgsprawll,True,ambiguous,536.0,0.629,ambiguous,536.0,0.639,False
-762,goalie,gsprawll,SPAgsprawll,True,none,531.0,0.505,none,1008.0,0.57,True
-763,goalie,gsprawll,SPAgsprawll,True,ambiguous,672.0,0.654,ambiguous,654.0,0.697,False
-764,goalie,gsprawll,SPAgsprawll,True,none,472.0,0.612,ambiguous,699.0,0.632,False
-765,goalie,gsprawll,SPAgsprawll,True,none,470.0,0.553,none,788.0,0.602,True
-767,goalie,gsprawlr,SPAgsprawlr,True,none,382.0,0.58,ambiguous,1028.0,0.621,False
-769,goalie,gsprawlr,SPAgsprawlr,True,ambiguous,107.0,0.64,ambiguous,677.0,0.645,False
-770,goalie,gsprawlr,SPAgsprawlr,True,ambiguous,480.0,0.633,ambiguous,811.0,0.638,False
-771,goalie,gsprawlr,SPAgsprawlr,True,none,479.0,0.578,ambiguous,811.0,0.686,False
-772,goalie,gsprawlr,SPAgsprawlr,True,ambiguous,696.0,0.641,ambiguous,688.0,0.697,False
-773,goalie,gsprawlr,SPAgsprawlr,True,none,472.0,0.616,ambiguous,692.0,0.635,False
-774,goalie,gsprawlr,SPAgsprawlr,True,none,314.0,0.577,none,314.0,0.586,True
-775,goalie,gsprawlr,SPAgsprawlr,True,none,658.0,0.608,ambiguous,996.0,0.651,False
-776,goalie,gsprawlr,SPAgsprawlr,True,none,246.0,0.569,none,977.0,0.608,True
-777,goalie,gsprawlr,SPAgsprawlr,True,none,316.0,0.591,none,316.0,0.605,True
-778,goalie,gsprawlr,SPAgsprawlr,True,none,699.0,0.607,ambiguous,996.0,0.638,False
-779,goalie,gsprawlr,SPAgsprawlr,True,none,478.0,0.571,ambiguous,692.0,0.706,False
-780,goalie,gsprawlr,SPAgsprawlr,True,none,62.0,0.521,none,975.0,0.593,True
-781,goalie,gsprawlr,SPAgsprawlr,True,none,661.0,0.617,ambiguous,802.0,0.673,False
-782,goalie,gsprawlr,SPAgsprawlr,True,none,246.0,0.587,ambiguous,1028.0,0.632,False
-783,goalie,gsprawlr,SPAgsprawlr,True,none,246.0,0.562,none,1028.0,0.585,True
-784,goalie,gsprawlr,SPAgsprawlr,True,ambiguous,50.0,0.645,ambiguous,660.0,0.686,False
-785,goalie,gsprawlr,SPAgsprawlr,True,none,703.0,0.612,ambiguous,942.0,0.671,False
-786,goalie,gsprawlr,SPAgsprawlr,True,none,524.0,0.603,none,532.0,0.617,True
-787,goalie,gsprawlr,SPAgsprawlr,True,ambiguous,47.0,0.65,ambiguous,163.0,0.7,False
-788,goalie,gsprawlr,SPAgsprawlr,True,none,449.0,0.613,ambiguous,907.0,0.647,False
-789,goalie,gsprawlr,SPAgsprawlr,True,none,299.0,0.551,none,975.0,0.598,True
+660,goalie,gofallback+5,SPAgofallback SPAgokneehold SPAgoalieknee SPAgready SPAgofallglove SPAgofallstick,True,ambiguous,46.0,0.653,ambiguous,656.0,0.744,False
+678,goalie,goaliepoke,SPAgoaliepoke,True,ambiguous,540.0,0.655,ambiguous,995.0,0.714,False
+679,goalie,goaliepoke,SPAgoaliepoke,True,ambiguous,543.0,0.662,ambiguous,407.0,0.708,False
+680,goalie,goaliepoke,SPAgoaliepoke,True,ambiguous,539.0,0.674,ambiguous,539.0,0.728,False
+681,goalie,goaliepoke,SPAgoaliepoke,True,ambiguous,164.0,0.664,ambiguous,539.0,0.704,False
+683,goalie,goaliepoke,SPAgoaliepoke,True,none,783.0,0.557,ambiguous,984.0,0.636,False
+684,goalie,goaliepoke,SPAgoaliepoke,True,ambiguous,20.0,0.677,ambiguous,686.0,0.663,False
+685,goalie,goaliepoke,SPAgoaliepoke,True,ambiguous,603.0,0.641,ambiguous,986.0,0.598,False
+686,goalie,goaliepoke,SPAgoaliepoke,True,none,691.0,0.611,none,694.0,0.605,True
+687,goalie,goaliepoke,SPAgoaliepoke,True,none,504.0,0.603,ambiguous,698.0,0.581,False
+688,goalie,goaliepoke,SPAgoaliepoke,True,none,723.0,0.617,ambiguous,699.0,0.657,False
+689,goalie,goaliepoke,SPAgoaliepoke,True,none,29.0,0.577,none,990.0,0.559,True
+690,goalie,goaliepoke,SPAgoaliepoke,True,ambiguous,15.0,0.633,ambiguous,847.0,0.652,False
+691,goalie,goaliepoke,SPAgoaliepoke,True,ambiguous,605.0,0.636,none,228.0,0.575,False
+692,goalie,goaliepoke,SPAgoaliepoke,True,ambiguous,1.0,0.629,ambiguous,686.0,0.645,False
+693,goalie,goaliepoke,SPAgoaliepoke,True,none,246.0,0.589,none,168.0,0.59,True
+694,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,165.0,0.614,ambiguous,996.0,0.692,False
+696,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,634.0,0.589,ambiguous,997.0,0.648,False
+697,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,ambiguous,40.0,0.628,none,982.0,0.618,False
+698,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,273.0,0.545,ambiguous,1013.0,0.627,False
+699,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,634.0,0.541,none,997.0,0.599,True
+700,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,ambiguous,547.0,0.647,ambiguous,678.0,0.692,False
+701,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,472.0,0.615,ambiguous,478.0,0.662,False
+702,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,524.0,0.576,ambiguous,532.0,0.635,False
+703,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,ambiguous,20.0,0.626,ambiguous,1053.0,0.653,False
+704,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,271.0,0.594,ambiguous,697.0,0.617,False
+705,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,532.0,0.53,none,1012.0,0.551,True
+706,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,ambiguous,419.0,0.692,ambiguous,699.0,0.636,False
+707,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,251.0,0.596,ambiguous,968.0,0.661,False
+708,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,273.0,0.552,ambiguous,788.0,0.624,False
+709,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,ambiguous,704.0,0.625,ambiguous,1029.0,0.654,False
+710,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,531.0,0.572,none,968.0,0.615,True
+711,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,524.0,0.53,none,1004.0,0.609,True
+712,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,ambiguous,514.0,0.652,ambiguous,678.0,0.681,False
+713,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,ambiguous,478.0,0.66,ambiguous,478.0,0.679,False
+714,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,524.0,0.59,ambiguous,532.0,0.654,False
+715,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,ambiguous,699.0,0.623,ambiguous,540.0,0.646,False
+716,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,251.0,0.572,none,536.0,0.611,True
+717,goalie,gokneehold+1,SPAgokneehold SPAgoalieknee,True,none,524.0,0.531,ambiguous,1012.0,0.642,False
+718,goalie,gofallback,SPAgofallback,True,ambiguous,407.0,0.676,ambiguous,407.0,0.727,False
+721,goalie,gofallback,SPAgofallback,True,ambiguous,183.0,0.621,ambiguous,539.0,0.651,False
+722,goalie,gofallback,SPAgofallback,True,ambiguous,382.0,0.635,ambiguous,1028.0,0.641,False
+723,goalie,gofallback,SPAgofallback,True,none,382.0,0.588,ambiguous,1028.0,0.703,False
+724,goalie,gofallback,SPAgofallback,True,ambiguous,6.0,0.632,ambiguous,542.0,0.644,False
+725,goalie,gofallback,SPAgofallback,True,none,825.0,0.569,ambiguous,808.0,0.717,False
+726,goalie,gofallback,SPAgofallback,True,ambiguous,382.0,0.621,ambiguous,1028.0,0.651,False
+727,goalie,gofallback,SPAgofallback,True,ambiguous,59.0,0.628,ambiguous,533.0,0.626,False
+728,goalie,gofallback,SPAgofallback,True,none,161.0,0.599,ambiguous,805.0,0.632,False
+729,goalie,gofallback,SPAgofallback,True,none,246.0,0.588,none,1016.0,0.614,True
+730,goalie,gofallback,SPAgofallback,True,ambiguous,453.0,0.649,ambiguous,684.0,0.647,False
+731,goalie,gofallback,SPAgofallback,True,none,634.0,0.598,ambiguous,968.0,0.652,False
+732,goalie,gofallback,SPAgofallback,True,ambiguous,634.0,0.628,ambiguous,964.0,0.723,False
+733,goalie,gofallback,SPAgofallback,True,none,407.0,0.611,none,767.0,0.618,True
+734,goalie,gofallback,SPAgofallback,True,none,449.0,0.58,none,793.0,0.596,True
+735,goalie,gofallback,SPAgofallback,True,none,382.0,0.593,ambiguous,808.0,0.62,False
+736,goalie,gofallback,SPAgofallback,True,ambiguous,66.0,0.623,ambiguous,771.0,0.68,False
+737,goalie,gofallback,SPAgofallback,True,ambiguous,825.0,0.637,none,1018.0,0.591,False
+738,goalie,gofallback,SPAgofallback,True,ambiguous,382.0,0.661,ambiguous,793.0,0.651,False
+739,goalie,gofallback,SPAgofallback,True,none,2.0,0.617,ambiguous,863.0,0.668,False
+740,goalie,gofallback,SPAgofallback,True,ambiguous,825.0,0.626,ambiguous,1028.0,0.636,False
+742,goalie,gofallglove,SPAgofallglove,True,none,308.0,0.613,ambiguous,1029.0,0.644,False
+743,goalie,gofallglove,SPAgofallglove,True,none,826.0,0.583,none,792.0,0.605,True
+744,goalie,gofallglove,SPAgofallglove,True,none,283.0,0.54,none,316.0,0.558,True
+745,goalie,gofallglove,SPAgofallglove,True,ambiguous,661.0,0.645,ambiguous,539.0,0.665,False
+746,goalie,gofallglove,SPAgofallglove,True,none,382.0,0.583,ambiguous,1028.0,0.625,False
+747,goalie,gofallglove,SPAgofallglove,True,none,810.0,0.505,none,968.0,0.598,True
+748,goalie,gofallglove,SPAgofallglove,True,ambiguous,5.0,0.584,ambiguous,655.0,0.646,False
+749,goalie,gofallglove,SPAgofallglove,True,none,6.0,0.607,none,1033.0,0.615,True
+750,goalie,gofallglove,SPAgofallglove,True,none,382.0,0.581,none,1028.0,0.576,True
+751,goalie,gofallglove,SPAgofallglove,True,none,596.0,0.492,none,391.0,0.575,True
+752,goalie,gofallglove,SPAgofallglove,True,none,531.0,0.542,none,391.0,0.579,True
+753,goalie,gofallglove,SPAgofallglove,True,none,532.0,0.542,none,532.0,0.57,True
+754,goalie,gofallglove,SPAgofallglove,True,ambiguous,308.0,0.626,ambiguous,996.0,0.637,False
+755,goalie,gofallglove,SPAgofallglove,True,none,332.0,0.559,none,977.0,0.582,True
+756,goalie,gofallglove,SPAgofallglove,True,none,330.0,0.534,none,694.0,0.573,True
+757,goalie,gofallglove,SPAgofallglove,True,none,672.0,0.613,ambiguous,996.0,0.661,False
+758,goalie,gofallglove,SPAgofallglove,True,none,314.0,0.545,none,314.0,0.548,True
+759,goalie,gofallglove,SPAgofallglove,True,none,199.0,0.517,none,804.0,0.556,True
+760,goalie,gofallglove,SPAgofallglove,True,ambiguous,723.0,0.66,ambiguous,655.0,0.68,False
+761,goalie,gofallglove,SPAgofallglove,True,ambiguous,536.0,0.629,ambiguous,536.0,0.639,False
+762,goalie,gofallglove,SPAgofallglove,True,none,531.0,0.505,none,1008.0,0.57,True
+763,goalie,gofallglove,SPAgofallglove,True,ambiguous,672.0,0.654,ambiguous,654.0,0.697,False
+764,goalie,gofallglove,SPAgofallglove,True,none,472.0,0.612,ambiguous,699.0,0.632,False
+765,goalie,gofallglove,SPAgofallglove,True,none,470.0,0.553,none,788.0,0.602,True
+767,goalie,gofallstick,SPAgofallstick,True,none,382.0,0.58,ambiguous,1028.0,0.621,False
+769,goalie,gofallstick,SPAgofallstick,True,ambiguous,107.0,0.64,ambiguous,677.0,0.645,False
+770,goalie,gofallstick,SPAgofallstick,True,ambiguous,480.0,0.633,ambiguous,811.0,0.638,False
+771,goalie,gofallstick,SPAgofallstick,True,none,479.0,0.578,ambiguous,811.0,0.686,False
+772,goalie,gofallstick,SPAgofallstick,True,ambiguous,696.0,0.641,ambiguous,688.0,0.697,False
+773,goalie,gofallstick,SPAgofallstick,True,none,472.0,0.616,ambiguous,692.0,0.635,False
+774,goalie,gofallstick,SPAgofallstick,True,none,314.0,0.577,none,314.0,0.586,True
+775,goalie,gofallstick,SPAgofallstick,True,none,658.0,0.608,ambiguous,996.0,0.651,False
+776,goalie,gofallstick,SPAgofallstick,True,none,246.0,0.569,none,977.0,0.608,True
+777,goalie,gofallstick,SPAgofallstick,True,none,316.0,0.591,none,316.0,0.605,True
+778,goalie,gofallstick,SPAgofallstick,True,none,699.0,0.607,ambiguous,996.0,0.638,False
+779,goalie,gofallstick,SPAgofallstick,True,none,478.0,0.571,ambiguous,692.0,0.706,False
+780,goalie,gofallstick,SPAgofallstick,True,none,62.0,0.521,none,975.0,0.593,True
+781,goalie,gofallstick,SPAgofallstick,True,none,661.0,0.617,ambiguous,802.0,0.673,False
+782,goalie,gofallstick,SPAgofallstick,True,none,246.0,0.587,ambiguous,1028.0,0.632,False
+783,goalie,gofallstick,SPAgofallstick,True,none,246.0,0.562,none,1028.0,0.585,True
+784,goalie,gofallstick,SPAgofallstick,True,ambiguous,50.0,0.645,ambiguous,660.0,0.686,False
+785,goalie,gofallstick,SPAgofallstick,True,none,703.0,0.612,ambiguous,942.0,0.671,False
+786,goalie,gofallstick,SPAgofallstick,True,none,524.0,0.603,none,532.0,0.617,True
+787,goalie,gofallstick,SPAgofallstick,True,ambiguous,47.0,0.65,ambiguous,163.0,0.7,False
+788,goalie,gofallstick,SPAgofallstick,True,none,449.0,0.613,ambiguous,907.0,0.647,False
+789,goalie,gofallstick,SPAgofallstick,True,none,299.0,0.551,none,975.0,0.598,True
 790,celebration,pump2,SPApump2,True,none,204.0,0.595,ambiguous,204.0,0.663,False
 791,celebration,pump2,SPApump2,True,ambiguous,346.0,0.595,ambiguous,204.0,0.629,False
 792,celebration,pump2,SPApump2,True,none,426.0,0.591,ambiguous,623.0,0.648,False
