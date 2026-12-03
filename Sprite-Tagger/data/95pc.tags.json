@@ -10935,25 +10935,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: PCSPA@4198 slot 5",
-    "model": {
-     "N": 0.07,
-     "NE": 0.03,
-     "E": 0,
-     "SE": 0.04,
-     "S": 0.03,
-     "SW": 0.66,
-     "W": 0.08,
-     "NW": 0.1
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 19x44 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -17869,35 +17869,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "ambiguous",
-    "conf": 0.18,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:PCSPA@7430, NE:PCSPA@7430, E:PCSPA@7430, SE:PCSPA@7430, S:PCSPA@7430, SW:PCSPA@7430, W:PCSPA@7430, NW:PCSPA@7430",
-    "model": {
-     "N": 0.13,
-     "NE": 0.06,
-     "E": 0.03,
-     "SE": 0.07,
-     "S": 0.18,
-     "SW": 0.14,
-     "W": 0.22,
-     "NW": 0.16
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "ambiguous",
+     "conf": 0.18
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x37 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -17928,40 +17918,21 @@
     }
    },
    "direction": {
-    "value": "SE",
-    "src": "model",
-    "conf": 0.21,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "not in any animation table; shape model",
-    "model": {
-     "N": 0.08,
-     "NE": 0.16,
-     "E": 0.18,
-     "SE": 0.36,
-     "S": 0.12,
-     "SW": 0.06,
-     "W": 0.02,
-     "NW": 0.04
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 34x22 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -18004,35 +17975,21 @@
     }
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.28,
-    "candidates": [
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots NE:PCSPA@4066, E:PCSPA@4066, SE:PCSPA@4066, S:PCSPA@4066, SW:PCSPA@4066, W:PCSPA@4066, NW:PCSPA@4066",
-    "model": {
-     "N": 0.15,
-     "NE": 0.11,
-     "E": 0.16,
-     "SE": 0.29,
-     "S": 0.14,
-     "SW": 0.05,
-     "W": 0.03,
-     "NW": 0.06
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 22x25"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -18076,34 +18033,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "ambiguous",
-    "conf": 0.22,
-    "candidates": [
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots NE:PCSPA@4026/PCSPA@6666, E:PCSPA@4026/PCSPA@6666, SE:PCSPA@4026/PCSPA@6666, S:PCSPA@4026/PCSPA@6666, SW:PCSPA@4026/PCSPA@6666, W:PCSPA@4026/PCSPA@6666, NW:PCSPA@4026/PCSPA@6666",
-    "model": {
-     "N": 0.06,
-     "NE": 0.11,
-     "E": 0.11,
-     "SE": 0.25,
-     "S": 0.26,
-     "SW": 0.09,
-     "W": 0.05,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "ambiguous",
+     "conf": 0.22
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x29 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -18134,35 +18082,21 @@
     }
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.19,
-    "candidates": [
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots NE:PCSPA@4026/PCSPA@6666, E:PCSPA@4026/PCSPA@6666, SE:PCSPA@4026/PCSPA@6666, S:PCSPA@4026/PCSPA@6666, SW:PCSPA@4026/PCSPA@6666, W:PCSPA@4026/PCSPA@6666, NW:PCSPA@4026/PCSPA@6666",
-    "model": {
-     "N": 0.05,
-     "NE": 0.14,
-     "E": 0.12,
-     "SE": 0.22,
-     "S": 0.2,
-     "SW": 0.13,
-     "W": 0.04,
-     "NW": 0.1
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x30 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -18205,35 +18139,21 @@
     }
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.26,
-    "candidates": [
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots NE:PCSPA@4026, E:PCSPA@4026, SE:PCSPA@4026, S:PCSPA@4026, SW:PCSPA@4026, W:PCSPA@4026, NW:PCSPA@4026",
-    "model": {
-     "N": 0.03,
-     "NE": 0.19,
-     "E": 0.26,
-     "SE": 0.32,
-     "S": 0.11,
-     "SW": 0.04,
-     "W": 0.03,
-     "NW": 0.02
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 33x25"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -18277,39 +18197,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "model",
-    "conf": 0.14,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "not in any animation table; shape model",
-    "model": {
-     "N": 0.23,
-     "NE": 0.03,
-     "E": 0.01,
-     "SE": 0.05,
-     "S": 0.1,
-     "SW": 0.16,
-     "W": 0.22,
-     "NW": 0.19
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "model",
+     "conf": 0.14
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 34x22 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    }
   },
   "365": {
@@ -18321,25 +18227,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: PCSPA@4066 slot 0",
-    "model": {
-     "N": 0.8,
-     "NE": 0.04,
-     "E": 0.02,
-     "SE": 0.03,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 19x22"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -18365,25 +18271,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: PCSPA@4026 slot 0; PCSPA@6666 slot 0",
-    "model": {
-     "N": 0.77,
-     "NE": 0.03,
-     "E": 0.04,
-     "SE": 0.05,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0.03,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 19x23"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -18415,25 +18321,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: PCSPA@4026 slot 0; PCSPA@6666 slot 0",
-    "model": {
-     "N": 0.65,
-     "NE": 0.06,
-     "E": 0.02,
-     "SE": 0.03,
-     "S": 0.09,
-     "SW": 0.06,
-     "W": 0.04,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 19x22"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "368": {
@@ -18451,29 +18357,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: PCSPA@4026 slot 0",
-    "model": {
-     "N": 0.71,
-     "NE": 0.01,
-     "E": 0,
-     "SE": 0.01,
-     "S": 0.02,
-     "SW": 0.06,
-     "W": 0.1,
-     "NW": 0.09
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 35x23 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -18504,36 +18406,21 @@
     }
    },
    "direction": {
-    "value": "N",
-    "src": "ambiguous",
-    "conf": 0.18,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:PCSPA@6794/PCSPA@6830/PCSPA@6862, NE:PCSPA@6794/PCSPA@6830/PCSPA@6862, E:PCSPA@6794/PCSPA@6830/PCSPA@6862, SE:PCSPA@6794/PCSPA@6830/PCSPA@6862, S:PCSPA@6794/PCSPA@6830/PCSPA@6862, SW:PCSPA@6794/PCSPA@6830/PCSPA@6862, W:PCSPA@6",
-    "model": {
-     "N": 0.23,
-     "NE": 0.13,
-     "E": 0.09,
-     "SE": 0.08,
-     "S": 0.21,
-     "SW": 0.07,
-     "W": 0.08,
-     "NW": 0.12
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 17x36 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -18577,35 +18464,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "ambiguous",
-    "conf": 0.19,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:PCSPA@6794/PCSPA@6830/PCSPA@6862, NE:PCSPA@6794/PCSPA@6830/PCSPA@6862, E:PCSPA@6794/PCSPA@6830/PCSPA@6862, SE:PCSPA@6794/PCSPA@6830/PCSPA@6862, S:PCSPA@6794/PCSPA@6830/PCSPA@6862, SW:PCSPA@6794/PCSPA@6830/PCSPA@6862, W:PCSPA@6",
-    "model": {
-     "N": 0.22,
-     "NE": 0.12,
-     "E": 0.09,
-     "SE": 0.07,
-     "S": 0.24,
-     "SW": 0.08,
-     "W": 0.1,
-     "NW": 0.09
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "ambiguous",
+     "conf": 0.19
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 16x35 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -19292,36 +19169,21 @@
     }
    },
    "direction": {
-    "value": "N",
-    "src": "ambiguous",
-    "conf": 0.19,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:PCSPA@3906/PCSPA@3966/PCSPA@6930, NE:PCSPA@6930, E:PCSPA@6930, SE:PCSPA@6930, S:PCSPA@6930, SW:PCSPA@6930, W:PCSPA@6930, NW:PCSPA@6930",
-    "model": {
-     "N": 0.24,
-     "NE": 0.14,
-     "E": 0.1,
-     "SE": 0.08,
-     "S": 0.2,
-     "SW": 0.07,
-     "W": 0.05,
-     "NW": 0.11
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 17x36 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -19353,6 +19215,18 @@
   "382": {
    "class": {
     "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
+   },
+   "direction": {
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
+   },
+   "orientation": {
+    "value": "in_between",
     "src": "human",
     "conf": 1,
     "reviewed": true
@@ -32545,33 +32419,26 @@
     "reviewed": true
    },
    "direction": {
-    "value": "NW",
-    "src": "ambiguous",
-    "conf": 0.35,
-    "candidates": [
-     "NE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots NE:PCSPA@6198, S:PCSPA@6958, SW:PCSPA@6958, W:PCSPA@6958, NW:PCSPA@6958",
-    "model": {
-     "N": 0.18,
-     "NE": 0.04,
-     "E": 0.02,
-     "SE": 0.03,
-     "S": 0.1,
-     "SW": 0.1,
-     "W": 0.19,
-     "NW": 0.34
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "ambiguous",
+     "conf": 0.35
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x35 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -37968,36 +37835,26 @@
     }
    },
    "direction": {
-    "value": "NW",
-    "src": "ambiguous",
-    "conf": 0.17,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:PCSPA@7430, NE:PCSPA@7430, E:PCSPA@7430, SE:PCSPA@7430, S:PCSPA@7430, SW:PCSPA@7430, W:PCSPA@7430, NW:PCSPA@7430",
-    "model": {
-     "N": 0.15,
-     "NE": 0.08,
-     "E": 0.02,
-     "SE": 0.09,
-     "S": 0.18,
-     "SW": 0.11,
-     "W": 0.16,
-     "NW": 0.21
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "ambiguous",
+     "conf": 0.17
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x38 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -38028,36 +37885,21 @@
     }
    },
    "direction": {
-    "value": "N",
-    "src": "ambiguous",
-    "conf": 0.18,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:PCSPA@7430, NE:PCSPA@7430, E:PCSPA@7430, SE:PCSPA@7430, S:PCSPA@7430, SW:PCSPA@7430, W:PCSPA@7430, NW:PCSPA@7430",
-    "model": {
-     "N": 0.22,
-     "NE": 0.16,
-     "E": 0.12,
-     "SE": 0.1,
-     "S": 0.1,
-     "SW": 0.12,
-     "W": 0.08,
-     "NW": 0.1
-    }
+    "value": "SW",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x37 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -38088,36 +37930,21 @@
     }
    },
    "direction": {
-    "value": "N",
-    "src": "ambiguous",
-    "conf": 0.2,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:PCSPA@7574, NE:PCSPA@7574, E:PCSPA@7574, SE:PCSPA@7574, S:PCSPA@7574, SW:PCSPA@7574, W:PCSPA@7574, NW:PCSPA@7574",
-    "model": {
-     "N": 0.25,
-     "NE": 0.12,
-     "E": 0.07,
-     "SE": 0.13,
-     "S": 0.07,
-     "SW": 0.12,
-     "W": 0.07,
-     "NW": 0.17
-    }
+    "value": "SE",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x38 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -38149,35 +37976,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "ambiguous",
-    "conf": 0.23,
-    "candidates": [
-     "N",
-     "NE",
-     "E",
-     "SE",
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:PCSPA@7574, NE:PCSPA@7574, E:PCSPA@7574, SE:PCSPA@7574, S:PCSPA@7574, SW:PCSPA@7574, W:PCSPA@7574, NW:PCSPA@7574",
-    "model": {
-     "N": 0.23,
-     "NE": 0.23,
-     "E": 0.29,
-     "SE": 0.13,
-     "S": 0.04,
-     "SW": 0.04,
-     "W": 0.01,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "ambiguous",
+     "conf": 0.23
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x38 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "876": {
@@ -38194,23 +38011,14 @@
     }
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.44,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:PCSPA@8270, NE:PCSPA@8270",
-    "model": {
-     "N": 0.09,
-     "NE": 0.11,
-     "E": 0.04,
-     "SE": 0.03,
-     "S": 0.07,
-     "SW": 0.23,
-     "W": 0.23,
-     "NW": 0.19
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.44
     }
    },
    "orientation": {
@@ -38261,23 +38069,9 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.43,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:PCSPA@8270, NE:PCSPA@8270",
-    "model": {
-     "N": 0.15,
-     "NE": 0.13,
-     "E": 0.12,
-     "SE": 0.2,
-     "S": 0.14,
-     "SW": 0.08,
-     "W": 0.08,
-     "NW": 0.09
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -38314,30 +38108,26 @@
     }
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.47,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:PCSPA@8270, NE:PCSPA@8270",
-    "model": {
-     "N": 0.1,
-     "NE": 0.14,
-     "E": 0.12,
-     "SE": 0.12,
-     "S": 0.13,
-     "SW": 0.15,
-     "W": 0.09,
-     "NW": 0.15
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.47
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x35 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -38375,29 +38165,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.48,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:PCSPA@8270, NE:PCSPA@8270",
-    "model": {
-     "N": 0.23,
-     "NE": 0.15,
-     "E": 0.11,
-     "SE": 0.09,
-     "S": 0.07,
-     "SW": 0.05,
-     "W": 0.11,
-     "NW": 0.19
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "ambiguous",
+     "conf": 0.48
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 11x17 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "880": {
@@ -38409,22 +38195,13 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.43,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:PCSPA@8362, NE:PCSPA@8362",
-    "model": {
-     "N": 0.21,
-     "NE": 0.18,
-     "E": 0.21,
-     "SE": 0.08,
-     "S": 0.06,
-     "SW": 0.07,
-     "W": 0.05,
-     "NW": 0.14
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "ambiguous",
+     "conf": 0.43
     }
    },
    "orientation": {
@@ -38474,23 +38251,14 @@
     }
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.43,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:PCSPA@8362, NE:PCSPA@8362",
-    "model": {
-     "N": 0.11,
-     "NE": 0.13,
-     "E": 0.04,
-     "SE": 0.1,
-     "S": 0.12,
-     "SW": 0.18,
-     "W": 0.14,
-     "NW": 0.17
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.43
     }
    },
    "orientation": {
@@ -38528,30 +38296,26 @@
     }
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.47,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:PCSPA@8362, NE:PCSPA@8362",
-    "model": {
-     "N": 0.1,
-     "NE": 0.14,
-     "E": 0.12,
-     "SE": 0.12,
-     "S": 0.13,
-     "SW": 0.15,
-     "W": 0.09,
-     "NW": 0.15
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.47
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x35 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -38589,29 +38353,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.48,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:PCSPA@8362, NE:PCSPA@8362",
-    "model": {
-     "N": 0.23,
-     "NE": 0.15,
-     "E": 0.11,
-     "SE": 0.09,
-     "S": 0.07,
-     "SW": 0.05,
-     "W": 0.11,
-     "NW": 0.19
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "ambiguous",
+     "conf": 0.48
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 11x17 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "884": {
@@ -38629,29 +38389,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "ambiguous",
-    "conf": 0.5,
-    "candidates": [
-     "E",
-     "SE"
-    ],
-    "why": "table slots E:PCSPA@8362, SE:PCSPA@8362",
-    "model": {
-     "N": 0.05,
-     "NE": 0.39,
-     "E": 0.22,
-     "SE": 0.13,
-     "S": 0.06,
-     "SW": 0.09,
-     "W": 0.03,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "ambiguous",
+     "conf": 0.5
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 19x30 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -38683,33 +38439,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.61,
-    "candidates": [
-     "E",
-     "SE"
-    ],
-    "why": "table slots E:PCSPA@8362, SE:PCSPA@8362",
-    "model": {
-     "N": 0.09,
-     "NE": 0.06,
-     "E": 0.04,
-     "SE": 0.13,
-     "S": 0.1,
-     "SW": 0.13,
-     "W": 0.31,
-     "NW": 0.13
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.61
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 37x22 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -38741,29 +38489,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.51,
-    "candidates": [
-     "E",
-     "SE"
-    ],
-    "why": "table slots E:PCSPA@8362, SE:PCSPA@8362",
-    "model": {
-     "N": 0.08,
-     "NE": 0.04,
-     "E": 0.05,
-     "SE": 0.09,
-     "S": 0.14,
-     "SW": 0.33,
-     "W": 0.19,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.51
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x46 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -38795,29 +38539,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.48,
-    "candidates": [
-     "E",
-     "SE"
-    ],
-    "why": "table slots E:PCSPA@8362, SE:PCSPA@8362",
-    "model": {
-     "N": 0.07,
-     "NE": 0.25,
-     "E": 0.1,
-     "SE": 0.15,
-     "S": 0.07,
-     "SW": 0.14,
-     "W": 0.06,
-     "NW": 0.15
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.48
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x37 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -39051,25 +38791,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: PCSPA@7598 slot 2",
-    "model": {
-     "N": 0.06,
-     "NE": 0.09,
-     "E": 0.71,
-     "SE": 0.05,
-     "S": 0.04,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x36 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -39101,25 +38841,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: PCSPA@7598 slot 3",
-    "model": {
-     "N": 0.02,
-     "NE": 0.07,
-     "E": 0.11,
-     "SE": 0.7,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 32x34"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -39167,25 +38907,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: PCSPA@7598 slot 3",
-    "model": {
-     "N": 0.03,
-     "NE": 0.03,
-     "E": 0.15,
-     "SE": 0.75,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 34x36"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -39303,25 +39043,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: PCSPA@7598 slot 5",
-    "model": {
-     "N": 0.08,
-     "NE": 0.03,
-     "E": 0.01,
-     "SE": 0.04,
-     "S": 0.04,
-     "SW": 0.71,
-     "W": 0.04,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 27x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -39369,25 +39109,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: PCSPA@7598 slot 5",
-    "model": {
-     "N": 0.02,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.05,
-     "SW": 0.75,
-     "W": 0.11,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 29x36"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -39419,25 +39159,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: PCSPA@7598 slot 6",
-    "model": {
-     "N": 0.09,
-     "NE": 0.02,
-     "E": 0,
-     "SE": 0.02,
-     "S": 0.03,
-     "SW": 0.06,
-     "W": 0.7,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 13x36 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -39469,25 +39209,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: PCSPA@7598 slot 6",
-    "model": {
-     "N": 0.05,
-     "NE": 0.01,
-     "E": 0,
-     "SE": 0.03,
-     "S": 0.05,
-     "SW": 0.05,
-     "W": 0.68,
-     "NW": 0.12
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x36 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -39579,25 +39319,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: PCSPA@7850 slot 0",
-    "model": {
-     "N": 0.76,
-     "NE": 0.06,
-     "E": 0.04,
-     "SE": 0.03,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.03,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x45 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -39641,29 +39381,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.47,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:PCSPA@7710/PCSPA@7850, NE:PCSPA@7710",
-    "model": {
-     "N": 0.21,
-     "NE": 0.15,
-     "E": 0.06,
-     "SE": 0.1,
-     "S": 0.08,
-     "SW": 0.09,
-     "W": 0.08,
-     "NW": 0.23
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "ambiguous",
+     "conf": 0.47
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 25x45 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -39701,29 +39437,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: PCSPA@7850 slot 0",
-    "model": {
-     "N": 0.64,
-     "NE": 0,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.06,
-     "SW": 0.1,
-     "W": 0.11,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 28x19 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -39755,6 +39487,18 @@
   "907": {
    "class": {
     "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
+   },
+   "direction": {
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
+   },
+   "orientation": {
+    "value": "in_between",
     "src": "human",
     "conf": 1,
     "reviewed": true
@@ -39831,18 +39575,13 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: PCSPA@8130 slot 2",
-    "model": {
-     "N": 0.01,
-     "NE": 0.13,
-     "E": 0.71,
-     "SE": 0.08,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -39880,31 +39619,21 @@
     }
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.38,
-    "candidates": [
-     "NE",
-     "E",
-     "SE"
-    ],
-    "why": "table slots NE:PCSPA@7990, E:PCSPA@7990/PCSPA@8130, SE:PCSPA@7990",
-    "model": {
-     "N": 0.16,
-     "NE": 0.25,
-     "E": 0.11,
-     "SE": 0.16,
-     "S": 0.03,
-     "SW": 0.09,
-     "W": 0.07,
-     "NW": 0.13
-    }
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x41 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -39930,18 +39659,13 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: PCSPA@8130 slot 2",
-    "model": {
-     "N": 0.08,
-     "NE": 0.1,
-     "E": 0.67,
-     "SE": 0.03,
-     "S": 0.03,
-     "SW": 0.02,
-     "W": 0.04,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -39980,18 +39704,13 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: PCSPA@8130 slot 2",
-    "model": {
-     "N": 0.03,
-     "NE": 0.12,
-     "E": 0.69,
-     "SE": 0.09,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -40074,18 +39793,13 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: PCSPA@7850 slot 1; PCSPA@8130 slot 1",
-    "model": {
-     "N": 0.03,
-     "NE": 0.7,
-     "E": 0.14,
-     "SE": 0.09,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -40110,30 +39824,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.38,
-    "candidates": [
-     "N",
-     "NE",
-     "E"
-    ],
-    "why": "table slots N:PCSPA@8130, NE:PCSPA@7850/PCSPA@8130, E:PCSPA@7850",
-    "model": {
-     "N": 0.13,
-     "NE": 0.24,
-     "E": 0.14,
-     "SE": 0.13,
-     "S": 0.06,
-     "SW": 0.08,
-     "W": 0.06,
-     "NW": 0.16
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.38
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x37 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "916": {
@@ -40144,24 +39853,14 @@
     "reviewed": true
    },
    "direction": {
-    "value": "E",
-    "src": "ambiguous",
-    "conf": 0.35,
-    "candidates": [
-     "N",
-     "NE",
-     "E"
-    ],
-    "why": "table slots N:PCSPA@8130, NE:PCSPA@7850/PCSPA@8130, E:PCSPA@7850",
-    "model": {
-     "N": 0.1,
-     "NE": 0.24,
-     "E": 0.27,
-     "SE": 0.08,
-     "S": 0.05,
-     "SW": 0.09,
-     "W": 0.09,
-     "NW": 0.09
+    "value": "NE",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "ambiguous",
+     "conf": 0.35
     }
    },
    "orientation": {
@@ -40205,35 +39904,26 @@
     "reviewed": true
    },
    "direction": {
-    "value": "E",
-    "src": "ambiguous",
-    "conf": 0.3,
-    "candidates": [
-     "N",
-     "NE",
-     "E"
-    ],
-    "why": "table slots N:PCSPA@8130, NE:PCSPA@7850/PCSPA@8130, E:PCSPA@7850",
-    "model": {
-     "N": 0.18,
-     "NE": 0.23,
-     "E": 0.25,
-     "SE": 0.12,
-     "S": 0.04,
-     "SW": 0.04,
-     "W": 0.05,
-     "NW": 0.08
+    "value": "NE",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "ambiguous",
+     "conf": 0.3
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 36x22 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -40271,34 +39961,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.42,
-    "candidates": [
-     "N",
-     "NE",
-     "E"
-    ],
-    "why": "table slots N:PCSPA@8130, NE:PCSPA@7850/PCSPA@8130, E:PCSPA@7850",
-    "model": {
-     "N": 0.08,
-     "NE": 0.39,
-     "E": 0.28,
-     "SE": 0.08,
-     "S": 0.04,
-     "SW": 0.03,
-     "W": 0.03,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.42
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 44x26 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -40342,25 +40023,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: PCSPA@7710 slot 3; PCSPA@8130 slot 3",
-    "model": {
-     "N": 0.03,
-     "NE": 0.11,
-     "E": 0.1,
-     "SE": 0.7,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 27x41 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -40397,31 +40078,21 @@
     "reviewed": true
    },
    "direction": {
-    "value": "E",
-    "src": "ambiguous",
-    "conf": 0.4,
-    "candidates": [
-     "E",
-     "SE",
-     "S"
-    ],
-    "why": "table slots E:PCSPA@7710, SE:PCSPA@7710/PCSPA@8130, S:PCSPA@8130",
-    "model": {
-     "N": 0.1,
-     "NE": 0.18,
-     "E": 0.18,
-     "SE": 0.1,
-     "S": 0.08,
-     "SW": 0.1,
-     "W": 0.12,
-     "NW": 0.14
-    }
+    "value": "SE",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 28x47 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -40464,25 +40135,10 @@
     }
    },
    "direction": {
-    "value": "E",
-    "src": "ambiguous",
-    "conf": 0.49,
-    "candidates": [
-     "E",
-     "SE",
-     "S"
-    ],
-    "why": "table slots E:PCSPA@7710, SE:PCSPA@7710/PCSPA@8130, S:PCSPA@8130",
-    "model": {
-     "N": 0.11,
-     "NE": 0.28,
-     "E": 0.33,
-     "SE": 0.17,
-     "S": 0.04,
-     "SW": 0.05,
-     "W": 0.01,
-     "NW": 0.02
-    }
+    "value": "SE",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -40532,24 +40188,9 @@
    },
    "direction": {
     "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.36,
-    "candidates": [
-     "E",
-     "SE",
-     "S"
-    ],
-    "why": "table slots E:PCSPA@7710, SE:PCSPA@7710/PCSPA@8130, S:PCSPA@8130",
-    "model": {
-     "N": 0.1,
-     "NE": 0.22,
-     "E": 0.21,
-     "SE": 0.25,
-     "S": 0.09,
-     "SW": 0.06,
-     "W": 0.02,
-     "NW": 0.04
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
@@ -40703,31 +40344,21 @@
     }
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.3,
-    "candidates": [
-     "SE",
-     "S",
-     "SW"
-    ],
-    "why": "table slots SE:PCSPA@7850, S:PCSPA@7710/PCSPA@7850, SW:PCSPA@7850",
-    "model": {
-     "N": 0.14,
-     "NE": 0.21,
-     "E": 0.05,
-     "SE": 0.12,
-     "S": 0.09,
-     "SW": 0.11,
-     "W": 0.1,
-     "NW": 0.17
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x51 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "926": {
@@ -40839,18 +40470,13 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: PCSPA@7710 slot 4",
-    "model": {
-     "N": 0.04,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.62,
-     "SW": 0.09,
-     "W": 0.1,
-     "NW": 0.1
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -40889,25 +40515,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: PCSPA@7710 slot 5; PCSPA@7990 slot 5",
-    "model": {
-     "N": 0.02,
-     "NE": 0.03,
-     "E": 0.01,
-     "SE": 0.01,
-     "S": 0.02,
-     "SW": 0.71,
-     "W": 0.1,
-     "NW": 0.09
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 31x47 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -40951,31 +40577,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "ambiguous",
-    "conf": 0.3,
-    "candidates": [
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots S:PCSPA@7990, SW:PCSPA@7710/PCSPA@7990, W:PCSPA@7710, NW:PCSPA@7710",
-    "model": {
-     "N": 0.1,
-     "NE": 0.1,
-     "E": 0.08,
-     "SE": 0.1,
-     "S": 0.06,
-     "SW": 0.23,
-     "W": 0.12,
-     "NW": 0.2
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "ambiguous",
+     "conf": 0.3
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 26x52 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -41019,24 +40639,13 @@
    },
    "direction": {
     "value": "SW",
-    "src": "ambiguous",
-    "conf": 0.33,
-    "candidates": [
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots S:PCSPA@7990, SW:PCSPA@7710/PCSPA@7990, W:PCSPA@7710, NW:PCSPA@7710",
-    "model": {
-     "N": 0.07,
-     "NE": 0.06,
-     "E": 0.06,
-     "SE": 0.04,
-     "S": 0.07,
-     "SW": 0.32,
-     "W": 0.22,
-     "NW": 0.16
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "ambiguous",
+     "conf": 0.33
     }
    },
    "orientation": {
@@ -41086,25 +40695,14 @@
     }
    },
    "direction": {
-    "value": "NW",
-    "src": "ambiguous",
-    "conf": 0.28,
-    "candidates": [
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots S:PCSPA@7990, SW:PCSPA@7710/PCSPA@7990, W:PCSPA@7710, NW:PCSPA@7710",
-    "model": {
-     "N": 0.06,
-     "NE": 0.05,
-     "E": 0.04,
-     "SE": 0.05,
-     "S": 0.03,
-     "SW": 0.25,
-     "W": 0.24,
-     "NW": 0.28
+    "value": "SW",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "ambiguous",
+     "conf": 0.28
     }
    },
    "orientation": {
@@ -41136,36 +40734,26 @@
     "reviewed": true
    },
    "direction": {
-    "value": "W",
-    "src": "ambiguous",
-    "conf": 0.41,
-    "candidates": [
-     "S",
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots S:PCSPA@7990, SW:PCSPA@7710/PCSPA@7990, W:PCSPA@7710, NW:PCSPA@7710",
-    "model": {
-     "N": 0.05,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.01,
-     "S": 0.12,
-     "SW": 0.12,
-     "W": 0.46,
-     "NW": 0.2
+    "value": "SW",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "ambiguous",
+     "conf": 0.41
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 45x28 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -41209,18 +40797,13 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: PCSPA@7990 slot 6",
-    "model": {
-     "N": 0.04,
-     "NE": 0.01,
-     "E": 0,
-     "SE": 0.01,
-     "S": 0.03,
-     "SW": 0.1,
-     "W": 0.74,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -41258,31 +40841,26 @@
     }
    },
    "direction": {
-    "value": "NW",
-    "src": "ambiguous",
-    "conf": 0.33,
-    "candidates": [
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots SW:PCSPA@8130, W:PCSPA@7990/PCSPA@8130, NW:PCSPA@8130",
-    "model": {
-     "N": 0.12,
-     "NE": 0.1,
-     "E": 0.05,
-     "SE": 0.09,
-     "S": 0.09,
-     "SW": 0.19,
-     "W": 0.13,
-     "NW": 0.23
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "ambiguous",
+     "conf": 0.33
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x39 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -41308,18 +40886,13 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: PCSPA@7990 slot 6",
-    "model": {
-     "N": 0.05,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.07,
-     "SW": 0.09,
-     "W": 0.68,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -41358,18 +40931,13 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: PCSPA@7990 slot 6",
-    "model": {
-     "N": 0.02,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.08,
-     "W": 0.74,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
@@ -41402,25 +40970,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: PCSPA@7990 slot 6",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0,
-     "S": 0.06,
-     "SW": 0.07,
-     "W": 0.71,
-     "NW": 0.13
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 39x32"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -41452,25 +41020,20 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: PCSPA@7850 slot 7; PCSPA@7990 slot 7",
-    "model": {
-     "N": 0.05,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.03,
-     "S": 0.03,
-     "SW": 0.07,
-     "W": 0.1,
-     "NW": 0.68
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 30x39 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "940": {
@@ -41488,30 +41051,20 @@
    },
    "direction": {
     "value": "NW",
-    "src": "ambiguous",
-    "conf": 0.46,
-    "candidates": [
-     "N",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:PCSPA@7990, W:PCSPA@7850, NW:PCSPA@7850/PCSPA@7990",
-    "model": {
-     "N": 0.09,
-     "NE": 0.08,
-     "E": 0.03,
-     "SE": 0.13,
-     "S": 0.08,
-     "SW": 0.19,
-     "W": 0.12,
-     "NW": 0.29
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "ambiguous",
+     "conf": 0.46
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 26x38 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "941": {
@@ -41529,30 +41082,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "ambiguous",
-    "conf": 0.37,
-    "candidates": [
-     "N",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:PCSPA@7990, W:PCSPA@7850, NW:PCSPA@7850/PCSPA@7990",
-    "model": {
-     "N": 0.1,
-     "NE": 0.04,
-     "E": 0.02,
-     "SE": 0.08,
-     "S": 0.12,
-     "SW": 0.15,
-     "W": 0.21,
-     "NW": 0.27
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "ambiguous",
+     "conf": 0.37
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 29x24"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -41596,30 +41144,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "ambiguous",
-    "conf": 0.4,
-    "candidates": [
-     "N",
-     "W",
-     "NW"
-    ],
-    "why": "table slots N:PCSPA@7990, W:PCSPA@7850, NW:PCSPA@7850/PCSPA@7990",
-    "model": {
-     "N": 0.11,
-     "NE": 0.06,
-     "E": 0.04,
-     "SE": 0.08,
-     "S": 0.09,
-     "SW": 0.18,
-     "W": 0.16,
-     "NW": 0.27
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "ambiguous",
+     "conf": 0.4
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 26x28"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -41724,29 +41267,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "ambiguous",
-    "conf": 0.65,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:PCSPA@7990/PCSPA@8270, NE:PCSPA@8270",
-    "model": {
-     "N": 0.22,
-     "NE": 0.05,
-     "E": 0.01,
-     "SE": 0.03,
-     "S": 0.05,
-     "SW": 0.14,
-     "W": 0.28,
-     "NW": 0.21
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "ambiguous",
+     "conf": 0.65
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 36x31"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -41849,30 +41388,26 @@
     }
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.61,
-    "candidates": [
-     "N",
-     "NE"
-    ],
-    "why": "table slots N:PCSPA@8130/PCSPA@8362, NE:PCSPA@8362",
-    "model": {
-     "N": 0.1,
-     "NE": 0.32,
-     "E": 0.33,
-     "SE": 0.17,
-     "S": 0.04,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.02
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.61
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 30x31"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -41915,31 +41450,26 @@
     }
    },
    "direction": {
-    "value": "NE",
-    "src": "ambiguous",
-    "conf": 0.31,
-    "candidates": [
-     "NE",
-     "E",
-     "SE"
-    ],
-    "why": "table slots NE:PCSPA@7990, E:PCSPA@7990/PCSPA@8270, SE:PCSPA@7990/PCSPA@8270",
-    "model": {
-     "N": 0.16,
-     "NE": 0.12,
-     "E": 0.1,
-     "SE": 0.09,
-     "S": 0.08,
-     "SW": 0.16,
-     "W": 0.11,
-     "NW": 0.18
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "ambiguous",
+     "conf": 0.31
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 25x31"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -41971,25 +41501,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: PCSPA@7710 slot 2",
-    "model": {
-     "N": 0.05,
-     "NE": 0.09,
-     "E": 0.75,
-     "SE": 0.05,
-     "S": 0.02,
-     "SW": 0.02,
-     "W": 0,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 19x40 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -42021,29 +41551,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "ambiguous",
-    "conf": 0.55,
-    "candidates": [
-     "E",
-     "SE"
-    ],
-    "why": "table slots E:PCSPA@7850/PCSPA@8362, SE:PCSPA@8362",
-    "model": {
-     "N": 0.09,
-     "NE": 0.26,
-     "E": 0.28,
-     "SE": 0.13,
-     "S": 0.12,
-     "SW": 0.05,
-     "W": 0.03,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "ambiguous",
+     "conf": 0.55
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 18x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -42074,31 +41600,26 @@
     }
    },
    "direction": {
-    "value": "SW",
-    "src": "ambiguous",
-    "conf": 0.54,
-    "candidates": [
-     "SE",
-     "S",
-     "SW"
-    ],
-    "why": "table slots SE:PCSPA@7850, S:PCSPA@7850, SW:PCSPA@7850",
-    "model": {
-     "N": 0.06,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.07,
-     "S": 0.08,
-     "SW": 0.31,
-     "W": 0.25,
-     "NW": 0.18
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "ambiguous",
+     "conf": 0.54
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 42x32"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -42141,30 +41662,26 @@
     }
    },
    "direction": {
-    "value": "SW",
-    "src": "ambiguous",
-    "conf": 0.42,
-    "candidates": [
-     "S",
-     "SW"
-    ],
-    "why": "table slots S:PCSPA@7990/PCSPA@8270, SW:PCSPA@8270",
-    "model": {
-     "N": 0.1,
-     "NE": 0.19,
-     "E": 0.18,
-     "SE": 0.16,
-     "S": 0.12,
-     "SW": 0.13,
-     "W": 0.05,
-     "NW": 0.06
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "ambiguous",
+     "conf": 0.42
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 39x31"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -42208,29 +41725,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "ambiguous",
-    "conf": 0.6,
-    "candidates": [
-     "S",
-     "SW"
-    ],
-    "why": "table slots S:PCSPA@8130/PCSPA@8362, SW:PCSPA@8362",
-    "model": {
-     "N": 0.05,
-     "NE": 0.18,
-     "E": 0.47,
-     "SE": 0.18,
-     "S": 0.06,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "ambiguous",
+     "conf": 0.6
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 35x30"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -42273,31 +41786,26 @@
     }
    },
    "direction": {
-    "value": "NW",
-    "src": "ambiguous",
-    "conf": 0.3,
-    "candidates": [
-     "SW",
-     "W",
-     "NW"
-    ],
-    "why": "table slots SW:PCSPA@8130, W:PCSPA@8130/PCSPA@8362, NW:PCSPA@8130/PCSPA@8362",
-    "model": {
-     "N": 0.12,
-     "NE": 0.08,
-     "E": 0.12,
-     "SE": 0.13,
-     "S": 0.09,
-     "SW": 0.15,
-     "W": 0.13,
-     "NW": 0.17
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "ambiguous",
+     "conf": 0.3
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 27x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -42424,30 +41932,26 @@
     }
    },
    "direction": {
-    "value": "NW",
-    "src": "ambiguous",
-    "conf": 0.44,
-    "candidates": [
-     "W",
-     "NW"
-    ],
-    "why": "table slots W:PCSPA@8270, NW:PCSPA@8270",
-    "model": {
-     "N": 0.19,
-     "NE": 0.07,
-     "E": 0.03,
-     "SE": 0.06,
-     "S": 0.13,
-     "SW": 0.16,
-     "W": 0.16,
-     "NW": 0.2
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "ambiguous",
+     "conf": 0.44
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 15x30 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -42478,30 +41982,26 @@
     }
    },
    "direction": {
-    "value": "NW",
-    "src": "ambiguous",
-    "conf": 0.53,
-    "candidates": [
-     "W",
-     "NW"
-    ],
-    "why": "table slots W:PCSPA@8270, NW:PCSPA@8270",
-    "model": {
-     "N": 0.15,
-     "NE": 0.1,
-     "E": 0.08,
-     "SE": 0.12,
-     "S": 0.13,
-     "SW": 0.1,
-     "W": 0.11,
-     "NW": 0.21
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "ambiguous",
+     "conf": 0.53
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 21x22"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -42532,30 +42032,26 @@
     }
    },
    "direction": {
-    "value": "NW",
-    "src": "ambiguous",
-    "conf": 0.53,
-    "candidates": [
-     "W",
-     "NW"
-    ],
-    "why": "table slots W:PCSPA@8270, NW:PCSPA@8270",
-    "model": {
-     "N": 0.04,
-     "NE": 0.21,
-     "E": 0.33,
-     "SE": 0.31,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.02,
-     "NW": 0.04
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "ambiguous",
+     "conf": 0.53
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 40x29"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -42586,30 +42082,21 @@
     }
    },
    "direction": {
-    "value": "NW",
-    "src": "ambiguous",
-    "conf": 0.56,
-    "candidates": [
-     "W",
-     "NW"
-    ],
-    "why": "table slots W:PCSPA@8270, NW:PCSPA@8270",
-    "model": {
-     "N": 0.11,
-     "NE": 0.16,
-     "E": 0.07,
-     "SE": 0.17,
-     "S": 0.05,
-     "SW": 0.1,
-     "W": 0.1,
-     "NW": 0.24
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "ambiguous",
+     "conf": 0.56
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x38 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "regions": {
     "shoulder_patch_L": {
@@ -42652,30 +42139,26 @@
     }
    },
    "direction": {
-    "value": "SW",
-    "src": "ambiguous",
-    "conf": 0.49,
-    "candidates": [
-     "S",
-     "SW"
-    ],
-    "why": "table slots S:PCSPA@8270, SW:PCSPA@8270",
-    "model": {
-     "N": 0.11,
-     "NE": 0.08,
-     "E": 0.12,
-     "SE": 0.12,
-     "S": 0.14,
-     "SW": 0.22,
-     "W": 0.15,
-     "NW": 0.06
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "ambiguous",
+     "conf": 0.49
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 28x28"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -42719,29 +42202,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "ambiguous",
-    "conf": 0.52,
-    "candidates": [
-     "S",
-     "SW"
-    ],
-    "why": "table slots S:PCSPA@8270, SW:PCSPA@8270",
-    "model": {
-     "N": 0.16,
-     "NE": 0.19,
-     "E": 0.12,
-     "SE": 0.13,
-     "S": 0.11,
-     "SW": 0.06,
-     "W": 0.07,
-     "NW": 0.16
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "ambiguous",
+     "conf": 0.52
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 27x32"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -42779,29 +42258,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "ambiguous",
-    "conf": 0.42,
-    "candidates": [
-     "S",
-     "SW"
-    ],
-    "why": "table slots S:PCSPA@8270, SW:PCSPA@8270",
-    "model": {
-     "N": 0.08,
-     "NE": 0.23,
-     "E": 0.16,
-     "SE": 0.16,
-     "S": 0.1,
-     "SW": 0.09,
-     "W": 0.06,
-     "NW": 0.12
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "ambiguous",
+     "conf": 0.42
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 38x34"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -42839,29 +42314,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "ambiguous",
-    "conf": 0.47,
-    "candidates": [
-     "S",
-     "SW"
-    ],
-    "why": "table slots S:PCSPA@8270, SW:PCSPA@8270",
-    "model": {
-     "N": 0.23,
-     "NE": 0.15,
-     "E": 0.11,
-     "SE": 0.09,
-     "S": 0.07,
-     "SW": 0.05,
-     "W": 0.11,
-     "NW": 0.19
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "ambiguous",
+     "conf": 0.47
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 11x17 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "964": {
@@ -42879,29 +42345,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "ambiguous",
-    "conf": 0.46,
-    "candidates": [
-     "S",
-     "SW"
-    ],
-    "why": "table slots S:PCSPA@8362, SW:PCSPA@8362",
-    "model": {
-     "N": 0.21,
-     "NE": 0.19,
-     "E": 0.13,
-     "SE": 0.18,
-     "S": 0.08,
-     "SW": 0.06,
-     "W": 0.07,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "ambiguous",
+     "conf": 0.46
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 28x32"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -42939,33 +42401,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "ambiguous",
-    "conf": 0.58,
-    "candidates": [
-     "S",
-     "SW"
-    ],
-    "why": "table slots S:PCSPA@8362, SW:PCSPA@8362",
-    "model": {
-     "N": 0.09,
-     "NE": 0.21,
-     "E": 0.22,
-     "SE": 0.14,
-     "S": 0.13,
-     "SW": 0.05,
-     "W": 0.06,
-     "NW": 0.1
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "ambiguous",
+     "conf": 0.58
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 39x26 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -43009,29 +42463,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "ambiguous",
-    "conf": 0.48,
-    "candidates": [
-     "S",
-     "SW"
-    ],
-    "why": "table slots S:PCSPA@8362, SW:PCSPA@8362",
-    "model": {
-     "N": 0.1,
-     "NE": 0.21,
-     "E": 0.24,
-     "SE": 0.21,
-     "S": 0.09,
-     "SW": 0.06,
-     "W": 0.02,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "ambiguous",
+     "conf": 0.48
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 35x36"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -43069,29 +42519,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "ambiguous",
-    "conf": 0.47,
-    "candidates": [
-     "S",
-     "SW"
-    ],
-    "why": "table slots S:PCSPA@8362, SW:PCSPA@8362",
-    "model": {
-     "N": 0.23,
-     "NE": 0.15,
-     "E": 0.11,
-     "SE": 0.09,
-     "S": 0.07,
-     "SW": 0.05,
-     "W": 0.11,
-     "NW": 0.19
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "ambiguous",
+     "conf": 0.47
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 11x17 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "968": {
@@ -43102,30 +42543,21 @@
     "reviewed": true
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.42,
-    "candidates": [
-     "E",
-     "SE"
-    ],
-    "why": "table slots E:PCSPA@8270, SE:PCSPA@8270",
-    "model": {
-     "N": 0.07,
-     "NE": 0.07,
-     "E": 0.09,
-     "SE": 0.1,
-     "S": 0.16,
-     "SW": 0.2,
-     "W": 0.19,
-     "NW": 0.12
-    }
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 24x28"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -43156,30 +42588,26 @@
     }
    },
    "direction": {
-    "value": "SE",
-    "src": "ambiguous",
-    "conf": 0.56,
-    "candidates": [
-     "E",
-     "SE"
-    ],
-    "why": "table slots E:PCSPA@8270, SE:PCSPA@8270",
-    "model": {
-     "N": 0.13,
-     "NE": 0.1,
-     "E": 0.06,
-     "SE": 0.14,
-     "S": 0.09,
-     "SW": 0.1,
-     "W": 0.16,
-     "NW": 0.21
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "ambiguous",
+     "conf": 0.56
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 21x25"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -43205,29 +42633,20 @@
    },
    "direction": {
     "value": "E",
-    "src": "ambiguous",
-    "conf": 0.42,
-    "candidates": [
-     "E",
-     "SE"
-    ],
-    "why": "table slots E:PCSPA@8270, SE:PCSPA@8270",
-    "model": {
-     "N": 0.13,
-     "NE": 0.15,
-     "E": 0.13,
-     "SE": 0.12,
-     "S": 0.09,
-     "SW": 0.08,
-     "W": 0.15,
-     "NW": 0.16
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "ambiguous",
+     "conf": 0.42
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 21x34 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "regions": {
     "shoulder_patch_L": {
@@ -43270,30 +42689,26 @@
     }
    },
    "direction": {
-    "value": "W",
-    "src": "ambiguous",
-    "conf": 0.43,
-    "candidates": [
-     "W",
-     "NW"
-    ],
-    "why": "table slots W:PCSPA@8362, NW:PCSPA@8362",
-    "model": {
-     "N": 0.18,
-     "NE": 0.2,
-     "E": 0.15,
-     "SE": 0.13,
-     "S": 0.1,
-     "SW": 0.12,
-     "W": 0.07,
-     "NW": 0.06
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "ambiguous",
+     "conf": 0.43
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 22x19"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -43324,30 +42739,26 @@
     }
    },
    "direction": {
-    "value": "NW",
-    "src": "ambiguous",
-    "conf": 0.53,
-    "candidates": [
-     "W",
-     "NW"
-    ],
-    "why": "table slots W:PCSPA@8362, NW:PCSPA@8362",
-    "model": {
-     "N": 0.15,
-     "NE": 0.1,
-     "E": 0.08,
-     "SE": 0.12,
-     "S": 0.13,
-     "SW": 0.1,
-     "W": 0.11,
-     "NW": 0.21
+    "value": "W",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "ambiguous",
+     "conf": 0.53
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 21x22"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -43372,30 +42783,21 @@
     "reviewed": true
    },
    "direction": {
-    "value": "W",
-    "src": "ambiguous",
-    "conf": 0.52,
-    "candidates": [
-     "W",
-     "NW"
-    ],
-    "why": "table slots W:PCSPA@8362, NW:PCSPA@8362",
-    "model": {
-     "N": 0.13,
-     "NE": 0.2,
-     "E": 0.15,
-     "SE": 0.07,
-     "S": 0.06,
-     "SW": 0.08,
-     "W": 0.2,
-     "NW": 0.11
+    "value": "SW",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "ambiguous",
+     "conf": 0.52
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x32 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "regions": {
     "shoulder_patch_R": {
@@ -48367,29 +47769,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: PCSPA@10122 slot 0",
-    "model": {
-     "N": 0.69,
-     "NE": 0.11,
-     "E": 0.12,
-     "SE": 0.04,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 45x30 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -48433,29 +47831,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: PCSPA@10122 slot 0",
-    "model": {
-     "N": 0.64,
-     "NE": 0.09,
-     "E": 0.15,
-     "SE": 0.07,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 59x18 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -48499,29 +47893,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: PCSPA@10122 slot 1",
-    "model": {
-     "N": 0.04,
-     "NE": 0.68,
-     "E": 0.14,
-     "SE": 0.12,
-     "S": 0.01,
-     "SW": 0,
-     "W": 0.01,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 49x33 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -48559,29 +47949,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: PCSPA@10122 slot 1",
-    "model": {
-     "N": 0.05,
-     "NE": 0.67,
-     "E": 0.11,
-     "SE": 0.05,
-     "S": 0.03,
-     "SW": 0.03,
-     "W": 0.04,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 57x23 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -48625,25 +48011,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: PCSPA@10122 slot 2",
-    "model": {
-     "N": 0.03,
-     "NE": 0.03,
-     "E": 0.68,
-     "SE": 0.04,
-     "S": 0.03,
-     "SW": 0.1,
-     "W": 0.06,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x38 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -48675,25 +48061,20 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: PCSPA@10122 slot 2",
-    "model": {
-     "N": 0.05,
-     "NE": 0.05,
-     "E": 0.7,
-     "SE": 0.05,
-     "S": 0.05,
-     "SW": 0.04,
-     "W": 0.02,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 15x42 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "regions": {
     "shoulder_patch_L": {
@@ -48736,30 +48117,21 @@
     }
    },
    "direction": {
-    "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: PCSPA@10122 slot 3",
-    "model": {
-     "N": 0.05,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.62,
-     "S": 0.03,
-     "SW": 0.09,
-     "W": 0.13,
-     "NW": 0.06
-    }
+    "value": "S",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 49x35 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -48803,29 +48175,20 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: PCSPA@10122 slot 3",
-    "model": {
-     "N": 0.03,
-     "NE": 0.05,
-     "E": 0.02,
-     "SE": 0.68,
-     "S": 0.04,
-     "SW": 0.12,
-     "W": 0.03,
-     "NW": 0.03
-    }
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 44x29 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -48869,29 +48232,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: PCSPA@10122 slot 4",
-    "model": {
-     "N": 0.03,
-     "NE": 0.03,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.69,
-     "SW": 0.04,
-     "W": 0.09,
-     "NW": 0.09
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 48x31 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -48923,29 +48282,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: PCSPA@10122 slot 4",
-    "model": {
-     "N": 0.06,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.03,
-     "S": 0.64,
-     "SW": 0.07,
-     "W": 0.13,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 55x19 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -48989,29 +48344,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: PCSPA@10122 slot 5",
-    "model": {
-     "N": 0.04,
-     "NE": 0,
-     "E": 0.01,
-     "SE": 0.05,
-     "S": 0.02,
-     "SW": 0.68,
-     "W": 0.15,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 51x33 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -49055,29 +48406,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: PCSPA@10122 slot 5",
-    "model": {
-     "N": 0.02,
-     "NE": 0.01,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.7,
-     "W": 0.16,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 49x30 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -49125,25 +48472,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: PCSPA@10122 slot 6",
-    "model": {
-     "N": 0.08,
-     "NE": 0.05,
-     "E": 0.02,
-     "SE": 0.05,
-     "S": 0.07,
-     "SW": 0.05,
-     "W": 0.63,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 17x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -49174,26 +48521,26 @@
     }
    },
    "direction": {
-    "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: PCSPA@10122 slot 6",
-    "model": {
-     "N": 0.03,
-     "NE": 0.01,
-     "E": 0.02,
-     "SE": 0.03,
-     "S": 0.03,
-     "SW": 0.15,
-     "W": 0.68,
-     "NW": 0.06
+    "value": "SW",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 36x28"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -49228,6 +48575,18 @@
     "src": "human",
     "conf": 1,
     "reviewed": true
+   },
+   "direction": {
+    "value": "N",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "1087": {
@@ -49245,29 +48604,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: PCSPA@10122 slot 7",
-    "model": {
-     "N": 0.06,
-     "NE": 0.1,
-     "E": 0.04,
-     "SE": 0.05,
-     "S": 0.03,
-     "SW": 0.04,
-     "W": 0.03,
-     "NW": 0.65
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 40x26 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -49299,25 +48654,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: PCSPA@10298 slot 0",
-    "model": {
-     "N": 0.69,
-     "NE": 0.03,
-     "E": 0.02,
-     "SE": 0.02,
-     "S": 0.02,
-     "SW": 0.06,
-     "W": 0.1,
-     "NW": 0.08
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 38x30"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -49361,29 +48716,25 @@
    },
    "direction": {
     "value": "N",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces N: PCSPA@10298 slot 0",
-    "model": {
-     "N": 0.66,
-     "NE": 0,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.03,
-     "SW": 0.07,
-     "W": 0.13,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "N",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 59x14 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -49427,25 +48778,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: PCSPA@10298 slot 1",
-    "model": {
-     "N": 0.08,
-     "NE": 0.64,
-     "E": 0.01,
-     "SE": 0.04,
-     "S": 0.06,
-     "SW": 0.06,
-     "W": 0.06,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 34x31"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -49489,29 +48840,25 @@
    },
    "direction": {
     "value": "NE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NE: PCSPA@10298 slot 1",
-    "model": {
-     "N": 0.04,
-     "NE": 0.63,
-     "E": 0.02,
-     "SE": 0.08,
-     "S": 0.04,
-     "SW": 0.03,
-     "W": 0.07,
-     "NW": 0.09
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 40x26 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -49543,25 +48890,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: PCSPA@10298 slot 2",
-    "model": {
-     "N": 0.09,
-     "NE": 0.03,
-     "E": 0.66,
-     "SE": 0.02,
-     "S": 0.04,
-     "SW": 0.09,
-     "W": 0.02,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 16x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -49592,26 +48939,21 @@
     }
    },
    "direction": {
-    "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: PCSPA@10298 slot 2",
-    "model": {
-     "N": 0.02,
-     "NE": 0.09,
-     "E": 0.72,
-     "SE": 0.13,
-     "S": 0.01,
-     "SW": 0.02,
-     "W": 0.01,
-     "NW": 0.01
-    }
+    "value": "SE",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 36x28"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -49643,25 +48985,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: PCSPA@10298 slot 3",
-    "model": {
-     "N": 0.04,
-     "NE": 0.07,
-     "E": 0.1,
-     "SE": 0.71,
-     "S": 0.01,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 42x33"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -49705,29 +49047,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: PCSPA@10298 slot 3",
-    "model": {
-     "N": 0.02,
-     "NE": 0.06,
-     "E": 0.15,
-     "SE": 0.73,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 49x30 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -49763,25 +49101,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: PCSPA@10298 slot 4",
-    "model": {
-     "N": 0.07,
-     "NE": 0.06,
-     "E": 0.05,
-     "SE": 0.04,
-     "S": 0.66,
-     "SW": 0.05,
-     "W": 0.02,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 37x31"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -49807,29 +49145,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: PCSPA@10298 slot 4",
-    "model": {
-     "N": 0.07,
-     "NE": 0.06,
-     "E": 0.07,
-     "SE": 0.09,
-     "S": 0.64,
-     "SW": 0.02,
-     "W": 0.02,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 48x15 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -49873,25 +49207,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: PCSPA@10298 slot 5",
-    "model": {
-     "N": 0.02,
-     "NE": 0.06,
-     "E": 0.12,
-     "SE": 0.07,
-     "S": 0.05,
-     "SW": 0.64,
-     "W": 0.01,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 36x33"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -49935,25 +49269,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: PCSPA@10298 slot 5",
-    "model": {
-     "N": 0.04,
-     "NE": 0.04,
-     "E": 0.03,
-     "SE": 0.06,
-     "S": 0.07,
-     "SW": 0.65,
-     "W": 0.05,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 36x26"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -49997,25 +49331,25 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: PCSPA@10298 slot 6",
-    "model": {
-     "N": 0.06,
-     "NE": 0.02,
-     "E": 0.09,
-     "SE": 0.07,
-     "S": 0.05,
-     "SW": 0.03,
-     "W": 0.65,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x38 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -50047,25 +49381,20 @@
    },
    "direction": {
     "value": "W",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces W: PCSPA@10298 slot 6",
-    "model": {
-     "N": 0.03,
-     "NE": 0.03,
-     "E": 0.03,
-     "SE": 0.05,
-     "S": 0.12,
-     "SW": 0.07,
-     "W": 0.64,
-     "NW": 0.02
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "W",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 15x37 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "regions": {
     "shoulder_patch_R": {
@@ -50109,25 +49438,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: PCSPA@10298 slot 7",
-    "model": {
-     "N": 0.08,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.06,
-     "SW": 0.03,
-     "W": 0.07,
-     "NW": 0.72
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 42x31"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -50165,29 +49494,25 @@
    },
    "direction": {
     "value": "NW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces NW: PCSPA@10298 slot 7",
-    "model": {
-     "N": 0.02,
-     "NE": 0.04,
-     "E": 0.01,
-     "SE": 0.02,
-     "S": 0.05,
-     "SW": 0.11,
-     "W": 0.13,
-     "NW": 0.62
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "NW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 52x22 (wide: lying, front/back unknown)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -50567,25 +49892,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: PCSPA@10474 slot 2",
-    "model": {
-     "N": 0.02,
-     "NE": 0.03,
-     "E": 0.84,
-     "SE": 0.07,
-     "S": 0.01,
-     "SW": 0.01,
-     "W": 0.01,
-     "NW": 0.01
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 17x37 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -50617,25 +49942,25 @@
    },
    "direction": {
     "value": "E",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces E: PCSPA@10474 slot 2; PCSPA@10586 slot 2",
-    "model": {
-     "N": 0.02,
-     "NE": 0.07,
-     "E": 0.82,
-     "SE": 0.06,
-     "S": 0.02,
-     "SW": 0.01,
-     "W": 0,
-     "NW": 0
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "E",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 17x36 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_L": {
@@ -50655,6 +49980,18 @@
   "1112": {
    "class": {
     "value": "player",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
+   },
+   "direction": {
+    "value": "E",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
+   },
+   "orientation": {
+    "value": "in_between",
     "src": "human",
     "conf": 1,
     "reviewed": true
@@ -50705,25 +50042,25 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: PCSPA@10474 slot 3; PCSPA@10586 slot 3",
-    "model": {
-     "N": 0.05,
-     "NE": 0.02,
-     "E": 0,
-     "SE": 0.68,
-     "S": 0.05,
-     "SW": 0.09,
-     "W": 0.04,
-     "NW": 0.06
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 19x35 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "1115": {
@@ -50741,25 +50078,20 @@
    },
    "direction": {
     "value": "SE",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SE: PCSPA@10586 slot 3",
-    "model": {
-     "N": 0.07,
-     "NE": 0.01,
-     "E": 0.02,
-     "SE": 0.66,
-     "S": 0.06,
-     "SW": 0.04,
-     "W": 0.05,
-     "NW": 0.09
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SE",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x29 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    }
   },
   "1116": {
@@ -50777,25 +50109,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: PCSPA@10474 slot 4",
-    "model": {
-     "N": 0.06,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.04,
-     "S": 0.75,
-     "SW": 0.04,
-     "W": 0.04,
-     "NW": 0.03
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x33 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -50839,25 +50171,25 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: PCSPA@10474 slot 4; PCSPA@10586 slot 4",
-    "model": {
-     "N": 0.06,
-     "NE": 0.01,
-     "E": 0,
-     "SE": 0.02,
-     "S": 0.79,
-     "SW": 0.05,
-     "W": 0.03,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -50901,25 +50233,20 @@
    },
    "direction": {
     "value": "S",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces S: PCSPA@10586 slot 4",
-    "model": {
-     "N": 0.05,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.06,
-     "S": 0.61,
-     "SW": 0.12,
-     "W": 0.07,
-     "NW": 0.07
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "S",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x31 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "regions": {
     "shoulder_patch_R": {
@@ -50963,25 +50290,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: PCSPA@10474 slot 5",
-    "model": {
-     "N": 0.03,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.05,
-     "S": 0.06,
-     "SW": 0.75,
-     "W": 0.04,
-     "NW": 0.04
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 18x35 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -51025,25 +50352,25 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: PCSPA@10474 slot 5; PCSPA@10586 slot 5",
-    "model": {
-     "N": 0.05,
-     "NE": 0.02,
-     "E": 0,
-     "SE": 0.04,
-     "S": 0.07,
-     "SW": 0.73,
-     "W": 0.04,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 19x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    },
    "regions": {
     "shoulder_patch_R": {
@@ -51075,25 +50402,20 @@
    },
    "direction": {
     "value": "SW",
-    "src": "table",
-    "conf": 0.95,
-    "why": "faces SW: PCSPA@10586 slot 5",
-    "model": {
-     "N": 0.05,
-     "NE": 0.02,
-     "E": 0.01,
-     "SE": 0.05,
-     "S": 0.06,
-     "SW": 0.72,
-     "W": 0.04,
-     "NW": 0.05
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "SW",
+     "src": "table",
+     "conf": 0.95
     }
    },
    "orientation": {
-    "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 22x31 (tall)"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true
    },
    "regions": {
     "shoulder_patch_R": {
