@@ -1,0 +1,12 @@
+[
+ {
+  "spa": "SPAboardback",
+  "facing": "NW",
+  "snes": 308,
+  "pc": 299,
+  "mirrored": "0",
+  "crest_px": 4,
+  "resolved_dir": "NW",
+  "dir_src": "table-fallback"
+ }
+]

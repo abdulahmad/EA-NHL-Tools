@@ -1,0 +1,260 @@
+spa,facing,frame,source,dir,dir_src,action,crest_in,crest_out,why
+SPAcelebrate,N,185,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPAcelebrate,NE,187,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAcelebrate,NE,188,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAcelebrate,E,189,snes_excl_ambiguous,E,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 28, ""left"": 7, ""px"": 20, ""cov"": 20, ""cx"": 9, ""stripped"": 0}"
+SPAcelebrate,E,190,snes_excl_ambiguous,E,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 35, ""left"": 7, ""px"": 20, ""cov"": 20, ""cx"": 9, ""stripped"": 0}"
+SPAcelebrate,SE,191,snes_excl_ambiguous,SE,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 28, ""left"": 8, ""px"": 20, ""cov"": 20, ""cx"": 10, ""stripped"": 0}"
+SPAcelebrate,SE,192,snes_excl_ambiguous,SE,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 33, ""left"": 7, ""px"": 20, ""cov"": 20, ""cx"": 9, ""stripped"": 0}"
+SPAcelebrate,S,209,94g_match_only,S,table-fallback,add crest,16,19,"{""why"": ""ok"", ""top"": 11, ""left"": 13, ""px"": 19, ""cov"": 19, ""cx"": 15, ""stripped"": 16}"
+SPAcelebrate,S,194,snes_excl_ambiguous,S,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 28, ""left"": 9, ""px"": 20, ""cov"": 20, ""cx"": 11, ""stripped"": 0}"
+SPAcelebrate,SW,196,snes_excl_clear,SW,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 36, ""left"": 8, ""px"": 20, ""cov"": 20, ""cx"": 10, ""stripped"": 0}"
+SPAcelebrate,W,213,snes_excl_ambiguous,W,table-fallback,add crest,0,11,"{""why"": ""ok"", ""top"": 15, ""left"": 13, ""px"": 11, ""cov"": 11, ""cx"": 16, ""stripped"": 0}"
+SPAcelebrate,W,197,snes_excl_clear,W,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 28, ""left"": 5, ""px"": 20, ""cov"": 20, ""cx"": 7, ""stripped"": 0}"
+SPAcelebrate,W,198,snes_excl_clear,W,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 33, ""left"": 5, ""px"": 20, ""cov"": 20, ""cx"": 7, ""stripped"": 0}"
+SPAcelebrate,NW,199,snes_excl_ambiguous,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAcelebrate,NW,200,snes_excl_ambiguous,NW,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,N,185,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,N,790,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,N,791,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,N,792,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,N,793,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,N,1,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,NE,187,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,NE,188,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,NE,794,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,NE,795,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,NE,796,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,NE,797,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,E,189,snes_excl_ambiguous,E,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 28, ""left"": 7, ""px"": 20, ""cov"": 20, ""cx"": 9, ""stripped"": 0}"
+SPApump2,E,190,snes_excl_ambiguous,E,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 35, ""left"": 7, ""px"": 20, ""cov"": 20, ""cx"": 9, ""stripped"": 0}"
+SPApump2,E,798,snes_excl_clear,E,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 22, ""left"": 5, ""px"": 20, ""cov"": 20, ""cx"": 8, ""stripped"": 0}"
+SPApump2,E,799,snes_excl_clear,E,table-fallback,add crest,0,14,"{""why"": ""ok"", ""top"": 11, ""left"": 10, ""px"": 14, ""cov"": 14, ""cx"": 12, ""stripped"": 0}"
+SPApump2,E,800,snes_excl_clear,E,table-fallback,add crest,0,16,"{""why"": ""ok"", ""top"": 14, ""left"": 6, ""px"": 16, ""cov"": 16, ""cx"": 9, ""stripped"": 0}"
+SPApump2,E,801,snes_excl_clear,E,table-fallback,add crest failed,0,0,"{""why"": ""no chest window"", ""best"": {""cov"": 0, ""top"": 28, ""left"": 8}, ""stripped"": 0}"
+SPApump2,SE,191,snes_excl_ambiguous,SE,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 28, ""left"": 8, ""px"": 20, ""cov"": 20, ""cx"": 10, ""stripped"": 0}"
+SPApump2,SE,192,snes_excl_ambiguous,SE,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 33, ""left"": 7, ""px"": 20, ""cov"": 20, ""cx"": 9, ""stripped"": 0}"
+SPApump2,SE,802,snes_excl_clear,SE,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 21, ""left"": 5, ""px"": 19, ""cov"": 19, ""cx"": 9, ""stripped"": 0}"
+SPApump2,SE,803,snes_excl_clear,SE,table-fallback,add crest,0,11,"{""why"": ""ok"", ""top"": 13, ""left"": 8, ""px"": 11, ""cov"": 11, ""cx"": 9, ""stripped"": 0}"
+SPApump2,SE,804,snes_excl_ambiguous,SE,table-fallback,add crest,0,18,"{""why"": ""ok"", ""top"": 14, ""left"": 7, ""px"": 18, ""cov"": 18, ""cx"": 9, ""stripped"": 0}"
+SPApump2,SE,805,snes_excl_clear,SE,table-fallback,add crest,0,18,"{""why"": ""ok"", ""top"": 16, ""left"": 10, ""px"": 18, ""cov"": 18, ""cx"": 12, ""stripped"": 0}"
+SPApump2,S,194,snes_excl_ambiguous,S,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 28, ""left"": 9, ""px"": 20, ""cov"": 20, ""cx"": 11, ""stripped"": 0}"
+SPApump2,S,806,snes_excl_ambiguous,S,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 18, ""left"": 9, ""px"": 20, ""cov"": 20, ""cx"": 11, ""stripped"": 0}"
+SPApump2,S,807,snes_excl_ambiguous,S,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 11, ""left"": 10, ""px"": 20, ""cov"": 20, ""cx"": 11, ""stripped"": 0}"
+SPApump2,S,808,snes_excl_ambiguous,S,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 11, ""left"": 8, ""px"": 20, ""cov"": 20, ""cx"": 10, ""stripped"": 0}"
+SPApump2,S,809,snes_excl_ambiguous,S,table-fallback,add crest,0,18,"{""why"": ""ok"", ""top"": 11, ""left"": 7, ""px"": 18, ""cov"": 18, ""cx"": 9, ""stripped"": 0}"
+SPApump2,SW,196,snes_excl_clear,SW,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 36, ""left"": 8, ""px"": 20, ""cov"": 20, ""cx"": 10, ""stripped"": 0}"
+SPApump2,SW,810,snes_excl_ambiguous,SW,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 32, ""left"": 13, ""px"": 20, ""cov"": 20, ""cx"": 15, ""stripped"": 0}"
+SPApump2,SW,811,snes_excl_clear,SW,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 30, ""left"": 9, ""px"": 20, ""cov"": 20, ""cx"": 11, ""stripped"": 0}"
+SPApump2,SW,812,snes_excl_clear,SW,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 30, ""left"": 12, ""px"": 20, ""cov"": 20, ""cx"": 14, ""stripped"": 0}"
+SPApump2,W,197,snes_excl_clear,W,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 28, ""left"": 5, ""px"": 20, ""cov"": 20, ""cx"": 7, ""stripped"": 0}"
+SPApump2,W,198,snes_excl_clear,W,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 33, ""left"": 5, ""px"": 20, ""cov"": 20, ""cx"": 7, ""stripped"": 0}"
+SPApump2,W,814,snes_excl_ambiguous,W,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 11, ""left"": 20, ""px"": 19, ""cov"": 19, ""cx"": 21, ""stripped"": 0}"
+SPApump2,W,815,snes_excl_ambiguous,W,table-fallback,add crest,0,7,"{""why"": ""ok"", ""top"": 12, ""left"": 19, ""px"": 7, ""cov"": 7, ""cx"": 21, ""stripped"": 0}"
+SPApump2,W,816,snes_excl_clear,W,table-fallback,add crest,0,7,"{""why"": ""ok"", ""top"": 13, ""left"": 20, ""px"": 7, ""cov"": 7, ""cx"": 20, ""stripped"": 0}"
+SPApump2,NW,199,snes_excl_ambiguous,NW,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,NW,200,snes_excl_ambiguous,NW,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,NW,817,snes_excl_ambiguous,NW,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,NW,818,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,NW,819,snes_excl_ambiguous,NW,table-fallback,left unchanged (away or no source),0,0,
+SPApump2,NW,820,snes_excl_ambiguous,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAstanley,N,217,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPAstanley,NE,218,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAstanley,E,219,snes_excl_ambiguous,E,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 14, ""left"": 3, ""px"": 20, ""cov"": 20, ""cx"": 5, ""stripped"": 0}"
+SPAstanley,SE,220,snes_excl_ambiguous,SE,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 19, ""left"": 8, ""px"": 20, ""cov"": 20, ""cx"": 10, ""stripped"": 0}"
+SPAstanley,S,221,snes_excl_ambiguous,S,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 14, ""left"": 13, ""px"": 20, ""cov"": 20, ""cx"": 15, ""stripped"": 0}"
+SPAstanley,SW,222,snes_excl_ambiguous,SW,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 13, ""left"": 9, ""px"": 20, ""cov"": 20, ""cx"": 11, ""stripped"": 0}"
+SPAstanley,W,223,snes_excl_ambiguous,W,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 12, ""left"": 6, ""px"": 19, ""cov"": 19, ""cx"": 8, ""stripped"": 0}"
+SPAstanley,NW,224,snes_excl_ambiguous,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardfront,N,832,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardfront,N,833,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardfront,N,834,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardfront,N,835,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardfront,NE,832,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardfront,NE,833,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardfront,NE,834,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardfront,NE,835,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardfront,E,836,snes_excl_clear,E,table-fallback,add crest,0,15,"{""why"": ""ok"", ""top"": 13, ""left"": 12, ""px"": 15, ""cov"": 15, ""cx"": 13, ""stripped"": 0}"
+SPAboardfront,E,837,snes_excl_clear,E,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 17, ""left"": 13, ""px"": 19, ""cov"": 19, ""cx"": 15, ""stripped"": 0}"
+SPAboardfront,E,838,snes_excl_clear,E,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 22, ""left"": 23, ""px"": 19, ""cov"": 19, ""cx"": 25, ""stripped"": 0}"
+SPAboardfront,E,839,snes_excl_clear,E,table-fallback,add crest failed,0,0,"{""why"": ""no chest window"", ""best"": {""cov"": 1, ""top"": 15, ""left"": 22}, ""stripped"": 0}"
+SPAboardfront,SE,836,snes_excl_clear,SE,table-fallback,add crest,0,15,"{""why"": ""ok"", ""top"": 13, ""left"": 12, ""px"": 15, ""cov"": 15, ""cx"": 13, ""stripped"": 0}"
+SPAboardfront,SE,837,snes_excl_clear,SE,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 17, ""left"": 13, ""px"": 19, ""cov"": 19, ""cx"": 15, ""stripped"": 0}"
+SPAboardfront,SE,838,snes_excl_clear,SE,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 22, ""left"": 23, ""px"": 19, ""cov"": 19, ""cx"": 25, ""stripped"": 0}"
+SPAboardfront,SE,839,snes_excl_clear,SE,table-fallback,add crest failed,0,0,"{""why"": ""no chest window"", ""best"": {""cov"": 1, ""top"": 15, ""left"": 22}, ""stripped"": 0}"
+SPAboardfront,S,840,snes_excl_clear,S,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 15, ""left"": 12, ""px"": 20, ""cov"": 20, ""cx"": 14, ""stripped"": 0}"
+SPAboardfront,S,841,snes_excl_clear,S,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 10, ""left"": 15, ""px"": 20, ""cov"": 20, ""cx"": 16, ""stripped"": 0}"
+SPAboardfront,S,842,snes_excl_clear,S,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 9, ""left"": 11, ""px"": 20, ""cov"": 20, ""cx"": 13, ""stripped"": 0}"
+SPAboardfront,S,843,snes_excl_clear,S,table-fallback,add crest,0,17,"{""why"": ""ok"", ""top"": 6, ""left"": 11, ""px"": 17, ""cov"": 17, ""cx"": 13, ""stripped"": 0}"
+SPAboardfront,SW,840,snes_excl_clear,SW,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 15, ""left"": 12, ""px"": 20, ""cov"": 20, ""cx"": 14, ""stripped"": 0}"
+SPAboardfront,SW,841,snes_excl_clear,SW,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 10, ""left"": 15, ""px"": 20, ""cov"": 20, ""cx"": 16, ""stripped"": 0}"
+SPAboardfront,SW,842,snes_excl_clear,SW,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 9, ""left"": 11, ""px"": 20, ""cov"": 20, ""cx"": 13, ""stripped"": 0}"
+SPAboardfront,SW,843,snes_excl_clear,SW,table-fallback,add crest,0,17,"{""why"": ""ok"", ""top"": 6, ""left"": 11, ""px"": 17, ""cov"": 17, ""cx"": 13, ""stripped"": 0}"
+SPAboardfront,W,844,snes_excl_clear,W,table-fallback,add crest,0,9,"{""why"": ""ok"", ""top"": 20, ""left"": 16, ""px"": 9, ""cov"": 9, ""cx"": 17, ""stripped"": 0}"
+SPAboardfront,W,845,snes_excl_clear,W,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 21, ""left"": 19, ""px"": 20, ""cov"": 20, ""cx"": 20, ""stripped"": 0}"
+SPAboardfront,W,846,snes_excl_clear,W,table-fallback,add crest,0,18,"{""why"": ""ok"", ""top"": 21, ""left"": 30, ""px"": 18, ""cov"": 18, ""cx"": 31, ""stripped"": 0}"
+SPAboardfront,W,847,snes_excl_clear,W,table-fallback,add crest failed,0,0,"{""why"": ""no chest window"", ""best"": {""cov"": 2, ""top"": 14, ""left"": 38}, ""stripped"": 0}"
+SPAboardfront,NW,844,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardfront,NW,845,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardfront,NW,846,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardfront,NW,847,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardback,N,864,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardback,N,865,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardback,N,866,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardback,N,867,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardback,NE,864,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardback,NE,865,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardback,NE,866,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardback,NE,867,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardback,E,868,snes_excl_clear,E,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 12, ""left"": 20, ""px"": 19, ""cov"": 19, ""cx"": 22, ""stripped"": 0}"
+SPAboardback,E,869,snes_excl_clear,E,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 11, ""left"": 21, ""px"": 19, ""cov"": 19, ""cx"": 23, ""stripped"": 0}"
+SPAboardback,E,870,snes_excl_clear,E,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 19, ""left"": 19, ""px"": 20, ""cov"": 20, ""cx"": 20, ""stripped"": 0}"
+SPAboardback,E,871,snes_excl_clear,E,table-fallback,add crest,0,10,"{""why"": ""ok"", ""top"": 21, ""left"": 17, ""px"": 10, ""cov"": 10, ""cx"": 21, ""stripped"": 0}"
+SPAboardback,SE,868,snes_excl_clear,SE,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 12, ""left"": 20, ""px"": 19, ""cov"": 19, ""cx"": 22, ""stripped"": 0}"
+SPAboardback,SE,869,snes_excl_clear,SE,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 11, ""left"": 21, ""px"": 19, ""cov"": 19, ""cx"": 23, ""stripped"": 0}"
+SPAboardback,SE,870,snes_excl_clear,SE,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 19, ""left"": 19, ""px"": 20, ""cov"": 20, ""cx"": 20, ""stripped"": 0}"
+SPAboardback,SE,871,snes_excl_clear,SE,table-fallback,add crest,0,10,"{""why"": ""ok"", ""top"": 21, ""left"": 17, ""px"": 10, ""cov"": 10, ""cx"": 21, ""stripped"": 0}"
+SPAboardback,S,872,snes_excl_clear,S,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 21, ""left"": 24, ""px"": 20, ""cov"": 20, ""cx"": 26, ""stripped"": 0}"
+SPAboardback,S,873,snes_excl_clear,S,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 26, ""left"": 12, ""px"": 20, ""cov"": 20, ""cx"": 14, ""stripped"": 0}"
+SPAboardback,S,874,snes_excl_clear,S,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 12, ""left"": 13, ""px"": 20, ""cov"": 20, ""cx"": 15, ""stripped"": 0}"
+SPAboardback,S,875,snes_excl_clear,S,table-fallback,add crest,0,3,"{""why"": ""ok"", ""top"": 16, ""left"": 23, ""px"": 3, ""cov"": 3, ""cx"": 23, ""stripped"": 0}"
+SPAboardback,SW,872,snes_excl_clear,SW,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 21, ""left"": 24, ""px"": 20, ""cov"": 20, ""cx"": 26, ""stripped"": 0}"
+SPAboardback,SW,873,snes_excl_clear,SW,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 26, ""left"": 12, ""px"": 20, ""cov"": 20, ""cx"": 14, ""stripped"": 0}"
+SPAboardback,SW,874,snes_excl_clear,SW,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 12, ""left"": 13, ""px"": 20, ""cov"": 20, ""cx"": 15, ""stripped"": 0}"
+SPAboardback,SW,875,snes_excl_clear,SW,table-fallback,add crest,0,3,"{""why"": ""ok"", ""top"": 16, ""left"": 23, ""px"": 3, ""cov"": 3, ""cx"": 23, ""stripped"": 0}"
+SPAboardback,W,876,snes_excl_clear,W,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 27, ""left"": 15, ""px"": 19, ""cov"": 19, ""cx"": 15, ""stripped"": 0}"
+SPAboardback,W,877,snes_excl_clear,W,table-fallback,add crest,0,17,"{""why"": ""ok"", ""top"": 30, ""left"": 14, ""px"": 17, ""cov"": 17, ""cx"": 14, ""stripped"": 0}"
+SPAboardback,W,878,snes_excl_clear,W,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 11, ""left"": 7, ""px"": 20, ""cov"": 20, ""cx"": 10, ""stripped"": 0}"
+SPAboardback,W,879,snes_excl_clear,W,table-fallback,add crest,0,10,"{""why"": ""ok"", ""top"": 12, ""left"": 2, ""px"": 10, ""cov"": 10, ""cx"": 6, ""stripped"": 0}"
+SPAboardback,NW,876,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardback,NW,877,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardback,NW,878,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardback,NW,879,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardright,N,848,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardright,N,849,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardright,N,850,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardright,N,851,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardright,NE,848,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardright,NE,849,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardright,NE,850,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardright,NE,851,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardright,E,852,snes_excl_ambiguous,E,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 12, ""left"": 6, ""px"": 20, ""cov"": 20, ""cx"": 9, ""stripped"": 0}"
+SPAboardright,E,853,snes_excl_clear,E,table-fallback,add crest,0,15,"{""why"": ""ok"", ""top"": 21, ""left"": 20, ""px"": 15, ""cov"": 15, ""cx"": 23, ""stripped"": 0}"
+SPAboardright,E,854,snes_excl_clear,E,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 12, ""left"": 14, ""px"": 19, ""cov"": 19, ""cx"": 16, ""stripped"": 0}"
+SPAboardright,E,855,snes_excl_clear,E,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 5, ""left"": 15, ""px"": 19, ""cov"": 19, ""cx"": 17, ""stripped"": 0}"
+SPAboardright,SE,852,snes_excl_ambiguous,SE,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 12, ""left"": 6, ""px"": 20, ""cov"": 20, ""cx"": 9, ""stripped"": 0}"
+SPAboardright,SE,853,snes_excl_clear,SE,table-fallback,add crest,0,15,"{""why"": ""ok"", ""top"": 21, ""left"": 20, ""px"": 15, ""cov"": 15, ""cx"": 23, ""stripped"": 0}"
+SPAboardright,SE,854,snes_excl_clear,SE,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 12, ""left"": 14, ""px"": 19, ""cov"": 19, ""cx"": 16, ""stripped"": 0}"
+SPAboardright,SE,855,snes_excl_clear,SE,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 5, ""left"": 15, ""px"": 19, ""cov"": 19, ""cx"": 17, ""stripped"": 0}"
+SPAboardright,S,856,snes_excl_clear,S,table-fallback,add crest,0,5,"{""why"": ""ok"", ""top"": 16, ""left"": 18, ""px"": 5, ""cov"": 5, ""cx"": 20, ""stripped"": 0}"
+SPAboardright,S,857,snes_excl_clear,S,table-fallback,add crest,0,7,"{""why"": ""ok"", ""top"": 26, ""left"": 12, ""px"": 7, ""cov"": 7, ""cx"": 13, ""stripped"": 0}"
+SPAboardright,S,858,snes_excl_clear,S,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 12, ""left"": 17, ""px"": 20, ""cov"": 20, ""cx"": 19, ""stripped"": 0}"
+SPAboardright,S,859,snes_excl_clear,S,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 10, ""left"": 10, ""px"": 19, ""cov"": 19, ""cx"": 12, ""stripped"": 0}"
+SPAboardright,SW,856,snes_excl_clear,SW,table-fallback,add crest,0,5,"{""why"": ""ok"", ""top"": 16, ""left"": 18, ""px"": 5, ""cov"": 5, ""cx"": 20, ""stripped"": 0}"
+SPAboardright,SW,857,snes_excl_clear,SW,table-fallback,add crest,0,7,"{""why"": ""ok"", ""top"": 26, ""left"": 12, ""px"": 7, ""cov"": 7, ""cx"": 13, ""stripped"": 0}"
+SPAboardright,SW,858,snes_excl_clear,SW,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 12, ""left"": 17, ""px"": 20, ""cov"": 20, ""cx"": 19, ""stripped"": 0}"
+SPAboardright,SW,859,snes_excl_clear,SW,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 10, ""left"": 10, ""px"": 19, ""cov"": 19, ""cx"": 12, ""stripped"": 0}"
+SPAboardright,W,860,snes_excl_ambiguous,W,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 25, ""left"": 11, ""px"": 19, ""cov"": 19, ""cx"": 13, ""stripped"": 0}"
+SPAboardright,W,861,snes_excl_ambiguous,W,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 18, ""left"": 13, ""px"": 20, ""cov"": 20, ""cx"": 15, ""stripped"": 0}"
+SPAboardright,W,862,snes_excl_ambiguous,W,table-fallback,add crest,0,5,"{""why"": ""ok"", ""top"": 10, ""left"": 21, ""px"": 5, ""cov"": 5, ""cx"": 22, ""stripped"": 0}"
+SPAboardright,W,863,snes_excl_clear,W,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 19, ""left"": 18, ""px"": 20, ""cov"": 20, ""cx"": 20, ""stripped"": 0}"
+SPAboardright,NW,860,snes_excl_ambiguous,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardright,NW,861,snes_excl_ambiguous,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardright,NW,862,snes_excl_ambiguous,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardright,NW,863,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardleft,N,880,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardleft,N,881,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardleft,N,882,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardleft,N,883,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAboardleft,NE,880,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardleft,NE,881,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardleft,NE,882,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardleft,NE,883,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAboardleft,E,884,snes_excl_clear,E,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 12, ""left"": 8, ""px"": 20, ""cov"": 20, ""cx"": 10, ""stripped"": 0}"
+SPAboardleft,E,885,snes_excl_ambiguous,E,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 17, ""left"": 4, ""px"": 20, ""cov"": 20, ""cx"": 6, ""stripped"": 0}"
+SPAboardleft,E,886,snes_excl_ambiguous,E,table-fallback,add crest,0,12,"{""why"": ""ok"", ""top"": 16, ""left"": 5, ""px"": 12, ""cov"": 12, ""cx"": 6, ""stripped"": 0}"
+SPAboardleft,E,887,snes_excl_clear,E,table-fallback,add crest,0,4,"{""why"": ""ok"", ""top"": 24, ""left"": 18, ""px"": 4, ""cov"": 4, ""cx"": 21, ""stripped"": 0}"
+SPAboardleft,SE,884,snes_excl_clear,SE,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 12, ""left"": 8, ""px"": 20, ""cov"": 20, ""cx"": 10, ""stripped"": 0}"
+SPAboardleft,SE,885,snes_excl_ambiguous,SE,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 17, ""left"": 4, ""px"": 20, ""cov"": 20, ""cx"": 6, ""stripped"": 0}"
+SPAboardleft,SE,886,snes_excl_ambiguous,SE,table-fallback,add crest,0,12,"{""why"": ""ok"", ""top"": 16, ""left"": 5, ""px"": 12, ""cov"": 12, ""cx"": 6, ""stripped"": 0}"
+SPAboardleft,SE,887,snes_excl_clear,SE,table-fallback,add crest,0,4,"{""why"": ""ok"", ""top"": 24, ""left"": 18, ""px"": 4, ""cov"": 4, ""cx"": 21, ""stripped"": 0}"
+SPAboardleft,S,888,snes_excl_clear,S,table-fallback,add crest,0,6,"{""why"": ""ok"", ""top"": 16, ""left"": 9, ""px"": 6, ""cov"": 6, ""cx"": 8, ""stripped"": 0}"
+SPAboardleft,S,889,snes_excl_clear,S,table-fallback,add crest,0,16,"{""why"": ""ok"", ""top"": 8, ""left"": 6, ""px"": 16, ""cov"": 16, ""cx"": 9, ""stripped"": 0}"
+SPAboardleft,S,890,snes_excl_clear,S,table-fallback,add crest,0,12,"{""why"": ""ok"", ""top"": 8, ""left"": 7, ""px"": 12, ""cov"": 12, ""cx"": 9, ""stripped"": 0}"
+SPAboardleft,S,891,snes_excl_clear,S,table-fallback,add crest,0,11,"{""why"": ""ok"", ""top"": 16, ""left"": 10, ""px"": 11, ""cov"": 11, ""cx"": 13, ""stripped"": 0}"
+SPAboardleft,SW,888,snes_excl_clear,SW,table-fallback,add crest,0,6,"{""why"": ""ok"", ""top"": 16, ""left"": 9, ""px"": 6, ""cov"": 6, ""cx"": 8, ""stripped"": 0}"
+SPAboardleft,SW,889,snes_excl_clear,SW,table-fallback,add crest,0,16,"{""why"": ""ok"", ""top"": 8, ""left"": 6, ""px"": 16, ""cov"": 16, ""cx"": 9, ""stripped"": 0}"
+SPAboardleft,SW,890,snes_excl_clear,SW,table-fallback,add crest,0,12,"{""why"": ""ok"", ""top"": 8, ""left"": 7, ""px"": 12, ""cov"": 12, ""cx"": 9, ""stripped"": 0}"
+SPAboardleft,SW,891,snes_excl_clear,SW,table-fallback,add crest,0,11,"{""why"": ""ok"", ""top"": 16, ""left"": 10, ""px"": 11, ""cov"": 11, ""cx"": 13, ""stripped"": 0}"
+SPAboardleft,W,892,snes_excl_ambiguous,W,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 21, ""left"": 10, ""px"": 19, ""cov"": 19, ""cx"": 12, ""stripped"": 0}"
+SPAboardleft,W,893,snes_excl_clear,W,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 23, ""left"": 25, ""px"": 20, ""cov"": 20, ""cx"": 26, ""stripped"": 0}"
+SPAboardleft,W,894,snes_excl_clear,W,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 26, ""left"": 26, ""px"": 20, ""cov"": 20, ""cx"": 28, ""stripped"": 0}"
+SPAboardleft,W,895,snes_excl_clear,W,table-fallback,add crest,0,15,"{""why"": ""ok"", ""top"": 5, ""left"": 26, ""px"": 15, ""cov"": 15, ""cx"": 29, ""stripped"": 0}"
+SPAboardleft,NW,892,snes_excl_ambiguous,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardleft,NW,893,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardleft,NW,894,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAboardleft,NW,895,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckr,N,896,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckr,N,897,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckr,N,900,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckr,N,916,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckr,NE,896,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckr,NE,897,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckr,NE,900,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckr,NE,916,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckr,E,901,snes_excl_ambiguous,E,table-fallback,add crest,0,9,"{""why"": ""ok"", ""top"": 9, ""left"": 9, ""px"": 9, ""cov"": 9, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckr,E,902,snes_excl_clear,E,table-fallback,add crest,0,4,"{""why"": ""ok"", ""top"": 11, ""left"": 7, ""px"": 4, ""cov"": 4, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckr,E,905,snes_excl_clear,E,table-fallback,add crest failed,0,0,"{""why"": ""no jersey pixels"", ""stripped"": 0}"
+SPAbenchcheckr,E,916,snes_excl_clear,E,table-fallback,add crest,0,13,"{""why"": ""ok"", ""top"": 18, ""left"": 6, ""px"": 13, ""cov"": 13, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckr,SE,901,snes_excl_ambiguous,SE,table-fallback,add crest,0,9,"{""why"": ""ok"", ""top"": 9, ""left"": 9, ""px"": 9, ""cov"": 9, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckr,SE,902,snes_excl_clear,SE,table-fallback,add crest,0,4,"{""why"": ""ok"", ""top"": 11, ""left"": 7, ""px"": 4, ""cov"": 4, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckr,SE,905,snes_excl_clear,SE,table-fallback,add crest failed,0,0,"{""why"": ""no jersey pixels"", ""stripped"": 0}"
+SPAbenchcheckr,SE,916,snes_excl_clear,SE,table-fallback,add crest,0,13,"{""why"": ""ok"", ""top"": 18, ""left"": 6, ""px"": 13, ""cov"": 13, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckr,S,906,snes_excl_ambiguous,S,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 13, ""left"": 7, ""px"": 20, ""cov"": 20, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckr,S,907,snes_excl_clear,S,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 20, ""left"": 7, ""px"": 19, ""cov"": 19, ""cx"": 8, ""stripped"": 0}"
+SPAbenchcheckr,S,910,snes_excl_clear,S,table-fallback,add crest,0,3,"{""why"": ""ok"", ""top"": 20, ""left"": 3, ""px"": 3, ""cov"": 3, ""cx"": 5, ""stripped"": 0}"
+SPAbenchcheckr,S,916,snes_excl_clear,S,table-fallback,add crest,0,13,"{""why"": ""ok"", ""top"": 18, ""left"": 6, ""px"": 13, ""cov"": 13, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckr,SW,906,snes_excl_ambiguous,SW,table-fallback,add crest,0,20,"{""why"": ""ok"", ""top"": 13, ""left"": 7, ""px"": 20, ""cov"": 20, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckr,SW,907,snes_excl_clear,SW,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 20, ""left"": 7, ""px"": 19, ""cov"": 19, ""cx"": 8, ""stripped"": 0}"
+SPAbenchcheckr,SW,910,snes_excl_clear,SW,table-fallback,add crest,0,3,"{""why"": ""ok"", ""top"": 20, ""left"": 3, ""px"": 3, ""cov"": 3, ""cx"": 5, ""stripped"": 0}"
+SPAbenchcheckr,SW,916,snes_excl_clear,SW,table-fallback,add crest,0,13,"{""why"": ""ok"", ""top"": 18, ""left"": 6, ""px"": 13, ""cov"": 13, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckr,W,911,snes_excl_clear,W,table-fallback,add crest,0,12,"{""why"": ""ok"", ""top"": 9, ""left"": 12, ""px"": 12, ""cov"": 12, ""cx"": 14, ""stripped"": 0}"
+SPAbenchcheckr,W,912,snes_excl_clear,W,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 14, ""left"": 5, ""px"": 19, ""cov"": 19, ""cx"": 7, ""stripped"": 0}"
+SPAbenchcheckr,W,915,snes_excl_clear,W,table-fallback,add crest failed,0,0,"{""why"": ""no jersey pixels"", ""stripped"": 0}"
+SPAbenchcheckr,W,916,snes_excl_clear,W,table-fallback,add crest,0,13,"{""why"": ""ok"", ""top"": 18, ""left"": 6, ""px"": 13, ""cov"": 13, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckr,NW,911,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckr,NW,912,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckr,NW,915,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckr,NW,916,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckl,N,898,snes_excl_ambiguous,N,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckl,N,899,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckl,N,900,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckl,N,916,snes_excl_clear,N,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckl,NE,898,snes_excl_ambiguous,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckl,NE,899,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckl,NE,900,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckl,NE,916,snes_excl_clear,NE,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckl,E,903,snes_excl_ambiguous,E,table-fallback,add crest,0,13,"{""why"": ""ok"", ""top"": 10, ""left"": 9, ""px"": 13, ""cov"": 13, ""cx"": 10, ""stripped"": 0}"
+SPAbenchcheckl,E,904,snes_excl_clear,E,table-fallback,add crest,0,17,"{""why"": ""ok"", ""top"": 14, ""left"": 7, ""px"": 17, ""cov"": 17, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckl,E,905,snes_excl_clear,E,table-fallback,add crest failed,0,0,"{""why"": ""no jersey pixels"", ""stripped"": 0}"
+SPAbenchcheckl,E,916,snes_excl_clear,E,table-fallback,add crest,0,13,"{""why"": ""ok"", ""top"": 18, ""left"": 6, ""px"": 13, ""cov"": 13, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckl,SE,903,snes_excl_ambiguous,SE,table-fallback,add crest,0,13,"{""why"": ""ok"", ""top"": 10, ""left"": 9, ""px"": 13, ""cov"": 13, ""cx"": 10, ""stripped"": 0}"
+SPAbenchcheckl,SE,904,snes_excl_clear,SE,table-fallback,add crest,0,17,"{""why"": ""ok"", ""top"": 14, ""left"": 7, ""px"": 17, ""cov"": 17, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckl,SE,905,snes_excl_clear,SE,table-fallback,add crest failed,0,0,"{""why"": ""no jersey pixels"", ""stripped"": 0}"
+SPAbenchcheckl,SE,916,snes_excl_clear,SE,table-fallback,add crest,0,13,"{""why"": ""ok"", ""top"": 18, ""left"": 6, ""px"": 13, ""cov"": 13, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckl,S,908,snes_excl_clear,S,table-fallback,add crest,0,18,"{""why"": ""ok"", ""top"": 11, ""left"": 6, ""px"": 18, ""cov"": 18, ""cx"": 8, ""stripped"": 0}"
+SPAbenchcheckl,S,909,snes_excl_clear,S,table-fallback,add crest,0,15,"{""why"": ""ok"", ""top"": 11, ""left"": 9, ""px"": 15, ""cov"": 15, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckl,S,910,snes_excl_clear,S,table-fallback,add crest,0,3,"{""why"": ""ok"", ""top"": 20, ""left"": 3, ""px"": 3, ""cov"": 3, ""cx"": 5, ""stripped"": 0}"
+SPAbenchcheckl,S,916,snes_excl_clear,S,table-fallback,add crest,0,13,"{""why"": ""ok"", ""top"": 18, ""left"": 6, ""px"": 13, ""cov"": 13, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckl,SW,908,snes_excl_clear,SW,table-fallback,add crest,0,18,"{""why"": ""ok"", ""top"": 11, ""left"": 6, ""px"": 18, ""cov"": 18, ""cx"": 8, ""stripped"": 0}"
+SPAbenchcheckl,SW,909,snes_excl_clear,SW,table-fallback,add crest,0,15,"{""why"": ""ok"", ""top"": 11, ""left"": 9, ""px"": 15, ""cov"": 15, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckl,SW,910,snes_excl_clear,SW,table-fallback,add crest,0,3,"{""why"": ""ok"", ""top"": 20, ""left"": 3, ""px"": 3, ""cov"": 3, ""cx"": 5, ""stripped"": 0}"
+SPAbenchcheckl,SW,916,snes_excl_clear,SW,table-fallback,add crest,0,13,"{""why"": ""ok"", ""top"": 18, ""left"": 6, ""px"": 13, ""cov"": 13, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckl,W,913,snes_excl_clear,W,table-fallback,add crest,0,14,"{""why"": ""ok"", ""top"": 8, ""left"": 20, ""px"": 14, ""cov"": 14, ""cx"": 22, ""stripped"": 0}"
+SPAbenchcheckl,W,914,snes_excl_clear,W,table-fallback,add crest,0,19,"{""why"": ""ok"", ""top"": 14, ""left"": 5, ""px"": 19, ""cov"": 19, ""cx"": 7, ""stripped"": 0}"
+SPAbenchcheckl,W,915,snes_excl_clear,W,table-fallback,add crest failed,0,0,"{""why"": ""no jersey pixels"", ""stripped"": 0}"
+SPAbenchcheckl,W,916,snes_excl_clear,W,table-fallback,add crest,0,13,"{""why"": ""ok"", ""top"": 18, ""left"": 6, ""px"": 13, ""cov"": 13, ""cx"": 9, ""stripped"": 0}"
+SPAbenchcheckl,NW,913,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckl,NW,914,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckl,NW,915,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,
+SPAbenchcheckl,NW,916,snes_excl_clear,NW,table-fallback,left unchanged (away or no source),0,0,

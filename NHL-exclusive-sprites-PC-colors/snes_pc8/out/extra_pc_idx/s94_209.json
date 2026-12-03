@@ -1,0 +1,11 @@
+{
+ "frame": 209,
+ "source": "94G #209 (census pixel-identical to SNES #209). 95 PC zones from the existing final3j conversion (g94_209_pcidx.npy), because convert_93 (the SNES-exclusive zone step) was still running after 10 minutes under a high box load.",
+ "shape": [
+  40,
+  25
+ ],
+ "crest_px": 16,
+ "opaque": 349,
+ "npy": "/workspace/g94-to-pc-zones/v5/final3j/npy/g94_209_pcidx.npy"
+}
