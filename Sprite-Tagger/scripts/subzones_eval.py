@@ -60,10 +60,10 @@ def main():
                                     j = (y + dy) * w + xx
                                     if j in cells and j not in seen: seen.add(j); st.append(j)
                 regions[sub] += 1
-                if k > (2 if sub == 'eye' else 1): per[sub] += 1
+                if k > (8 if sub == 'stick' else 1): per[sub] += 1
                 if cls not in (sch[sub].get('for') or [cls]): cviol += 1
         viol[NAME[g]] = dict(frames_checked=len(det[g]['frames']), regions_checked=sum(regions.values()), violations_per_part={s: per.get(s, 0) for s in sch}, total=sum(per.values()))
-    stats['constraints'] = dict(rule='one 8-connected region per sub-zone and frame (eye: at most two); player/goalie parts on the right class', per_game=viol, wrong_class_parts=cviol,
+    stats['constraints'] = dict(rule='one 8-connected region per sub-zone and frame (stick may be split by hands); player/goalie parts on the right class', per_game=viol, wrong_class_parts=cviol,
                                 total_violations=sum(v['total'] for v in viol.values()) + cviol)
     # ---- goalie frames only
     stats['goalies'] = {}
@@ -88,7 +88,7 @@ def main():
         for sub, runs in det['94g']['frames'][f]['px'].items():
             for s, n in runs:
                 for i in range(s, s + n): dd[i] = sub
-        h = sum(1 for i, v in gt.items() if dd.get(i) == v)
+        h = sum(1 for i, v in gt.items() if dd.get(i) == v or (v == 'eye' and dd.get(i) in ('eye_R', 'eye_L', 'eye')))
         per[f] = dict(labelled_px=len(gt), correct=h, conf=det['94g']['frames'][f]['conf']); tot += len(gt); hit += h
     stats['ground_truth'] = dict(source='Abdul\'s approved Colour Zones labels on 94G zone 34', frames=per, labelled_px=tot, correct=hit,
                                  pixel_accuracy=round(hit / tot, 3) if tot else None)

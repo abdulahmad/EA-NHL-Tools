@@ -20,6 +20,7 @@ How a frame is read (all from existing tags and data):
 """
 import json, os, base64, math, collections, sys, datetime
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+import sz_parts
 def J(p): return json.load(open(os.path.join(ROOT, p)))
 
 GAMES = {'94g': dict(name='94G', blk=34, tr=0, base=1), '93g': dict(name='93G', blk=34, tr=0, base=1),
@@ -30,7 +31,7 @@ ROLES = {'95pc': dict(blade={8, 28, 31, 17, 11, 30}, stick={136}, shadow={82, 88
 DIRV = {'N': (0, -1), 'NE': (1, -1), 'E': (1, 0), 'SE': (1, 1), 'S': (0, 1), 'SW': (-1, 1), 'W': (-1, 0), 'NW': (-1, -1)}
 MIRROR = {'N': 'N', 'NE': 'NW', 'E': 'W', 'SE': 'SW', 'S': 'S', 'SW': 'SE', 'W': 'E', 'NW': 'NE'}
 REVIEW_BELOW = 0.5
-SUBS = ['skate_R', 'skate_L', 'skate_blade_R', 'skate_blade_L', 'glove_R', 'glove_L', 'stick_tape', 'eye', 'catcher', 'blocker', 'mask', 'pad_R', 'pad_L']  # goalies: catcher, blocker, mask, pads instead of gloves
+SUBS = ['skate_R', 'skate_L', 'skate_blade_R', 'skate_blade_L', 'glove_R', 'glove_L', 'stick_tape', 'eye_R', 'eye_L', 'hand_R', 'hand_L', 'face', 'mouth', 'stick', 'helmet', 'yoke_inner', 'yoke_outer', 'waist_stripe', 'arm_stripe_R', 'arm_stripe_L', 'pant_stripe_R', 'pant_stripe_L', 'sock_stripe_R', 'sock_stripe_L', 'catcher', 'blocker', 'mask', 'pad_R', 'pad_L']
 
 def roles(g): return ROLES['95pc' if g == '95pc' else 'gen']
 
@@ -149,39 +150,190 @@ def blade_colour_parts(g, w, h, px, info, y0, bh, direction):
     info.extend(found)
 
 
-# Eye pupils only — not every helmet/jersey index. Evidence in docs/CONSISTENCY.md (face-hole histogram + Abdul's 94G labels + 95 PC frame 61-64):
+# Eye pupils only — not every helmet/jersey index. Evidence in docs/CONSISTENCY.md (face-hole histogram + Abdul's 94G labels + 95 PC frame 61-64 + 94G #22):
 #   94G/93G/94S: 34 (black) and 45 (helmet / jersey dark, the only helmet index that sits in the sockets). 43 and 44 are the cap.
 #   95 PC: 140 (brown) and 0 (black). 140 is in the flesh ramp, so it is excluded from "skin" when looking for eyes.
+# A 45/140 (or 34/0) pupil often shares a *corner* with a large helmet or hair component of the
+# same index (94G #22: two 45 pupils, each with 7 skin neighbours). The 1-3 px 8-component rule
+# misses those, so we also take unused eye-index pixels in the upper 40% of the body that have
+# at least 5 skin 8-neighbours (a strict majority of the 8-neighbourhood).
 EYE_COL = {'95pc': {140}, '94g': {45}, '93g': {45}, '94s': {45}}
+EYE_BLK = {'95pc': {0}, '94g': {34}, '93g': {34}, '94s': {34}}
 
 def eye_colour_parts(g, w, h, px, info, y0, bh, tr):
+    """Pupils of the platform eye indexes, then reclassify a lone lower face-hole pixel as the mouth.
+
+    Eyes are a pair on the same row (or within 1 row) in the upper part of the face hole,
+    roughly symmetric about the face centre. A lone dark pixel below the eye row, centred
+    under the midpoint, near the bottom of the hole, is the mouth — not an eye. Side-facing
+    frames with one visible eye use row position in the hole. Mouth indexes are the same
+    dark set as the pupils (Genesis/SNES 34 and 45; 95 PC 0 and 140); 37 is accepted as
+    mouth-only when it sits in the hole with many skin neighbours.
+    """
     R = roles(g); cols = EYE_COL.get(g, set())
-    if not cols: return
+    if not cols and g not in EYE_BLK: return
+    # Revisit small black (34 / 0) components already tagged as eyes by the black-zone pass —
+    # that pass cannot tell a mouth from a pupil (same index).
+    preexisting = [c for c in info if c.get('part') == 'eye']
+    for c in preexisting:
+        c['part'] = None
     used = set()
     for c in info:
         if c['part']: used.update(c['cells'])
-    skin = set(R['skin']) - cols
+    # SNES 38 is yoke, not skin; roles() still lists 38 for gen — prefer game skin from sz_parts
+    skin = set((sz_parts.COLOUR.get(g) or {}).get('skin') or (set(R['skin']) - cols))
+    want = set(cols) | set(EYE_BLK.get(g, set()))
+    mouth_only_idx = {37} if g != '95pc' else set()
+
+    # face hole: topmost 8-connected skin cluster in the upper 40% of the body
+    head_mask = [0] * (w * h)
+    for i, v in enumerate(px):
+        if v in skin and (i // w - y0) / bh < 0.40:
+            head_mask[i] = 1
+    clusters = comps(w, h, head_mask)
+    hole = None  # (x0,x1,y0h,y1h,fcx,fcy,cells)
+    if clusters:
+        clusters.sort(key=lambda cells: (sum(i // w for i in cells) / len(cells), -len(cells)))
+        cells = clusters[0]
+        if len(cells) >= 2:
+            xs = [i % w for i in cells]; ys = [i // w for i in cells]
+            dilated = set(cells)
+            for i in cells:
+                x, y = i % w, i // w
+                for dy in (-1, 0, 1):
+                    for dx in (-1, 0, 1):
+                        xx, yy = x + dx, y + dy
+                        if 0 <= xx < w and 0 <= yy < h:
+                            dilated.add(yy * w + xx)
+            hole = (min(xs) - 1, max(xs) + 1, min(ys) - 1, max(ys) + 2,
+                    sum(xs) / len(xs), sum(ys) / len(ys), dilated)
+
+    def skin8(i):
+        x, y = i % w, i // w; sk = oth = 0
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                if dx == 0 and dy == 0: continue
+                xx, yy = x + dx, y + dy
+                if 0 <= xx < w and 0 <= yy < h:
+                    v = px[yy * w + xx]
+                    if v in skin: sk += 1
+                    elif v != tr and v not in want: oth += 1
+        return sk, oth
+
+    raw = []  # candidate components
+    for c in preexisting:
+        cells = [i for i in c['cells'] if i not in used]
+        if not cells: continue
+        raw.append(dict(cells=cells, n=len(cells),
+                        cx=sum(i % w for i in cells) / len(cells),
+                        cy=sum(i // w for i in cells) / len(cells),
+                        sk=c.get('skin', 1), mouth_only=False))
+    # 1-3 px components of the non-black eye index (45 / 140)
     for c in cand_comps(w, h, px, cols, y0, bh):
         cells = [i for i in c['cells'] if i not in used]
         if not (1 <= len(cells) <= 3): continue
-        cy = sum(i // w for i in cells) / len(cells); ry = (cy - y0) / bh
-        if ry >= 0.4: continue
-        sk = oth = 0
+        cy = sum(i // w for i in cells) / len(cells)
+        if (cy - y0) / bh >= 0.45: continue
+        sk, oth = 0, 0
         for i in cells:
-            x, y = i % w, i // w
-            for dy in (-1, 0, 1):
-                for dx in (-1, 0, 1):
-                    if dx == 0 and dy == 0: continue
-                    xx, yy = x + dx, y + dy
-                    if 0 <= xx < w and 0 <= yy < h:
-                        v = px[yy * w + xx]
-                        if v in skin: sk += 1
-                        elif v != tr and v not in cols: oth += 1
+            s, o = skin8(i); sk += s; oth += o
         if sk >= 2 and sk >= oth:
-            d = dict(c); d.update(cells=cells, n=len(cells), cy=cy, ry=ry, cx=sum(i % w for i in cells) / len(cells), part='eye', src='colour')
-            info.append(d)
+            raw.append(dict(cells=cells, n=len(cells), cx=sum(i % w for i in cells) / len(cells),
+                            cy=cy, sk=sk, mouth_only=False))
+    # unused eye-index (and rare 37) pixels in the face hole, including those
+    # corner-touching a large same-index helmet component
+    seen = set(i for rec in raw for i in rec['cells'])
+    if hole:
+        hits = []
+        for i, v in enumerate(px):
+            if i in used or i in seen: continue
+            if v not in want and v not in mouth_only_idx: continue
+            if i not in hole[6]: continue
+            if (i // w - y0) / bh >= 0.45: continue
+            sk, oth = skin8(i)
+            need = 5 if v in mouth_only_idx else 3
+            if sk >= need:
+                hits.append((i, v in mouth_only_idx, sk))
+        if hits:
+            mask = [0] * (w * h)
+            meta = {}
+            for i, mo, sk in hits:
+                mask[i] = 1; meta[i] = (mo, sk)
+            for cells in comps(w, h, mask):
+                mo = all(meta[i][0] for i in cells)
+                sk = max(meta[i][1] for i in cells)
+                cx = sum(i % w for i in cells) / len(cells)
+                cy = sum(i // w for i in cells) / len(cells)
+                raw.append(dict(cells=list(cells), n=len(cells), cx=cx, cy=cy, sk=sk, mouth_only=mo))
 
-def analyse(g, w, h, px, direction, cls):
+    def emit(rec, part):
+        used.update(rec['cells'])
+        info.append(dict(cells=list(rec['cells']), n=rec['n'], cx=rec['cx'], cy=rec['cy'],
+                         ry=(rec['cy'] - y0) / bh, part=part, src='colour',
+                         skin=1, stick=0, shadow=0, leg=0, blade=0, dist=0))
+
+    if not raw:
+        return
+    if not hole:
+        for rec in raw:
+            if not rec['mouth_only']:
+                emit(rec, 'eye')
+        return
+
+    x0, x1, y0h, y1h, fcx, fcy, _dil = hole
+    hh = max(1, y1h - y0h)
+    eyes, mouth = [], None
+    pair, pair_score = None, -99
+    upper = [c for c in raw if (not c['mouth_only']) and c['cy'] <= y0h + 0.70 * hh]
+    for i, a in enumerate(upper):
+        for b in upper[i + 1:]:
+            dx, dy = abs(a['cx'] - b['cx']), abs(a['cy'] - b['cy'])
+            if dy > 1 or dx < 1 or dx > 5: continue
+            mid = (a['cx'] + b['cx']) / 2
+            score = 10 - 3 * dy - 3.0 * abs(mid - fcx) - 0.4 * abs(dx - 2)
+            if a['cy'] <= y0h + 0.60 * hh and b['cy'] <= y0h + 0.60 * hh:
+                score += 2
+            if score > pair_score:
+                pair_score, pair = score, (a, b)
+    if pair and pair_score >= 4:
+        eyes = [pair[0], pair[1]]
+        mid = (pair[0]['cx'] + pair[1]['cx']) / 2
+        ey = max(pair[0]['cy'], pair[1]['cy'])
+        ms = []
+        for c in raw:
+            if c is pair[0] or c is pair[1]: continue
+            if c['cy'] < ey + 2: continue
+            if abs(c['cx'] - mid) > 1.5: continue
+            ms.append((abs(c['cx'] - mid) + 0.2 * (y1h - c['cy']), c))
+        if ms:
+            ms.sort(key=lambda t: t[0]); mouth = ms[0][1]
+    else:
+        up = [c for c in raw if (not c['mouth_only']) and c['cy'] <= y0h + 0.55 * hh]
+        up.sort(key=lambda c: (c['cy'], -c['sk'], -c['n']))
+        if len(up) >= 2 and abs(up[0]['cy'] - up[1]['cy']) <= 1 and 1 <= abs(up[0]['cx'] - up[1]['cx']) <= 5:
+            mid = (up[0]['cx'] + up[1]['cx']) / 2
+            eyes = up[:2] if abs(mid - fcx) <= 3 else up[:1]
+        else:
+            eyes = up[:1]
+        ey = max((c['cy'] for c in eyes), default=y0h)
+        mx = (sum(c['cx'] for c in eyes) / len(eyes)) if eyes else fcx
+        ms = []
+        ids = set(id(c) for c in eyes)
+        for c in raw:
+            if id(c) in ids: continue
+            if c['cy'] >= ey + 2 and abs(c['cx'] - mx) <= 1.5:
+                ms.append((abs(c['cx'] - mx) + 0.2 * (y1h - c['cy']), c))
+        if ms:
+            ms.sort(key=lambda t: t[0]); mouth = ms[0][1]
+
+    for rec in eyes:
+        emit(rec, 'eye')
+    if mouth:
+        emit(mouth, 'mouth')
+
+
+
+def analyse(g, w, h, px, direction, cls, fight=False):
     """Return dict: comps with part labels and sides, before the sequence pass."""
     R = roles(g); blk = GAMES[g]['blk']; tr = GAMES[g]['tr']
     body = [(i % w, i // w) for i, v in enumerate(px) if v != tr and v != blk and v not in R['stick'] and v not in R['shadow']]
@@ -234,20 +386,32 @@ def analyse(g, w, h, px, direction, cls):
     if cls == 'goalie': goalie_colour_parts(g, w, h, px, info, y0, bh, tr, direction)
     blade_colour_parts(g, w, h, px, info, y0, bh, direction)
     eye_colour_parts(g, w, h, px, info, y0, bh, tr)
+    sz_parts.add_body_parts(sys.modules[__name__], g, w, h, px, info, y0, bh, tr, direction, cls, fight)
     return dict(comps=info, tcx=tcx, tcy=tcy, y0=y0, y1=y1, bh=bh)
+
+# Hard constraints (Abdul, GEO-45): one contiguous region per part (per side for sided parts).
+# Stick may be several components where hands cross it; they are stored as one sub-zone.
+# Connectivity is 8-neighbour: sprite outlines, boots and the stick are drawn with 1-px diagonal strokes that 4-connectivity would cut into
+# separate pieces, and the sprites have no thin gaps between different parts that 8-connectivity would wrongly bridge (a pad touching a
+# glove is told apart by colour or by the lateral split, not by connectivity).
+LIMIT = {'skate': 1, 'glove': 1, 'pad': 1, 'mask': 1, 'tape': 1, 'eye': 1, 'blade': 1,
+         'hand': 1, 'arm_stripe': 1, 'sock_stripe': 1, 'pant_stripe': 1,
+         'helmet': 1, 'face': 1, 'mouth': 1, 'waist': 1, 'yoke_inner': 1, 'yoke_outer': 1,
+         'stick': 8}
+PER_SIDE = ('skate', 'glove', 'pad', 'blade', 'eye', 'hand', 'arm_stripe', 'sock_stripe', 'pant_stripe')
 
 def sides(a, direction):
     """assign R / L inside each pair (skate, glove, eye) by the lateral projection onto the player's right vector."""
     conf = {}
     if direction not in DIRV:
-        for part in ('skate', 'glove', 'eye', 'pad', 'blade'):
+        for part in PER_SIDE:
             for c in a['comps']:
                 if c['part'] == part: c['side'] = 'R' if c['cx'] < a['tcx'] else 'L'
             conf[part] = 0.35
         return conf
     r = right_vec(direction)
     proj = lambda c: (c['cx'] - a['tcx']) * r[0] + (c['cy'] - a['tcy']) * r[1]
-    for part in ('skate', 'glove', 'eye', 'pad', 'blade'):
+    for part in PER_SIDE:
         P = sorted([c for c in a['comps'] if c['part'] == part], key=proj)
         if not P: continue
         if len(P) == 1:
@@ -262,12 +426,6 @@ def sides(a, direction):
         conf[part] = min(0.95, 0.45 + 0.12 * sep) if len(P) == 2 else min(0.8, 0.3 + 0.12 * sep)
     return conf
 
-# Hard constraints (Abdul, GEO-45): one contiguous region per part (per side for skates, gloves, pads); at most two eyes.
-# Connectivity is 8-neighbour: sprite outlines, boots and the stick are drawn with 1-px diagonal strokes that 4-connectivity would cut into
-# separate pieces, and the sprites have no thin gaps between different parts that 8-connectivity would wrongly bridge (a pad touching a
-# glove is told apart by colour or by the lateral split, not by connectivity).
-LIMIT = {'skate': 1, 'glove': 1, 'pad': 1, 'mask': 1, 'tape': 1, 'eye': 2, 'blade': 1}   # per side when the part has a side (eye: 2 in total)
-PER_SIDE = ('skate', 'glove', 'pad', 'blade')
 
 def enforce(a, w, h):
     """whole components only: keep the best component per part (and side), leave the rest unassigned and report them."""
@@ -328,6 +486,7 @@ def detect_game(g):
     fm = J('data/frame_matches.json')['games']
     for o in GAMES:
         if o not in TAGS: TAGS[o] = J('data/%s.tags.json' % o)
+    fights = sz_parts.load_fight_frames(g, fm, J, GAMES)
     out = {}; an = {}
     for f, tg in tags['frames'].items():
         cls = (tg.get('class') or {}).get('value')
@@ -335,7 +494,7 @@ def detect_game(g):
         fr = frames['frames'][f]; w, h = fr['w'], fr['h']; px = list(base64.b64decode(fr['b64']))
         d, dsrc, how = resolve_direction(g, f, tags, fm)
         orient = (tg.get('orientation') or {}).get('value')
-        a = analyse(g, w, h, px, d, cls)
+        a = analyse(g, w, h, px, d, cls, fight=(cls == 'player' and f in fights))
         if not a or not any(c['part'] for c in a['comps']):
             out[f] = dict(status='auto', conf=0.0, flags=['no black pixels found'], px={}, dir=d, why='no black component'); continue
         pc = sides(a, d); enforce(a, w, h)
@@ -357,7 +516,7 @@ def sequence_pass(g, an):
                 f = str(f)
                 if f in an and (not seq or seq[-1] != f): seq.append(f)
             if len(seq) < 2: continue
-            for part in ('skate', 'glove', 'pad', 'blade'):
+            for part in ('skate', 'glove', 'pad', 'blade', 'eye', 'hand', 'arm_stripe', 'sock_stripe', 'pant_stripe'):
                 ch = []
                 for f in seq:
                     P = {c['side']: c for c in an[f]['a']['comps'] if c['part'] == part and c.get('side')}
@@ -427,21 +586,42 @@ def finalise(g, tags, an, out):
         if P['eye'] and e['d'] in ('N', 'NE', 'NW'): flags.append('eye pixels on a back-facing frame'); conf *= 0.85
         sep_note = []
         pxm = collections.defaultdict(list)
+        SIDED = set(PER_SIDE)
+        def sub_of(p, side, cls):
+            side = side or 'R'
+            if p == 'blade': return 'skate_blade_' + side
+            if p == 'glove' and cls == 'goalie':
+                return 'catcher' if side == 'L' else 'blocker'
+            if p == 'tape': return 'stick_tape'
+            if p == 'waist': return 'waist_stripe'
+            if p in SIDED: return p + '_' + side
+            return p
         for c in a['comps']:
             p = c['part']
             if not p: continue
-            if e['cls'] == 'goalie':
-                # default: left-catching goalie (catching glove on the player's left, blocker on the right)
-                sub = {'skate': 'skate_' + c.get('side', 'R'), 'blade': 'skate_blade_' + c.get('side', 'R'), 'glove': 'catcher' if c.get('side') == 'L' else 'blocker', 'pad': 'pad_' + c.get('side', 'R'),
-                       'mask': 'mask', 'tape': 'stick_tape', 'eye': 'eye'}[p]
-            else:
-                sub = {'skate': 'skate_' + c.get('side', 'R'), 'blade': 'skate_blade_' + c.get('side', 'R'), 'glove': 'glove_' + c.get('side', 'R'), 'tape': 'stick_tape', 'eye': 'eye'}[p]
-            pxm[sub] += c['cells']
+            pxm[sub_of(p, c.get('side'), e['cls'])] += c['cells']
         for part, n, why in a.get('dropped', []): flags.append('%s: %s of %d px left unassigned (one contiguous region per part)' % (part, why, n)); conf *= 0.95
         unassigned = sum(c['n'] for c in a['comps'] if not c['part'] and c.get('src') != 'colour' and not (e['cls'] == 'goalie' and e['g'] == '95pc'))
         if unassigned: flags.append('%d black px left unassigned' % unassigned); conf *= 0.9
+        family = {}
+        for sub in pxm:
+            base = sub
+            for suf in ('_R', '_L'):
+                if sub.endswith(suf):
+                    base = sub[:-2]; break
+            if base == 'skate_blade': base = 'blade'
+            if base == 'stick_tape': base = 'tape'
+            if base == 'waist_stripe': base = 'waist'
+            family[sub] = base
+        cp = {sub: float(e['pc'].get(family[sub], 0.70)) for sub in pxm}
+        pre = list(cp.values())
+        up, down = sz_parts.spatial_boost(pxm, e['w'], cp)
+        e['boost'] = (up, down, pre, list(cp.values()))
+        if cp:
+            conf = min(conf, min(cp.values()) + 0.15)
         out[f] = dict(status='auto', conf=round(max(0.0, min(1.0, conf)), 3), flags=flags, dir=e['d'], dir_how=e['how'],
                       px={k: runs_of(v) for k, v in sorted(pxm.items())},
+                      conf_parts={k: round(v, 3) for k, v in sorted(cp.items())},
                       left_over=runs_of([i for c in a['comps'] if not c['part'] and c.get('src') != 'colour' for i in c['cells']]))
     return out
 
@@ -453,17 +633,27 @@ def main():
         seqstat = sequence_pass(g, an)
         out = finalise(g, tags, an, out)
         cnt = collections.Counter(); px = collections.Counter(); low = 0
+        boost_up = boost_down = 0; pre_sum = post_sum = ncp = 0
         for f, e in out.items():
             if e['conf'] < REVIEW_BELOW: low += 1
             for s, r in e['px'].items(): cnt[s] += 1; px[s] += sum(x[1] for x in r)
+        for f, ev in an.items():
+            b = ev.get('boost')
+            if not b: continue
+            up, down, pre, post = b
+            boost_up += up; boost_down += down
+            pre_sum += sum(pre); post_sum += sum(post); ncp += len(pre)
         order = sorted(out, key=lambda f: (out[f]['conf'], int(f)))
-        doc = dict(format='nhl-sprite-subzones-auto', version=1, game=GAMES[g]['name'], frame_base=GAMES[g]['base'],
-                   schema='subzones_schema.json', step=1, parent='black', goalie_parts=True,
+        doc = dict(format='nhl-sprite-subzones-auto', version=2, game=GAMES[g]['name'], frame_base=GAMES[g]['base'],
+                   schema='subzones_schema.json', step=1, parent='black', goalie_parts=True, new_parts=True,
                    about='Auto-detected black-zone sub-zones. Detections only: approved data is in subzones_%s.json. Runs are [start,len] over the row-major frame bitmap. Left/right is the player\'s own. conf is 0-1; frames under review_below are flagged. Frame pixels and tags are never changed.' % g,
                    detector='scripts/detect_subzones.py', review_below=REVIEW_BELOW, review_order=order, frames=out)
         p = os.path.join(ROOT, 'data', 'subzones_%s.auto.json' % g)
         with open(p, 'w') as fh: json.dump(doc, fh, separators=(',', ':'))
-        stats[g] = dict(frames=len(out), flagged=low, frames_with=dict(cnt), pixels=dict(px), sequence=seqstat)
+        stats[g] = dict(frames=len(out), flagged=low, frames_with=dict(cnt), pixels=dict(px), sequence=seqstat,
+                        spatial=dict(boosted=boost_up, lowered=boost_down,
+                                     mean_conf_parts_before=round(pre_sum / ncp, 4) if ncp else None,
+                                     mean_conf_parts_after=round(post_sum / ncp, 4) if ncp else None))
         print(g, json.dumps(stats[g]))
     return stats
 

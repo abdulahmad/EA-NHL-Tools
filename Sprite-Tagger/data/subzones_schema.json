@@ -1,7 +1,7 @@
 {
   "format": "nhl-subzone-schema",
-  "version": 4,
-  "about": "Generic sub-zone layer on top of the palette colour zones (GEO-45). A sub-zone belongs to one parent colour zone and names a part of the sprite inside it. Detections (data/subzones_<game>.auto.json) and approved data (data/subzones_<game>.json) both store, per frame, runs [start,len] over the row-major frame bitmap, keyed by sub-zone id; the approved file also stores a per-frame status (approved or edited). A frame with no approved entry is status auto. Frame pixels and tag files are never changed. Later steps add entries to 'subs' (and a 'parents' entry when they refine another colour zone) and reuse the same detector engine, review mode and files. Each sub-zone has 'for': the classes it applies to (player, goalie). Goalies have catcher, blocker, mask, pad_R and pad_L instead of glove_R and glove_L. 'zones' lists, per game, the palette indices a sub-zone's pixels may have (the colour zones it lives in). Right and left skate blade (the runner at the bottom of each skate) are their own sub-zones for players and goalies; on Genesis and SNES they live in palette 33 (also used for the goalie mask and pads), on 95 PC in the blade shades 8, 11, 17, 28, 30, 31.",
+  "version": 5,
+  "about": "Generic sub-zone layer on top of the palette colour zones (GEO-45). A sub-zone belongs to one parent colour zone and names a part of the sprite inside it. Detections (data/subzones_<game>.auto.json) and approved data (data/subzones_<game>.json) both store, per frame, runs [start,len] over the row-major frame bitmap, keyed by sub-zone id; the approved file also stores a per-frame status (approved or edited). A frame with no approved entry is status auto. Frame pixels and tag files are never changed. Later steps add entries to 'subs' (and a 'parents' entry when they refine another colour zone) and reuse the same detector engine, review mode and files. Each sub-zone has 'for': the classes it applies to (player, goalie). Goalies have catcher, blocker, mask, pad_R and pad_L instead of glove_R and glove_L. 'zones' lists, per game, the palette indices a sub-zone's pixels may have (the colour zones it lives in). Right and left skate blade (the runner at the bottom of each skate) are their own sub-zones for players and goalies; on Genesis and SNES they live in palette 33 (also used for the goalie mask and pads), on 95 PC in the blade shades 8, 11, 17, 28, 30, 31. Version 5 adds right/left eyes, mouth, face, hands, stick, helmet, yoke, and stripe parts, with per-part confidence.",
   "left_right": "Always the player's own left and right, not the screen's. Direction is the way the sprite faces (N = up the screen, then clockwise), so the player's right on screen is r = (-fy, fx) for facing f: N = screen right, E = down the screen, S = screen left, W = up the screen. Frames are as stored (unflipped).",
   "parents": {
     "black": {
@@ -246,23 +246,19 @@
         ]
       }
     },
-    "eye": {
-      "name": "eye",
-      "short": "E",
+    "eye_R": {
+      "name": "right eye",
+      "short": "ER",
       "parent": "black",
       "part": "eye",
-      "side": null,
+      "side": "R",
       "colour": [
         176,
         124,
         255
       ],
       "step": 1,
-      "note": "At most two per frame. 94G/93G/94S: black (34) or helmet-dark 45 (the only helmet index used for pupils; 43 and 44 are the cap, not the eyes). 95 PC: brown (140) or black (0). Step 2 splits into right eye and left eye.",
-      "for": [
-        "player",
-        "goalie"
-      ],
+      "note": "Player's right pupil. 94G/93G/94S: 34 or 45; 95 PC: 0 or 140. A pair on the same row (or within 1 row) in the upper face hole, roughly symmetric about the face centre. 43/44 are the cap, not pupils.",
       "zones": {
         "94G": [
           34,
@@ -280,7 +276,598 @@
           0,
           140
         ]
-      }
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "eye_L": {
+      "name": "left eye",
+      "short": "EL",
+      "parent": "black",
+      "part": "eye",
+      "side": "L",
+      "colour": [
+        100,
+        50,
+        200
+      ],
+      "step": 1,
+      "note": "Player's left pupil. Same indexes as the right eye.",
+      "zones": {
+        "94G": [
+          34,
+          45
+        ],
+        "93G": [
+          34,
+          45
+        ],
+        "94S": [
+          34,
+          45
+        ],
+        "95PC": [
+          0,
+          140
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "hand_R": {
+      "name": "right hand",
+      "short": "HdR",
+      "parent": "black",
+      "part": "hand",
+      "side": "R",
+      "colour": [
+        255,
+        220,
+        160
+      ],
+      "step": 1,
+      "note": "Bare right hand on fight frames (skin, mid-body, not the face).",
+      "zones": {
+        "94G": [
+          38,
+          39
+        ],
+        "93G": [
+          38,
+          39
+        ],
+        "94S": [
+          39
+        ],
+        "95PC": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          137,
+          138,
+          139,
+          141,
+          142,
+          143
+        ]
+      },
+      "for": [
+        "player"
+      ]
+    },
+    "hand_L": {
+      "name": "left hand",
+      "short": "HdL",
+      "parent": "black",
+      "part": "hand",
+      "side": "L",
+      "colour": [
+        200,
+        140,
+        80
+      ],
+      "step": 1,
+      "note": "Bare left hand on fight frames.",
+      "zones": {
+        "94G": [
+          38,
+          39
+        ],
+        "93G": [
+          38,
+          39
+        ],
+        "94S": [
+          39
+        ],
+        "95PC": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          137,
+          138,
+          139,
+          141,
+          142,
+          143
+        ]
+      },
+      "for": [
+        "player"
+      ]
+    },
+    "face": {
+      "name": "face",
+      "short": "Fc",
+      "parent": "black",
+      "part": "face",
+      "side": null,
+      "colour": [
+        240,
+        200,
+        160
+      ],
+      "step": 1,
+      "note": "Skin in the face hole, under the helmet / around the eyes. Not the hands.",
+      "zones": {
+        "94G": [
+          38,
+          39
+        ],
+        "93G": [
+          38,
+          39
+        ],
+        "94S": [
+          39
+        ],
+        "95PC": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          137,
+          138,
+          139,
+          141,
+          142,
+          143
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "mouth": {
+      "name": "mouth",
+      "short": "Mth",
+      "parent": "black",
+      "part": "mouth",
+      "side": null,
+      "colour": [
+        0,
+        200,
+        220
+      ],
+      "step": 1,
+      "note": "One region. A lone dark pixel (same indexes as the pupils: Genesis/SNES 34 or 45, rarely 37; 95 PC 0 or 140) below the eye row, centred under the eye midpoint, near the bottom of the face hole. Not an eye.",
+      "zones": {
+        "94G": [
+          34,
+          45,
+          37
+        ],
+        "93G": [
+          34,
+          45,
+          37
+        ],
+        "94S": [
+          34,
+          45,
+          37
+        ],
+        "95PC": [
+          0,
+          140
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "stick": {
+      "name": "stick",
+      "short": "Stk",
+      "parent": "black",
+      "part": "stick",
+      "side": null,
+      "colour": [
+        230,
+        159,
+        0
+      ],
+      "step": 1,
+      "note": "Whole stick (Genesis 46 / PC 136). May be several 8-connected pieces where the hands cross it; stored as one sub-zone.",
+      "zones": {
+        "94G": [
+          46
+        ],
+        "93G": [
+          46
+        ],
+        "94S": [
+          46
+        ],
+        "95PC": [
+          136
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "helmet": {
+      "name": "helmet",
+      "short": "Hlm",
+      "parent": "black",
+      "part": "helmet",
+      "side": null,
+      "colour": [
+        200,
+        200,
+        200
+      ],
+      "step": 1,
+      "note": "Cap at the top of the head. PC 190/191 are unique. Genesis/SNES 43/44 also paint the jersey, so only the top of the body is used. Not pupil 45s.",
+      "zones": {
+        "94G": [
+          43,
+          44
+        ],
+        "93G": [
+          43,
+          44
+        ],
+        "94S": [
+          43,
+          44
+        ],
+        "95PC": [
+          190,
+          191
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "yoke_inner": {
+      "name": "inner yoke",
+      "short": "YI",
+      "parent": "black",
+      "part": "yoke_inner",
+      "side": null,
+      "colour": [
+        0,
+        90,
+        200
+      ],
+      "step": 1,
+      "note": "SNES 38; PC 163. Genesis has a single yoke (42), stored as yoke_outer.",
+      "zones": {
+        "94G": [
+          42
+        ],
+        "93G": [
+          42
+        ],
+        "94S": [
+          38
+        ],
+        "95PC": [
+          163
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "yoke_outer": {
+      "name": "outer yoke",
+      "short": "YO",
+      "parent": "black",
+      "part": "yoke_outer",
+      "side": null,
+      "colour": [
+        100,
+        160,
+        255
+      ],
+      "step": 1,
+      "note": "SNES 45 (shoulder band, not pupils); PC 162/161/159; Genesis 42 (single yoke).",
+      "zones": {
+        "94G": [
+          42
+        ],
+        "93G": [
+          42
+        ],
+        "94S": [
+          45
+        ],
+        "95PC": [
+          162,
+          161,
+          159
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "waist_stripe": {
+      "name": "waist stripe",
+      "short": "WS",
+      "parent": "black",
+      "part": "waist",
+      "side": null,
+      "colour": [
+        240,
+        228,
+        66
+      ],
+      "step": 1,
+      "note": "Horizontal mid-torso band. SNES 40/41/42; PC 168-176 (except 170). Genesis has no unique stripe index.",
+      "zones": {
+        "94G": [],
+        "93G": [],
+        "94S": [
+          40,
+          41,
+          42
+        ],
+        "95PC": [
+          168,
+          169,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "arm_stripe_R": {
+      "name": "right arm stripe",
+      "short": "AR",
+      "parent": "black",
+      "part": "arm_stripe",
+      "side": "R",
+      "colour": [
+        255,
+        200,
+        50
+      ],
+      "step": 1,
+      "note": "SNES 40/41/42; PC 147-155 (148\u219241, 151\u219242, 154\u219240). L/R from facing.",
+      "zones": {
+        "94G": [],
+        "93G": [],
+        "94S": [
+          40,
+          41,
+          42
+        ],
+        "95PC": [
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "arm_stripe_L": {
+      "name": "left arm stripe",
+      "short": "AL",
+      "parent": "black",
+      "part": "arm_stripe",
+      "side": "L",
+      "colour": [
+        180,
+        120,
+        0
+      ],
+      "step": 1,
+      "note": "Same indexes as the right arm stripe.",
+      "zones": {
+        "94G": [],
+        "93G": [],
+        "94S": [
+          40,
+          41,
+          42
+        ],
+        "95PC": [
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "pant_stripe_R": {
+      "name": "right pant stripe",
+      "short": "PR",
+      "parent": "black",
+      "part": "pant_stripe",
+      "side": "R",
+      "colour": [
+        0,
+        180,
+        180
+      ],
+      "step": 1,
+      "note": "Between waist and sock. SNES 40/42; PC 179.",
+      "zones": {
+        "94G": [],
+        "93G": [],
+        "94S": [
+          40,
+          42
+        ],
+        "95PC": [
+          179
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "pant_stripe_L": {
+      "name": "left pant stripe",
+      "short": "PL",
+      "parent": "black",
+      "part": "pant_stripe",
+      "side": "L",
+      "colour": [
+        0,
+        110,
+        130
+      ],
+      "step": 1,
+      "note": "Same indexes as the right pant stripe.",
+      "zones": {
+        "94G": [],
+        "93G": [],
+        "94S": [
+          40,
+          42
+        ],
+        "95PC": [
+          179
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "sock_stripe_R": {
+      "name": "right sock stripe",
+      "short": "SR",
+      "parent": "black",
+      "part": "sock_stripe",
+      "side": "R",
+      "colour": [
+        180,
+        150,
+        255
+      ],
+      "step": 1,
+      "note": "Above the same-side skate. SNES 40/42; PC 184-189.",
+      "zones": {
+        "94G": [],
+        "93G": [],
+        "94S": [
+          40,
+          42
+        ],
+        "95PC": [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "sock_stripe_L": {
+      "name": "left sock stripe",
+      "short": "SL",
+      "parent": "black",
+      "part": "sock_stripe",
+      "side": "L",
+      "colour": [
+        90,
+        60,
+        180
+      ],
+      "step": 1,
+      "note": "Same indexes as the right sock stripe.",
+      "zones": {
+        "94G": [],
+        "93G": [],
+        "94S": [
+          40,
+          42
+        ],
+        "95PC": [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
     },
     "catcher": {
       "name": "catching glove (goalie)",
@@ -468,53 +1055,48 @@
       "subs": [
         "skate_R",
         "skate_L",
+        "skate_blade_R",
+        "skate_blade_L",
         "glove_R",
         "glove_L",
         "stick_tape",
-        "eye",
+        "eye_R",
+        "eye_L",
+        "hand_R",
+        "hand_L",
+        "face",
+        "mouth",
+        "stick",
+        "helmet",
+        "yoke_inner",
+        "yoke_outer",
+        "waist_stripe",
+        "arm_stripe_R",
+        "arm_stripe_L",
+        "pant_stripe_R",
+        "pant_stripe_L",
+        "sock_stripe_R",
+        "sock_stripe_L",
         "catcher",
         "blocker",
         "mask",
         "pad_R",
         "pad_L"
       ],
-      "status": "detected, ready for review (goalie parts added in the first revision)"
+      "status": "detected, ready for review (eyes split; mouth, face, hands, stick, helmet, yoke and stripes added)"
     },
     {
       "step": 2,
-      "planned": "eye_R, eye_L (split of eye; eyes change colour per frame)"
-    },
-    {
-      "step": 3,
-      "planned": "arm_stripe_R, arm_stripe_L"
-    },
-    {
-      "step": 4,
-      "planned": "waist_stripe (PC already has separate zones; SNES and Genesis need sub-names)"
-    },
-    {
-      "step": 5,
-      "planned": "yoke_inner, yoke_outer"
-    },
-    {
-      "step": 6,
-      "planned": "pant_stripe_R, pant_stripe_L"
-    },
-    {
-      "step": 7,
-      "planned": "sock_stripe_R, sock_stripe_L"
-    },
-    {
-      "step": 8,
       "planned": "torso_front, torso_back"
     },
     {
-      "step": 9,
-      "planned": "limbs: arm_R, arm_L, torso, head, stick, leg_R, leg_L"
+      "step": 3,
+      "planned": "limbs: arm_R, arm_L, torso, head, leg_R, leg_L"
     }
   ],
   "constraints": {
-    "rule": "Hard constraints: every sub-zone is one contiguous (8-connected) region per frame or absent; eyes at most two; one right skate blade and one left skate blade. The detector keeps the best whole component per part (and side) and leaves the rest unassigned with a flag.",
-    "connectivity": 8
+    "rule": "Hard constraints: every sub-zone is one contiguous (8-connected) region per frame or absent, except the stick, which may be several pieces where the hands cross it. One right eye and one left eye; one mouth. The detector keeps the best whole component per part (and side) and leaves the rest unassigned with a flag.",
+    "connectivity": 8,
+    "stick_may_be_split_by_hands": true
   }
 }

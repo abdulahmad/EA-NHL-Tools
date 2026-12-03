@@ -9,8 +9,8 @@ def ok(c,msg):
 def sha(p):return hashlib.sha256(open(os.path.join(ROOT,p),'rb').read()).hexdigest()
 before={p:sha(p) for p in ['data/94g.tags.json','data/95pc.tags.json','frames/94g.frames.json','data/94g.zones.json']}
 SCH=json.load(open(os.path.join(ROOT,'data','subzones_schema.json')))
-ok(list(SCH['subs'])==['skate_R','skate_L','skate_blade_R','skate_blade_L','glove_R','glove_L','stick_tape','eye','catcher','blocker','mask','pad_R','pad_L'],'schema lists the player and goalie sub-zones, including skate blades')
-ok(all(SCH['subs'][k]['for']==['goalie'] for k in ('catcher','blocker','mask','pad_R','pad_L')) and SCH['subs']['glove_R']['for']==['player'] and SCH['subs']['skate_blade_R']['for']==['player','goalie'] and SCH['subs']['eye']['zones']['94G']==[34,45] and SCH['subs']['eye']['zones']['95PC']==[0,140],'goalie parts are goalie-only, gloves are player-only, blades are both, eye indexes are 34/45 and 0/140')
+ok(list(SCH['subs'])==['skate_R','skate_L','skate_blade_R','skate_blade_L','glove_R','glove_L','stick_tape','eye_R','eye_L','hand_R','hand_L','face','mouth','stick','helmet','yoke_inner','yoke_outer','waist_stripe','arm_stripe_R','arm_stripe_L','pant_stripe_R','pant_stripe_L','sock_stripe_R','sock_stripe_L','catcher','blocker','mask','pad_R','pad_L'],'schema lists the player and goalie sub-zones, including eyes, mouth, and new body parts')
+ok(all(SCH['subs'][k]['for']==['goalie'] for k in ('catcher','blocker','mask','pad_R','pad_L')) and SCH['subs']['glove_R']['for']==['player'] and SCH['subs']['skate_blade_R']['for']==['player','goalie'] and SCH['subs']['eye_R']['zones']['94G']==[34,45] and SCH['subs']['eye_R']['zones']['95PC']==[0,140] and SCH['subs']['mouth']['for']==['player','goalie'],'goalie parts are goalie-only, gloves are player-only, blades are both, eye indexes are 34/45 and 0/140, mouth is for both')
 for g in ('94g','93g','94s','95pc'):
     d=json.load(open(os.path.join(ROOT,'data','subzones_%s.auto.json'%g)))
     ok(d['format']=='nhl-sprite-subzones-auto' and len(d['frames'])>20 and d['review_order'][0]==min(d['frames'],key=lambda f:(d['frames'][f]['conf'],int(f))),'%s detections: %d frames, review order starts at the lowest confidence'%(g,len(d['frames'])))
@@ -136,11 +136,11 @@ with sync_playwright() as p:
       SB.order='conf';$('#sborder').value='conf';SB.show='review';$('#sbshow').value='review';SB.part='all';sbSetList();
     }""")
     # ---- detail editor = the Colour Zones editor in sub-zone mode
-    f0=pg.evaluate("()=>SB.list.find(f=>sbClsOf(f)==='player'&&sbStatus(f)==='auto'&&Object.keys(SB.auto.frames[f].px).length>=3&&SB.auto.frames[f].left_over!==0)")
+    f0=pg.evaluate("()=>SB.list.find(f=>{const a=SB.auto.frames[f],lo=a&&a.left_over;return sbClsOf(f)==='player'&&sbStatus(f)==='auto'&&sbHasAuto(f,'glove_R')&&Object.keys((a&&a.px)||{}).length>=3&&lo&&((Array.isArray(lo)?lo.length:lo)!==0)})")
     pg.evaluate("(f)=>{SB.show='all';$('#sbshow').value='all';sbSetList(f)}",f0)
     pg.locator('#sbgrid .sbcell[data-k="%d"]'%pg.evaluate("(f)=>SB.list.indexOf(f)",f0)).dblclick()
     ok(pg.evaluate("()=>CZ.sb&&CZ.open&&!SB.open&&$('#sbview').hidden&&!$('#czview').hidden"),'double-click a frame opens the Colour Zones editor in sub-zone mode')
-    ok(pg.evaluate("()=>$$('#sbparts .sbpart').length")==8,'the part list (right skate ... eye, including blades) is in the sidebar, not on the canvas')
+    ok(pg.evaluate("()=>$$('#sbparts .sbpart').length")==len([k for k,s in SCH['subs'].items() if 'player' in (s.get('for') or [])]),'the part list (player parts from the schema) is in the sidebar, not on the canvas')
     ok(pg.is_visible('#sbclean2') and pg.is_visible('#czcv'),'clean frame beside the editor canvas')
     ok(pg.evaluate("()=>{const h=$$('#czside h3').map(x=>x.textContent);return h[0]&&h[0].toLowerCase().includes('parts')}"),'the per-sprite parts list is at the top of the editor sidebar')
     ok(pg.locator('#czside .czlab tr').count()>0,'the per-sprite parts table has a row per part')
@@ -156,7 +156,7 @@ with sync_playwright() as p:
     # tooltip names the part on hover (no text on canvas)
     lab_i=pg.evaluate("(f)=>{const fr=S.frames[f];for(let i=0;i<fr.px.length;i++){const l=czGetLab(f,i);if(l&&l!=='__empty')return i}return -1}",f0)
     x,y=pg.evaluate(POS,[f0,lab_i]);pg.mouse.move(x,y);pg.wait_for_timeout(200)
-    ok(pg.evaluate("()=>getComputedStyle($('#tip')||document.body).display")!='none' and any(s in (pg.evaluate("()=>($('#tip')||{}).textContent||''")) for s in ('skate','glove','tape','eye')),'hover tooltip names the part instantly')
+    ok(pg.evaluate("()=>getComputedStyle($('#tip')||document.body).display")!='none' and any(s in (pg.evaluate("()=>($('#tip')||{}).textContent||''") or '').lower() for s in ('skate','glove','tape','eye','face','mouth','helmet','stick','yoke','stripe','hand','blade','pad')),'hover tooltip names the part instantly')
     pg.locator('#sbparts .sbpart[data-key="glove_R"]').click()
     ok(pg.evaluate("()=>CZ.sub")=='glove_R','click a part in the list makes it active')
     ok('undefined' not in (pg.evaluate("()=>($('#czinfo')||{}).textContent||''") or '') and 'right glove' in (pg.evaluate("()=>($('#czinfo')||{}).textContent||''") or '').lower(),'status bar names the active part, not undefined')
@@ -175,7 +175,8 @@ with sync_playwright() as p:
     ok(pg.evaluate("(f)=>Array.from(S.frames[f].px)",f0)==pxb,'frame pixels unchanged')
     pg.keyboard.press('Control+z');ok(pg.evaluate("([f,i])=>czGetLab(f,i)",[f0,tgt['i']])!=str(tgt['v'])+'/glove_R','Ctrl+Z undoes it')
     pg.keyboard.press('Control+y');ok(pg.evaluate("([f,i])=>czGetLab(f,i)",[f0,tgt['i']])==str(tgt['v'])+'/glove_R','Ctrl+Y redoes it')
-    pg.click('#sbback');ok(pg.evaluate("()=>SB.open&&SB.mode==='grid'&&!CZ.sb&&!CZ.open")and pg.evaluate("(f)=>SB.appr.frames[f]&&SB.appr.frames[f].status==='edited'&&sbPartApproved(f,'glove_R')",f0),'Back to grid: the painted part is saved as edited, real colour zones restored')
+    pg.click('#sbback');pg.wait_for_timeout(200)
+    ok(pg.evaluate("()=>SB.open&&SB.mode==='grid'&&!CZ.sb&&!CZ.open")and pg.evaluate("(f)=>SB.appr.frames[f]&&SB.appr.frames[f].status==='edited'&&sbPartApproved(f,'glove_R')",f0),'Back to grid: the painted part is saved as edited, real colour zones restored')
     ok(pg.evaluate("()=>!S.cz||!S.cz.sbsynth"),'the synthetic document is gone from S.cz')
     ok(pg.evaluate("(f)=>(sbMask(f)[%d])"%tgt['i'],f0)>0,'grid mask has the new pixel')
     ok(pg.evaluate('()=>workDirty()'),'unsaved changes flagged')
