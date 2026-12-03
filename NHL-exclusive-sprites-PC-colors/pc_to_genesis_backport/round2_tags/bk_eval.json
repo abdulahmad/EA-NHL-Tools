@@ -1,0 +1,50 @@
+{
+ "skater": {
+  "notag": {
+   "px": 17752,
+   "team_px": 10590,
+   "prod_exact": 0.6120437133844074,
+   "new_exact": 0.6720932852636322,
+   "prod_team_exact": 0.397261567516525,
+   "new_team_exact": 0.49792256846081207,
+   "prod_team_ramp": 0.7549575070821529,
+   "new_team_ramp": 0.7549575070821529,
+   "n_train": 33103
+  },
+  "tag": {
+   "px": 17752,
+   "team_px": 10590,
+   "prod_exact": 0.6120437133844074,
+   "new_exact": 0.6756421811626859,
+   "prod_team_exact": 0.397261567516525,
+   "new_team_exact": 0.5038715769593957,
+   "prod_team_ramp": 0.7549575070821529,
+   "new_team_ramp": 0.7549575070821529,
+   "n_train": 33103
+  }
+ },
+ "goalie": {
+  "notag": {
+   "px": 8607,
+   "team_px": 6367,
+   "prod_exact": 0.44998257232485184,
+   "new_exact": 0.5300336935052864,
+   "prod_team_exact": 0.30029841369561805,
+   "new_team_exact": 0.4085126433171038,
+   "prod_team_ramp": 0.5652583634364693,
+   "new_team_ramp": 0.5652583634364693,
+   "n_train": 14587
+  },
+  "tag": {
+   "px": 8607,
+   "team_px": 6367,
+   "prod_exact": 0.44998257232485184,
+   "new_exact": 0.5272452654815848,
+   "prod_team_exact": 0.30029841369561805,
+   "new_team_exact": 0.4047432071619287,
+   "prod_team_ramp": 0.5652583634364693,
+   "new_team_ramp": 0.5652583634364693,
+   "n_train": 14587
+  }
+ }
+}

@@ -1,0 +1,3 @@
+# Backport round 2 (3 Dec 2026): learned shade conditioned on Sprite Tagger
+
+Production backport = approved zone->ramp map + rule-based 94G shading (`code/direct_map.py`, `code/g94_shade.py`). Round 2 keeps the ramp and learns only the shade inside it (ramp-constrained gradient boosting; previous round's PC features + 29 tagger columns of the 95 PC frame: sub-zone part, confidence, Abdul's direction/orientation tags). Evaluated on the same 55 skater / 23 goalie held-out 94G/PC pairs. `bk_eval.json` has the numbers with and without the tagger columns. Not applied to the idx PNGs/packs (no frame data changed).
