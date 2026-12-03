@@ -1,35 +1,274 @@
 {
   "format": "nhl-subzone-schema",
-  "version": 1,
-  "about": "Generic sub-zone layer on top of the palette colour zones (GEO-45). A sub-zone belongs to one parent colour zone and names a part of the sprite inside it. Detections (data/subzones_<game>.auto.json) and approved data (data/subzones_<game>.json) both store, per frame, runs [start,len] over the row-major frame bitmap, keyed by sub-zone id; the approved file also stores a per-frame status (approved or edited). A frame with no approved entry is status auto. Frame pixels and tag files are never changed. Later steps add entries to 'subs' (and a 'parents' entry when they refine another colour zone) and reuse the same detector engine, review mode and files.",
+  "version": 2,
+  "about": "Generic sub-zone layer on top of the palette colour zones (GEO-45). A sub-zone belongs to one parent colour zone and names a part of the sprite inside it. Detections (data/subzones_<game>.auto.json) and approved data (data/subzones_<game>.json) both store, per frame, runs [start,len] over the row-major frame bitmap, keyed by sub-zone id; the approved file also stores a per-frame status (approved or edited). A frame with no approved entry is status auto. Frame pixels and tag files are never changed. Later steps add entries to 'subs' (and a 'parents' entry when they refine another colour zone) and reuse the same detector engine, review mode and files. Each sub-zone has 'for': the classes it applies to (player, goalie). Goalies have catcher, blocker, mask, pad_R and pad_L instead of glove_R and glove_L.",
   "left_right": "Always the player's own left and right, not the screen's. Direction is the way the sprite faces (N = up the screen, then clockwise), so the player's right on screen is r = (-fy, fx) for facing f: N = screen right, E = down the screen, S = screen left, W = up the screen. Frames are as stored (unflipped).",
   "parents": {
     "black": {
       "label": "black colour zone (outline, gloves, boots, stick tape, eyes on some frames)",
-      "index": {"94G": [34], "93G": [34], "94S": [34], "95PC": [0]}
+      "index": {
+        "94G": [
+          34
+        ],
+        "93G": [
+          34
+        ],
+        "94S": [
+          34
+        ],
+        "95PC": [
+          0
+        ]
+      }
     }
   },
   "subs": {
-    "skate_R": {"name": "right skate", "short": "RS", "parent": "black", "part": "skate", "side": "R", "colour": [86, 180, 233], "step": 1},
-    "skate_L": {"name": "left skate", "short": "LS", "parent": "black", "part": "skate", "side": "L", "colour": [86, 180, 233], "step": 1},
-    "glove_R": {"name": "right glove", "short": "RG", "parent": "black", "part": "glove", "side": "R", "colour": [230, 159, 0], "step": 1},
-    "glove_L": {"name": "left glove", "short": "LG", "parent": "black", "part": "glove", "side": "L", "colour": [230, 159, 0], "step": 1},
-    "stick_tape": {"name": "stick tape", "short": "T", "parent": "black", "part": "tape", "side": null, "colour": [240, 228, 66], "step": 1, "platforms": ["94S", "95PC"]},
-    "eye": {"name": "eye (black pixels)", "short": "E", "parent": "black", "part": "eye", "side": null, "colour": [190, 150, 255], "step": 1, "note": "Only where the eyes are black (some 95 PC frames, some Genesis frames). Step 2 splits it into right eye and left eye."}
+    "skate_R": {
+      "name": "right skate",
+      "short": "RS",
+      "parent": "black",
+      "part": "skate",
+      "side": "R",
+      "colour": [
+        86,
+        180,
+        233
+      ],
+      "step": 1,
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "skate_L": {
+      "name": "left skate",
+      "short": "LS",
+      "parent": "black",
+      "part": "skate",
+      "side": "L",
+      "colour": [
+        86,
+        180,
+        233
+      ],
+      "step": 1,
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "glove_R": {
+      "name": "right glove",
+      "short": "RG",
+      "parent": "black",
+      "part": "glove",
+      "side": "R",
+      "colour": [
+        230,
+        159,
+        0
+      ],
+      "step": 1,
+      "for": [
+        "player"
+      ]
+    },
+    "glove_L": {
+      "name": "left glove",
+      "short": "LG",
+      "parent": "black",
+      "part": "glove",
+      "side": "L",
+      "colour": [
+        230,
+        159,
+        0
+      ],
+      "step": 1,
+      "for": [
+        "player"
+      ]
+    },
+    "stick_tape": {
+      "name": "stick tape",
+      "short": "T",
+      "parent": "black",
+      "part": "tape",
+      "side": null,
+      "colour": [
+        240,
+        228,
+        66
+      ],
+      "step": 1,
+      "platforms": [
+        "94S",
+        "95PC"
+      ],
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "eye": {
+      "name": "eye (black pixels)",
+      "short": "E",
+      "parent": "black",
+      "part": "eye",
+      "side": null,
+      "colour": [
+        190,
+        150,
+        255
+      ],
+      "step": 1,
+      "note": "Only where the eyes are black (some 95 PC frames, some Genesis frames). Step 2 splits it into right eye and left eye.",
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "catcher": {
+      "name": "catching glove (goalie)",
+      "short": "CG",
+      "parent": "black",
+      "part": "glove",
+      "side": "L",
+      "colour": [
+        230,
+        159,
+        0
+      ],
+      "step": 1,
+      "for": [
+        "goalie"
+      ],
+      "note": "Goalies only, instead of glove_L. Detected as the player's left hand (left-catching goalie, the usual case); a right-catching goalie is fixed with the brush."
+    },
+    "blocker": {
+      "name": "blocker (goalie)",
+      "short": "BL",
+      "parent": "black",
+      "part": "glove",
+      "side": "R",
+      "colour": [
+        230,
+        159,
+        0
+      ],
+      "step": 1,
+      "for": [
+        "goalie"
+      ],
+      "note": "Goalies only, instead of glove_R. The player's right hand for a left-catching goalie."
+    },
+    "mask": {
+      "name": "goalie mask",
+      "short": "M",
+      "parent": "black",
+      "part": "mask",
+      "side": null,
+      "colour": [
+        204,
+        121,
+        167
+      ],
+      "step": 1,
+      "for": [
+        "goalie"
+      ]
+    },
+    "pad_R": {
+      "name": "right pad",
+      "short": "RP",
+      "parent": "black",
+      "part": "pad",
+      "side": "R",
+      "colour": [
+        0,
+        158,
+        115
+      ],
+      "step": 1,
+      "for": [
+        "goalie"
+      ]
+    },
+    "pad_L": {
+      "name": "left pad",
+      "short": "LP",
+      "parent": "black",
+      "part": "pad",
+      "side": "L",
+      "colour": [
+        0,
+        158,
+        115
+      ],
+      "step": 1,
+      "for": [
+        "goalie"
+      ]
+    }
   },
   "overlay": {
     "note": "Hue is the part, so it never depends on red or green; the side is the letter R / L on the label and a hatch (left is hatched, right is solid).",
-    "unassigned": [255, 255, 255]
+    "unassigned": [
+      255,
+      255,
+      255
+    ]
   },
   "steps": [
-    {"step": 1, "parent": "black", "subs": ["skate_R", "skate_L", "glove_R", "glove_L", "stick_tape", "eye"], "status": "detected, ready for review"},
-    {"step": 2, "planned": "eye_R, eye_L (split of eye; eyes change colour per frame)"},
-    {"step": 3, "planned": "arm_stripe_R, arm_stripe_L"},
-    {"step": 4, "planned": "waist_stripe (PC already has separate zones; SNES and Genesis need sub-names)"},
-    {"step": 5, "planned": "yoke_inner, yoke_outer"},
-    {"step": 6, "planned": "pant_stripe_R, pant_stripe_L"},
-    {"step": 7, "planned": "sock_stripe_R, sock_stripe_L"},
-    {"step": 8, "planned": "torso_front, torso_back"},
-    {"step": 9, "planned": "limbs: arm_R, arm_L, torso, head, stick, leg_R, leg_L"}
+    {
+      "step": 1,
+      "parent": "black",
+      "subs": [
+        "skate_R",
+        "skate_L",
+        "glove_R",
+        "glove_L",
+        "stick_tape",
+        "eye",
+        "catcher",
+        "blocker",
+        "mask",
+        "pad_R",
+        "pad_L"
+      ],
+      "status": "detected, ready for review (goalie parts added in the first revision)"
+    },
+    {
+      "step": 2,
+      "planned": "eye_R, eye_L (split of eye; eyes change colour per frame)"
+    },
+    {
+      "step": 3,
+      "planned": "arm_stripe_R, arm_stripe_L"
+    },
+    {
+      "step": 4,
+      "planned": "waist_stripe (PC already has separate zones; SNES and Genesis need sub-names)"
+    },
+    {
+      "step": 5,
+      "planned": "yoke_inner, yoke_outer"
+    },
+    {
+      "step": 6,
+      "planned": "pant_stripe_R, pant_stripe_L"
+    },
+    {
+      "step": 7,
+      "planned": "sock_stripe_R, sock_stripe_L"
+    },
+    {
+      "step": 8,
+      "planned": "torso_front, torso_back"
+    },
+    {
+      "step": 9,
+      "planned": "limbs: arm_R, arm_L, torso, head, stick, leg_R, leg_L"
+    }
   ]
 }

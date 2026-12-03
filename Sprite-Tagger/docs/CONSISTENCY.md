@@ -611,6 +611,7 @@ The black zone (palette 34 on 94G, 93G and 94S; index 0 on 95 PC) is now split b
 - Right and left are the **player's own**. With direction N = up the screen and clockwise from there, the player's right on screen is `(-fy, fx)` for facing `f` (N: screen right, E: down, S: screen left, W: up). Frames are stored unflipped, so the same rule holds for 94G, 93G, 94S and 95 PC.
 - A frame without a direction tag takes it from its census match in another game (mirrored when the match is mirrored); with no direction at all, the screen order is used and the confidence is low and flagged.
 - The code decides what is black (the parent colour index above); sub-zones never change a pixel's palette index and never replace Abdul's tags or zone labels.
+- Goalies have different parts from players: `catcher`, `blocker`, `mask`, `pad_R`, `pad_L` instead of `glove_R` / `glove_L`. The catching glove is the player's left hand by default (left-catching goalie); `pad_R` / `pad_L` use the player's own side like skates. The schema's `for` field says which class a sub-zone applies to.
 - Stick tape exists on 94S and 95 PC only; black eye pixels exist on some 95 PC and Genesis frames; the schema lists which.
 
 ## 95 PC runtime palette and eyes

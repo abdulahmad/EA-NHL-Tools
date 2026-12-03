@@ -30,7 +30,7 @@ ROLES = {'95pc': dict(blade={8, 28, 31, 17, 11, 30}, stick={136}, shadow={82, 88
 DIRV = {'N': (0, -1), 'NE': (1, -1), 'E': (1, 0), 'SE': (1, 1), 'S': (0, 1), 'SW': (-1, 1), 'W': (-1, 0), 'NW': (-1, -1)}
 MIRROR = {'N': 'N', 'NE': 'NW', 'E': 'W', 'SE': 'SW', 'S': 'S', 'SW': 'SE', 'W': 'E', 'NW': 'NE'}
 REVIEW_BELOW = 0.5
-SUBS = ['skate_R', 'skate_L', 'glove_R', 'glove_L', 'stick_tape', 'eye']
+SUBS = ['skate_R', 'skate_L', 'glove_R', 'glove_L', 'stick_tape', 'eye', 'catcher', 'blocker', 'mask', 'pad_R', 'pad_L']  # goalies: catcher, blocker, mask, pads instead of gloves
 
 def roles(g): return ROLES['95pc' if g == '95pc' else 'gen']
 
@@ -116,8 +116,17 @@ def analyse(g, w, h, px, direction, cls):
         if c['part'] is None:
             best = min((o for o in info if o['part'] == 'glove'), key=lambda o: math.hypot(o['cx'] - c['cx'], o['cy'] - c['cy']), default=None)
             if best and math.hypot(best['cx'] - c['cx'], best['cy'] - c['cy']) < 3.5: c['part'] = 'glove'
+    # --- goalies: the non-skate black splits into mask (head), pads (lower body) and catcher/blocker gloves (arm ends)
+    if cls == 'goalie':
+        for c in info:
+            if c['part'] in ('glove', None):
+                if c['ry'] < 0.28 and c['n'] >= 2: c['part'] = 'mask'
+                elif c['ry'] >= 0.45 and c['n'] >= 5: c['part'] = 'pad'
+                elif c['part'] is None and c['n'] >= 2: c['part'] = 'glove'
+        G = sorted([c for c in info if c['part'] == 'glove'], key=lambda c: c['dist'])
+        for c in G[2:]: c['part'] = 'pad' if c['ry'] >= 0.45 else None
     # --- fragments of one object (a glove cut by a stick pixel, a skate cut by the blade) join when 2 px apart or less
-    for part in ('skate', 'glove'):
+    for part in ('skate', 'glove', 'pad', 'mask'):
         P = [c for c in info if c['part'] == part]
         merged = True
         while merged and len(P) > 1:
@@ -134,7 +143,7 @@ def analyse(g, w, h, px, direction, cls):
     # --- split merged skate / glove components that are wide along the lateral axis
     if direction in DIRV:
         r = right_vec(direction)
-        for part, minsep in (('skate', 3.0), ('glove', 3.0)):
+        for part, minsep in (('skate', 3.0), ('glove', 3.0), ('pad', 3.0)):
             P = [c for c in info if c['part'] == part]
             if len(P) == 1 and P[0]['n'] >= 8:
                 pts = [(i % w, i // w) for i in P[0]['cells']]
@@ -151,14 +160,14 @@ def sides(a, direction):
     """assign R / L inside each pair (skate, glove, eye) by the lateral projection onto the player's right vector."""
     conf = {}
     if direction not in DIRV:
-        for part in ('skate', 'glove', 'eye'):
+        for part in ('skate', 'glove', 'eye', 'pad'):
             for c in a['comps']:
                 if c['part'] == part: c['side'] = 'R' if c['cx'] < a['tcx'] else 'L'
             conf[part] = 0.35
         return conf
     r = right_vec(direction)
     proj = lambda c: (c['cx'] - a['tcx']) * r[0] + (c['cy'] - a['tcy']) * r[1]
-    for part in ('skate', 'glove', 'eye'):
+    for part in ('skate', 'glove', 'eye', 'pad'):
         P = sorted([c for c in a['comps'] if c['part'] == part], key=proj)
         if not P: continue
         if len(P) == 1:
@@ -235,7 +244,7 @@ def sequence_pass(g, an):
                 f = str(f)
                 if f in an and (not seq or seq[-1] != f): seq.append(f)
             if len(seq) < 2: continue
-            for part in ('skate', 'glove'):
+            for part in ('skate', 'glove', 'pad'):
                 ch = []
                 for f in seq:
                     P = {c['side']: c for c in an[f]['a']['comps'] if c['part'] == part}
@@ -286,17 +295,19 @@ def finalise(g, tags, an, out):
         a = e['a']; flags = []; conf = 1.0; P = collections.defaultdict(list)
         for c in a['comps']:
             if c['part']: P[c['part']].append(c)
-        for part, want in (('skate', 2), ('glove', 2)):
+        for part, want in (('skate', 2), ('glove', 2)) + ((('pad', 2), ('mask', 1)) if e['cls'] == 'goalie' else ()):
             if part in e['pc']: conf = min(conf, e['pc'][part])
             if len(P[part]) != want:
-                conf *= 0.9 if part == 'skate' else 0.93
+                conf *= 0.9 if part == 'skate' else 0.93 if part in ('glove', 'pad') else 0.95
                 flags.append('%d %s component(s), expected %d' % (len(P[part]), part, want))
         conf *= e['dsrc']
         if e['d'] is None: flags.append('no direction: left/right guessed from the screen')
         elif e['dsrc'] < 1: flags.append('direction from ' + e['how'])
         conf *= {'upright': 1.0, 'in_between': 0.92, None: 0.85}.get(e['orient'], 0.6)
-        if e['orient'] in ('face_up', 'face_down'): flags.append('lying pose (%s): skates and gloves are less certain' % e['orient'])
-        if e['cls'] == 'goalie': conf *= 0.92
+        if e['orient'] in ('face_up', 'face_down'): flags.append('lying pose (%s): left/right of skates, gloves and pads is less certain' % e['orient'])
+        if e['cls'] == 'goalie':
+            conf *= 0.92
+            if P['glove']: flags.append('catching glove assumed on the left hand (left-catching goalie)')
         for part, s in (e.get('seq') or {}).items():
             if s.get('applied'): flags.append('%s left/right set by the animation sequence (%d vs %d votes)' % (part, s['flip'], s['keep']))
             if s.get('disagree'): flags.append('%s left/right disagrees with the animation sequence' % part)
@@ -306,7 +317,12 @@ def finalise(g, tags, an, out):
         for c in a['comps']:
             p = c['part']
             if not p: continue
-            sub = {'skate': 'skate_' + c.get('side', 'R'), 'glove': 'glove_' + c.get('side', 'R'), 'tape': 'stick_tape', 'eye': 'eye'}[p]
+            if e['cls'] == 'goalie':
+                # default: left-catching goalie (catching glove on the player's left, blocker on the right)
+                sub = {'skate': 'skate_' + c.get('side', 'R'), 'glove': 'catcher' if c.get('side') == 'L' else 'blocker', 'pad': 'pad_' + c.get('side', 'R'),
+                       'mask': 'mask', 'tape': 'stick_tape', 'eye': 'eye'}[p]
+            else:
+                sub = {'skate': 'skate_' + c.get('side', 'R'), 'glove': 'glove_' + c.get('side', 'R'), 'tape': 'stick_tape', 'eye': 'eye'}[p]
             pxm[sub] += c['cells']
         unassigned = sum(c['n'] for c in a['comps'] if not c['part'])
         if unassigned: flags.append('%d black px left unassigned' % unassigned); conf *= 0.9
@@ -328,7 +344,7 @@ def main():
             for s, r in e['px'].items(): cnt[s] += 1; px[s] += sum(x[1] for x in r)
         order = sorted(out, key=lambda f: (out[f]['conf'], int(f)))
         doc = dict(format='nhl-sprite-subzones-auto', version=1, game=GAMES[g]['name'], frame_base=GAMES[g]['base'],
-                   schema='subzones_schema.json', step=1, parent='black',
+                   schema='subzones_schema.json', step=1, parent='black', goalie_parts=True,
                    about='Auto-detected black-zone sub-zones. Detections only: approved data is in subzones_%s.json. Runs are [start,len] over the row-major frame bitmap. Left/right is the player\'s own. conf is 0-1; frames under review_below are flagged. Frame pixels and tags are never changed.' % g,
                    detector='scripts/detect_subzones.py', review_below=REVIEW_BELOW, review_order=order, frames=out)
         p = os.path.join(ROOT, 'data', 'subzones_%s.auto.json' % g)

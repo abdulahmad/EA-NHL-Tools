@@ -39,6 +39,16 @@ def main():
                                        check=sum(0.5 <= c < 0.7 for c in confs), likely=sum(c >= 0.7 for c in confs),
                                        flagged_below=rb, no_black=sum(1 for e in d['frames'].values() if not e['px']))
         stats['per_sub'][NAME[g]] = {s: dict(frames=cnt[s], pixels=px[s]) for s in sorted(cnt)}
+    # ---- goalie frames only
+    stats['goalies'] = {}
+    for g in GAMES:
+        tg = J('data/%s.tags.json' % g)['frames']; cnt = collections.Counter(); px = collections.Counter(); n = 0; confs = []
+        for f, e in det[g]['frames'].items():
+            if (tg.get(f, {}).get('class') or {}).get('value') != 'goalie': continue
+            n += 1; confs.append(e['conf'])
+            for s, r in e['px'].items(): cnt[s] += 1; px[s] += sum(x[1] for x in r)
+        stats['goalies'][NAME[g]] = dict(frames=n, review_first=sum(c < 0.5 for c in confs), check=sum(0.5 <= c < 0.7 for c in confs),
+                                         likely=sum(c >= 0.7 for c in confs), per_sub={s: dict(frames=cnt[s], pixels=px[s]) for s in sorted(cnt)})
     # ---- Abdul's labels
     z = J('data/94g.zones.json')['labels']; M = {'s1': 'glove_L', 's2': 'glove_R', 's3': 'skate_L', 's4': 'skate_R', 's5': 'eye', 's6': 'eye'}
     tot = hit = 0; per = {}
@@ -60,7 +70,7 @@ def main():
     cen = {g: centroids(g, frames, det) for g in GAMES}
     fm = J('data/frame_matches.json')['games']
     res = {}
-    for part in ('skate', 'glove'):
+    for part, RID, LID in (('skate', 'skate_R', 'skate_L'), ('glove', 'glove_R', 'glove_L'), ('pad', 'pad_R', 'pad_L'), ('goalie_hands', 'blocker', 'catcher')):
         agree = dis = 0; by_conf = collections.defaultdict(lambda: [0, 0])
         seen = set()
         for a in GAMES:
@@ -70,9 +80,9 @@ def main():
                     fb, sc, mir = str(m[0]), m[1], m[2]
                     if mir or sc < 0.8 or f not in cen[a] or fb not in cen[b]: continue
                     ca, cb = cen[a][f], cen[b][fb]
-                    if not all(k in ca and k in cb for k in (part + '_R', part + '_L')): continue
-                    va = (ca[part + '_R'][0] - ca[part + '_L'][0], ca[part + '_R'][1] - ca[part + '_L'][1])
-                    vb = (cb[part + '_R'][0] - cb[part + '_L'][0], cb[part + '_R'][1] - cb[part + '_L'][1])
+                    if not all(k in ca and k in cb for k in (RID, LID)): continue
+                    va = (ca[RID][0] - ca[LID][0], ca[RID][1] - ca[LID][1])
+                    vb = (cb[RID][0] - cb[LID][0], cb[RID][1] - cb[LID][1])
                     dot = va[0] * vb[0] + va[1] * vb[1]
                     if abs(dot) < 1e-6: continue
                     ok = dot > 0

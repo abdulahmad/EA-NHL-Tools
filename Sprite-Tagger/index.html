@@ -169,33 +169,46 @@
   <div id="aminfo"></div>
 </div>
 
-<div id="sbview" hidden>
+<div id="sbview" class="sbgrid" hidden>
   <div id="sbtop">
-    <span class="grp"><b>Frame</b><span class="ctl">
-      <button id="sbprev" data-tip="Previous frame in the review list (Left arrow)">Prev</button>
-      <span id="sbpos"></span>
-      <button id="sbnext" data-tip="Next frame in the review list (Right arrow)">Next</button></span></span>
+    <span class="grp"><b>View</b><span class="ctl">
+      <button id="sbmgrid" class="on" data-tip="Many frames at once for one part: select several and approve them together">Multi-frame approval</button>
+      <button id="sbmedit" data-tip="One frame large: reassign pixels with the brush (double-click a frame in the grid, or press E)">Detail editor</button></span></span>
     <span class="grp"><b>Order</b><span class="ctl"><select id="sborder" data-tip="Low confidence first puts the frames the detector is least sure about at the front"><option value="conf">Low confidence first</option><option value="num">Frame number</option></select></span></span>
     <span class="grp"><b>Show</b><span class="ctl"><select id="sbshow" data-tip="Which frames are in the list. Game, Show (players / goalies), Filter and Layer in the header still apply"><option value="review">Needs review (auto)</option><option value="all">All frames</option><option value="done">Approved or edited</option></select></span></span>
-    <span class="grp"><b>Approve</b><span class="ctl">
+    <span class="grp sbg"><b>Select</b><span class="ctl">
+      <button id="sbselall" data-tip="Select every frame on this page (Ctrl+A)">Page</button>
+      <button id="sbsellike" data-tip="Select every frame in the list, all pages, with confidence 0.7 or more (LIKELY)">All LIKELY</button>
+      <button id="sbselnone" data-tip="Clear the selection (Esc)">None</button></span></span>
+    <span class="grp sbg"><b>Approve</b><span class="ctl">
+      <button id="sbapprsel" data-ico="check" data-ico-lock data-tip="Approve the selected frames as detected (Enter). Frames you already edited are left alone">Approve selected</button></span></span>
+    <span class="grp sbg"><b>Page</b><span class="ctl">
+      <button id="sbpprev" data-tip="Previous page of frames (Page Up)">Prev</button><span id="sbppos"></span><button id="sbpnext" data-tip="Next page of frames (Page Down)">Next</button>
+      <select id="sbcell" data-tip="Size of each frame in the grid"><option value="0">Small</option><option value="1" selected>Medium</option><option value="2">Large</option></select></span></span>
+    <span class="grp sbe"><b>Frame</b><span class="ctl">
+      <button id="sbprev" data-tip="Previous frame in the list (Left arrow)">Prev</button>
+      <span id="sbpos"></span>
+      <button id="sbnext" data-tip="Next frame in the list (Right arrow)">Next</button></span></span>
+    <span class="grp sbe"><b>Approve</b><span class="ctl">
       <button id="sbappr" data-ico="check" data-ico-lock data-tip="Accept the detection of this frame as it is and go to the next one (A)">Approve frame</button>
       <select id="sbanim" data-tip="The animations (SPA) this frame belongs to"></select>
       <button id="sbapprall" data-tip="Approve every frame of the picked animation that is still automatic (Shift+A). Frames you already approved or edited are left alone. Undo steps back one frame at a time">Approve all in animation</button>
       <button id="sbreset" data-tip="Throw away your approval or edits of this frame and go back to the automatic detection">Reset to auto</button></span></span>
-    <span class="grp"><b>Brush size</b><span class="ctl"><select id="sbbsize" data-tip="Brush width in pixels. The brush only changes black pixels, never the frame"><option value="1">1 px</option><option value="2">2 px</option><option value="3">3 px</option></select></span></span>
+    <span class="grp sbe"><b>Brush size</b><span class="ctl"><select id="sbbsize" data-tip="Brush width in pixels. The brush only changes black pixels, never the frame"><option value="1">1 px</option><option value="2">2 px</option><option value="3">3 px</option><option value="4">4 px</option></select></span></span>
     <span class="grp"><b>Help</b><span class="ctl"><button id="sbhelp" data-tip="Keys and how the review works">How it works</button></span></span>
   </div>
   <div id="sbbody">
     <div id="sbmain">
       <div id="sbinfo"></div>
+      <div id="sbgrid"></div>
       <div id="sbstage">
         <div class="sbpane"><div class="sbcap" data-tip="The frame as it is, in the palette picked under Colours">CLEAN FRAME</div><canvas id="sbclean"></canvas></div>
-        <div class="sbpane"><div class="sbcap" data-tip="Black pixels coloured by sub-zone. Paint here with the brush">DETECTED SUB-ZONES</div><canvas id="sbover" data-tip="Click or drag to paint the picked sub-zone onto black pixels"></canvas></div>
+        <div class="sbpane"><div class="sbcap" data-tip="Black pixels coloured by sub-zone. Paint here with the brush; right-click a coloured pixel to pick its sub-zone">DETECTED SUB-ZONES (EDIT HERE)</div><canvas id="sbover" data-tip="Brush: click or drag to paint the picked sub-zone onto black pixels. Right-click picks the sub-zone under the cursor. Ctrl+Z undoes."></canvas></div>
       </div>
       <div id="sbmsg"></div>
     </div>
     <aside id="sbside">
-      <h3>Sub-zones of black</h3>
+      <h3 id="sbh3">Parts</h3>
       <div id="sblegend"></div>
       <div id="sbflags"></div>
       <h3>Progress</h3><div id="sbprog"></div>

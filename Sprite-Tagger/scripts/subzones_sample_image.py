@@ -21,11 +21,11 @@ def pick():
             if best is None or sc>best[0]:best=(sc,f)
         if best:out.append((g,best[1]));used.add((g,best[1]))
     return out
-def main():
-    items=pick();S=10;cols=2;W=1000;cw=W//cols;rows=(len(items)+1)//2
+def main(items=None,fname='80_subzones_sample_sheet.png',title='Black colour zone split into sub-zones (auto-detected, step 1)'):
+    items=items or pick();S=10;cols=2;W=1000;cw=W//cols;rows=(len(items)+1)//2
     cellh=400;head=70;leg=120
     im=Image.new('RGB',(W,head+rows*cellh+leg),(24,28,36));d=ImageDraw.Draw(im)
-    d.text((14,10),'Black colour zone split into sub-zones (auto-detected, step 1)',font=F(21),fill='white')
+    d.text((14,10),title,font=F(21),fill='white')
     d.text((14,40),'Left: clean frame. Right: sub-zones (labels R/L = the player\'s own right/left, not the screen\'s). Hatched = left.',font=F(13),fill=(200,205,215))
     for k,(g,f) in enumerate(items):
         gm=J('frames/%s.frames.json'%g);fr=gm['frames'][f];w,h=fr['w'],fr['h'];px=base64.b64decode(fr['b64'])
@@ -91,5 +91,15 @@ def main():
         if x>W-200:x=80;y+=26
     d.rectangle([14,y+30,34,y+50],fill='white');d.text((40,y+32),'black pixel with no sub-zone',font=F(13),fill='white')
     d.text((300,y+32),'grey = all other colours (not touched)',font=F(13),fill=(200,205,215))
-    im=im.crop((0,0,W,y+60));im.save(os.path.join(R,'samples','80_subzones_sample_sheet.png'));print(items,im.size)
+    im=im.crop((0,0,W,y+60));im.save(os.path.join(R,'samples',fname));print(items,im.size)
+def goalies():
+    out=[]
+    for g,n in (('94g',2),('94s',2),('95pc',2)):
+        a=J('data/subzones_%s.auto.json'%g);t=J('data/%s.tags.json'%g)['frames'];c=[]
+        for f,e in a['frames'].items():
+            if (t.get(f,{}).get('class') or {}).get('value')!='goalie':continue
+            k=set(e['px']);c.append((len(k&{'mask','pad_R','pad_L','catcher','blocker'})*2+e['conf'],f))
+        c.sort(reverse=True);out+=[(g,f) for _,f in c[:n]]
+    return out
 main()
+main(goalies(),'83_subzones_goalie_parts.png','Goalie parts: catching glove, blocker, mask, left/right pad (+ skates, eyes, tape)')
