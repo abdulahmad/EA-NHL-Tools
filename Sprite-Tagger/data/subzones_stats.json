@@ -2,9 +2,9 @@
  "bands": {
   "94G": {
    "frames": 771,
-   "review_first": 279,
-   "check": 430,
-   "likely": 62,
+   "review_first": 276,
+   "check": 432,
+   "likely": 63,
    "flagged_below": 0.5,
    "no_black": 0
   },
@@ -18,17 +18,17 @@
   },
   "94S": {
    "frames": 208,
-   "review_first": 171,
+   "review_first": 170,
    "check": 17,
-   "likely": 20,
+   "likely": 21,
    "flagged_below": 0.5,
    "no_black": 0
   },
   "95PC": {
    "frames": 951,
-   "review_first": 400,
-   "check": 353,
-   "likely": 198,
+   "review_first": 390,
+   "check": 357,
+   "likely": 204,
    "flagged_below": 0.5,
    "no_black": 25
   }
@@ -489,15 +489,15 @@
    "agreement": 0.917,
    "by_confidence": {
     "0.5-0.7": {
-     "pairs": 126,
-     "agreement": 0.96
+     "pairs": 132,
+     "agreement": 0.955
     },
     "<0.5": {
-     "pairs": 132,
+     "pairs": 125,
      "agreement": 0.864
     },
     "conf>=0.7": {
-     "pairs": 20,
+     "pairs": 21,
      "agreement": 1.0
     }
    }
@@ -509,15 +509,15 @@
    "agreement": 0.895,
    "by_confidence": {
     "0.5-0.7": {
-     "pairs": 78,
-     "agreement": 0.949
+     "pairs": 81,
+     "agreement": 0.951
     },
     "<0.5": {
-     "pairs": 77,
-     "agreement": 0.818
+     "pairs": 73,
+     "agreement": 0.808
     },
     "conf>=0.7": {
-     "pairs": 16,
+     "pairs": 17,
      "agreement": 1.0
     }
    }
@@ -716,8 +716,8 @@
  "goalies": {
   "94G": {
    "frames": 212,
-   "review_first": 120,
-   "check": 91,
+   "review_first": 119,
+   "check": 92,
    "likely": 1,
    "flagged_frames": 212,
    "frames_with_unassigned_pixels": 86,
@@ -874,8 +874,8 @@
   },
   "94S": {
    "frames": 72,
-   "review_first": 69,
-   "check": 3,
+   "review_first": 68,
+   "check": 4,
    "likely": 0,
    "flagged_frames": 72,
    "frames_with_unassigned_pixels": 70,
@@ -969,8 +969,8 @@
   },
   "95PC": {
    "frames": 298,
-   "review_first": 162,
-   "check": 110,
+   "review_first": 161,
+   "check": 111,
    "likely": 26,
    "flagged_frames": 298,
    "frames_with_unassigned_pixels": 235,

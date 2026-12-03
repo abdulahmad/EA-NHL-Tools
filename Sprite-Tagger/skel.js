@@ -2,7 +2,7 @@
    Data: data/skeleton3d_poses.json (scripts/skeleton3d.py): fitted 3D joints per SPF pose, and each SPA as steps of {facing: frame}.
    Flags: data/subzones_<game>.auto.json, entry.skel (outliers, swapped, maybe_swapped, temporal_outliers, err).
    Read only: nothing here changes tags, pixels or sub-zones. */
-const SK={data:null,auto:null,appr:null,seq:0,step:0,dir:4,play:null,yaw:null,pitch:20,drag:null,speed:6,show:{bones:1,parts:1,flags:1}};
+const SK={ad:null,mode:'fit',data:null,auto:null,appr:null,seq:0,step:0,dir:4,play:null,yaw:null,pitch:20,drag:null,speed:6,show:{bones:1,parts:1,flags:1}};
 const SK_DIRS=['N','NE','E','SE','S','SW','W','NW'];
 // Okabe-Ito colour-blind-safe set: player's right = sky blue, left = orange, centre = yellow/white. No red or green.
 const SK_COL={R:'#56B4E9',L:'#E69F00',C:'#F0E442',head:'#FFFFFF',bone:'#C8CDD6',off:'#CC79A7',swap:'#FFFFFF',maybe:'#F0E442'};
@@ -24,6 +24,7 @@ function skFlagOf(fl,j){const out=new Set();for(const[p,ts]of Object.entries(fl.
 async function skLoad(){
   const g=S.game.toLowerCase();
   if(!SK.data)SK.data=await getJSON('data/skeleton3d_poses.json').catch(()=>null);
+  if(!SK.ad)SK.ad=await getJSON('data/skeleton_avgdir.json').catch(()=>null);
   SK.auto=await getJSON('data/subzones_'+g+'.auto.json').catch(()=>null);
   SK.appr=await getJSON('data/subzones_'+g+'.json').catch(()=>null);
   SK.seq=0;SK.step=0;SK.yaw=null}
@@ -41,7 +42,7 @@ async function skOpen(){
    '<span class="skgrp"><button id="skprev" data-tip="Previous step (,)">&#9664; Step</button><button id="skplay" data-tip="Play / pause (space)">Play</button><button id="sknext" data-tip="Next step (.)">Step &#9654;</button>'+
    '<label>Speed <input id="skspeed" type="range" min="1" max="15" value="'+SK.speed+'"></label></span></div>'+
    '<div class="skbar"><span class="skgrp" id="skdirs"><b>Facing</b><button id="skrl" data-ico-lock data-tip="Turn left (Q)">&#10226; Left</button>'+SK_DIRS.map((d,i)=>'<button data-d="'+i+'">'+d+'</button>').join('')+'<button id="skrr" data-ico-lock data-tip="Turn right (E)">Right &#10227;</button></span>'+
-   '<span class="skgrp"><label><input type="checkbox" id="skb" checked> Bones</label><label><input type="checkbox" id="skp" checked> Detected parts</label><label><input type="checkbox" id="skf" checked> Flags</label></span></div>'+
+   '<span class="skgrp"><label>Skeleton <select id="skmode"><option value="fit">3D fit</option><option value="avg">Average (diamonds)</option><option value="dir">Per direction (triangles)</option><option value="both">Both</option></select></label><label><input type="checkbox" id="skb" checked> Bones</label><label><input type="checkbox" id="skp" checked> Detected parts</label><label><input type="checkbox" id="skf" checked> Flags</label></span></div>'+
    '<div class="skmain"><div><canvas id="skcv" width="460" height="460"></canvas><div id="skcap" class="skcap"></div></div>'+
    '<div class="skside"><canvas id="sk3d" width="300" height="300" data-tip="Drag to rotate the 3D pose"></canvas><div class="skcap">3D pose: drag to rotate. <button id="sk3dreset">Match facing</button></div>'+
    '<div id="sklegend" class="sklegend"></div><div id="skinfo" class="skinfo"></div></div></div>');
@@ -50,6 +51,7 @@ async function skOpen(){
   $('#skspeed').oninput=e=>{SK.speed=+e.target.value;if(SK.play){stopSkPlay();skToggle()}};
   $$('#skdirs [data-d]').forEach(b=>b.onclick=()=>{SK.dir=+b.dataset.d;SK.yaw=null;skDraw()});
   $('#skrl').onclick=()=>skTurn(-1);$('#skrr').onclick=()=>skTurn(1);
+  $('#skmode').value=SK.mode;$('#skmode').onchange=e=>{SK.mode=e.target.value;skDraw()};
   $('#skb').onchange=e=>{SK.show.bones=e.target.checked;skDraw()};$('#skp').onchange=e=>{SK.show.parts=e.target.checked;skDraw()};$('#skf').onchange=e=>{SK.show.flags=e.target.checked;skDraw()};
   $('#sk3dreset').onclick=()=>{SK.yaw=null;SK.pitch=20;skDraw()};
   const c3=$('#sk3d');c3.onpointerdown=e=>{SK.drag=[e.clientX,e.clientY,SK.yaw==null?SK.dir*45:SK.yaw,SK.pitch];c3.setPointerCapture(e.pointerId)};
@@ -61,7 +63,7 @@ async function skOpen(){
 function skLegend(){const sw=(c,t)=>'<span><i style="background:'+c+';border-radius:50%"></i>'+t+'</span>';
   const fl=(st,b,t)=>'<span class="w"><i class="ring" style="border-color:'+st+'"></i><b>'+b+'</b>&nbsp;'+t+'</span>';
   return sw(SK_COL.R,"player's right")+sw(SK_COL.L,"player's left")+sw(SK_COL.C,'centre')+sw(SK_COL.head,'head')+
-   '<span class="w"><i class="sq"></i>square = detected part; circle = 3D pose</span>'+
+   '<span class="w">&#9670; average skeleton (white dashed) &nbsp; &#9650; per-direction (yellow)</span><span class="w"><i class="sq"></i>square = detected part; circle = 3D pose</span>'+
    fl(SK_COL.off+'" data-x="','off','far from the 3D pose')+fl(SK_COL.swap,'swap','left/right swapped to fit')+
    fl(SK_COL.maybe+';border-style:dashed','swap?','may be swapped (not changed)')+fl(SK_COL.off+';border-style:dotted','jump','moves too far between steps')}
 function skStep(k){const q=skSeqs()[SK.seq];if(!q)return;SK.step=(SK.step+k+q.steps.length)%q.steps.length;skDraw()}
@@ -80,6 +82,13 @@ function skDraw(){const cur=skCur();if(!cur||!$('#skcv'))return;
   const P=([x,y])=>[ox+x*sc,oy+y*sc];
   const pred={};if(X)for(const[j,v]of Object.entries(X)){const[u,w]=skProj(v,SK.dir,s);pred[j]=[u+o[0],w+o[1]]}
   const det=skCentroids(f),fl=skFlags(f);
+  const AD=SK.mode!=='fit'&&SK.ad&&SK.ad.games[S.game]&&SK.ad.games[S.game][f];
+  if(SK.mode!=='fit')for(const j of Object.keys(pred))delete pred[j];
+  if(AD){const shape=(x,y,k,c)=>{ctx.beginPath();if(k==='a'){ctx.moveTo(x,y-9);ctx.lineTo(x+9,y);ctx.lineTo(x,y+9);ctx.lineTo(x-9,y)}else{ctx.moveTo(x,y-9);ctx.lineTo(x+9,y+8);ctx.lineTo(x-9,y+8)}ctx.closePath();ctx.fillStyle='#000';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=c;ctx.stroke()};
+    for(const k of ['a','d']){if(k==='a'&&SK.mode==='dir'||k==='d'&&SK.mode==='avg')continue;
+      const Q={};for(const[j,r]of Object.entries(AD))if(r[k])Q[j]=P(r[k]);
+      if(SK.show.bones){ctx.lineWidth=k==='a'?3:2;ctx.strokeStyle=k==='a'?'#FFFFFF':'#F0E442';ctx.setLineDash(k==='a'?[7,5]:[]);for(const[a,b]of SK.data.bones)if(Q[a]&&Q[b]){ctx.beginPath();ctx.moveTo(Q[a][0],Q[a][1]);ctx.lineTo(Q[b][0],Q[b][1]);ctx.stroke()}ctx.setLineDash([])}
+      for(const[j,q]of Object.entries(Q))shape(q[0],q[1],k,SK_COL[skSide(j)])}}
   if(SK.show.bones&&X){ctx.lineWidth=3;ctx.strokeStyle=SK_COL.bone;ctx.globalAlpha=.9;
     for(const[a,b]of SK.data.bones)if(pred[a]&&pred[b]){const[x1,y1]=P(pred[a]),[x2,y2]=P(pred[b]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}ctx.globalAlpha=1}
   if(SK.show.parts)for(const[j,p]of Object.entries(det)){const[x,y]=P(p),c=SK_COL[skSide(j)];ctx.fillStyle=c;ctx.strokeStyle='#000';ctx.lineWidth=2;ctx.fillRect(x-5,y-5,10,10);ctx.strokeRect(x-5,y-5,10,10);
@@ -96,7 +105,7 @@ function skDraw(){const cur=skCur();if(!cur||!$('#skcv'))return;
       for(let k=0;k<20&&used.some(r=>tx<r[0]+r[2]&&tx+w>r[0]&&ty-15<r[1]+4&&ty+4>r[1]-15);k++)ty+=19;
       used.push([tx,ty,w]);ctx.strokeStyle='#000';ctx.strokeText(t,tx,ty);ctx.fillStyle='#fff';ctx.fillText(t,tx,ty)}}
   skCap(q,f,fl);
-  const rows=[];const e2=fl.err;
+  const rows=[];if(AD){const cc={};for(const r of Object.values(AD))cc[r.c]=(cc[r.c]||0)+1;const nm={ok:'matches both',hand_drawn_dir:'hand-drawn (fits its facing)',hand_drawn_both:'hand-drawn variation',detection_error:'maybe detection error',detection_error_weak:'maybe detection error (weak)',unresolved:'no per-direction skeleton'};rows.push('<li>average vs per-direction: '+Object.entries(cc).map(([k,v])=>v+' '+(nm[k]||k)).join(', ')+'</li>')}const e2=fl.err;
   for(const[p,ts]of Object.entries(fl.m))rows.push('<li><b>'+[...ts].map(t=>t==='maybe'?'may be swapped':t==='off'?'off the 3D pose':t==='jump'?'jumps in time':'swapped to fit').join(', ')+'</b>: '+p+(e2[p]!=null?' ('+(+e2[p]).toFixed(1)+' px)':'')+'</li>');
   for(const[p,sg]of Object.entries(fl.sugg))rows.push('<li>suggestion: '+p+' &mdash; '+sg.why+'</li>');
   $('#skinfo').innerHTML=(fl.approved?'<p><b>Approved frame</b>: shown with your sub-zones; never changed by the skeleton.</p>':'')+(rows.length?'<ul>'+rows.join('')+'</ul>':'<p>No skeleton flags on this frame.</p>');
