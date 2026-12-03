@@ -772,3 +772,18 @@ Yoke: SNES 38 inner / 45 outer (Abdul t1676u); PC 163 inner, 162/161/159 outer; 
 Each part gets a `conf_parts` score. A spatial pass then raises or lowers it: blade under the same-side skate, sock stripe above the same-side skate, arm stripe next to the same-side glove or hand, pant stripe between waist and sock, eyes inside the face or helmet bbox. Mean `conf_parts` after that pass: 94G 0.7654→0.7827, 93G 0.5424→0.5671, 94S 0.6721→0.6878, 95 PC 0.7761→0.793. Contiguity (one 8-connected region per part, except a stick split by hands) remains 0.
 
 Sample 91 (`samples/91_subzones_new_parts_overview.png`) is a few frames per game with the new parts tinted, plus a legend.
+
+## Genesis stripes and yoke, learned (GEO-45, 3 Dec 2026)
+
+Abdul: Genesis has no independent stripe colour zones like PC, but the stripes must still be detected separately. `scripts/genesis_stripes_ml.py` learns them from frames where they are known.
+
+- Pairs: 94G frame N is linked to 95 PC frame N-1 (`frame_matches.json`, both directions, score >= 0.7). Each pair is aligned by the integer offset that maximises the silhouette overlap (IoU); pairs under 0.8 are dropped. PC stripe and yoke pixels (from the PC auto detections) are carried onto the Genesis frame, keeping only pixels that are plausible Genesis stripe colours (never black, skin, stick, shadow, blade, or an already-labelled part). 558 pairs were used (554 94G, 4 93G). 94S gives 0 pairs: the 94S frames in the tagger are exclusives, so no 94S frame has a Genesis partner with pixels on both sides.
+- Model: two gradient-boosted classifiers (scikit-learn). Features per pixel: palette index, position in the body box, row and column band structure, distance from the row/column edges of the body, run lengths, 3x3 and 5x5 neighbours, height relative to the head bottom, skates and gloves, distance and offset to the known parts (glove, skate, blade, pad, face, helmet, eyes), facing, orientation, goalie flag and animation family. Stage 2 adds neighbourhood and whole-frame summaries of the stage-1 probabilities.
+- Classes are not sided in training (so mirrored pairs cannot confuse it). Left/right is decided afterwards from the facing (same right-vector as skates and gloves); each part is one contiguous (8-connected) region; two regions on the sides of the body become R and L.
+- Held-out test: 20% of the paired frames, split by frame. Decoded (contiguous) pixel precision / recall: waist 0.56/0.53, arm 0.59/0.29, pant 0.35/0.10, sock 0.57/0.64, inner yoke 0.82/0.78, outer yoke 0.80/0.79. Left/right agreement with the PC source on non-mirrored held-out pairs: arm 0.93, pant 0.50, sock 0.88. All numbers are in `data/genesis_stripes_ml.json`. The targets are auto-detected PC stripes, so they carry noise; pants are the weakest part.
+- Order of the pipeline: `detect_subzones.py`, then `genesis_stripes_ml.py` (rewrites the 94G and 93G auto files; it replaces the single Genesis `yoke_outer`), then `subzones_eval.py`. Learned parts have `conf_parts` capped at 0.9 and the frame flag "stripes/yoke learned from linked PC frames".
+- Sample 92 (`samples/92_genesis_stripes_learned.png`, `scripts/genesis_stripes_ml_image.py`): held-out 94G frames with learned stripes tinted beside the paired PC frame.
+
+## Goalies have no helmet (GEO-45, 3 Dec 2026)
+
+Abdul: goalies have a mask, and the mask is their whole head. `helmet` now applies to players only. On goalie frames, cap-coloured head pixels that touch the mask join the mask (one contiguous region); with no mask found, the head region becomes the mask. `sb_check` asserts no goalie frame has a helmet.
