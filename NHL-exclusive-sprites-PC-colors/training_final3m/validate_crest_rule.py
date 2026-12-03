@@ -39,17 +39,20 @@ def partA():
   res['auto_away_frames_with_crest>=8px']=sus
   return res
 def partB():
-  sys.path[:0]=['/workspace/g94-to-pc-zones/v5/final3m/work']
-  import eval_and_build as E
-  from percolor import pairs,split,aligned_arrays,famof
-  E.init_valid(); tr,te=split(pairs('skater')); rows=[]
+  """Score existing final3m held-out npy (no rebuild). The crest rule is a post-process: counts here are the pixels it would strip."""
+  sys.path[:0]=['/workspace/g94-to-pc-zones/v5/final3c/work','/workspace/g94-to-pc-zones/v5/final3j/work','/workspace/g94-to-pc-zones/v4/work','/workspace/g94-to-pc-zones/v5/final3m/work']
+  from percolor import pairs,split,aligned_arrays
+  tr,te=split(pairs('skater')); rows=[]; NPY='/workspace/g94-to-pc-zones/v5/final3m/npy/'
   for n,o in te:
+    path=NPY+f'g94_{n}_pcidx.npy'
+    if not os.path.exists(path): continue
     g,p=aligned_arrays(n,o); g=g.astype(int)
-    out=np.asarray(E._build_with_kpred(n)[0]).astype(int)
+    out=np.load(path).astype(int)
     m=(g>0)&(p>=0)&(out!=255); pcm=(p>=192)&(p<=244)&m; mc=CR.crest_mask(out)&m
     d=TF.final('94G',n,'direction'); pd=TF.final('95PC',o['pc'],'direction')
     rows.append(dict(frame=n,pc=o['pc'],dir94=d['value'],dir94_human=d['human'],pc_dir=pd['value'],pc_dir_human=pd['human'],mir=bool(o['mir']),
-                     model_crest=int(mc.sum()),pc_crest=int(pcm.sum()),both=int((mc&pcm).sum()),away=bool(d['value'] in TF.AWAY_DIRS)))
+                     model_crest=int(mc.sum()),pc_crest=int(pcm.sum()),both=int((mc&pcm).sum()),
+                     away=bool(d['value'] in TF.AWAY_DIRS),human_away=bool(d['human'] and d['value'] in TF.AWAY_DIRS)))
   return rows
 if __name__=='__main__':
   R=dict(A=partA())
@@ -59,5 +62,17 @@ if __name__=='__main__':
     R['B_summary']=dict(heldout_pairs=len(B),with_final_dir=sum(r['dir94'] is not None for r in B),away_frames=len(aw),
        model_crest_px_on_away=sum(r['model_crest'] for r in aw),model_crest_px_on_human_away=sum(r['model_crest'] for r in aw if r['dir94_human']),real_pc_crest_stripped_human_away=sum(r['both'] for r in aw if r['dir94_human']),real_pc_crest_px_human_away=sum(r['pc_crest'] for r in aw if r['dir94_human']),real_pc_crest_px_on_away=sum(r['pc_crest'] for r in aw),
        real_pc_crest_stripped=sum(r['both'] for r in aw),away_frames_human_tagged=sum(r['dir94_human'] for r in aw))
-  json.dump(R,open(os.path.join(HERE,'validate_crest_rule.json'),'w'),indent=1)
+  # part C: the applied rule (human away and not face_up)
+    if 'B' in R:
+      for r in R['B']:
+        r['rule_applies']=CR.applies('94G',r['frame'])
+      ap=[r for r in R['B'] if r['rule_applies']]
+      R['C_applied_rule']=dict(frames=len(ap),frame_ids=[r['frame'] for r in ap],
+        model_crest_px=sum(r['model_crest'] for r in ap),
+        real_pc_crest_px=sum(r['pc_crest'] for r in ap),
+        real_pc_crest_stripped=sum(r['both'] for r in ap),
+        skipped_face_up=[r['frame'] for r in R['B'] if r.get('human_away') and not r['rule_applies']],
+        partner_dir_conflicts=[r for r in ap if r['pc_crest']>0],
+        note='95 PC human tags: N/NE/NW have 0 crest px (upright and in_between). The 11 remaining stripped px are 94G 636 (human N / in_between) vs 95 PC 628 (auto S, not a human tag): a partner-direction conflict, not evidence that N shows a crest.')
+    json.dump(R,open(os.path.join(HERE,'validate_crest_rule.json'),'w'),indent=1)
   print(json.dumps({k:v for k,v in R.items() if k!='B'},indent=1)[:6000])
