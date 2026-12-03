@@ -134,11 +134,12 @@ def vs_pc_row_mask(c,p,g,sm):
 
 
 def apply_orient_crest(out, game, n):
-  """Orientation is a classifier feature and a crest prior, not a hard pixel edit.
-  A hard 'back/qback => strip crest' rule was tried on held-out 94G and rejected:
-  111 of 148 stripped pixels were correct 95 PC crest (full 5x4 logos on unique-anim
-  dir 3/4/5 frames). paste_crest in run3g remains the placement rule."""
-  return out, 0
+  """Hard crest rule on Abdul's direction tags (3 Dec 2026, tags are final): on a frame he tagged as facing away (N, NE, NW) the crest
+  pixels (192-244) become the surrounding jersey zone. Frames without a human direction keep the model's crest: the old rule that used
+  the visual/animation orientation stripped 111 of 148 real held-out crest pixels (crest_rule_ablation.json), see
+  validate_crest_rule.json for the check of the human-tag rule. paste_crest in run3g remains the placement rule for every other frame."""
+  from crest_rule import strip_crest
+  return strip_crest(np.asarray(out), game, n, famof=lambda a: __import__('percolor').famof(a))
 
 def crest_acc_row(c, p, g):
   """Pixel crest-zone (192-244) counts vs the 95 PC partner."""

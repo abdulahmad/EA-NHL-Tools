@@ -5,6 +5,8 @@ import os,re,sys,json,math,collections
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 
+from tags_final_loader import TF   # Abdul's tags are final: a human direction / orientation replaces the SPA-table + visual guess
+
 sys.path[:0]=[
   '/workspace/g94-to-pc-zones/v5/final3m/work',
   '/workspace/g94-to-pc-zones/v5/final3k/work',
@@ -304,6 +306,26 @@ def combine(anim, vis):
   return dict(dir=d, dir_name=DIR_NAME.get(d,'unknown'), body=body, yaw=yaw,
               near_arm=near, crest=crest, conf=round(float(conf),3), source=src)
 
+BODY_OF_DIR={0:'front',1:'qfront_right',2:'side_right',3:'qback_right',4:'back',5:'qback_left',6:'side_left',7:'qfront_left'}
+CREST_OF_BODY={'front':'visible','qfront_right':'visible','qfront_left':'visible','side_right':'partial','side_left':'partial',
+               'back':'none','qback_right':'none','qback_left':'none'}
+NEAR_OF_BODY={'qfront_right':'right','side_right':'right','qback_right':'right','qfront_left':'left','side_left':'left','qback_left':'left'}
+def apply_human(rec):
+  """Abdul's direction / orientation tags are final (tags_final.py): they replace the SPA-table + visual facing of the record.
+  Direction -> dir, body, yaw, near arm and crest from the facing (same mapping as combine() for a unique animation facing).
+  Orientation is recorded as orient / orient_src for the consumers. Untagged frames keep the table + visual result.
+  The replaced values are kept in rec['replaced'] so the change can be audited."""
+  g,n=rec['game'],rec['frame']
+  d=TF.final(g,n,'direction'); o=TF.final(g,n,'orientation')
+  if o['value']: rec['orient']=o['value']; rec['orient_src']='human' if o['human'] else o['src']
+  if d['human'] and d['value'] in TF.OLD_DIR:
+    k=TF.OLD_DIR[d['value']]; body=BODY_OF_DIR[k]
+    new=dict(dir=k,dir_name=DIR_NAME[k],body=body,yaw=k*45,near_arm=NEAR_OF_BODY.get(body,'unknown'),crest=CREST_OF_BODY[body],conf=1.0,source='human tag')
+    if (rec.get('dir'),rec.get('crest'),rec.get('source'))!=(new['dir'],new['crest'],new['source']):
+      rec['replaced']={x:rec.get(x) for x in ('dir','body','crest','conf','source')}
+    rec.update(new); rec['tag_dir']=d['value']
+  return rec
+
 def main():
   print('parsing SPA tables…')
   a94=parse_spas('/workspace/spanames/NHL94Genesis/src/frames94.asm')
@@ -344,6 +366,7 @@ def main():
              visual=dict(body=vis['body'], yaw=vis['yaw'], face_side=vis['face_side'],
                          vis_dir=vis.get('vis_dir'), vis_conf=vis['vis_conf'],
                          crest=vis['crest'], cues=vis['cues']))
+    apply_human(rec)
     records[(game,int(n))]=rec
     return rec
 
@@ -428,4 +451,11 @@ def main():
   return records, T94, T93, pc_dirs, val, sk
 
 if __name__=='__main__':
-  main()
+  if '--human-only' in sys.argv:
+    # patch an existing orientation_table.json with Abdul's tags (no SPA / visual rebuild): python3 build_orientation.py --human-only
+    T=json.load(open(OUT+'orientation_table.json')); ch=collections.Counter()
+    for r in T:
+      before=(r.get('dir'),r.get('crest'),r.get('source')); apply_human(r)
+      if 'replaced' in r and before!=(r['dir'],r['crest'],r['source']): ch[(r['game'],'dir' if before[0]!=r['dir'] else 'crest' if before[1]!=r['crest'] else 'source')]+=1
+    json.dump(T,open(OUT+'orientation_table.json','w'),indent=1); print('patched',len(T),dict(ch))
+  else: main()
