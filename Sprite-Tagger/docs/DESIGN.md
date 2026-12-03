@@ -247,13 +247,8 @@ the sidebar player's origin-anchored union box and tick timing; one clock (`AM.c
 
 ### Colour map
 
-`cm.js`. A simple view that maps each 94S and Genesis (93G / 94G) colour index to one 95 PC zone, saved in
-`data/colour_zone_map.json`. Prefills come from `palettes/zone_map.json` and the existing backport tables
-(`scripts/build_colour_zone_map.py`); Abdul corrects them in the tool. Swatches and the preview use Abdul's
-palettes only (95 PC guide, Genesis fight PSD, 94S guide), never zone-view / debug colours. The preview
-recolours a picked frame through the map beside the original; unmapped pixels keep the original palette.
-Save writes only the map file. Frame pixels and tags are never changed. Unsaved work is included in the
-same leave prompt as tags, Colour Zones and the Animation Map.
+`cm.js`, version 2. Direction is 95 PC → 94 Genesis and 95 PC → 94 SNES: each 95 PC colour zone maps to one console zone (many-to-one). `data/colour_zone_map.json` stores `pc_to_genesis`, `pc_to_snes`, `reverse_priority` (which PC zone supplies a console→PC recolour) and `names` (overrides of `zones/*.json`, shown wherever zones are listed). Prefills are converted from the v1 file and from `palettes/pc_to_genesis_map.json`; they are not new guesses. The preview places a 95 PC sprite beside a linked Genesis or SNES frame (Animation Map approved SPA alignment, then census matches), origin-centred, with a platform label on each panel. Every PC zone is outlined; the selected PC zone and the console zone it maps to use a bright yellow / black dashed highlight (no red or green chrome). Each side has the same palette list as the rest of the tagger (except zone-view / debug index colours), including team palettes and ported palettes that recompute from the live mapping. Defaults: 95 PC guide and Abdul's Genesis fight-PSD palette. Save writes only the map file. Frame pixels and tags are never changed. Unsaved work is included in the same leave prompt as tags, Colour Zones and the Animation Map.
+
 
 ### Adjacency rules
 
