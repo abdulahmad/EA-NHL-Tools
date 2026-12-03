@@ -386,3 +386,24 @@ A style value `goalie_style` of GENESIS, SNES or PC selects:
 
 Open items (not decoded here): 94S `goalieacc.asm` turning, 94S crease-spot geometry beyond `cmp #$00E4`, and the
 save logic itself (`goaliesave`, `puckgoalie`; the 94 PC lineage page has the roll tables for 93G through 94 PC).
+
+## Gap list (phase 2)
+
+One line per area, with what is already written down and what is missing. "Lineage" means one of the pages linked at
+the top.
+
+| Area | Status |
+|---|---|
+| Checking and collisions | Lineage: 94 PC and 95 PC check animations and fall rules compared with the consoles. Missing: check power, hit chance and fall odds per game (`checkcheck`, `checkint`), board and bench check triggers, 94S "harder hitting defenders". |
+| Passing and flip passes | Lineage: pass speed formulas for 93G / 94 PC; 95 PC drop pass. Missing: 94G / 94S / 95 PC pass speed, receiver choice (`dopass`), pass lanes, flip pass input and lift per game. |
+| Shooting (non-one-timer) | Lineage: `doshot` formula for 93G, 94G, 94 PC and 95 PC. Missing: 94S `doshot` constants ($2570 scaling, perfect-shot test) against 94G ($5249), slap vs wrist, shot lane and shot-block hooks. |
+| AI (skaters) | Lineage: roles table (95 PC). Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
+| Goalie saves | Lineage: roll tables for 93G through 94 PC. Missing: 94S positioning and save list in full, 94G vs 95 PC save-frame values, poke and knee-hold odds (not measured). |
+| Penalty shots and shootout | Lineage: 94G / 94S have `PenShotChk`; 95 PC uses 94G path code with a different trigger. Missing: trigger conditions side by side, shot-speed floor, goalie behaviour. |
+| Line changes and energy | Lineage: 95 PC page lists them as "not compared" to the consoles. Missing: change timing, energy drain and recovery constants (`getpde`, `setpde`), line-change input, "automatic line changes" option. |
+| Frame-rate and `d7` | Lineage: 24 steps per second on the PC, `d7` on the consoles, stated per step. Missing: the real `d7` on NTSC / PAL (a measurement), and how it should map to a fixed-step C port, which decides every "per call" number on this page. |
+| Crowd boost | Code seen: 94G adds +2 agility and speed (`sflags8` bit 1 / `sflags7` bit 6) in `playeracc`; 94S has `CwdExciteLvl`. Missing: 94S and PC equivalents, what sets the flags. |
+| Puck physics | Lineage: friction, gravity, puck-glue constants for some games. Missing: puck friction and bounce per game, wall rebounds. |
+| Penalties and injuries | Lineage: 95 PC page. Missing: odds and durations per game. |
+| Faceoffs | Not documented per game. |
+| 95S physics | Not traced (Lineage "Limits"). |
