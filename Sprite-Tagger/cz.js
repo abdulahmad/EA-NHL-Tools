@@ -271,10 +271,16 @@ function czSprite1x(f){
   const ctx=cv.getContext('2d');const im=ctx.createImageData(fr.w,fr.h);const d=im.data;
   const hl=CZ.hl,dim=$('#czdim').checked&&hl.length>0,showL=$('#czlabels').checked;
   const lab=showL?czMasks(f):null;const lc=lab?lab.keys.map(czLabCol):null;const sug=lab?lab.keys.map(k=>!CZ.sb&&S.cz.labels[f][k].state==='suggested'):null;
+  const amt=czDimAmt(),act=CZ.sb&&CZ.sub?CZ.sub:null;
+  const dimTo=(c,a)=>{const y=(c[0]*.3+c[1]*.59+c[2]*.11)*.28+16;return a>=1?[y,y,y]:a<=0?c:c.map(ch=>ch+(y-ch)*a)};
+  const hiTo=(c,a)=>c.map(x=>Math.min(255,Math.round(x+(255-x)*0.35*a)));
   for(let i=0;i<fr.px.length;i++){const v=fr.px[i];if(v===S.tr){d[i*4+3]=0;continue}
     let c=S.pal[v];const h=hl.length?hl.indexOf(v):-1;
-    if(h>=0)c=CZ.sb?[255,255,255]:CZ_HL[h%CZ_HL.length];else if(dim){const y=(c[0]*.3+c[1]*.59+c[2]*.11)*.28+16,a=czDimAmt();c=a>=1?[y,y,y]:a<=0?c:c.map(ch=>ch+(y-ch)*a)}
-    if(lab&&lab.m[i]&&(!hl.length||h>=0||!dim)){const j=lab.m[i]-1;c=lc[j];if(sug[j])c=c.map(x=>x*.55)}
+    if(h>=0)c=CZ.sb?[255,255,255]:CZ_HL[h%CZ_HL.length];else if(dim)c=dimTo(c,amt);
+    if(lab&&lab.m[i]&&(!hl.length||h>=0||!dim||(CZ.sb&&act))){const j=lab.m[i]-1;c=lc[j];
+      if(CZ.sb&&dim&&act){const id=lab.keys[j].slice(lab.keys[j].indexOf('/')+1);c=id===act?hiTo(c,amt):dimTo(c,amt)}
+      else if(sug[j])c=c.map(x=>x*.55)}
+    else if(CZ.sb&&dim&&act)c=dimTo(c,amt);
     d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=255}
   ctx.putImageData(im,0,0);CZ.cache.set(f,{ver:CZ.ver,cv});return cv}
 function czDraw(){if(!CZ.need){CZ.need=true;requestAnimationFrame(czPaint)}}
@@ -374,8 +380,8 @@ function czSelKey(key){
     for(const k of keys){const e=L[k];if(!e)continue;any=1;for(const[a,l]of e.runs||[])for(let i=0;i<l;i++)m[a+i]=1}
     if(any&&m.some(x=>x))CZ.sel.set(f,m)}}
 function czPickSub(key,toggle){
-  if(toggle&&CZ.sub===key){CZ.sub=null;czPanel();czInfo();return}
-  CZ.sub=key;czSelKey(key);czPanel();czInfo();czDraw()}
+  if(toggle&&CZ.sub===key){CZ.sub=null;if(CZ.sb)CZ.ver++;czPanel();czInfo();czDraw();return}
+  CZ.sub=key;czSelKey(key);if(CZ.sb)CZ.ver++;czPanel();czInfo();czDraw()}
 function czRegion(x0,y0,x1,y1,test){const hits=new Map();if(czNeedZone())return hits;const{cw,ch}=CZ.box;
   const c0=Math.max(0,Math.floor(x0/cw)),c1=Math.min(CZ.cols-1,Math.floor(x1/cw)),r0=Math.max(0,Math.floor(y0/ch)),r1=Math.floor(y1/ch);
   for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const k=r*CZ.cols+c;if(k>=CZ.frames.length)continue;const f=CZ.frames[k],fr=S.frames[f];const[sx,sy]=czSpriteXY(k,f);
@@ -616,7 +622,8 @@ function czInfo(){
   else if(h)s='<b>#'+h.f+'</b>';
   else s='Mouse wheel zooms around the cursor. Pinch or Ctrl+wheel also zoom. Two-finger drag (including sideways) pans, as do Space / middle-drag / Hand. Shift = add, Alt = subtract.';
   const n=czSelCount();const cur=czSubOf(CZ.sub);
-  $('#czinfo').innerHTML='<span class="czleft">'+s+'</span><span class="czright">'+(n?'Selected <b>'+n+'</b> px in '+CZ.sel.size+' sprite(s)  \u2022  ':'')+(cur?'Active sub-name: <b>'+cur.zone+' \u00B7 '+esc(cur.s.name)+'</b> (auto-applies)':'Label: <i>none</i>')+'</span>';
+  const curName=cur?((cur.zone!=null?cur.zone+' \u00B7 ':'')+cur.s.name):null;
+  $('#czinfo').innerHTML='<span class="czleft">'+s+'</span><span class="czright">'+(n?'Selected <b>'+n+'</b> px in '+CZ.sel.size+' sprite(s)  \u2022  ':'')+(curName?'Active sub-name: <b>'+esc(curName)+'</b> (auto-applies)':'Label: <i>none</i>')+'</span>';
   const ap=$('#czapply');
   ap.textContent=cur?'Auto \u2192 '+(cur.s.name.length>16?cur.s.name.slice(0,15)+'\u2026':cur.s.name):'Apply';
   ap.dataset.tip=cur?'"'+cur.s.name+'" is active: Rectangle, Polygon and Magic apply to it immediately (Replace/Add assign, Subtract removes). Apply is optional if you already have a selection.':'Give the selected pixels the current sub-name label (only pixels of that label\'s zone)';

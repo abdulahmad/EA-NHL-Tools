@@ -9,8 +9,8 @@ def ok(c,msg):
 def sha(p):return hashlib.sha256(open(os.path.join(ROOT,p),'rb').read()).hexdigest()
 before={p:sha(p) for p in ['data/94g.tags.json','data/95pc.tags.json','frames/94g.frames.json','data/94g.zones.json']}
 SCH=json.load(open(os.path.join(ROOT,'data','subzones_schema.json')))
-ok(list(SCH['subs'])==['skate_R','skate_L','glove_R','glove_L','stick_tape','eye','catcher','blocker','mask','pad_R','pad_L'],'schema lists the player and goalie sub-zones')
-ok(all(SCH['subs'][k]['for']==['goalie'] for k in ('catcher','blocker','mask','pad_R','pad_L')) and SCH['subs']['glove_R']['for']==['player'],'goalie parts are goalie-only, gloves are player-only')
+ok(list(SCH['subs'])==['skate_R','skate_L','skate_blade_R','skate_blade_L','glove_R','glove_L','stick_tape','eye','catcher','blocker','mask','pad_R','pad_L'],'schema lists the player and goalie sub-zones, including skate blades')
+ok(all(SCH['subs'][k]['for']==['goalie'] for k in ('catcher','blocker','mask','pad_R','pad_L')) and SCH['subs']['glove_R']['for']==['player'] and SCH['subs']['skate_blade_R']['for']==['player','goalie'] and SCH['subs']['eye']['zones']['94G']==[34,45] and SCH['subs']['eye']['zones']['95PC']==[0,140],'goalie parts are goalie-only, gloves are player-only, blades are both, eye indexes are 34/45 and 0/140')
 for g in ('94g','93g','94s','95pc'):
     d=json.load(open(os.path.join(ROOT,'data','subzones_%s.auto.json'%g)))
     ok(d['format']=='nhl-sprite-subzones-auto' and len(d['frames'])>20 and d['review_order'][0]==min(d['frames'],key=lambda f:(d['frames'][f]['conf'],int(f))),'%s detections: %d frames, review order starts at the lowest confidence'%(g,len(d['frames'])))
@@ -35,6 +35,18 @@ with sync_playwright() as p:
     ok(pg.evaluate("()=>sbPartList().includes('catcher')&&sbPartList().includes('glove_R')"),'with players and goalies shown the part list has both glove sets')
     pg.evaluate("()=>{SB.part='skate_R';sbSetList()}");nl=pg.evaluate("()=>SB.list.length")
     ok(nl>10 and pg.evaluate("()=>SB.list.every(f=>sbHas(f,'skate_R'))"),'picking a part lists only frames that have it (%d frames)'%nl)
+    ok(pg.evaluate("()=>$('#sbpart').value")=='skate_R','the Part filter in the toolbar matches the selected part')
+    lo=pg.evaluate("()=>SB.list.slice(0,5).map(f=>sbConf(f))")
+    pg.evaluate("()=>{$('#sborder').value='confhi';SB.order='confhi';sbSetList()}")
+    hi=pg.evaluate("()=>SB.list.slice(0,5).map(f=>sbConf(f))")
+    ok(hi==sorted(hi,reverse=True) and hi[0]>=lo[0],'High confidence first puts the highest-confidence frames first')
+    pg.evaluate("()=>{$('#sborder').value='conf';SB.order='conf';sbSetList()}")
+    # dim + outline: with a part selected, the canvas has a white outline and dimmed non-part pixels
+    pg.evaluate("()=>{$('#sbdim').checked=true;$('#sbdimamt').value='100';sbSyncDimUI();sbGridDraw()}")
+    outline=pg.evaluate("""()=>{const cv=$('#sbgrid .sbcell canvas');if(!cv)return 0;const im=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;let n=0;for(let i=0;i<im.length;i+=4)if(im[i]>240&&im[i+1]>240&&im[i+2]>240)n++;return n}""")
+    ok(outline>8,'with a part selected, a white outline is drawn around that part (%d white px)'%outline)
+    pg.evaluate("()=>{$('#sbdim').checked=true;$('#sbdimamt').value='80';sbSyncDimUI();sbGridDraw()}")
+
     cells=pg.locator('#sbgrid .sbcell');cells.nth(0).click();cells.nth(3).click(modifiers=['Shift'])
     ok(pg.evaluate("()=>SB.sel.size")==4,'click + Shift+click selects a range of 4 frames')
     pg.click('#sbapprsel');ok(pg.evaluate("()=>[...SB.list].length")<nl and pg.evaluate("()=>SB.sel.size")==0,'Approve selected approves them together and clears the selection')
@@ -47,8 +59,11 @@ with sync_playwright() as p:
     pg.evaluate("(f)=>{SB.show='all';$('#sbshow').value='all';sbSetList(f)}",f0)
     pg.locator('#sbgrid .sbcell[data-k="%d"]'%pg.evaluate("(f)=>SB.list.indexOf(f)",f0)).dblclick()
     ok(pg.evaluate("()=>CZ.sb&&CZ.open&&!SB.open&&$('#sbview').hidden&&!$('#czview').hidden"),'double-click a frame opens the Colour Zones editor in sub-zone mode')
-    ok(pg.evaluate("()=>$$('#sbparts .sbpart').length")==6,'the part list (right skate ... eye) is in the sidebar, not on the canvas')
+    ok(pg.evaluate("()=>$$('#sbparts .sbpart').length")==8,'the part list (right skate ... eye, including blades) is in the sidebar, not on the canvas')
     ok(pg.is_visible('#sbclean2') and pg.is_visible('#czcv'),'clean frame beside the editor canvas')
+    ok(pg.evaluate("()=>{const h=$$('#czside h3').map(x=>x.textContent);return h[0]&&h[0].toLowerCase().includes('parts')}"),'the per-sprite parts list is at the top of the editor sidebar')
+    ok(pg.locator('#czside .czlab tr').count()>0,'the per-sprite parts table has a row per part')
+
     ok(pg.evaluate("()=>['czcv'].every(i=>!!$('#'+i))&&['Hand','Pencil','Eraser','Rectangle','Polygon','Magic'].every(n=>$$('#cztools button').some(b=>b.textContent.includes(n)))"),'same toolset: Hand, Pencil, Eraser, Rectangle, Polygon, Magic')
     ok(pg.evaluate("()=>$$('#czmodes button').length")>=3,'Replace / Add / Subtract modes are there')
     ok(pg.evaluate("(f)=>S.cz.sbsynth&&Object.keys(S.cz.labels[f]).length>0",f0),'detected parts are shown as suggested labels')
@@ -63,6 +78,14 @@ with sync_playwright() as p:
     ok(pg.evaluate("()=>getComputedStyle($('#tip')||document.body).display")!='none' and any(s in (pg.evaluate("()=>($('#tip')||{}).textContent||''")) for s in ('skate','glove','tape','eye')),'hover tooltip names the part instantly')
     pg.locator('#sbparts .sbpart[data-key="glove_R"]').click()
     ok(pg.evaluate("()=>CZ.sub")=='glove_R','click a part in the list makes it active')
+    ok('undefined' not in (pg.evaluate("()=>($('#czinfo')||{}).textContent||''") or '') and 'right glove' in (pg.evaluate("()=>($('#czinfo')||{}).textContent||''") or '').lower(),'status bar names the active part, not undefined')
+    # click a row in the per-sprite parts table to select that part
+    first_id=pg.evaluate("()=>($('#czside .czlab tr')||{}).dataset.id")
+    if first_id:
+        pg.locator('#czside .czlab tr').first.click();pg.wait_for_timeout(50)
+        ok(pg.evaluate("()=>CZ.sub")==first_id,'clicking a row in the per-sprite parts list selects that part')
+        pg.locator('#sbparts .sbpart[data-key="glove_R"]').click()
+
     x,y=pg.evaluate(POS,[f0,tgt['i']]);pg.mouse.move(x-2,y-2);pg.mouse.down();pg.mouse.move(x+2,y+2,steps=4);pg.mouse.up()
     pg.wait_for_timeout(100)
     ok(pg.evaluate("([f,i])=>czGetLab(f,i)",[f0,tgt['i']])==str(tgt['v'])+'/glove_R','select a pixel with Rectangle and Apply assigns it to the active part (no Apply needed)')

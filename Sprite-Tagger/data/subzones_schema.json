@@ -1,7 +1,7 @@
 {
   "format": "nhl-subzone-schema",
-  "version": 3,
-  "about": "Generic sub-zone layer on top of the palette colour zones (GEO-45). A sub-zone belongs to one parent colour zone and names a part of the sprite inside it. Detections (data/subzones_<game>.auto.json) and approved data (data/subzones_<game>.json) both store, per frame, runs [start,len] over the row-major frame bitmap, keyed by sub-zone id; the approved file also stores a per-frame status (approved or edited). A frame with no approved entry is status auto. Frame pixels and tag files are never changed. Later steps add entries to 'subs' (and a 'parents' entry when they refine another colour zone) and reuse the same detector engine, review mode and files. Each sub-zone has 'for': the classes it applies to (player, goalie). Goalies have catcher, blocker, mask, pad_R and pad_L instead of glove_R and glove_L. 'zones' lists, per game, the palette indices a sub-zone's pixels may have (the colour zones it lives in).",
+  "version": 4,
+  "about": "Generic sub-zone layer on top of the palette colour zones (GEO-45). A sub-zone belongs to one parent colour zone and names a part of the sprite inside it. Detections (data/subzones_<game>.auto.json) and approved data (data/subzones_<game>.json) both store, per frame, runs [start,len] over the row-major frame bitmap, keyed by sub-zone id; the approved file also stores a per-frame status (approved or edited). A frame with no approved entry is status auto. Frame pixels and tag files are never changed. Later steps add entries to 'subs' (and a 'parents' entry when they refine another colour zone) and reuse the same detector engine, review mode and files. Each sub-zone has 'for': the classes it applies to (player, goalie). Goalies have catcher, blocker, mask, pad_R and pad_L instead of glove_R and glove_L. 'zones' lists, per game, the palette indices a sub-zone's pixels may have (the colour zones it lives in). Right and left skate blade (the runner at the bottom of each skate) are their own sub-zones for players and goalies; on Genesis and SNES they live in palette 33 (also used for the goalie mask and pads), on 95 PC in the blade shades 8, 11, 17, 28, 30, 31.",
   "left_right": "Always the player's own left and right, not the screen's. Direction is the way the sprite faces (N = up the screen, then clockwise), so the player's right on screen is r = (-fy, fx) for facing f: N = screen right, E = down the screen, S = screen left, W = up the screen. Frames are as stored (unflipped).",
   "parents": {
     "black": {
@@ -84,6 +84,72 @@
           0
         ]
       }
+    },
+    "skate_blade_R": {
+      "name": "right skate blade",
+      "short": "RB",
+      "colour": [
+        102,
+        204,
+        170
+      ],
+      "zones": {
+        "94G": [
+          33
+        ],
+        "93G": [
+          33
+        ],
+        "94S": [
+          33
+        ],
+        "95PC": [
+          8,
+          11,
+          17,
+          28,
+          30,
+          31
+        ]
+      },
+      "note": "The blade / runner at the bottom of the right skate. One contiguous region. Palette 33 on Genesis and SNES (33 is also the goalie mask and pads: only the bottom of the skate is taken as the blade); shades 8, 11, 17, 28, 30, 31 on 95 PC.",
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "skate_blade_L": {
+      "name": "left skate blade",
+      "short": "LB",
+      "colour": [
+        0,
+        110,
+        80
+      ],
+      "zones": {
+        "94G": [
+          33
+        ],
+        "93G": [
+          33
+        ],
+        "94S": [
+          33
+        ],
+        "95PC": [
+          8,
+          11,
+          17,
+          28,
+          30,
+          31
+        ]
+      },
+      "note": "The blade / runner at the bottom of the left skate. One contiguous region. Same colour zones as the right blade; left and right are a light and a dark bluish green (not next to red).",
+      "for": [
+        "player",
+        "goalie"
+      ]
     },
     "glove_R": {
       "name": "right glove",
@@ -181,7 +247,7 @@
       }
     },
     "eye": {
-      "name": "eye (black pixels)",
+      "name": "eye",
       "short": "E",
       "parent": "black",
       "part": "eye",
@@ -192,23 +258,27 @@
         255
       ],
       "step": 1,
-      "note": "Only where the eyes are black (some 95 PC frames, some Genesis frames). Step 2 splits it into right eye and left eye.",
+      "note": "At most two per frame. 94G/93G/94S: black (34) or helmet-dark 45 (the only helmet index used for pupils; 43 and 44 are the cap, not the eyes). 95 PC: brown (140) or black (0). Step 2 splits into right eye and left eye.",
       "for": [
         "player",
         "goalie"
       ],
       "zones": {
         "94G": [
-          34
+          34,
+          45
         ],
         "93G": [
-          34
+          34,
+          45
         ],
         "94S": [
-          34
+          34,
+          45
         ],
         "95PC": [
-          0
+          0,
+          140
         ]
       }
     },
@@ -444,7 +514,7 @@
     }
   ],
   "constraints": {
-    "rule": "Hard constraints: every sub-zone is one contiguous (8-connected) region per frame or absent; eyes at most two. The detector keeps the best whole component per part (and side) and leaves the rest unassigned with a flag.",
+    "rule": "Hard constraints: every sub-zone is one contiguous (8-connected) region per frame or absent; eyes at most two; one right skate blade and one left skate blade. The detector keeps the best whole component per part (and side) and leaves the rest unassigned with a flag.",
     "connectivity": 8
   }
 }

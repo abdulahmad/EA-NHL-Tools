@@ -2,35 +2,35 @@
  "bands": {
   "94G": {
    "frames": 771,
-   "review_first": 222,
-   "check": 301,
-   "likely": 248,
+   "review_first": 257,
+   "check": 325,
+   "likely": 189,
    "flagged_below": 0.5,
-   "no_black": 15
+   "no_black": 10
   },
   "93G": {
    "frames": 27,
-   "review_first": 26,
-   "check": 1,
+   "review_first": 25,
+   "check": 2,
    "likely": 0,
    "flagged_below": 0.5,
-   "no_black": 1
+   "no_black": 0
   },
   "94S": {
    "frames": 208,
-   "review_first": 166,
+   "review_first": 168,
    "check": 15,
-   "likely": 27,
+   "likely": 25,
    "flagged_below": 0.5,
    "no_black": 0
   },
   "95PC": {
    "frames": 951,
-   "review_first": 288,
-   "check": 339,
-   "likely": 324,
+   "review_first": 324,
+   "check": 386,
+   "likely": 241,
    "flagged_below": 0.5,
-   "no_black": 61
+   "no_black": 25
   }
  },
  "per_sub": {
@@ -44,8 +44,8 @@
     "pixels": 251
    },
    "eye": {
-    "frames": 76,
-    "pixels": 116
+    "frames": 148,
+    "pixels": 260
    },
    "glove_L": {
     "frames": 423,
@@ -74,12 +74,20 @@
    "skate_R": {
     "frames": 648,
     "pixels": 7794
+   },
+   "skate_blade_L": {
+    "frames": 393,
+    "pixels": 1641
+   },
+   "skate_blade_R": {
+    "frames": 384,
+    "pixels": 1556
    }
   },
   "93G": {
    "eye": {
-    "frames": 3,
-    "pixels": 4
+    "frames": 4,
+    "pixels": 6
    },
    "glove_L": {
     "frames": 1,
@@ -100,6 +108,14 @@
    "skate_R": {
     "frames": 17,
     "pixels": 331
+   },
+   "skate_blade_L": {
+    "frames": 21,
+    "pixels": 110
+   },
+   "skate_blade_R": {
+    "frames": 16,
+    "pixels": 85
    }
   },
   "94S": {
@@ -110,6 +126,10 @@
    "catcher": {
     "frames": 21,
     "pixels": 172
+   },
+   "eye": {
+    "frames": 8,
+    "pixels": 13
    },
    "glove_L": {
     "frames": 100,
@@ -139,6 +159,14 @@
     "frames": 174,
     "pixels": 2962
    },
+   "skate_blade_L": {
+    "frames": 135,
+    "pixels": 643
+   },
+   "skate_blade_R": {
+    "frames": 119,
+    "pixels": 512
+   },
    "stick_tape": {
     "frames": 78,
     "pixels": 277
@@ -154,8 +182,8 @@
     "pixels": 6449
    },
    "eye": {
-    "frames": 6,
-    "pixels": 10
+    "frames": 312,
+    "pixels": 481
    },
    "glove_L": {
     "frames": 510,
@@ -185,6 +213,14 @@
     "frames": 815,
     "pixels": 9257
    },
+   "skate_blade_L": {
+    "frames": 625,
+    "pixels": 3842
+   },
+   "skate_blade_R": {
+    "frames": 616,
+    "pixels": 3740
+   },
    "stick_tape": {
     "frames": 248,
     "pixels": 564
@@ -197,12 +233,12 @@
    "37": {
     "labelled_px": 24,
     "correct": 19,
-    "conf": 0.63
+    "conf": 0.598
    },
    "349": {
     "labelled_px": 43,
     "correct": 43,
-    "conf": 0.95
+    "conf": 0.902
    }
   },
   "labelled_px": 67,
@@ -217,16 +253,16 @@
    "agreement": 0.917,
    "by_confidence": {
     "0.5-0.7": {
-     "pairs": 120,
-     "agreement": 0.933
+     "pairs": 131,
+     "agreement": 0.969
     },
     "<0.5": {
-     "pairs": 89,
-     "agreement": 0.843
+     "pairs": 104,
+     "agreement": 0.827
     },
     "conf>=0.7": {
-     "pairs": 69,
-     "agreement": 0.986
+     "pairs": 43,
+     "agreement": 0.977
     }
    }
   },
@@ -237,16 +273,16 @@
    "agreement": 0.895,
    "by_confidence": {
     "0.5-0.7": {
-     "pairs": 51,
-     "agreement": 0.922
+     "pairs": 72,
+     "agreement": 0.931
     },
     "<0.5": {
-     "pairs": 54,
-     "agreement": 0.759
+     "pairs": 59,
+     "agreement": 0.78
     },
     "conf>=0.7": {
-     "pairs": 66,
-     "agreement": 0.985
+     "pairs": 40,
+     "agreement": 1.0
     }
    }
   },
@@ -256,6 +292,26 @@
    "disagree": 0,
    "agreement": 0.0,
    "by_confidence": {}
+  },
+  "blade": {
+   "pairs": 149,
+   "agree": 143,
+   "disagree": 6,
+   "agreement": 0.96,
+   "by_confidence": {
+    "0.5-0.7": {
+     "pairs": 52,
+     "agreement": 0.962
+    },
+    "<0.5": {
+     "pairs": 70,
+     "agreement": 0.943
+    },
+    "conf>=0.7": {
+     "pairs": 27,
+     "agreement": 1.0
+    }
+   }
   },
   "goalie_hands": {
    "pairs": 2,
@@ -275,10 +331,12 @@
   "per_game": {
    "94G": {
     "frames_checked": 771,
-    "regions_checked": 2383,
+    "regions_checked": 3232,
     "violations_per_part": {
      "skate_R": 0,
      "skate_L": 0,
+     "skate_blade_R": 0,
+     "skate_blade_L": 0,
      "glove_R": 0,
      "glove_L": 0,
      "stick_tape": 0,
@@ -293,10 +351,12 @@
    },
    "93G": {
     "frames_checked": 27,
-    "regions_checked": 44,
+    "regions_checked": 82,
     "violations_per_part": {
      "skate_R": 0,
      "skate_L": 0,
+     "skate_blade_R": 0,
+     "skate_blade_L": 0,
      "glove_R": 0,
      "glove_L": 0,
      "stick_tape": 0,
@@ -311,10 +371,12 @@
    },
    "94S": {
     "frames_checked": 208,
-    "regions_checked": 872,
+    "regions_checked": 1134,
     "violations_per_part": {
      "skate_R": 0,
      "skate_L": 0,
+     "skate_blade_R": 0,
+     "skate_blade_L": 0,
      "glove_R": 0,
      "glove_L": 0,
      "stick_tape": 0,
@@ -329,10 +391,12 @@
    },
    "95PC": {
     "frames_checked": 951,
-    "regions_checked": 3911,
+    "regions_checked": 5458,
     "violations_per_part": {
      "skate_R": 0,
      "skate_L": 0,
+     "skate_blade_R": 0,
+     "skate_blade_L": 0,
      "glove_R": 0,
      "glove_L": 0,
      "stick_tape": 0,
@@ -352,11 +416,11 @@
  "goalies": {
   "94G": {
    "frames": 212,
-   "review_first": 130,
-   "check": 69,
-   "likely": 13,
+   "review_first": 151,
+   "check": 55,
+   "likely": 6,
    "flagged_frames": 212,
-   "frames_with_unassigned_pixels": 80,
+   "frames_with_unassigned_pixels": 85,
    "frames_without_any_goalie_part": 75,
    "per_sub": {
     "blocker": {
@@ -386,16 +450,24 @@
     "skate_R": {
      "frames": 154,
      "pixels": 1006
+    },
+    "skate_blade_L": {
+     "frames": 61,
+     "pixels": 242
+    },
+    "skate_blade_R": {
+     "frames": 63,
+     "pixels": 202
     }
    }
   },
   "93G": {
    "frames": 4,
-   "review_first": 3,
-   "check": 1,
+   "review_first": 2,
+   "check": 2,
    "likely": 0,
    "flagged_frames": 4,
-   "frames_with_unassigned_pixels": 1,
+   "frames_with_unassigned_pixels": 3,
    "frames_without_any_goalie_part": 3,
    "per_sub": {
     "pad_L": {
@@ -409,13 +481,21 @@
     "skate_R": {
      "frames": 2,
      "pixels": 7
+    },
+    "skate_blade_L": {
+     "frames": 2,
+     "pixels": 6
+    },
+    "skate_blade_R": {
+     "frames": 2,
+     "pixels": 4
     }
    }
   },
   "94S": {
    "frames": 72,
-   "review_first": 66,
-   "check": 6,
+   "review_first": 68,
+   "check": 4,
    "likely": 0,
    "flagged_frames": 72,
    "frames_with_unassigned_pixels": 70,
@@ -428,6 +508,10 @@
     "catcher": {
      "frames": 21,
      "pixels": 172
+    },
+    "eye": {
+     "frames": 2,
+     "pixels": 3
     },
     "mask": {
      "frames": 66,
@@ -449,6 +533,14 @@
      "frames": 72,
      "pixels": 1597
     },
+    "skate_blade_L": {
+     "frames": 41,
+     "pixels": 147
+    },
+    "skate_blade_R": {
+     "frames": 40,
+     "pixels": 112
+    },
     "stick_tape": {
      "frames": 53,
      "pixels": 162
@@ -457,11 +549,11 @@
   },
   "95PC": {
    "frames": 298,
-   "review_first": 121,
-   "check": 134,
-   "likely": 43,
+   "review_first": 141,
+   "check": 135,
+   "likely": 22,
    "flagged_frames": 298,
-   "frames_with_unassigned_pixels": 212,
+   "frames_with_unassigned_pixels": 221,
    "frames_without_any_goalie_part": 29,
    "per_sub": {
     "blocker": {
@@ -473,8 +565,8 @@
      "pixels": 6449
     },
     "eye": {
-     "frames": 1,
-     "pixels": 1
+     "frames": 11,
+     "pixels": 16
     },
     "mask": {
      "frames": 244,
@@ -495,6 +587,14 @@
     "skate_R": {
      "frames": 240,
      "pixels": 1961
+    },
+    "skate_blade_L": {
+     "frames": 133,
+     "pixels": 789
+    },
+    "skate_blade_R": {
+     "frames": 133,
+     "pixels": 713
     },
     "stick_tape": {
      "frames": 156,
