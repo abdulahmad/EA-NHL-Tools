@@ -14,6 +14,10 @@ ok(all(SCH['subs'][k]['for']==['goalie'] for k in ('catcher','blocker','mask','p
 for g in ('94g','93g','94s','95pc'):
     d=json.load(open(os.path.join(ROOT,'data','subzones_%s.auto.json'%g)))
     ok(d['format']=='nhl-sprite-subzones-auto' and len(d['frames'])>20 and d['review_order'][0]==min(d['frames'],key=lambda f:(d['frames'][f]['conf'],int(f))),'%s detections: %d frames, review order starts at the lowest confidence'%(g,len(d['frames'])))
+for g in ('94g','93g','94s','95pc'):
+    d=json.load(open(os.path.join(ROOT,'data','subzones_%s.auto.json'%g)))['frames']
+    gl=[e for e in d.values() if set(e['px'])&{'mask','catcher','blocker','pad_R','pad_L'}]
+    ok(gl and not any('helmet' in e['px'] for e in gl),'%s: %d goalie frames, none has a helmet (the mask is the whole head)'%(g,len(gl)))
 with sync_playwright() as p:
     ex=os.environ.get('CHROME') or (sorted(glob.glob(os.path.expanduser('~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome')))[-1:] or [None])[0]
     b=p.chromium.launch(executable_path=ex)
@@ -22,6 +26,7 @@ with sync_playwright() as p:
     for game in ('94G','95PC','94S','93G'):
         pg.goto(U+'?game='+game);pg.wait_for_selector('.cell',timeout=30000)
         pg.evaluate("()=>{$$('.cls').forEach(c=>c.checked=true);$('#layer').value='class';$('#layer').onchange({target:$('#layer')})}")
+        ok(pg.evaluate("()=>$('#palmode').value")=={'94G':'abdulgen','93G':'abdulgen','94S':'snesguide','95PC':'pcguide'}[game],'%s: default palette on load is %s'%(game,pg.evaluate("()=>$('#palmode').value")))
         pg.click('#sbbtn');pg.wait_for_function("()=>SB.open&&SB.list.length>0",timeout=15000)
         r=pg.evaluate("()=>({n:SB.list.length,c:SB.list.slice(0,6).map(f=>sbConf(f)),vis:!$('#sbview').hidden,w:($('#sbgrid .sbcell canvas')||{}).width,w2:$$('#sbgrid .sbcell').length})")
         ok(r['vis'] and r['n']>0 and r['c']==sorted(r['c']) and r['w']>10 and r['w2']>0,'%s: review list of %d frames, lowest confidence first %s, multi-frame grid drawn'%(game,r['n'],r['c']))

@@ -182,11 +182,25 @@ def add_body_parts(D, g, w, h, px, info, y0, bh, tr, direction, cls, fight):
                 hel.append(dict(cells=cells, n=len(cells), cx=cx, cy=cy, ry=ry))
         if hel:
             hel.sort(key=lambda c: (c['ry'], -c['n']))
-            claim(hel[0], 'helmet')
+            if cls == 'goalie':
+                # goalies wear a mask, not a helmet: the mask is the whole head, one contiguous region
+                mk = [c for c in info if c.get('part') == 'mask']
+                if not mk:
+                    claim(hel[0], 'mask')
+                else:
+                    near = set()
+                    for i in mk[0]['cells']:
+                        for dy in (-1, 0, 1):
+                            for dx in (-1, 0, 1):
+                                near.add(i + dy * w + dx)
+                    if near & set(hel[0]['cells']):                 # touches the mask: part of the same head
+                        used.update(hel[0]['cells']); mk[0]['cells'] = list(mk[0]['cells']) + list(hel[0]['cells']); mk[0]['n'] = len(mk[0]['cells'])
+            else:
+                claim(hel[0], 'helmet')
 
     # --- face: skin in the upper body, near the helmet or eyes
     eyes = [c for c in info if c.get('part') == 'eye']
-    hel_cs = [c for c in info if c.get('part') == 'helmet']
+    hel_cs = [c for c in info if c.get('part') in ('helmet', 'mask')]
 
     def is_face(c):
         if c['ry'] > 0.42 or c['n'] < 2:

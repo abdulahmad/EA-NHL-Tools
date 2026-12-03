@@ -44,7 +44,7 @@ function setData(t,f,z){
   S.tags=t;S.zones=z;S.frames={};
   for(const[k,v]of Object.entries(f.frames)){const b=atob(v.b64),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);S.frames[k]={w:v.w,h:v.h,px:a}}
   S.zname={};for(const e of z.entries)S.zname[e.index]=e;
-  if(!S.palPicked)$('#palmode').value=z.game==='95PC'?'pcguide':z.game==='94S'?'snesguide':'gguide';if(palAvail($('#palmode').value))$('#palmode').value='groups';setPal();
+  if(!S.palPicked)$('#palmode').value=z.game==='95PC'?'pcguide':z.game==='94S'?'snesguide':'abdulgen';if(palAvail($('#palmode').value))$('#palmode').value='groups';setPal();
   S.tr=z.transparent;
   // Baseline text of the tag file as loaded: Save only rewrites it when a tag really changed (never just reformats it).
   S.savedTags=JSON.stringify(t,null,1)+'\n';

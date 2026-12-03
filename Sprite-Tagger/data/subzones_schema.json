@@ -540,7 +540,7 @@
         200
       ],
       "step": 1,
-      "note": "Cap at the top of the head. PC 190/191 are unique. Genesis/SNES 43/44 also paint the jersey, so only the top of the body is used. Not pupil 45s.",
+      "note": "Players only. Cap at the top of the head. PC 190/191 are unique. Genesis/SNES 43/44 also paint the jersey, so only the top of the body is used. Not pupil 45s. Goalies have no helmet: their mask is the whole head.",
       "zones": {
         "94G": [
           43,
@@ -560,8 +560,7 @@
         ]
       },
       "for": [
-        "player",
-        "goalie"
+        "player"
       ]
     },
     "yoke_inner": {
@@ -576,7 +575,7 @@
         200
       ],
       "step": 1,
-      "note": "SNES 38; PC 163. Genesis has a single yoke (42), stored as yoke_outer.",
+      "note": "SNES 38; PC 163. Genesis has a single yoke (42), stored as yoke_outer. Genesis (94G/93G): learned from frames linked to 95 PC (scripts/genesis_stripes_ml.py), not read from colour zones.",
       "zones": {
         "94G": [
           42
@@ -608,7 +607,7 @@
         255
       ],
       "step": 1,
-      "note": "SNES 45 (shoulder band, not pupils); PC 162/161/159; Genesis 42 (single yoke).",
+      "note": "SNES 45 (shoulder band, not pupils); PC 162/161/159. Genesis (94G/93G): learned from frames linked to 95 PC (scripts/genesis_stripes_ml.py), not read from colour zones.",
       "zones": {
         "94G": [
           42
@@ -642,7 +641,7 @@
         66
       ],
       "step": 1,
-      "note": "Horizontal mid-torso band. SNES 40/41/42; PC 168-176 (except 170). Genesis has no unique stripe index.",
+      "note": "Horizontal mid-torso band. SNES 40/41/42; PC 168-176 (except 170). Genesis (94G/93G): learned from frames linked to 95 PC (scripts/genesis_stripes_ml.py), not read from colour zones.",
       "zones": {
         "94G": [],
         "93G": [],
@@ -679,7 +678,7 @@
         50
       ],
       "step": 1,
-      "note": "SNES 40/41/42; PC 147-155 (148\u219241, 151\u219242, 154\u219240). L/R from facing.",
+      "note": "SNES 40/41/42; PC 147-155 (148\u219241, 151\u219242, 154\u219240). L/R from facing. Genesis (94G/93G): learned from frames linked to 95 PC (scripts/genesis_stripes_ml.py), not read from colour zones.",
       "zones": {
         "94G": [],
         "93G": [],
@@ -717,7 +716,7 @@
         0
       ],
       "step": 1,
-      "note": "Same indexes as the right arm stripe.",
+      "note": "Same indexes as the right arm stripe. Genesis (94G/93G): learned from frames linked to 95 PC (scripts/genesis_stripes_ml.py), not read from colour zones.",
       "zones": {
         "94G": [],
         "93G": [],
@@ -755,7 +754,7 @@
         180
       ],
       "step": 1,
-      "note": "Between waist and sock. SNES 40/42; PC 179.",
+      "note": "Between waist and sock. SNES 40/42; PC 179. Genesis (94G/93G): learned from frames linked to 95 PC (scripts/genesis_stripes_ml.py), not read from colour zones.",
       "zones": {
         "94G": [],
         "93G": [],
@@ -784,7 +783,7 @@
         130
       ],
       "step": 1,
-      "note": "Same indexes as the right pant stripe.",
+      "note": "Same indexes as the right pant stripe. Genesis (94G/93G): learned from frames linked to 95 PC (scripts/genesis_stripes_ml.py), not read from colour zones.",
       "zones": {
         "94G": [],
         "93G": [],
@@ -813,7 +812,7 @@
         255
       ],
       "step": 1,
-      "note": "Above the same-side skate. SNES 40/42; PC 184-189.",
+      "note": "Above the same-side skate. SNES 40/42; PC 184-189. Genesis (94G/93G): learned from frames linked to 95 PC (scripts/genesis_stripes_ml.py), not read from colour zones.",
       "zones": {
         "94G": [],
         "93G": [],
@@ -847,7 +846,7 @@
         180
       ],
       "step": 1,
-      "note": "Same indexes as the right sock stripe.",
+      "note": "Same indexes as the right sock stripe. Genesis (94G/93G): learned from frames linked to 95 PC (scripts/genesis_stripes_ml.py), not read from colour zones.",
       "zones": {
         "94G": [],
         "93G": [],
@@ -975,7 +974,7 @@
           189
         ]
       },
-      "note": "Goalies only. Not black: palette 33 on Genesis / SNES goalies, 184-189 on 95 PC."
+      "note": "Goalies only; the mask is the whole head (goalies have no helmet), one contiguous region. Not black: palette 33 on Genesis / SNES goalies, 184-189 on 95 PC; any cap pixels on the head join the mask."
     },
     "pad_R": {
       "name": "right pad",

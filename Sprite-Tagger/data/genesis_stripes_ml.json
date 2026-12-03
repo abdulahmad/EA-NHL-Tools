@@ -1,0 +1,210 @@
+{
+ "pairs": 558,
+ "train_frames": 447,
+ "test_frames": 111,
+ "train_px": 94518,
+ "test_px": 23941,
+ "stage1_pixel": {
+  "none": {
+   "support": 16683,
+   "precision": 0.84,
+   "recall": 0.941
+  },
+  "waist": {
+   "support": 1713,
+   "precision": 0.548,
+   "recall": 0.464
+  },
+  "arm": {
+   "support": 1117,
+   "precision": 0.625,
+   "recall": 0.231
+  },
+  "pant": {
+   "support": 968,
+   "precision": 0.461,
+   "recall": 0.151
+  },
+  "sock": {
+   "support": 1460,
+   "precision": 0.644,
+   "recall": 0.517
+  },
+  "yoke_inner": {
+   "support": 745,
+   "precision": 0.838,
+   "recall": 0.757
+  },
+  "yoke_outer": {
+   "support": 1255,
+   "precision": 0.784,
+   "recall": 0.768
+  }
+ },
+ "stage2_pixel": {
+  "none": {
+   "support": 16683,
+   "precision": 0.842,
+   "recall": 0.936
+  },
+  "waist": {
+   "support": 1713,
+   "precision": 0.57,
+   "recall": 0.48
+  },
+  "arm": {
+   "support": 1117,
+   "precision": 0.604,
+   "recall": 0.232
+  },
+  "pant": {
+   "support": 968,
+   "precision": 0.36,
+   "recall": 0.09
+  },
+  "sock": {
+   "support": 1460,
+   "precision": 0.605,
+   "recall": 0.56
+  },
+  "yoke_inner": {
+   "support": 745,
+   "precision": 0.811,
+   "recall": 0.785
+  },
+  "yoke_outer": {
+   "support": 1255,
+   "precision": 0.794,
+   "recall": 0.766
+  }
+ },
+ "decoded_pixel": {
+  "waist": {
+   "precision": 0.559,
+   "recall": 0.534,
+   "px_pred": 1634,
+   "px_true": 1713
+  },
+  "arm": {
+   "precision": 0.587,
+   "recall": 0.286,
+   "px_pred": 543,
+   "px_true": 1117
+  },
+  "pant": {
+   "precision": 0.353,
+   "recall": 0.1,
+   "px_pred": 275,
+   "px_true": 968
+  },
+  "sock": {
+   "precision": 0.567,
+   "recall": 0.636,
+   "px_pred": 1637,
+   "px_true": 1460
+  },
+  "yoke_inner": {
+   "precision": 0.82,
+   "recall": 0.777,
+   "px_pred": 706,
+   "px_true": 745
+  },
+  "yoke_outer": {
+   "precision": 0.797,
+   "recall": 0.79,
+   "px_pred": 1243,
+   "px_true": 1255
+  }
+ },
+ "frame_presence": {
+  "waist": {
+   "precision": 0.698,
+   "recall": 0.918
+  },
+  "arm": {
+   "precision": 0.868,
+   "recall": 0.725
+  },
+  "pant": {
+   "precision": 0.436,
+   "recall": 0.37
+  },
+  "sock": {
+   "precision": 0.917,
+   "recall": 0.99
+  },
+  "yoke_inner": {
+   "precision": 0.952,
+   "recall": 0.98
+  },
+  "yoke_outer": {
+   "precision": 0.962,
+   "recall": 0.981
+  }
+ },
+ "lr_agreement": {
+  "arm": {
+   "agree": 63,
+   "of": 68,
+   "rate": 0.926
+  },
+  "pant": {
+   "agree": 8,
+   "of": 16,
+   "rate": 0.5
+  },
+  "sock": {
+   "agree": 120,
+   "of": 137,
+   "rate": 0.876
+  }
+ },
+ "frames_with_part": {
+  "94G": {
+   "frames": 771,
+   "paired_frames_in_training": 554,
+   "parts": {
+    "arm_stripe_L": 404,
+    "arm_stripe_R": 467,
+    "pant_stripe_L": 155,
+    "pant_stripe_R": 183,
+    "sock_stripe_L": 580,
+    "sock_stripe_R": 572,
+    "waist_stripe": 645,
+    "yoke_inner": 696,
+    "yoke_outer": 722
+   },
+   "mean_conf_before": 0.573,
+   "mean_conf_after": 0.536
+  },
+  "93G": {
+   "frames": 27,
+   "paired_frames_in_training": 4,
+   "parts": {
+    "arm_stripe_L": 9,
+    "arm_stripe_R": 11,
+    "pant_stripe_L": 10,
+    "pant_stripe_R": 11,
+    "sock_stripe_L": 23,
+    "sock_stripe_R": 15,
+    "waist_stripe": 25,
+    "yoke_inner": 21,
+    "yoke_outer": 23
+   },
+   "mean_conf_before": 0.183,
+   "mean_conf_after": 0.1823
+  }
+ },
+ "model": {
+  "kind": "HistGradientBoostingClassifier x2 (pixel features, then neighbourhood-smoothed probabilities)",
+  "seed": 7,
+  "heldout": "20% of paired frames, split by frame",
+  "sources": "95PC auto labels via frame_matches (94G frame N <-> PC N-1); IoU>=0.8 silhouette alignment",
+  "pairs_94s": 0,
+  "note": "94S frames in the frames file are PC/Genesis-exclusive, so no 94S<->Genesis link has pixels on both sides"
+ },
+ "pairs_by_game": {
+  "94G": 554,
+  "93G": 4
+ }
+}
