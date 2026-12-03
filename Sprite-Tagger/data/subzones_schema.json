@@ -496,11 +496,11 @@
         "goalie"
       ]
     },
-    "stick": {
-      "name": "stick",
-      "short": "Stk",
+    "stick_shaft": {
+      "name": "stick shaft",
+      "short": "Shf",
       "parent": "black",
-      "part": "stick",
+      "part": "stick_shaft",
       "side": null,
       "colour": [
         230,
@@ -508,7 +508,39 @@
         0
       ],
       "step": 1,
-      "note": "Whole stick (Genesis 46 / PC 136). May be several 8-connected pieces where the hands cross it; stored as one sub-zone.",
+      "note": "Stick from the hands to the blade (Genesis 46 / PC 136). May be several 8-connected pieces where the hands cross it. See scripts/stick_parts.py.",
+      "zones": {
+        "94G": [
+          46
+        ],
+        "93G": [
+          46
+        ],
+        "94S": [
+          46
+        ],
+        "95PC": [
+          136
+        ]
+      },
+      "for": [
+        "player",
+        "goalie"
+      ]
+    },
+    "stick_blade": {
+      "name": "stick blade",
+      "short": "Bld",
+      "parent": "black",
+      "part": "stick_blade",
+      "side": null,
+      "colour": [
+        240,
+        228,
+        66
+      ],
+      "step": 1,
+      "note": "Blade end of the stick. 94S / 95 PC: from the first stick-tape pixel to the tip (the tape itself is the stick_tape sub-zone); Genesis: the far end, as long as the 94S blade (no tape).",
       "zones": {
         "94G": [
           46
@@ -1065,7 +1097,8 @@
         "hand_L",
         "face",
         "mouth",
-        "stick",
+        "stick_shaft",
+        "stick_blade",
         "helmet",
         "yoke_inner",
         "yoke_outer",

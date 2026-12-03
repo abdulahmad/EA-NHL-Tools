@@ -28,7 +28,7 @@ NM = {'94g': '94G', '93g': '93G', '94s': '94S', '95pc': '95PC'}
 DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
 JOINTS = ['helmet', 'mask', 'face', 'eye_R', 'eye_L', 'mouth', 'yoke_outer', 'yoke_inner', 'arm_stripe_R', 'arm_stripe_L',
           'glove_R', 'glove_L', 'waist_stripe', 'pant_stripe_R', 'pant_stripe_L', 'pad_R', 'pad_L', 'sock_stripe_R',
-          'sock_stripe_L', 'skate_R', 'skate_L', 'skate_blade_R', 'skate_blade_L', 'stick_tape']
+          'sock_stripe_L', 'skate_R', 'skate_L', 'skate_blade_R', 'skate_blade_L', 'stick_tape', 'stick_shaft', 'stick_blade']
 # the stick shaft is left out: it swings freely and its centroid is not a joint
 JI = {j: i for i, j in enumerate(JOINTS)}
 ALIAS = {'hand_R': 'glove_R', 'hand_L': 'glove_L', 'blocker': 'glove_R', 'catcher': 'glove_L'}
@@ -39,13 +39,13 @@ BONES = [('helmet', 'face'), ('mask', 'yoke_outer'), ('face', 'eye_R'), ('face',
          ('waist_stripe', 'pant_stripe_R'), ('waist_stripe', 'pant_stripe_L'), ('pant_stripe_R', 'sock_stripe_R'),
          ('pant_stripe_L', 'sock_stripe_L'), ('sock_stripe_R', 'skate_R'), ('sock_stripe_L', 'skate_L'), ('skate_R', 'skate_blade_R'),
          ('skate_L', 'skate_blade_L'), ('skate_R', 'skate_L'), ('pad_R', 'skate_R'), ('pad_L', 'skate_L'), ('waist_stripe', 'pad_R'),
-         ('waist_stripe', 'pad_L')]
+         ('waist_stripe', 'pad_L'), ('glove_R', 'stick_shaft'), ('glove_L', 'stick_shaft'), ('stick_shaft', 'stick_blade')]   # hand -> shaft -> blade
 # part adjacency: pairs that should touch (expected) and pairs that cannot (impossible). Names are stored sub-zone names.
 EXPECT = [('glove_R', 'arm_stripe_R'), ('glove_L', 'arm_stripe_L'), ('skate_R', 'skate_blade_R'), ('skate_L', 'skate_blade_L'),
           ('sock_stripe_R', 'skate_R'), ('sock_stripe_L', 'skate_L'), ('sock_stripe_R', 'pant_stripe_R'), ('sock_stripe_L', 'pant_stripe_L'),
           ('eye_R', 'face'), ('eye_L', 'face'), ('mouth', 'face'), ('helmet', 'face'), ('yoke_outer', 'face'), ('yoke_outer', 'helmet'),
-          ('yoke_inner', 'yoke_outer'), ('stick', 'glove_R'), ('stick', 'glove_L'), ('stick', 'hand_R'), ('stick', 'hand_L'),
-          ('stick', 'blocker'), ('stick', 'catcher'), ('stick_tape', 'stick'), ('pad_R', 'skate_R'), ('pad_L', 'skate_L')]
+          ('yoke_inner', 'yoke_outer'), ('stick_shaft', 'glove_R'), ('stick_shaft', 'glove_L'), ('stick_shaft', 'hand_R'), ('stick_shaft', 'hand_L'),
+          ('stick_shaft', 'blocker'), ('stick_shaft', 'catcher'), ('stick_shaft', 'stick_blade'), ('stick_tape', 'stick_blade'), ('pad_R', 'skate_R'), ('pad_L', 'skate_L')]
 IMPOSSIBLE = [('glove_R', 'arm_stripe_L'), ('glove_L', 'arm_stripe_R'), ('skate_R', 'skate_blade_L'), ('skate_L', 'skate_blade_R'),
               ('sock_stripe_R', 'skate_L'), ('sock_stripe_L', 'skate_R'), ('pad_R', 'skate_L'), ('pad_L', 'skate_R'),
               ('eye_R', 'skate_R'), ('eye_L', 'skate_L'), ('eye_R', 'skate_L'), ('eye_L', 'skate_R'), ('helmet', 'skate_R'),
@@ -313,6 +313,14 @@ def priors(all_obs, s):
     for a, b in BONES:
         L = [np.linalg.norm(X[a] - X[b]) for X in poseX if a in X and b in X]
         if len(L) >= 5: bl[(a, b)] = float(np.median(L))
+    # measured stick prior (data/stick_measurements.json, scripts/stick_parts.py): shaft-centre to blade-centre = (shaft + blade length) / 2
+    try:
+        M = json.load(open(os.path.join(ROOT, 'data/stick_measurements.json')))['games']
+        sh = [M[g]['player']['shaft_len']['median'] for g in M if M[g].get('player', {}).get('shaft_len')]
+        bd = [M[g]['player']['blade_len']['median'] for g in M if M[g].get('player', {}).get('blade_len')]
+        if sh and bd: bl.setdefault(('stick_shaft', 'stick_blade'), (float(np.median(sh)) + float(np.median(bd))) / 2)
+        if sh: bl.setdefault(('glove_R', 'stick_shaft'), float(np.median(sh)) / 2); bl.setdefault(('glove_L', 'stick_shaft'), float(np.median(sh)) / 2)
+    except Exception: pass
     return tmpl, bl
 
 def analyse(variant='full', games=GAMES, verbose=True, keep_fits=False, loo=True):
@@ -436,8 +444,9 @@ def judge(R, use_padj=True, use_time=True, use_regate=True):
             if strict and use_padj and use_time: swaps.append(rec)
             elif weak: maybe.append(rec)
         swp_j = lambda j: any(j.startswith(sw['part'] + '_') for sw in swaps)
-        outl = [j for j, e in err.items() if e > FAR and not swp_j(j)]
-        toutl = [j for j, e in terr.items() if e > 1.5 * FAR and err.get(j, 99) > CLOSE and not swp_j(j) and j not in outl]
+        FREE = ('stick_shaft', 'stick_blade')       # the stick swings freely (hands only hold it): its error is recorded in skel.err, never an outlier or a penalty
+        outl = [j for j, e in err.items() if e > FAR and not swp_j(j) and j not in FREE]
+        toutl = [j for j, e in terr.items() if e > 1.5 * FAR and err.get(j, 99) > CLOSE and not swp_j(j) and j not in outl and j not in FREE]
         sugg = {}
         fr = frames(g)['frames'][f]; o = origins(g)[f]; w, h = fr['w'], fr['h']; px = base64.b64decode(fr['b64']); tr = frames(g)['transparent']
         for j in ('eye_R', 'eye_L', 'glove_R', 'glove_L', 'skate_R', 'skate_L', 'arm_stripe_R', 'arm_stripe_L', 'sock_stripe_R', 'sock_stripe_L', 'waist_stripe'):
@@ -536,7 +545,7 @@ def apply(R, jd, write=True):
                 if r:
                     base = sub.rsplit('_', 1)[0] if sub[-2:] in ('_R', '_L') else sub
                     if base in swapped: dsk = 0.05                          # the swapped labels now agree with the pose
-                    elif j in r['err']:
+                    elif j in r['err'] and j not in ('stick_shaft', 'stick_blade'):
                         er = r['err'][j]
                         dsk = 0.08 if er <= CLOSE else (-min(0.25, 0.10 + 0.02 * (er - FAR)) if er > FAR else 0.0)
                     if j in r.get('toutliers', []): dsk -= 0.08

@@ -383,3 +383,6 @@ python scripts/validate_adjacency.py --game 94G --class player --mode 8 my_sprit
 
 PNG input holds raw palette values (mode P or L). For 94G, both 32-47 and 0-15 (line 2) work. `--min N` flags
 pairs seen fewer than N times in the game's own frames (default 1 = never seen).
+
+### Stick parts
+`stick_shaft`, `stick_blade` (and `stick_tape` where the game has it) replace the single `stick` sub-zone, and the Skeleton viewer shows the chain hand - shaft - blade. Measured sizes and method: `docs/CONSISTENCY.md`, `data/stick_measurements.json`, sample `samples/100_stick_parts.png`. Rebuild with `scripts/stick_parts.py` then the pipeline.

@@ -20,7 +20,7 @@ How a frame is read (all from existing tags and data):
 """
 import json, os, base64, math, collections, sys, datetime
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-import sz_parts
+import sz_parts, stick_parts
 def J(p): return json.load(open(os.path.join(ROOT, p)))
 
 GAMES = {'94g': dict(name='94G', blk=34, tr=0, base=1), '93g': dict(name='93G', blk=34, tr=0, base=1),
@@ -31,7 +31,7 @@ ROLES = {'95pc': dict(blade={8, 28, 31, 17, 11, 30}, stick={136}, shadow={82, 88
 DIRV = {'N': (0, -1), 'NE': (1, -1), 'E': (1, 0), 'SE': (1, 1), 'S': (0, 1), 'SW': (-1, 1), 'W': (-1, 0), 'NW': (-1, -1)}
 MIRROR = {'N': 'N', 'NE': 'NW', 'E': 'W', 'SE': 'SW', 'S': 'S', 'SW': 'SE', 'W': 'E', 'NW': 'NE'}
 REVIEW_BELOW = 0.5
-SUBS = ['skate_R', 'skate_L', 'skate_blade_R', 'skate_blade_L', 'glove_R', 'glove_L', 'stick_tape', 'eye_R', 'eye_L', 'hand_R', 'hand_L', 'face', 'mouth', 'stick', 'helmet', 'yoke_inner', 'yoke_outer', 'waist_stripe', 'arm_stripe_R', 'arm_stripe_L', 'pant_stripe_R', 'pant_stripe_L', 'sock_stripe_R', 'sock_stripe_L', 'catcher', 'blocker', 'mask', 'pad_R', 'pad_L']
+SUBS = ['skate_R', 'skate_L', 'skate_blade_R', 'skate_blade_L', 'glove_R', 'glove_L', 'stick_tape', 'eye_R', 'eye_L', 'hand_R', 'hand_L', 'face', 'mouth', 'stick_shaft', 'stick_blade', 'helmet', 'yoke_inner', 'yoke_outer', 'waist_stripe', 'arm_stripe_R', 'arm_stripe_L', 'pant_stripe_R', 'pant_stripe_L', 'sock_stripe_R', 'sock_stripe_L', 'catcher', 'blocker', 'mask', 'pad_R', 'pad_L']
 
 def roles(g): return ROLES['95pc' if g == '95pc' else 'gen']
 
@@ -619,6 +619,13 @@ def finalise(g, tags, an, out):
         e['boost'] = (up, down, pre, list(cp.values()))
         if cp:
             conf = min(conf, min(cp.values()) + 0.15)
+        if pxm.get('stick'):                                    # whole stick -> shaft + blade (scripts/stick_parts.py); tape stays its own sub-zone
+            r = stick_parts.split(pxm['stick'], pxm.get('stick_tape', []), [i for k in stick_parts.HANDS for i in pxm.get(k, [])], e['w'], g in ('94s', '95pc'))
+            sc = cp.pop('stick', 0.7); whole = pxm.pop('stick')
+            if r and r[0] and r[1]: pxm['stick_shaft'], pxm['stick_blade'] = r[0], r[1]; cp['stick_shaft'] = sc; cp['stick_blade'] = round(sc * 0.95, 3)
+            else:
+                pxm['stick_shaft'] = whole; cp['stick_shaft'] = sc                    # no hands / tape to anchor a blade: all shaft, flagged
+                flags.append('stick: blade could not be separated from the shaft (no hand or tape to anchor it)')
         out[f] = dict(status='auto', conf=round(max(0.0, min(1.0, conf)), 3), flags=flags, dir=e['d'], dir_how=e['how'],
                       px={k: runs_of(v) for k, v in sorted(pxm.items())},
                       conf_parts={k: round(v, 3) for k, v in sorted(cp.items())},
