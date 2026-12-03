@@ -484,3 +484,60 @@ body.sbcz #czdl{display:none}
 .sklegend i.ring{border:3px solid;border-radius:50%;width:12px;height:12px}
 .sklegend i.ring.dash{border-style:dashed}
 .skinfo{font-size:14px}.skinfo ul{margin:4px 0;padding-left:18px}
+
+
+/* Colour map (cm.js): SNES / Genesis colour -> 95 PC zone. High contrast, no red-green UI chrome. */
+body.cm #work,body.cm #tagbar,body.cm #sideopen,body.cm .sheetonly{display:none}
+body.cm .brand{display:none}
+body.cm #bar .grp:has(#game),body.cm #bar .grp:has(.cls),body.cm #bar .grp:has(#layer),
+body.cm #bar .grp:has(#vfilter),body.cm #bar .grp:has(#palmode){display:none}
+.cmonly{display:none}
+body.cm .cmonly{display:inline-flex}
+#cmview{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
+#cmview[hidden]{display:none}
+#cmtop{padding:8px 14px;background:var(--raise);border-bottom:1px solid var(--line)}
+#cminfo{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--muted);margin:0}
+#cminfo .cmleft,#cminfo .cmright{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+#cminfo .cmhint,#cminfo .cmdirty{color:var(--amber)}
+#cmbody{flex:1;min-height:0;overflow:hidden;padding:10px 12px 12px;display:flex}
+#cmmain{display:flex;gap:12px;flex:1;min-height:0;min-width:0;max-width:none}
+#cmpc{flex:0 0 250px;width:250px;overflow:auto;background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:10px 10px 14px;min-height:0}
+#cmright{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px}
+#cmcols{flex:1;overflow:auto;min-height:0}
+#cmprevwrap{flex:0 0 auto;min-width:0}
+.cmhead{margin:0 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cmnote{margin:0 0 10px;color:var(--muted);font-size:14px;max-width:70ch}
+.cmwarn{color:var(--amber);font-weight:700;font-size:16px}
+.cmdim{color:var(--muted);font-size:16px}
+.cmsw{flex:none;width:36px;height:32px;min-width:36px;padding:0;border:2px solid #fff;border-radius:6px;font-family:var(--mono);font-size:12px;font-weight:800;line-height:1;box-shadow:0 0 0 1px #101418}
+.cmsw:hover{border-color:var(--amber)}
+.cmsw.on{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber)}
+.cmpcgrp{margin:0 0 8px}
+.cmpcgrp>b{display:block;font-size:14px;font-weight:700;margin:0 0 6px;color:var(--ice)}
+.cmpcrow{display:flex;flex-wrap:wrap;gap:5px 6px}
+.cmpccell{display:flex;align-items:center;gap:6px;padding:3px 8px 3px 3px;border:2px solid transparent;border-radius:8px;cursor:pointer;background:var(--raise);max-width:100%}
+.cmpccell:hover{border-color:var(--amber);background:var(--raise-2)}
+.cmpccell .cmlab{font-size:13px;font-weight:650;color:var(--text);max-width:8.5em;line-height:1.15}
+.cmtyped{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0;font-size:15px}
+.cmtyped input{width:6em}
+#cmcols{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;align-items:start}
+@media (max-width:860px){#cmcols{grid-template-columns:1fr}}
+.cmcol{background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:12px}
+.cmrow{display:grid;grid-template-columns:36px minmax(6em,1.15fr) 20px 36px minmax(6em,1.15fr) auto;gap:4px 6px;align-items:center;padding:4px 6px;border:2px solid transparent;border-radius:8px;cursor:pointer}
+.cmrow:hover{background:var(--raise-2)}
+.cmrow.on{border-color:var(--amber);background:#3a2f1c}
+.cmrow.edited{box-shadow:inset 4px 0 0 var(--acc)}
+.cmrow .cmlab{font-size:14px;line-height:1.25;color:var(--text)}
+.cmrow .cmlab b{font-family:var(--mono);font-weight:800;margin-right:4px}
+.cmarrow{font-size:20px;font-weight:700;color:var(--ice);text-align:center}
+.cmunmap{color:var(--muted);font-size:14px;font-style:italic;grid-column:4 / 6}
+.cmacts{display:flex;gap:4px;justify-self:end}
+.cmacts button{padding:4px 8px;font-size:13px}
+.cmprevbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 12px;font-size:15px}
+.cmprevbar input[type=number]{width:6em}
+.cmex{margin-left:8px}
+#cmprev{display:flex;flex-wrap:nowrap;gap:12px 16px;align-items:flex-end}
+.cmpanel{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:8px 10px;flex:1;min-width:0}
+.cmpcap{font-size:14px;font-weight:700;text-align:center;max-width:100%;line-height:1.25;color:var(--ice)}
+#cmprev canvas{image-rendering:pixelated;image-rendering:crisp-edges;background:#2a2a2a;border:2px solid #fff;border-radius:4px;display:block}
+#cmprevnote{flex:none;width:100%;margin:4px 0 0;font-size:14px}

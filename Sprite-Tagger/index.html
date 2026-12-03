@@ -38,6 +38,7 @@
       <input type="file" id="filepick" multiple accept=".json" hidden>
       <button id="czdl" class="czonly" data-tip="Download the Colour Zones file as JSON">Download zones</button>
       <button id="amdl" class="amonly" data-tip="Download the Animation Map file (anim_map.json)">Download map</button>
+      <button id="cmdl" class="cmonly" data-tip="Download the colour-zone map (colour_zone_map.json)">Download colour map</button>
     </span></span>
     <span class="grp" id="viewgrp"><b>Views</b><span class="ctl">
       <button id="czbtn" data-tip="Colour Zones">Colour Zones</button>
@@ -45,6 +46,7 @@
       <button id="sbbtn" data-tip="Review the detected sub-zones of the black colour zone (skates, gloves, stick tape, eyes): low-confidence frames first">Parts</button>
       <button id="skbtn" data-tip="Skeleton viewer: play an animation with the fitted 3D skeleton over the sprite, turn through the facings, see flagged parts">Skeleton</button>
       <button id="mvbtn" data-tip="Model viewer: the 95 PC 3D skater and goalie models playing every 95 PC animation (SPA), any facing">Model</button>
+      <button id="cmbtn" data-tip="Colour map: assign each SNES and Genesis colour to a 95 PC zone. Saved to data/colour_zone_map.json. Does not change frames or tags.">Colour map</button>
       <button id="adjbtn" class="sheetonly" data-tip="Which zones touch which, counted over the whole sheet. Toggle 4-neighbour (up/down/left/right) or 8-neighbour (includes diagonals). Cells show count and % of that row's contacts.">Adjacency</button>
       <button id="helpbtn" data-tip="Keys and how tagging works">Help</button>
     </span></span>
@@ -217,6 +219,11 @@
   </div>
 </div>
 
+<div id="cmview" hidden>
+  <div id="cmtop"><p id="cminfo"></p></div>
+  <div id="cmbody"><div id="cmmain"></div></div>
+</div>
+
 <div id="modal" hidden><div id="modalbox"></div></div>
 <div id="tip"></div>
 <script src="app.js"></script>
@@ -225,5 +232,6 @@
 <script src="sb.js"></script>
 <script src="skel.js"></script>
 <script src="model.js"></script>
+<script src="cm.js"></script>
 <script src="button-icons.js"></script>
 </body></html>
