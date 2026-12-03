@@ -266,3 +266,123 @@ routines of the same names):
 Open items (not decoded here): the exact B / A / C button sequence for starting a Genesis one-timer in play (the
 trigger order above is read from the routines, not played), the units of `puckvz` in `OneTimerPass`, and a numeric
 diff of 95S against 94S.
+
+## Goalie control and movement
+
+### Verdict on the community claim
+
+The claim: goalie control on 95 PC is more like the SNES, and SNES goalies are faster than Genesis goalies.
+
+- **"SNES goalies are faster than Genesis": partly true, and it depends on what "faster" means.**
+  - Acceleration: yes. At the same ratings a 94S goalie's acceleration factor is larger than 94G's, and much larger for
+    a human goalie (table below).
+  - Top speed: no. 94G's top-speed table is higher ((n + 20) x 275 against x 261), and 94S also cuts a human goalie's
+    limit by a quarter while he is inside the crease box.
+  - Stopping: very different. A 94G goalie stops almost at once; a 94S human goalie halves his speed each call.
+- **"95 PC goalie control is like the SNES": not as stated.** 95 PC is above 94G and the 94S computer goalie in
+  acceleration (52 - W + 2A), but below the 94S human goalie once A is above 8. It has no human / computer split in the
+  goalie physics, no goalie speed penalty, and **no manual goalie at all** (a human only handles the goalie while he
+  holds the puck). The things it shares with 94S are the goalie
+  tracking constants ($14 / $1C speeds, 30 px threshold) and a linear stopping friction of the same shape as 94S's
+  computer goalie. The acceleration formula and the stopping rule are the 93-lineage ones with new numbers.
+  Better wording: **95 PC goalies are quicker than 94G's, in the direction of 94S, but controlled like neither.**
+
+### Movement
+
+Every game accelerates a goalie through `playeracc`, which adds `dirtab` direction step x factor / 32 to the velocity
+and refuses the step if the speed would pass the limit. `dirtab` step: 200 (141 diagonal) on the consoles, 200 / 141
+scaled by (A + $30) / 64 on 95 PC (see the 95 PC lineage page for the `dirtab` values).
+
+**Acceleration factor** (Code; `W` = weight >> 3, `A` = agility):
+
+| | Skater | Goalie |
+|---|---|---|
+| 94G (`playeracc`, `logic94.asm`) | 32 - W + A/2 (+1 with the crowd boost) | 40 - W + A (+1 crowd). A joypad goalie carrying the puck: half |
+| 94S (`playeracc.asm`) | 32 - W + 1.5A | Human (has a pad, not the carrier): 40 - W + 3.5A. Computer goalie or carrier: 40 - W + 1.5A, or 40 - W + 0.5A while a pass receiver exists |
+| 95 PC (`playeracc`, `skate.asm`) | 32 - W + A | 52 - W + 2A, human and computer alike |
+
+For example at A = 15: 94G 55 - W; 94S computer 62.5 - W, 94S human 92.5 - W; 95 PC 82 - W (before 95 PC's
+(A + 48) / 64 scale, 0.98 at A = 15). The consoles also multiply each step by `d7` (frames since the last step); the
+PC does not. Real acceleration per second therefore depends on `d7`, which has not been measured (see the gap list).
+
+**Top-speed limit** (Code): all three index their `MaxSpeed` table by (energy x speed) and compare squared speed.
+- 94G: table ((n + 20) x 275)^2. A goalie carrying the puck: limit halved (`asr.l #1`), about 0.71 of the speed.
+- 94S (`src/data/tables/MaxSpeed.asm`): ((n + 20) x 261)^2. A goalie that has a pad and whose `goalieflags` bit 2 is
+  clear gets a quarter off the squared limit (about 0.87 of the speed). `assgoalie.asm` clears bit 2 when he is inside
+  the wide crease box (x from -$30 to $30, depth $E4 or more) and sets it again outside. So a human goalie is slowed
+  in the crease and not outside it. Computer goalies: none.
+- 95 PC (`MaxSpeed`, `game_saveload.asm`): its own table, 5400 to 8400. No goalie reduction (only the referee's fixed
+  index and the injury 1/8).
+
+**Stopping** (Code):
+- 94G: `dostop` sends a goalie to `stopna2` (`src/front/crowd94.asm`): $7D0 = 2000 off each axis per call. A skater uses
+  `stopna`: 150. (`goalieacc` also calls `stopna2` to hold a joystick goalie at his spot.) The existing lineage tables
+  list only the skater's 150.
+- 94S (`stopna` in `dostop.asm`): a human goalie (pad, not the carrier) has both velocities halved per call. A
+  computer goalie or any skater loses ($70 + A) x `timestep` per axis.
+- 95 PC (`stopna` in `EvadePlayers.c`): 200 + A per axis for a skater, 200 + 3A for a goalie, human or computer.
+
+**Turning** (Code): 94G `goalieacc` and 95 PC `goalieacc.c` both turn `facedir` one step toward the wanted direction
+per call, show `SPAgskate`, and call `playeracc`. Direction 9 stops him; 8 or above is the ready stance (`SPAgready`).
+94S `goalieacc.asm` was not diffed.
+
+### Who can control the goalie
+
+- **94G** (Code): a per-pad manual-goalie flag, `goaliemode1` / `goaliemode2`, set at game setup
+  (`optsetup94.asm`) and toggled from the pause menu by `ManualGoalieMenu` (`src/engine/period94.asm`). In manual
+  mode B changes player and the goalie is reachable through the B-hold timer (`bholdtimer`, `logic94.asm` `doinput`).
+  A joystick goalie runs `assgoaliectrl` (assignment `agoaliectrl`). Control drops back to the computer
+  (`assgoaliecpu` via `checkanim`) while the goalie is off the camera view (`pf3gctrl` set: more than $74 across or $64
+  up or down from the view centre). A joystick goalie who skates out to |y| <= $AA (near centre ice) with the clock
+  running stops play (`AddPenalty2` reason 8; the source comment reads "clock stoppage due to goalie out of range").
+- **94S** (Code): `goaliemode1` (word per team, `ram94s.asm`) and the pause item text `GoalieOptionText`. The X button
+  (`doinput.asm`, branch `.17`) runs `PadTakeGoalie` when the team's flag is set. A human goalie (`assgoalie.asm`):
+  A pressed saves, B held dives (in the pad direction, or at the puck when neutral), Y pressed pokes.
+- **95 PC** (Code): no manual-goalie setting exists in the tree. A human can pass and shoot only while the goalie holds
+  the puck; `doinput.c` returns for a goalie (`position` = 0) in every other case. See the 95 PC lineage page ("Manual
+  goalie control").
+
+### Computer goalie positioning
+
+All three share the same skeleton in `assgoalie` (94G `assgoaliecpu` in `logic94.asm`, 94S `assgoalie.asm`, 95 PC
+`src/engine/goalie/assgoalie.c`): stay at the crease spot when the puck is far, otherwise aim at where the puck will be,
+scale the vector to a speed, and start a save when the puck crosses within a frame limit.
+
+Constants read (Code):
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Skate-back spot when off the crease | x 4 toward his side, y $E4 (`.nna2`, `skateto`) | not traced (a target y $F4 appears) | x 4 toward his side, y $C4 (the 95 PC goal line is $E8, not $108) |
+| Puck at the other end | y $F4 | not traced | stand at the crease, y $D4 |
+| Behind the goal line | x nudge of +/-$88 when |x| <= $2C, else hold x | not traced | x nudge of +/-$A0 ($88 x 1.176, Inferred) when |x| <= $30, else his own x |
+| Lead on the puck | (`gameclock` & 7) x 16 + $A0, minus $40 when |puck y| > $DB | one `puckvx` step, behind a random gate whose direction was not resolved (the source comment and the branch disagree) | $E0, minus $40 when |puck y| > $BB |
+| Vector speed | $12, +8 with a shot being aimed; x factor = speed + 8 | $14, $1C when `sfssdir` is set; x factor = speed + 6 | $14 / $1C with the shot lane open and |puck y| < $74, else $12 / $1A; x factor = speed + 8 |
+| "Far enough to scale" threshold | squared distance > $384 (30 px) | 30 px (`cmp #$001E`) | 30 px (`dist >= 0x1E`) |
+| Save starts | `pcframes` <= $22, crossing x within $18 | `pcframes` < $23, crossing x from -$19 to $18 | not diffed |
+| Puck-hold release | `temp5` = $5A, opponent check within $1C y and $19 x, then `chk4pass` | not diffed | `temp5` = $5A; knee hold (`SPAgokneehold`) when an attacker is within $14, else `chk4pass`; `AddPenalty2` reason 4 when `temp5` runs out |
+| Reaction timer (`temp1`) | `aidef` / 4, one less with the crowd meter broken | defensive awareness / 2 per the 94 PC lineage page, not re-read | `aidef` / 3 |
+
+The 95 PC tracking speeds ($14 / $1C) match 94S; its $12 / $1A pair and the +8 x factor follow 94G. All three use a
+30 px threshold. This is a mix, in line with the 95 PC page's reading that 95 PC is the 94 PC engine, retuned.
+
+### Option spec: goalie style
+
+A style value `goalie_style` of GENESIS, SNES or PC selects:
+
+1. **Acceleration factor** in `playeracc` for `position` = 0, per the table above. Inputs: `W`, `A`, whether a pad
+   controls him, whether he carries the puck, whether `passReceiverPlayerNum` is valid (SNES), the crowd boost (GENESIS).
+2. **Top-speed limit:** GENESIS halves the squared limit while he carries the puck; SNES takes a quarter off for a
+   human goalie while he is in the crease box (`goalieflags` bit 2 clear); PC has none. Speed table per style: x275, x261 and the 95 PC table.
+3. **Stopping:** GENESIS `stopna2` (2000 per call); SNES human halving, else ($70 + A) x `timestep`; PC 200 + 3A.
+   (`timestep` is the 94S frame step; with `d7` handled the same way as the rest of the style switch, see the gap
+   list.)
+4. **Manual goalie:** GENESIS and SNES have the option (pause item per pad / per team, `goaliemode1/2`, B-hold or X to
+   take him); PC has none. In PC style hide the option and keep the goalie computer-controlled except with the puck.
+   GENESIS also needs `assgoaliectrl` with the `pf3gctrl` camera hand-back and the out-of-position stoppage.
+5. **Positioning:** one parameter block (crease y, lead time, vector speed pair, x factor offset, close threshold) per
+   style, from the table above. 94S's lead gate needs a trace before it can be fixed.
+6. **Test:** with a scripted puck path, record goalie x over 60 steps per style; SNES / PC should lead the puck more
+   than GENESIS's lead-time rule at the same ratings. (Inferred expectation, to be confirmed by the first run.)
+
+Open items (not decoded here): 94S `goalieacc.asm` turning, 94S crease-spot geometry beyond `cmp #$00E4`, and the
+save logic itself (`goaliesave`, `puckgoalie`; the 94 PC lineage page has the roll tables for 93G through 94 PC).
