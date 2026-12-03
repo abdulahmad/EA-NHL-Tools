@@ -30,7 +30,7 @@
    "check": 349,
    "likely": 207,
    "flagged_below": 0.5,
-   "no_black": 25
+   "no_black": 92
   }
  },
  "per_sub": {
@@ -366,20 +366,20 @@
   },
   "95PC": {
    "arm_stripe_L": {
-    "frames": 472,
-    "pixels": 3925
+    "frames": 471,
+    "pixels": 3922
    },
    "arm_stripe_R": {
-    "frames": 530,
-    "pixels": 4059
+    "frames": 529,
+    "pixels": 4056
    },
    "blocker": {
-    "frames": 259,
-    "pixels": 5229
+    "frames": 243,
+    "pixels": 5130
    },
    "catcher": {
-    "frames": 256,
-    "pixels": 6449
+    "frames": 241,
+    "pixels": 6350
    },
    "eye_L": {
     "frames": 257,
@@ -394,8 +394,8 @@
     "pixels": 4134
    },
    "glove_L": {
-    "frames": 511,
-    "pixels": 5359
+    "frames": 509,
+    "pixels": 5349
    },
    "glove_R": {
     "frames": 495,
@@ -406,8 +406,8 @@
     "pixels": 9261
    },
    "mask": {
-    "frames": 263,
-    "pixels": 4013
+    "frames": 243,
+    "pixels": 3680
    },
    "mouth": {
     "frames": 45,
@@ -430,52 +430,52 @@
     "pixels": 3189
    },
    "skate_L": {
-    "frames": 821,
-    "pixels": 9669
+    "frames": 794,
+    "pixels": 9260
    },
    "skate_R": {
-    "frames": 813,
-    "pixels": 9235
+    "frames": 786,
+    "pixels": 8848
    },
    "skate_blade_L": {
-    "frames": 628,
-    "pixels": 3881
+    "frames": 575,
+    "pixels": 2377
    },
    "skate_blade_R": {
-    "frames": 613,
-    "pixels": 3699
+    "frames": 559,
+    "pixels": 2283
    },
    "sock_stripe_L": {
-    "frames": 630,
-    "pixels": 6696
+    "frames": 629,
+    "pixels": 6672
    },
    "sock_stripe_R": {
-    "frames": 617,
-    "pixels": 6665
+    "frames": 616,
+    "pixels": 6637
    },
    "stick_blade": {
     "frames": 80,
     "pixels": 619
    },
    "stick_shaft": {
-    "frames": 836,
-    "pixels": 15361
+    "frames": 835,
+    "pixels": 15350
    },
    "stick_tape": {
-    "frames": 248,
-    "pixels": 564
+    "frames": 247,
+    "pixels": 563
    },
    "waist_stripe": {
-    "frames": 572,
-    "pixels": 13812
+    "frames": 571,
+    "pixels": 13786
    },
    "yoke_inner": {
-    "frames": 709,
-    "pixels": 5014
+    "frames": 708,
+    "pixels": 5005
    },
    "yoke_outer": {
-    "frames": 777,
-    "pixels": 8720
+    "frames": 776,
+    "pixels": 8707
    }
   }
  },
@@ -499,13 +499,13 @@
  },
  "cross_platform": {
   "skate": {
-   "pairs": 278,
-   "agree": 255,
+   "pairs": 276,
+   "agree": 253,
    "disagree": 23,
    "agreement": 0.917,
    "by_confidence": {
     "0.5-0.7": {
-     "pairs": 140,
+     "pairs": 138,
      "agreement": 0.957
     },
     "<0.5": {
@@ -694,7 +694,7 @@
    },
    "95PC": {
     "frames_checked": 951,
-    "regions_checked": 12434,
+    "regions_checked": 12211,
     "violations_per_part": {
      "skate_R": 0,
      "skate_L": 0,
@@ -1000,45 +1000,41 @@
    }
   },
   "95PC": {
-   "frames": 298,
-   "review_first": 159,
-   "check": 116,
-   "likely": 23,
-   "flagged_frames": 298,
-   "frames_with_unassigned_pixels": 235,
-   "frames_without_any_goalie_part": 29,
+   "frames": 249,
+   "review_first": 137,
+   "check": 96,
+   "likely": 16,
+   "flagged_frames": 249,
+   "frames_with_unassigned_pixels": 215,
+   "frames_without_any_goalie_part": 0,
    "per_sub": {
     "arm_stripe_L": {
-     "frames": 178,
-     "pixels": 996
+     "frames": 164,
+     "pixels": 949
     },
     "arm_stripe_R": {
-     "frames": 185,
-     "pixels": 893
+     "frames": 175,
+     "pixels": 861
     },
     "blocker": {
-     "frames": 259,
-     "pixels": 5229
+     "frames": 243,
+     "pixels": 5130
     },
     "catcher": {
-     "frames": 256,
-     "pixels": 6449
-    },
-    "eye_L": {
-     "frames": 9,
-     "pixels": 9
+     "frames": 241,
+     "pixels": 6350
     },
     "eye_R": {
-     "frames": 8,
-     "pixels": 8
+     "frames": 1,
+     "pixels": 1
     },
     "face": {
-     "frames": 108,
-     "pixels": 407
+     "frames": 89,
+     "pixels": 260
     },
     "mask": {
-     "frames": 263,
-     "pixels": 4013
+     "frames": 243,
+     "pixels": 3680
     },
     "pad_L": {
      "frames": 122,
@@ -1053,56 +1049,56 @@
      "pixels": 388
     },
     "pant_stripe_R": {
-     "frames": 31,
-     "pixels": 463
+     "frames": 24,
+     "pixels": 359
     },
     "skate_L": {
-     "frames": 239,
-     "pixels": 2109
+     "frames": 213,
+     "pixels": 1754
     },
     "skate_R": {
-     "frames": 239,
-     "pixels": 1960
+     "frames": 214,
+     "pixels": 1681
     },
     "skate_blade_L": {
-     "frames": 132,
-     "pixels": 784
+     "frames": 97,
+     "pixels": 379
     },
     "skate_blade_R": {
-     "frames": 134,
-     "pixels": 718
+     "frames": 103,
+     "pixels": 377
     },
     "sock_stripe_L": {
-     "frames": 199,
-     "pixels": 3014
+     "frames": 182,
+     "pixels": 2866
     },
     "sock_stripe_R": {
-     "frames": 190,
-     "pixels": 3064
+     "frames": 172,
+     "pixels": 2905
     },
     "stick_blade": {
-     "frames": 22,
-     "pixels": 186
+     "frames": 21,
+     "pixels": 184
     },
     "stick_shaft": {
-     "frames": 267,
-     "pixels": 5345
+     "frames": 248,
+     "pixels": 5055
     },
     "stick_tape": {
-     "frames": 156,
-     "pixels": 228
+     "frames": 153,
+     "pixels": 225
     },
     "waist_stripe": {
-     "frames": 204,
-     "pixels": 3904
+     "frames": 187,
+     "pixels": 3513
     },
     "yoke_inner": {
-     "frames": 248,
-     "pixels": 1803
+     "frames": 228,
+     "pixels": 1658
     },
     "yoke_outer": {
-     "frames": 256,
-     "pixels": 3035
+     "frames": 236,
+     "pixels": 2760
     }
    }
   }
