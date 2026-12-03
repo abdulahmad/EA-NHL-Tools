@@ -63,7 +63,9 @@ async function skOpen(){
 function skLegend(){const sw=(c,t)=>'<span><i style="background:'+c+';border-radius:50%"></i>'+t+'</span>';
   const fl=(st,b,t)=>'<span class="w"><i class="ring" style="border-color:'+st+'"></i><b>'+b+'</b>&nbsp;'+t+'</span>';
   return sw(SK_COL.R,"player's right")+sw(SK_COL.L,"player's left")+sw(SK_COL.C,'centre')+sw(SK_COL.head,'head')+
-   '<span class="w">&#9670; average skeleton (white dashed) &nbsp; &#9650; per-direction (yellow)</span><span class="w"><i class="sq"></i>square = detected part; circle = 3D pose</span>'+
+   '<span class="w">&#9670; average skeleton (white dashed) &nbsp; &#9650; per-direction (yellow)</span><span class="w"><i class="sq"></i>square = detected part; circle = body joint (on its part)</span>'+
+   '<span class="w"><i class="sq" style="background:#F0E442;width:12px;height:12px"></i>filled yellow square K / H / T = visible stick knob, heel, tip (on a stick pixel)</span>'+
+   '<span class="w"><i class="sq" style="background:transparent;border:2px solid #F0E442;width:12px;height:12px"></i>hollow K / H / T = occluded / inferred (under the body, on the stick line)</span>'+
    fl(SK_COL.off+'" data-x="','off','far from the 3D pose')+fl(SK_COL.swap,'swap','left/right swapped to fit')+
    fl(SK_COL.maybe+';border-style:dashed','swap?','may be swapped (not changed)')+fl(SK_COL.off+';border-style:dotted','jump','moves too far between steps')}
 function skStep(k){const q=skSeqs()[SK.seq];if(!q)return;SK.step=(SK.step+k+q.steps.length)%q.steps.length;skDraw()}
@@ -80,8 +82,12 @@ function skDraw(){const cur=skCur();if(!cur||!$('#skcv'))return;
   const ox=Math.round((cv.width-fr.w*sc)/2),oy=Math.round((cv.height-fr.h*sc)/2);
   const tmp=document.createElement('canvas');drawFrame(tmp,f,1);ctx.drawImage(tmp,ox,oy,fr.w*sc,fr.h*sc);
   const P=([x,y])=>[ox+x*sc,oy+y*sc];
-  const pred={};if(X)for(const[j,v]of Object.entries(X)){const[u,w]=skProj(v,SK.dir,s);pred[j]=[u+o[0],w+o[1]]}
   const det=skCentroids(f),fl=skFlags(f);
+  const skel=(SK.auto&&SK.auto.frames&&SK.auto.frames[f]&&SK.auto.frames[f].skel)||{};
+  const pred={};
+  if(skel.pred){for(const[j,v]of Object.entries(skel.pred))pred[j]=v.slice()}
+  else if(X){for(const[j,v]of Object.entries(X)){const[u,w]=skProj(v,SK.dir,s);const p=[u+o[0],w+o[1]];if(det[j]||/^stick_/.test(j))pred[j]=det[j]||p}}
+  const STICK={stick_knob:'K',stick_heel:'H',stick_tip:'T'};
   const AD=SK.mode!=='fit'&&SK.ad&&SK.ad.games[S.game]&&SK.ad.games[S.game][f];
   if(SK.mode!=='fit')for(const j of Object.keys(pred))delete pred[j];
   if(AD){const shape=(x,y,k,c)=>{ctx.beginPath();if(k==='a'){ctx.moveTo(x,y-9);ctx.lineTo(x+9,y);ctx.lineTo(x,y+9);ctx.lineTo(x-9,y)}else{ctx.moveTo(x,y-9);ctx.lineTo(x+9,y+8);ctx.lineTo(x-9,y+8)}ctx.closePath();ctx.fillStyle='#000';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=c;ctx.stroke()};
@@ -93,7 +99,15 @@ function skDraw(){const cur=skCur();if(!cur||!$('#skcv'))return;
     for(const[a,b]of SK.data.bones)if(pred[a]&&pred[b]){const[x1,y1]=P(pred[a]),[x2,y2]=P(pred[b]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}ctx.globalAlpha=1}
   if(SK.show.parts)for(const[j,p]of Object.entries(det)){const[x,y]=P(p),c=SK_COL[skSide(j)];ctx.fillStyle=c;ctx.strokeStyle='#000';ctx.lineWidth=2;ctx.fillRect(x-5,y-5,10,10);ctx.strokeRect(x-5,y-5,10,10);
     if(pred[j]){const[px2,py2]=P(pred[j]);ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(px2,py2);ctx.stroke();ctx.setLineDash([])}}
-  for(const[j,p]of Object.entries(pred)){const[x,y]=P(p),c=SK_COL[skSide(j)];ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fillStyle='#000';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=c;ctx.stroke()}
+  ctx.font='bold 13px system-ui,sans-serif';
+  const occ=new Set((skel.stick&&skel.stick.occluded)||[]);
+  for(const[j,p]of Object.entries(pred)){const[x,y]=P(p);
+    if(STICK[j]){const hidden=occ.has(j.replace('stick_',''));
+      ctx.strokeStyle='#000';ctx.lineWidth=2;ctx.fillStyle='#F0E442';
+      if(hidden){ctx.strokeRect(x-8,y-8,16,16);ctx.strokeStyle='#F0E442';ctx.lineWidth=3;ctx.strokeRect(x-6,y-6,12,12)}
+      else{ctx.fillRect(x-8,y-8,16,16);ctx.strokeRect(x-8,y-8,16,16)}
+      ctx.fillStyle=hidden?'#F0E442':'#000';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(STICK[j],x,y);ctx.textAlign='start';ctx.textBaseline='alphabetic';continue}
+    const c=SK_COL[skSide(j)];ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fillStyle='#000';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=c;ctx.stroke()}
   const marks=[];
   if(SK.show.flags){for(const j of new Set([...Object.keys(det),...Object.keys(pred)])){const ts=skFlagOf(fl,j);if(!ts.size)continue;const p=det[j]||pred[j];const[x,y]=P(p);
       for(const t of ts){ctx.lineWidth=4;ctx.strokeStyle=t==='off'||t==='jump'?SK_COL.off:t==='swap'?SK_COL.swap:SK_COL.maybe;ctx.setLineDash(t==='maybe'?[6,4]:t==='jump'?[2,4]:[]);

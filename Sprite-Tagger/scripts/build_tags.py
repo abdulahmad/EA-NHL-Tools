@@ -12,6 +12,7 @@ import os,sys,json,csv,base64,pickle,collections,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import anim_tables
+import spf_class
 from scipy.ndimage import zoom,label
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import cross_val_predict
@@ -66,14 +67,20 @@ def main():
             'frames':{str(f):{'w':int(a.shape[1]),'h':int(a.shape[0]),'b64':base64.b64encode(a.tobytes()).decode()} for f,a in sorted(F.items())}}
         os.makedirs(FRAMES,exist_ok=True);save_json(os.path.join(FRAMES,g['frames']),ff)
         old=load_tags(game) or {'frames':{}}
-        # ---- class
+        # ---- class (from the SPF group; never used to overwrite a human tag later)
+        anims = spf_class.load_anims(game)
         cls={}
         for f in F:
-            if game=='94G':cls[f]=g94_class(f,cen[game])
+            opaque = bool((F[f]!=tr).any())
+            got = spf_class.class_from_spf(anims, f, opaque=opaque)
+            if got:
+                cls[f]=got
+            elif game=='94G':
+                cls[f]=g94_class(f,cen[game])
             else:
                 c=cen[game].get(f,{}).get('category','');q=c.endswith('?')
                 cls[f]=(CLS.get(c.rstrip('?'),'exclude'),0.5 if q else 0.85,'census category %s'%(c or 'none'))
-                if not (F[f]!=tr).any():cls[f]=('exclude',0.99,'empty frame')
+                if not opaque:cls[f]=('exclude',0.99,'empty frame')
         # ---- direction votes from the tables
         FD=anim_tables.frame_dirs(T[game])
         strong=collections.defaultdict(lambda:collections.defaultdict(list));weak=collections.defaultdict(lambda:collections.defaultdict(list))

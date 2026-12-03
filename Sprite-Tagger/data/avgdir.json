@@ -8,29 +8,31 @@
  },
  "games": {
   "94G": {
-   "parts_observed": 8516,
+   "parts_observed": 9315,
    "by_class": {
-    "ok": 5441,
-    "unresolved": 1119,
-    "hand_drawn_dir": 502,
-    "hand_drawn_both": 1060,
-    "detection_error_weak": 384,
-    "detection_error": 10
+    "unresolved": 1368,
+    "ok": 5480,
+    "hand_drawn_both": 1451,
+    "detection_error_weak": 473,
+    "detection_error": 13,
+    "hand_drawn_dir": 530
    },
    "by_part": {
     "arm_stripe_L": {
-     "ok": 138,
-     "unresolved": 63,
-     "hand_drawn_dir": 8,
-     "hand_drawn_both": 34,
-     "detection_error_weak": 14
+     "unresolved": 58,
+     "ok": 144,
+     "hand_drawn_dir": 14,
+     "hand_drawn_both": 39,
+     "detection_error_weak": 16,
+     "detection_error": 1
     },
     "arm_stripe_R": {
-     "ok": 146,
-     "unresolved": 70,
-     "hand_drawn_both": 46,
-     "hand_drawn_dir": 15,
-     "detection_error_weak": 17
+     "unresolved": 67,
+     "ok": 166,
+     "detection_error": 1,
+     "hand_drawn_both": 54,
+     "hand_drawn_dir": 21,
+     "detection_error_weak": 16
     },
     "eye_L": {
      "ok": 160,
@@ -87,18 +89,17 @@
      "ok": 8
     },
     "pant_stripe_L": {
-     "unresolved": 30,
-     "ok": 52,
-     "detection_error_weak": 3,
-     "detection_error": 1,
-     "hand_drawn_both": 2,
-     "hand_drawn_dir": 1
+     "ok": 40,
+     "unresolved": 16,
+     "hand_drawn_both": 6,
+     "detection_error_weak": 5
     },
     "pant_stripe_R": {
-     "ok": 61,
-     "detection_error_weak": 3,
-     "unresolved": 28,
-     "hand_drawn_both": 2
+     "ok": 42,
+     "hand_drawn_dir": 2,
+     "hand_drawn_both": 9,
+     "unresolved": 16,
+     "detection_error_weak": 2
     },
     "skate_L": {
      "ok": 394,
@@ -108,11 +109,11 @@
      "hand_drawn_dir": 27
     },
     "skate_R": {
-     "ok": 399,
+     "ok": 394,
      "unresolved": 55,
-     "hand_drawn_both": 67,
-     "hand_drawn_dir": 14,
-     "detection_error_weak": 24
+     "hand_drawn_both": 68,
+     "hand_drawn_dir": 13,
+     "detection_error_weak": 25
     },
     "skate_blade_L": {
      "ok": 144,
@@ -130,66 +131,77 @@
      "detection_error": 1
     },
     "sock_stripe_L": {
-     "unresolved": 55,
-     "ok": 367,
-     "hand_drawn_dir": 21,
-     "hand_drawn_both": 39,
-     "detection_error_weak": 22
+     "unresolved": 49,
+     "ok": 364,
+     "hand_drawn_both": 47,
+     "detection_error_weak": 23,
+     "hand_drawn_dir": 15
     },
     "sock_stripe_R": {
-     "ok": 368,
-     "unresolved": 46,
-     "hand_drawn_dir": 13,
-     "detection_error_weak": 15,
+     "ok": 371,
+     "unresolved": 42,
+     "detection_error_weak": 23,
+     "hand_drawn_dir": 15,
      "hand_drawn_both": 38,
      "detection_error": 1
     },
-    "stick_blade": {
-     "ok": 128,
-     "unresolved": 130,
-     "hand_drawn_both": 139,
-     "hand_drawn_dir": 44,
-     "detection_error_weak": 30,
+    "stick_heel": {
+     "unresolved": 176,
+     "ok": 191,
+     "hand_drawn_both": 213,
+     "detection_error": 1,
+     "detection_error_weak": 38,
+     "hand_drawn_dir": 54
+    },
+    "stick_knob": {
+     "unresolved": 160,
+     "ok": 172,
+     "hand_drawn_both": 192,
+     "detection_error_weak": 41,
+     "hand_drawn_dir": 41,
+     "detection_error": 2
+    },
+    "stick_tip": {
+     "unresolved": 211,
+     "ok": 106,
+     "hand_drawn_both": 254,
+     "detection_error_weak": 53,
+     "hand_drawn_dir": 43,
      "detection_error": 4
     },
-    "stick_shaft": {
-     "unresolved": 135,
-     "ok": 260,
-     "hand_drawn_dir": 68,
-     "hand_drawn_both": 170,
-     "detection_error_weak": 40,
-     "detection_error": 1
-    },
     "waist_stripe": {
-     "ok": 415,
-     "unresolved": 46,
-     "hand_drawn_dir": 32,
-     "hand_drawn_both": 34,
-     "detection_error_weak": 11
+     "ok": 377,
+     "unresolved": 44,
+     "hand_drawn_dir": 27,
+     "hand_drawn_both": 37,
+     "detection_error_weak": 21
     },
     "yoke_inner": {
-     "ok": 449,
-     "unresolved": 47,
-     "hand_drawn_dir": 43,
-     "hand_drawn_both": 50,
-     "detection_error_weak": 23
+     "ok": 439,
+     "unresolved": 54,
+     "detection_error_weak": 30,
+     "hand_drawn_both": 53,
+     "hand_drawn_dir": 45
     },
     "yoke_outer": {
-     "ok": 467,
-     "unresolved": 48,
-     "hand_drawn_dir": 53,
-     "hand_drawn_both": 57,
-     "detection_error_weak": 19
+     "ok": 483,
+     "unresolved": 54,
+     "hand_drawn_both": 59,
+     "hand_drawn_dir": 50,
+     "detection_error_weak": 17
     }
    }
   },
   "93G": {
-   "parts_observed": 28,
+   "parts_observed": 37,
    "by_class": {
-    "ok": 21,
-    "unresolved": 7
+    "unresolved": 17,
+    "ok": 20
    },
    "by_part": {
+    "arm_stripe_R": {
+     "unresolved": 3
+    },
     "mask": {
      "ok": 4
     },
@@ -207,31 +219,39 @@
      "ok": 1
     },
     "sock_stripe_R": {
-     "unresolved": 1
+     "ok": 1
     },
-    "stick_shaft": {
+    "stick_heel": {
      "unresolved": 4
+    },
+    "stick_knob": {
+     "unresolved": 3
+    },
+    "stick_tip": {
+     "unresolved": 3
     },
     "waist_stripe": {
      "ok": 4
     },
     "yoke_inner": {
-     "ok": 4
+     "unresolved": 1,
+     "ok": 3
     },
     "yoke_outer": {
-     "ok": 4
+     "unresolved": 1,
+     "ok": 3
     }
    }
   },
   "94S": {
-   "parts_observed": 1069,
+   "parts_observed": 1181,
    "by_class": {
-    "detection_error_weak": 123,
-    "ok": 380,
-    "hand_drawn_both": 317,
-    "unresolved": 101,
-    "hand_drawn_dir": 140,
-    "detection_error": 8
+    "detection_error_weak": 132,
+    "ok": 382,
+    "hand_drawn_both": 392,
+    "unresolved": 113,
+    "hand_drawn_dir": 153,
+    "detection_error": 9
    },
    "by_part": {
     "arm_stripe_L": {
@@ -347,20 +367,27 @@
      "hand_drawn_dir": 6,
      "unresolved": 2
     },
-    "stick_shaft": {
-     "hand_drawn_both": 45,
-     "detection_error_weak": 11,
-     "ok": 14,
-     "hand_drawn_dir": 8,
-     "detection_error": 1,
-     "unresolved": 9
+    "stick_heel": {
+     "hand_drawn_dir": 9,
+     "hand_drawn_both": 51,
+     "detection_error_weak": 9,
+     "ok": 13,
+     "unresolved": 5
     },
-    "stick_tape": {
-     "hand_drawn_both": 26,
+    "stick_knob": {
+     "hand_drawn_both": 38,
+     "detection_error_weak": 6,
+     "unresolved": 10,
+     "detection_error": 2,
+     "hand_drawn_dir": 7,
+     "ok": 3
+    },
+    "stick_tip": {
+     "hand_drawn_dir": 7,
+     "hand_drawn_both": 57,
+     "detection_error_weak": 9,
      "ok": 7,
-     "detection_error_weak": 4,
-     "hand_drawn_dir": 2,
-     "unresolved": 1
+     "unresolved": 7
     },
     "waist_stripe": {
      "detection_error_weak": 7,
@@ -387,14 +414,14 @@
    }
   },
   "95PC": {
-   "parts_observed": 10173,
+   "parts_observed": 11412,
    "by_class": {
-    "ok": 5729,
-    "hand_drawn_dir": 561,
-    "hand_drawn_both": 2011,
-    "detection_error_weak": 503,
-    "unresolved": 1351,
-    "detection_error": 18
+    "ok": 5885,
+    "hand_drawn_both": 2634,
+    "hand_drawn_dir": 655,
+    "detection_error_weak": 566,
+    "unresolved": 1643,
+    "detection_error": 29
    },
    "by_part": {
     "arm_stripe_L": {
@@ -406,10 +433,10 @@
      "detection_error": 1
     },
     "arm_stripe_R": {
-     "ok": 199,
-     "hand_drawn_both": 74,
-     "hand_drawn_dir": 31,
-     "detection_error_weak": 19,
+     "ok": 202,
+     "hand_drawn_both": 73,
+     "hand_drawn_dir": 34,
+     "detection_error_weak": 17,
      "unresolved": 84
     },
     "eye_L": {
@@ -478,9 +505,8 @@
      "unresolved": 21
     },
     "pant_stripe_L": {
-     "ok": 16,
+     "ok": 23,
      "unresolved": 7,
-     "detection_error_weak": 3,
      "hand_drawn_dir": 2,
      "hand_drawn_both": 3
     },
@@ -536,26 +562,29 @@
      "unresolved": 48,
      "detection_error": 2
     },
-    "stick_blade": {
-     "unresolved": 13,
-     "hand_drawn_dir": 1,
-     "detection_error_weak": 1,
-     "ok": 1,
-     "hand_drawn_both": 4
+    "stick_heel": {
+     "ok": 185,
+     "hand_drawn_dir": 55,
+     "hand_drawn_both": 307,
+     "detection_error_weak": 46,
+     "unresolved": 149,
+     "detection_error": 4
     },
-    "stick_shaft": {
-     "ok": 293,
-     "hand_drawn_dir": 56,
-     "hand_drawn_both": 240,
-     "detection_error_weak": 56,
-     "unresolved": 115
+    "stick_knob": {
+     "hand_drawn_both": 276,
+     "ok": 184,
+     "detection_error_weak": 38,
+     "hand_drawn_dir": 50,
+     "detection_error": 6,
+     "unresolved": 150
     },
-    "stick_tape": {
-     "ok": 67,
-     "hand_drawn_dir": 17,
-     "hand_drawn_both": 46,
-     "detection_error_weak": 7,
-     "unresolved": 45
+    "stick_tip": {
+     "ok": 138,
+     "hand_drawn_dir": 60,
+     "hand_drawn_both": 331,
+     "detection_error_weak": 48,
+     "unresolved": 166,
+     "detection_error": 1
     },
     "waist_stripe": {
      "ok": 325,
@@ -583,84 +612,84 @@
  },
  "cross_game": {
   "94G": {
-   "hand_drawn_dir": {
-    "link_agrees_with_observation (hand-drawn right)": 210,
-    "no_link": 274,
-    "link_agrees_with_average (wrong call)": 15,
-    "neutral": 3
-   },
    "hand_drawn_both": {
-    "no_link": 554,
-    "link_agrees_with_average (wrong call)": 58,
-    "link_agrees_with_observation (hand-drawn right)": 437,
-    "neutral": 11
+    "link_agrees_with_observation (hand-drawn right)": 608,
+    "no_link": 732,
+    "link_agrees_with_average (wrong call)": 95,
+    "neutral": 16
    },
    "detection_error_weak": {
-    "no_link": 169,
-    "link_agrees_with_observation (wrong call)": 173,
-    "link_agrees_with_average (fix right)": 18,
-    "neutral": 24
+    "no_link": 190,
+    "link_agrees_with_observation (wrong call)": 223,
+    "link_agrees_with_average (fix right)": 26,
+    "neutral": 34
    },
    "detection_error": {
-    "no_link": 5,
+    "no_link": 4,
+    "neutral": 2,
     "link_agrees_with_average (fix right)": 1,
-    "link_agrees_with_observation (wrong call)": 3,
-    "neutral": 1
+    "link_agrees_with_observation (wrong call)": 6
+   },
+   "hand_drawn_dir": {
+    "no_link": 270,
+    "link_agrees_with_observation (hand-drawn right)": 238,
+    "link_agrees_with_average (wrong call)": 19,
+    "neutral": 3
    }
   },
   "93G": {},
   "94S": {
    "detection_error_weak": {
-    "no_link": 123
+    "no_link": 132
    },
    "hand_drawn_both": {
-    "no_link": 317
+    "no_link": 392
    },
    "hand_drawn_dir": {
-    "no_link": 140
+    "no_link": 153
    },
    "detection_error": {
-    "no_link": 8
+    "no_link": 9
    }
   },
   "95PC": {
-   "hand_drawn_dir": {
-    "no_link": 344,
-    "link_agrees_with_observation (hand-drawn right)": 193,
-    "link_agrees_with_average (wrong call)": 15,
-    "neutral": 9
-   },
    "hand_drawn_both": {
-    "no_link": 1377,
-    "link_agrees_with_observation (hand-drawn right)": 482,
-    "neutral": 15,
-    "link_agrees_with_average (wrong call)": 137
+    "link_agrees_with_observation (hand-drawn right)": 677,
+    "no_link": 1739,
+    "link_agrees_with_average (wrong call)": 198,
+    "neutral": 20
+   },
+   "hand_drawn_dir": {
+    "no_link": 399,
+    "link_agrees_with_observation (hand-drawn right)": 225,
+    "link_agrees_with_average (wrong call)": 24,
+    "neutral": 7
    },
    "detection_error_weak": {
-    "no_link": 288,
-    "neutral": 24,
-    "link_agrees_with_observation (wrong call)": 177,
-    "link_agrees_with_average (fix right)": 14
+    "no_link": 305,
+    "neutral": 30,
+    "link_agrees_with_observation (wrong call)": 213,
+    "link_agrees_with_average (fix right)": 18
    },
    "detection_error": {
-    "no_link": 6,
-    "neutral": 5,
-    "link_agrees_with_observation (wrong call)": 7
+    "no_link": 13,
+    "neutral": 7,
+    "link_agrees_with_observation (wrong call)": 9
    }
   }
  },
  "mean_conf_parts": {
   "before": {
-   "94G": 0.7645,
-   "93G": 0.629,
-   "94S": 0.6861,
-   "95PC": 0.7889
+   "94G": 0.7607,
+   "93G": 0.6175,
+   "94S": 0.6836,
+   "95PC": 0.7848
   },
   "after": {
-   "94G": 0.766,
-   "93G": 0.629,
-   "94S": 0.6892,
-   "95PC": 0.793
+   "94G": 0.7622,
+   "93G": 0.6175,
+   "94S": 0.6863,
+   "95PC": 0.7887
   }
  }
 }

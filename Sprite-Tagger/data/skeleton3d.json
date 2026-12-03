@@ -14,45 +14,45 @@
    "95pc": 876
   },
   "fitted_error_px": {
-   "n": 37238,
-   "median": 2.37,
-   "p75": 4.53,
-   "p90": 7.87
+   "n": 40435,
+   "median": 2.58,
+   "p75": 5.13,
+   "p90": 9.37
   },
   "loo_error_px": {
-   "n": 22960,
-   "median": 3.5,
-   "p75": 5.89,
-   "p90": 10.05
+   "n": 24962,
+   "median": 3.77,
+   "p75": 6.69,
+   "p90": 11.78
   },
   "loo_error_px_by_game": {
    "94G": {
-    "n": 9918,
-    "median": 3.27,
-    "p75": 5.23,
-    "p90": 8.71
+    "n": 10644,
+    "median": 3.45,
+    "p75": 5.97,
+    "p90": 10.46
    },
    "93G": {
-    "n": 33,
-    "median": 2.87,
-    "p75": 4.33,
-    "p90": 6.05
+    "n": 43,
+    "median": 2.75,
+    "p75": 5.17,
+    "p90": 7.02
    },
    "94S": {
-    "n": 1364,
-    "median": 4.35,
-    "p75": 7.44,
-    "p90": 12.05
+    "n": 1471,
+    "median": 4.7,
+    "p75": 8.23,
+    "p90": 13.34
    },
    "95PC": {
-    "n": 11645,
-    "median": 3.64,
-    "p75": 6.24,
-    "p90": 10.98
+    "n": 12804,
+    "median": 3.95,
+    "p75": 7.13,
+    "p90": 12.51
    }
   },
-  "close_share": 0.33,
-  "far_share": 0.151,
+  "close_share": 0.304,
+  "far_share": 0.192,
   "swaps": {
    "94G": {
     "sock_stripe": 3,
@@ -69,33 +69,34 @@
   },
   "outliers": {
    "94G": {
-    "glove_L": 77,
-    "pant_stripe_R": 20,
-    "sock_stripe_R": 38,
-    "glove_R": 92,
-    "arm_stripe_L": 53,
-    "skate_L": 65,
-    "yoke_inner": 20,
-    "yoke_outer": 20,
-    "sock_stripe_L": 37,
+    "glove_L": 83,
+    "pant_stripe_R": 9,
+    "arm_stripe_L": 50,
+    "arm_stripe_R": 58,
+    "glove_R": 86,
+    "sock_stripe_R": 33,
+    "skate_L": 66,
+    "yoke_inner": 22,
+    "yoke_outer": 23,
     "mask": 13,
     "skate_R": 63,
-    "pad_L": 4,
-    "arm_stripe_R": 65,
-    "skate_blade_R": 37,
+    "pad_L": 3,
+    "sock_stripe_L": 33,
+    "skate_blade_R": 38,
     "pad_R": 5,
-    "pant_stripe_L": 18,
-    "waist_stripe": 30,
+    "pant_stripe_L": 13,
+    "waist_stripe": 28,
     "skate_blade_L": 53,
     "eye_L": 13,
     "face": 24,
     "helmet": 26,
-    "eye_R": 11,
+    "eye_R": 10,
     "mouth": 2
    },
-   "93G": {},
+   "93G": {
+    "arm_stripe_R": 1
+   },
    "94S": {
-    "stick_tape": 21,
     "skate_R": 23,
     "skate_blade_L": 22,
     "skate_blade_R": 15,
@@ -112,31 +113,30 @@
     "sock_stripe_L": 7,
     "yoke_outer": 5,
     "pant_stripe_L": 5,
-    "glove_L": 21,
+    "glove_L": 20,
     "yoke_inner": 2
    },
    "95PC": {
     "skate_L": 174,
-    "arm_stripe_R": 79,
-    "glove_R": 236,
+    "arm_stripe_R": 78,
+    "glove_R": 232,
     "pad_L": 30,
     "skate_R": 169,
     "waist_stripe": 48,
     "arm_stripe_L": 80,
-    "sock_stripe_R": 61,
-    "glove_L": 235,
+    "sock_stripe_R": 60,
+    "glove_L": 232,
     "pad_R": 25,
     "sock_stripe_L": 70,
     "pant_stripe_L": 23,
-    "face": 35,
+    "face": 34,
     "mask": 26,
     "yoke_inner": 47,
     "yoke_outer": 52,
-    "stick_tape": 84,
-    "skate_blade_L": 112,
+    "skate_blade_L": 113,
     "skate_blade_R": 110,
-    "pant_stripe_R": 23,
-    "helmet": 31,
+    "pant_stripe_R": 24,
+    "helmet": 32,
     "eye_L": 10,
     "eye_R": 9,
     "mouth": 4
@@ -145,30 +145,29 @@
   "temporal_outliers": {
    "94G": {
     "mask": 7,
+    "arm_stripe_R": 9,
     "skate_R": 9,
-    "sock_stripe_R": 2,
-    "arm_stripe_R": 8,
-    "arm_stripe_L": 7,
-    "skate_L": 7,
+    "sock_stripe_R": 4,
+    "arm_stripe_L": 6,
+    "skate_L": 8,
     "waist_stripe": 5,
+    "sock_stripe_L": 10,
+    "yoke_outer": 8,
     "skate_blade_L": 3,
-    "glove_L": 14,
-    "yoke_inner": 5,
+    "glove_L": 16,
     "eye_L": 5,
     "face": 7,
     "glove_R": 15,
     "eye_R": 3,
     "helmet": 6,
-    "pant_stripe_L": 2,
-    "yoke_outer": 5,
+    "pant_stripe_L": 1,
+    "yoke_inner": 6,
     "pant_stripe_R": 1,
-    "sock_stripe_L": 1,
     "skate_blade_R": 2
    },
    "93G": {},
    "94S": {
     "pad_R": 1,
-    "stick_tape": 7,
     "skate_L": 4,
     "skate_R": 2,
     "skate_blade_L": 1,
@@ -182,14 +181,14 @@
     "arm_stripe_L": 1,
     "sock_stripe_L": 1,
     "pad_L": 1,
-    "glove_R": 1
+    "glove_R": 1,
+    "glove_L": 1
    },
    "95PC": {
-    "arm_stripe_R": 19,
+    "arm_stripe_R": 17,
     "glove_R": 52,
-    "arm_stripe_L": 24,
-    "glove_L": 44,
-    "stick_tape": 11,
+    "arm_stripe_L": 23,
+    "glove_L": 45,
     "yoke_inner": 11,
     "yoke_outer": 18,
     "pad_R": 4,
@@ -202,111 +201,108 @@
     "pant_stripe_L": 2,
     "waist_stripe": 11,
     "sock_stripe_L": 8,
-    "eye_L": 10,
+    "eye_L": 9,
     "face": 7,
     "helmet": 19,
     "eye_R": 9,
-    "skate_blade_L": 15,
+    "skate_blade_L": 14,
     "mouth": 3,
     "pant_stripe_R": 2
    }
   },
   "temporal_error_px": {
-   "n": 17437,
-   "median": 3.74,
-   "p75": 7.09,
-   "p90": 11.89
+   "n": 19277,
+   "median": 4.06,
+   "p75": 8.01,
+   "p90": 13.81
   },
   "swaps_with_temporal_vote": {
    "agrees": 19
   },
   "suggestions": {
    "94G": {
-    "arm_stripe_L": 241,
-    "waist_stripe": 105,
+    "arm_stripe_L": 245,
+    "waist_stripe": 140,
     "eye_L": 188,
-    "arm_stripe_R": 221,
-    "skate_L": 87,
-    "sock_stripe_R": 141,
-    "face": 6,
-    "skate_R": 89,
+    "skate_L": 90,
+    "arm_stripe_R": 214,
+    "skate_R": 87,
+    "sock_stripe_R": 133,
     "sock_stripe_L": 143,
-    "skate_blade_R": 6,
-    "skate_blade_L": 7,
-    "glove_R": 107,
-    "eye_R": 171,
-    "pant_stripe_L": 6,
-    "pant_stripe_R": 8,
+    "pant_stripe_R": 11,
     "glove_L": 96,
-    "pad_L": 2,
-    "yoke_inner": 2,
-    "mouth": 1
+    "skate_blade_R": 4,
+    "face": 3,
+    "glove_R": 105,
+    "eye_R": 170,
+    "pad_L": 3,
+    "yoke_inner": 3,
+    "pant_stripe_L": 9,
+    "pad_R": 2,
+    "skate_blade_L": 5,
+    "stick_knob": 2
    },
    "93G": {
     "skate_R": 2,
     "skate_L": 1,
-    "arm_stripe_R": 3,
     "arm_stripe_L": 4,
+    "sock_stripe_R": 3,
     "sock_stripe_L": 2,
-    "sock_stripe_R": 2
+    "arm_stripe_R": 1
    },
    "94S": {
     "arm_stripe_L": 16,
     "sock_stripe_R": 24,
     "sock_stripe_L": 30,
     "waist_stripe": 24,
-    "arm_stripe_R": 21,
+    "arm_stripe_R": 22,
     "yoke_outer": 1,
     "pant_stripe_L": 1,
-    "glove_R": 5,
-    "stick_blade": 1,
-    "stick_tape": 1,
+    "stick_knob": 2,
+    "pant_stripe_R": 4,
+    "glove_R": 6,
     "skate_L": 3,
     "mask": 1,
     "skate_blade_R": 2,
-    "glove_L": 3,
-    "pant_stripe_R": 3,
+    "glove_L": 2,
     "eye_L": 4,
     "skate_R": 1
    },
    "95PC": {
-    "arm_stripe_L": 266,
+    "arm_stripe_L": 265,
     "sock_stripe_L": 174,
-    "waist_stripe": 232,
+    "waist_stripe": 233,
     "skate_R": 57,
     "skate_L": 48,
     "sock_stripe_R": 185,
     "pad_R": 6,
     "mask": 2,
-    "arm_stripe_R": 229,
-    "stick_tape": 12,
-    "pant_stripe_L": 16,
+    "arm_stripe_R": 223,
+    "pant_stripe_L": 15,
     "skate_blade_L": 7,
     "pad_L": 7,
-    "skate_blade_R": 15,
-    "stick_blade": 8,
+    "skate_blade_R": 13,
     "face": 4,
-    "pant_stripe_R": 14,
-    "glove_L": 44,
+    "pant_stripe_R": 12,
+    "stick_knob": 2,
+    "glove_L": 47,
     "eye_R": 154,
     "eye_L": 156,
-    "glove_R": 43,
+    "glove_R": 46,
     "yoke_inner": 2,
-    "helmet": 1,
-    "stick_shaft": 2,
-    "mouth": 1
+    "helmet": 1
    }
   },
   "maybe_swaps": {
    "94G": {
     "pad": 1,
-    "skate_blade": 31,
-    "sock_stripe": 37,
-    "skate": 24,
-    "arm_stripe": 38,
+    "skate_blade": 32,
+    "arm_stripe": 23,
+    "sock_stripe": 29,
+    "skate": 26,
+    "pant_stripe": 18,
     "eye": 5,
-    "glove": 14,
-    "pant_stripe": 7
+    "glove": 15
    },
    "93G": {},
    "94S": {
@@ -322,9 +318,9 @@
     "arm_stripe": 26,
     "skate": 23,
     "skate_blade": 37,
-    "pant_stripe": 23,
+    "pant_stripe": 21,
     "glove": 16,
-    "eye": 4
+    "eye": 5
    }
   },
   "swaps_vs_other_game": {
@@ -341,18 +337,18 @@
   },
   "maybe_swaps_vs_other_game": {
    "skate_blade": {
-    "fixes": 2,
+    "fixes": 3,
     "breaks": 14,
     "unknown": 53
    },
    "skate": {
     "fixes": 3,
     "breaks": 10,
-    "unknown": 36
+    "unknown": 38
    },
    "glove": {
-    "fixes": 6,
-    "breaks": 4,
+    "fixes": 5,
+    "breaks": 6,
     "unknown": 20
    }
   },
@@ -364,20 +360,22 @@
      "glove_R"
     ],
     "err": {
-     "arm_stripe_R": 3.21,
+     "arm_stripe_R": 3.37,
      "eye_R": 2.48,
      "face": 2.71,
-     "glove_L": 3.18,
-     "glove_R": 9.43,
-     "helmet": 3.56,
-     "skate_L": 2.14,
-     "skate_blade_L": 1.45,
-     "sock_stripe_L": 1.36,
-     "stick_blade": 2.16,
-     "stick_shaft": 0.2,
-     "waist_stripe": 2.44,
-     "yoke_inner": 3.55,
-     "yoke_outer": 3.4
+     "glove_L": 3.03,
+     "glove_R": 9.34,
+     "helmet": 3.57,
+     "skate_L": 2.16,
+     "skate_blade_L": 1.46,
+     "sock_stripe_L": 1.46,
+     "sock_stripe_R": 4.45,
+     "waist_stripe": 1.81,
+     "yoke_inner": 3.33,
+     "yoke_outer": 2.97,
+     "stick_knob": 2.33,
+     "stick_heel": 0.08,
+     "stick_tip": 3.57
     }
    },
    "349": {
@@ -385,32 +383,32 @@
     "swaps": [],
     "outliers": [],
     "err": {
-     "arm_stripe_R": 4.75,
+     "arm_stripe_R": 3.46,
      "eye_L": 1.71,
      "eye_R": 1.44,
-     "face": 2.35,
-     "glove_L": 2.96,
-     "glove_R": 3.87,
+     "face": 2.34,
+     "glove_L": 2.57,
+     "glove_R": 4.0,
      "helmet": 1.93,
-     "pant_stripe_L": 5.08,
-     "pant_stripe_R": 2.64,
-     "skate_L": 0.79,
+     "pant_stripe_R": 2.14,
+     "skate_L": 0.74,
      "skate_R": 0.91,
-     "sock_stripe_L": 1.67,
-     "sock_stripe_R": 0.81,
-     "stick_blade": 4.51,
-     "stick_shaft": 4.56,
-     "waist_stripe": 2.16,
-     "yoke_inner": 3.97,
-     "yoke_outer": 3.76
+     "sock_stripe_L": 1.48,
+     "sock_stripe_R": 1.13,
+     "waist_stripe": 4.71,
+     "yoke_inner": 3.84,
+     "yoke_outer": 3.15,
+     "stick_knob": 3.07,
+     "stick_heel": 5.65,
+     "stick_tip": 5.35
     }
    }
   }
  },
  "regated_parts": {
-  "94g": 519,
-  "94s": 140,
-  "95pc": 564
+  "94g": 390,
+  "94s": 130,
+  "95pc": 487
  },
  "viewer": {
   "94G": {
@@ -432,31 +430,31 @@
  },
  "confidence": {
   "94G": {
-   "mean_conf_before": 0.5421,
-   "mean_conf_after": 0.5452,
-   "mean_part_delta_skeleton": 0.01,
-   "mean_part_delta_part_adjacency": 0.0187,
+   "mean_conf_before": 0.541,
+   "mean_conf_after": 0.5434,
+   "mean_part_delta_skeleton": 0.0104,
+   "mean_part_delta_part_adjacency": 0.0134,
    "frames_swapped": 7
   },
   "93G": {
-   "mean_conf_before": 0.1784,
-   "mean_conf_after": 0.1962,
-   "mean_part_delta_skeleton": 0.0039,
-   "mean_part_delta_part_adjacency": 0.0165,
+   "mean_conf_before": 0.1777,
+   "mean_conf_after": 0.19,
+   "mean_part_delta_skeleton": 0.0036,
+   "mean_part_delta_part_adjacency": 0.0138,
    "frames_swapped": 0
   },
   "94S": {
    "mean_conf_before": 0.2985,
-   "mean_conf_after": 0.297,
-   "mean_part_delta_skeleton": -0.0093,
-   "mean_part_delta_part_adjacency": 0.0132,
+   "mean_conf_after": 0.2943,
+   "mean_part_delta_skeleton": -0.0076,
+   "mean_part_delta_part_adjacency": 0.0089,
    "frames_swapped": 0
   },
   "95PC": {
    "mean_conf_before": 0.553,
-   "mean_conf_after": 0.5403,
-   "mean_part_delta_skeleton": -0.0077,
-   "mean_part_delta_part_adjacency": 0.0163,
+   "mean_conf_after": 0.5379,
+   "mean_part_delta_skeleton": -0.0066,
+   "mean_part_delta_part_adjacency": 0.0108,
    "frames_swapped": 12
   }
  },
@@ -473,7 +471,7 @@
    [
     "mask",
     "yoke_outer",
-    5.17
+    5.12
    ],
    [
     "face",
@@ -508,62 +506,62 @@
    [
     "yoke_outer",
     "yoke_inner",
-    0.77
+    0.76
    ],
    [
     "yoke_outer",
     "arm_stripe_R",
-    7.43
+    7.48
    ],
    [
     "yoke_outer",
     "arm_stripe_L",
-    7.28
+    7.27
    ],
    [
     "arm_stripe_R",
     "glove_R",
-    7.65
+    7.52
    ],
    [
     "arm_stripe_L",
     "glove_L",
-    6.52
+    6.37
    ],
    [
     "yoke_outer",
     "waist_stripe",
-    7.46
+    7.36
    ],
    [
     "waist_stripe",
     "pant_stripe_R",
-    5.64
+    5.1
    ],
    [
     "waist_stripe",
     "pant_stripe_L",
-    5.22
+    4.97
    ],
    [
     "pant_stripe_R",
     "sock_stripe_R",
-    7.06
+    7.19
    ],
    [
     "pant_stripe_L",
     "sock_stripe_L",
-    7.12
+    7.49
    ],
    [
     "sock_stripe_R",
     "skate_R",
-    4.62
+    4.64
    ],
    [
     "sock_stripe_L",
     "skate_L",
-    4.75
+    4.69
    ],
    [
     "skate_R",
@@ -602,40 +600,45 @@
    ],
    [
     "glove_R",
-    "stick_shaft",
-    10.09
+    "stick_knob",
+    6.46
    ],
    [
     "glove_L",
-    "stick_shaft",
-    11.71
+    "stick_knob",
+    10.24
    ],
    [
-    "stick_shaft",
-    "stick_blade",
-    9.18
+    "stick_knob",
+    "stick_heel",
+    11.07
+   ],
+   [
+    "stick_heel",
+    "stick_tip",
+    3.89
    ]
   ],
   "squash_curve": {
-   "0.3": 2.714,
-   "0.35": 2.693,
-   "0.4": 2.666,
-   "0.45": 2.664,
-   "0.5": 2.673,
-   "0.55": 2.706,
-   "0.6": 2.735,
-   "0.65": 2.779,
-   "0.7": 2.828,
-   "0.75": 2.88,
-   "0.8": 2.944,
-   "0.85": 3.006,
-   "0.9": 3.067,
-   "0.95": 3.127,
-   "1.0": 3.193,
-   "1.05": 3.253,
-   "1.1": 3.311,
-   "1.15": 3.365,
-   "1.2": 3.421
+   "0.3": 2.918,
+   "0.35": 2.881,
+   "0.4": 2.87,
+   "0.45": 2.866,
+   "0.5": 2.887,
+   "0.55": 2.914,
+   "0.6": 2.948,
+   "0.65": 2.997,
+   "0.7": 3.047,
+   "0.75": 3.11,
+   "0.8": 3.174,
+   "0.85": 3.233,
+   "0.9": 3.307,
+   "0.95": 3.371,
+   "1.0": 3.439,
+   "1.05": 3.506,
+   "1.1": 3.565,
+   "1.15": 3.625,
+   "1.2": 3.684
   }
  }
 }

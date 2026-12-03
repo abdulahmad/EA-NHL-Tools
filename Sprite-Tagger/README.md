@@ -385,4 +385,4 @@ PNG input holds raw palette values (mode P or L). For 94G, both 32-47 and 0-15 (
 pairs seen fewer than N times in the game's own frames (default 1 = never seen).
 
 ### Stick parts
-`stick_shaft`, `stick_blade` (and `stick_tape` where the game has it) replace the single `stick` sub-zone, and the Skeleton viewer shows the chain hand - shaft - blade. Measured sizes and method: `docs/CONSISTENCY.md`, `data/stick_measurements.json`, sample `samples/100_stick_parts.png`. Rebuild with `scripts/stick_parts.py` then the pipeline.
+`stick_shaft`, `stick_blade` (and `stick_tape` where the game has it) replace the single `stick` sub-zone, and the Skeleton viewer shows the chain hand - shaft - blade. Measured sizes and method: `docs/CONSISTENCY.md`, `data/stick_measurements.json`, sample `samples/100_stick_parts.png`. Stick joints are knob, heel and tip (`samples/101_stick_points.png`): visible points sit on stick-capable pixels; a point hidden by the body may be inferred along the visible stick line (hollow marker). Rebuild with `scripts/stick_parts.py` then the pipeline.
