@@ -16,7 +16,7 @@ let S={game:'94G',tags:null,frames:{},zones:null,pal:null,zname:{},adj:null,anim
 const tip=$('#tip');
 document.addEventListener('mousemove',e=>{
   const t=e.target.closest('[data-tip]');
-  if(t&&!t.closest('.cell')){showTip(t.dataset.tip,e)}else if(!e.target.closest('.cell')&&e.target.id!=='zvcanvas')tip.style.display='none';
+  if(t&&!t.closest('.cell')){showTip(t.dataset.tip,e)}else if(!e.target.closest('.cell')&&e.target.id!=='zvcanvas'&&!(e.target.id==='czcv'&&typeof CZ!=='undefined'&&CZ.sb))tip.style.display='none';
 });
 function showTip(txt,e){tip.textContent=txt;tip.style.display='block';
   const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+18;
@@ -40,6 +40,7 @@ async function load(game){
   }catch(err){status('<b>Could not load the files ('+err.message+').</b> Start <b>serve.py</b> (or serve.cmd on Windows) and open http://127.0.0.1:8765/ , or use <b>Open files</b>.');}
 }
 function setData(t,f,z){
+  if(typeof CZ!=='undefined'&&CZ.sb){CZ.sb=false;CZ.open=false;$('#czview').hidden=true;document.body.classList.remove('cz','sbcz')}
   S.tags=t;S.zones=z;S.frames={};
   for(const[k,v]of Object.entries(f.frames)){const b=atob(v.b64),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);S.frames[k]={w:v.w,h:v.h,px:a}}
   S.zname={};for(const e of z.entries)S.zname[e.index]=e;
@@ -355,7 +356,7 @@ function swapLR(){
 const CZBTN_TIP='Colour Zones: highlight palette zones across many sprites (zoom to 48x), name what is inside each zone, and label pixels (Genesis)';
 // Unsaved work: tags (S.dirty / saved text), Colour Zones, and the Animation Map.
 function tagsDirty(){return !!(S.dirty||(S.tags&&S.savedTags&&(JSON.stringify(S.tags,null,1)+'\n')!==S.savedTags))}
-function czDirty(){return !!(S.cz&&S.savedCz!=null&&typeof czText==='function'&&czText(S.cz)!==S.savedCz)}
+function czDirty(){if(typeof CZ!=='undefined'&&CZ.sb)return false;return !!(S.cz&&S.savedCz!=null&&typeof czText==='function'&&czText(S.cz)!==S.savedCz)}
 function workDirty(){return tagsDirty()||czDirty()||(typeof amDirty==='function'&&amDirty())||(typeof sbDirty==='function'&&sbDirty())}
 function unsavedWhat(){const a=[];if(tagsDirty())a.push('tags');if(czDirty())a.push('Colour Zones');if(typeof amDirty==='function'&&amDirty())a.push('Animation Map');if(typeof sbDirty==='function'&&sbDirty())a.push('Sub-zones');return a}
 function unsavedStatusHTML(){
@@ -403,7 +404,8 @@ function requestView(which){
 async function save(){
   const g=GAMES[S.game];const jobs=[];
   const ttxt=JSON.stringify(S.tags,null,1)+'\n';if(ttxt!==S.savedTags)jobs.push({name:g.tags.split('/').pop(),txt:ttxt,k:'savedTags'});
-  if(S.cz&&g.czones){const ctxt=czText(S.cz);if(ctxt!==S.savedCz)jobs.push({name:g.czones.split('/').pop(),txt:ctxt,k:'savedCz'})}
+  if(typeof sbSyncCz==='function')sbSyncCz();
+  if(S.cz&&g.czones&&!(typeof CZ!=='undefined'&&CZ.sb)){const ctxt=czText(S.cz);if(ctxt!==S.savedCz)jobs.push({name:g.czones.split('/').pop(),txt:ctxt,k:'savedCz'})}
   if(typeof SB!=='undefined'&&SB.appr&&SB.game===S.game){const btxt=sbText(SB.appr);if(btxt!==SB.saved)jobs.push({name:sbFile(),txt:btxt,k:'sbSaved'})}
   if(typeof AM!=='undefined'&&AM.map){const atxt=amText();if(atxt!==S.amSaved)jobs.push({name:AM_FILE,txt:atxt,k:'amSaved'})}
   const done=()=>{S.saveI=S.histI;S.dirty=0;updHistBtns();status();if(typeof AM!=='undefined'&&AM.open)amInfo()};
@@ -719,7 +721,7 @@ function applySnap(s){
   S.tags.frames=JSON.parse(JSON.stringify(s.frames));
   if(s.subzones)S.tags.subzones=JSON.parse(JSON.stringify(s.subzones));else delete S.tags.subzones;
   if(s.layers)S.tags.layers=JSON.parse(JSON.stringify(s.layers));
-  if(s.cz)S.cz=JSON.parse(JSON.stringify(s.cz));
+  if(s.cz&&!!s.cz.sbsynth===!!(typeof CZ!=='undefined'&&CZ.sb))S.cz=JSON.parse(JSON.stringify(s.cz));
 }
 function resetHist(){S.hist=[snapTags()];S.histI=0;S.saveI=0;S.dirty=0;updHistBtns()}
 function afterEdit(){

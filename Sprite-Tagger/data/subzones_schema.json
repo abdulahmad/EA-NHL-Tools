@@ -1,7 +1,7 @@
 {
   "format": "nhl-subzone-schema",
-  "version": 2,
-  "about": "Generic sub-zone layer on top of the palette colour zones (GEO-45). A sub-zone belongs to one parent colour zone and names a part of the sprite inside it. Detections (data/subzones_<game>.auto.json) and approved data (data/subzones_<game>.json) both store, per frame, runs [start,len] over the row-major frame bitmap, keyed by sub-zone id; the approved file also stores a per-frame status (approved or edited). A frame with no approved entry is status auto. Frame pixels and tag files are never changed. Later steps add entries to 'subs' (and a 'parents' entry when they refine another colour zone) and reuse the same detector engine, review mode and files. Each sub-zone has 'for': the classes it applies to (player, goalie). Goalies have catcher, blocker, mask, pad_R and pad_L instead of glove_R and glove_L.",
+  "version": 3,
+  "about": "Generic sub-zone layer on top of the palette colour zones (GEO-45). A sub-zone belongs to one parent colour zone and names a part of the sprite inside it. Detections (data/subzones_<game>.auto.json) and approved data (data/subzones_<game>.json) both store, per frame, runs [start,len] over the row-major frame bitmap, keyed by sub-zone id; the approved file also stores a per-frame status (approved or edited). A frame with no approved entry is status auto. Frame pixels and tag files are never changed. Later steps add entries to 'subs' (and a 'parents' entry when they refine another colour zone) and reuse the same detector engine, review mode and files. Each sub-zone has 'for': the classes it applies to (player, goalie). Goalies have catcher, blocker, mask, pad_R and pad_L instead of glove_R and glove_L. 'zones' lists, per game, the palette indices a sub-zone's pixels may have (the colour zones it lives in).",
   "left_right": "Always the player's own left and right, not the screen's. Direction is the way the sprite faces (N = up the screen, then clockwise), so the player's right on screen is r = (-fy, fx) for facing f: N = screen right, E = down the screen, S = screen left, W = up the screen. Frames are as stored (unflipped).",
   "parents": {
     "black": {
@@ -38,7 +38,21 @@
       "for": [
         "player",
         "goalie"
-      ]
+      ],
+      "zones": {
+        "94G": [
+          34
+        ],
+        "93G": [
+          34
+        ],
+        "94S": [
+          34
+        ],
+        "95PC": [
+          0
+        ]
+      }
     },
     "skate_L": {
       "name": "left skate",
@@ -47,15 +61,29 @@
       "part": "skate",
       "side": "L",
       "colour": [
-        86,
-        180,
-        233
+        40,
+        100,
+        210
       ],
       "step": 1,
       "for": [
         "player",
         "goalie"
-      ]
+      ],
+      "zones": {
+        "94G": [
+          34
+        ],
+        "93G": [
+          34
+        ],
+        "94S": [
+          34
+        ],
+        "95PC": [
+          0
+        ]
+      }
     },
     "glove_R": {
       "name": "right glove",
@@ -64,14 +92,28 @@
       "part": "glove",
       "side": "R",
       "colour": [
-        230,
-        159,
+        255,
+        176,
         0
       ],
       "step": 1,
       "for": [
         "player"
-      ]
+      ],
+      "zones": {
+        "94G": [
+          34
+        ],
+        "93G": [
+          34
+        ],
+        "94S": [
+          34
+        ],
+        "95PC": [
+          0
+        ]
+      }
     },
     "glove_L": {
       "name": "left glove",
@@ -80,14 +122,28 @@
       "part": "glove",
       "side": "L",
       "colour": [
-        230,
-        159,
+        170,
+        85,
         0
       ],
       "step": 1,
       "for": [
         "player"
-      ]
+      ],
+      "zones": {
+        "94G": [
+          34
+        ],
+        "93G": [
+          34
+        ],
+        "94S": [
+          34
+        ],
+        "95PC": [
+          0
+        ]
+      }
     },
     "stick_tape": {
       "name": "stick tape",
@@ -96,9 +152,9 @@
       "part": "tape",
       "side": null,
       "colour": [
-        240,
-        228,
-        66
+        255,
+        110,
+        199
       ],
       "step": 1,
       "platforms": [
@@ -108,7 +164,21 @@
       "for": [
         "player",
         "goalie"
-      ]
+      ],
+      "zones": {
+        "94G": [
+          34
+        ],
+        "93G": [
+          34
+        ],
+        "94S": [
+          34
+        ],
+        "95PC": [
+          0
+        ]
+      }
     },
     "eye": {
       "name": "eye (black pixels)",
@@ -117,8 +187,8 @@
       "part": "eye",
       "side": null,
       "colour": [
-        190,
-        150,
+        176,
+        124,
         255
       ],
       "step": 1,
@@ -126,7 +196,21 @@
       "for": [
         "player",
         "goalie"
-      ]
+      ],
+      "zones": {
+        "94G": [
+          34
+        ],
+        "93G": [
+          34
+        ],
+        "94S": [
+          34
+        ],
+        "95PC": [
+          0
+        ]
+      }
     },
     "catcher": {
       "name": "catching glove (goalie)",
@@ -135,15 +219,34 @@
       "part": "glove",
       "side": "L",
       "colour": [
-        230,
-        159,
+        170,
+        85,
         0
       ],
       "step": 1,
       "for": [
         "goalie"
       ],
-      "note": "Goalies only, instead of glove_L. Detected as the player's left hand (left-catching goalie, the usual case); a right-catching goalie is fixed with the brush."
+      "note": "Goalies only, instead of glove_L. Black pixels on Genesis and SNES, glove colours 147-152 on 95 PC. Taken as the player's left hand (left-catching goalie); a right-catching goalie is fixed with the brush.",
+      "zones": {
+        "94G": [
+          34
+        ],
+        "93G": [
+          34
+        ],
+        "94S": [
+          34
+        ],
+        "95PC": [
+          147,
+          148,
+          149,
+          150,
+          151,
+          152
+        ]
+      }
     },
     "blocker": {
       "name": "blocker (goalie)",
@@ -152,15 +255,34 @@
       "part": "glove",
       "side": "R",
       "colour": [
-        230,
-        159,
+        255,
+        176,
         0
       ],
       "step": 1,
       "for": [
         "goalie"
       ],
-      "note": "Goalies only, instead of glove_R. The player's right hand for a left-catching goalie."
+      "note": "Goalies only, instead of glove_R (the player's right hand for a left-catching goalie).",
+      "zones": {
+        "94G": [
+          34
+        ],
+        "93G": [
+          34
+        ],
+        "94S": [
+          34
+        ],
+        "95PC": [
+          147,
+          148,
+          149,
+          150,
+          151,
+          152
+        ]
+      }
     },
     "mask": {
       "name": "goalie mask",
@@ -169,14 +291,34 @@
       "part": "mask",
       "side": null,
       "colour": [
-        204,
-        121,
-        167
+        240,
+        228,
+        66
       ],
       "step": 1,
       "for": [
         "goalie"
-      ]
+      ],
+      "zones": {
+        "94G": [
+          33
+        ],
+        "93G": [
+          33
+        ],
+        "94S": [
+          33
+        ],
+        "95PC": [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189
+        ]
+      },
+      "note": "Goalies only. Not black: palette 33 on Genesis / SNES goalies, 184-189 on 95 PC."
     },
     "pad_R": {
       "name": "right pad",
@@ -186,13 +328,28 @@
       "side": "R",
       "colour": [
         0,
-        158,
-        115
+        229,
+        255
       ],
       "step": 1,
       "for": [
         "goalie"
-      ]
+      ],
+      "zones": {
+        "94G": [
+          33
+        ],
+        "93G": [
+          33
+        ],
+        "94S": [
+          33
+        ],
+        "95PC": [
+          164
+        ]
+      },
+      "note": "Goalies only. Not black: palette 33 on Genesis / SNES goalies (also the skate blade colour), 164 on 95 PC."
     },
     "pad_L": {
       "name": "left pad",
@@ -202,17 +359,32 @@
       "side": "L",
       "colour": [
         0,
-        158,
-        115
+        120,
+        120
       ],
       "step": 1,
       "for": [
         "goalie"
-      ]
+      ],
+      "zones": {
+        "94G": [
+          33
+        ],
+        "93G": [
+          33
+        ],
+        "94S": [
+          33
+        ],
+        "95PC": [
+          164
+        ]
+      },
+      "note": "Goalies only. Not black: palette 33 on Genesis / SNES goalies (also the skate blade colour), 164 on 95 PC."
     }
   },
   "overlay": {
-    "note": "Hue is the part, so it never depends on red or green; the side is the letter R / L on the label and a hatch (left is hatched, right is solid).",
+    "note": "Every sub-zone has its own colour (the tint of its actual pixels in the review mode, no text on the sprite). Left and right of a part differ in luminance (light and dark of one hue), never red against green. Names are in the sidebar and in an instant tooltip on hover.",
     "unassigned": [
       255,
       255,
@@ -270,5 +442,9 @@
       "step": 9,
       "planned": "limbs: arm_R, arm_L, torso, head, stick, leg_R, leg_L"
     }
-  ]
+  ],
+  "constraints": {
+    "rule": "Hard constraints: every sub-zone is one contiguous (8-connected) region per frame or absent; eyes at most two. The detector keeps the best whole component per part (and side) and leaves the rest unassigned with a flag.",
+    "connectivity": 8
+  }
 }

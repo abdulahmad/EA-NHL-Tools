@@ -26,7 +26,7 @@ def main(items=None,fname='80_subzones_sample_sheet.png',title='Black colour zon
     cellh=400;head=70;leg=120
     im=Image.new('RGB',(W,head+rows*cellh+leg),(24,28,36));d=ImageDraw.Draw(im)
     d.text((14,10),title,font=F(21),fill='white')
-    d.text((14,40),'Left: clean frame. Right: sub-zones (labels R/L = the player\'s own right/left, not the screen\'s). Hatched = left.',font=F(13),fill=(200,205,215))
+    d.text((14,40),'Left: clean frame. Right: each part tinted pixel by pixel (R/L = the player\'s own side; names in the legend).',font=F(13),fill=(200,205,215))
     for k,(g,f) in enumerate(items):
         gm=J('frames/%s.frames.json'%g);fr=gm['frames'][f];w,h=fr['w'],fr['h'];px=base64.b64decode(fr['b64'])
         a=J('data/subzones_%s.auto.json'%g)['frames'][f];tg=J('data/%s.tags.json'%g)['frames'][f]
@@ -47,40 +47,14 @@ def main(items=None,fname='80_subzones_sample_sheet.png',title='Black colour zon
                 v=px[i]
                 if v==tr:continue
                 x,y=i%w,i//w;rect=[x0+x*sc,y0+y*sc,x0+(x+1)*sc-1,y0+(y+1)*sc-1]
-                if v==blk:
-                    if pane==0:c=(10,10,12)
-                    else:
-                        sid=lab.get(i)
-                        if sid:
-                            c=tuple(SCH[sid]['colour'])
-                        else:c=(255,255,255)
+                sid=lab.get(i)
+                if pane==1 and sid:c=tuple(SCH[sid]['colour'])
+                elif pane==1 and v==blk:c=(255,255,255)
+                elif v==blk:c=(10,10,12)
                 else:
                     gr=70+(v*37)%90 if pane==0 else 50+(v*37)%50
                     c=(gr,gr,gr+8) if pane==0 else (gr,gr,gr+6)
                 d.rectangle(rect,fill=c)
-                if pane==1 and v==blk and lab.get(i,'').endswith('_L'):
-                    for t in range(0,sc,3):d.line([rect[0]+t,rect[3],rect[0]+t+0,rect[3]],fill=(0,0,0))
-                    d.line([rect[0],rect[3],rect[2],rect[1]],fill=(0,0,0))
-        # labels at component centroids
-        for sid,runs in a['px'].items():
-            cells=[i for s,n in runs for i in range(s,s+n)]
-            if not cells:continue
-            # split into connected chunks roughly by x gap: label each connected comp
-            seen=set(cells);todo=set(cells)
-            while todo:
-                st=[todo.pop()];comp=[]
-                while st:
-                    i=st.pop();comp.append(i)
-                    for dy in(-1,0,1):
-                        for dx in(-1,0,1):
-                            j=i+dy*w+dx
-                            if j in todo and abs((j%w)-(i%w))<=1:todo.discard(j);st.append(j)
-                cx=sum(i%w for i in comp)/len(comp);cy=sum(i//w for i in comp)/len(comp)
-                t=SCH[sid]['short'];fnt=F(15)
-                px_=ox+14+cw//2+int((cx+.5)*sc);py_=oy+52+int((cy+.5)*sc)
-                tw=d.textlength(t,font=fnt)
-                d.rectangle([px_-tw/2-3,py_-10,px_+tw/2+3,py_+10],fill=(0,0,0),outline='white')
-                d.text((px_-tw/2,py_-9),t,font=fnt,fill='white')
     # legend
     y=head+rows*cellh+8;x=14
     d.text((x,y),'Legend',font=F(14),fill='white')
@@ -89,7 +63,7 @@ def main(items=None,fname='80_subzones_sample_sheet.png',title='Black colour zon
         d.rectangle([x,y,x+20,y+20],fill=tuple(s['colour']),outline='white')
         d.text((x+26,y+2),'%s %s'%(s['short'],s['name']),font=F(13),fill='white');x+=int(d.textlength('%s %s'%(s['short'],s['name']),font=F(13)))+46
         if x>W-200:x=80;y+=26
-    d.rectangle([14,y+30,34,y+50],fill='white');d.text((40,y+32),'black pixel with no sub-zone',font=F(13),fill='white')
+    d.rectangle([14,y+30,34,y+50],fill='white');d.text((40,y+32),'black pixel with no part',font=F(13),fill='white')
     d.text((300,y+32),'grey = all other colours (not touched)',font=F(13),fill=(200,205,215))
     im=im.crop((0,0,W,y+60));im.save(os.path.join(R,'samples',fname));print(items,im.size)
 def goalies():
