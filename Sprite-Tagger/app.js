@@ -49,6 +49,7 @@ function setData(t,f,z){
   S.savedTags=JSON.stringify(t,null,1)+'\n';
   const g=GAMES[S.game]||{};if(g.czones&&!(S.cz&&S.cz.format==='nhl-sprite-colour-zones'))S.cz=czEmpty(S.game,t.frame_base);if(!g.czones)S.cz=null;
   S.savedCz=S.cz?czText(S.cz):null;czReset();
+  if(typeof sbReload==='function')sbReload();
   $('#czbtn').disabled=!g.czones;$('#czbtn').dataset.tip=g.czones?CZBTN_TIP:'Colour Zones is for the Genesis sets (94G, 93G) for now. SNES and PC come later.';
   // Region layers (the old shoulder_patch / gloves sub-zone experiment) are hidden. Their data stays in the tag file untouched.
   const L=$('#layer');L.innerHTML='';
@@ -313,6 +314,7 @@ function render(){
     sheet.appendChild(c);
   }
   status();
+  if(typeof SB!=='undefined'&&SB.open&&SB.auto)sbSetList(SB.list[SB.i]);
   if(CZ.open){CZ.ver++;czSetFrames();czPanel()}   // Colour Zones follows Show / Filter / Layer / Colours live
 }
 // frames of the current set: every tagged frame, or for 95 PC only the exclusives (data/95pc.exclusives.json)
@@ -354,11 +356,11 @@ const CZBTN_TIP='Colour Zones: highlight palette zones across many sprites (zoom
 // Unsaved work: tags (S.dirty / saved text), Colour Zones, and the Animation Map.
 function tagsDirty(){return !!(S.dirty||(S.tags&&S.savedTags&&(JSON.stringify(S.tags,null,1)+'\n')!==S.savedTags))}
 function czDirty(){return !!(S.cz&&S.savedCz!=null&&typeof czText==='function'&&czText(S.cz)!==S.savedCz)}
-function workDirty(){return tagsDirty()||czDirty()||(typeof amDirty==='function'&&amDirty())}
-function unsavedWhat(){const a=[];if(tagsDirty())a.push('tags');if(czDirty())a.push('Colour Zones');if(typeof amDirty==='function'&&amDirty())a.push('Animation Map');return a}
+function workDirty(){return tagsDirty()||czDirty()||(typeof amDirty==='function'&&amDirty())||(typeof sbDirty==='function'&&sbDirty())}
+function unsavedWhat(){const a=[];if(tagsDirty())a.push('tags');if(czDirty())a.push('Colour Zones');if(typeof amDirty==='function'&&amDirty())a.push('Animation Map');if(typeof sbDirty==='function'&&sbDirty())a.push('Sub-zones');return a}
 function unsavedStatusHTML(){
   if(!workDirty())return 'saved';
-  if(S.dirty&&!czDirty()&&!(typeof amDirty==='function'&&amDirty()))return '<b style="color:#f0b429">'+S.dirty+' unsaved change(s)</b>';
+  if(S.dirty&&!czDirty()&&!(typeof amDirty==='function'&&amDirty())&&!(typeof sbDirty==='function'&&sbDirty()))return '<b style="color:#f0b429">'+S.dirty+' unsaved change(s)</b>';
   return '<b style="color:#f0b429">unsaved</b> ('+esc(unsavedWhat().join(', '))+')'}
 function closeLeaveDialog(how){
   const go=S.leaveGo;S.leaveGo=null;
@@ -390,24 +392,27 @@ function leaveModalKey(e){
 function requestView(which){
   if(which==='am'&&typeof AM!=='undefined'&&AM.open)return;
   if(which==='cz'&&typeof CZ!=='undefined'&&CZ.open)return;
-  if(which==='sheet'&&!(typeof AM!=='undefined'&&AM.open)&&!(typeof CZ!=='undefined'&&CZ.open))return;
+  if(which==='sb'&&typeof SB!=='undefined'&&SB.open)return;
+  if(which==='sheet'&&!(typeof AM!=='undefined'&&AM.open)&&!(typeof CZ!=='undefined'&&CZ.open)&&!(typeof SB!=='undefined'&&SB.open))return;
   askLeave(()=>{
-    if(which==='sheet'){if(typeof AM!=='undefined'&&AM.open)amClose();if(typeof CZ!=='undefined'&&CZ.open)czClose();return}
-    if(which==='am'){if(typeof CZ!=='undefined'&&CZ.open)czClose();amOpen();return}
-    if(typeof AM!=='undefined'&&AM.open)amClose();czOpen()})}
+    if(which==='sheet'){if(typeof AM!=='undefined'&&AM.open)amClose();if(typeof CZ!=='undefined'&&CZ.open)czClose();if(typeof SB!=='undefined'&&SB.open)sbClose();return}
+    if(which==='sb'){if(typeof AM!=='undefined'&&AM.open)amClose();if(typeof CZ!=='undefined'&&CZ.open)czClose();sbOpen();return}
+    if(which==='am'){if(typeof CZ!=='undefined'&&CZ.open)czClose();if(typeof SB!=='undefined'&&SB.open)sbClose();amOpen();return}
+    if(typeof AM!=='undefined'&&AM.open)amClose();if(typeof SB!=='undefined'&&SB.open)sbClose();czOpen()})}
 // Save writes only the files that changed: data/<game>.tags.json and/or data/<game>.zones.json.
 async function save(){
   const g=GAMES[S.game];const jobs=[];
   const ttxt=JSON.stringify(S.tags,null,1)+'\n';if(ttxt!==S.savedTags)jobs.push({name:g.tags.split('/').pop(),txt:ttxt,k:'savedTags'});
   if(S.cz&&g.czones){const ctxt=czText(S.cz);if(ctxt!==S.savedCz)jobs.push({name:g.czones.split('/').pop(),txt:ctxt,k:'savedCz'})}
+  if(typeof SB!=='undefined'&&SB.appr&&SB.game===S.game){const btxt=sbText(SB.appr);if(btxt!==SB.saved)jobs.push({name:sbFile(),txt:btxt,k:'sbSaved'})}
   if(typeof AM!=='undefined'&&AM.map){const atxt=amText();if(atxt!==S.amSaved)jobs.push({name:AM_FILE,txt:atxt,k:'amSaved'})}
   const done=()=>{S.saveI=S.histI;S.dirty=0;updHistBtns();status();if(typeof AM!=='undefined'&&AM.open)amInfo()};
   if(!jobs.length){done();status('<b>Nothing to save:</b> no tag, zone or animation-map changes since the last save.');return}
-  if(S.served){try{for(const j of jobs){const r=await fetch('save/data/'+j.name,{method:'PUT',body:j.txt});if(!r.ok)throw new Error(r.status);S[j.k]=j.txt}
+  if(S.served){try{for(const j of jobs){const r=await fetch('save/data/'+j.name,{method:'PUT',body:j.txt});if(!r.ok)throw new Error(r.status);S[j.k]=j.txt;if(j.k==='sbSaved')SB.saved=j.txt}
     done();status('<b>Saved '+jobs.map(j=>'data/'+j.name).join(' and ')+'.</b> Commit with git when you are happy.');return}catch(e){}}
   if(window.showSaveFilePicker){try{S.fileHandles=S.fileHandles||{};
     for(const j of jobs){const h=S.fileHandles[j.name]||await showSaveFilePicker({suggestedName:j.name,types:[{description:'JSON',accept:{'application/json':['.json']}}]});
-      const w=await h.createWritable();await w.write(j.txt);await w.close();S.fileHandles[j.name]=h;S[j.k]=j.txt}
+      const w=await h.createWritable();await w.write(j.txt);await w.close();S.fileHandles[j.name]=h;S[j.k]=j.txt;if(j.k==='sbSaved')SB.saved=j.txt}
     done();status('<b>Saved '+jobs.map(j=>j.name).join(' and ')+'.</b>');return}catch(e){if(e.name==='AbortError')return}}
   for(const j of jobs)dl(j.name,j.txt);
 }
@@ -453,6 +458,7 @@ addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z'||e.key==='y'||e.key==='Y')){
     e.preventDefault();if(e.key==='y'||e.key==='Y'||e.shiftKey)redo();else undo();return}
   if(typeof AM!=='undefined'&&AM.open){amKeyDown(e);return}
+  if(typeof SB!=='undefined'&&SB.open){sbKeyDown(e);return}
   if(CZ.open){czKeyDown(e);return}
   if(!$('#zoomview').hidden){if(e.key==='Escape')closeZoom();if(e.key==='ArrowLeft')stepZoom(-1);if(e.key==='ArrowRight')stepZoom(1);return}
   if(!$('#modal').hidden){if(leaveModalKey(e))return;if(e.key==='Escape')$('#modal').hidden=true;return}
@@ -652,7 +658,7 @@ $('#adjbtn').onclick=()=>{
   modal('');showAdj(k,'4');
 };
 
-$('#helpbtn').onclick=()=>(typeof AM!=='undefined'&&AM.open)?amHelp():CZ.open?czHelp():modal('<h2>How to tag</h2><ul>'+
+$('#helpbtn').onclick=()=>(typeof AM!=='undefined'&&AM.open)?amHelp():(typeof SB!=='undefined'&&SB.open)?sbHelp():CZ.open?czHelp():modal('<h2>How to tag</h2><ul>'+
  '<li><b>Pick a layer</b> (class, direction, orientation). Each frame shows its value under it. Dashed = auto guess, <span style="color:#5ab4ff">blue dashed</span> = ambiguous or low confidence, white \u2714 = reviewed.</li>'+
  '<li><b>Set class</b> on the selected frames with the Player / Goalie / Excluded buttons on the toolbar (or in the zoom view). Multi-select works. The change is marked reviewed (white badge) and saved in the tag file; <code>build_tags.py</code> / <code>build_exclusives.py</code> will not overwrite a reviewed class. <b>Show Excluded</b> is off by default for every set (your choice is remembered if you tick it). Setting a frame to Excluded does <i>not</i> turn that checkbox on; while Excluded is hidden the frame simply disappears from the grid.</li>'+
  '<li><b>Questionable</b> flags a frame\'s direction as something to revisit. It is stored separately (<code>dir_questionable</code>) and does not change the direction value or reviewed state. The gold <b>?  dir</b> badge marks it. Filter <i>Direction: questionable</i> lists them. The button is on the toolbar, the zoom view, and the animation sidebar, and works on a multi-selection.</li>'+
@@ -729,18 +735,21 @@ function afterEdit(){
 }
 function undo(){
   if(typeof AM!=='undefined'&&AM.open){amUndo();return}
+  if(typeof SB!=='undefined'&&SB.open){sbUndo();return}
   if(S.histI<=0)return;
   S.histI--;applySnap(S.hist[S.histI]);S.dirty=S.histI!==S.saveI?1:0;
   pruneHiddenSel();updHistBtns();render();updateSide();if(!$('#zoomview').hidden)drawZoom();czRefresh();
 }
 function redo(){
   if(typeof AM!=='undefined'&&AM.open){amRedo();return}
+  if(typeof SB!=='undefined'&&SB.open){sbRedo();return}
   if(S.histI>=S.hist.length-1)return;
   S.histI++;applySnap(S.hist[S.histI]);S.dirty=S.histI!==S.saveI?1:0;
   pruneHiddenSel();updHistBtns();render();updateSide();if(!$('#zoomview').hidden)drawZoom();czRefresh();
 }
 function updHistBtns(){
   const u=$('#undo'),r=$('#redo');if(!u)return;
+  if(typeof SB!=='undefined'&&SB.open){sbHistBtns();return}
   u.disabled=!(S.histI>0);r.disabled=!(S.histI>=0&&S.histI<S.hist.length-1);
 }
 

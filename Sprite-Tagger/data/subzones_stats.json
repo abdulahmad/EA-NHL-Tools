@@ -1,0 +1,402 @@
+{
+ "bands": {
+  "94G": {
+   "frames": 771,
+   "review_first": 175,
+   "check": 346,
+   "likely": 250,
+   "flagged_below": 0.5,
+   "no_black": 15
+  },
+  "93G": {
+   "frames": 27,
+   "review_first": 25,
+   "check": 2,
+   "likely": 0,
+   "flagged_below": 0.5,
+   "no_black": 1
+  },
+  "94S": {
+   "frames": 208,
+   "review_first": 119,
+   "check": 64,
+   "likely": 25,
+   "flagged_below": 0.5,
+   "no_black": 0
+  },
+  "95PC": {
+   "frames": 951,
+   "review_first": 321,
+   "check": 312,
+   "likely": 318,
+   "flagged_below": 0.5,
+   "no_black": 61
+  }
+ },
+ "per_sub": {
+  "94G": {
+   "blocker": {
+    "frames": 56,
+    "pixels": 243
+   },
+   "catcher": {
+    "frames": 34,
+    "pixels": 103
+   },
+   "eye": {
+    "frames": 76,
+    "pixels": 123
+   },
+   "glove_L": {
+    "frames": 413,
+    "pixels": 4498
+   },
+   "glove_R": {
+    "frames": 395,
+    "pixels": 4278
+   },
+   "mask": {
+    "frames": 17,
+    "pixels": 147
+   },
+   "pad_L": {
+    "frames": 15,
+    "pixels": 93
+   },
+   "pad_R": {
+    "frames": 42,
+    "pixels": 332
+   },
+   "skate_L": {
+    "frames": 638,
+    "pixels": 8195
+   },
+   "skate_R": {
+    "frames": 638,
+    "pixels": 8122
+   }
+  },
+  "93G": {
+   "eye": {
+    "frames": 3,
+    "pixels": 4
+   },
+   "glove_L": {
+    "frames": 1,
+    "pixels": 16
+   },
+   "glove_R": {
+    "frames": 1,
+    "pixels": 17
+   },
+   "skate_L": {
+    "frames": 19,
+    "pixels": 395
+   },
+   "skate_R": {
+    "frames": 17,
+    "pixels": 385
+   }
+  },
+  "94S": {
+   "blocker": {
+    "frames": 5,
+    "pixels": 16
+   },
+   "catcher": {
+    "frames": 9,
+    "pixels": 57
+   },
+   "glove_L": {
+    "frames": 100,
+    "pixels": 1437
+   },
+   "glove_R": {
+    "frames": 99,
+    "pixels": 1479
+   },
+   "mask": {
+    "frames": 5,
+    "pixels": 64
+   },
+   "pad_L": {
+    "frames": 7,
+    "pixels": 70
+   },
+   "pad_R": {
+    "frames": 6,
+    "pixels": 48
+   },
+   "skate_L": {
+    "frames": 182,
+    "pixels": 4374
+   },
+   "skate_R": {
+    "frames": 170,
+    "pixels": 3775
+   },
+   "stick_tape": {
+    "frames": 78,
+    "pixels": 283
+   }
+  },
+  "95PC": {
+   "blocker": {
+    "frames": 119,
+    "pixels": 451
+   },
+   "catcher": {
+    "frames": 96,
+    "pixels": 341
+   },
+   "eye": {
+    "frames": 6,
+    "pixels": 10
+   },
+   "glove_L": {
+    "frames": 502,
+    "pixels": 6190
+   },
+   "glove_R": {
+    "frames": 494,
+    "pixels": 5901
+   },
+   "mask": {
+    "frames": 47,
+    "pixels": 433
+   },
+   "pad_L": {
+    "frames": 84,
+    "pixels": 635
+   },
+   "pad_R": {
+    "frames": 89,
+    "pixels": 742
+   },
+   "skate_L": {
+    "frames": 804,
+    "pixels": 10600
+   },
+   "skate_R": {
+    "frames": 803,
+    "pixels": 10357
+   },
+   "stick_tape": {
+    "frames": 248,
+    "pixels": 576
+   }
+  }
+ },
+ "ground_truth": {
+  "source": "Abdul's approved Colour Zones labels on 94G zone 34",
+  "frames": {
+   "37": {
+    "labelled_px": 24,
+    "correct": 19,
+    "conf": 0.63
+   },
+   "349": {
+    "labelled_px": 43,
+    "correct": 43,
+    "conf": 0.95
+   }
+  },
+  "labelled_px": 67,
+  "correct": 62,
+  "pixel_accuracy": 0.925
+ },
+ "cross_platform": {
+  "skate": {
+   "pairs": 264,
+   "agree": 242,
+   "disagree": 22,
+   "agreement": 0.917,
+   "by_confidence": {
+    "0.5-0.7": {
+     "pairs": 132,
+     "agreement": 0.932
+    },
+    "<0.5": {
+     "pairs": 58,
+     "agreement": 0.776
+    },
+    "conf>=0.7": {
+     "pairs": 74,
+     "agreement": 1.0
+    }
+   }
+  },
+  "glove": {
+   "pairs": 161,
+   "agree": 150,
+   "disagree": 11,
+   "agreement": 0.932,
+   "by_confidence": {
+    "0.5-0.7": {
+     "pairs": 70,
+     "agreement": 0.929
+    },
+    "<0.5": {
+     "pairs": 21,
+     "agreement": 0.714
+    },
+    "conf>=0.7": {
+     "pairs": 70,
+     "agreement": 1.0
+    }
+   }
+  },
+  "pad": {
+   "pairs": 0,
+   "agree": 0,
+   "disagree": 0,
+   "agreement": 0.0,
+   "by_confidence": {}
+  },
+  "goalie_hands": {
+   "pairs": 0,
+   "agree": 0,
+   "disagree": 0,
+   "agreement": 0.0,
+   "by_confidence": {}
+  }
+ },
+ "goalies": {
+  "94G": {
+   "frames": 212,
+   "review_first": 112,
+   "check": 76,
+   "likely": 24,
+   "per_sub": {
+    "blocker": {
+     "frames": 56,
+     "pixels": 243
+    },
+    "catcher": {
+     "frames": 34,
+     "pixels": 103
+    },
+    "mask": {
+     "frames": 17,
+     "pixels": 147
+    },
+    "pad_L": {
+     "frames": 15,
+     "pixels": 93
+    },
+    "pad_R": {
+     "frames": 42,
+     "pixels": 332
+    },
+    "skate_L": {
+     "frames": 152,
+     "pixels": 1044
+    },
+    "skate_R": {
+     "frames": 150,
+     "pixels": 1022
+    }
+   }
+  },
+  "93G": {
+   "frames": 4,
+   "review_first": 2,
+   "check": 2,
+   "likely": 0,
+   "per_sub": {
+    "skate_L": {
+     "frames": 3,
+     "pixels": 18
+    },
+    "skate_R": {
+     "frames": 2,
+     "pixels": 7
+    }
+   }
+  },
+  "94S": {
+   "frames": 72,
+   "review_first": 20,
+   "check": 52,
+   "likely": 0,
+   "per_sub": {
+    "blocker": {
+     "frames": 5,
+     "pixels": 16
+    },
+    "catcher": {
+     "frames": 9,
+     "pixels": 57
+    },
+    "mask": {
+     "frames": 5,
+     "pixels": 64
+    },
+    "pad_L": {
+     "frames": 7,
+     "pixels": 70
+    },
+    "pad_R": {
+     "frames": 6,
+     "pixels": 48
+    },
+    "skate_L": {
+     "frames": 71,
+     "pixels": 2429
+    },
+    "skate_R": {
+     "frames": 72,
+     "pixels": 2106
+    },
+    "stick_tape": {
+     "frames": 53,
+     "pixels": 168
+    }
+   }
+  },
+  "95PC": {
+   "frames": 298,
+   "review_first": 200,
+   "check": 86,
+   "likely": 12,
+   "per_sub": {
+    "blocker": {
+     "frames": 119,
+     "pixels": 451
+    },
+    "catcher": {
+     "frames": 96,
+     "pixels": 341
+    },
+    "eye": {
+     "frames": 1,
+     "pixels": 1
+    },
+    "mask": {
+     "frames": 47,
+     "pixels": 433
+    },
+    "pad_L": {
+     "frames": 84,
+     "pixels": 635
+    },
+    "pad_R": {
+     "frames": 89,
+     "pixels": 742
+    },
+    "skate_L": {
+     "frames": 234,
+     "pixels": 2292
+    },
+    "skate_R": {
+     "frames": 233,
+     "pixels": 2173
+    },
+    "stick_tape": {
+     "frames": 156,
+     "pixels": 237
+    }
+   }
+  }
+ }
+}

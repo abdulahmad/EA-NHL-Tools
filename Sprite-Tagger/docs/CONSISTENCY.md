@@ -604,6 +604,16 @@ Abdul asked whether the SPA / SPF names renamed from the cross-platform links we
 - **94G-only SPA names** (`SPAfake`, `SPAgglovel2`, `SPAghighl/r`, `SPAgslambot`, `SPAgslamtop`, `SPAgstick2l/r`, `SPAinjuryfall`) have no differently-named counterpart: their frames either match nothing in 94S / 95 PC, or match the frames of a different animation of the same pose (for example `SPAinjuryfall` frames are also in `SPAfallback` and `SPAinjury1`), so they are different animations, not renames.
 - **SPF.** All 96 SPF links are suggested (none approved) and none pairs two different names. 94S keeps the goalie SPF groups `SPFgbutterfly`, `SPFgcover`, `SPFgpoke`, `SPFgsprawll`, `SPFgsprawlr` (NHL94SNES, NHL95SNES, Studio). 95 PC has no matching SPF groups (its goalie frames are in `SPFgoalie`), 94G has none, and 95 Genesis calls its group `SPFgofall`. So the links give no counterpart to align them to, and the code does not decide a different name. Left as is; if Abdul wants the SPF groups named after their SPAs (`SPFgoalieknee` etc.), that is a separate rename in NHL94SNES / Studio / NHL95SNES (McMarkis).
 
+## Sub-zones of the black colour zone (GEO-45 step 1, 2 Dec 2026)
+
+The black zone (palette 34 on 94G, 93G and 94S; index 0 on 95 PC) is now split by a separate layer, `data/subzones_schema.json` + `data/subzones_<game>.auto.json` (detected) + `data/subzones_<game>.json` (approved or edited in the Parts review mode). Rules that must stay the same on every platform:
+
+- Right and left are the **player's own**. With direction N = up the screen and clockwise from there, the player's right on screen is `(-fy, fx)` for facing `f` (N: screen right, E: down, S: screen left, W: up). Frames are stored unflipped, so the same rule holds for 94G, 93G, 94S and 95 PC.
+- A frame without a direction tag takes it from its census match in another game (mirrored when the match is mirrored); with no direction at all, the screen order is used and the confidence is low and flagged.
+- The code decides what is black (the parent colour index above); sub-zones never change a pixel's palette index and never replace Abdul's tags or zone labels.
+- Goalies have different parts from players: `catcher`, `blocker`, `mask`, `pad_R`, `pad_L` instead of `glove_R` / `glove_L`. The catching glove is the player's left hand by default (left-catching goalie); `pad_R` / `pad_L` use the player's own side like skates. The schema's `for` field says which class a sub-zone applies to.
+- Stick tape exists on 94S and 95 PC only; black eye pixels exist on some 95 PC and Genesis frames; the schema lists which.
+
 ## 95 PC runtime palette and eyes
 
 The palette bytes stored in `RINKPAL.QFS` and in each HOMEPALS / AWAYPALS record are 6-bit VGA
