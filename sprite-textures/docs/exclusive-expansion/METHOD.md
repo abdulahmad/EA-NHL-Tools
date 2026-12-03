@@ -35,7 +35,7 @@ The main confusions are sleeve<->torso (same console colours), sock<->pants, and
 - Translator confidence is below 0.5 on 55-62% of pixels for skaters and 73-83% for goalies.
 - The Leafs render reads as the right team, but the arm and pants stripes are mostly lost or noisy.
 - The horizontal and vertical test textures show scrambled rows and columns. The zones are roughly right, but the stripe geometry is not clean.
-- Goalies: pads, blocker and mask are found on 94G gslambot/ghighl and 94S gbutterfly. **94S gcover failed**: it has no mask or pads and was segmented as a skater.
+- Goalies: pads, blocker and mask are found on 94G gslambot/ghighl and 94S gofallback. **94S gokneehold failed**: it has no mask or pads and was segmented as a skater.
 - Part C: the redraw is a recolour with PC shading bands, not a real redraw. The silhouettes and pixel detail are SNES. The closest-PC match for crosscheck 529 is
   a referee frame (score 0.61), so that "proportion" reference is meaningless.
 

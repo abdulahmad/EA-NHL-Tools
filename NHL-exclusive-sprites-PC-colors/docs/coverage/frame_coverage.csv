@@ -9171,518 +9171,518 @@ SPAflow,G93,361,pc,covered,"rendered_final3l_pc_locs/93g (93G exclusive, PC zone
 SPAflow,G93,362,pc,covered,"rendered_final3l_pc_locs/93g (93G exclusive, PC zones)",,auto,Fights and blood (93G)
 SPAflow,G93,364,pc,covered,"rendered_final3l_pc_locs/93g (93G exclusive, PC zones)",,auto,Fights and blood (93G)
 SPAflow,G93,366,pc,covered,"rendered_final3l_pc_locs/93g (93G exclusive, PC zones)",,auto,Fights and blood (93G)
-SPAgbutterfly,S94,646,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,648,gen,covered,93G native frame 571,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,650,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,652,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,654,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,656,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,658,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,660,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,718,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,719,gen,covered,via 95 PC frame 1012: pc_to_genesis_backport/idx (backport),,"auto (goalie, unusual PC zones)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,720,gen,covered,"via 95 PC frame 1013: pc_to_genesis_backport/idx (backport, weak look-alike)",,"auto (weak 94G look-alike exists, unusual PC zones)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,721,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,722,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,723,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,724,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,725,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,726,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,727,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,728,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,729,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,730,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,731,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,732,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,733,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,734,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,735,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,736,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,737,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,738,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,739,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,740,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,741,gen,covered,via 95 PC frame 1027: pc_to_genesis_backport/idx (backport),,auto (goalie),"Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,646,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,648,pc,covered,via 93G PC native frame 570,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,650,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,652,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,654,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,656,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,658,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,660,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,718,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,719,pc,covered,PC native frame 1012,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,720,pc,covered,PC native frame 1013,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,721,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,722,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,723,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,724,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,725,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,726,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,727,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,728,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,729,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,730,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,731,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,732,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,733,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,734,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,735,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,736,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,737,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,738,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,739,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,740,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgbutterfly,S94,741,pc,covered,PC native frame 1027,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,646,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,648,gen,covered,93G native frame 571,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,650,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,652,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,654,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,656,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,658,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,660,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,694,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,695,gen,covered,"via 95 PC frame 995: pc_to_genesis_backport/idx (backport, weak look-alike)",,"auto (goalie, weak 94G look-alike exists)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,696,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,697,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,698,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,699,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,700,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,701,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,702,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,703,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,704,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,705,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,706,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,707,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,708,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,709,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,710,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,711,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,712,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,713,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,714,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,715,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,716,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,717,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,646,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,648,pc,covered,via 93G PC native frame 570,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,650,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,652,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,654,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,656,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,658,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,660,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,694,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,695,pc,covered,PC native frame 995,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,696,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,697,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,698,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,699,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,700,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,701,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,702,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,703,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,704,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,705,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,706,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,707,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,708,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,709,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,710,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,711,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,712,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,713,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,714,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,715,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,716,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover,S94,717,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,646,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,648,gen,covered,93G native frame 571,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,650,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,652,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,654,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,656,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,658,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,660,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,694,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,695,gen,covered,"via 95 PC frame 995: pc_to_genesis_backport/idx (backport, weak look-alike)",,"auto (goalie, weak 94G look-alike exists)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,696,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,697,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,698,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,699,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,700,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,701,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,702,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,703,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,704,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,705,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,706,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,707,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,708,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,709,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,710,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,711,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,712,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,713,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,714,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,715,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,716,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,717,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,646,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,648,pc,covered,via 93G PC native frame 570,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,650,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,652,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,654,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,656,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,658,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,660,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,694,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,695,pc,covered,PC native frame 995,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,696,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,697,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,698,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,699,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,700,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,701,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,702,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,703,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,704,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,705,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,706,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,707,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,708,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,709,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,710,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,711,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,712,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,713,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,714,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,715,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,716,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgcover2,S94,717,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,678,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,679,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,680,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,681,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,682,gen,covered,via 95 PC frame 982: pc_to_genesis_backport/idx (backport),,auto (goalie),"Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,683,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,684,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,685,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,686,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,687,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,688,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,689,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,690,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,691,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,692,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,693,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,678,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,679,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,680,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,681,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,682,pc,covered,PC native frame 982,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,683,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,684,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,685,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,686,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,687,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,688,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,689,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,690,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,691,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,692,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgpoke,S94,693,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,646,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,648,gen,covered,93G native frame 571,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,650,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,652,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,654,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,656,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,658,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,660,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,742,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,743,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,744,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,745,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,746,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,747,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,748,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,749,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,750,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,751,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,752,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,753,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,754,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,755,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,756,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,757,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,758,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,759,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,760,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,761,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,762,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,763,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,764,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,765,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,646,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,648,pc,covered,via 93G PC native frame 570,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,650,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,652,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,654,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,656,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,658,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,660,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,742,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,743,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,744,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,745,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,746,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,747,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,748,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,749,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,750,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,751,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,752,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,753,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,754,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,755,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,756,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,757,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,758,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,759,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,760,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,761,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,762,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,763,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,764,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawll,S94,765,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,646,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,648,gen,covered,93G native frame 571,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,650,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,652,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,654,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,656,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,658,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,660,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,766,gen,covered,via 95 PC frame 1052: pc_to_genesis_backport/idx (backport),,"auto (goalie, unusual PC zones)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,767,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,768,gen,covered,via 95 PC frame 1054: pc_to_genesis_backport/idx (backport),,"auto (goalie, unusual PC zones)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,769,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,770,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,771,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,772,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,773,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,774,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,775,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,776,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,777,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,778,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,779,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,780,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,781,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,782,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,783,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,784,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,785,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,786,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,787,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,788,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,789,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,646,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,648,pc,covered,via 93G PC native frame 570,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,650,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,652,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,654,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,656,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,658,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,660,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,766,pc,covered,PC native frame 1052,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,767,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,768,pc,covered,PC native frame 1054,,native,"Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,769,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,770,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,771,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,772,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,773,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,774,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,775,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,776,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,777,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,778,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,779,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,780,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,781,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,782,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,783,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,784,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,785,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,786,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,787,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,788,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
-SPAgsprawlr,S94,789,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
-SPAonetimerb,S94,98,gen,covered,94G native frame 98,,native,Passing and shooting
-SPAonetimerb,S94,99,gen,covered,94G native frame 99,,native,Passing and shooting
-SPAonetimerb,S94,100,gen,covered,94G native frame 100,,native,Passing and shooting
-SPAonetimerb,S94,101,gen,covered,94G native frame 101,,native,Passing and shooting
-SPAonetimerb,S94,102,gen,covered,94G native frame 102,,native,Passing and shooting
-SPAonetimerb,S94,104,gen,covered,94G native frame 104,,native,Passing and shooting
-SPAonetimerb,S94,105,gen,covered,94G native frame 105,,native,Passing and shooting
-SPAonetimerb,S94,106,gen,covered,94G native frame 106,,native,Passing and shooting
-SPAonetimerb,S94,107,gen,covered,94G native frame 107,,native,Passing and shooting
-SPAonetimerb,S94,108,gen,covered,94G native frame 108,,native,Passing and shooting
-SPAonetimerb,S94,110,gen,covered,94G native frame 110,,native,Passing and shooting
-SPAonetimerb,S94,111,gen,covered,94G native frame 111,,native,Passing and shooting
-SPAonetimerb,S94,112,gen,covered,94G native frame 112,,native,Passing and shooting
-SPAonetimerb,S94,113,gen,covered,94G native frame 113,,native,Passing and shooting
-SPAonetimerb,S94,114,gen,covered,94G native frame 114,,native,Passing and shooting
-SPAonetimerb,S94,116,gen,covered,94G native frame 116,,native,Passing and shooting
-SPAonetimerb,S94,117,gen,covered,94G native frame 117,,native,Passing and shooting
-SPAonetimerb,S94,118,gen,covered,94G native frame 118,,native,Passing and shooting
-SPAonetimerb,S94,119,gen,covered,94G native frame 119,,native,Passing and shooting
-SPAonetimerb,S94,120,gen,covered,94G native frame 120,,native,Passing and shooting
-SPAonetimerb,S94,122,gen,covered,94G native frame 122,,native,Passing and shooting
-SPAonetimerb,S94,123,gen,covered,94G native frame 123,,native,Passing and shooting
-SPAonetimerb,S94,124,gen,covered,94G native frame 124,,native,Passing and shooting
-SPAonetimerb,S94,125,gen,covered,94G native frame 125,,native,Passing and shooting
-SPAonetimerb,S94,126,gen,covered,94G native frame 126,,native,Passing and shooting
-SPAonetimerb,S94,128,gen,covered,94G native frame 128,,native,Passing and shooting
-SPAonetimerb,S94,129,gen,covered,94G native frame 129,,native,Passing and shooting
-SPAonetimerb,S94,130,gen,covered,94G native frame 130,,native,Passing and shooting
-SPAonetimerb,S94,131,gen,covered,94G native frame 131,,native,Passing and shooting
-SPAonetimerb,S94,132,gen,covered,94G native frame 132,,native,Passing and shooting
-SPAonetimerb,S94,134,gen,covered,94G native frame 134,,native,Passing and shooting
-SPAonetimerb,S94,135,gen,covered,94G native frame 135,,native,Passing and shooting
-SPAonetimerb,S94,136,gen,covered,94G native frame 136,,native,Passing and shooting
-SPAonetimerb,S94,137,gen,covered,94G native frame 137,,native,Passing and shooting
-SPAonetimerb,S94,138,gen,covered,94G native frame 138,,native,Passing and shooting
-SPAonetimerb,S94,140,gen,covered,via 95 PC frame 139: 94G native frame 140,,native,Passing and shooting
-SPAonetimerb,S94,141,gen,covered,94G native frame 141,,native,Passing and shooting
-SPAonetimerb,S94,142,gen,covered,93G native frame 142,,native,Passing and shooting
-SPAonetimerb,S94,143,gen,covered,94G native frame 143,,native,Passing and shooting
-SPAonetimerb,S94,144,gen,covered,94G native frame 144,,native,Passing and shooting
-SPAonetimerb,S94,98,pc,covered,PC native frame 97,,native,Passing and shooting
-SPAonetimerb,S94,99,pc,covered,PC native frame 98,,native,Passing and shooting
-SPAonetimerb,S94,100,pc,covered,PC native frame 99,,native,Passing and shooting
-SPAonetimerb,S94,101,pc,covered,PC native frame 100,,native,Passing and shooting
-SPAonetimerb,S94,102,pc,covered,PC native frame 101,,native,Passing and shooting
-SPAonetimerb,S94,104,pc,covered,PC native frame 103,,native,Passing and shooting
-SPAonetimerb,S94,105,pc,covered,PC native frame 104,,native,Passing and shooting
-SPAonetimerb,S94,106,pc,covered,PC native frame 105,,native,Passing and shooting
-SPAonetimerb,S94,107,pc,covered,PC native frame 106,,native,Passing and shooting
-SPAonetimerb,S94,108,pc,covered,PC native frame 107,,native,Passing and shooting
-SPAonetimerb,S94,110,pc,covered,PC native frame 109,,native,Passing and shooting
-SPAonetimerb,S94,111,pc,covered,PC native frame 110,,native,Passing and shooting
-SPAonetimerb,S94,112,pc,covered,PC native frame 111,,native,Passing and shooting
-SPAonetimerb,S94,113,pc,covered,PC native frame 112,,native,Passing and shooting
-SPAonetimerb,S94,114,pc,covered,PC native frame 113,,native,Passing and shooting
-SPAonetimerb,S94,116,pc,covered,PC native frame 115,,native,Passing and shooting
-SPAonetimerb,S94,117,pc,covered,PC native frame 116,,native,Passing and shooting
-SPAonetimerb,S94,118,pc,covered,PC native frame 117,,native,Passing and shooting
-SPAonetimerb,S94,119,pc,covered,PC native frame 118,,native,Passing and shooting
-SPAonetimerb,S94,120,pc,covered,PC native frame 119,,native,Passing and shooting
-SPAonetimerb,S94,122,pc,covered,PC native frame 121,,native,Passing and shooting
-SPAonetimerb,S94,123,pc,covered,PC native frame 122,,native,Passing and shooting
-SPAonetimerb,S94,124,pc,covered,PC native frame 123,,native,Passing and shooting
-SPAonetimerb,S94,125,pc,covered,PC native frame 124,,native,Passing and shooting
-SPAonetimerb,S94,126,pc,covered,PC native frame 125,,native,Passing and shooting
-SPAonetimerb,S94,128,pc,covered,PC native frame 127,,native,Passing and shooting
-SPAonetimerb,S94,129,pc,covered,PC native frame 128,,native,Passing and shooting
-SPAonetimerb,S94,130,pc,covered,PC native frame 129,,native,Passing and shooting
-SPAonetimerb,S94,131,pc,covered,PC native frame 130,,native,Passing and shooting
-SPAonetimerb,S94,132,pc,covered,PC native frame 131,,native,Passing and shooting
-SPAonetimerb,S94,134,pc,covered,PC native frame 133,,native,Passing and shooting
-SPAonetimerb,S94,135,pc,covered,PC native frame 134,,native,Passing and shooting
-SPAonetimerb,S94,136,pc,covered,PC native frame 135,,native,Passing and shooting
-SPAonetimerb,S94,137,pc,covered,PC native frame 136,,native,Passing and shooting
-SPAonetimerb,S94,138,pc,covered,PC native frame 137,,native,Passing and shooting
-SPAonetimerb,S94,140,pc,covered,PC native frame 139,,native,Passing and shooting
-SPAonetimerb,S94,141,pc,covered,PC native frame 140,,native,Passing and shooting
-SPAonetimerb,S94,142,pc,covered,PC native frame 141,,native,Passing and shooting
-SPAonetimerb,S94,143,pc,covered,PC native frame 142,,native,Passing and shooting
-SPAonetimerb,S94,144,pc,covered,PC native frame 143,,native,Passing and shooting
-SPAonetimerf,S94,98,gen,covered,94G native frame 98,,native,Passing and shooting
-SPAonetimerf,S94,99,gen,covered,94G native frame 99,,native,Passing and shooting
-SPAonetimerf,S94,100,gen,covered,94G native frame 100,,native,Passing and shooting
-SPAonetimerf,S94,101,gen,covered,94G native frame 101,,native,Passing and shooting
-SPAonetimerf,S94,102,gen,covered,94G native frame 102,,native,Passing and shooting
-SPAonetimerf,S94,104,gen,covered,94G native frame 104,,native,Passing and shooting
-SPAonetimerf,S94,105,gen,covered,94G native frame 105,,native,Passing and shooting
-SPAonetimerf,S94,106,gen,covered,94G native frame 106,,native,Passing and shooting
-SPAonetimerf,S94,107,gen,covered,94G native frame 107,,native,Passing and shooting
-SPAonetimerf,S94,108,gen,covered,94G native frame 108,,native,Passing and shooting
-SPAonetimerf,S94,110,gen,covered,94G native frame 110,,native,Passing and shooting
-SPAonetimerf,S94,111,gen,covered,94G native frame 111,,native,Passing and shooting
-SPAonetimerf,S94,112,gen,covered,94G native frame 112,,native,Passing and shooting
-SPAonetimerf,S94,113,gen,covered,94G native frame 113,,native,Passing and shooting
-SPAonetimerf,S94,114,gen,covered,94G native frame 114,,native,Passing and shooting
-SPAonetimerf,S94,116,gen,covered,94G native frame 116,,native,Passing and shooting
-SPAonetimerf,S94,117,gen,covered,94G native frame 117,,native,Passing and shooting
-SPAonetimerf,S94,118,gen,covered,94G native frame 118,,native,Passing and shooting
-SPAonetimerf,S94,119,gen,covered,94G native frame 119,,native,Passing and shooting
-SPAonetimerf,S94,120,gen,covered,94G native frame 120,,native,Passing and shooting
-SPAonetimerf,S94,122,gen,covered,94G native frame 122,,native,Passing and shooting
-SPAonetimerf,S94,123,gen,covered,94G native frame 123,,native,Passing and shooting
-SPAonetimerf,S94,124,gen,covered,94G native frame 124,,native,Passing and shooting
-SPAonetimerf,S94,125,gen,covered,94G native frame 125,,native,Passing and shooting
-SPAonetimerf,S94,126,gen,covered,94G native frame 126,,native,Passing and shooting
-SPAonetimerf,S94,128,gen,covered,94G native frame 128,,native,Passing and shooting
-SPAonetimerf,S94,129,gen,covered,94G native frame 129,,native,Passing and shooting
-SPAonetimerf,S94,130,gen,covered,94G native frame 130,,native,Passing and shooting
-SPAonetimerf,S94,131,gen,covered,94G native frame 131,,native,Passing and shooting
-SPAonetimerf,S94,132,gen,covered,94G native frame 132,,native,Passing and shooting
-SPAonetimerf,S94,134,gen,covered,94G native frame 134,,native,Passing and shooting
-SPAonetimerf,S94,135,gen,covered,94G native frame 135,,native,Passing and shooting
-SPAonetimerf,S94,136,gen,covered,94G native frame 136,,native,Passing and shooting
-SPAonetimerf,S94,137,gen,covered,94G native frame 137,,native,Passing and shooting
-SPAonetimerf,S94,138,gen,covered,94G native frame 138,,native,Passing and shooting
-SPAonetimerf,S94,140,gen,covered,via 95 PC frame 139: 94G native frame 140,,native,Passing and shooting
-SPAonetimerf,S94,141,gen,covered,94G native frame 141,,native,Passing and shooting
-SPAonetimerf,S94,142,gen,covered,93G native frame 142,,native,Passing and shooting
-SPAonetimerf,S94,143,gen,covered,94G native frame 143,,native,Passing and shooting
-SPAonetimerf,S94,144,gen,covered,94G native frame 144,,native,Passing and shooting
-SPAonetimerf,S94,98,pc,covered,PC native frame 97,,native,Passing and shooting
-SPAonetimerf,S94,99,pc,covered,PC native frame 98,,native,Passing and shooting
-SPAonetimerf,S94,100,pc,covered,PC native frame 99,,native,Passing and shooting
-SPAonetimerf,S94,101,pc,covered,PC native frame 100,,native,Passing and shooting
-SPAonetimerf,S94,102,pc,covered,PC native frame 101,,native,Passing and shooting
-SPAonetimerf,S94,104,pc,covered,PC native frame 103,,native,Passing and shooting
-SPAonetimerf,S94,105,pc,covered,PC native frame 104,,native,Passing and shooting
-SPAonetimerf,S94,106,pc,covered,PC native frame 105,,native,Passing and shooting
-SPAonetimerf,S94,107,pc,covered,PC native frame 106,,native,Passing and shooting
-SPAonetimerf,S94,108,pc,covered,PC native frame 107,,native,Passing and shooting
-SPAonetimerf,S94,110,pc,covered,PC native frame 109,,native,Passing and shooting
-SPAonetimerf,S94,111,pc,covered,PC native frame 110,,native,Passing and shooting
-SPAonetimerf,S94,112,pc,covered,PC native frame 111,,native,Passing and shooting
-SPAonetimerf,S94,113,pc,covered,PC native frame 112,,native,Passing and shooting
-SPAonetimerf,S94,114,pc,covered,PC native frame 113,,native,Passing and shooting
-SPAonetimerf,S94,116,pc,covered,PC native frame 115,,native,Passing and shooting
-SPAonetimerf,S94,117,pc,covered,PC native frame 116,,native,Passing and shooting
-SPAonetimerf,S94,118,pc,covered,PC native frame 117,,native,Passing and shooting
-SPAonetimerf,S94,119,pc,covered,PC native frame 118,,native,Passing and shooting
-SPAonetimerf,S94,120,pc,covered,PC native frame 119,,native,Passing and shooting
-SPAonetimerf,S94,122,pc,covered,PC native frame 121,,native,Passing and shooting
-SPAonetimerf,S94,123,pc,covered,PC native frame 122,,native,Passing and shooting
-SPAonetimerf,S94,124,pc,covered,PC native frame 123,,native,Passing and shooting
-SPAonetimerf,S94,125,pc,covered,PC native frame 124,,native,Passing and shooting
-SPAonetimerf,S94,126,pc,covered,PC native frame 125,,native,Passing and shooting
-SPAonetimerf,S94,128,pc,covered,PC native frame 127,,native,Passing and shooting
-SPAonetimerf,S94,129,pc,covered,PC native frame 128,,native,Passing and shooting
-SPAonetimerf,S94,130,pc,covered,PC native frame 129,,native,Passing and shooting
-SPAonetimerf,S94,131,pc,covered,PC native frame 130,,native,Passing and shooting
-SPAonetimerf,S94,132,pc,covered,PC native frame 131,,native,Passing and shooting
-SPAonetimerf,S94,134,pc,covered,PC native frame 133,,native,Passing and shooting
-SPAonetimerf,S94,135,pc,covered,PC native frame 134,,native,Passing and shooting
-SPAonetimerf,S94,136,pc,covered,PC native frame 135,,native,Passing and shooting
-SPAonetimerf,S94,137,pc,covered,PC native frame 136,,native,Passing and shooting
-SPAonetimerf,S94,138,pc,covered,PC native frame 137,,native,Passing and shooting
-SPAonetimerf,S94,140,pc,covered,PC native frame 139,,native,Passing and shooting
-SPAonetimerf,S94,141,pc,covered,PC native frame 140,,native,Passing and shooting
-SPAonetimerf,S94,142,pc,covered,PC native frame 141,,native,Passing and shooting
-SPAonetimerf,S94,143,pc,covered,PC native frame 142,,native,Passing and shooting
-SPAonetimerf,S94,144,pc,covered,PC native frame 143,,native,Passing and shooting
+SPAgofallback,S94,646,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,648,gen,covered,93G native frame 571,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,650,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,652,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,654,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,656,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,658,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,660,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,718,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,719,gen,covered,via 95 PC frame 1012: pc_to_genesis_backport/idx (backport),,"auto (goalie, unusual PC zones)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,720,gen,covered,"via 95 PC frame 1013: pc_to_genesis_backport/idx (backport, weak look-alike)",,"auto (weak 94G look-alike exists, unusual PC zones)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,721,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,722,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,723,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,724,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,725,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,726,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,727,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,728,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,729,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,730,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,731,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,732,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,733,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,734,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,735,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,736,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,737,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,738,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,739,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,740,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,741,gen,covered,via 95 PC frame 1027: pc_to_genesis_backport/idx (backport),,auto (goalie),"Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,646,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,648,pc,covered,via 93G PC native frame 570,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,650,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,652,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,654,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,656,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,658,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,660,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,718,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,719,pc,covered,PC native frame 1012,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,720,pc,covered,PC native frame 1013,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,721,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,722,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,723,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,724,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,725,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,726,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,727,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,728,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,729,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,730,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,731,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,732,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,733,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,734,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,735,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,736,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,737,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,738,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,739,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,740,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallback,S94,741,pc,covered,PC native frame 1027,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,646,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,648,gen,covered,93G native frame 571,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,650,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,652,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,654,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,656,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,658,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,660,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,694,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,695,gen,covered,"via 95 PC frame 995: pc_to_genesis_backport/idx (backport, weak look-alike)",,"auto (goalie, weak 94G look-alike exists)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,696,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,697,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,698,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,699,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,700,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,701,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,702,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,703,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,704,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,705,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,706,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,707,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,708,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,709,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,710,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,711,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,712,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,713,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,714,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,715,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,716,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,717,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,646,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,648,pc,covered,via 93G PC native frame 570,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,650,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,652,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,654,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,656,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,658,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,660,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,694,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,695,pc,covered,PC native frame 995,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,696,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,697,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,698,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,699,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,700,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,701,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,702,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,703,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,704,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,705,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,706,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,707,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,708,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,709,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,710,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,711,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,712,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,713,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,714,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,715,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,716,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgokneehold,S94,717,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,646,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,648,gen,covered,93G native frame 571,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,650,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,652,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,654,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,656,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,658,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,660,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,694,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,695,gen,covered,"via 95 PC frame 995: pc_to_genesis_backport/idx (backport, weak look-alike)",,"auto (goalie, weak 94G look-alike exists)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,696,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,697,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,698,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,699,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,700,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,701,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,702,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,703,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,704,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,705,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,706,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,707,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,708,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,709,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,710,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,711,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,712,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,713,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,714,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,715,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,716,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,717,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,646,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,648,pc,covered,via 93G PC native frame 570,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,650,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,652,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,654,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,656,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,658,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,660,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,694,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,695,pc,covered,PC native frame 995,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,696,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,697,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,698,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,699,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,700,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,701,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,702,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,703,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,704,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,705,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,706,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,707,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,708,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,709,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,710,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,711,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,712,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,713,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,714,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,715,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,716,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoalieknee,S94,717,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,678,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,679,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,680,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,681,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,682,gen,covered,via 95 PC frame 982: pc_to_genesis_backport/idx (backport),,auto (goalie),"Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,683,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,684,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,685,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,686,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,687,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,688,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,689,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,690,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,691,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,692,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,693,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,678,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,679,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,680,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,681,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,682,pc,covered,PC native frame 982,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,683,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,684,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,685,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,686,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,687,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,688,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,689,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,690,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,691,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,692,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgoaliepoke,S94,693,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,646,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,648,gen,covered,93G native frame 571,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,650,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,652,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,654,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,656,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,658,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,660,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,742,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,743,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,744,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,745,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,746,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,747,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,748,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,749,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,750,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,751,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,752,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,753,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,754,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,755,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,756,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,757,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,758,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,759,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,760,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,761,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,762,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,763,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,764,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,765,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,646,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,648,pc,covered,via 93G PC native frame 570,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,650,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,652,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,654,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,656,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,658,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,660,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,742,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,743,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,744,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,745,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,746,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,747,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,748,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,749,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,750,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,751,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,752,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,753,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,754,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,755,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,756,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,757,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,758,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,759,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,760,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,761,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,762,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,763,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,764,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallglove,S94,765,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,646,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,648,gen,covered,93G native frame 571,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,650,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,652,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,654,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,656,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,658,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,660,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,766,gen,covered,via 95 PC frame 1052: pc_to_genesis_backport/idx (backport),,"auto (goalie, unusual PC zones)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,767,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,768,gen,covered,via 95 PC frame 1054: pc_to_genesis_backport/idx (backport),,"auto (goalie, unusual PC zones)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,769,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,770,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,771,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,772,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,773,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,774,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,775,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,776,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,777,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,778,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,779,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,780,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,781,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,782,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,783,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,784,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,785,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,786,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,787,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,788,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,789,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,646,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,648,pc,covered,via 93G PC native frame 570,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,650,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,652,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,654,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,656,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,658,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,660,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,766,pc,covered,PC native frame 1052,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,767,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,768,pc,covered,PC native frame 1054,,native,"Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,769,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,770,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,771,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,772,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,773,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,774,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,775,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,776,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,777,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,778,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,779,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,780,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,781,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,782,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,783,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,784,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,785,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,786,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,787,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,788,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest, may be a redraw of a frame we have)","Goalie 94S-only (butterfly, sprawl)"
+SPAgofallstick,S94,789,pc,covered,snes_to_pc/out/all/pc_idx (SNES->Genesis style->PC zones),,"auto (goalie, weakest)","Goalie 94S-only (butterfly, sprawl)"
+SPAonetimeb,S94,98,gen,covered,94G native frame 98,,native,Passing and shooting
+SPAonetimeb,S94,99,gen,covered,94G native frame 99,,native,Passing and shooting
+SPAonetimeb,S94,100,gen,covered,94G native frame 100,,native,Passing and shooting
+SPAonetimeb,S94,101,gen,covered,94G native frame 101,,native,Passing and shooting
+SPAonetimeb,S94,102,gen,covered,94G native frame 102,,native,Passing and shooting
+SPAonetimeb,S94,104,gen,covered,94G native frame 104,,native,Passing and shooting
+SPAonetimeb,S94,105,gen,covered,94G native frame 105,,native,Passing and shooting
+SPAonetimeb,S94,106,gen,covered,94G native frame 106,,native,Passing and shooting
+SPAonetimeb,S94,107,gen,covered,94G native frame 107,,native,Passing and shooting
+SPAonetimeb,S94,108,gen,covered,94G native frame 108,,native,Passing and shooting
+SPAonetimeb,S94,110,gen,covered,94G native frame 110,,native,Passing and shooting
+SPAonetimeb,S94,111,gen,covered,94G native frame 111,,native,Passing and shooting
+SPAonetimeb,S94,112,gen,covered,94G native frame 112,,native,Passing and shooting
+SPAonetimeb,S94,113,gen,covered,94G native frame 113,,native,Passing and shooting
+SPAonetimeb,S94,114,gen,covered,94G native frame 114,,native,Passing and shooting
+SPAonetimeb,S94,116,gen,covered,94G native frame 116,,native,Passing and shooting
+SPAonetimeb,S94,117,gen,covered,94G native frame 117,,native,Passing and shooting
+SPAonetimeb,S94,118,gen,covered,94G native frame 118,,native,Passing and shooting
+SPAonetimeb,S94,119,gen,covered,94G native frame 119,,native,Passing and shooting
+SPAonetimeb,S94,120,gen,covered,94G native frame 120,,native,Passing and shooting
+SPAonetimeb,S94,122,gen,covered,94G native frame 122,,native,Passing and shooting
+SPAonetimeb,S94,123,gen,covered,94G native frame 123,,native,Passing and shooting
+SPAonetimeb,S94,124,gen,covered,94G native frame 124,,native,Passing and shooting
+SPAonetimeb,S94,125,gen,covered,94G native frame 125,,native,Passing and shooting
+SPAonetimeb,S94,126,gen,covered,94G native frame 126,,native,Passing and shooting
+SPAonetimeb,S94,128,gen,covered,94G native frame 128,,native,Passing and shooting
+SPAonetimeb,S94,129,gen,covered,94G native frame 129,,native,Passing and shooting
+SPAonetimeb,S94,130,gen,covered,94G native frame 130,,native,Passing and shooting
+SPAonetimeb,S94,131,gen,covered,94G native frame 131,,native,Passing and shooting
+SPAonetimeb,S94,132,gen,covered,94G native frame 132,,native,Passing and shooting
+SPAonetimeb,S94,134,gen,covered,94G native frame 134,,native,Passing and shooting
+SPAonetimeb,S94,135,gen,covered,94G native frame 135,,native,Passing and shooting
+SPAonetimeb,S94,136,gen,covered,94G native frame 136,,native,Passing and shooting
+SPAonetimeb,S94,137,gen,covered,94G native frame 137,,native,Passing and shooting
+SPAonetimeb,S94,138,gen,covered,94G native frame 138,,native,Passing and shooting
+SPAonetimeb,S94,140,gen,covered,via 95 PC frame 139: 94G native frame 140,,native,Passing and shooting
+SPAonetimeb,S94,141,gen,covered,94G native frame 141,,native,Passing and shooting
+SPAonetimeb,S94,142,gen,covered,93G native frame 142,,native,Passing and shooting
+SPAonetimeb,S94,143,gen,covered,94G native frame 143,,native,Passing and shooting
+SPAonetimeb,S94,144,gen,covered,94G native frame 144,,native,Passing and shooting
+SPAonetimeb,S94,98,pc,covered,PC native frame 97,,native,Passing and shooting
+SPAonetimeb,S94,99,pc,covered,PC native frame 98,,native,Passing and shooting
+SPAonetimeb,S94,100,pc,covered,PC native frame 99,,native,Passing and shooting
+SPAonetimeb,S94,101,pc,covered,PC native frame 100,,native,Passing and shooting
+SPAonetimeb,S94,102,pc,covered,PC native frame 101,,native,Passing and shooting
+SPAonetimeb,S94,104,pc,covered,PC native frame 103,,native,Passing and shooting
+SPAonetimeb,S94,105,pc,covered,PC native frame 104,,native,Passing and shooting
+SPAonetimeb,S94,106,pc,covered,PC native frame 105,,native,Passing and shooting
+SPAonetimeb,S94,107,pc,covered,PC native frame 106,,native,Passing and shooting
+SPAonetimeb,S94,108,pc,covered,PC native frame 107,,native,Passing and shooting
+SPAonetimeb,S94,110,pc,covered,PC native frame 109,,native,Passing and shooting
+SPAonetimeb,S94,111,pc,covered,PC native frame 110,,native,Passing and shooting
+SPAonetimeb,S94,112,pc,covered,PC native frame 111,,native,Passing and shooting
+SPAonetimeb,S94,113,pc,covered,PC native frame 112,,native,Passing and shooting
+SPAonetimeb,S94,114,pc,covered,PC native frame 113,,native,Passing and shooting
+SPAonetimeb,S94,116,pc,covered,PC native frame 115,,native,Passing and shooting
+SPAonetimeb,S94,117,pc,covered,PC native frame 116,,native,Passing and shooting
+SPAonetimeb,S94,118,pc,covered,PC native frame 117,,native,Passing and shooting
+SPAonetimeb,S94,119,pc,covered,PC native frame 118,,native,Passing and shooting
+SPAonetimeb,S94,120,pc,covered,PC native frame 119,,native,Passing and shooting
+SPAonetimeb,S94,122,pc,covered,PC native frame 121,,native,Passing and shooting
+SPAonetimeb,S94,123,pc,covered,PC native frame 122,,native,Passing and shooting
+SPAonetimeb,S94,124,pc,covered,PC native frame 123,,native,Passing and shooting
+SPAonetimeb,S94,125,pc,covered,PC native frame 124,,native,Passing and shooting
+SPAonetimeb,S94,126,pc,covered,PC native frame 125,,native,Passing and shooting
+SPAonetimeb,S94,128,pc,covered,PC native frame 127,,native,Passing and shooting
+SPAonetimeb,S94,129,pc,covered,PC native frame 128,,native,Passing and shooting
+SPAonetimeb,S94,130,pc,covered,PC native frame 129,,native,Passing and shooting
+SPAonetimeb,S94,131,pc,covered,PC native frame 130,,native,Passing and shooting
+SPAonetimeb,S94,132,pc,covered,PC native frame 131,,native,Passing and shooting
+SPAonetimeb,S94,134,pc,covered,PC native frame 133,,native,Passing and shooting
+SPAonetimeb,S94,135,pc,covered,PC native frame 134,,native,Passing and shooting
+SPAonetimeb,S94,136,pc,covered,PC native frame 135,,native,Passing and shooting
+SPAonetimeb,S94,137,pc,covered,PC native frame 136,,native,Passing and shooting
+SPAonetimeb,S94,138,pc,covered,PC native frame 137,,native,Passing and shooting
+SPAonetimeb,S94,140,pc,covered,PC native frame 139,,native,Passing and shooting
+SPAonetimeb,S94,141,pc,covered,PC native frame 140,,native,Passing and shooting
+SPAonetimeb,S94,142,pc,covered,PC native frame 141,,native,Passing and shooting
+SPAonetimeb,S94,143,pc,covered,PC native frame 142,,native,Passing and shooting
+SPAonetimeb,S94,144,pc,covered,PC native frame 143,,native,Passing and shooting
+SPAonetimef,S94,98,gen,covered,94G native frame 98,,native,Passing and shooting
+SPAonetimef,S94,99,gen,covered,94G native frame 99,,native,Passing and shooting
+SPAonetimef,S94,100,gen,covered,94G native frame 100,,native,Passing and shooting
+SPAonetimef,S94,101,gen,covered,94G native frame 101,,native,Passing and shooting
+SPAonetimef,S94,102,gen,covered,94G native frame 102,,native,Passing and shooting
+SPAonetimef,S94,104,gen,covered,94G native frame 104,,native,Passing and shooting
+SPAonetimef,S94,105,gen,covered,94G native frame 105,,native,Passing and shooting
+SPAonetimef,S94,106,gen,covered,94G native frame 106,,native,Passing and shooting
+SPAonetimef,S94,107,gen,covered,94G native frame 107,,native,Passing and shooting
+SPAonetimef,S94,108,gen,covered,94G native frame 108,,native,Passing and shooting
+SPAonetimef,S94,110,gen,covered,94G native frame 110,,native,Passing and shooting
+SPAonetimef,S94,111,gen,covered,94G native frame 111,,native,Passing and shooting
+SPAonetimef,S94,112,gen,covered,94G native frame 112,,native,Passing and shooting
+SPAonetimef,S94,113,gen,covered,94G native frame 113,,native,Passing and shooting
+SPAonetimef,S94,114,gen,covered,94G native frame 114,,native,Passing and shooting
+SPAonetimef,S94,116,gen,covered,94G native frame 116,,native,Passing and shooting
+SPAonetimef,S94,117,gen,covered,94G native frame 117,,native,Passing and shooting
+SPAonetimef,S94,118,gen,covered,94G native frame 118,,native,Passing and shooting
+SPAonetimef,S94,119,gen,covered,94G native frame 119,,native,Passing and shooting
+SPAonetimef,S94,120,gen,covered,94G native frame 120,,native,Passing and shooting
+SPAonetimef,S94,122,gen,covered,94G native frame 122,,native,Passing and shooting
+SPAonetimef,S94,123,gen,covered,94G native frame 123,,native,Passing and shooting
+SPAonetimef,S94,124,gen,covered,94G native frame 124,,native,Passing and shooting
+SPAonetimef,S94,125,gen,covered,94G native frame 125,,native,Passing and shooting
+SPAonetimef,S94,126,gen,covered,94G native frame 126,,native,Passing and shooting
+SPAonetimef,S94,128,gen,covered,94G native frame 128,,native,Passing and shooting
+SPAonetimef,S94,129,gen,covered,94G native frame 129,,native,Passing and shooting
+SPAonetimef,S94,130,gen,covered,94G native frame 130,,native,Passing and shooting
+SPAonetimef,S94,131,gen,covered,94G native frame 131,,native,Passing and shooting
+SPAonetimef,S94,132,gen,covered,94G native frame 132,,native,Passing and shooting
+SPAonetimef,S94,134,gen,covered,94G native frame 134,,native,Passing and shooting
+SPAonetimef,S94,135,gen,covered,94G native frame 135,,native,Passing and shooting
+SPAonetimef,S94,136,gen,covered,94G native frame 136,,native,Passing and shooting
+SPAonetimef,S94,137,gen,covered,94G native frame 137,,native,Passing and shooting
+SPAonetimef,S94,138,gen,covered,94G native frame 138,,native,Passing and shooting
+SPAonetimef,S94,140,gen,covered,via 95 PC frame 139: 94G native frame 140,,native,Passing and shooting
+SPAonetimef,S94,141,gen,covered,94G native frame 141,,native,Passing and shooting
+SPAonetimef,S94,142,gen,covered,93G native frame 142,,native,Passing and shooting
+SPAonetimef,S94,143,gen,covered,94G native frame 143,,native,Passing and shooting
+SPAonetimef,S94,144,gen,covered,94G native frame 144,,native,Passing and shooting
+SPAonetimef,S94,98,pc,covered,PC native frame 97,,native,Passing and shooting
+SPAonetimef,S94,99,pc,covered,PC native frame 98,,native,Passing and shooting
+SPAonetimef,S94,100,pc,covered,PC native frame 99,,native,Passing and shooting
+SPAonetimef,S94,101,pc,covered,PC native frame 100,,native,Passing and shooting
+SPAonetimef,S94,102,pc,covered,PC native frame 101,,native,Passing and shooting
+SPAonetimef,S94,104,pc,covered,PC native frame 103,,native,Passing and shooting
+SPAonetimef,S94,105,pc,covered,PC native frame 104,,native,Passing and shooting
+SPAonetimef,S94,106,pc,covered,PC native frame 105,,native,Passing and shooting
+SPAonetimef,S94,107,pc,covered,PC native frame 106,,native,Passing and shooting
+SPAonetimef,S94,108,pc,covered,PC native frame 107,,native,Passing and shooting
+SPAonetimef,S94,110,pc,covered,PC native frame 109,,native,Passing and shooting
+SPAonetimef,S94,111,pc,covered,PC native frame 110,,native,Passing and shooting
+SPAonetimef,S94,112,pc,covered,PC native frame 111,,native,Passing and shooting
+SPAonetimef,S94,113,pc,covered,PC native frame 112,,native,Passing and shooting
+SPAonetimef,S94,114,pc,covered,PC native frame 113,,native,Passing and shooting
+SPAonetimef,S94,116,pc,covered,PC native frame 115,,native,Passing and shooting
+SPAonetimef,S94,117,pc,covered,PC native frame 116,,native,Passing and shooting
+SPAonetimef,S94,118,pc,covered,PC native frame 117,,native,Passing and shooting
+SPAonetimef,S94,119,pc,covered,PC native frame 118,,native,Passing and shooting
+SPAonetimef,S94,120,pc,covered,PC native frame 119,,native,Passing and shooting
+SPAonetimef,S94,122,pc,covered,PC native frame 121,,native,Passing and shooting
+SPAonetimef,S94,123,pc,covered,PC native frame 122,,native,Passing and shooting
+SPAonetimef,S94,124,pc,covered,PC native frame 123,,native,Passing and shooting
+SPAonetimef,S94,125,pc,covered,PC native frame 124,,native,Passing and shooting
+SPAonetimef,S94,126,pc,covered,PC native frame 125,,native,Passing and shooting
+SPAonetimef,S94,128,pc,covered,PC native frame 127,,native,Passing and shooting
+SPAonetimef,S94,129,pc,covered,PC native frame 128,,native,Passing and shooting
+SPAonetimef,S94,130,pc,covered,PC native frame 129,,native,Passing and shooting
+SPAonetimef,S94,131,pc,covered,PC native frame 130,,native,Passing and shooting
+SPAonetimef,S94,132,pc,covered,PC native frame 131,,native,Passing and shooting
+SPAonetimef,S94,134,pc,covered,PC native frame 133,,native,Passing and shooting
+SPAonetimef,S94,135,pc,covered,PC native frame 134,,native,Passing and shooting
+SPAonetimef,S94,136,pc,covered,PC native frame 135,,native,Passing and shooting
+SPAonetimef,S94,137,pc,covered,PC native frame 136,,native,Passing and shooting
+SPAonetimef,S94,138,pc,covered,PC native frame 137,,native,Passing and shooting
+SPAonetimef,S94,140,pc,covered,PC native frame 139,,native,Passing and shooting
+SPAonetimef,S94,141,pc,covered,PC native frame 140,,native,Passing and shooting
+SPAonetimef,S94,142,pc,covered,PC native frame 141,,native,Passing and shooting
+SPAonetimef,S94,143,pc,covered,PC native frame 142,,native,Passing and shooting
+SPAonetimef,S94,144,pc,covered,PC native frame 143,,native,Passing and shooting
 SPApump2,S94,1,gen,covered,snes_to_pc/out/all/genesis_idx (SNES->Genesis style),,auto (may be a redraw of a frame we have),"Goals, cup, anthem, crowd"
 SPApump2,S94,6,gen,covered,94G native frame 6,,native,"Goals, cup, anthem, crowd"
 SPApump2,S94,11,gen,covered,94G native frame 11,,native,"Goals, cup, anthem, crowd"

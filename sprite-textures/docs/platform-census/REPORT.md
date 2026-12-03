@@ -16,7 +16,7 @@ Generated 2026-10-25 (EDT). Nothing committed or pushed. Contact sheets and pick
   - the faceoff close-ups 423–432 (big player, ref arm, puck);
   - the bench strips 917–928;
   - its own board, benchcheck and crosscheck art;
-  - new goalie SPAs: `gbutterfly`, `gcover`, `gpoke`, `gsprawll/r`;
+  - new goalie SPAs: `gofallback`, `gokneehold`, `goaliepoke`, `gofallglove/gofallstick`;
   - `pump2` celebrations, `unused1/2`, and the replay icon;
   - fonts 433–447 and 929–966.
 - **95PC exclusives**: 174 frames, plus 328 ambiguous. Most are **new goalie art and many new referee frames (roughly PC 816–842)**, plus the PC-only slot use 357–375. PC has no SPA names, so these are labelled "PC-new" with the category of the nearest console frame.
@@ -154,12 +154,12 @@ Frame IDs are 1-based for the console sets (92G, 93G, 94G, 93S, 94S), as in the 
 |---|---|---|
 | celebration | celebrate | 196-198 |
 | celebration | pump2 | 795-796, 798-803, 805, 811-812, 816, 818 |
-| goalie | gbutterfly | 729, 733-734 |
-| goalie | gcover | 699, 705, 710-711, 716 |
-| goalie | gpoke | 686, 689, 693 |
+| goalie | gofallback | 729, 733-734 |
+| goalie | gokneehold | 699, 705, 710-711, 716 |
+| goalie | goaliepoke | 686, 689, 693 |
 | goalie | gskate | 630 |
-| goalie | gsprawll | 743-744, 747, 749-753, 755-756, 758-759, 762, 765 |
-| goalie | gsprawlr | 774, 776-777, 780, 783, 786, 789 |
+| goalie | gofallglove | 743-744, 747, 749-753, 755-756, 758-759, 762, 765 |
+| goalie | gofallstick | 774, 776-777, 780, 783, 786, 789 |
 | nonplayer | bench | 917-928 |
 | nonplayer | replay | 395 |
 | player | benchcheckl | 899-900, 904-905, 908-910, 913-916 |
@@ -181,15 +181,15 @@ Frame IDs are 1-based for the console sets (92G, 93G, 94G, 93S, 94S), as in the 
 | celebration | cupover | 225-229, 232 |
 | celebration | pump | 208, 210, 214 |
 | celebration | pump2 | 790-794, 797, 804, 806-810, 814-815, 817, 819-820 |
-| goalie | gbutterfly | 646, 650, 652, 654, 656, 658, 660, 718, 721-728, 730-732, 735-740 |
-| goalie | gcover | 694, 696-698, 700-704, 706-709, 712-715, 717 |
+| goalie | gofallback | 646, 650, 652, 654, 656, 658, 660, 718, 721-728, 730-732, 735-740 |
+| goalie | gokneehold | 694, 696-698, 700-704, 706-709, 712-715, 717 |
 | goalie | gglovel | 557 |
 | goalie | gglover | 556 |
-| goalie | gpoke | 678-681, 683-685, 687-688, 690-692 |
+| goalie | goaliepoke | 678-681, 683-685, 687-688, 690-692 |
 | goalie | gready | 537, 647, 649, 651, 653, 655, 657, 659 |
 | goalie | gskate | 619, 622-629, 631, 633-634, 636, 638, 641, 643, 645 |
-| goalie | gsprawll | 742, 745-746, 748, 754, 757, 760-761, 763-764 |
-| goalie | gsprawlr | 767, 769-773, 775, 778-779, 781-782, 784-785, 787-788 |
+| goalie | gofallglove | 742, 745-746, 748, 754, 757, 760-761, 763-764 |
+| goalie | gofallstick | 767, 769-773, 775, 778-779, 781-782, 784-785, 787-788 |
 | goalie | gstackl | 590, 596 |
 | goalie | gwallleft | 370-371 |
 | nonplayer | Pen | 369 |
@@ -272,11 +272,11 @@ Groups overlap because SPAs share frames. The exact frame→SPA lists are in the
 - **G93**: `gready` → Goalie, gready; `gglovel2` → Goalie, glovel2; `faceoff` → skatewp, sweep; `fake` → sweep, turnl, turnr; `fallfwd` → duck, fallfwd; `flip` → duck, fallback, flip; `fallback` → duck, fallback; `injury1` → fallback, injury1; `finjury` → fight, finjury
 - **G94**: `gslambot` → Goalie, slambot, slamtop; `gready` → Goalie, gready; `gslamtop` → Goalie, ghighr, slamtop; `gglovel2` → Goalie, glovel2; `faceoff` → skatewp, sweep; `fake` → sweep, turnl, turnr; `fallfwd` → duck, fallfwd; `boardleft` → duck, fallback, fallfwd, slambot; `boardback` → duck, fallback, fallfwd, slambot; `boardright` → duck, fallback, fallfwd, slambot; `boardfront` → duck, fallback, fallfwd, slambot; `flip` → duck, fallback, flip; `fallback` → duck, fallback; `benchcheckr` → duck, fallback, slambot; `benchcheckl` → duck, fallback, slambot; `injury1` → fallback, injury1
 - **S93**: `gready` → Goalie, gready; `faceoff` → skatewp, sweep; `fallfwd` → duck, fallfwd; `flip` → duck, fallback, flip; `fallback` → duck, fallback; `finjury` → fight, finjury
-- **S94**: `gready` → Goalie, gready; `gbutterfly` → gbutterfly, gready; `gsprawlr` → gready, gsprawlr; `gsprawll` → gready, gsprawll; `gcover2` → gcover, gready; `gcover` → gcover, gready; `faceoff` → skatewp, sweep; `pump2` → celebrate, pump, pump2, skatewp; `unused1` → skateb, skatewp, unused; `unused2` → skateb, unused; `fallfwd` → duck, fallfwd; `boardleft` → boardleft, fallback, fallfwd; `boardback` → boardback, fallback, fallfwd; `flip` → duck, fallback, flip; `fallback` → duck, fallback; `boardfront` → boardfront, fallfwd; `boardright` → boardright, fallback; `celebrate` → celebrate, pump
+- **S94**: `gready` → Goalie, gready; `gofallback` → gofallback, gready; `gofallstick` → gready, gofallstick; `gofallglove` → gready, gofallglove; `goalieknee` → gokneehold, gready; `gokneehold` → gokneehold, gready; `faceoff` → skatewp, sweep; `pump2` → celebrate, pump, pump2, skatewp; `unused1` → skateb, skatewp, unused; `unused2` → skateb, unused; `fallfwd` → duck, fallfwd; `boardleft` → boardleft, fallback, fallfwd; `boardback` → boardback, fallback, fallfwd; `flip` → duck, fallback, flip; `fallback` → duck, fallback; `boardfront` → boardfront, fallfwd; `boardright` → boardright, fallback; `celebrate` → celebrate, pump
 
 **SPA names that exist in only one game (of 92G/93G/94G/93S/94S)**:
 - 94G: ghighl, ghighr, gslambot, gslamtop, gstick2l, gstick2r, injuryfall
-- 94S: gbutterfly, gcover, gcover2, gpoke, gsprawll, gsprawlr, gwallleft, gwallright, onetimerb, onetimerf, pump2, unused1, unused2, unused3
+- 94S: gofallback, gokneehold, goalieknee, goaliepoke, gofallglove, gofallstick, gwallleft, gwallright, onetimeb, onetimef, pump2, unused1, unused2, unused3
 - 92G and 93G have none (the 92 SPA set is a subset of 93).
 
 **Frames never referenced by an SPA or an SPF symbol in code**:

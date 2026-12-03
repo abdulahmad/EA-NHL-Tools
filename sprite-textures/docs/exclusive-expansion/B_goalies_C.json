@@ -39,7 +39,7 @@
   }
  },
  "S94_705": {
-  "title": "94S gcover",
+  "title": "94S gokneehold",
   "px": 354,
   "lowconf": 260,
   "zones": {
@@ -56,7 +56,7 @@
   }
  },
  "S94_733": {
-  "title": "94S gbutterfly",
+  "title": "94S gofallback",
   "px": 371,
   "lowconf": 298,
   "zones": {

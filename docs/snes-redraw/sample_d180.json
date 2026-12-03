@@ -863,14 +863,14 @@
 {
 "platform": "S94",
 "cls": "skater",
-"anim": "SPAonetimerb",
+"anim": "SPAonetimeb",
 "dir": 1,
 "frame": 106
 },
 {
 "platform": "S94",
 "cls": "skater",
-"anim": "SPAonetimerb",
+"anim": "SPAonetimeb",
 "dir": 5,
 "frame": 130
 },

@@ -16,7 +16,7 @@ def zon(q,n):
 def put(im,a,x,y):e=Image.fromarray(a).resize((a.shape[1]*SC,a.shape[0]*SC),Image.NEAREST);im.paste(e,(x,y));return e.size
 OUT={}
 # --- B goalies: translated frame + PC zone segmentation (texture mapping NOT run, see METHOD) ---
-GS=[('G94',711,'94G gslambot'),('G94',665,'94G ghighl'),('S94',705,'94S gcover'),('S94',733,'94S gbutterfly')]
+GS=[('G94',711,'94G gslambot'),('G94',665,'94G ghighl'),('S94',705,'94S gokneehold'),('S94',733,'94S gofallback')]
 im=Image.new('RGB',(1000,90+len(GS)*300),(15,15,15));d=ImageDraw.Draw(im)
 d.text((8,6),'Goalie exclusives -> 95PC indices and zones',font=F_(22),fill='white')
 d.text((8,36),'cols: console original (index grey) | translated PC-index frame (Leafs pal) | PC zone labels',font=F_(15),fill='white')
