@@ -2,33 +2,33 @@
  "bands": {
   "94G": {
    "frames": 771,
-   "review_first": 259,
-   "check": 458,
-   "likely": 54,
+   "review_first": 269,
+   "check": 437,
+   "likely": 65,
    "flagged_below": 0.5,
    "no_black": 0
   },
   "93G": {
    "frames": 27,
-   "review_first": 25,
-   "check": 2,
+   "review_first": 24,
+   "check": 3,
    "likely": 0,
    "flagged_below": 0.5,
    "no_black": 0
   },
   "94S": {
    "frames": 208,
-   "review_first": 169,
+   "review_first": 170,
    "check": 18,
-   "likely": 21,
+   "likely": 20,
    "flagged_below": 0.5,
    "no_black": 0
   },
   "95PC": {
    "frames": 951,
-   "review_first": 351,
-   "check": 388,
-   "likely": 212,
+   "review_first": 388,
+   "check": 359,
+   "likely": 204,
    "flagged_below": 0.5,
    "no_black": 25
   }
@@ -108,20 +108,20 @@
     "pixels": 7794
    },
    "skate_blade_L": {
-    "frames": 393,
-    "pixels": 1641
+    "frames": 391,
+    "pixels": 1630
    },
    "skate_blade_R": {
-    "frames": 384,
-    "pixels": 1556
+    "frames": 386,
+    "pixels": 1567
    },
    "sock_stripe_L": {
-    "frames": 580,
-    "pixels": 5779
+    "frames": 582,
+    "pixels": 5794
    },
    "sock_stripe_R": {
-    "frames": 572,
-    "pixels": 5973
+    "frames": 570,
+    "pixels": 5958
    },
    "stick": {
     "frames": 754,
@@ -354,12 +354,12 @@
   },
   "95PC": {
    "arm_stripe_L": {
-    "frames": 470,
-    "pixels": 3930
+    "frames": 471,
+    "pixels": 3938
    },
    "arm_stripe_R": {
-    "frames": 531,
-    "pixels": 4054
+    "frames": 530,
+    "pixels": 4046
    },
    "blocker": {
     "frames": 259,
@@ -418,28 +418,28 @@
     "pixels": 3321
    },
    "skate_L": {
-    "frames": 819,
-    "pixels": 9647
+    "frames": 820,
+    "pixels": 9648
    },
    "skate_R": {
-    "frames": 815,
-    "pixels": 9257
+    "frames": 814,
+    "pixels": 9256
    },
    "skate_blade_L": {
-    "frames": 625,
-    "pixels": 3842
+    "frames": 624,
+    "pixels": 3841
    },
    "skate_blade_R": {
-    "frames": 616,
-    "pixels": 3740
+    "frames": 617,
+    "pixels": 3741
    },
    "sock_stripe_L": {
-    "frames": 625,
-    "pixels": 6705
+    "frames": 627,
+    "pixels": 6722
    },
    "sock_stripe_R": {
-    "frames": 616,
-    "pixels": 6663
+    "frames": 614,
+    "pixels": 6646
    },
    "stick": {
     "frames": 836,
@@ -469,7 +469,7 @@
    "37": {
     "labelled_px": 24,
     "correct": 19,
-    "conf": 0.509
+    "conf": 0.553
    },
    "349": {
     "labelled_px": 43,
@@ -489,15 +489,15 @@
    "agreement": 0.917,
    "by_confidence": {
     "0.5-0.7": {
-     "pairs": 148,
-     "agreement": 0.973
+     "pairs": 130,
+     "agreement": 0.954
     },
     "<0.5": {
-     "pairs": 118,
-     "agreement": 0.839
+     "pairs": 127,
+     "agreement": 0.866
     },
     "conf>=0.7": {
-     "pairs": 12,
+     "pairs": 21,
      "agreement": 1.0
     }
    }
@@ -509,15 +509,15 @@
    "agreement": 0.895,
    "by_confidence": {
     "0.5-0.7": {
-     "pairs": 95,
-     "agreement": 0.947
+     "pairs": 83,
+     "agreement": 0.94
     },
     "<0.5": {
-     "pairs": 66,
-     "agreement": 0.803
+     "pairs": 71,
+     "agreement": 0.817
     },
     "conf>=0.7": {
-     "pairs": 10,
+     "pairs": 17,
      "agreement": 1.0
     }
    }
@@ -536,15 +536,15 @@
    "agreement": 0.96,
    "by_confidence": {
     "0.5-0.7": {
-     "pairs": 69,
-     "agreement": 0.971
+     "pairs": 61,
+     "agreement": 0.967
     },
     "<0.5": {
-     "pairs": 76,
-     "agreement": 0.947
+     "pairs": 78,
+     "agreement": 0.949
     },
     "conf>=0.7": {
-     "pairs": 4,
+     "pairs": 10,
      "agreement": 1.0
     }
    }
@@ -716,9 +716,9 @@
  "goalies": {
   "94G": {
    "frames": 212,
-   "review_first": 122,
-   "check": 87,
-   "likely": 3,
+   "review_first": 118,
+   "check": 92,
+   "likely": 2,
    "flagged_frames": 212,
    "frames_with_unassigned_pixels": 86,
    "frames_without_any_goalie_part": 2,
@@ -815,8 +815,8 @@
   },
   "93G": {
    "frames": 4,
-   "review_first": 2,
-   "check": 2,
+   "review_first": 1,
+   "check": 3,
    "likely": 0,
    "flagged_frames": 4,
    "frames_with_unassigned_pixels": 3,
@@ -969,9 +969,9 @@
   },
   "95PC": {
    "frames": 298,
-   "review_first": 150,
-   "check": 130,
-   "likely": 18,
+   "review_first": 161,
+   "check": 109,
+   "likely": 28,
    "flagged_frames": 298,
    "frames_with_unassigned_pixels": 235,
    "frames_without_any_goalie_part": 29,
@@ -1025,20 +1025,20 @@
      "pixels": 463
     },
     "skate_L": {
-     "frames": 238,
-     "pixels": 2108
+     "frames": 239,
+     "pixels": 2109
     },
     "skate_R": {
-     "frames": 240,
-     "pixels": 1961
+     "frames": 239,
+     "pixels": 1960
     },
     "skate_blade_L": {
-     "frames": 133,
-     "pixels": 789
+     "frames": 132,
+     "pixels": 784
     },
     "skate_blade_R": {
-     "frames": 133,
-     "pixels": 713
+     "frames": 134,
+     "pixels": 718
     },
     "sock_stripe_L": {
      "frames": 197,

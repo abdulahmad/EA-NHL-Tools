@@ -32,6 +32,15 @@ with sync_playwright() as p:
         ok(r['vis'] and r['n']>0 and r['c']==sorted(r['c']) and r['w']>10 and r['w2']>0,'%s: review list of %d frames, lowest confidence first %s, multi-frame grid drawn'%(game,r['n'],r['c']))
         pg.click('#sbbtn');ok(pg.evaluate("()=>!SB.open&&$('#sbview').hidden"),'%s: Back to sheet'%game)
     pg.goto(U+'?game=94G');pg.wait_for_selector('.cell',timeout=30000)
+    # skeleton viewer (Views > Skeleton): read-only, opens, steps, turns, plays
+    ok(pg.evaluate("()=>$('#skbtn').dataset.ico")=='skeleton','Skeleton button has the skeleton icon')
+    pg.click('#skbtn');pg.wait_for_selector('#skcv',timeout=15000)
+    ok(pg.evaluate("()=>skSeqs().length")>10,'skeleton viewer lists SPA sequences (%d)'%pg.evaluate("()=>skSeqs().length"))
+    s0=pg.evaluate("()=>SK.step");pg.click('#sknext');ok(pg.evaluate("()=>SK.step")!=s0 or pg.evaluate("()=>skSeqs()[SK.seq].steps.length")==1,'Step moves to the next step')
+    d0=pg.evaluate("()=>SK.dir");pg.click('#skrr');ok(pg.evaluate("()=>SK.dir")==(d0+1)%8,'Turn right moves to the next facing')
+    pg.click('#skplay');pg.wait_for_timeout(500);ok(pg.evaluate("()=>!!SK.play"),'Play runs');pg.click('#skplay');ok(pg.evaluate("()=>!SK.play"),'Pause stops')
+    ok(pg.evaluate("()=>{const c=$('#sk3d').getContext('2d').getImageData(0,0,300,300).data;let n=0;for(let i=0;i<c.length;i+=4)if(c[i]>150)n++;return n}")>50,'3D panel draws the pose')
+    pg.keyboard.press('Escape');ok(pg.evaluate("()=>$('#modal').hidden&&!SK.play"),'Esc closes the skeleton viewer')
     pg.evaluate("()=>{$$('.cls').forEach(c=>c.checked=true);$('#layer').value='class';$('#layer').onchange({target:$('#layer')})}")
     pg.click('#sbbtn');pg.wait_for_function("()=>SB.open&&SB.list.length>0")
     # ---- multi-frame grid: pick a part, select, approve several at once

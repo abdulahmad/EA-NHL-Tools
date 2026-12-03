@@ -463,3 +463,24 @@ body.sbcz #czdl{display:none}
 #czside .czlab tr{cursor:pointer}
 #czside .czlab tr.on{background:#2c3850;outline:2px solid #fff}
 #czside .czlab tr:hover{background:#253044}
+
+/* Skeleton viewer (skel.js) */
+#modalbox.skbox{max-width:1000px}
+.skbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0;font-size:15px}
+.skgrp{display:inline-flex;gap:4px;align-items:center}
+.skgrp button{min-width:40px;font-weight:700}
+#skdirs button.on{background:#F0E442;color:#000;border-color:#F0E442}
+.skmain{display:flex;gap:16px;align-items:flex-start}
+#skcv,#sk3d{border:1px solid #556;border-radius:6px;background:#14181f}
+#sk3d{cursor:grab;touch-action:none}
+.skcap{font-size:15px;margin:6px 0}
+.skwarn{color:#CC79A7;font-weight:700}
+.skside{width:330px}
+.sklegend{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13px;margin:8px 0}
+.sklegend span{display:flex;align-items:center;gap:6px}
+.sklegend span.w{grid-column:1/3}
+.sklegend i{display:inline-block;width:14px;height:14px;flex:none}
+.sklegend i.sq{background:#bbb;border:2px solid #000}
+.sklegend i.ring{border:3px solid;border-radius:50%;width:12px;height:12px}
+.sklegend i.ring.dash{border-style:dashed}
+.skinfo{font-size:14px}.skinfo ul{margin:4px 0;padding-left:18px}
