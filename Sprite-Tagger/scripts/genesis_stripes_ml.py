@@ -133,7 +133,7 @@ def claimed(g, f, w):
     e = auto(g)['frames'].get(f); c = set()
     if not e: return c
     for sub, runs in e['px'].items():
-        if sub in LAB_OF or sub in ('stick',): continue
+        if sub in LAB_OF or sub in ('stick', 'stick_shaft', 'stick_blade'): continue
         for st, n in runs:
             for i in range(st, st + n): c.add(i)
     return c

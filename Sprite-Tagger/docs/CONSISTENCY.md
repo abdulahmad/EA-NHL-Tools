@@ -829,3 +829,29 @@ Full pipeline rerun on main with PR #268's tags: `detect_subzones.py`, `genesis_
 - `skeleton3d.py` re-gates with the previous run's classes (`data/skeleton_avgdir.json`): a part classed `hand_drawn_dir` is compared with its per-direction joint instead of the shared skeleton, so its distance to the shared skeleton no longer counts as evidence for an outlier, swap or re-split (94G 405, 94S 132, 95 PC 508 part observations). Strict gates unchanged.
 - The Skeleton viewer lists 95 PC animations by their SPAtab names (`SPAgready`, ...) with the raw id (`PCSPA@2`) in brackets; the export used the id before.
 - Fixed: `skeleton3d.py main()` called `export_poses` before it was defined; the `__main__` guard is now at the end of the file.
+
+## Stick: shaft, blade and tape (sub-zones + skeleton)
+
+The old single `stick` sub-zone is now `stick_shaft` + `stick_blade`; `stick_tape` stays its own sub-zone (the tape colour has its own palette index on 94S and 95PC, so it is kept separate and sits next to the blade). Genesis (93G, 94G) has no tape.
+
+How it is split (`scripts/stick_parts.py`, called from `detect_subzones.finalise()`; pixels stay exclusive, no pixel or tag is changed):
+- The stick axis runs from the hand centroid to the farthest stick/tape pixel. Tape pixels count only if within 3 px of a stick pixel.
+- With tape (94S, 95PC): the blade is the stick pixels from the first tape pixel along the axis to the tip; the rest is the shaft.
+- Without tape (Genesis): the blade is the stick pixels within the blade length of the tip. Genesis has nothing to measure it from, so it uses the 94S median (4.44 px). This is an assumption, not a measurement.
+- If there is no hand or tape to anchor the axis, all stick pixels go to `stick_shaft` and the frame gets the flag "stick: blade could not be separated from the shaft".
+
+Measured sizes (px, median [10%-90%], n = frames; `data/stick_measurements.json`):
+
+| game | class | shaft length | shaft width | blade length | blade height |
+|---|---|---|---|---|---|
+| 93G | player | 15.2 [12.8-17.6] n=2 | 1.05 n=2 | 3.6 [3.3-4.0] n=2 (assumed 4.44) | 4.6 [4.1-5.2] n=2 |
+| 94G | player | 16.6 [6.4-23.0] n=472 | 1.04 [0.8-1.3] n=472 | 4.5 [3.5-5.1] n=476 | 3.9 [2.7-5.2] n=476 |
+| 94G | goalie | 16.6 [5.3-26.4] n=118 | 1.03 n=118 | 4.6 [3.0-5.1] n=118 | 2.8 [1.5-4.9] n=118 |
+| 94S | player | 15.5 [8.2-22.2] n=24 | 0.92 [0.65-1.43] n=24 | 4.4 [2.6-10.6] n=25 | 4.1 [2.1-7.3] n=25 |
+| 95PC | player | 19.0 [7.2-26.9] n=69 | 0.96 [0.65-1.18] n=69 | 4.2 [1.0-27.3] n=88 | 5.5 [1.0-10.2] n=88 |
+
+Caveats: 93G has only 2 measurable frames; 94S about 25; 95PC goalie blades are degenerate (median 1.0) and the player blade spread is wide, so read those as detection noise, not stick size. The shaft is foreshortened by facing and the squash, so lengths are projected sprite pixels. Many frames are skipped (no stick, or no hand/tape to anchor).
+
+Skeleton: `skeleton3d` adds the chain glove -> `stick_shaft` -> `stick_blade` (bones, adjacency `EXPECT` pairs and bone-length priors from these medians, used only when the data gives no bone). The stick swings freely, so its fit error is recorded in `skel.err` but it is never counted as an outlier and never lowers `conf_parts`.
+
+Consistency with the disassemblies, ports and NHL9X Studio: the code decides. This only splits the existing stick/tape palette zones into shaft and blade; no palette index or game data was changed.

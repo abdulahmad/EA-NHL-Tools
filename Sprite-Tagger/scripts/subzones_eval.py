@@ -60,7 +60,7 @@ def main():
                                     j = (y + dy) * w + xx
                                     if j in cells and j not in seen: seen.add(j); st.append(j)
                 regions[sub] += 1
-                if k > (8 if sub == 'stick' else 1): per[sub] += 1
+                if k > (8 if sub in ('stick', 'stick_shaft', 'stick_blade') else 1): per[sub] += 1
                 if cls not in (sch[sub].get('for') or [cls]): cviol += 1
         viol[NAME[g]] = dict(frames_checked=len(det[g]['frames']), regions_checked=sum(regions.values()), violations_per_part={s: per.get(s, 0) for s in sch}, total=sum(per.values()))
     stats['constraints'] = dict(rule='one 8-connected region per sub-zone and frame (stick may be split by hands); player/goalie parts on the right class', per_game=viol, wrong_class_parts=cviol,
