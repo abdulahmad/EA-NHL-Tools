@@ -1,0 +1,451 @@
+{
+ "format": "nhl-colour-zone-map",
+ "version": 1,
+ "about": "Maps each 94S and Genesis (93G/94G) colour index to one 95 PC zone. Prefills come from palettes/zone_map.json, palettes/pc_to_genesis_map.json and the 94G to 95 PC guide map. Abdul corrects them in the Colour map view. Frame pixels and tags are never changed.",
+ "produced_by": "scripts/build_colour_zone_map.py",
+ "palettes": {
+  "pc": "zones/pc95.json (colours from abdul_palette_complete.act)",
+  "genesis": "palettes/abdul_genesis_fight_psd.json",
+  "snes": "palettes/snes94_guide.json"
+ },
+ "genesis_to_pc": {
+  "1": {
+   "name": "ice chips (line 0 idx 1)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "2": {
+   "name": "ice chips (line 0 idx 2)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "17": {
+   "name": "line-1 object idx 1 (unknown)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "18": {
+   "name": "line-1 object idx 2 (unknown)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "19": {
+   "name": "line-1 object idx 3 (unknown)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "22": {
+   "name": "line-1 object idx 6 (unknown)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "23": {
+   "name": "line-1 object idx 7 (unknown)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "25": {
+   "name": "line-1 object idx 9 (unknown)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "28": {
+   "name": "blood (line 1 idx 12)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "29": {
+   "name": "blood (line 1 idx 13)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "33": {
+   "name": "skate blade",
+   "pc": 8,
+   "prefill": 8,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels",
+   "also_pc": [
+    31,
+    28
+   ]
+  },
+  "34": {
+   "name": "black: outline, gloves, boots, eyes on some frames",
+   "pc": 0,
+   "prefill": 0,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels"
+  },
+  "35": {
+   "name": "pants dark (team colour A ramp)",
+   "pc": 177,
+   "prefill": 177,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels",
+   "also_pc": [
+    176
+   ]
+  },
+  "36": {
+   "name": "pants medium (team colour A ramp)",
+   "pc": 180,
+   "prefill": 180,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels",
+   "also_pc": [
+    175
+   ]
+  },
+  "37": {
+   "name": "pants light (team colour A ramp)",
+   "pc": 174,
+   "prefill": 174,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels"
+  },
+  "38": {
+   "name": "skin light",
+   "pc": 133,
+   "prefill": 133,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels"
+  },
+  "39": {
+   "name": "skin dark",
+   "pc": 134,
+   "prefill": 134,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels",
+   "also_pc": [
+    135,
+    140,
+    132
+   ]
+  },
+  "40": {
+   "name": "ramp B dark (stripes, trim)",
+   "pc": 155,
+   "prefill": 155,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels",
+   "also_pc": [
+    173,
+    149,
+    186
+   ]
+  },
+  "41": {
+   "name": "ramp B light (stripes, trim)",
+   "pc": 147,
+   "prefill": 147,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels",
+   "also_pc": [
+    161,
+    148,
+    185,
+    179,
+    153,
+    154,
+    159,
+    160,
+    171,
+    172,
+    184
+   ]
+  },
+  "42": {
+   "name": "colour C (stripes, trim)",
+   "pc": 163,
+   "prefill": 163,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels",
+   "also_pc": [
+    152,
+    151,
+    162,
+    150,
+    178,
+    187,
+    188,
+    189
+   ]
+  },
+  "43": {
+   "name": "jersey / helmet / socks medium",
+   "pc": 166,
+   "prefill": 166,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels",
+   "also_pc": [
+    164,
+    157,
+    145,
+    182,
+    169,
+    190
+   ]
+  },
+  "44": {
+   "name": "jersey / helmet / socks light",
+   "pc": 165,
+   "prefill": 165,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels",
+   "also_pc": [
+    146,
+    156,
+    181,
+    168
+   ]
+  },
+  "45": {
+   "name": "jersey / helmet / socks dark (also the eyes)",
+   "pc": 191,
+   "prefill": 191,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels",
+   "also_pc": [
+    144,
+    158,
+    167,
+    183,
+    170
+   ]
+  },
+  "46": {
+   "name": "stick",
+   "pc": 136,
+   "prefill": 136,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels"
+  },
+  "47": {
+   "name": "ice shadow / spray",
+   "pc": 88,
+   "prefill": 88,
+   "prefill_from": "zone_map.genesis_to_pc_most_pixels",
+   "also_pc": [
+    82,
+    100,
+    99
+   ]
+  }
+ },
+ "snes_to_pc": {
+  "1": {
+   "name": "ice chips (line 0 idx 1)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "2": {
+   "name": "ice chips (line 0 idx 2)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "3": {
+   "name": "other (index 3)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "4": {
+   "name": "other (index 4)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "5": {
+   "name": "other (index 5)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "6": {
+   "name": "other (index 6)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "7": {
+   "name": "other (index 7)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "14": {
+   "name": "other (index 14)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "15": {
+   "name": "other (index 15)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "17": {
+   "name": "line-1 object idx 1 (unknown)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "18": {
+   "name": "line-1 object idx 2 (unknown)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "19": {
+   "name": "line-1 object idx 3 (unknown)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "22": {
+   "name": "line-1 object idx 6 (unknown)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "23": {
+   "name": "line-1 object idx 7 (unknown)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "24": {
+   "name": "other (index 24)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "25": {
+   "name": "line-1 object idx 9 (unknown)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "27": {
+   "name": "other (index 27)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "28": {
+   "name": "blood (line 1 idx 12)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "29": {
+   "name": "blood (line 1 idx 13)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "31": {
+   "name": "other (index 31)",
+   "pc": null,
+   "prefill": null,
+   "prefill_from": null
+  },
+  "33": {
+   "name": "skate blade",
+   "pc": 8,
+   "prefill": 8,
+   "prefill_from": "zone_map.snes_from_genesis_role_map + genesis_to_pc_most_pixels"
+  },
+  "34": {
+   "name": "skate / stick tape (locked black)",
+   "pc": 0,
+   "prefill": 0,
+   "prefill_from": "locked black (zone_map / SNES 34)"
+  },
+  "35": {
+   "name": "sleeves / arm base: forearm and upper arm (PC 144-146, 156-158)",
+   "pc": 157,
+   "prefill": 157,
+   "prefill_from": "zone_map.pc_to_snes_role_map",
+   "also_pc": [
+    144,
+    145,
+    146,
+    156,
+    158
+   ]
+  },
+  "36": {
+   "name": "pants",
+   "pc": 180,
+   "prefill": 180,
+   "prefill_from": "zone_map.pc_to_snes_role_map"
+  },
+  "37": {
+   "name": "socks",
+   "pc": 182,
+   "prefill": 182,
+   "prefill_from": "zone_map.pc_to_snes_role_map"
+  },
+  "38": {
+   "name": "inner yoke",
+   "pc": 163,
+   "prefill": 163,
+   "prefill_from": "zone_map.snes_to_genesis + genesis_to_pc_most_pixels"
+  },
+  "39": {
+   "name": "skin dark",
+   "pc": 134,
+   "prefill": 134,
+   "prefill_from": "zone_map.snes_to_genesis + genesis_to_pc_most_pixels"
+  },
+  "40": {
+   "name": "top arm stripe / top waist stripe / top sock stripe / side pant front stripe",
+   "pc": 185,
+   "prefill": 185,
+   "prefill_from": "zone_map.pc_to_snes_role_map"
+  },
+  "41": {
+   "name": "bottom arm stripe / bottom waist stripe",
+   "pc": 160,
+   "prefill": 160,
+   "prefill_from": "zone_map.pc_to_snes_role_map"
+  },
+  "42": {
+   "name": "middle arm stripe / middle waist stripe / side pant rear stripe / bottom sock stripe",
+   "pc": 188,
+   "prefill": 188,
+   "prefill_from": "zone_map.pc_to_snes_role_map"
+  },
+  "43": {
+   "name": "helmet medium",
+   "pc": 190,
+   "prefill": 190,
+   "prefill_from": "zone_map.helmet_role_map"
+  },
+  "44": {
+   "name": "jersey / helmet / socks light",
+   "pc": 165,
+   "prefill": 165,
+   "prefill_from": "zone_map.snes_to_genesis + genesis_to_pc_most_pixels"
+  },
+  "45": {
+   "name": "outer yoke",
+   "pc": 162,
+   "prefill": 162,
+   "prefill_from": "zone_map.pc_to_snes_role_map"
+  },
+  "46": {
+   "name": "stick",
+   "pc": 136,
+   "prefill": 136,
+   "prefill_from": "zone_map.snes_to_genesis + genesis_to_pc_most_pixels"
+  },
+  "47": {
+   "name": "ice shadow / spray",
+   "pc": 88,
+   "prefill": 88,
+   "prefill_from": "zone_map.snes_to_genesis + genesis_to_pc_most_pixels"
+  }
+ }
+}

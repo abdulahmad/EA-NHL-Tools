@@ -357,11 +357,11 @@ const CZBTN_TIP='Colour Zones: highlight palette zones across many sprites (zoom
 // Unsaved work: tags (S.dirty / saved text), Colour Zones, and the Animation Map.
 function tagsDirty(){return !!(S.dirty||(S.tags&&S.savedTags&&(JSON.stringify(S.tags,null,1)+'\n')!==S.savedTags))}
 function czDirty(){if(typeof CZ!=='undefined'&&CZ.sb)return false;return !!(S.cz&&S.savedCz!=null&&typeof czText==='function'&&czText(S.cz)!==S.savedCz)}
-function workDirty(){return tagsDirty()||czDirty()||(typeof amDirty==='function'&&amDirty())||(typeof sbDirty==='function'&&sbDirty())}
-function unsavedWhat(){const a=[];if(tagsDirty())a.push('tags');if(czDirty())a.push('Colour Zones');if(typeof amDirty==='function'&&amDirty())a.push('Animation Map');if(typeof sbDirty==='function'&&sbDirty())a.push('Sub-zones');return a}
+function workDirty(){return tagsDirty()||czDirty()||(typeof amDirty==='function'&&amDirty())||(typeof sbDirty==='function'&&sbDirty())||(typeof cmDirty==='function'&&cmDirty())}
+function unsavedWhat(){const a=[];if(tagsDirty())a.push('tags');if(czDirty())a.push('Colour Zones');if(typeof amDirty==='function'&&amDirty())a.push('Animation Map');if(typeof sbDirty==='function'&&sbDirty())a.push('Sub-zones');if(typeof cmDirty==='function'&&cmDirty())a.push('Colour map');return a}
 function unsavedStatusHTML(){
   if(!workDirty())return 'saved';
-  if(S.dirty&&!czDirty()&&!(typeof amDirty==='function'&&amDirty())&&!(typeof sbDirty==='function'&&sbDirty()))return '<b style="color:#f0b429">'+S.dirty+' unsaved change(s)</b>';
+  if(S.dirty&&!czDirty()&&!(typeof amDirty==='function'&&amDirty())&&!(typeof sbDirty==='function'&&sbDirty())&&!(typeof cmDirty==='function'&&cmDirty()))return '<b style="color:#f0b429">'+S.dirty+' unsaved change(s)</b>';
   return '<b style="color:#f0b429">unsaved</b> ('+esc(unsavedWhat().join(', '))+')'}
 function closeLeaveDialog(how){
   const go=S.leaveGo;S.leaveGo=null;
@@ -391,15 +391,19 @@ function leaveModalKey(e){
   if(e.key==='Enter'&&e.target&&e.target.id!=='leave-nosave'&&e.target.id!=='leave-cancel'){e.preventDefault();finishLeave('save');return true}
   return false}
 function requestView(which){
+  const cmOn=typeof CM!=='undefined'&&CM.open;
   if(which==='am'&&typeof AM!=='undefined'&&AM.open)return;
   if(which==='cz'&&typeof CZ!=='undefined'&&CZ.open)return;
   if(which==='sb'&&typeof SB!=='undefined'&&SB.open)return;
-  if(which==='sheet'&&!(typeof AM!=='undefined'&&AM.open)&&!(typeof CZ!=='undefined'&&CZ.open)&&!(typeof SB!=='undefined'&&SB.open))return;
+  if(which==='cm'&&cmOn)return;
+  if(which==='sheet'&&!(typeof AM!=='undefined'&&AM.open)&&!(typeof CZ!=='undefined'&&CZ.open)&&!(typeof SB!=='undefined'&&SB.open)&&!cmOn)return;
   askLeave(()=>{
-    if(which==='sheet'){if(typeof AM!=='undefined'&&AM.open)amClose();if(typeof CZ!=='undefined'&&CZ.open)czClose();if(typeof SB!=='undefined'&&SB.open)sbClose();return}
-    if(which==='sb'){if(typeof AM!=='undefined'&&AM.open)amClose();if(typeof CZ!=='undefined'&&CZ.open)czClose();sbOpen();return}
-    if(which==='am'){if(typeof CZ!=='undefined'&&CZ.open)czClose();if(typeof SB!=='undefined'&&SB.open)sbClose();amOpen();return}
-    if(typeof AM!=='undefined'&&AM.open)amClose();if(typeof SB!=='undefined'&&SB.open)sbClose();czOpen()})}
+    const closeCm=()=>{if(typeof CM!=='undefined'&&CM.open)cmClose()};
+    if(which==='sheet'){if(typeof AM!=='undefined'&&AM.open)amClose();if(typeof CZ!=='undefined'&&CZ.open)czClose();if(typeof SB!=='undefined'&&SB.open)sbClose();closeCm();return}
+    if(which==='cm'){if(typeof AM!=='undefined'&&AM.open)amClose();if(typeof CZ!=='undefined'&&CZ.open)czClose();if(typeof SB!=='undefined'&&SB.open)sbClose();cmOpen();return}
+    if(which==='sb'){if(typeof AM!=='undefined'&&AM.open)amClose();if(typeof CZ!=='undefined'&&CZ.open)czClose();closeCm();sbOpen();return}
+    if(which==='am'){if(typeof CZ!=='undefined'&&CZ.open)czClose();if(typeof SB!=='undefined'&&SB.open)sbClose();closeCm();amOpen();return}
+    if(typeof AM!=='undefined'&&AM.open)amClose();if(typeof SB!=='undefined'&&SB.open)sbClose();closeCm();czOpen()})}
 // Save writes only the files that changed: data/<game>.tags.json and/or data/<game>.zones.json.
 async function save(){
   const g=GAMES[S.game];const jobs=[];
@@ -408,13 +412,14 @@ async function save(){
   if(S.cz&&g.czones&&!(typeof CZ!=='undefined'&&CZ.sb)){const ctxt=czText(S.cz);if(ctxt!==S.savedCz)jobs.push({name:g.czones.split('/').pop(),txt:ctxt,k:'savedCz'})}
   if(typeof SB!=='undefined'&&SB.appr&&SB.game===S.game){const btxt=sbText(SB.appr);if(btxt!==SB.saved)jobs.push({name:sbFile(),txt:btxt,k:'sbSaved'})}
   if(typeof AM!=='undefined'&&AM.map){const atxt=amText();if(atxt!==S.amSaved)jobs.push({name:AM_FILE,txt:atxt,k:'amSaved'})}
+  if(typeof CM!=='undefined'&&CM.map){const mtxt=cmText();if(mtxt!==CM.saved)jobs.push({name:CM_FILE,txt:mtxt,k:'cmSaved'})}
   const done=()=>{S.saveI=S.histI;S.dirty=0;updHistBtns();status();if(typeof AM!=='undefined'&&AM.open)amInfo()};
-  if(!jobs.length){done();status('<b>Nothing to save:</b> no tag, zone or animation-map changes since the last save.');return}
-  if(S.served){try{for(const j of jobs){const r=await fetch('save/data/'+j.name,{method:'PUT',body:j.txt});if(!r.ok)throw new Error(r.status);S[j.k]=j.txt;if(j.k==='sbSaved')SB.saved=j.txt}
+  if(!jobs.length){done();status('<b>Nothing to save:</b> no tag, zone, animation-map or colour-map changes since the last save.');return}
+  if(S.served){try{for(const j of jobs){const r=await fetch('save/data/'+j.name,{method:'PUT',body:j.txt});if(!r.ok)throw new Error(r.status);S[j.k]=j.txt;if(j.k==='sbSaved')SB.saved=j.txt;if(j.k==='cmSaved')CM.saved=j.txt}
     done();status('<b>Saved '+jobs.map(j=>'data/'+j.name).join(' and ')+'.</b> Commit with git when you are happy.');return}catch(e){}}
   if(window.showSaveFilePicker){try{S.fileHandles=S.fileHandles||{};
     for(const j of jobs){const h=S.fileHandles[j.name]||await showSaveFilePicker({suggestedName:j.name,types:[{description:'JSON',accept:{'application/json':['.json']}}]});
-      const w=await h.createWritable();await w.write(j.txt);await w.close();S.fileHandles[j.name]=h;S[j.k]=j.txt;if(j.k==='sbSaved')SB.saved=j.txt}
+      const w=await h.createWritable();await w.write(j.txt);await w.close();S.fileHandles[j.name]=h;S[j.k]=j.txt;if(j.k==='sbSaved')SB.saved=j.txt;if(j.k==='cmSaved')CM.saved=j.txt}
     done();status('<b>Saved '+jobs.map(j=>j.name).join(' and ')+'.</b>');return}catch(e){if(e.name==='AbortError')return}}
   for(const j of jobs)dl(j.name,j.txt);
 }
@@ -660,11 +665,11 @@ $('#adjbtn').onclick=()=>{
   modal('');showAdj(k,'4');
 };
 
-$('#helpbtn').onclick=()=>(typeof AM!=='undefined'&&AM.open)?amHelp():(typeof SB!=='undefined'&&SB.open)?sbHelp():CZ.open?czHelp():modal('<h2>How to tag</h2><ul>'+
+$('#helpbtn').onclick=()=>(typeof CM!=='undefined'&&CM.open)?cmHelp():(typeof AM!=='undefined'&&AM.open)?amHelp():(typeof SB!=='undefined'&&SB.open)?sbHelp():CZ.open?czHelp():modal('<h2>How to tag</h2><ul>'+
  '<li><b>Pick a layer</b> (class, direction, orientation). Each frame shows its value under it. Dashed = auto guess, <span style="color:#5ab4ff">blue dashed</span> = ambiguous or low confidence, white \u2714 = reviewed.</li>'+
  '<li><b>Set class</b> on the selected frames with the Player / Goalie / Excluded buttons on the toolbar (or in the zoom view). Multi-select works. The change is marked reviewed (white badge) and saved in the tag file; <code>build_tags.py</code> / <code>build_exclusives.py</code> will not overwrite a reviewed class. <b>Show Excluded</b> is off by default for every set (your choice is remembered if you tick it). Setting a frame to Excluded does <i>not</i> turn that checkbox on; while Excluded is hidden the frame simply disappears from the grid.</li>'+
  '<li><b>Questionable</b> flags a frame\'s direction as something to revisit. It is stored separately (<code>dir_questionable</code>) and does not change the direction value or reviewed state. The gold <b>?  dir</b> badge marks it. Filter <i>Direction: questionable</i> lists them. The button is on the toolbar, the zoom view, and the animation sidebar, and works on a multi-selection.</li>'+
- '<li><b>Unsaved work</b>: if the status shows unsaved, leaving a view, switching game, or closing or reloading the page asks first. An in-app box offers <b>Save</b>, <b>Don\'t save</b> and <b>Cancel</b> (Back to sheet, Colour Zones, Animation Map, and the Game menu). Closing or reloading uses the browser\'s own leave prompt.</li>'+
+ '<li><b>Unsaved work</b>: if the status shows unsaved, leaving a view, switching game, or closing or reloading the page asks first. An in-app box offers <b>Save</b>, <b>Don\'t save</b> and <b>Cancel</b> (Back to sheet, Colour Zones, Animation Map, Colour map, and the Game menu). Closing or reloading uses the browser\'s own leave prompt.</li>'+
  '<li><b>Undo / Redo</b> (toolbar, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>) steps through every tag edit in this session (class, direction, questionable, accept, clear, paint, and bulk changes as one step). Undo still works after Save; unsaved is measured against the last save.</li>'+
  '<li><b>Filter</b> to one value (e.g. \u2191 N) to check all frames facing up at a glance, or to <i>Ambiguous</i> to work through the guesses, or <i>Direction: questionable</i>.</li>'+
  '<li><b>Select</b>: click, <kbd>Shift</kbd>+click for a range, <kbd>Ctrl</kbd>+click to add/remove, or drag a box on empty space. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all shown, <kbd>Esc</kbd> clears. Click a frame to fill the <b>right-hand Animations sidebar</b> (collapsible): SPF groups, SPA animations, a direction rose (solid = this frame belongs to that direction, hatched = it does not), and a playable preview that uses the current Colours palette and the table timings. The preview starts on its own when you click a frame or pick an animation or direction (Pause is still there). Its box stays a fixed size for that animation and direction, with each frame anchored on the sprite origin (0,0), not the puck hotspot; it scales to the sidebar width. Drag the left edge of the sidebar to resize it.</li>'+
@@ -672,15 +677,17 @@ $('#helpbtn').onclick=()=>(typeof AM!=='undefined'&&AM.open)?amHelp():(typeof SB
  '<li><b>Zoom a frame</b>: double-click or <kbd>Z</kbd> (not Ctrl+Z, which is Undo). Hover pixels to see their palette zone. <kbd>\u2190</kbd>/<kbd>\u2192</kbd> step frames.</li>'+
  '<li><b>Colour Zones</b> (toolbar button, Genesis sets): many sprites at up to 48x, highlight palette zones, name what is inside each zone, and label pixels with pencil / rectangle / polygon / magic select. Its <b>Help</b> (same button while the view is open) lists the keys. Saved to <code>data/&lt;game&gt;.zones.json</code>, not the tag file. Zone and sub-names are game-wide. <b>Left / right always means the player\'s own body side</b>, not the screen side, also on mirrored or flipped frames.</li>'+
  '<li><b>Animation Map</b> (toolbar button): link SPA animations and SPF frame groups across 93G, 94G, 94S and 95 PC. Links are transitive (inferred through a chain); SPA links suggest SPF and frame links and the other way round. Saved to <code>data/anim_map.json</code>. Its <b>Help</b> explains it.</li>'+
+ '<li><b>Colour map</b> (toolbar button): assign each SNES and Genesis colour index to one 95 PC zone. Prefills come from the existing zone and backport tables; you correct them. Saved to <code>data/colour_zone_map.json</code>. Frame pixels and tags are not changed. Its <b>Help</b> (same button while the view is open) explains it.</li>'+
  '<li><b>95 PC</b> shows only its exclusives: the frames with no 94G equivalent (see <code>data/95pc.exclusives.json</code>). The other frames stay in the tag file, just hidden.</li>'+
  '<li><b>Size</b>: slider (up to 16x) or <kbd>Ctrl</kbd>+wheel. Scroll to pan. For more zoom use Colour Zones (48x).</li>'+
- '<li><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd> or <kbd>Cmd</kbd>+<kbd>S</kbd>) writes data/*.tags.json (only if a tag changed) and data/*.zones.json (only if zone names or labels changed) through serve.py, in both the sheet and Colour Zones. It works even when a text field is focused and stops the browser\'s save-page dialog. Then commit with git.</li></ul>');
+ '<li><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd> or <kbd>Cmd</kbd>+<kbd>S</kbd>) writes data/*.tags.json (only if a tag changed), data/*.zones.json (only if zone names or labels changed), data/anim_map.json and data/colour_zone_map.json (only if those maps changed) through serve.py. It works even when a text field is focused and stops the browser\'s save-page dialog. Then commit with git.</li></ul>');
 
 /* ---------- wiring ---------- */
 $('#game').onchange=e=>{const want=e.target.value;if(want===S.game)return;e.target.value=S.game;askLeave(()=>{if($('#game').value!==want)$('#game').value=want;load(want)})};
 $('#layer').onchange=e=>{S.layer=e.target.value;buildFilter();render()};
 const repal=()=>{S.palPicked=1;const o=$('#palmode').selectedOptions[0];$('#palmode').dataset.tip=o?o.dataset.tip:'';setPal();if(typeof AM!=='undefined'&&$('#ampal')){$('#ampal').value=$('#palmode').value;AM.palMode=$('#palmode').value;if(AM.open&&AM.loaded)amApplyPal()}render();if(!$('#zoomview').hidden)drawZoom();drawPlay()};$('#palmode').onchange=repal;$('#team').onchange=repal;$('#side').onchange=repal;$('#vfilter').onchange=render;$('#groupby').onchange=render;$('#zoom').oninput=render;$$('.cls').forEach(c=>c.onchange=()=>{saveCls();pruneHiddenSel();render();updateSide()});
 $('#undo').onclick=undo;$('#redo').onclick=redo;$('#save').onclick=save;$('#download').onclick=download;
+if($('#cmdl'))$('#cmdl').onclick=()=>{if(typeof cmText==='function'&&CM.map)dl(CM_FILE,cmText())};
 $('#openfiles').onclick=()=>$('#filepick').click();
 $('#filepick').onchange=async e=>{let t,f,z,a;for(const file of e.target.files){const j=JSON.parse(await file.text());
   if(j.format==='nhl-sprite-tags')t=j;else if(j.format==='nhl-sprite-colour-zones')S.czPick=j;else if(j.frames&&j.frame_base!==undefined)f=j;else if(j.entries)z=j;else if(j.classes)a=j}
