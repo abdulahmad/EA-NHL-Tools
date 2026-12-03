@@ -923,3 +923,34 @@ The 3D-model work on `sprite-tagger-model3d` should switch to `scripts/tags_fina
 
 Held-out check of the crest rule (55 final3m 94G / 95 PC skater pairs, existing npy): after skipping `face_up`, the rule would overlap 11 real 95 PC crest pixels, all on 94G 636 (he tagged `N` / `in_between`; the 95 PC partner 628 is auto `S`, not a human tag). That is a partner-direction conflict, not evidence that a back view shows a crest. His 95 PC tags on `N` / `NE` / `NW` still have 0 crest pixels, upright and in_between.
 
+## 95 PC joint centres
+
+`skeleton3d.py` stores a surface landmark as a joint. The pant-stripe centroid is a mark on the side of the pants, not the hip. The arm-stripe centroid is a band on the sleeve, not the elbow. The glove centroid is the hand, not the wrist. The skate centroid is the boot, not the ankle. The helmet centroid sits high on the cap. A pose built from those points bends the limb in the wrong place. That is why a fitted pose can miss the sprite even when the part labels are right. Frame 306 (face down, both hands up beside the head) is one of those poses.
+
+`scripts/joints95.py` places the joint inside the limb. It reads pixels and Abdul's tags through `tags_final.py`. Auto direction, orientation and class fill only the frames he did not tag. Tags and frame pixels are not written.
+
+Coordinates are sprite pixels, origin at the top left, y downward, at the pixel centre. R and L are the player's right and left from the final direction.
+
+| joint | where it sits |
+|---|---|
+| head | Halfway from the top of the helmet to the chin. A back view has no face, so the centre is the helmet box. A goalie uses the mask box (the cage), not the skater helmet. |
+| neck | One pixel under the chin, on the yoke, kept under the head rather than at the middle of a leaning torso. |
+| shoulder | Inside the upper arm, just out from where the sleeve meets the torso. If that sleeve is hidden, the outer edge of the yoke on that side, marked estimated. A stripe blob that does not reach the torso is not a shoulder. |
+| elbow | Centre of that arm's stripe band (the band sits on the elbow). If the stripe is missing, the junction of the upper arm and the forearm. |
+| wrist | The cuff, where the forearm meets the glove. Not the middle of the glove. Blocker and catcher use the same cuff. The wrist has to be farther from the shoulder than the elbow is, so a glove on the wrong side of the elbow is rejected. |
+| hip | Centre of the top of that thigh, just under the waist. Not the pant stripe on the outer seam. Pants-coloured pixels on a goalie mask are not a thigh. |
+| knee | The pants / sock boundary on that leg (the pant hem). On a goalie pad, about a third of the way down the pad. |
+| ankle | The top of the skate, where the sock or the pad meets the boot. Not the middle of the boot and not the blade. |
+
+An estimated point (the other leg in a side view, or a shoulder taken from the yoke because the sleeve is hidden) is drawn with a white dot. `data/joints95.json` has one record per player or goalie frame: 861 frames, both shoulders on 731, all 14 joints on 405.
+
+Review sheets, each frame enlarged with an x/y grid, the clean sprite centred beside the same sprite with the bones drawn. 1000 px wide. Abdul's 95 PC palette (`abdul_palette_complete.act`), with slots 82 and 88 shown as slot 99 the way the game does. Markers are not red or green.
+
+| sheet | frames |
+|---|---|
+| `docs/joints95/01_frames_0_10_20_35.png` | 0 back skate, 10 side, 20 front stride, 35 NW |
+| `docs/joints95/02_frames_184_369_288_304.png` | 184 back control, 369 front control (his tags), 288 and 304 falls |
+| `docs/joints95/03_frames_306_290_407_419.png` | 306 face down, 290 face up, 407 goalie, 419 goalie with pads |
+
+On 369 the chain runs head, neck, shoulder, stripe elbow, cuff, thigh top, pant hem, skate top, and the player's right is on the screen left because he faces S. On 306 the wrists sit up beside the head and both ankles are still on the skates. On 10 (side) the far knee is estimated, because the two legs stack. On 407 the mask is the head; the catcher arm has no separate sleeve, so that elbow and wrist are left out rather than guessed onto the pad.
+
