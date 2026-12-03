@@ -96,7 +96,7 @@ def main():
     cen = {g: centroids(g, frames, det) for g in GAMES}
     fm = J('data/frame_matches.json')['games']
     res = {}
-    for part, RID, LID in (('skate', 'skate_R', 'skate_L'), ('glove', 'glove_R', 'glove_L'), ('pad', 'pad_R', 'pad_L'), ('goalie_hands', 'blocker', 'catcher')):
+    for part, RID, LID in (('skate', 'skate_R', 'skate_L'), ('glove', 'glove_R', 'glove_L'), ('pad', 'pad_R', 'pad_L'), ('blade', 'skate_blade_R', 'skate_blade_L'), ('goalie_hands', 'blocker', 'catcher')):
         agree = dis = 0; by_conf = collections.defaultdict(lambda: [0, 0])
         seen = set()
         for a in GAMES:

@@ -68,7 +68,7 @@ function sbSetList(keep){
   let fs=S.order.filter(f=>SB.auto.frames[f]&&S.frames[f]);
   if(SB.show==='review')fs=fs.filter(f=>sbStatus(f)==='auto');else if(SB.show==='done')fs=fs.filter(f=>sbStatus(f)!=='auto');
   if(SB.part&&SB.part!=='all')fs=fs.filter(f=>sbHas(f,SB.part));
-  if(SB.order==='conf')fs.sort((a,b)=>sbConf(a)-sbConf(b)||a-b);else fs.sort((a,b)=>a-b);
+  if(SB.order==='conf')fs.sort((a,b)=>sbConf(a)-sbConf(b)||a-b);else if(SB.order==='confhi')fs.sort((a,b)=>sbConf(b)-sbConf(a)||a-b);else fs.sort((a,b)=>a-b);
   SB.list=fs;const k=keep!=null?fs.indexOf(keep):-1;SB.i=k>=0?k:Math.min(SB.i,Math.max(0,fs.length-1));
   const keepSel=new Set(fs.map(String));for(const f of [...SB.sel])if(!keepSel.has(String(f)))SB.sel.delete(f);
   const per=sbPageSize();SB.page=Math.min(SB.page,Math.max(0,Math.ceil(fs.length/per)-1));
@@ -142,23 +142,46 @@ function sbMode(m,f){
 function sbRedraw(){if(SB.open&&SB.mode==='grid')sbGridDraw()}
 function sbRedrawEmpty(){$('#sbinfo').textContent='';$('#sbgrid').innerHTML='';$('#sblegend').innerHTML='';$('#sbprog').textContent=''}
 /* ---- grid cell: pixel-level tint, no text ---- */
+function sbDimOn(){const el=$('#sbdim');return !el||el.checked}
+function sbDimAmt(){const el=$('#sbdimamt');let v=el?+el.value:80;if(!Number.isFinite(v))v=80;return Math.max(0,Math.min(100,v))/100}
+function sbSyncDimUI(){const a=$('#sbdimamt'),c=$('#sbdim'),v=$('#sbdimamtv');if(v&&a)v.textContent=Math.round(+a.value)+'%';if(a&&c)a.disabled=!c.checked}
 function sbCellDraw(cv,f){
   const fr=S.frames[f],w=fr.w,h=fr.h,pal=framePal(f)||S.pal,tr=S.tr,black=new Set(sbBlack()),m=sbMask(f),ids=sbSubs(),px=sbCellPx();
   const sc=Math.max(1,Math.floor(Math.min(px/w,px/h)));cv.width=w*sc;cv.height=h*sc;const cx=cv.getContext('2d');
   const part=SB.part,pk=part==='all'?0:ids.indexOf(part)+1;
+  const dim=sbDimOn(),amt=sbDimAmt();
+  const mix=(c,t,a)=>c.map(q=>Math.round(q+(t-q)*a));
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
     const i=y*w+x,v=fr.px[i];if(v===tr)continue;const p=pal[v]||[90,90,90],k=m[i];
-    if(k){const col=sbCol(ids[k-1]),on=!pk||k===pk;cx.fillStyle=on?'rgb('+col+')':'rgb('+col.map(q=>Math.round(q*0.3+36))+')';cx.fillRect(x*sc,y*sc,sc,sc)}
-    else if(black.has(v)){cx.fillStyle='#fff';cx.fillRect(x*sc,y*sc,sc,sc)}
-    else{const g=Math.round(0.299*p[0]+0.587*p[1]+0.114*p[2]),gg=Math.round(40+g*0.38);cx.fillStyle='rgb('+gg+','+gg+','+gg+')';cx.fillRect(x*sc,y*sc,sc,sc)}}}
+    let col;
+    if(k){const base=sbCol(ids[k-1]),on=!pk||k===pk;
+      if(on&&pk&&dim)col=base.map(q=>Math.min(255,Math.round(q+(255-q)*0.28*amt)));
+      else if(pk&&dim&&!on)col=mix(base,22,amt);
+      else if(pk&&!on)col=base.map(q=>Math.round(q*0.3+36));
+      else col=base}
+    else if(black.has(v)){col=dim&&pk?[mix([255,255,255],22,amt)][0]:[255,255,255]}
+    else{const g=Math.round(0.299*p[0]+0.587*p[1]+0.114*p[2]),gg=Math.round(40+g*0.38);col=dim&&pk?mix([gg,gg,gg],22,amt):[gg,gg,gg]}
+    cx.fillStyle='rgb('+col+')';cx.fillRect(x*sc,y*sc,sc,sc)}
+  if(pk){
+    const t=Math.max(1,Math.round(sc*0.28));
+    cx.fillStyle='#fff';
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      if(m[y*w+x]!==pk)continue;
+      const edges=[[-1,0,x*sc,y*sc,t,sc],[1,0,(x+1)*sc-t,y*sc,t,sc],[0,-1,x*sc,y*sc,sc,t],[0,1,x*sc,(y+1)*sc-t,sc,t]];
+      for(const[dx,dy,rx,ry,rw,rh]of edges){
+        const xx=x+dx,yy=y+dy;
+        if(xx<0||yy<0||xx>=w||yy>=h||m[yy*w+xx]!==pk)cx.fillRect(rx,ry,rw,rh)}}}
+}
 function sbLegend(){
   const ids=sbPartList(),cnt={};for(const f of SB.list)for(const id of ids)if(sbHas(f,id))cnt[id]=(cnt[id]||0)+1;
   const row=(key,sw,name,n,tip,k)=>'<label class="sbrow'+(SB.part===key?' on':'')+'" data-tip="'+esc(tip)+'"><input type="radio" name="sbsub" value="'+key+'"'+(SB.part===key?' checked':'')+'><span class="sbsw" style="background:'+sw+'"></span><span class="sbnm">'+esc(name)+'</span><span class="sbn">'+n+' fr</span><kbd>'+k+'</kbd></label>';
   $('#sblegend').innerHTML=row('all','linear-gradient(90deg,#56b4e9 33%,#ffb000 33% 66%,#ff6ec7 66%)','All parts',SB.list.length,'Show every part of the frame in its own colour',0)+
     ids.map((id,k)=>{const s=SB.schema.subs[id];return row(id,'rgb('+sbCol(id)+')',s.name,(cnt[id]||0),'Show only frames that have '+s.name+', highlighted. Select several and approve them together'+(s.note?'. '+s.note:''),k+1)}).join('');
-  $$('#sblegend input').forEach(i=>i.onchange=()=>{SB.part=i.value;SB.page=0;SB.sel.clear();sbSetList()})}
+  $$('#sblegend input').forEach(i=>i.onchange=()=>{SB.part=i.value;SB.page=0;SB.sel.clear();sbSetList()});
+  const sel=$('#sbpart');
+  if(sel){const cur=SB.part;sel.innerHTML='<option value="all">All parts</option>'+ids.map(id=>'<option value="'+id+'">'+esc(SB.schema.subs[id].name)+'</option>').join('');sel.value=(cur==='all'||ids.includes(cur))?cur:'all'}}
 function sbHelp(){modal('<h2>Parts review (sub-zones)</h2><ul>'+
-  '<li><b>Multi-frame approval</b> (opens first): pick a part on the right. You see that part, tinted pixel by pixel in its own colour, in many frames at once (no text on the sprites; hover a frame for its details, the names are in the list). Click frames to select them (<kbd>Shift</kbd>+click a range, <kbd>Ctrl</kbd>+<kbd>A</kbd> the page, <b>All LIKELY</b> for confidence 0.7 or more), then <kbd>Enter</kbd> or <b>Approve selected</b>.</li>'+
+  '<li><b>Multi-frame approval</b> (opens first): pick a part on the right or in the Part filter. That part is tinted, outlined, and (with <b>Dim others</b>) the rest of the sprite is dimmed; the Dim slider sets how strongly. Sort by low or high confidence, or by frame number. Players / Goalies in the header still choose the class. Click frames to select them (<kbd>Shift</kbd>+click a range, <kbd>Ctrl</kbd>+<kbd>A</kbd> the page, <b>All LIKELY</b> for confidence 0.7 or more), then <kbd>Enter</kbd> or <b>Approve selected</b>.</li>'+
   '<li><b>Something wrong?</b> Double-click the frame (or select it and press <kbd>E</kbd>) to open the <b>Colour Zones editor</b> in sub-zone mode: the same canvas and tools as before (Rectangle, Polygon, Magic, Pencil, Eraser, Hand, Replace / Add / Subtract, zoom, Dim others). Pick a part in the left list, then select or paint: pixels take that part at once, pixel by pixel in its colour. <b>Hover</b> any pixel for the part\'s name. The clean frame is shown beside it. <b>Approve</b> per part or <b>Approve all in sprite</b>; an edited frame is saved as <i>edited</i>. <kbd>E</kbd> or <b>Back to grid</b> returns.</li>'+
   '<li>Colours: every part has its own, and left and right of a part are a light and a dark tone of one hue (never red next to green). Goalies have catching glove, blocker, mask and pads instead of gloves. White = black pixels with no part.</li>'+
   '<li>Every part is one contiguous region per frame (eyes: at most two); anything else the detector found is left unassigned and flagged. Frames come lowest confidence first (LOW &lt; 0.5, CHECK 0.5 to 0.7, LIKELY 0.7 or more).</li>'+
@@ -181,6 +204,10 @@ function sbInit(){
   $('#sbselall').onclick=sbSelPage;$('#sbsellike').onclick=sbSelLikely;$('#sbselnone').onclick=()=>{SB.sel.clear();sbSelUI()};
   $('#sbapprsel').onclick=sbApproveSel;$('#sbpprev').onclick=()=>sbPage(-1);$('#sbpnext').onclick=()=>sbPage(1);
   $('#sbcell').onchange=e=>{SB.cs=+e.target.value;SB.page=0;sbGridDraw()};
+  $('#sbpart').onchange=e=>{SB.part=e.target.value;SB.page=0;SB.sel.clear();sbSetList()};
+  $('#sbdim').onchange=()=>{sbSyncDimUI();if(SB.open&&SB.mode==='grid')sbGridDraw()};
+  $('#sbdimamt').oninput=()=>{sbSyncDimUI();if(SB.open&&SB.mode==='grid')sbGridDraw()};
+  sbSyncDimUI();
   $('#sbback').onclick=()=>sbczLeave(true);
   const g=$('#sbgrid');
   g.addEventListener('click',e=>{const c=e.target.closest('.sbcell');if(c)sbSelect(SB.list[+c.dataset.k],e)});
@@ -259,6 +286,12 @@ function sbczPanel(){
   const keys=Object.keys(L).filter(k=>k!=='__empty');
   const cnt={};for(const k of keys){const id=k.slice(k.indexOf('/')+1);for(const[s,l]of L[k].runs)cnt[id]=(cnt[id]||0)+l}
   const stF=keys.length&&keys.every(k=>L[k].state==='approved')?'approved':(L.__empty||keys.some(k=>L[k].state==='approved')?'edited':'auto');
+  const act=CZ.sub;
+  h+='<h3>Sprite #'+(f??'')+' parts</h3>'+(keys.length?'<table class="czlab">'+keys.map(k=>{const e=L[k],id=k.slice(k.indexOf('/')+1),s=SB.schema.subs[id],n=e.runs.reduce((x,y)=>x+y[1],0),sug=e.state==='suggested',on=act===id;
+    return '<tr data-key="'+k+'" data-id="'+id+'" class="'+(on?'on':'')+'" data-tip="'+esc((s?s.name:id)+'\nClick to make this the active part, then select or paint.')+'"><td><span class="czsw" style="background:rgb('+(s?s.colour:'255,255,255')+')"></span></td><td>'+esc(s?s.name:id)+(on?'  \u25C0 active':'')+'</td><td class="czn">'+n+'</td><td><span class="czst'+(sug?'':' ok')+'">'+(sug?'auto':'approved')+'</span></td><td>'+(sug?'<button class="czappr">Approve</button>':'')+'</td></tr>'}).join('')+'</table>':'<div class="czdim">No parts in this sprite.</div>')+
+    '<button id="czapprall"'+(keys.some(k=>L[k].state==='suggested')?'':' disabled')+'>Approve all in sprite</button>';
+  const nsug=CZ.frames.filter(g=>Object.values(S.cz.labels[g]||{}).some(e=>e.state==='suggested')).length;
+  h+='<div class="czsugbar"><span>'+nsug+' sprite(s) still automatic</span> <button id="cznextsug"'+(nsug?'':' disabled')+'>Next</button></div>';
   h+='<h3>Clean frame</h3><div id="sbclwrap"><canvas id="sbclean2"></canvas></div>';
   if(f!=null){const c=a?a.conf:0;
     h+='<div class="sbinfoline"><b>#'+f+'</b> '+esc(cls)+(a&&a.dir?' · facing '+a.dir+' ('+ARROW[a.dir]+')':'')+' <span class="sbbadge sb-'+stF+'">'+stF.toUpperCase()+'</span> <span class="sbbadge sbc-'+sbBand(c)+'">'+sbBand(c)+' '+c.toFixed(2)+'</span></div>';
@@ -266,17 +299,15 @@ function sbczPanel(){
   h+='<h3>Parts: pick one, then select or paint</h3><div id="sbparts">'+sbSubsFor(cls).map(id=>{const s=SB.schema.subs[id],on=CZ.sub===id;
     return '<div class="sbpart'+(on?' on':'')+'" data-key="'+id+'" data-tip="'+esc(s.name+(s.note?'\n'+s.note:'')+'\nClick to make it the active part. Pixels you select or paint become this part.')+'"><span class="sbsw" style="background:rgb('+s.colour+')"></span><span class="sbnm">'+esc(s.name)+(on?'  \u25C0 active':'')+'</span><span class="sbn">'+(cnt[id]||0)+' px</span></div>'}).join('')+'</div>'+
     '<div class="czdim">Parts are one contiguous region each (eyes: two). White pixels are black pixels with no part. Use <b>Remove labels</b> to clear selected pixels.</div>';
-  h+='<h3>Sprite #'+(f??'')+' parts</h3>'+(keys.length?'<table class="czlab">'+keys.map(k=>{const e=L[k],id=k.slice(k.indexOf('/')+1),s=SB.schema.subs[id],n=e.runs.reduce((x,y)=>x+y[1],0),sug=e.state==='suggested';
-    return '<tr data-key="'+k+'"><td><span class="czsw" style="background:rgb('+(s?s.colour:'255,255,255')+')"></span></td><td>'+esc(s?s.name:id)+'</td><td class="czn">'+n+'</td><td><span class="czst'+(sug?'':' ok')+'">'+(sug?'auto':'approved')+'</span></td><td>'+(sug?'<button class="czappr">Approve</button>':'')+'</td></tr>'}).join('')+'</table>':'<div class="czdim">No parts in this sprite.</div>')+
-    '<button id="czapprall"'+(keys.some(k=>L[k].state==='suggested')?'':' disabled')+'>Approve all in sprite</button>';
-  const nsug=CZ.frames.filter(g=>Object.values(S.cz.labels[g]||{}).some(e=>e.state==='suggested')).length;
-  h+='<div class="czsugbar"><span>'+nsug+' sprite(s) still automatic</span> <button id="cznextsug"'+(nsug?'':' disabled')+'>Next</button></div>';
   P.innerHTML=h;sbczClean();
   $$('#sbparts .sbpart').forEach(r=>r.onclick=()=>czPickSub(r.dataset.key,true));
-  $$('#czside .czlab tr').forEach(r=>{const b=r.querySelector('.czappr');if(b)b.onclick=()=>{const Lx=S.cz.labels[CZ.actF];Lx[r.dataset.key]={...Lx[r.dataset.key],state:'approved'};S.cz.labels[CZ.actF]={...Lx};czEdited()}});
+  $$('#czside .czlab tr').forEach(r=>{
+    r.onclick=e=>{if(e.target.closest('button'))return;czPickSub(r.dataset.id,false)};
+    const b=r.querySelector('.czappr');if(b)b.onclick=ev=>{ev.stopPropagation();const Lx=S.cz.labels[CZ.actF];Lx[r.dataset.key]={...Lx[r.dataset.key],state:'approved'};S.cz.labels[CZ.actF]={...Lx};czEdited()}});
   const aa=$('#czapprall');if(aa)aa.onclick=()=>{const Lx=S.cz.labels[CZ.actF];const c={};for(const[k,e]of Object.entries(Lx))c[k]={...e,state:'approved'};S.cz.labels[CZ.actF]=c;czEdited()};
   const ns=$('#cznextsug');if(ns)ns.onclick=()=>{const k0=CZ.actF!=null?CZ.kof.get(CZ.actF):-1,n=CZ.frames.length;
     for(let d=1;d<=n;d++){const g=CZ.frames[(k0+d)%n];if(Object.values(S.cz.labels[g]||{}).some(e=>e.state==='suggested')){CZ.actF=g;czReveal(g);czFramesUI();czPanel();return}}};
   czInfo()}
+
 
 sbInit();

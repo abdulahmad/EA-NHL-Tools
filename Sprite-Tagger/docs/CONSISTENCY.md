@@ -743,3 +743,20 @@ Palettes and classes (the palette phases add the SNES side), 95 SNES and 92 Gene
 - Hard rule per frame: right glove, left glove, stick tape, mask, catcher, blocker, left pad and right pad are each one 8-connected region or absent; eyes at most two; skates one region per foot. 8-connectivity because outlines, boots and sticks are 1-px diagonal strokes. Extra components are left unassigned and flagged; `scripts/subzones_eval.py` re-verifies and reports violations (0).
 - Goalie parts come from colour zones: PC pads 164, mask 184-189 (164 shared), glove 147-152; Genesis/SNES 33 for mask and pads (33 is also skate blade, so the bottom of the sprite is excluded for pads), `data/subzones_stats.json` lists goalie flagged and unassigned counts.
 - The detail editor is the Colour Zones editor in sub-zone mode (parts as sub-names, pixel tints, no labels on the canvas).
+
+## Eye pupil palette indexes (GEO-45, 3 Dec 2026)
+
+Abdul: Genesis eyes can be black *or* helmet-coloured; 95 PC eyes are mostly brown but can be black. Do not treat every helmet-colour index as an eye candidate.
+
+The exact pupil indexes, from a face-hole histogram (1–2 pixel 8-connected components in the upper face whose neighbours are majority skin, on front/side-facing players), Abdul’s 94G Colour Zones labels, the zone files, and the 95 PC SPAskate S frames already documented below:
+
+| Game | Pupil indexes | Face-hole pixels (frames, two-eye pairs) | Evidence |
+|---|---|---|---|
+| 94G | **34** (black), **45** (helmet / jersey / socks dark) | 45: 144 px in 135 frames, 51 pairs; 34: 101 px in 99 frames, 25 pairs | `zones/genesis94.json`: 34 is “eyes on some frames”, 45 is “also the eyes”. Abdul’s labels on 94G #349 (`34/s5` left eye, `34/s6` right eye) are both index 34 (2 pixels). #16 (SE) has a 45 pair in the sockets; #35 (W) has a single 34 pupil. **43 and 44 are the helmet cap**, not the pupils (checked on #53 / #55 and throughout the histogram). |
+| 93G | **34**, **45** (same Genesis palette and zone names) | Few exclusive frames; 34 and 45 both occur as isolated face holes (e.g. #369, a 34 pupil) | All 23 exclusive players are untagged for direction. Same roles as 94G. |
+| 94S | **34**, **45** (same wording in `zones/snes94.json`) | Distinct pupils are scarce on the *exclusive* subset in this repo (face sockets are often only skin 38/39; 45 at the face edge is usually the helmet rim) | Palette-level role is still 34 and 45, as on 94G. The detector uses only those two indexes, with the same size / position / skin-neighbour tests, so helmet-rim 45 is mostly rejected. |
+| 95 PC | **140** (brown, on-screen **96, 56, 28**), **0** (black) | 140: 433 px in 427 frames, 137 pairs; 0: 3 px in 3 frames, 1 pair (frame 64 and neighbours) | Already established in “95 PC runtime palette and eyes”: SPAskate S frames 61–63 store 140, frame 64 stores 0 in the same sockets. 190/191 (helmet) and 162/163 (yoke) are not pupils. |
+
+The detector (`scripts/detect_subzones.py`) only accepts those indexes: black 34 (Genesis/SNES) or 0 (PC) from the existing black-component path, plus colour components of 45 or 140 that are 1–3 pixels, in the upper 40% of the body, with a majority of skin neighbours. After this change, detected eye frames went 76→148 (94G), 3→4 (93G), 0→8 (94S), 6→312 (95 PC). Sample 87 (`samples/87_subzones_eye_indexes.png`) shows labelled heads with the pupil pixels ringed in yellow.
+
+The right/left split of the eyes remains step 2; this step still stores a single `eye` sub-zone of at most two regions.

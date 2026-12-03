@@ -56,8 +56,8 @@ Hover a sprite for its details at once (source animation tables, candidates, sha
 
 Open it with the **Parts** button in the header (next to Animation Map; it then reads *Back to sheet*), on 94G, 93G, 94S and 95 PC. It reviews a layer of **sub-zones** on top of the palette colour zones. Step 1 splits the **black** zone:
 
-- players: `skate_R`, `skate_L`, `glove_R`, `glove_L`, `stick_tape`, `eye` (black eye pixels only; step 2 splits eyes into right and left);
-- goalies: `catcher` (catching glove), `blocker`, `mask`, `pad_R`, `pad_L`, plus the same skates, eyes and stick tape (no `glove_L` / `glove_R`). The catching glove is taken as the player's left hand (left-catching goalie, the usual case); a right-catching goalie is fixed with the brush.
+- players: `skate_R`, `skate_L`, `skate_blade_R`, `skate_blade_L`, `glove_R`, `glove_L`, `stick_tape`, `eye` (black eye pixels only; step 2 splits eyes into right and left);
+- goalies: `catcher` (catching glove), `blocker`, `mask`, `pad_R`, `pad_L`, plus the same skates, skate blades, eyes and stick tape (no `glove_L` / `glove_R`). The catching glove is taken as the player's left hand (left-catching goalie, the usual case); a right-catching goalie is fixed with the brush.
 
 Right and left are always **the player's own**, not the screen's.
 

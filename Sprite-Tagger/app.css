@@ -445,3 +445,10 @@ body.sbcz .grp:has(#czclass){display:none}
 .sbpart.on .sbnm{color:#fff;font-weight:800}
 .sbpart .sbsw{flex:0 0 26px;height:26px;border:2px solid #fff;border-radius:5px}
 body.sbcz #czdl{display:none}
+
+#sbdimamt{width:90px;vertical-align:middle}
+#sbdimamtv{font-variant-numeric:tabular-nums;min-width:3ch;display:inline-block}
+#sbpart{min-width:10em}
+#czside .czlab tr{cursor:pointer}
+#czside .czlab tr.on{background:#2c3850;outline:2px solid #fff}
+#czside .czlab tr:hover{background:#253044}
