@@ -709,21 +709,21 @@
 {
 "platform": "S94",
 "cls": "goalie",
-"anim": "SPAgbutterfly",
+"anim": "SPAgofallback",
 "dir": 3,
 "frame": 729
 },
 {
 "platform": "S94",
 "cls": "goalie",
-"anim": "SPAgcover",
+"anim": "SPAgokneehold",
 "dir": 1,
 "frame": 697
 },
 {
 "platform": "S94",
 "cls": "goalie",
-"anim": "SPAgcover",
+"anim": "SPAgokneehold",
 "dir": 7,
 "frame": 717
 },
@@ -737,7 +737,7 @@
 {
 "platform": "S94",
 "cls": "goalie",
-"anim": "SPAgpoke",
+"anim": "SPAgoaliepoke",
 "dir": 3,
 "frame": 685
 },
@@ -758,21 +758,21 @@
 {
 "platform": "S94",
 "cls": "goalie",
-"anim": "SPAgsprawll",
+"anim": "SPAgofallglove",
 "dir": 1,
 "frame": 745
 },
 {
 "platform": "S94",
 "cls": "goalie",
-"anim": "SPAgsprawll",
+"anim": "SPAgofallglove",
 "dir": 7,
 "frame": 765
 },
 {
 "platform": "S94",
 "cls": "goalie",
-"anim": "SPAgsprawlr",
+"anim": "SPAgofallstick",
 "dir": 6,
 "frame": 785
 },

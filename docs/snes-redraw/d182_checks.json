@@ -16,7 +16,7 @@
   "fix_queue": [
    {
     "frame": 729,
-    "anim": "SPAgbutterfly",
+    "anim": "SPAgofallback",
     "cls": "goalie",
     "fail": [],
     "review": [
@@ -26,7 +26,7 @@
    },
    {
     "frame": 717,
-    "anim": "SPAgcover",
+    "anim": "SPAgokneehold",
     "cls": "goalie",
     "fail": [],
     "review": [
@@ -63,7 +63,7 @@
    },
    {
     "frame": 765,
-    "anim": "SPAgsprawll",
+    "anim": "SPAgofallglove",
     "cls": "goalie",
     "fail": [],
     "review": [
@@ -72,7 +72,7 @@
    },
    {
     "frame": 785,
-    "anim": "SPAgsprawlr",
+    "anim": "SPAgofallstick",
     "cls": "goalie",
     "fail": [],
     "review": [

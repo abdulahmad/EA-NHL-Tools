@@ -4925,12 +4925,12 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgbutterfly",
-"SPAgcover",
-"SPAgcover2",
+"SPAgofallback",
+"SPAgokneehold",
+"SPAgoalieknee",
 "SPAgready",
-"SPAgsprawll",
-"SPAgsprawlr"
+"SPAgofallglove",
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -4955,12 +4955,12 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgbutterfly",
-"SPAgcover",
-"SPAgcover2",
+"SPAgofallback",
+"SPAgokneehold",
+"SPAgoalieknee",
 "SPAgready",
-"SPAgsprawll",
-"SPAgsprawlr"
+"SPAgofallglove",
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -4985,12 +4985,12 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgbutterfly",
-"SPAgcover",
-"SPAgcover2",
+"SPAgofallback",
+"SPAgokneehold",
+"SPAgoalieknee",
 "SPAgready",
-"SPAgsprawll",
-"SPAgsprawlr"
+"SPAgofallglove",
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -5015,12 +5015,12 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgbutterfly",
-"SPAgcover",
-"SPAgcover2",
+"SPAgofallback",
+"SPAgokneehold",
+"SPAgoalieknee",
 "SPAgready",
-"SPAgsprawll",
-"SPAgsprawlr"
+"SPAgofallglove",
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -5045,12 +5045,12 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgbutterfly",
-"SPAgcover",
-"SPAgcover2",
+"SPAgofallback",
+"SPAgokneehold",
+"SPAgoalieknee",
 "SPAgready",
-"SPAgsprawll",
-"SPAgsprawlr"
+"SPAgofallglove",
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -5075,12 +5075,12 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgbutterfly",
-"SPAgcover",
-"SPAgcover2",
+"SPAgofallback",
+"SPAgokneehold",
+"SPAgoalieknee",
 "SPAgready",
-"SPAgsprawll",
-"SPAgsprawlr"
+"SPAgofallglove",
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -5105,12 +5105,12 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgbutterfly",
-"SPAgcover",
-"SPAgcover2",
+"SPAgofallback",
+"SPAgokneehold",
+"SPAgoalieknee",
 "SPAgready",
-"SPAgsprawll",
-"SPAgsprawlr"
+"SPAgofallglove",
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -5135,12 +5135,12 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgbutterfly",
-"SPAgcover",
-"SPAgcover2",
+"SPAgofallback",
+"SPAgokneehold",
+"SPAgoalieknee",
 "SPAgready",
-"SPAgsprawll",
-"SPAgsprawlr"
+"SPAgofallglove",
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -5924,7 +5924,7 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 0
 },
@@ -5932,7 +5932,7 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 1
 },
@@ -5940,7 +5940,7 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 0
 },
@@ -5948,7 +5948,7 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 1
 },
@@ -5956,7 +5956,7 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 0
 },
@@ -5964,7 +5964,7 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 1
 },
@@ -5972,7 +5972,7 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 0
 },
@@ -5980,7 +5980,7 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 1
 },
@@ -5988,7 +5988,7 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 0
 },
@@ -5996,7 +5996,7 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 1
 },
@@ -6004,7 +6004,7 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 0
 },
@@ -6012,7 +6012,7 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 1
 },
@@ -6020,7 +6020,7 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 0
 },
@@ -6028,7 +6028,7 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 1
 },
@@ -6036,7 +6036,7 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 0
 },
@@ -6044,7 +6044,7 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgpoke"
+"SPAgoaliepoke"
 ],
 "step": 1
 },
@@ -6052,8 +6052,8 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 0
 },
@@ -6061,8 +6061,8 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 1
 },
@@ -6070,8 +6070,8 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 2
 },
@@ -6079,8 +6079,8 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 0
 },
@@ -6088,8 +6088,8 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 1
 },
@@ -6097,8 +6097,8 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 2
 },
@@ -6106,8 +6106,8 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 0
 },
@@ -6115,8 +6115,8 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 1
 },
@@ -6124,8 +6124,8 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 2
 },
@@ -6133,8 +6133,8 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 0
 },
@@ -6142,8 +6142,8 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 1
 },
@@ -6151,8 +6151,8 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 2
 },
@@ -6160,8 +6160,8 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 0
 },
@@ -6169,8 +6169,8 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 1
 },
@@ -6178,8 +6178,8 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 2
 },
@@ -6187,8 +6187,8 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 0
 },
@@ -6196,8 +6196,8 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 1
 },
@@ -6205,8 +6205,8 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 2
 },
@@ -6214,8 +6214,8 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 0
 },
@@ -6223,8 +6223,8 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 1
 },
@@ -6232,8 +6232,8 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 2
 },
@@ -6241,8 +6241,8 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 0
 },
@@ -6250,8 +6250,8 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 1
 },
@@ -6259,8 +6259,8 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgcover",
-"SPAgcover2"
+"SPAgokneehold",
+"SPAgoalieknee"
 ],
 "step": 2
 },
@@ -6268,7 +6268,7 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 0
 },
@@ -6276,7 +6276,7 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 1
 },
@@ -6284,7 +6284,7 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 2
 },
@@ -6292,7 +6292,7 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 0
 },
@@ -6300,7 +6300,7 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 1
 },
@@ -6308,7 +6308,7 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 2
 },
@@ -6316,7 +6316,7 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 0
 },
@@ -6324,7 +6324,7 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 1
 },
@@ -6332,7 +6332,7 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 2
 },
@@ -6340,7 +6340,7 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 0
 },
@@ -6348,7 +6348,7 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 1
 },
@@ -6356,7 +6356,7 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 2
 },
@@ -6364,7 +6364,7 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 0
 },
@@ -6372,7 +6372,7 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 1
 },
@@ -6380,7 +6380,7 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 2
 },
@@ -6388,7 +6388,7 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 0
 },
@@ -6396,7 +6396,7 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 1
 },
@@ -6404,7 +6404,7 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 2
 },
@@ -6412,7 +6412,7 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 0
 },
@@ -6420,7 +6420,7 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 1
 },
@@ -6428,7 +6428,7 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 2
 },
@@ -6436,7 +6436,7 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 0
 },
@@ -6444,7 +6444,7 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 1
 },
@@ -6452,7 +6452,7 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgbutterfly"
+"SPAgofallback"
 ],
 "step": 2
 },
@@ -6460,7 +6460,7 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 0
 },
@@ -6468,7 +6468,7 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 1
 },
@@ -6476,7 +6476,7 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 2
 },
@@ -6484,7 +6484,7 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 0
 },
@@ -6492,7 +6492,7 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 1
 },
@@ -6500,7 +6500,7 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 2
 },
@@ -6508,7 +6508,7 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 0
 },
@@ -6516,7 +6516,7 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 1
 },
@@ -6524,7 +6524,7 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 2
 },
@@ -6532,7 +6532,7 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 0
 },
@@ -6540,7 +6540,7 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 1
 },
@@ -6548,7 +6548,7 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 2
 },
@@ -6556,7 +6556,7 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 0
 },
@@ -6564,7 +6564,7 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 1
 },
@@ -6572,7 +6572,7 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 2
 },
@@ -6580,7 +6580,7 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 0
 },
@@ -6588,7 +6588,7 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 1
 },
@@ -6596,7 +6596,7 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 2
 },
@@ -6604,7 +6604,7 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 0
 },
@@ -6612,7 +6612,7 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 1
 },
@@ -6620,7 +6620,7 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 2
 },
@@ -6628,7 +6628,7 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 0
 },
@@ -6636,7 +6636,7 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 1
 },
@@ -6644,7 +6644,7 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgsprawll"
+"SPAgofallglove"
 ],
 "step": 2
 },
@@ -6652,7 +6652,7 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 0
 },
@@ -6660,7 +6660,7 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -6668,7 +6668,7 @@
 "dir": 0,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 2
 },
@@ -6676,7 +6676,7 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 0
 },
@@ -6684,7 +6684,7 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -6692,7 +6692,7 @@
 "dir": 1,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 2
 },
@@ -6700,7 +6700,7 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 0
 },
@@ -6708,7 +6708,7 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -6716,7 +6716,7 @@
 "dir": 2,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 2
 },
@@ -6724,7 +6724,7 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 0
 },
@@ -6732,7 +6732,7 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -6740,7 +6740,7 @@
 "dir": 3,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 2
 },
@@ -6748,7 +6748,7 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 0
 },
@@ -6756,7 +6756,7 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -6764,7 +6764,7 @@
 "dir": 4,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 2
 },
@@ -6772,7 +6772,7 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 0
 },
@@ -6780,7 +6780,7 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -6788,7 +6788,7 @@
 "dir": 5,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 2
 },
@@ -6796,7 +6796,7 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 0
 },
@@ -6804,7 +6804,7 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -6812,7 +6812,7 @@
 "dir": 6,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 2
 },
@@ -6820,7 +6820,7 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 0
 },
@@ -6828,7 +6828,7 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 1
 },
@@ -6836,7 +6836,7 @@
 "dir": 7,
 "src": "table",
 "anims": [
-"SPAgsprawlr"
+"SPAgofallstick"
 ],
 "step": 2
 },
