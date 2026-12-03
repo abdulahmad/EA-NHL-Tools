@@ -3,6 +3,9 @@
 This page follows each EA NHL game from NHL Hockey (92) to NHL 96 on the Genesis, SNES and DOS. For each game it lists
 what was new, what it took over and from which game, and the cross-platform links.
 
+For the code-level comparison of one-timers and goalie control in 94G, 94S and 95 PC (written as a spec for gameplay
+style options), see [Gameplay-Differences](Gameplay-Differences.md).
+
 How to read it:
 
 - **Box** = the back of the North American box. **Manual** = the game's manual. Page numbers are PDF pages of the scan
