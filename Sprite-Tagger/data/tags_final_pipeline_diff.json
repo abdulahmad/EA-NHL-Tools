@@ -1,0 +1,129 @@
+{
+ "vs": "94aec457 (origin/main at branch start)",
+ "detect_subzones": {
+  "frames_changed_vs_same_code_baseline": 0,
+  "note": "Human direction values were already preferred when present. Census fallback changes only apply to untagged frames."
+ },
+ "genesis_stripes_ml": {
+  "pairs": {
+   "old": 558,
+   "new": 567
+  },
+  "pairs_by_game": {
+   "old": {
+    "94G": 554,
+    "93G": 4
+   },
+   "new": {
+    "94G": 544,
+    "93G": 23
+   }
+  },
+  "human_links": {
+   "approved_link_pairs_used": 25,
+   "rejected_dropped": 0
+  },
+  "94G_frames_with_any_stripe_px_change": 771,
+  "94G_median_pix_churn": 23,
+  "94G_mean_pix_churn": 28.1,
+  "note": "Retraining with 25 Abdul-approved link pairs (93G 4->23 pairs) changed learned Genesis stripes on every 94G frame; median 23 pixels of label churn per frame, almost all waist/sock/yoke/arm/pant stripes."
+ },
+ "skeleton3d": {
+  "direction_overrides": 271,
+  "by_game": {
+   "94g": 197,
+   "95pc": 74
+  },
+  "note": "Observations whose animation-table slot differed from Abdul's direction tag used his facing. 95 PC viewer poses 192->159; 94S poses 75->99."
+ },
+ "lr_resplit": {
+  "changes_list": {
+   "old": 21,
+   "new": 23
+  },
+  "94G_sock_stripe_pixels_reassigned": {
+   "old": 106,
+   "new": 135
+  }
+ },
+ "avg_dir_skeleton": {
+  "93G_parts_observed": {
+   "old": 37,
+   "new": 254
+  },
+  "note": "More 93G frames now have parts (20 new auto frames 407-554 plus stripes). squash in the new avgdir.json is 0.4 vs 0.45 in the committed file; avg_dir_skeleton.py was not edited, so this is a pre-existing script/output mismatch, not a tags-final change."
+ },
+ "subzones_93g": {
+  "old_frames": 27,
+  "new_frames": 47,
+  "new_frame_ids": [
+   407,
+   410,
+   413,
+   416,
+   419,
+   422,
+   425,
+   428,
+   539,
+   540,
+   541,
+   542,
+   543,
+   544,
+   545,
+   546,
+   548,
+   550,
+   553,
+   554
+  ]
+ },
+ "subzones_94s": {
+  "px_changed": 2,
+  "note": "94S 735 arm L/R and 776 sock L/R only."
+ },
+ "subzones_95pc": {
+  "px_changed": 26,
+  "dropped_exclude_frames": 92,
+  "added_frames": [
+   40,
+   42
+  ],
+  "note": "92 dropped frames are auto class=exclude; detect_subzones only writes player/goalie."
+ },
+ "human_vs_stored_auto_disagreements": {
+  "93G": {
+   "orientation": 3
+  },
+  "94G": {
+   "direction": 30,
+   "orientation": 92
+  },
+  "95PC": {
+   "direction": 26,
+   "orientation": 19,
+   "class": 3
+  },
+  "94S": {}
+ },
+ "human_tag_counts": {
+  "93G": {
+   "class": 28,
+   "orientation": 23
+  },
+  "94G": {
+   "direction": 666,
+   "class": 845,
+   "orientation": 647
+  },
+  "95PC": {
+   "direction": 143,
+   "orientation": 126,
+   "class": 399
+  },
+  "94S": {
+   "class": 101
+  }
+ }
+}

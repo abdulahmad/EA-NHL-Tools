@@ -7,7 +7,10 @@ from feat import *
 import direct_map as DM, g94_shade as SH
 from sklearn.ensemble import HistGradientBoostingClassifier
 TD='/workspace/g94-to-pc-zones/v5/final3m/tagdata/'
-sz=json.load(open(TD+'subzones_95pc.auto.json'))['frames']; tg=json.load(open(TD+'95pc.tags.json'))['frames']
+sz=json.load(open(TD+'subzones_95pc.auto.json'))['frames']
+import os,importlib.util
+_tp=os.environ.get('TAGS_FINAL_SCRIPTS','/workspace/pc-sprite-gaps/tools/Sprite-Tagger/scripts')
+_sp=importlib.util.spec_from_file_location('tags_final',os.path.join(_tp,'tags_final.py'));TF=importlib.util.module_from_spec(_sp);_sp.loader.exec_module(TF)   # Abdul's 95 PC direction / orientation tags are final
 PARTS=['arm_stripe_L','arm_stripe_R','blocker','catcher','eye_L','eye_R','face','glove_L','glove_R','helmet','mask','mouth','pad_L','pad_R','pant_stripe_L','pant_stripe_R','skate_L','skate_R','skate_blade_L','skate_blade_R','sock_stripe_L','sock_stripe_R','stick_blade','stick_shaft','stick_tape','waist_stripe','yoke_inner','yoke_outer']
 DIRS=['N','NE','E','SE','S','SW','W','NW'];ORI=['upright','face_down','face_up','in_between']
 def tagX(pc,H,W):
@@ -18,8 +21,8 @@ def tagX(pc,H,W):
     for pi,p in enumerate(PARTS):
       for s,l in (f.get('px',{}).get(p) or []):
         X[s:s+l,pi]=1;X[s:s+l,len(PARTS)]=0;X[s:s+l,len(PARTS)+1]=cp.get(p,0)
-  t=tg.get(str(pc),{});o=len(PARTS)+2
-  d=(t.get('direction') or {}).get('value');r=(t.get('orientation') or {}).get('value')
+  o=len(PARTS)+2
+  d=TF.direction('95PC',int(pc));r=TF.orientation('95PC',int(pc))
   if d in DIRS:X[:,o+DIRS.index(d)]=1
   if r in ORI:X[:,o+8+ORI.index(r)]=1
   return X

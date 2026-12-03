@@ -1,0 +1,342 @@
+[
+ {
+  "loc": "G",
+  "frame": 659,
+  "kind": "goalie",
+  "dir": "N",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "G",
+  "frame": 673,
+  "kind": "goalie",
+  "dir": "N",
+  "orient": "upright",
+  "crest_px": 1,
+  "spit": true,
+  "invalid": []
+ },
+ {
+  "loc": "G",
+  "frame": 677,
+  "kind": "goalie",
+  "dir": "N",
+  "orient": "in_between",
+  "crest_px": 0
+ },
+ {
+  "loc": "G",
+  "frame": 678,
+  "kind": "goalie",
+  "dir": "NE",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "G",
+  "frame": 680,
+  "kind": "goalie",
+  "dir": "NE",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "G",
+  "frame": 681,
+  "kind": "goalie",
+  "dir": "NE",
+  "orient": "in_between",
+  "crest_px": 0
+ },
+ {
+  "loc": "G",
+  "frame": 705,
+  "kind": "goalie",
+  "dir": "NW",
+  "orient": "in_between",
+  "crest_px": 0
+ },
+ {
+  "loc": "G",
+  "frame": 706,
+  "kind": "goalie",
+  "dir": "N",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "G",
+  "frame": 707,
+  "kind": "goalie",
+  "dir": "N",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "G",
+  "frame": 708,
+  "kind": "goalie",
+  "dir": "N",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "G",
+  "frame": 714,
+  "kind": "skater",
+  "dir": "NW",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "G",
+  "frame": 738,
+  "kind": "skater",
+  "dir": "N",
+  "orient": "in_between",
+  "crest_px": 0
+ },
+ {
+  "loc": "G",
+  "frame": 739,
+  "kind": "skater",
+  "dir": "N",
+  "orient": "in_between",
+  "crest_px": 20,
+  "spit": true,
+  "invalid": []
+ },
+ {
+  "loc": "G",
+  "frame": 740,
+  "kind": "skater",
+  "dir": "N",
+  "orient": "in_between",
+  "crest_px": 15,
+  "spit": true,
+  "invalid": []
+ },
+ {
+  "loc": "G",
+  "frame": 741,
+  "kind": "skater",
+  "dir": "N",
+  "orient": "in_between",
+  "crest_px": 0
+ },
+ {
+  "loc": "G",
+  "frame": 770,
+  "kind": "skater",
+  "dir": "N",
+  "orient": "upright",
+  "crest_px": 15,
+  "spit": true,
+  "invalid": []
+ },
+ {
+  "loc": "G",
+  "frame": 817,
+  "kind": "skater",
+  "dir": "NE",
+  "orient": "in_between",
+  "crest_px": 18,
+  "spit": true,
+  "invalid": []
+ },
+ {
+  "loc": "G",
+  "frame": 830,
+  "kind": "skater",
+  "dir": "N",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "G",
+  "frame": 831,
+  "kind": "skater",
+  "dir": "NE",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "G",
+  "frame": 837,
+  "kind": "skater",
+  "dir": "NW",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 659,
+  "kind": "goalie",
+  "dir": "N",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 673,
+  "kind": "goalie",
+  "dir": "N",
+  "orient": "upright",
+  "crest_px": 1,
+  "spit": true,
+  "invalid": []
+ },
+ {
+  "loc": "P",
+  "frame": 677,
+  "kind": "goalie",
+  "dir": "N",
+  "orient": "in_between",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 678,
+  "kind": "goalie",
+  "dir": "NE",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 680,
+  "kind": "goalie",
+  "dir": "NE",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 681,
+  "kind": "goalie",
+  "dir": "NE",
+  "orient": "in_between",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 705,
+  "kind": "goalie",
+  "dir": "NW",
+  "orient": "in_between",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 706,
+  "kind": "goalie",
+  "dir": "N",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 707,
+  "kind": "goalie",
+  "dir": "N",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 708,
+  "kind": "goalie",
+  "dir": "N",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 714,
+  "kind": "skater",
+  "dir": "NW",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 738,
+  "kind": "skater",
+  "dir": "N",
+  "orient": "in_between",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 739,
+  "kind": "skater",
+  "dir": "N",
+  "orient": "in_between",
+  "crest_px": 20,
+  "spit": true,
+  "invalid": []
+ },
+ {
+  "loc": "P",
+  "frame": 740,
+  "kind": "skater",
+  "dir": "N",
+  "orient": "in_between",
+  "crest_px": 15,
+  "spit": true,
+  "invalid": []
+ },
+ {
+  "loc": "P",
+  "frame": 741,
+  "kind": "skater",
+  "dir": "N",
+  "orient": "in_between",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 770,
+  "kind": "skater",
+  "dir": "N",
+  "orient": "upright",
+  "crest_px": 14,
+  "spit": true,
+  "invalid": []
+ },
+ {
+  "loc": "P",
+  "frame": 817,
+  "kind": "skater",
+  "dir": "NE",
+  "orient": "in_between",
+  "crest_px": 18,
+  "spit": true,
+  "invalid": []
+ },
+ {
+  "loc": "P",
+  "frame": 830,
+  "kind": "skater",
+  "dir": "N",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 831,
+  "kind": "skater",
+  "dir": "NE",
+  "orient": "upright",
+  "crest_px": 0
+ },
+ {
+  "loc": "P",
+  "frame": 837,
+  "kind": "skater",
+  "dir": "NW",
+  "orient": "upright",
+  "crest_px": 0
+ }
+]

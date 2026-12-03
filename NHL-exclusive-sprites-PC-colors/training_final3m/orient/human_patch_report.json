@@ -1,0 +1,12 @@
+{
+ "n": 1481,
+ "changed": 847,
+ "by": {
+  "93G orient": 47,
+  "94G dir+body+crest+source+orient": 493,
+  "94G source+orient": 137,
+  "94G orient": 134,
+  "94G dir+body+source+orient": 36
+ },
+ "about": "Abdul's human direction/orientation tags overwrote the SPA-table + visual guess (build_orientation.py --human-only). Classifier was not retrained; sister-set pixels change only where the hard crest rule applies."
+}

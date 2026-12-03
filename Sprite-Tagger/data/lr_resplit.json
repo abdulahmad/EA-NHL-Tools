@@ -3,17 +3,24 @@
  "games": {
   "94G": {
    "skate": {
-    "frames": 37,
-    "kind_touch": 25,
+    "frames": 38,
+    "kind_touch": 24,
     "flagged": 37,
-    "kind_merged": 12
+    "kind_merged": 14,
+    "fixed": 1,
+    "pixels_reassigned": 21
    },
    "sock_stripe": {
     "frames": 42,
     "kind_merged": 42,
-    "flagged": 34,
-    "fixed": 8,
-    "pixels_reassigned": 106
+    "fixed": 10,
+    "pixels_reassigned": 135,
+    "flagged": 32
+   },
+   "arm_stripe": {
+    "frames": 13,
+    "kind_merged": 13,
+    "flagged": 13
    },
    "skate_blade": {
     "frames": 6,
@@ -21,235 +28,262 @@
     "flagged": 6,
     "kind_touch": 1
    },
-   "arm_stripe": {
-    "frames": 12,
-    "kind_merged": 12,
-    "flagged": 12
-   },
    "glove": {
-    "frames": 7,
-    "kind_merged": 3,
-    "flagged": 7,
-    "kind_touch": 4
+    "frames": 13,
+    "kind_merged": 10,
+    "flagged": 12,
+    "fixed": 1,
+    "pixels_reassigned": 4,
+    "kind_touch": 3
    },
    "pant_stripe": {
-    "frames": 22,
-    "kind_merged": 22,
-    "flagged": 20,
-    "fixed": 2,
-    "pixels_reassigned": 17
+    "frames": 15,
+    "kind_merged": 15,
+    "flagged": 15
    }
   },
-  "93G": {},
+  "93G": {
+   "sock_stripe": {
+    "frames": 1,
+    "kind_merged": 1,
+    "flagged": 1
+   }
+  },
   "94S": {
    "pant_stripe": {
-    "frames": 4,
-    "kind_merged": 4,
-    "flagged": 4
+    "frames": 5,
+    "kind_merged": 5,
+    "flagged": 5
    },
    "skate": {
     "frames": 1,
     "kind_merged": 1,
     "flagged": 1
    },
-   "arm_stripe": {
-    "frames": 10,
-    "kind_merged": 10,
-    "flagged": 9,
-    "fixed": 1,
-    "pixels_reassigned": 8
-   },
    "sock_stripe": {
-    "frames": 7,
-    "kind_merged": 7,
-    "flagged": 7
+    "frames": 11,
+    "kind_merged": 11,
+    "flagged": 11
+   },
+   "arm_stripe": {
+    "frames": 9,
+    "kind_merged": 9,
+    "flagged": 9
+   },
+   "glove": {
+    "frames": 1,
+    "kind_merged": 1,
+    "flagged": 1
    }
   },
   "95PC": {
    "skate": {
-    "frames": 36,
-    "kind_touch": 25,
-    "flagged": 36,
+    "frames": 34,
+    "kind_touch": 23,
+    "flagged": 34,
     "kind_merged": 11
    },
    "sock_stripe": {
-    "frames": 58,
-    "kind_merged": 58,
-    "flagged": 52,
-    "fixed": 6,
-    "pixels_reassigned": 115
+    "frames": 61,
+    "kind_merged": 61,
+    "flagged": 53,
+    "fixed": 8,
+    "pixels_reassigned": 139
    },
    "arm_stripe": {
-    "frames": 14,
-    "kind_merged": 14,
-    "flagged": 13,
-    "fixed": 1,
-    "pixels_reassigned": 12
+    "frames": 12,
+    "kind_merged": 12,
+    "flagged": 12
    },
    "skate_blade": {
-    "frames": 29,
-    "kind_merged": 11,
-    "flagged": 29,
-    "kind_touch": 18
+    "frames": 20,
+    "kind_merged": 10,
+    "flagged": 20,
+    "kind_touch": 10
    },
    "glove": {
     "frames": 11,
     "kind_merged": 8,
-    "flagged": 11,
-    "kind_touch": 3
+    "flagged": 10,
+    "kind_touch": 3,
+    "fixed": 1,
+    "pixels_reassigned": 8
    },
    "pant_stripe": {
-    "frames": 43,
-    "kind_merged": 43,
-    "flagged": 40,
-    "fixed": 3,
-    "pixels_reassigned": 65
+    "frames": 47,
+    "kind_merged": 47,
+    "flagged": 45,
+    "fixed": 2,
+    "pixels_reassigned": 33
    }
   }
  },
  "cross_game": {
   "sock_stripe": {
-   "no_link": 14
+   "no_link": 13,
+   "fixed": 5
   },
-  "pant_stripe": {
-   "fixed": 4,
+  "glove": {
+   "fixed": 1,
    "no_link": 1
   },
-  "arm_stripe": {
-   "no_link": 2
+  "skate": {
+   "no_link": 1
+  },
+  "pant_stripe": {
+   "no_link": 1,
+   "fixed": 1
   }
  },
  "mean_conf_parts": {
   "before": {
-   "94G": 0.7621,
-   "93G": 0.6175,
-   "94S": 0.6843,
-   "95PC": 0.7866
+   "94G": 0.7489,
+   "93G": 0.6658,
+   "94S": 0.6837,
+   "95PC": 0.7865
   },
   "after": {
-   "94G": 0.7607,
-   "93G": 0.6175,
-   "94S": 0.6836,
+   "94G": 0.7475,
+   "93G": 0.6656,
+   "94S": 0.6829,
    "95PC": 0.7848
   }
  },
  "changes": [
   {
    "g": "94g",
-   "f": "320",
+   "f": "5",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 10,
+   "err_old": 8.3,
+   "err_new": 2.28
+  },
+  {
+   "g": "94g",
+   "f": "20",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 7,
+   "err_old": 7.87,
+   "err_new": 1.46
+  },
+  {
+   "g": "94g",
+   "f": "82",
+   "base": "glove",
+   "kind": "merged",
+   "moved": 4,
+   "err_old": 7.56,
+   "err_new": 1.85
+  },
+  {
+   "g": "94g",
+   "f": "93",
    "base": "sock_stripe",
    "kind": "merged",
    "moved": 6,
-   "err_old": 7.97,
-   "err_new": 2.89
+   "err_old": 8.05,
+   "err_new": 2.04
   },
   {
    "g": "94g",
-   "f": "326",
+   "f": "332",
    "base": "sock_stripe",
    "kind": "merged",
-   "moved": 8,
-   "err_old": 7.5,
-   "err_new": 2.16
+   "moved": 9,
+   "err_old": 7.78,
+   "err_new": 2.36
   },
   {
    "g": "94g",
-   "f": "337",
-   "base": "pant_stripe",
-   "kind": "merged",
-   "moved": 11,
-   "err_old": 8.36,
-   "err_new": 3.22
-  },
-  {
-   "g": "94g",
-   "f": "340",
-   "base": "pant_stripe",
-   "kind": "merged",
-   "moved": 6,
-   "err_old": 8.21,
-   "err_new": 1.82
-  },
-  {
-   "g": "94g",
-   "f": "410",
+   "f": "428",
    "base": "sock_stripe",
    "kind": "merged",
-   "moved": 15,
-   "err_old": 7.76,
-   "err_new": 2.96
+   "moved": 20,
+   "err_old": 8.32,
+   "err_new": 1.65
+  },
+  {
+   "g": "94g",
+   "f": "442",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 5,
+   "err_old": 7.57,
+   "err_new": 0.99
   },
   {
    "g": "94g",
    "f": "498",
    "base": "sock_stripe",
    "kind": "merged",
-   "moved": 30,
-   "err_old": 8.79,
-   "err_new": 2.69
+   "moved": 22,
+   "err_old": 8.71,
+   "err_new": 3.24
   },
   {
    "g": "94g",
-   "f": "603",
+   "f": "562",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 20,
+   "err_old": 7.69,
+   "err_new": 1.61
+  },
+  {
+   "g": "94g",
+   "f": "627",
    "base": "sock_stripe",
    "kind": "merged",
    "moved": 6,
-   "err_old": 7.57,
-   "err_new": 2.21
+   "err_old": 7.74,
+   "err_new": 3.33
   },
   {
    "g": "94g",
-   "f": "675",
+   "f": "709",
    "base": "sock_stripe",
    "kind": "merged",
-   "moved": 19,
-   "err_old": 8.04,
-   "err_new": 2.66
+   "moved": 30,
+   "err_old": 8.33,
+   "err_new": 1.96
   },
   {
    "g": "94g",
-   "f": "677",
-   "base": "sock_stripe",
+   "f": "755",
+   "base": "skate",
+   "kind": "merged",
+   "moved": 21,
+   "err_old": 9.32,
+   "err_new": 3.66
+  },
+  {
+   "g": "95pc",
+   "f": "179",
+   "base": "glove",
    "kind": "merged",
    "moved": 8,
-   "err_old": 7.69,
-   "err_new": 3.53
-  },
-  {
-   "g": "94g",
-   "f": "698",
-   "base": "sock_stripe",
-   "kind": "merged",
-   "moved": 14,
-   "err_old": 8.43,
-   "err_new": 3.41
-  },
-  {
-   "g": "94s",
-   "f": "735",
-   "base": "arm_stripe",
-   "kind": "merged",
-   "moved": 8,
-   "err_old": 7.77,
-   "err_new": 1.47
+   "err_old": 7.74,
+   "err_new": 3.13
   },
   {
    "g": "95pc",
    "f": "308",
    "base": "pant_stripe",
    "kind": "merged",
-   "moved": 21,
-   "err_old": 8.03,
-   "err_new": 3.37
+   "moved": 14,
+   "err_old": 7.85,
+   "err_new": 3.12
   },
   {
    "g": "95pc",
-   "f": "336",
-   "base": "pant_stripe",
+   "f": "489",
+   "base": "sock_stripe",
    "kind": "merged",
-   "moved": 25,
-   "err_old": 7.5,
-   "err_new": 3.22
+   "moved": 22,
+   "err_old": 7.69,
+   "err_new": 3.88
   },
   {
    "g": "95pc",
@@ -257,8 +291,8 @@
    "base": "sock_stripe",
    "kind": "merged",
    "moved": 6,
-   "err_old": 7.84,
-   "err_new": 2.81
+   "err_old": 7.73,
+   "err_new": 2.78
   },
   {
    "g": "95pc",
@@ -266,8 +300,8 @@
    "base": "sock_stripe",
    "kind": "merged",
    "moved": 26,
-   "err_old": 7.67,
-   "err_new": 1.23
+   "err_old": 7.64,
+   "err_new": 1.14
   },
   {
    "g": "95pc",
@@ -275,17 +309,17 @@
    "base": "pant_stripe",
    "kind": "merged",
    "moved": 19,
-   "err_old": 9.1,
-   "err_new": 2.62
+   "err_old": 9.3,
+   "err_new": 2.96
   },
   {
    "g": "95pc",
-   "f": "910",
-   "base": "arm_stripe",
+   "f": "922",
+   "base": "sock_stripe",
    "kind": "merged",
-   "moved": 12,
-   "err_old": 8.62,
-   "err_new": 2.48
+   "moved": 3,
+   "err_old": 7.52,
+   "err_new": 2.07
   },
   {
    "g": "95pc",
@@ -293,8 +327,8 @@
    "base": "sock_stripe",
    "kind": "merged",
    "moved": 22,
-   "err_old": 7.63,
-   "err_new": 1.62
+   "err_old": 7.8,
+   "err_new": 1.79
   },
   {
    "g": "95pc",
@@ -302,8 +336,8 @@
    "base": "sock_stripe",
    "kind": "merged",
    "moved": 19,
-   "err_old": 7.61,
-   "err_new": 1.82
+   "err_old": 7.54,
+   "err_new": 1.75
   },
   {
    "g": "95pc",
@@ -311,17 +345,17 @@
    "base": "sock_stripe",
    "kind": "merged",
    "moved": 32,
-   "err_old": 7.93,
-   "err_new": 1.7
+   "err_old": 7.85,
+   "err_new": 1.81
   },
   {
    "g": "95pc",
    "f": "1114",
    "base": "sock_stripe",
    "kind": "merged",
-   "moved": 10,
-   "err_old": 7.9,
-   "err_new": 2.13
+   "moved": 9,
+   "err_old": 7.82,
+   "err_new": 2.02
   }
  ]
 }

@@ -1,6 +1,8 @@
 """final3m: per-pixel Sprite Tagger features (sub-zone parts, part confidence, skeleton reprojection error,
 direction/orientation tags) for a Genesis frame. Zeros when the frame has no tagger data."""
 import json,numpy as np
+import os,sys
+from tags_final_loader import TF   # Abdul's tags are final (Sprite-Tagger/scripts/tags_final.py)
 from scipy import ndimage as ndi
 TD='/workspace/g94-to-pc-zones/v5/final3m/tagdata/'
 PARTS=['arm_stripe_L','arm_stripe_R','blocker','catcher','eye_L','eye_R','face','glove_L','glove_R','helmet','mask','mouth','pad_L','pad_R','pant_stripe_L','pant_stripe_R','skate_L','skate_R','skate_blade_L','skate_blade_R','sock_stripe_L','sock_stripe_R','stick_blade','stick_shaft','waist_stripe','yoke_inner','yoke_outer']
@@ -12,7 +14,7 @@ _C={}
 def _load(game):
   if game not in _C:
     sz=json.load(open(TD+f'subzones_{game.lower()}.auto.json'))['frames']
-    tg=json.load(open(TD+f'{game.lower()}.tags.json'))['frames']
+    tg=None   # direction / orientation come from tags_final (current Sprite-Tagger data, Abdul's tags final), not the old tagdata copy
     _C[game]=(sz,tg)
   return _C[game]
 def tag_feats(g, game, n):
@@ -36,9 +38,9 @@ def tag_feats(g, game, n):
     X[np.arange(N),lab]=1; X[:,len(PARTS)+1:len(PARTS)+1+len(PARTS)]=dist/40
     o=len(PARTS)+1+len(PARTS)
     X[:,o]=cf; X[:,o+1]=er; 
-  t=tg.get(str(int(n)),{}); o=len(PARTS)+1+len(PARTS)+3
-  d=(t.get('direction') or {}).get('value')
+  o=len(PARTS)+1+len(PARTS)+3
+  d=TF.direction(game,int(n))
   if d in DIRS: X[:,o+DIRS.index(d)]=1
-  r=(t.get('orientation') or {}).get('value')
+  r=TF.orientation(game,int(n))
   if r in ORI: X[:,o+8+ORI.index(r)]=1
   return X

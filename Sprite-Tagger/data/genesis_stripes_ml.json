@@ -1,198 +1,202 @@
 {
- "pairs": 558,
- "train_frames": 447,
- "test_frames": 111,
- "train_px": 94518,
- "test_px": 23941,
+ "pairs": 567,
+ "train_frames": 454,
+ "test_frames": 113,
+ "train_px": 97430,
+ "test_px": 25247,
  "stage1_pixel": {
   "none": {
-   "support": 16683,
-   "precision": 0.841,
-   "recall": 0.941
+   "support": 17793,
+   "precision": 0.843,
+   "recall": 0.937
   },
   "waist": {
-   "support": 1713,
-   "precision": 0.547,
-   "recall": 0.454
+   "support": 1855,
+   "precision": 0.608,
+   "recall": 0.498
   },
   "arm": {
-   "support": 1117,
-   "precision": 0.597,
-   "recall": 0.235
+   "support": 1121,
+   "precision": 0.612,
+   "recall": 0.287
   },
   "pant": {
-   "support": 968,
-   "precision": 0.478,
-   "recall": 0.154
+   "support": 842,
+   "precision": 0.479,
+   "recall": 0.164
   },
   "sock": {
-   "support": 1460,
-   "precision": 0.647,
-   "recall": 0.524
+   "support": 1667,
+   "precision": 0.671,
+   "recall": 0.536
   },
   "yoke_inner": {
-   "support": 745,
-   "precision": 0.819,
-   "recall": 0.757
+   "support": 733,
+   "precision": 0.815,
+   "recall": 0.741
   },
   "yoke_outer": {
-   "support": 1255,
-   "precision": 0.792,
-   "recall": 0.768
+   "support": 1236,
+   "precision": 0.782,
+   "recall": 0.716
   }
  },
  "stage2_pixel": {
   "none": {
-   "support": 16683,
-   "precision": 0.846,
-   "recall": 0.937
+   "support": 17793,
+   "precision": 0.845,
+   "recall": 0.936
   },
   "waist": {
-   "support": 1713,
-   "precision": 0.556,
-   "recall": 0.493
+   "support": 1855,
+   "precision": 0.594,
+   "recall": 0.516
   },
   "arm": {
-   "support": 1117,
-   "precision": 0.586,
-   "recall": 0.235
+   "support": 1121,
+   "precision": 0.634,
+   "recall": 0.307
   },
   "pant": {
-   "support": 968,
-   "precision": 0.508,
-   "recall": 0.127
+   "support": 842,
+   "precision": 0.444,
+   "recall": 0.128
   },
   "sock": {
-   "support": 1460,
-   "precision": 0.628,
-   "recall": 0.573
+   "support": 1667,
+   "precision": 0.66,
+   "recall": 0.543
   },
   "yoke_inner": {
-   "support": 745,
-   "precision": 0.806,
-   "recall": 0.792
+   "support": 733,
+   "precision": 0.82,
+   "recall": 0.746
   },
   "yoke_outer": {
-   "support": 1255,
-   "precision": 0.81,
-   "recall": 0.773
+   "support": 1236,
+   "precision": 0.801,
+   "recall": 0.722
   }
+ },
+ "human_links": {
+  "approved_link_pairs_used": 25,
+  "rejected_dropped": 0
  },
  "decoded_pixel": {
   "waist": {
-   "precision": 0.551,
-   "recall": 0.539,
-   "px_pred": 1678,
-   "px_true": 1713
+   "precision": 0.57,
+   "recall": 0.566,
+   "px_pred": 1841,
+   "px_true": 1855
   },
   "arm": {
-   "precision": 0.566,
-   "recall": 0.287,
-   "px_pred": 567,
-   "px_true": 1117
+   "precision": 0.576,
+   "recall": 0.357,
+   "px_pred": 695,
+   "px_true": 1121
   },
   "pant": {
-   "precision": 0.484,
-   "recall": 0.136,
-   "px_pred": 273,
-   "px_true": 968
+   "precision": 0.456,
+   "recall": 0.146,
+   "px_pred": 270,
+   "px_true": 842
   },
   "sock": {
-   "precision": 0.591,
-   "recall": 0.638,
-   "px_pred": 1575,
-   "px_true": 1460
+   "precision": 0.627,
+   "recall": 0.608,
+   "px_pred": 1618,
+   "px_true": 1667
   },
   "yoke_inner": {
-   "precision": 0.813,
-   "recall": 0.764,
-   "px_pred": 700,
-   "px_true": 745
+   "precision": 0.837,
+   "recall": 0.737,
+   "px_pred": 645,
+   "px_true": 733
   },
   "yoke_outer": {
-   "precision": 0.807,
-   "recall": 0.787,
-   "px_pred": 1224,
-   "px_true": 1255
+   "precision": 0.791,
+   "recall": 0.737,
+   "px_pred": 1152,
+   "px_true": 1236
   }
  },
  "frame_presence": {
   "waist": {
-   "precision": 0.697,
-   "recall": 0.945
+   "precision": 0.747,
+   "recall": 0.961
   },
   "arm": {
-   "precision": 0.899,
-   "recall": 0.78
+   "precision": 0.919,
+   "recall": 0.832
   },
   "pant": {
-   "precision": 0.595,
-   "recall": 0.478
+   "precision": 0.625,
+   "recall": 0.435
   },
   "sock": {
-   "precision": 0.908,
-   "recall": 0.99
+   "precision": 0.945,
+   "recall": 0.981
   },
   "yoke_inner": {
-   "precision": 0.952,
-   "recall": 0.98
+   "precision": 0.99,
+   "recall": 0.951
   },
   "yoke_outer": {
-   "precision": 0.953,
-   "recall": 0.981
+   "precision": 0.98,
+   "recall": 0.962
   }
  },
  "lr_agreement": {
   "arm": {
-   "agree": 60,
-   "of": 71,
-   "rate": 0.845
+   "agree": 74,
+   "of": 87,
+   "rate": 0.851
   },
   "pant": {
-   "agree": 10,
-   "of": 19,
-   "rate": 0.526
+   "agree": 15,
+   "of": 22,
+   "rate": 0.682
   },
   "sock": {
-   "agree": 122,
-   "of": 138,
-   "rate": 0.884
+   "agree": 126,
+   "of": 147,
+   "rate": 0.857
   }
  },
  "frames_with_part": {
   "94G": {
    "frames": 771,
-   "paired_frames_in_training": 554,
+   "paired_frames_in_training": 544,
    "parts": {
-    "arm_stripe_L": 423,
-    "arm_stripe_R": 478,
-    "pant_stripe_L": 171,
-    "pant_stripe_R": 196,
+    "arm_stripe_L": 422,
+    "arm_stripe_R": 453,
+    "pant_stripe_L": 187,
+    "pant_stripe_R": 225,
     "sock_stripe_L": 586,
-    "sock_stripe_R": 583,
-    "waist_stripe": 602,
-    "yoke_inner": 695,
-    "yoke_outer": 727
+    "sock_stripe_R": 595,
+    "waist_stripe": 643,
+    "yoke_inner": 694,
+    "yoke_outer": 725
    },
    "mean_conf_before": 0.5803,
-   "mean_conf_after": 0.541
+   "mean_conf_after": 0.536
   },
   "93G": {
-   "frames": 27,
-   "paired_frames_in_training": 4,
+   "frames": 47,
+   "paired_frames_in_training": 23,
    "parts": {
-    "arm_stripe_L": 9,
-    "arm_stripe_R": 13,
-    "pant_stripe_L": 6,
-    "pant_stripe_R": 11,
-    "sock_stripe_L": 22,
-    "sock_stripe_R": 17,
-    "waist_stripe": 25,
-    "yoke_inner": 21,
-    "yoke_outer": 26
+    "arm_stripe_L": 25,
+    "arm_stripe_R": 25,
+    "pant_stripe_L": 10,
+    "pant_stripe_R": 14,
+    "sock_stripe_L": 34,
+    "sock_stripe_R": 35,
+    "waist_stripe": 41,
+    "yoke_inner": 41,
+    "yoke_outer": 46
    },
-   "mean_conf_before": 0.1784,
-   "mean_conf_after": 0.1777
+   "mean_conf_before": 0.3481,
+   "mean_conf_after": 0.3335
   }
  },
  "model": {
@@ -204,7 +208,7 @@
   "note": "94S frames in the frames file are PC/Genesis-exclusive, so no 94S<->Genesis link has pixels on both sides"
  },
  "pairs_by_game": {
-  "94G": 554,
-  "93G": 4
+  "94G": 544,
+  "93G": 23
  }
 }
