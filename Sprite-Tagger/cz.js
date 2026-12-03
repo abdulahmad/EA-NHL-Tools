@@ -70,7 +70,8 @@ function czSubZones(k){const o=czSubOf(k);return o?o.group?o.zones:[o.zone]:[]}
 function czLabelKeysForSub(k){const o=czSubOf(k);if(!o)return [];return o.group?o.zones.map(z=>czKey(z,o.id)):[o.key]}
 function czPixForSub(v,k){return czSubZones(k).includes(v)}
 function czWriteKey(v,k){const o=czSubOf(k);if(!o)return null;return o.group?czKey(v,o.id):o.key}
-function czLabCol(k){const o=czSubOf(k);return CZ_LC[(o?o.n:0)%CZ_LC.length]}
+function czLabCol(k){if(CZ.sb){const o=czSubOf(k);return o&&SB.schema.subs[o.id]?SB.schema.subs[o.id].colour:[255,255,255]}
+  const o=czSubOf(k);return CZ_LC[(o?o.n:0)%CZ_LC.length]}
 function czLabName(k){const o=czSubOf(k);return o?o.s.name:k}
 function czZoneName(i){const z=S.cz&&S.cz.zones[i];return (z&&z.name)||''}
 function czFileName(i){return (S.zname[i]||{}).name||'?'}
@@ -84,7 +85,8 @@ function czMasks(f){
   const o={src,keys,m};CZ.lab.set(f,o);return o}
 function czGetLab(f,i){const o=czMasks(f);const j=o.m[i];return j?o.keys[j-1]:null}
 // Set pixels idx of frame f to label key (null = remove). A label that gains pixels from a human edit becomes approved.
-function czWrite(f,idx,key,state='approved',src='human'){
+function czWrite(f,idx,key,state='approved',src='human'){const n=czWrite0(f,idx,key,state,src);if(CZ.sb&&n&&typeof sbczAfterWrite==='function')sbczAfterWrite(f);return n}
+function czWrite0(f,idx,key,state='approved',src='human'){
   const o=czMasks(f);const old=S.cz.labels[f]||{};const keys=[...o.keys];const m=new Uint16Array(o.m);
   let j=0;if(key){j=keys.indexOf(key)+1;if(!j){keys.push(key);j=keys.length}}
   let n=0;for(const i of idx){if(m[i]===j)continue;m[i]=j;n++}
@@ -100,18 +102,18 @@ function czSuggest(f,key,idx){return czWrite(f,idx,key,'suggested','auto')}
 /* ---------- open / layout ---------- */
 function czOpen(){
   if(!S.tags)return;
-  if(!czGameOK(S.game))return status('<b>Colour Zones</b> is for the Genesis sets (94G, 93G) for now.');
+  if(!CZ.sb&&!czGameOK(S.game))return status('<b>Colour Zones</b> is for the Genesis sets (94G, 93G) for now.');
   if(!$('#zoomview').hidden)closeZoom();
   if(typeof AM!=='undefined'&&AM.open)amClose();
   CZ.open=true;$('#czview').hidden=false;document.body.classList.add('cz');tip.style.display='none';czBtn();
   $('#czonlysel').checked=S.sel.size>1;czSetFrames();czFit();czPanel();czTools();updHistBtns();
 }
-function czClose(){CZ.open=false;CZ.poly=null;$('#czview').hidden=true;document.body.classList.remove('cz');czBtn();render();updateSide()}
+function czClose(){if(CZ.sb){sbczLeave(true);return}CZ.open=false;CZ.poly=null;$('#czview').hidden=true;document.body.classList.remove('cz');czBtn();render();updateSide()}
 function czBtn(){const b=$('#czbtn');b.textContent=CZ.open?'Back to sheet':'Colour Zones';b.classList.toggle('on',CZ.open);
   b.dataset.tip=CZ.open?'Back to the sheet of frames (Esc when nothing is selected)':(czGameOK(S.game)?CZBTN_TIP:b.dataset.tip)}
 function czSetFrames(){
-  const useSel=$('#czonlysel').checked&&S.sel.size;
-  let fs=S.order.slice();if(useSel){fs=fs.filter(f=>S.sel.has(f));if(!fs.length)fs=[...S.sel].sort((a,b)=>a-b)}
+  const useSel=!CZ.sb&&$('#czonlysel').checked&&S.sel.size;
+  let fs=CZ.sb?SB.list.slice():S.order.slice();if(useSel){fs=fs.filter(f=>S.sel.has(f));if(!fs.length)fs=[...S.sel].sort((a,b)=>a-b)}
   CZ.all=fs;
   if(CZ.solo){if(CZ.actF==null||!fs.includes(CZ.actF))CZ.actF=fs.length?fs[0]:null;fs=CZ.actF!=null?[CZ.actF]:[]}
   CZ.frames=fs;CZ.kof=new Map(fs.map((f,k)=>[f,k]));
@@ -235,6 +237,7 @@ function czMaskEdges(fr,m){
 // Heavy dotted outline = the hovered zone and every picked zone (all their pixels).
 // When Magic is on and the cursor is over a picked-zone pixel, a lighter distinct outline previews the 4-connected block a click would select.
 function czApplyHover(hz,hit){
+  if(CZ.sb)hz=null;
   let magic=null;
   if(CZ.tool==='magic'&&hit&&hit.ins&&czPixOK(hit.v)){
     if(CZ.magic&&CZ.magic.f===hit.f&&CZ.magic.m[hit.i])magic=CZ.magic;
@@ -247,6 +250,7 @@ function czApplyHover(hz,hit){
 function czSetHover(z){czApplyHover(z,null)}
 // The one place a zone gets picked: used by a click on its swatch in the list and by a click on a pixel of it.
 function czPickZone(i,additive){
+  if(CZ.sb)return;
   if(additive){const j=CZ.hl.indexOf(i);if(j>=0)CZ.hl.splice(j,1);else CZ.hl.push(i)}
   else CZ.hl=CZ.hl.length===1&&CZ.hl[0]===i?[]:[i];
   CZ.act=CZ.hl.includes(i)?i:(CZ.hl.at(-1)??i);
@@ -266,10 +270,10 @@ function czSprite1x(f){
   const fr=S.frames[f];const cv=c?c.cv:document.createElement('canvas');cv.width=fr.w;cv.height=fr.h;
   const ctx=cv.getContext('2d');const im=ctx.createImageData(fr.w,fr.h);const d=im.data;
   const hl=CZ.hl,dim=$('#czdim').checked&&hl.length>0,showL=$('#czlabels').checked;
-  const lab=showL?czMasks(f):null;const lc=lab?lab.keys.map(czLabCol):null;const sug=lab?lab.keys.map(k=>S.cz.labels[f][k].state==='suggested'):null;
+  const lab=showL?czMasks(f):null;const lc=lab?lab.keys.map(czLabCol):null;const sug=lab?lab.keys.map(k=>!CZ.sb&&S.cz.labels[f][k].state==='suggested'):null;
   for(let i=0;i<fr.px.length;i++){const v=fr.px[i];if(v===S.tr){d[i*4+3]=0;continue}
     let c=S.pal[v];const h=hl.length?hl.indexOf(v):-1;
-    if(h>=0)c=CZ_HL[h%CZ_HL.length];else if(dim){const y=(c[0]*.3+c[1]*.59+c[2]*.11)*.28+16,a=czDimAmt();c=a>=1?[y,y,y]:a<=0?c:c.map(ch=>ch+(y-ch)*a)}
+    if(h>=0)c=CZ.sb?[255,255,255]:CZ_HL[h%CZ_HL.length];else if(dim){const y=(c[0]*.3+c[1]*.59+c[2]*.11)*.28+16,a=czDimAmt();c=a>=1?[y,y,y]:a<=0?c:c.map(ch=>ch+(y-ch)*a)}
     if(lab&&lab.m[i]&&(!hl.length||h>=0||!dim)){const j=lab.m[i]-1;c=lc[j];if(sug[j])c=c.map(x=>x*.55)}
     d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=255}
   ctx.putImageData(im,0,0);CZ.cache.set(f,{ver:CZ.ver,cv});return cv}
@@ -292,10 +296,10 @@ function czPaint(){
     if(z>=12){ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=1;ctx.beginPath();
       for(let i=1;i<fr.w;i++){ctx.moveTo(sx+i*z+.5,sy);ctx.lineTo(sx+i*z+.5,sy+fr.h*z)}
       for(let i=1;i<fr.h;i++){ctx.moveTo(sx,sy+i*z+.5);ctx.lineTo(sx+fr.w*z,sy+i*z+.5)}ctx.stroke()}
-    if(showL&&z>=6&&S.cz.labels[f]){const o=czMasks(f);const sug=o.keys.map(k=>S.cz.labels[f][k].state==='suggested');const d=Math.max(2,z>>2);
+    if(showL&&!CZ.sb&&z>=6&&S.cz.labels[f]){const o=czMasks(f);const sug=o.keys.map(k=>S.cz.labels[f][k].state==='suggested');const d=Math.max(2,z>>2);
       ctx.fillStyle='#000';for(let i=0;i<o.m.length;i++)if(o.m[i]&&sug[o.m[i]-1]){const px=i%fr.w,py=(i/fr.w)|0;ctx.fillRect(sx+px*z+(z-d)/2,sy+py*z+(z-d)/2,d,d)}}
     const m=CZ.sel.get(f);if(m)czOutline(ctx,m,fr,sx,sy,z);
-    const heavy=new Set(CZ.hl);if(CZ.hz!=null)heavy.add(CZ.hz);
+    const heavy=new Set(CZ.sb?[]:CZ.hl);if(CZ.hz!=null)heavy.add(CZ.hz);
     for(const zi of heavy)czDotOutline(ctx,czEdges(f,zi),sx,sy,z,'heavy');
     if(CZ.magic&&CZ.magic.f===f){czMagicFill(ctx,CZ.magic.m,fr,sx,sy,z);czDotOutline(ctx,czMaskEdges(fr,CZ.magic.m),sx,sy,z,'light')}
     if(f===CZ.actF){ctx.strokeStyle='#ffd400';ctx.lineWidth=3;ctx.strokeRect(x+z+1.5,y+z+1.5,(cw-2)*z-3,(ch-2)*z-3)}
@@ -437,7 +441,7 @@ function czWire(){
   cv.addEventListener('pointermove',e=>{
     const[mx,my]=czMXY(e);const d=CZ.drag;
     if(d&&d.kind==='pan'){CZ.ox=d.ox+Math.round(mx-d.mx);CZ.oy=d.oy+Math.round(my-d.my);d.moved=1;czDraw();return}
-    const h=czHit(mx,my);CZ.hover=h;czApplyHover(h&&h.ins?h.v:null,h);
+    const h=czHit(mx,my);CZ.hover=h;czApplyHover(h&&h.ins?h.v:null,h);if(CZ.sb)sbczTip(h,e);
     if(d&&d.kind==='paint'&&h&&h.i!==d.last){d.last=h.i;czPaintPix(h);czDraw()}
     if(d&&d.kind==='rect'){d.x1=mx;d.y1=my;czDraw()}
     if(CZ.poly){CZ.poly.cur=[mx,my];czDraw()}
@@ -456,7 +460,7 @@ function czWire(){
   // hover on the zone list by delegation: the rows are rebuilt on every pick, so per-row handlers would miss a leave
   const side=$('#czside');side.addEventListener('mouseover',e=>{const r=e.target.closest&&e.target.closest('#czzones .czrow');czApplyHover(r?+r.dataset.i:null,null)});
   side.addEventListener('mouseleave',()=>czApplyHover(null,null));
-  cv.addEventListener('pointerleave',()=>{CZ.hover=null;czApplyHover(null,null);czInfo()});
+  cv.addEventListener('pointerleave',()=>{if(CZ.sb)tip.style.display='none';CZ.hover=null;czApplyHover(null,null);czInfo()});
   new ResizeObserver(()=>czDraw()).observe(cv);
   $('#czbtn').onclick=()=>CZ.open?requestView('sheet'):requestView('cz');
   $('#czprev').onclick=()=>czStepFrame(-1);$('#cznext').onclick=()=>czStepFrame(1);$('#czsolo').onclick=()=>czSetSolo(!CZ.solo);
@@ -472,7 +476,7 @@ function czWire(){
   addEventListener('keyup',e=>{if(e.key===' '&&CZ.space){CZ.space=false;$('#czcv').style.cursor=''}});
 }
 function czTools(){
-  $('#cztools').innerHTML=CZ_TOOLS.map(([v,l,k,t])=>'<button data-tool="'+v+'" class="'+(CZ.tool===v?'on':'')+'" data-tip="'+esc(t)+' (key '+k+')">'+l+'</button>').join('');
+  $('#cztools').innerHTML=CZ_TOOLS.filter(x=>!(CZ.sb&&x[0]==='zone')).map(([v,l,k,t])=>'<button data-tool="'+v+'" class="'+(CZ.tool===v?'on':'')+'" data-tip="'+esc(t)+' (key '+k+')">'+l+'</button>').join('');
   $('#czmodes').innerHTML=CZ_MODES.map(([v,l,t])=>'<button data-mode="'+v+'" class="'+(CZ.mode===v?'on':'')+'" data-tip="'+esc(t)+'">'+l+'</button>').join('');
   $$('#cztools button').forEach(b=>b.onclick=()=>{CZ.tool=b.dataset.tool;if(CZ.tool!=='poly')CZ.poly=null;czTools();czDraw()});
   $$('#czmodes button').forEach(b=>b.onclick=()=>{CZ.mode=b.dataset.mode;czTools()});
@@ -493,7 +497,7 @@ function czKeyDown(e){
   if(e.target.tagName==='SELECT'&&k.startsWith('Arrow'))return;
   if(k==='ArrowLeft'||k==='ArrowRight'||k==='PageUp'||k==='PageDown'){e.preventDefault();czStepFrame(k==='ArrowLeft'||k==='PageUp'?-1:1);return}
   if(k===' '){e.preventDefault();if(!CZ.space){CZ.space=true;$('#czcv').style.cursor='grab'}return}
-  if(k==='Escape'){if(CZ.poly){CZ.poly=null;czDraw()}else if(CZ.sel.size)czDeselect();else requestView('sheet');return}
+  if(k==='Escape'){if(CZ.poly){CZ.poly=null;czDraw()}else if(CZ.sel.size)czDeselect();else if(CZ.sb)sbczLeave(true);else requestView('sheet');return}
   if(k==='Enter'){if(CZ.poly)czClosePoly();return}
   if(k==='Backspace'&&CZ.poly){CZ.poly.pts.pop();if(!CZ.poly.pts.length)CZ.poly=null;czDraw();return}
   if(k==='+'||k==='='){CZ.mode='add';czTools();return}
@@ -529,7 +533,7 @@ function czSummaryHTML(){
   for(const e of S.zones.entries){if(e.index===S.tr)continue;c[czStatus(e.index)]++;if((S.cz.zones[e.index]||{}).request)req++}
   return '<div class="czsum"><span class="czchip st-none">not started '+c.none+'</span><span class="czchip st-defined">sub-zones defined '+c.defined+'</span><span class="czchip st-suggested">suggested '+c.suggested+'</span><span class="czchip st-labelled">labelled '+c.labelled+'</span><span class="czchip st-approved">approved '+c.approved+'</span><span class="czchip st-req">auto-split requested '+req+'</span></div>'}
 function czPanel(){
-  if(!CZ.open)return;const P=$('#czside');const act=CZ.act;let h='';
+  if(!CZ.open)return;if(CZ.sb)return sbczPanel();const P=$('#czside');const act=CZ.act;let h='';
   // active zone editor
   if(act==null){h+='<h3>Zone names</h3><p class="czdim">Click a zone below to highlight its pixels in every sprite (Ctrl/Shift+click to add more). Then name the zone and list what is inside it.</p>'}
   else{const z=czZone(act)||{name:'',subs:[]};const picked=CZ.hl.slice(),multi=picked.length>1;

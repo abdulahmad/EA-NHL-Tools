@@ -75,6 +75,41 @@ def two_means(pts, axis):
         a = sum(pr[i] for i in A) / len(A); b = sum(pr[i] for i in B) / len(B)
     return A, B, abs(b - a)
 
+# Goalie parts are found from their actual colour zones (not only black). Sources: palettes/goalie_pc_snes_map.json (95 PC: pads = 164,
+# mask = 184-189, glove = 144-152 with 147-152 the glove-only shades) and docs/CONSISTENCY.md (SNES / Genesis index 33 = mask and pads on goalies).
+GOALIE = {'95pc': dict(pad={164}, mask={184, 185, 186, 187, 188, 189}, glove={147, 148, 149, 150, 151, 152}),
+          'gen': dict(pad={33}, mask={33}, glove=None)}   # gen: gloves are black, taken from the black components
+
+def cand_comps(w, h, px, colours, y0, bh):
+    m = [1 if v in colours else 0 for v in px]; out = []
+    for c in comps(w, h, m):
+        cx = sum(i % w for i in c) / len(c); cy = sum(i // w for i in c) / len(c)
+        out.append(dict(cells=c, n=len(c), cx=cx, cy=cy, ry=(cy - y0) / bh, part=None, src='colour', skin=0, stick=0, shadow=0, leg=0, blade=0, dist=0))
+    return out
+
+def goalie_colour_parts(g, w, h, px, info, y0, bh, tr, direction):
+    G = GOALIE['95pc' if g == '95pc' else 'gen']
+    if g == '95pc':                                    # black on PC goalies is outline: only skates, eyes and tape come from black
+        for c in info:
+            if c['part'] == 'glove': c['part'] = None
+        gl = cand_comps(w, h, px, G['glove'], y0, bh)
+        for c in gl:
+            if c['n'] >= 3: c['part'] = 'glove'; info.append(c)
+    mk = [c for c in cand_comps(w, h, px, G['mask'], y0, bh) if c['ry'] < 0.4 and c['n'] >= 3]
+    if mk:
+        best = max(mk, key=lambda c: (c['n'], -c['cy'])); best['part'] = 'mask'; info.append(best)
+    for c in cand_comps(w, h, px, G['pad'], y0, bh):
+        if 0.3 <= c['ry'] < 0.9 and c['n'] >= 4 and not (c.get('part')): c['part'] = 'pad'; info.append(c)
+    # a pad blob that is one component wide enough to be both pads is split along the lateral axis
+    if direction in DIRV:
+        r = right_vec(direction); P = [c for c in info if c['part'] == 'pad' and c.get('src') == 'colour']
+        if len(P) == 1 and P[0]['n'] >= 10:
+            pts = [(i % w, i // w) for i in P[0]['cells']]; A, B, sep = two_means(pts, r)
+            if sep >= 3.0 and len(A) >= 3 and len(B) >= 3:
+                info.remove(P[0])
+                for idx in (A, B):
+                    cells = [P[0]['cells'][i] for i in idx]; d = dict(P[0]); d.update(cells=cells, n=len(cells), cx=sum(i % w for i in cells) / len(cells), cy=sum(i // w for i in cells) / len(cells), split=True); info.append(d)
+
 def analyse(g, w, h, px, direction, cls):
     """Return dict: comps with part labels and sides, before the sequence pass."""
     R = roles(g); blk = GAMES[g]['blk']; tr = GAMES[g]['tr']
@@ -111,35 +146,6 @@ def analyse(g, w, h, px, direction, cls):
             c['part'] = 'tape'
         elif c['n'] >= 2:
             c['part'] = 'glove' if gl < 3 else None; gl += 1 if c['part'] else 0
-    # a leftover tiny piece touching a glove joins it
-    for c in info:
-        if c['part'] is None:
-            best = min((o for o in info if o['part'] == 'glove'), key=lambda o: math.hypot(o['cx'] - c['cx'], o['cy'] - c['cy']), default=None)
-            if best and math.hypot(best['cx'] - c['cx'], best['cy'] - c['cy']) < 3.5: c['part'] = 'glove'
-    # --- goalies: the non-skate black splits into mask (head), pads (lower body) and catcher/blocker gloves (arm ends)
-    if cls == 'goalie':
-        for c in info:
-            if c['part'] in ('glove', None):
-                if c['ry'] < 0.28 and c['n'] >= 2: c['part'] = 'mask'
-                elif c['ry'] >= 0.45 and c['n'] >= 5: c['part'] = 'pad'
-                elif c['part'] is None and c['n'] >= 2: c['part'] = 'glove'
-        G = sorted([c for c in info if c['part'] == 'glove'], key=lambda c: c['dist'])
-        for c in G[2:]: c['part'] = 'pad' if c['ry'] >= 0.45 else None
-    # --- fragments of one object (a glove cut by a stick pixel, a skate cut by the blade) join when 2 px apart or less
-    for part in ('skate', 'glove', 'pad', 'mask'):
-        P = [c for c in info if c['part'] == part]
-        merged = True
-        while merged and len(P) > 1:
-            merged = False
-            for i in range(len(P)):
-                for j in range(i + 1, len(P)):
-                    A, B = P[i], P[j]
-                    gap = min(max(abs(a % w - b % w), abs(a // w - b // w)) for a in A['cells'] for b in B['cells'])
-                    if gap <= 2:
-                        n = A['n'] + B['n']; A['cells'] = A['cells'] + B['cells']
-                        A['cx'] = sum(k % w for k in A['cells']) / n; A['cy'] = sum(k // w for k in A['cells']) / n; A['n'] = n
-                        info.remove(B); P.remove(B); merged = True; break
-                if merged: break
     # --- split merged skate / glove components that are wide along the lateral axis
     if direction in DIRV:
         r = right_vec(direction)
@@ -154,6 +160,7 @@ def analyse(g, w, h, px, direction, cls):
                         cells = [P[0]['cells'][i] for i in part_idx]
                         cx = sum(i % w for i in cells) / len(cells); cy = sum(i // w for i in cells) / len(cells)
                         d = dict(P[0]); d.update(cells=cells, n=len(cells), cx=cx, cy=cy, split=True); info.append(d)
+    if cls == 'goalie': goalie_colour_parts(g, w, h, px, info, y0, bh, tr, direction)
     return dict(comps=info, tcx=tcx, tcy=tcy, y0=y0, y1=y1, bh=bh)
 
 def sides(a, direction):
@@ -181,6 +188,39 @@ def sides(a, direction):
         sep = proj(hi) - proj(lo)
         conf[part] = min(0.95, 0.45 + 0.12 * sep) if len(P) == 2 else min(0.8, 0.3 + 0.12 * sep)
     return conf
+
+# Hard constraints (Abdul, GEO-45): one contiguous region per part (per side for skates, gloves, pads); at most two eyes.
+# Connectivity is 8-neighbour: sprite outlines, boots and the stick are drawn with 1-px diagonal strokes that 4-connectivity would cut into
+# separate pieces, and the sprites have no thin gaps between different parts that 8-connectivity would wrongly bridge (a pad touching a
+# glove is told apart by colour or by the lateral split, not by connectivity).
+LIMIT = {'skate': 1, 'glove': 1, 'pad': 1, 'mask': 1, 'tape': 1, 'eye': 2}   # per side when the part has a side (eye: 2 in total)
+PER_SIDE = ('skate', 'glove', 'pad')
+
+def enforce(a, w, h):
+    """whole components only: keep the best component per part (and side), leave the rest unassigned and report them."""
+    dropped = []
+    for c in a['comps']:                      # a component must itself be one 8-connected piece (splits can leave a stray pixel)
+        if not c['part']: continue
+        m = [0] * (w * h)
+        for i in c['cells']: m[i] = 1
+        pieces = comps(w, h, m)
+        if len(pieces) > 1:
+            pieces.sort(key=len, reverse=True)
+            for extra in pieces[1:]:
+                a['comps'].append(dict(c, cells=extra, n=len(extra), part=None, src='piece'))
+            c['cells'] = pieces[0]; c['n'] = len(pieces[0])
+            for extra in pieces[1:]: dropped.append((c['part'], len(extra), 'detached piece'))
+    groups = collections.defaultdict(list)
+    for c in a['comps']:
+        if c['part']: groups[(c['part'], c.get('side') if c['part'] in PER_SIDE else None)].append(c)
+    for (part, side), cs in groups.items():
+        keep = LIMIT[part]
+        if len(cs) > keep:
+            cs.sort(key=lambda c: c['n'], reverse=True)
+            for c in cs[keep:]:
+                dropped.append((part, c['n'], 'second component')); c['part'] = None
+    a['dropped'] = dropped
+    return dropped
 
 def runs_of(cells):
     cells = sorted(cells); out = []
@@ -225,8 +265,8 @@ def detect_game(g):
         a = analyse(g, w, h, px, d, cls)
         if not a or not any(c['part'] for c in a['comps']):
             out[f] = dict(status='auto', conf=0.0, flags=['no black pixels found'], px={}, dir=d, why='no black component'); continue
-        pc = sides(a, d)
-        an[f] = dict(a=a, d=d, w=w, h=h, pc=pc, dsrc=dsrc, how=how, orient=orient, cls=cls)
+        pc = sides(a, d); enforce(a, w, h)
+        an[f] = dict(g=g, a=a, d=d, w=w, h=h, pc=pc, dsrc=dsrc, how=how, orient=orient, cls=cls)
     return tags, frames, out, an
 
 def sequence_pass(g, an):
@@ -324,11 +364,12 @@ def finalise(g, tags, an, out):
             else:
                 sub = {'skate': 'skate_' + c.get('side', 'R'), 'glove': 'glove_' + c.get('side', 'R'), 'tape': 'stick_tape', 'eye': 'eye'}[p]
             pxm[sub] += c['cells']
-        unassigned = sum(c['n'] for c in a['comps'] if not c['part'])
+        for part, n, why in a.get('dropped', []): flags.append('%s: %s of %d px left unassigned (one contiguous region per part)' % (part, why, n)); conf *= 0.95
+        unassigned = sum(c['n'] for c in a['comps'] if not c['part'] and c.get('src') != 'colour' and not (e['cls'] == 'goalie' and e['g'] == '95pc'))
         if unassigned: flags.append('%d black px left unassigned' % unassigned); conf *= 0.9
         out[f] = dict(status='auto', conf=round(max(0.0, min(1.0, conf)), 3), flags=flags, dir=e['d'], dir_how=e['how'],
                       px={k: runs_of(v) for k, v in sorted(pxm.items())},
-                      left_over=runs_of([i for c in a['comps'] if not c['part'] for i in c['cells']]))
+                      left_over=runs_of([i for c in a['comps'] if not c['part'] and c.get('src') != 'colour' for i in c['cells']]))
     return out
 
 def main():

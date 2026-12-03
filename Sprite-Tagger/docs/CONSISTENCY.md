@@ -738,3 +738,8 @@ draw-path functions and remap table above.
 
 Palettes and classes (the palette phases add the SNES side), 95 SNES and 92 Genesis (read-only repos), the
 94S C port (it reads the ROM tables at run time, so it has no separate table to compare).
+
+### Contiguity and the editor (GEO-45 step 1, redo)
+- Hard rule per frame: right glove, left glove, stick tape, mask, catcher, blocker, left pad and right pad are each one 8-connected region or absent; eyes at most two; skates one region per foot. 8-connectivity because outlines, boots and sticks are 1-px diagonal strokes. Extra components are left unassigned and flagged; `scripts/subzones_eval.py` re-verifies and reports violations (0).
+- Goalie parts come from colour zones: PC pads 164, mask 184-189 (164 shared), glove 147-152; Genesis/SNES 33 for mask and pads (33 is also skate blade, so the bottom of the sprite is excluded for pads), `data/subzones_stats.json` lists goalie flagged and unassigned counts.
+- The detail editor is the Colour Zones editor in sub-zone mode (parts as sub-names, pixel tints, no labels on the canvas).

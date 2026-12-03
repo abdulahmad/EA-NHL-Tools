@@ -39,16 +39,42 @@ def main():
                                        check=sum(0.5 <= c < 0.7 for c in confs), likely=sum(c >= 0.7 for c in confs),
                                        flagged_below=rb, no_black=sum(1 for e in d['frames'].values() if not e['px']))
         stats['per_sub'][NAME[g]] = {s: dict(frames=cnt[s], pixels=px[s]) for s in sorted(cnt)}
+    # ---- hard constraints: independent re-check of the stored regions (8-connected pieces per sub-zone and frame)
+    sch = J('data/subzones_schema.json')['subs']; viol = {}; cviol = 0
+    for g in GAMES:
+        w_of = {f: v['w'] for f, v in frames[g]['frames'].items()}; tg = J('data/%s.tags.json' % g)['frames']
+        per = collections.Counter(); regions = collections.Counter()
+        for f, e in det[g]['frames'].items():
+            w = w_of[f]; cls = (tg.get(f, {}).get('class') or {}).get('value')
+            for sub, runs in e['px'].items():
+                cells = set(i for s, n in runs for i in range(s, s + n)); seen = set(); k = 0
+                for s0 in cells:
+                    if s0 in seen: continue
+                    k += 1; st = [s0]; seen.add(s0)
+                    while st:
+                        i = st.pop(); x, y = i % w, i // w
+                        for dy in (-1, 0, 1):
+                            for dx in (-1, 0, 1):
+                                xx = x + dx
+                                if 0 <= xx < w:
+                                    j = (y + dy) * w + xx
+                                    if j in cells and j not in seen: seen.add(j); st.append(j)
+                regions[sub] += 1
+                if k > (2 if sub == 'eye' else 1): per[sub] += 1
+                if cls not in (sch[sub].get('for') or [cls]): cviol += 1
+        viol[NAME[g]] = dict(frames_checked=len(det[g]['frames']), regions_checked=sum(regions.values()), violations_per_part={s: per.get(s, 0) for s in sch}, total=sum(per.values()))
+    stats['constraints'] = dict(rule='one 8-connected region per sub-zone and frame (eye: at most two); player/goalie parts on the right class', per_game=viol, wrong_class_parts=cviol,
+                                total_violations=sum(v['total'] for v in viol.values()) + cviol)
     # ---- goalie frames only
     stats['goalies'] = {}
     for g in GAMES:
-        tg = J('data/%s.tags.json' % g)['frames']; cnt = collections.Counter(); px = collections.Counter(); n = 0; confs = []
+        tg = J('data/%s.tags.json' % g)['frames']; cnt = collections.Counter(); px = collections.Counter(); n = 0; confs = []; flagged = unas = nopart = 0
         for f, e in det[g]['frames'].items():
             if (tg.get(f, {}).get('class') or {}).get('value') != 'goalie': continue
-            n += 1; confs.append(e['conf'])
+            n += 1; confs.append(e['conf']); flagged += bool(e.get('flags')); unas += any('unassigned' in x or 'left over' in x or 'left_over' in x for x in e.get('flags', [])); nopart += not any(s in e['px'] for s in ('mask','pad_R','pad_L','catcher','blocker'))
             for s, r in e['px'].items(): cnt[s] += 1; px[s] += sum(x[1] for x in r)
         stats['goalies'][NAME[g]] = dict(frames=n, review_first=sum(c < 0.5 for c in confs), check=sum(0.5 <= c < 0.7 for c in confs),
-                                         likely=sum(c >= 0.7 for c in confs), per_sub={s: dict(frames=cnt[s], pixels=px[s]) for s in sorted(cnt)})
+                                         likely=sum(c >= 0.7 for c in confs), flagged_frames=flagged, frames_with_unassigned_pixels=unas, frames_without_any_goalie_part=nopart, per_sub={s: dict(frames=cnt[s], pixels=px[s]) for s in sorted(cnt)})
     # ---- Abdul's labels
     z = J('data/94g.zones.json')['labels']; M = {'s1': 'glove_L', 's2': 'glove_R', 's3': 'skate_L', 's4': 'skate_R', 's5': 'eye', 's6': 'eye'}
     tot = hit = 0; per = {}
