@@ -1,5 +1,5 @@
 """Headless check of the 95 PC exclusive subset and the Animation Map view + samples
-29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png, 45_unsaved_prompt.png, 46_95pc_shadow_helmet.png (1000 px wide), 47_95pc_eyes_frame64.png (1000 px wide), 48_anim_map_95pc_source.png, 49_anim_map_94s_source.png, 50_snesguide_on_genesis.png (1000 px wide), 51_snes_goalie_before_after.png (1000 px wide), 52_snes_goalie_index_overlay.png (1000 px wide), 53_grid_94s_546_gready.png, 54_grid_94s_534_goalie.png, 55_grid_95pc_418_gready.png, 56_anim_name_conflicts.png, 57_anim_name_reasons.png, 58_anim_name_rename_scope.png, 59_goalie_port_before_after.png, 60_grid_95pc_406_gready_N.png, 61_grid_94s_534_gready_N.png, 62_grid_95pc_369_anthem.png, 63_legend_95pc_369_anthem.png, 64_goalie_map_add_before_after.png, 65_grid_95pc_193_celebrate.png, 66_legend_95pc_193_celebrate.png, 67_grid_94s_194_celebrate.png, 68_legend_94s_194_celebrate.png, 69_146_to_35_before_after.png, 70_arm_zone_35_stripes_before_after.png, 71_goalie_mask_lighter_before_after.png, 72_goalie_arm_35_before_after.png, 73_goalie_stripes_yoke.png, 74_snes_38_45_socks.png, 75_guide_palettes_players.png, 76_guide_palettes_goalies.png, 77_94s_194_gpcguide_grid.png, 78_95pc_193_gpcguide_grid.png (1000 px wide).
+29_95pc_exclusives.png, 30_anim_map_linked.png, 31_anim_map_spf.png, 38_anim_map_loose_frames.png, 41_anim_map_team_palette.png, 42_anim_map_object_palettes.png, 43_anim_map_dropdown_preview.png, 44_anim_map_preview_progress.png, 45_unsaved_prompt.png, 46_95pc_shadow_helmet.png (1000 px wide), 47_95pc_eyes_frame64.png (1000 px wide), 48_anim_map_95pc_source.png, 49_anim_map_94s_source.png, 50_snesguide_on_genesis.png (1000 px wide), 51_snes_goalie_before_after.png (1000 px wide), 52_snes_goalie_index_overlay.png (1000 px wide), 53_grid_94s_546_gready.png, 54_grid_94s_534_goalie.png, 55_grid_95pc_418_gready.png, 56_anim_name_conflicts.png, 57_anim_name_reasons.png, 58_anim_name_rename_scope.png, 59_goalie_port_before_after.png, 60_grid_95pc_406_gready_N.png, 61_grid_94s_534_gready_N.png, 62_grid_95pc_369_anthem.png, 63_legend_95pc_369_anthem.png, 64_goalie_map_add_before_after.png, 65_grid_95pc_193_celebrate.png, 66_legend_95pc_193_celebrate.png, 67_grid_94s_194_celebrate.png, 68_legend_94s_194_celebrate.png, 69_146_to_35_before_after.png, 70_arm_zone_35_stripes_before_after.png, 71_goalie_mask_lighter_before_after.png, 72_goalie_arm_35_before_after.png, 73_goalie_stripes_yoke.png, 74_snes_38_45_socks.png, 75_guide_palettes_players.png, 76_guide_palettes_goalies.png, 77_94s_194_gpcguide_grid.png, 78_95pc_193_gpcguide_grid.png, 79_arm_stripe_mediums_before_after.png (1000 px wide).
 Needs serve.py on 127.0.0.1:8765 and playwright. Save requests are intercepted, so nothing on disk changes."""
 import os,glob,json
 from PIL import Image,ImageDraw,ImageFont
@@ -154,7 +154,7 @@ ok(im51.size[0]<=1000,'sample 51 is at most 1000 px wide %s'% (im51.size,))
 shot52=os.path.join(OUT,'52_snes_goalie_index_overlay.png')
 im52=Image.open(shot52)
 ok(im52.size[0]<=1000,'sample 52 is at most 1000 px wide %s'% (im52.size,))
-for num,fn in ((53,'53_grid_94s_546_gready.png'),(54,'54_grid_94s_534_goalie.png'),(55,'55_grid_95pc_418_gready.png'),(56,'56_anim_name_conflicts.png'),(57,'57_anim_name_reasons.png'),(58,'58_anim_name_rename_scope.png'),(59,'59_goalie_port_before_after.png'),(60,'60_grid_95pc_406_gready_N.png'),(61,'61_grid_94s_534_gready_N.png'),(62,'62_grid_95pc_369_anthem.png'),(63,'63_legend_95pc_369_anthem.png'),(64,'64_goalie_map_add_before_after.png'),(65,'65_grid_95pc_193_celebrate.png'),(66,'66_legend_95pc_193_celebrate.png'),(67,'67_grid_94s_194_celebrate.png'),(68,'68_legend_94s_194_celebrate.png'),(69,'69_146_to_35_before_after.png'),(70,'70_arm_zone_35_stripes_before_after.png'),(71,'71_goalie_mask_lighter_before_after.png'),(72,'72_goalie_arm_35_before_after.png'),(73,'73_goalie_stripes_yoke.png'),(74,'74_snes_38_45_socks.png'),(75,'75_guide_palettes_players.png'),(76,'76_guide_palettes_goalies.png'),(77,'77_94s_194_gpcguide_grid.png'),(78,'78_95pc_193_gpcguide_grid.png')):
+for num,fn in ((53,'53_grid_94s_546_gready.png'),(54,'54_grid_94s_534_goalie.png'),(55,'55_grid_95pc_418_gready.png'),(56,'56_anim_name_conflicts.png'),(57,'57_anim_name_reasons.png'),(58,'58_anim_name_rename_scope.png'),(59,'59_goalie_port_before_after.png'),(60,'60_grid_95pc_406_gready_N.png'),(61,'61_grid_94s_534_gready_N.png'),(62,'62_grid_95pc_369_anthem.png'),(63,'63_legend_95pc_369_anthem.png'),(64,'64_goalie_map_add_before_after.png'),(65,'65_grid_95pc_193_celebrate.png'),(66,'66_legend_95pc_193_celebrate.png'),(67,'67_grid_94s_194_celebrate.png'),(68,'68_legend_94s_194_celebrate.png'),(69,'69_146_to_35_before_after.png'),(70,'70_arm_zone_35_stripes_before_after.png'),(71,'71_goalie_mask_lighter_before_after.png'),(72,'72_goalie_arm_35_before_after.png'),(73,'73_goalie_stripes_yoke.png'),(74,'74_snes_38_45_socks.png'),(75,'75_guide_palettes_players.png'),(76,'76_guide_palettes_goalies.png'),(77,'77_94s_194_gpcguide_grid.png'),(78,'78_95pc_193_gpcguide_grid.png'),(79,'79_arm_stripe_mediums_before_after.png')):
     im=Image.open(os.path.join(OUT,fn))
     ok(im.size[0]<=1000,'sample %d is at most 1000 px wide %s'%(num,im.size))
 LS=json.load(open(os.path.join(ROOT,'palettes','locked_stock.json')))['games']
@@ -169,12 +169,14 @@ ok(len(_AM)==2007 and sum(1 for l in _AM if l['state']=='approved')==151,
    'anim_map.json still has 2007 links, 151 approved (GEO-43 rename moved ids only)')
 _rc=subprocess.run([sys.executable,os.path.join(ROOT,'scripts','anim_name_conflicts.py'),'--check'],capture_output=True,text=True)
 ok(_rc.returncode==0 and _rc.stdout.startswith('0 conflicts'),'approved SPA links: 0 name conflicts (%s)'%_rc.stdout.strip().splitlines()[0])
-ok(GM['pc_to_snes']['146']==35 and all(GM['pc_to_snes'][str(i)]==35 for i in (153,154,155,156,157,158))
-   and GM['pc_to_snes']['145']==42 and GM['pc_to_snes']['151']==34 and GM['pc_to_snes']['152']==34
+ok(GM['pc_to_snes']['146']==35 and all(GM['pc_to_snes'][str(i)]==35 for i in (153,155,156,157,158))
+   and GM['pc_to_snes']['154']==40 and GM['pc_to_snes']['148']==41
+   and GM['pc_to_snes']['145']==42 and GM['pc_to_snes']['151']==42 and GM['pc_to_snes']['152']==34
    and GM['pc_to_snes']['164']==33 and not GM.get('tentative') and not GM.get('held')
-   and GM['snes_primary']['42']=='145' and GM['snes_primary']['35']=='157'
+   and GM['snes_primary']['42']=='145' and GM['snes_primary']['35']=='157' and GM['snes_primary']['40']=='185'
+   and '41' not in GM['snes_primary']
    and GM['pc_to_snes']['161']==45 and GM['snes_primary']['45']=='161',
-   'goalie map: 146→35 is a fact, 153-158→35, 157 supplies slot 35; glove 145/151/152 and pads 164 unchanged %s'%GM['pc_to_snes'])
+   'goalie map: 148→41, 151→42, 154→40; 153 and 155-158 stay 35; 157/185/145 supply 35/40/42; 152 stays 34 %s'%GM['pc_to_snes'])
 ok(sorted(GM['parts']['glove']['indices'])==[144,145,146,147,148,149,150,151,152]
    and not GM['parts']['glove'].get('uncertain') and GM['parts']['glove']['status']=='confirmed',
    'goalie glove set is 144-152, uncertainty cleared %s'%GM['parts']['glove'])
@@ -182,8 +184,9 @@ ok(sorted(GM['parts']['arm']['indices'])==[153,154,155,156,157,158] and GM['part
    'goalie arm set is 153-158 %s'%GM['parts']['arm']['indices'])
 ok(p2s['33']==[36,36,36] and p2s['42']==[211,105,47],
    'shared 95 PC guide → 94S port is unchanged for players: 33=%s 42=%s'%(p2s['33'],p2s['42']))
-ok(s2p['164']!=[36,36,36] and s2p['151']!=[0,0,0],
-   'shared 94S guide → 95 PC port is unchanged for players: 164=%s 151=%s'%(s2p.get('164'),s2p.get('151')))
+ok(s2p['164']!=[36,36,36] and s2p['148']==SGUIDE['41'] and s2p['151']==SGUIDE['42'] and s2p['154']==SGUIDE['40']
+   and s2p['147']==SGUIDE['41'] and s2p['153']==SGUIDE['40'] and s2p['157']==SGUIDE['35'],
+   'shared 94S guide → 95 PC port: 148/151/154 are 41/42/40, rest of arm 35, light/dark stripe families unchanged 148=%s 151=%s 154=%s'%(s2p.get('148'),s2p.get('151'),s2p.get('154')))
 ok(LS['94S']['colours']['34']==[0,0,0],'locked SNES 34 is still black')
 ok(164 in GM['parts']['pads']['indices'] and 189 in GM['parts']['mask']['indices']
    and 147 in GM['parts']['blocker']['indices'] and 151 in GM['parts']['glove']['indices']
@@ -696,13 +699,14 @@ with sync_playwright() as p:
     pg.select_option('#palmode','gpcguide');ok(pg.evaluate("()=>S.pal[44]")==json.load(open(os.path.join(ROOT,'palettes','port_pcguide_to_94s.json')))['colours']['44'],'tagger: 94S with the 95 PC guide uses port_pcguide_to_94s')
     pc164=json.load(open(os.path.join(ROOT,'zones','pc95.json')))['entries'][164]['rgb']
     pc145=json.load(open(os.path.join(ROOT,'zones','pc95.json')))['entries'][145]['rgb']
-    gpcg=pg.evaluate("()=>({p33:S.pal[33],g33:S.palGoalie[33],p42:S.pal[42],g42:S.palGoalie[42],p34:S.pal[34],g34:S.palGoalie[34],p35:S.pal[35],g35:S.palGoalie[35],g41:S.palGoalie[41],p45:S.pal[45],g45:S.palGoalie[45],g40:S.palGoalie[40],g38:S.palGoalie[38]})")
+    gpcg=pg.evaluate("()=>({p33:S.pal[33],g33:S.palGoalie[33],p42:S.pal[42],g42:S.palGoalie[42],p34:S.pal[34],g34:S.palGoalie[34],p35:S.pal[35],g35:S.palGoalie[35],p41:S.pal[41],g41:S.palGoalie[41],p45:S.pal[45],g45:S.palGoalie[45],g40:S.palGoalie[40],g38:S.palGoalie[38]})")
     ok(gpcg['p33']==[36,36,36] and gpcg['g33']==pc164 and gpcg['p42']!=gpcg['g42'] and gpcg['g42']==pc145
        and gpcg['p34']==[0,0,0] and gpcg['g34']==[0,0,0]
        and gpcg['p35']==gpcg['g35']==PCZ[157] and gpcg['g35']!=PCZ[146]
        and gpcg['p45']==PCZ[162] and gpcg['g45']==PCZ[161] and gpcg['g45']!=gpcg['p45']
-       and gpcg['g40']==PCZ[185] and gpcg['g38']==PCZ[163],
-       '94S gpcguide: player 33 stays blade grey, goalie 33 is PC 164, 42 is PC 145, 34 stays locked black, 35 is arm red 157 on players and goalies %s'%gpcg)
+       and gpcg['g40']==PCZ[185] and gpcg['g38']==PCZ[163]
+       and gpcg['p41']==PCZ[160] and gpcg['g41']==PCZ[148] and gpcg['g41']!=gpcg['p41'],
+       '94S gpcguide: player 33 stays blade grey, goalie 33 is PC 164, 42 is PC 145, 34 stays locked black, 35 is arm red 157, goalie 41 is PC 148 (player 41 stays 160) %s'%gpcg)
     gslots=pg.evaluate("()=>{const p=S.palGoalie,o={};for(let i=33;i<=47;i++)o[i]=p[i];return o}")
     ok(len({tuple(gslots[str(i)]) for i in range(33,48)})==15,
        '94S gpcguide goalie team slots 33-47 are unique colours %s'%gslots)
@@ -712,16 +716,18 @@ with sync_playwright() as p:
     pg.goto(U+'?game=95PC');pg.wait_for_selector('.cell',timeout=30000);pg.select_option('#palmode','snesguide')
     sg33=json.load(open(os.path.join(ROOT,'palettes','snes94_guide.json')))['colours']['33']
     sg42=json.load(open(os.path.join(ROOT,'palettes','snes94_guide.json')))['colours']['42']
-    pcc=pg.evaluate("()=>({p164:S.pal[164],g164:S.palGoalie[164],p145:S.pal[145],g145:S.palGoalie[145],p151:S.pal[151],g151:S.palGoalie[151],p0:S.pal[0],g0:S.palGoalie[0],p146:S.pal[146],g146:S.palGoalie[146],p153:S.pal[153],g153:S.palGoalie[153],g154:S.palGoalie[154],g155:S.palGoalie[155],g156:S.palGoalie[156],g157:S.palGoalie[157],g158:S.palGoalie[158],g147:S.palGoalie[147],g185:S.palGoalie[185],p161:S.pal[161],g161:S.palGoalie[161],g162:S.palGoalie[162],p45ok:1})")
+    pcc=pg.evaluate("()=>({p164:S.pal[164],g164:S.palGoalie[164],p145:S.pal[145],g145:S.palGoalie[145],p148:S.pal[148],g148:S.palGoalie[148],p151:S.pal[151],g151:S.palGoalie[151],p0:S.pal[0],g0:S.palGoalie[0],p146:S.pal[146],g146:S.palGoalie[146],p153:S.pal[153],g153:S.palGoalie[153],p154:S.pal[154],g154:S.palGoalie[154],g155:S.palGoalie[155],g156:S.palGoalie[156],g157:S.palGoalie[157],g158:S.palGoalie[158],g147:S.palGoalie[147],g185:S.palGoalie[185],p161:S.pal[161],g161:S.palGoalie[161],g162:S.palGoalie[162],p45ok:1})")
     MASK=GM['goalie_snes_guide_colours']['colours']['33']
-    ok(MASK==[252,252,252] and MASK!=sg33 and pcc['g164']==MASK and pcc['p164']!=pcc['g164'] and pcc['g145']==sg42 and pcc['g151']==[0,0,0] and pcc['g0']==[0,0,0]
+    ok(MASK==[252,252,252] and MASK!=sg33 and pcc['g164']==MASK and pcc['p164']!=pcc['g164'] and pcc['g145']==sg42 and pcc['g0']==[0,0,0]
        and pcc['p146']==pcc['g146']==SGUIDE['35'] and pcc['p145']==SGUIDE['35']
-       and pcc['p151']!=[0,0,0]
-       and all(pcc['g'+str(i)]==SGUIDE['35'] for i in (153,154,155,156,157,158))
+       and pcc['p148']==pcc['g148']==SGUIDE['41']
+       and pcc['p151']==pcc['g151']==SGUIDE['42'] and pcc['g151']!=[0,0,0]
+       and pcc['p154']==pcc['g154']==SGUIDE['40']
+       and all(pcc['g'+str(i)]==SGUIDE['35'] for i in (153,155,156,157,158))
        and pcc['p153']==SGUIDE['40'] and pcc['p153']!=pcc['g153']
        and pcc['g147']!=SGUIDE['35'] and pcc['g185']==SGUIDE['40']
        and pcc['g161']==SGUIDE['45'] and pcc['p161']!=pcc['g161'],
-       '95 PC snesguide: goalie 164 (pads / mask, SNES 33) is the lighter goalie colour, player 33 stays blade grey, 145 is SNES 42, 0/151 are locked 34, 146 is SNES 35 on players and goalies %s'%pcc)
+       '95 PC snesguide: 148/151/154 are 41/42/40 on players and goalies, 153 and 155-158 stay 35 on goalies, 0 stays locked 34, 146 is SNES 35 %s'%pcc)
 
     # ---------- unsaved-work prompt (views, game, beforeunload) ----------
     pg.goto(U+'?game=94G');pg.wait_for_selector('.cell',timeout=30000)

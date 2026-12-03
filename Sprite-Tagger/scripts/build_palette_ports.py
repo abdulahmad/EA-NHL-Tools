@@ -100,7 +100,11 @@ def main():
             'note':('Clear 95 PC equivalents for SNES 40/42/41. Genesis top and bottom waist, '
                     'and a unique Genesis middle-stripe index, stay ambiguous: the one Genesis '
                     'waist band is ramp B (PC waist 2); PC waist 1 is jersey D and waist 3 is '
-                    'pants A; colour C is already the yoke (SNES 38).'),
+                    'pants A; colour C is already the yoke (SNES 38). On both the player port '
+                    'and the goalie map (2 Dec 2026), the arm-stripe mediums are PC 148 → SNES 41, '
+                    '151 → 42 and 154 → 40. The rest of the arm stays 35. Light/dark of each '
+                    'arm-stripe band stay in these family lists on the shared player port; the '
+                    'goalie map sends only the mediums to 40/41/42 (153, 155-158 stay 35).'),
             '40':{
                 'role':'top arm stripe / top waist stripe / top sock stripe / side pant front stripe',
                 'pc':{'arm stripe 1':[153,154,155],'waist 1':[168,169,170],
