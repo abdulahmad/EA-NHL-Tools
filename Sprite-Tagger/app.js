@@ -44,6 +44,7 @@ function setData(t,f,z){
   S.tags=t;S.zones=z;S.frames={};
   for(const[k,v]of Object.entries(f.frames)){const b=atob(v.b64),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);S.frames[k]={w:v.w,h:v.h,px:a}}
   S.zname={};for(const e of z.entries)S.zname[e.index]=e;
+  if(typeof applyZoneNames==='function')applyZoneNames();
   if(!S.palPicked)$('#palmode').value=z.game==='95PC'?'pcguide':z.game==='94S'?'snesguide':'abdulgen';if(palAvail($('#palmode').value))$('#palmode').value='groups';setPal();
   S.tr=z.transparent;
   // Baseline text of the tag file as loaded: Save only rewrites it when a tag really changed (never just reformats it).
@@ -82,6 +83,7 @@ async function loadPalettes(){
   // XPAL[mode][system] = {index: rgb}; system G = Genesis values (94G, 93G), S = 94S, P = 95 PC
   XP.xpal={abdulgen:{G:XP.abdulgen,S:idx(a2s),P:viaPC(XP.abdulgen)},gpcguide:{G:XP.gpcguide,S:idx(p2s),P:pcg},
     snesguide:{G:idx(s2g),S:idx(sg),P:idx(s2p)}};
+  const znames=await g('data/colour_zone_map.json');XP.zoneNames=(znames&&znames.names)||null;
 }
 function sysOf(game){return game==='94S'?'S':game==='95PC'?'P':'G'}
 const GENMODES=['gguide','gteam','abdulgen','gpcguide'];
@@ -677,7 +679,7 @@ $('#helpbtn').onclick=()=>(typeof CM!=='undefined'&&CM.open)?cmHelp():(typeof AM
  '<li><b>Zoom a frame</b>: double-click or <kbd>Z</kbd> (not Ctrl+Z, which is Undo). Hover pixels to see their palette zone. <kbd>\u2190</kbd>/<kbd>\u2192</kbd> step frames.</li>'+
  '<li><b>Colour Zones</b> (toolbar button, Genesis sets): many sprites at up to 48x, highlight palette zones, name what is inside each zone, and label pixels with pencil / rectangle / polygon / magic select. Its <b>Help</b> (same button while the view is open) lists the keys. Saved to <code>data/&lt;game&gt;.zones.json</code>, not the tag file. Zone and sub-names are game-wide. <b>Left / right always means the player\'s own body side</b>, not the screen side, also on mirrored or flipped frames.</li>'+
  '<li><b>Animation Map</b> (toolbar button): link SPA animations and SPF frame groups across 93G, 94G, 94S and 95 PC. Links are transitive (inferred through a chain); SPA links suggest SPF and frame links and the other way round. Saved to <code>data/anim_map.json</code>. Its <b>Help</b> explains it.</li>'+
- '<li><b>Colour map</b> (toolbar button): assign each SNES and Genesis colour index to one 95 PC zone. Prefills come from the existing zone and backport tables; you correct them. Saved to <code>data/colour_zone_map.json</code>. Frame pixels and tags are not changed. Its <b>Help</b> (same button while the view is open) explains it.</li>'+
+ '<li><b>Colour map</b> (toolbar button): map each 95 PC colour zone to one 94 Genesis or 94 SNES zone (many PC zones may share one console zone). The selector at the top says which mapping you are editing. Saved to <code>data/colour_zone_map.json</code>. Frame pixels and tags are not changed. Its <b>Help</b> (same button while the view is open) explains it.</li>'+
  '<li><b>95 PC</b> shows only its exclusives: the frames with no 94G equivalent (see <code>data/95pc.exclusives.json</code>). The other frames stay in the tag file, just hidden.</li>'+
  '<li><b>Size</b>: slider (up to 16x) or <kbd>Ctrl</kbd>+wheel. Scroll to pan. For more zoom use Colour Zones (48x).</li>'+
  '<li><b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd> or <kbd>Cmd</kbd>+<kbd>S</kbd>) writes data/*.tags.json (only if a tag changed), data/*.zones.json (only if zone names or labels changed), data/anim_map.json and data/colour_zone_map.json (only if those maps changed) through serve.py. It works even when a text field is focused and stops the browser\'s save-page dialog. Then commit with git.</li></ul>');

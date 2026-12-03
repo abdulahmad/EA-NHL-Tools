@@ -85,6 +85,8 @@
     minus: P('M5 12h14'),
     desel: P('M4 4h16v16H4zM8.5 8.5l7 7M15.5 8.5l-7 7'),
     palette: P('M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a4 4 0 0 0 4-4c0-5-4-10-9-10zM7.5 11v.01M10 7.5v.01M14.5 7.5v.01'),
+    // Sprite Tagger: Colour map (many 95 PC swatches to one console zone)
+    cmap: P('M3 4h3.8v3.8H3zM7.6 4h3.8v3.8H7.6zM3 8.6h3.8V12.4H3zM7.6 8.6h3.8V12.4H7.6zM13 8.2h3M14.4 6.6L17.2 8.5 14.4 10.4M18 5.5h4.5v7H18z'),
     person: P('M8.5 7.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5'),
     goalie: P('M6 4h12l1 7c0 5-3 9-7 9s-7-4-7-9zM9 10h6M9 14h6'),
     ban: P('M3.5 12a8.5 8.5 0 1 0 17 0 8.5 8.5 0 1 0-17 0M6 6l12 12'),
@@ -102,6 +104,8 @@
     [/^back to (the )?sheet|^sheet$/, 'grid2', 'Back to the sheet of frames'],
     [/^adjacency/, 'place', 'Which zones touch which'],
     [/^animation map/, 'film', 'Animation Map: link animations across games'],
+    [/^colour map$/, 'cmap', 'Colour map: map each 95 PC colour zone to a 94 Genesis or 94 SNES zone'],
+    [/^download colour map/, 'download', 'Download the colour-zone map'],
     [/^parts$/, 'parts', 'Review the detected sub-zones of the black colour zone'],
     [/^skeleton/, 'skeleton', 'Skeleton viewer: fitted 3D skeleton over the animation'],
     [/^model$/, 'model', 'Model viewer: the 3D models playing every animation'],
