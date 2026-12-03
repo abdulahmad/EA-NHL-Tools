@@ -884,3 +884,40 @@ Both 95 PC animations have all 8 directions. Unique frames pair 1:1 with the 93G
 - The viewer shows the Nov 2026 model's per-frame fitted poses (`3D-Player-Model-EXPERIMENTAL/nhl95pc/v5_mesh/fit6r.json`, built with `scripts/tmpl.py`) for 18 sprites. Frame numbers there count from 1; the tagger and the viewer count from 0 (frame n there is n-1 here). A frame with no fitted pose shows no model; no pose is invented for it.
 - SPA names, frame lists and times come from `data/anims_95pc.json` (NHL95PC SPAtab, names from NHL9XStudio `frames95pc.asm`); nothing is renamed.
 - The old model's camera pitch is 25 deg; the viewer uses the tagger squash 0.45 (sin 25 deg = 0.42), so outlines differ by under a pixel.
+
+
+## Human tags are final
+
+Abdul: every tag he set is final — orientation, direction, class, and links. Auto, table, model, shape and visual guesses only fill frames he has not tagged. Tags and frame pixels are never rewritten by the pipeline.
+
+The resolver is `scripts/tags_final.py` (stable API, also used by the exclusive-colour pipeline and available to later work such as the 3D model in `/workspace/geo49` and 94S work in `/workspace/geo52`):
+
+- `final(game, frame, field)` — `{value, human, src, conf, auto, firm}` for `direction`, `orientation` or `class`
+- `direction` / `orientation` / `klass` — the resolved value (human first, else the existing auto value)
+- `faces_away(game, frame)` — final direction is in `AWAY_DIRS` (`N`, `NE`, `NW`)
+- `human_frame_pairs()` / `linked` / `rejected` — approved and rejected Animation Map links; suggested auto guesses are ignored
+- `disagreements(game, field)` — frames where his value differs from the auto value stored next to it
+
+`AWAY_DIRS` is measured on his 95 PC direction tags (`NHL-exclusive-sprites-PC-colors/training_final3m/validate_crest_rule.json`): 40 human-tagged player frames facing `N` / `NE` / `NW` hold 0 crest pixels (index 192–244). `E` / `SE` / `S` / `SW` / `W` hold 1–3%. Auto or table "away" tags are not used for the hard crest rule: 30 auto-away 95 PC frames carry 410 real crest pixels.
+
+### Consumers
+
+| Consumer | What is now final |
+|---|---|
+| `scripts/detect_subzones.py` | The stored direction (already preferred). Census fallback on untagged frames prefers a partner he tagged and skips a pair he rejected. |
+| `scripts/genesis_stripes_ml.py` | Training pairs: a pair from an animation link he approved wins over the census pick; a pair he rejected is dropped. Direction / orientation / class still come from the tag file (human first). |
+| `scripts/skeleton3d.py` | `slot_dir`: his direction tag is the facing, not the animation-table slot. A bitmap shared by several slots keeps only the slot that is his tag. `link_frame` prefers an approved Animation Map link over a census guess. Orientation is `TF.orientation`. |
+| `scripts/lr_resplit.py` | Uses the 3D joints and facings produced above; no separate tag read. |
+| `scripts/avg_dir_skeleton.py` | Same (via `skeleton3d.build_poses`). |
+| `scripts/subzones_eval.py` | Class still comes from the tag file (human first). |
+| `scripts/build_tags.py` / `build_exclusives.py` / `spf_class.py` | Already kept human tags when refreshing auto tags. |
+| `NHL-exclusive-sprites-PC-colors/training_final3m/build_orientation.py` | Human direction replaces the SPA-table + visual facing (dir, body, yaw, crest). Human orientation is recorded as `orient`. |
+| `training_final3m/eval_and_build.py` + `crest_rule.py` | Hard crest rule: on a frame he tagged as facing away and not lying `face_up`, crest pixels (192–244) become the surrounding jersey. `face_up` is skipped because a player on his back can show the crest (held-out 94G 303, NW / face_up). Auto directions are not used. |
+| `training_final3m/tagfeat.py` | Direction / orientation features come from `tags_final` (current tag files), not the stale `tagdata/` copy. |
+| `pc_to_genesis_backport/round2_tags/bk_shade_tag.py` | Same, for 95 PC direction / orientation features. |
+| Animation Map / `data/anim_map.json` | Approved and rejected links are his decisions (including ones he approved from a suggestion). Suggested links stay guesses. |
+
+The 3D-model work on `sprite-tagger-model3d` should switch to `scripts/tags_final.py` for direction, orientation, class and approved links, instead of reading `tags.json` values on its own. Do not change that worktree from here.
+
+Held-out check of the crest rule (55 final3m 94G / 95 PC skater pairs, existing npy): after skipping `face_up`, the rule would overlap 11 real 95 PC crest pixels, all on 94G 636 (he tagged `N` / `in_between`; the 95 PC partner 628 is auto `S`, not a human tag). That is a partner-direction conflict, not evidence that a back view shows a crest. His 95 PC tags on `N` / `NE` / `NW` still have 0 crest pixels, upright and in_between.
+
