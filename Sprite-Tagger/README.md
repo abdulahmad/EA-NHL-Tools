@@ -56,8 +56,8 @@ Hover a sprite for its details at once (source animation tables, candidates, sha
 
 Open it with the **Parts** button in the header (next to Animation Map; it then reads *Back to sheet*), on 94G, 93G, 94S and 95 PC. It reviews a layer of **sub-zones** on top of the palette colour zones. Step 1 splits the **black** zone:
 
-- players: `skate_R`, `skate_L`, `skate_blade_R`, `skate_blade_L`, `glove_R`, `glove_L`, `stick_tape`, `eye` (black eye pixels only; step 2 splits eyes into right and left);
-- goalies: `catcher` (catching glove), `blocker`, `mask`, `pad_R`, `pad_L`, plus the same skates, skate blades, eyes and stick tape (no `glove_L` / `glove_R`). The catching glove is taken as the player's left hand (left-catching goalie, the usual case); a right-catching goalie is fixed with the brush.
+- players: `skate_R`, `skate_L`, `skate_blade_R`, `skate_blade_L`, `glove_R`, `glove_L`, `stick_tape`, `eye_R`, `eye_L`, `mouth`, `face`, `hand_R`, `hand_L`, `stick`, `helmet`, `yoke_inner`, `yoke_outer`, `waist_stripe`, `arm_stripe_R`, `arm_stripe_L`, `pant_stripe_R`, `pant_stripe_L`, `sock_stripe_R`, `sock_stripe_L`;
+- goalies: `catcher` (catching glove), `blocker`, `mask`, `pad_R`, `pad_L`, plus the same skates, skate blades, eyes, mouth, face, stick, helmet, yoke, stripes and stick tape (no `glove_L` / `glove_R` or bare hands). The catching glove is taken as the player's left hand (left-catching goalie, the usual case); a right-catching goalie is fixed with the brush.
 
 Right and left are always **the player's own**, not the screen's.
 
@@ -67,7 +67,7 @@ Right and left are always **the player's own**, not the screen's.
 
 ![Before and after the editor rebuild](samples/84_subzones_editor_before_after.png)
 
-**Contiguity (hard rules).** Per frame each of right glove, left glove, stick tape, mask, catcher, blocker, left pad and right pad is one 8-connected region or absent; eyes at most two; skates one region per foot. The detector assigns whole 8-connected components (8, because outlines, boots and sticks are 1-px diagonal strokes), keeps the best single component per part and leaves the rest unassigned and flagged. `python3 scripts/subzones_eval.py` counts violations per part (currently 0). Goalie mask, pads, catcher and blocker are also taken from their colour zones (PC 164/184-189/147-152, Genesis and SNES index 33). Stick tape exists on 94S and 95 PC only (Genesis tape is not a separate black), so 94G shows 0.
+**Contiguity (hard rules).** Per frame each named part is one 8-connected region or absent (one per side for L/R parts; one mouth, one face, one helmet). The stick may be several pieces where the hands cross it. Eyes are one right and one left. The detector assigns whole 8-connected components (8, because outlines, boots and sticks are 1-px diagonal strokes), keeps the best single component per part and leaves the rest unassigned and flagged. `python3 scripts/subzones_eval.py` counts violations per part (currently 0). Goalie mask, pads, catcher and blocker are also taken from their colour zones (PC 164/184-189/147-152, Genesis and SNES index 33). Stick tape exists on 94S and 95 PC only (Genesis tape is not a separate black), so 94G shows 0.
 
 ![Multi-frame approval](samples/81_subzones_multiframe_approval.png)
 
@@ -79,7 +79,13 @@ Right and left are always **the player's own**, not the screen's.
 
 ![Part checkboxes, Outline, Dim others, and Tint](samples/89_subzones_part_checkboxes_look.png)
 
-- Detections come from `python3 scripts/detect_subzones.py` (writes `data/subzones_<game>.auto.json`) using the direction and orientation tags, the animation sequences (left/right is kept consistent along each sequence), rotation matches in other games (`frame_matches.json`) and geometry (skates at the bottom, gloves at the arm ends, mask at the head, pads on the lower body, tape on the stick). Every frame gets a confidence 0-1; under 0.5 is flagged. Goalie detection is rougher than player detection (few black pixels per goalie frame): most goalie frames are flagged for review.
+![94G #22 eyes (the 45 pupils the component rule had missed)](samples/88_subzones_94g_22_eyes.png)
+
+![94G celebration frames: mouth, not an eye](samples/90_subzones_94g_mouth.png)
+
+![New parts overview, a few frames per game](samples/91_subzones_new_parts_overview.png)
+
+- Detections come from `python3 scripts/detect_subzones.py` (writes `data/subzones_<game>.auto.json`) using the direction and orientation tags, the animation sequences (left/right is kept consistent along each sequence), rotation matches in other games (`frame_matches.json`) and geometry (skates at the bottom, gloves at the arm ends, mask at the head, pads on the lower body, tape on the stick). Eyes are a pair on the same row in the upper face hole; a lone dark pixel below them is the `mouth` (same indexes as the pupils: Genesis/SNES 34 or 45, PC 0 or 140). The helmet is the cap above the face/collar (PC 190/191; Genesis/SNES 43/44, never the jersey). Stripes and yoke use SNES 40/41/42 and 38/45, and the matching 95 PC zones (including the arm-stripe remap 148→41, 151→42, 154→40). Genesis has no unique stripe indexes. Bare hands are skin on fight frames (93G exclusives; 94G fight frames are tagged exclude). Each part also gets a `conf_parts` score; spatial checks (blade under the skate, sock stripe above the skate, arm stripe by the glove, eyes in the face/helmet, pant stripe between waist and sock) raise or lower it. Every frame gets a confidence 0-1; under 0.5 is flagged. Goalie detection is rougher than player detection (few black pixels per goalie frame): most goalie frames are flagged for review.
 - **Save** writes `data/subzones_<game>.json` (per-frame status `approved` or `edited`; a frame not in it is `auto`). Frame pixels and tag files are never changed.
 - `data/subzones_schema.json` lists the sub-zones (with the classes each applies to) and the planned later steps, which reuse this mechanism. `python3 scripts/subzones_eval.py` writes `data/subzones_stats.json`. `scripts/sb_check.py` is the headless check; `scripts/subzones_sample_image.py` makes samples 80 and 83.
 
