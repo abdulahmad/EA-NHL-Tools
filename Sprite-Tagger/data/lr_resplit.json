@@ -1,0 +1,331 @@
+{
+ "about": "L/R overlap pass: touching or merged left/right parts re-split only when the leave-one-out 3D joints, the SPF-sequence neighbours and part adjacency all agree; else flagged.",
+ "games": {
+  "94G": {
+   "skate": {
+    "frames": 40,
+    "kind_touch": 25,
+    "flagged": 39,
+    "kind_merged": 15,
+    "fixed": 1,
+    "pixels_reassigned": 21
+   },
+   "sock_stripe": {
+    "frames": 45,
+    "kind_merged": 45,
+    "flagged": 40,
+    "fixed": 5,
+    "pixels_reassigned": 110
+   },
+   "skate_blade": {
+    "frames": 6,
+    "kind_merged": 5,
+    "flagged": 6,
+    "kind_touch": 1
+   },
+   "arm_stripe": {
+    "frames": 26,
+    "kind_merged": 26,
+    "flagged": 25,
+    "fixed": 1,
+    "pixels_reassigned": 13
+   },
+   "glove": {
+    "frames": 9,
+    "kind_merged": 5,
+    "flagged": 9,
+    "kind_touch": 4
+   },
+   "pant_stripe": {
+    "frames": 13,
+    "kind_merged": 13,
+    "flagged": 12,
+    "fixed": 1,
+    "pixels_reassigned": 14
+   }
+  },
+  "93G": {},
+  "94S": {
+   "pant_stripe": {
+    "frames": 5,
+    "kind_merged": 5,
+    "flagged": 5
+   },
+   "skate": {
+    "frames": 1,
+    "kind_merged": 1,
+    "flagged": 1
+   },
+   "arm_stripe": {
+    "frames": 10,
+    "kind_merged": 10,
+    "flagged": 9,
+    "fixed": 1,
+    "pixels_reassigned": 8
+   },
+   "sock_stripe": {
+    "frames": 7,
+    "kind_merged": 7,
+    "flagged": 7
+   }
+  },
+  "95PC": {
+   "skate": {
+    "frames": 38,
+    "kind_touch": 27,
+    "flagged": 38,
+    "kind_merged": 11
+   },
+   "sock_stripe": {
+    "frames": 56,
+    "kind_merged": 56,
+    "flagged": 49,
+    "fixed": 7,
+    "pixels_reassigned": 126
+   },
+   "arm_stripe": {
+    "frames": 18,
+    "kind_merged": 18,
+    "flagged": 17,
+    "fixed": 1,
+    "pixels_reassigned": 13
+   },
+   "skate_blade": {
+    "frames": 29,
+    "kind_merged": 11,
+    "flagged": 29,
+    "kind_touch": 18
+   },
+   "glove": {
+    "frames": 12,
+    "kind_merged": 9,
+    "flagged": 11,
+    "kind_touch": 3,
+    "fixed": 1,
+    "pixels_reassigned": 13
+   },
+   "pant_stripe": {
+    "frames": 39,
+    "kind_merged": 39,
+    "flagged": 37,
+    "fixed": 2,
+    "pixels_reassigned": 44
+   }
+  }
+ },
+ "cross_game": {
+  "sock_stripe": {
+   "fixed": 1,
+   "no_link": 11
+  },
+  "arm_stripe": {
+   "fixed": 1,
+   "no_link": 2
+  },
+  "pant_stripe": {
+   "no_link": 3
+  },
+  "skate": {
+   "no_link": 1
+  },
+  "glove": {
+   "no_link": 1
+  }
+ },
+ "mean_conf_parts": {
+  "before": {
+   "94G": 0.7662,
+   "93G": 0.6149,
+   "94S": 0.6851,
+   "95PC": 0.7877
+  },
+  "after": {
+   "94G": 0.7646,
+   "93G": 0.6149,
+   "94S": 0.6844,
+   "95PC": 0.7859
+  }
+ },
+ "changes": [
+  {
+   "g": "94g",
+   "f": "20",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 8,
+   "err_old": 7.99,
+   "err_new": 1.65
+  },
+  {
+   "g": "94g",
+   "f": "282",
+   "base": "arm_stripe",
+   "kind": "merged",
+   "moved": 13,
+   "err_old": 8.65,
+   "err_new": 2.79
+  },
+  {
+   "g": "94g",
+   "f": "293",
+   "base": "pant_stripe",
+   "kind": "merged",
+   "moved": 14,
+   "err_old": 8.45,
+   "err_new": 1.99
+  },
+  {
+   "g": "94g",
+   "f": "488",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 27,
+   "err_old": 7.64,
+   "err_new": 2.15
+  },
+  {
+   "g": "94g",
+   "f": "492",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 45,
+   "err_old": 8.86,
+   "err_new": 2.01
+  },
+  {
+   "g": "94g",
+   "f": "534",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 22,
+   "err_old": 8.62,
+   "err_new": 4.01
+  },
+  {
+   "g": "94g",
+   "f": "559",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 8,
+   "err_old": 7.57,
+   "err_new": 3.18
+  },
+  {
+   "g": "94g",
+   "f": "755",
+   "base": "skate",
+   "kind": "merged",
+   "moved": 21,
+   "err_old": 9.25,
+   "err_new": 3.57
+  },
+  {
+   "g": "94s",
+   "f": "735",
+   "base": "arm_stripe",
+   "kind": "merged",
+   "moved": 8,
+   "err_old": 7.85,
+   "err_new": 1.57
+  },
+  {
+   "g": "95pc",
+   "f": "308",
+   "base": "pant_stripe",
+   "kind": "merged",
+   "moved": 22,
+   "err_old": 8.03,
+   "err_new": 3.27
+  },
+  {
+   "g": "95pc",
+   "f": "512",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 6,
+   "err_old": 7.84,
+   "err_new": 2.81
+  },
+  {
+   "g": "95pc",
+   "f": "553",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 26,
+   "err_old": 7.67,
+   "err_new": 1.23
+  },
+  {
+   "g": "95pc",
+   "f": "908",
+   "base": "pant_stripe",
+   "kind": "merged",
+   "moved": 22,
+   "err_old": 8.16,
+   "err_new": 1.31
+  },
+  {
+   "g": "95pc",
+   "f": "910",
+   "base": "arm_stripe",
+   "kind": "merged",
+   "moved": 13,
+   "err_old": 8.78,
+   "err_new": 2.52
+  },
+  {
+   "g": "95pc",
+   "f": "979",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 22,
+   "err_old": 7.63,
+   "err_new": 1.6
+  },
+  {
+   "g": "95pc",
+   "f": "997",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 19,
+   "err_old": 7.56,
+   "err_new": 1.78
+  },
+  {
+   "g": "95pc",
+   "f": "998",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 32,
+   "err_old": 7.93,
+   "err_new": 1.7
+  },
+  {
+   "g": "95pc",
+   "f": "1105",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 11,
+   "err_old": 8.25,
+   "err_new": 1.25
+  },
+  {
+   "g": "95pc",
+   "f": "1111",
+   "base": "glove",
+   "kind": "merged",
+   "moved": 13,
+   "err_old": 7.53,
+   "err_new": 2.21
+  },
+  {
+   "g": "95pc",
+   "f": "1114",
+   "base": "sock_stripe",
+   "kind": "merged",
+   "moved": 10,
+   "err_old": 7.9,
+   "err_new": 2.13
+  }
+ ]
+}
