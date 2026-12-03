@@ -19,6 +19,7 @@ Writes data/subzones_<game>.auto.json (conf_parts, flags, 'skel', 'suggest') and
 Frame pixels and tag files are never changed."""
 import json, os, sys, math, base64, collections, time
 import stick_parts
+import tags_final as TF
 import numpy as np
 from scipy.optimize import least_squares
 from scipy.sparse import lil_matrix
@@ -166,9 +167,25 @@ def part_adjacency(g, f):
     return {s: (len(touch[s] & EXP_OF[s]), len(touch[s] & IMP_OF[s]), sorted(touch[s] & IMP_OF[s])) for s in e['px']}
 
 # ---------------------------------------------------------------- poses
+HUMAN_DIR_OVERRIDES = {}   # (game, frame) -> (animation-table slot, Abdul's tag): counted for the report
+def slot_dir(g, f, di, seen=1):
+    """Facing index of frame f seen in animation slot di. Abdul's direction tag is final: when he tagged the frame, his facing is used,
+    not the slot of the animation table (the table only fills untagged frames). Returns None to skip the observation."""
+    t = TF.final(g, f, 'direction')
+    if t['human'] and t['value'] in DIRS:
+        h = DIRS.index(t['value'])
+        if h != di: HUMAN_DIR_OVERRIDES[(g, f)] = (di, h)
+        if seen > 1 and h != di: return None          # one bitmap used for several facings: only the slot that is his tag
+        return h
+    if seen > 1 and t['value'] != DIRS[di]: return None
+    return di
+
 def link_frame(g, f):
     """a frame of another game showing the same pose (for facings missing in this game's frames file)"""
     fm = fmatch(); best = None
+    for (gb, fb, kind) in TF.linked(NM[g], f):          # a link Abdul approved beats a census guess
+        b = gb.lower()
+        if b in GAMES and b != g and str(fb) in auto(b)['frames'] and str(fb) in origins(b): return (b, str(fb), 1.0, False)
     for b in ('94g', '95pc', '94s'):
         if b == g: continue
         m = fm.get(NM[g], {}).get(NM[b], {}).get(f)
@@ -184,10 +201,9 @@ def anim_obs(g, A, use_links=True):
         for dk, d in A['dirs'].items():
             if s >= len(d['f']): continue
             f = str(d['f'][s]); di = int(dk)
-            if seen[f] > 1:                                   # one bitmap used for several facings: yaw is ambiguous
-                tdir = (tags(g).get(f, {}).get('direction') or {}).get('value')
-                if tdir != DIRS[di]: continue
-            orient = (tags(g).get(f, {}).get('orientation') or {}).get('value')
+            di = slot_dir(g, int(f), di, seen[f])         # Abdul's tag decides the facing; a bitmap shared by several slots keeps only its tagged one
+            if di is None: continue
+            orient = TF.orientation(g, int(f))
             if f in auto(g)['frames']:
                 obs.append(dict(step=s, dir=di, game=g, frame=f, own=True, mirror=False, orient=orient, parts=frame_parts(g, f)))
             elif use_links:
@@ -315,8 +331,8 @@ def build_poses(g, use_links=True):
             members = []
             for dk, d in A['dirs'].items():
                 if s >= len(d['f']): continue
-                f = str(d['f'][s]); di = int(dk)
-                if seen[f] > 1 and (tags(g).get(f, {}).get('direction') or {}).get('value') != DIRS[di]: continue
+                f = str(d['f'][s]); di = slot_dir(g, int(f), int(dk), seen[f])
+                if di is None: continue
                 members.append((di, f))
             key = frozenset(members)
             if not key: prev = None; continue
@@ -341,7 +357,7 @@ def build_poses(g, use_links=True):
         loc = {p: i for i, p in enumerate(ps)}; obs = []
         for p in ps:
             for di, f in pose_frames[p]:
-                orient = (tags(g).get(f, {}).get('orientation') or {}).get('value')
+                orient = TF.orientation(g, int(f))
                 if f in auto(g)['frames']:
                     obs.append(dict(step=loc[p], dir=di, game=g, frame=f, own=True, mirror=False, orient=orient, parts=frame_parts(g, f)))
                 elif use_links:
@@ -655,6 +671,8 @@ def main():
     M['full'] = metrics(R, jd); M['regated_parts'] = dict(REGATED); M['viewer'] = export_poses(R); M['confidence'] = apply(R, jd)
     M['about'] = dict(variants='skel = 3D fit only; frame = + frame adjacency (neighbouring steps of an animation move smoothly); full = + part adjacency (fit weights, swap votes, confidence)',
                       close_px=CLOSE, far_px=FAR, bones=[list(k) + [round(v, 2)] for k, v in R['bl'].items()], squash_curve=R['curve'])
+    M['human_tags'] = dict(about="Abdul's direction tags are final: observations whose animation slot differs from his tag use his facing (tags_final.py)", direction_overrides=len(HUMAN_DIR_OVERRIDES),
+                           by_game=dict(collections.Counter(g for g, f in HUMAN_DIR_OVERRIDES)))
     json.dump(M, open(os.path.join(ROOT, 'data/skeleton3d.json'), 'w'), indent=1)
     print(json.dumps({k: M[k] for k in M if k != 'about'}, indent=1))
 

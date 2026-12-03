@@ -21,6 +21,7 @@ How a frame is read (all from existing tags and data):
 import json, os, base64, math, collections, sys, datetime
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 import sz_parts, stick_parts
+import tags_final as TF
 def J(p): return json.load(open(os.path.join(ROOT, p)))
 
 GAMES = {'94g': dict(name='94G', blk=34, tr=0, base=1), '93g': dict(name='93G', blk=34, tr=0, base=1),
@@ -461,10 +462,11 @@ def runs_of(cells):
     return out
 
 def resolve_direction(g, f, tags, fm):
-    """direction value, source factor, how"""
+    """direction value, source factor, how. Abdul's direction tag is final (tags_final.py); a frame without one takes the value stored
+    in the file (auto: table / model / ambiguous), else the best census partner, a partner Abdul tagged himself beating an auto one."""
     d = tags['frames'][f].get('direction') or {}
     if d.get('value') in DIRV:
-        return d['value'], 1.0, 'tag' + ('+reviewed' if d.get('reviewed') else '')
+        return d['value'], 1.0, 'tag' + ('+reviewed' if TF.is_human(d) else '')
     name = GAMES[g]['name']
     best = None
     for other, tab in fm.get(name, {}).items():
@@ -473,10 +475,13 @@ def resolve_direction(g, f, tags, fm):
         og = other.lower()
         ot = TAGS.get(og)
         if not ot: continue
-        dv = (ot['frames'].get(str(m[0])) or {}).get('direction') or {}
-        if dv.get('value') in DIRV and (best is None or m[1] > best[1]):
-            v = MIRROR[dv['value']] if m[2] else dv['value']
-            best = (v, m[1], 'census match %s #%s%s' % (other, m[0], ' (mirrored)' if m[2] else ''))
+        if TF.rejected(name, int(f), other, int(m[0])): continue
+        dd = (ot['frames'].get(str(m[0])) or {}).get('direction') or {}
+        if dd.get('value') in DIRV:
+            key = (TF.is_human(dd), m[1])
+            if best is None or key > best[3]:
+                v = MIRROR[dd['value']] if m[2] else dd['value']
+                best = (v, m[1], 'census match %s #%s%s%s' % (other, m[0], ' (mirrored)' if m[2] else '', ', Abdul tag' if key[0] else ''), key)
     if best: return best[0], 0.8 * min(1, best[1] + 0.05), best[2]
     return None, 0.5, 'no direction'
 

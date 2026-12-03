@@ -19,6 +19,7 @@ import detect_subzones as D
 import sz_parts
 from sklearn.ensemble import HistGradientBoostingClassifier
 
+import tags_final as TF
 J = lambda p: json.load(open(os.path.join(ROOT, p)))
 NM = {'94g': '94G', '93g': '93G', '94s': '94S', '95pc': '95PC'}
 GEN = ('94g', '93g')
@@ -77,6 +78,7 @@ def align(A, ta, B, tb, mir):
             if iou > best[0]: best = (iou, dx, dy)
     return best
 
+HUMAN_LINK_STATS = {}
 def all_pairs(minscore=0.7):
     fm = J('data/frame_matches.json')['games']; P = {}
     for dst in GEN:
@@ -88,6 +90,18 @@ def all_pairs(minscore=0.7):
                     if f not in frames(dst)['frames'] or s not in frames(src)['frames'] or s not in auto(src)['frames']: continue
                     key = (dst, f, src)
                     if key not in P or m[1] > P[key][1]: P[key] = (s, m[1], m[2])
+    # Abdul's links are final (tags_final.py): a pair from an animation link he approved wins over the census pick, a pair he rejected is dropped
+    NMI = {v: k for k, v in NM.items()}; nlink = 0; nrej = 0
+    for (ga, fa), lst in TF.human_frame_pairs().items():
+        dst = NMI.get(ga)
+        if dst not in GEN: continue
+        for gb, fb, kind in lst:
+            src = NMI.get(gb)
+            if src not in SRC or str(fa) not in frames(dst)['frames'] or str(fb) not in frames(src)['frames'] or str(fb) not in auto(src)['frames']: continue
+            key = (dst, str(fa), src)
+            if key not in P or P[key][0] != str(fb): P[key] = (str(fb), 1.0, False); nlink += 1
+    for key in [k for k, v in P.items() if TF.rejected(NM[k[0]], int(k[1]), NM[k[2]], int(v[0]))]: del P[key]; nrej += 1
+    HUMAN_LINK_STATS.update(approved_link_pairs_used=nlink, rejected_dropped=nrej)
     return [(d, f, sr, v[0], v[1], v[2]) for (d, f, sr), v in P.items()]
 
 def src_labels(src, s):
@@ -338,7 +352,7 @@ def evaluate():
     p1 = np.zeros((te.sum(), NC), np.float32); p1[:, c1.classes_] = c1.predict_proba(X[te])
     p2 = predict_two_stage(c1, c2, X[te], rte, Gte); yt = y[te]
     M = dict(pairs=len(meta), train_frames=len(set(Gtr)), test_frames=len(test), train_px=int(tr.sum()), test_px=int(te.sum()),
-             stage1_pixel=pix_metrics(yt, p1.argmax(1)), stage2_pixel=pix_metrics(yt, p2.argmax(1)))
+             stage1_pixel=pix_metrics(yt, p1.argmax(1)), stage2_pixel=pix_metrics(yt, p2.argmax(1)), human_links=dict(HUMAN_LINK_STATS))
     # decoded (contiguous, one region per part) precision/recall + L/R agreement on non-mirrored pairs
     mi = {(m['g'], m['f']): m for m in meta}
     dec = {c: [0, 0, 0] for c in CLASSES[1:]}; pres = {c: [0, 0, 0] for c in CLASSES[1:]}; lr = {c: [0, 0] for c in SIDED}
