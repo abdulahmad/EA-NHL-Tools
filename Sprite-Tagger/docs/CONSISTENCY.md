@@ -596,6 +596,14 @@ Left open on purpose:
 - `docs/anim_name_conflicts*.csv` and samples 56-58 stay as the phase-1 record (they describe the old names).
   The script now only prints the count once no conflicts remain.
 
+### Did the Genesis games get the GEO-43 renames? Audit (2 Dec 2026)
+
+Abdul asked whether the SPA / SPF names renamed from the cross-platform links were also aligned on Genesis. Checked the tagger data (`anims_93g/94g/94s/95pc.json`, all 2007 links in `anim_map.json`), `frame_matches.json`, and `git grep` at origin/main of every repo. **Nothing needed to change; no names were edited in this audit.**
+
+- **SPA.** The only cross-game name conflicts in the links were the 8 between 94S and 95 PC (C1-C8), now renamed. 93G and 94G do not contain those animations (no `SPAgcover`, `SPAgpoke`, `SPAgbutterfly`, `SPAgsprawll/r`, `SPAonetimerf/b`, nor the PC names), so there was nothing to rename there. 95 Genesis already uses the EA names `SPAgofallback` / `SPAgofallglove` (frames and ticks differ from 95 PC; still unjudged, as listed above), 96 Genesis and the 94G C port (`mods/anims.c`) already use the EA names, and 92G / 93G / 94G / 95G / 96G contain none of the 94S-only names. Across all links, every pair of linked SPA names is identical (0 differences, including the 29 suggested SPA links).
+- **94G-only SPA names** (`SPAfake`, `SPAgglovel2`, `SPAghighl/r`, `SPAgslambot`, `SPAgslamtop`, `SPAgstick2l/r`, `SPAinjuryfall`) have no differently-named counterpart: their frames either match nothing in 94S / 95 PC, or match the frames of a different animation of the same pose (for example `SPAinjuryfall` frames are also in `SPAfallback` and `SPAinjury1`), so they are different animations, not renames.
+- **SPF.** All 96 SPF links are suggested (none approved) and none pairs two different names. 94S keeps the goalie SPF groups `SPFgbutterfly`, `SPFgcover`, `SPFgpoke`, `SPFgsprawll`, `SPFgsprawlr` (NHL94SNES, NHL95SNES, Studio). 95 PC has no matching SPF groups (its goalie frames are in `SPFgoalie`), 94G has none, and 95 Genesis calls its group `SPFgofall`. So the links give no counterpart to align them to, and the code does not decide a different name. Left as is; if Abdul wants the SPF groups named after their SPAs (`SPFgoalieknee` etc.), that is a separate rename in NHL94SNES / Studio / NHL95SNES (McMarkis).
+
 ## 95 PC runtime palette and eyes
 
 The palette bytes stored in `RINKPAL.QFS` and in each HOMEPALS / AWAYPALS record are 6-bit VGA
