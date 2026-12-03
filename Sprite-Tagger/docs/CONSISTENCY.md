@@ -879,9 +879,9 @@ The Skeleton viewer and `skel.pred` export these points (the 3D chain is glove �
 
 Both 95 PC animations have all 8 directions. Unique frames pair 1:1 with the 93G frames (93G id = 95 PC id + 1). A direction is not a game-data gap when the linked 95 PC animation covers it. The tagger catalog `frames/93g.frames.json` lists all 24 exclusive gready frames so every direction shows; the pixels are copied unchanged from `frames/93g.anim.frames.json`.
 
-## Model viewer (previous 95 PC model)
+## Model viewer (95 PC mesh)
 
-- The viewer shows the Nov 2026 model's per-frame fitted poses (`3D-Player-Model-EXPERIMENTAL/nhl95pc/v5_mesh/fit6r.json`, built with `scripts/tmpl.py`) for 18 sprites. Frame numbers there count from 1; the tagger and the viewer count from 0 (frame n there is n-1 here). A frame with no fitted pose shows no model; no pose is invented for it.
+- The viewer shows a per-frame pose for 18 sprites. The shape (bone lengths and radii) is the Nov 2026 template (`3D-Player-Model-EXPERIMENTAL/nhl95pc/v5_mesh/fit6r.json`, `scripts/tmpl.py`). The poses were refit on the joint centres above; a frame keeps the Nov 2026 pose when the new one is outside the 0.003 window in the refit section. Frame numbers in fit6r count from 1; the tagger and the viewer count from 0 (frame n there is n-1 here). A frame with no fitted pose shows no model. Goalies still have no mesh.
 - SPA names, frame lists and times come from `data/anims_95pc.json` (NHL95PC SPAtab, names from NHL9XStudio `frames95pc.asm`); nothing is renamed.
 - The old model's camera pitch is 25 deg; the viewer uses the tagger squash 0.45 (sin 25 deg = 0.42), so outlines differ by under a pixel.
 
@@ -922,4 +922,82 @@ Pipeline counts from a rerun vs `94aec457` are in `data/tags_final_pipeline_diff
 The 3D-model work on `sprite-tagger-model3d` should switch to `scripts/tags_final.py` for direction, orientation, class and approved links, instead of reading `tags.json` values on its own. Do not change that worktree from here.
 
 Held-out check of the crest rule (55 final3m 94G / 95 PC skater pairs, existing npy): after skipping `face_up`, the rule would overlap 11 real 95 PC crest pixels, all on 94G 636 (he tagged `N` / `in_between`; the 95 PC partner 628 is auto `S`, not a human tag). That is a partner-direction conflict, not evidence that a back view shows a crest. His 95 PC tags on `N` / `NE` / `NW` still have 0 crest pixels, upright and in_between.
+
+## 95 PC joint centres
+
+`skeleton3d.py` stores a surface landmark as a joint. The pant-stripe centroid is a mark on the side of the pants, not the hip. The arm-stripe centroid is a band on the sleeve, not the elbow. The glove centroid is the hand, not the wrist. The skate centroid is the boot, not the ankle. The helmet centroid sits high on the cap. A pose built from those points bends the limb in the wrong place. That is why a fitted pose can miss the sprite even when the part labels are right. Frame 306 (face down, both hands up beside the head) is one of those poses.
+
+`scripts/joints95.py` places the joint inside the limb. It reads pixels and Abdul's tags through `tags_final.py`. Auto direction, orientation and class fill only the frames he did not tag. Tags and frame pixels are not written.
+
+Coordinates are sprite pixels, origin at the top left, y downward, at the pixel centre. R and L are the player's right and left from the final direction.
+
+| joint | where it sits |
+|---|---|
+| head | Halfway from the top of the helmet to the chin. A back view has no face, so the centre is the helmet box. A goalie uses the mask box (the cage), not the skater helmet. |
+| neck | One pixel under the chin, on the yoke, kept under the head rather than at the middle of a leaning torso. |
+| shoulder | Inside the upper arm, just out from where the sleeve meets the torso. If that sleeve is hidden, the outer edge of the yoke on that side, marked estimated. A stripe blob that does not reach the torso is not a shoulder. |
+| elbow | Centre of that arm's stripe band (the band sits on the elbow). If the stripe is missing, the junction of the upper arm and the forearm. |
+| wrist | The cuff, where the forearm meets the glove. Not the middle of the glove. Blocker and catcher use the same cuff. The wrist has to be farther from the shoulder than the elbow is, so a glove on the wrong side of the elbow is rejected. |
+| hip | Centre of the top of that thigh, just under the waist. Not the pant stripe on the outer seam. Pants-coloured pixels on a goalie mask are not a thigh. |
+| knee | The pants / sock boundary on that leg (the pant hem). On a goalie pad, about a third of the way down the pad. |
+| ankle | The top of the skate, where the sock or the pad meets the boot. Not the middle of the boot and not the blade. |
+
+An estimated point (the other leg in a side view, or a shoulder taken from the yoke because the sleeve is hidden) is drawn with a white dot. `data/joints95.json` has one record per player or goalie frame: 861 frames, both shoulders on 731, all 14 joints on 405.
+
+Review sheets, each frame enlarged with an x/y grid, the clean sprite centred beside the same sprite with the bones drawn. 1000 px wide. Abdul's 95 PC palette (`abdul_palette_complete.act`), with slots 82 and 88 shown as slot 99 the way the game does. Markers are not red or green.
+
+| sheet | frames |
+|---|---|
+| `docs/joints95/01_frames_0_10_20_35.png` | 0 back skate, 10 side, 20 front stride, 35 NW |
+| `docs/joints95/02_frames_184_369_288_304.png` | 184 back control, 369 front control (his tags), 288 and 304 falls |
+| `docs/joints95/03_frames_306_290_407_419.png` | 306 face down, 290 face up, 407 goalie, 419 goalie with pads |
+
+On 369 the chain runs head, neck, shoulder, stripe elbow, cuff, thigh top, pant hem, skate top, and the player's right is on the screen left because he faces S. On 306 the wrists sit up beside the head and both ankles are still on the skates. On 10 (side) the far knee is estimated, because the two legs stack. On 407 the mask is the head; the catcher arm has no separate sleeve, so that elbow and wrist are left out rather than guessed onto the pad.
+
+### Refit
+
+`scripts/fit_joints95.py` keeps the Nov 2026 bone lengths and radii (the last attempt pinned them at the template minimums and frame 306 lost its legs). It may change a frame's pose. The stick stays the Nov 2026 stick, in the same 3D place, so a moved hand can leave the shaft when the model is turned away from the fitted view. A new pose is kept when wrong-colour share is no more than 0.003 worse and silhouette IoU is no more than 0.003 worse, and one of the two is better.
+
+The score is the same function for both models. The camera is the fit's orthographic view, pitch 25°. Alignment is the sprite anchor plus the integer offset inside ±3 px that maximises IoU.
+
+- **Silhouette IoU.** Every pixel that is not transparent and not a shadow, outline included. The model foreground is every rendered part, stick included.
+- **Wrong-colour share.** Among sprite pixels that have a part class, the fraction the render misses or paints with a different class. Shades of one part are one class. Outline and shadow are not a class, so they are not counted here. The stick is a class.
+
+An earlier note of 0.329 wrong-colour on these sprites was not reproduced. The IoU of 0.794 matches the cited 0.795. Outline pixels are in the silhouette and out of the colour score, which is the difference.
+
+On the 18 fitted sprites the means are:
+
+| | wrong-colour | silhouette IoU |
+|---|---|---|
+| old (fit6r, untouched pose) | 0.290 | 0.794 |
+| new (joint refit) | 0.253 | 0.813 |
+
+Both means improve, so `data/model_old_95pc.json` is the refit. The viewer still has a mesh for those 18 frames only.
+
+| frame | old wrong | old IoU | new wrong | new IoU |
+|---|---|---|---|---|
+| 0 | 0.264 | 0.863 | 0.227 | 0.886 |
+| 5 | 0.226 | 0.858 | 0.219 | 0.868 |
+| 10 | 0.375 | 0.761 | 0.335 | 0.793 |
+| 15 | 0.412 | 0.712 | 0.372 | 0.733 |
+| 20 | 0.405 | 0.746 | 0.378 | 0.750 |
+| 25 | 0.414 | 0.699 | 0.320 | 0.803 |
+| 30 | 0.334 | 0.782 | 0.297 | 0.795 |
+| 35 | 0.269 | 0.811 | 0.254 | 0.814 |
+| 184 | 0.262 | 0.804 | 0.229 | 0.817 |
+| 288 | 0.196 | 0.858 | 0.196 | 0.858 |
+| 289 | 0.171 | 0.831 | 0.165 | 0.828 |
+| 290 | 0.280 | 0.759 | 0.246 | 0.772 |
+| 304 | 0.340 | 0.806 | 0.260 | 0.808 |
+| 305 | 0.320 | 0.790 | 0.296 | 0.790 |
+| 306 | 0.297 | 0.761 | 0.233 | 0.793 |
+| 312 | 0.189 | 0.769 | 0.157 | 0.799 |
+| 328 | 0.281 | 0.778 | 0.223 | 0.809 |
+| 369 | 0.182 | 0.896 | 0.150 | 0.920 |
+
+Frame 288 kept the old pose. Frame 289's IoU fell by 0.003 while wrong-colour improved; the acceptance window allows 0.003. Frame 306 keeps both legs and both hands up beside the head (wrists within 1 px of the cuffs). Picture: `docs/joints95/04_model_old_vs_new.png`.
+
+Held-out frames (not in the 18; the old file has no pose for them, so both columns are a fresh pose fit of the same shape, one driven by colour only and one also by the joints): 2, 64, 96, 144, 160, 200, 272. Frame 40 has no direction tag, so it was not used. Means: colour only 0.424 / 0.705, with joints 0.412 / 0.704. The joint term did not move the upright frames; on the fall (272) wrong-colour went from 0.680 to 0.593 and IoU from 0.484 to 0.480.
+
+A goalie mesh was tried and not shipped. The skater template with a larger head (radius 4.2), posed on the eight `SPAgready` facings 406, 409, 412, 415, 418, 421, 424 and 427, scored 0.660 wrong-colour and 0.669 IoU. That is well behind the skater, and the pads and the catcher are not in the template. The viewer still shows no goalie mesh. The mask centre is on the review sheet.
 
