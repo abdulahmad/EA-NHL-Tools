@@ -501,6 +501,18 @@ Abdul asked where 38 and 45 are used on SNES other than the yoke. An earlier sam
 
 A few 45 pixels sit off the yoke: two in the socks on 94S #236 SPAhipchkl SE (they line up with 95 PC #227 socks 181 and 182), one sock pixel on #114, and one on the pads on goalie #578. Abdul judged these as original-art slips, not a real use. **SNES 38 and 45 are yoke-only.** The stray pixels are left untouched because frame pixels are never altered. Sample 74 shows the two on #236. No mapping was changed.
 
+### Arm-stripe mediums: PC 148 → SNES 41, 151 → 42, 154 → 40 (player and goalie) (2 Dec 2026)
+
+Abdul asked to change the mappings to PC 148 → SNES 41, 151 → 42 and 154 → 40, on both the player mapping and the goalie mapping, even where the goalie map had treated 153-158 as arm 35. These are the medium steps of the three arm-stripe bands (arm stripe 3 / 2 / 1). The rest of the arm stays 35. Frame pixels and Abdul's tags are not modified. Sample 79.
+
+- **Shared player port (94S guide on 95 PC).** These three already followed `stripe_role_map` (arm stripe 3 = 147-149 → 41, arm stripe 2 = 150-152 → 42, arm stripe 1 = 153-155 → 40). `port_snesguide_to_95pc.json` is unchanged for 148 / 151 / 154. The rest of the arm (144-146 and 156-158) stays 35. Light and dark of each arm-stripe band (147, 149, 150, 152, 153, 155) stay on the same SNES stripe slot as their medium, as before. The forward port (`port_pcguide_to_94s.json`) is also unchanged: SNES 40 / 41 / 42 still take PC 185 / 160 / 188. Those representatives were not switched to 154 / 148 / 151, because that would paint every SNES 40 / 41 / 42 pixel (arm and sock and waist stripes) with the dark-red arm-stripe colours, and 41 would become dark red next to arm 35 (the existing `pc_why` for 41).
+
+- **Goalie map v7 (`goalie_pc_snes_map.json`, `applyGoaliePcSnesMap` / `buildPal(..., forGoalie)`).** 148 → 41 (new), 151 changes from locked 34 to 42, 154 changes from 35 to 40. 153 and 155-158 stay 35. 152 stays 34. 145 stays 42.
+
+- **`snes_primary` for 40 / 41 / 42 was not changed.** 40 stays PC 185 (40 is also mask trim). 42 stays PC 145 (the glove, confirmed first; 151 now shares the slot but does not supply the colour). Changing either would recolour the mask or the glove when the 95 PC guide is ported onto 94S. 41 has a single new source in the goalie map (148), so no primary pick is required. Consequence: on 94S `gpcguide` goalies, slot 41 was previously filled from the shared player port (PC 160 yellow) because 41 was absent from the goalie map; after adding 148 → 41, `applyGoaliePcSnesMap` sets slot 41 to PC 148 ([95, 0, 0]). Slots 40 and 42 on 94S `gpcguide` stay 185 and 145. Unique colours in slots 33-47 are preserved.
+
+- **Visible change under the 94S guide (sample 79).** 95 PC #193 (player) already had 148 / 151 / 154 as 41 / 42 / 40, so that sprite looks the same. 95 PC #418 (goalie): 151 (also on the glove) was locked black 34 and is now 42; 154 (arm) was 35 and is now 40; 148 was already 41 via the shared port. 94S #194 is the native-guide reference.
+
 ## Animation name conflicts in the approved links (GEO-43, phase 1: report only; phase 2 below)
 
 Abdul's 151 approved SPA links form 62 link classes (`data/anim_map.json`). In 54 of them every game
