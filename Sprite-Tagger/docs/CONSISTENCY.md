@@ -917,6 +917,8 @@ The resolver is `scripts/tags_final.py` (stable API, also used by the exclusive-
 | `pc_to_genesis_backport/round2_tags/bk_shade_tag.py` | Same, for 95 PC direction / orientation features. |
 | Animation Map / `data/anim_map.json` | Approved and rejected links are his decisions (including ones he approved from a suggestion). Suggested links stay guesses. |
 
+Pipeline counts from a rerun vs `94aec457` are in `data/tags_final_pipeline_diff.json` (25 approved link pairs used in stripe training; 271 skeleton facing overrides from his direction tags; 20 new 93G auto frames).
+
 The 3D-model work on `sprite-tagger-model3d` should switch to `scripts/tags_final.py` for direction, orientation, class and approved links, instead of reading `tags.json` values on its own. Do not change that worktree from here.
 
 Held-out check of the crest rule (55 final3m 94G / 95 PC skater pairs, existing npy): after skipping `face_up`, the rule would overlap 11 real 95 PC crest pixels, all on 94G 636 (he tagged `N` / `in_between`; the 95 PC partner 628 is auto `S`, not a human tag). That is a partner-direction conflict, not evidence that a back view shows a crest. His 95 PC tags on `N` / `NE` / `NW` still have 0 crest pixels, upright and in_between.
