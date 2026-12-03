@@ -1,7 +1,6 @@
-/* Sprite Tagger: 3D model viewer (Views > Model). 95 PC skater and goalie models (GEO-49) playing every 95 PC SPA.
-   Data: data/model_old_95pc.json (scripts/model_old_export.py): fitted shape numbers, the 3D joints of every SPF pose
-   (from skeleton3d_poses.json, off-sprite joints filled from rest offsets), frame -> pose, and every SPA (real SPAtab
-   name, frame and time lists per facing, from anims_95pc.json). The geometry below mirrors body() in scripts/model3d.py.
+/* Sprite Tagger: 3D model viewer (Views > Model). 95 PC skater meshes playing every 95 PC SPA.
+   Data: data/model_old_95pc.json. Shape is the Nov 2026 template; poses on the 18 fitted sprites were
+   refit on the joint centres in data/joints95.json (scripts/fit_joints95.py). Goalies still have no mesh.
    Read only: nothing here changes tags, pixels or sub-zones. */
 const MV={data:null,spa:0,dir:4,i:0,play:null,yaw:null,drag:null,speed:1,big:true,sprite:true,acc:0,last:0};
 const MV_DIRS=['N','NE','E','SE','S','SW','W','NW'];
@@ -23,8 +22,8 @@ async function mvOpen(){mvStop();if(!MV.data)MV.data=await getJSON('data/model_o
   if(!MV.data){modal('<h2>Model viewer</h2><p>No model data. Run <code>python scripts/model_old_export.py</code>.</p>');return}
   $('#modalbox').classList.add('skbox');const D=MV.data;
   const opts=D.spas.map((q,i)=>'<option value="'+i+'">'+q.name+(q.id!==q.name?' ['+q.id+']':'')+' ('+(q.spf||'?')+', '+(q.modelled?'model on '+q.modelled+' frames':'no model')+')</option>').join('');
-  modal('<h2>Model viewer, 95 PC (previous model)</h2>'+
-   '<div class="skbar"><label data-tip="Every 95 PC SPA, by its SPAtab name (NHL9XStudio names). The previous 95 PC model exists for 18 sprites only; other frames and goalies show no model">Animation <select id="mvspa">'+opts+'</select></label>'+
+  modal('<h2>Model viewer, 95 PC</h2>'+
+   '<div class="skbar"><label data-tip="Every 95 PC SPA, by its SPAtab name (NHL9XStudio names). The mesh exists for 18 sprites only; other frames and goalies show no model">Animation <select id="mvspa">'+opts+'</select></label>'+
    '<span class="skgrp"><button id="mvprev" data-tip="Previous frame (,)">&#9664; Frame</button><button id="mvplay" data-tip="Play / pause with the SPA frame times (space)">Play</button><button id="mvnext" data-tip="Next frame (.)">Frame &#9654;</button>'+
    '<label data-tip="Playback speed. 1x = the SPA times at 60 ticks a second">Speed <select id="mvspeed"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select></label></span></div>'+
    '<div class="skbar"><span class="skgrp" id="mvdirs"><b>Facing</b><button id="mvrl" data-ico-lock data-tip="Turn left (Q)">&#10226; Left</button>'+MV_DIRS.map((d,i)=>'<button data-d="'+i+'" data-tip="Play the '+d+' frames of this SPA, model seen at that facing">'+d+'</button>').join('')+'<button id="mvrr" data-ico-lock data-tip="Turn right (E)">Right &#10227;</button></span>'+
@@ -55,11 +54,11 @@ function mvDraw(){const cv=$('#mvcv');if(!cv)return;const D=MV.data,ctx=cv.getCo
   ctx.fillStyle='#14181f';ctx.fillRect(0,0,cv.width,cv.height);ctx.font='bold 18px system-ui,sans-serif';ctx.fillStyle='#ddd';
   let info='';
   const pts=fr!=null&&D.models[String(fr)];
-  if(!pts){ctx.fillText('No model for this frame',20,40);info='<p>'+q.name+' frame #'+fr+': the previous 95 PC model (Nov 2026) was fitted to 18 sprites only (glide, standing controls, falls). Other frames, goalies, refs and the rest show no model.</p>'}
+  if(!pts){ctx.fillText('No model for this frame',20,40);info='<p>'+q.name+' frame #'+fr+': the mesh covers 18 sprites only (glide, standing controls, falls). Other frames, goalies, refs and the rest show no model.</p>'}
   else{const big=MV.big,scale=big?8:1,W=big?cv.width:52,H=big?cv.height:52;
     const img=mvRender(ctx,pts,yaw,D.squash,scale,W/2,H-(big?130:6),W,H);
     if(big)ctx.putImageData(img,0,0);else{const o=document.createElement('canvas');o.width=W;o.height=H;o.getContext('2d').putImageData(img,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(o,(cv.width-W*8)/2,(cv.height-H*8)/2,W*8,H*8)}
-    ctx.fillStyle='#ddd';ctx.font='bold 14px system-ui,sans-serif';ctx.fillText('previous model, view '+Math.round((yaw%360+360)%360)+'\u00b0',10,20);
+    ctx.fillStyle='#ddd';ctx.font='bold 14px system-ui,sans-serif';ctx.fillText('joint refit, view '+Math.round((yaw%360+360)%360)+'\u00b0',10,20);
     info='<p>Pose fitted to this sprite (facing '+MV_DIRS[D.fit_facing[String(fr)]]+'); turn it to see it from other sides.</p>'}
   $('#mvcap').innerHTML='<b>'+q.name+'</b>'+(q.id!==q.name?' ['+q.id+']':'')+' frame '+(MV.i+1)+' / '+f.length+(fr!=null?' &middot; #'+fr:'')+' &middot; '+(t[MV.i]!=null?Math.abs(t[MV.i])+' ticks':'')+' &middot; facing <b>'+MV_DIRS[MV.dir]+'</b>';
   $('#mvinfo').innerHTML=info;
