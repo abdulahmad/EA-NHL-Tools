@@ -822,3 +822,10 @@ Results (all four games; `data/skeleton3d.json`):
 - **Detection-error calls are recorded only** (`skel.avgdir`): the cross-game check showed the linked frame in another game agrees with the observation, not the average, in most cases (94G strict 1 right / 3 wrong, weak 11 / 153; 95 PC strict 0 / 7, weak 12 / 164), so no penalty, suggestion or pixel change is made from them. Hand-drawn calls hold up: 94G dir 181 right / 12 wrong, both 355 / 54; 95 PC dir 174 / 14, both 383 / 131.
 - Swaps and re-splits are unchanged: still only through the strict gates of `skeleton3d.py` and `lr_resplit.py`. Approved data, tags and pixels are untouched.
 - Numbers in `data/avgdir.json`; per-frame joints for the viewer in `data/skeleton_avgdir.json`. Viewer: Skeleton viewer > Skeleton: 3D fit / Average (diamonds, white dashed) / Per direction (triangles, yellow) / Both. Sample 99 (`scripts/avg_dir_image.py`).
+
+## Second pass with Abdul's new tags (GEO-45, 3 Dec 2026)
+
+Full pipeline rerun on main with PR #268's tags: `detect_subzones.py`, `genesis_stripes_ml.py`, `skeleton3d.py`, `lr_resplit.py`, `avg_dir_skeleton.py`, `subzones_eval.py`. New human tags (never changed): orientation 93G 23, 94G 435, 95 PC 126; direction 95 PC 143. The previous auto orientation matched the new human value for 61% (93G), 48% (94G) and 54% (95 PC) of those frames; the pipeline's direction matches all 143 new 95 PC human directions (it reads the tag).
+- `skeleton3d.py` re-gates with the previous run's classes (`data/skeleton_avgdir.json`): a part classed `hand_drawn_dir` is compared with its per-direction joint instead of the shared skeleton, so its distance to the shared skeleton no longer counts as evidence for an outlier, swap or re-split (94G 405, 94S 132, 95 PC 508 part observations). Strict gates unchanged.
+- The Skeleton viewer lists 95 PC animations by their SPAtab names (`SPAgready`, ...) with the raw id (`PCSPA@2`) in brackets; the export used the id before.
+- Fixed: `skeleton3d.py main()` called `export_poses` before it was defined; the `__main__` guard is now at the end of the file.

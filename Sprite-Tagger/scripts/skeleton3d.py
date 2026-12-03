@@ -378,13 +378,25 @@ def med_pred(lst):
     a = np.array(lst); return (float(np.median(a[:, 0])), float(np.median(a[:, 1])))
 
 CLOSE, FAR = 2.5, 8.0
-def judge(R, use_padj=True, use_time=True):
+REGATED = collections.Counter()
+def prior_avgdir():
+    return C('avgdir', lambda: (J('data/skeleton_avgdir.json')['games'] if os.path.exists(os.path.join(ROOT, 'data/skeleton_avgdir.json')) else {}))
+
+def judge(R, use_padj=True, use_time=True, use_regate=True):
     """per frame: per-part leave-one-out error, outliers, swaps, suggestions"""
     out = {}
     for (g, f), pr in R['pred'].items():
         parts = frame_parts(g, f); pa = R['padj'].get((g, f), {}) if use_padj else {}
         cls = (tags(g).get(f, {}).get('class') or {}).get('value'); pxs = auto(g)['frames'][f]['px']
         P = {j: med_pred(v) for j, v in pr.items() if j != '_meta' and v}
+        # re-gate (avg_dir_skeleton.py, previous run): a part classed hand_drawn_dir fits its own facing's skeleton, so its distance to the
+        # shared skeleton is hand-drawn variation, not evidence of a wrong part or a swap: compare it with the per-direction position
+        if use_regate:
+            ad = prior_avgdir().get(NM[g], {}).get(f); o_ = origins(g).get(f)
+            if ad and o_:
+                for j, r in ad.items():
+                    if j in P and r.get('c') == 'hand_drawn_dir' and r.get('d'):
+                        P[j] = (r['d'][0] - o_[0], r['d'][1] - o_[1]); REGATED[g] += 1
         err = {j: math.hypot(P[j][0] - parts[j][0], P[j][1] - parts[j][1]) for j in parts if j in P}
         T = {}; maybe = []
         if use_time:
@@ -568,14 +580,11 @@ def main():
         for v in ('skel', 'frame'):
             Rv = analyse(v); M[v] = metrics(Rv, judge(Rv, use_padj=False, use_time=(v != 'skel')))
     R = analyse('full', keep_fits=True); jd = judge(R, use_padj=True)
-    M['full'] = metrics(R, jd); M['viewer'] = export_poses(R); M['confidence'] = apply(R, jd)
+    M['full'] = metrics(R, jd); M['regated_parts'] = dict(REGATED); M['viewer'] = export_poses(R); M['confidence'] = apply(R, jd)
     M['about'] = dict(variants='skel = 3D fit only; frame = + frame adjacency (neighbouring steps of an animation move smoothly); full = + part adjacency (fit weights, swap votes, confidence)',
                       close_px=CLOSE, far_px=FAR, bones=[list(k) + [round(v, 2)] for k, v in R['bl'].items()], squash_curve=R['curve'])
     json.dump(M, open(os.path.join(ROOT, 'data/skeleton3d.json'), 'w'), indent=1)
     print(json.dumps({k: M[k] for k in M if k != 'about'}, indent=1))
-
-if __name__ == '__main__':
-    main()
 
 def export_poses(R, games=GAMES):
     """data/skeleton3d_poses.json for the tagger's Skeleton viewer: fitted 3D joints per SPF pose and the SPA order"""
@@ -602,7 +611,7 @@ def export_poses(R, games=GAMES):
                 steps.append(dict(pose=pid[0][0] if pid else None, frames=fr))
             if any(x['pose'] for x in steps):
                 f0 = next(iter(A['dirs'].values()))['f'][0]
-                seqs.append(dict(spa=A['name'], spf=spf_name(g, f0), steps=steps))
+                seqs.append(dict(spa=A.get('alias') or A['name'], spa_id=A['name'], spf=spf_name(g, f0), steps=steps))   # 95 PC: real SPAtab name (alias), raw id PCSPA@offset kept
         out['games'][NM[g]] = dict(poses=poses, seqs=seqs)
     json.dump(out, open(os.path.join(ROOT, 'data/skeleton3d_poses.json'), 'w'), separators=(',', ':'))
     return {k: dict(poses=len(v['poses']), seqs=len(v['seqs'])) for k, v in out['games'].items()}
@@ -619,3 +628,6 @@ def component_for(g, spa):
             steps.append(collections.Counter(hit).most_common(1)[0][0] if hit else None)
         if any(x is not None for x in steps): return name, obs, edges, steps
     return None
+
+if __name__ == '__main__':
+    main()

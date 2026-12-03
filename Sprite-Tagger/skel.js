@@ -36,7 +36,7 @@ async function skOpen(){
   stopSkPlay();await skLoad();
   if(!skG()){modal('<h2>Skeleton viewer</h2><p>No skeleton data for '+S.game+'. Run <code>python scripts/skeleton3d.py</code>.</p>');return}
   $('#modalbox').classList.add('skbox');
-  const opts=skSeqs().map((q,i)=>'<option value="'+i+'">'+q.spa+' ('+q.spf+', '+q.steps.length+' steps)</option>').join('');
+  const opts=skSeqs().map((q,i)=>'<option value="'+i+'">'+q.spa+(q.spa_id&&q.spa_id!==q.spa?' ['+q.spa_id+']':'')+' ('+q.spf+', '+q.steps.length+' steps)</option>').join('');
   modal('<h2>Skeleton viewer, '+S.game+'</h2>'+
    '<div class="skbar"><label>Animation <select id="skseq">'+opts+'</select></label>'+
    '<span class="skgrp"><button id="skprev" data-tip="Previous step (,)">&#9664; Step</button><button id="skplay" data-tip="Play / pause (space)">Play</button><button id="sknext" data-tip="Next step (.)">Step &#9654;</button>'+
