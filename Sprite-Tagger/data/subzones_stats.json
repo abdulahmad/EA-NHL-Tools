@@ -1,0 +1,190 @@
+{
+ "bands": {
+  "94G": {
+   "frames": 771,
+   "review_first": 131,
+   "check": 378,
+   "likely": 262,
+   "flagged_below": 0.5,
+   "no_black": 15
+  },
+  "93G": {
+   "frames": 27,
+   "review_first": 25,
+   "check": 1,
+   "likely": 1,
+   "flagged_below": 0.5,
+   "no_black": 1
+  },
+  "94S": {
+   "frames": 208,
+   "review_first": 107,
+   "check": 70,
+   "likely": 31,
+   "flagged_below": 0.5,
+   "no_black": 0
+  },
+  "95PC": {
+   "frames": 951,
+   "review_first": 253,
+   "check": 355,
+   "likely": 343,
+   "flagged_below": 0.5,
+   "no_black": 61
+  }
+ },
+ "per_sub": {
+  "94G": {
+   "eye": {
+    "frames": 76,
+    "pixels": 123
+   },
+   "glove_L": {
+    "frames": 465,
+    "pixels": 4747
+   },
+   "glove_R": {
+    "frames": 491,
+    "pixels": 4877
+   },
+   "skate_L": {
+    "frames": 638,
+    "pixels": 8195
+   },
+   "skate_R": {
+    "frames": 638,
+    "pixels": 8122
+   }
+  },
+  "93G": {
+   "eye": {
+    "frames": 3,
+    "pixels": 4
+   },
+   "glove_L": {
+    "frames": 1,
+    "pixels": 16
+   },
+   "glove_R": {
+    "frames": 1,
+    "pixels": 17
+   },
+   "skate_L": {
+    "frames": 19,
+    "pixels": 395
+   },
+   "skate_R": {
+    "frames": 17,
+    "pixels": 385
+   }
+  },
+  "94S": {
+   "glove_L": {
+    "frames": 121,
+    "pixels": 1609
+   },
+   "glove_R": {
+    "frames": 114,
+    "pixels": 1572
+   },
+   "skate_L": {
+    "frames": 182,
+    "pixels": 4374
+   },
+   "skate_R": {
+    "frames": 170,
+    "pixels": 3775
+   },
+   "stick_tape": {
+    "frames": 78,
+    "pixels": 283
+   }
+  },
+  "95PC": {
+   "eye": {
+    "frames": 6,
+    "pixels": 10
+   },
+   "glove_L": {
+    "frames": 680,
+    "pixels": 7397
+   },
+   "glove_R": {
+    "frames": 686,
+    "pixels": 7194
+   },
+   "skate_L": {
+    "frames": 804,
+    "pixels": 10600
+   },
+   "skate_R": {
+    "frames": 803,
+    "pixels": 10357
+   },
+   "stick_tape": {
+    "frames": 248,
+    "pixels": 576
+   }
+  }
+ },
+ "ground_truth": {
+  "source": "Abdul's approved Colour Zones labels on 94G zone 34",
+  "frames": {
+   "37": {
+    "labelled_px": 24,
+    "correct": 19,
+    "conf": 0.63
+   },
+   "349": {
+    "labelled_px": 43,
+    "correct": 43,
+    "conf": 0.95
+   }
+  },
+  "labelled_px": 67,
+  "correct": 62,
+  "pixel_accuracy": 0.925
+ },
+ "cross_platform": {
+  "skate": {
+   "pairs": 264,
+   "agree": 242,
+   "disagree": 22,
+   "agreement": 0.917,
+   "by_confidence": {
+    "0.5-0.7": {
+     "pairs": 136,
+     "agreement": 0.934
+    },
+    "<0.5": {
+     "pairs": 53,
+     "agreement": 0.755
+    },
+    "conf>=0.7": {
+     "pairs": 75,
+     "agreement": 1.0
+    }
+   }
+  },
+  "glove": {
+   "pairs": 168,
+   "agree": 157,
+   "disagree": 11,
+   "agreement": 0.935,
+   "by_confidence": {
+    "0.5-0.7": {
+     "pairs": 75,
+     "agreement": 0.933
+    },
+    "<0.5": {
+     "pairs": 22,
+     "agreement": 0.727
+    },
+    "conf>=0.7": {
+     "pairs": 71,
+     "agreement": 1.0
+    }
+   }
+  }
+ }
+}

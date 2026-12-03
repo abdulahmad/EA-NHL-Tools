@@ -42,6 +42,7 @@
     <span class="grp" id="viewgrp"><b>Views</b><span class="ctl">
       <button id="czbtn" data-tip="Colour Zones">Colour Zones</button>
       <button id="ambtn" data-tip="Animation Map">Animation Map</button>
+      <button id="sbbtn" data-tip="Review the detected sub-zones of the black colour zone (skates, gloves, stick tape, eyes): low-confidence frames first">Parts</button>
       <button id="adjbtn" class="sheetonly" data-tip="Which zones touch which, counted over the whole sheet. Toggle 4-neighbour (up/down/left/right) or 8-neighbour (includes diagonals). Cells show count and % of that row's contacts.">Adjacency</button>
       <button id="helpbtn" data-tip="Keys and how tagging works">Help</button>
     </span></span>
@@ -168,10 +169,46 @@
   <div id="aminfo"></div>
 </div>
 
+<div id="sbview" hidden>
+  <div id="sbtop">
+    <span class="grp"><b>Frame</b><span class="ctl">
+      <button id="sbprev" data-tip="Previous frame in the review list (Left arrow)">Prev</button>
+      <span id="sbpos"></span>
+      <button id="sbnext" data-tip="Next frame in the review list (Right arrow)">Next</button></span></span>
+    <span class="grp"><b>Order</b><span class="ctl"><select id="sborder" data-tip="Low confidence first puts the frames the detector is least sure about at the front"><option value="conf">Low confidence first</option><option value="num">Frame number</option></select></span></span>
+    <span class="grp"><b>Show</b><span class="ctl"><select id="sbshow" data-tip="Which frames are in the list. Game, Show (players / goalies), Filter and Layer in the header still apply"><option value="review">Needs review (auto)</option><option value="all">All frames</option><option value="done">Approved or edited</option></select></span></span>
+    <span class="grp"><b>Approve</b><span class="ctl">
+      <button id="sbappr" data-ico="check" data-ico-lock data-tip="Accept the detection of this frame as it is and go to the next one (A)">Approve frame</button>
+      <select id="sbanim" data-tip="The animations (SPA) this frame belongs to"></select>
+      <button id="sbapprall" data-tip="Approve every frame of the picked animation that is still automatic (Shift+A). Frames you already approved or edited are left alone. Undo steps back one frame at a time">Approve all in animation</button>
+      <button id="sbreset" data-tip="Throw away your approval or edits of this frame and go back to the automatic detection">Reset to auto</button></span></span>
+    <span class="grp"><b>Brush size</b><span class="ctl"><select id="sbbsize" data-tip="Brush width in pixels. The brush only changes black pixels, never the frame"><option value="1">1 px</option><option value="2">2 px</option><option value="3">3 px</option></select></span></span>
+    <span class="grp"><b>Help</b><span class="ctl"><button id="sbhelp" data-tip="Keys and how the review works">How it works</button></span></span>
+  </div>
+  <div id="sbbody">
+    <div id="sbmain">
+      <div id="sbinfo"></div>
+      <div id="sbstage">
+        <div class="sbpane"><div class="sbcap" data-tip="The frame as it is, in the palette picked under Colours">CLEAN FRAME</div><canvas id="sbclean"></canvas></div>
+        <div class="sbpane"><div class="sbcap" data-tip="Black pixels coloured by sub-zone. Paint here with the brush">DETECTED SUB-ZONES</div><canvas id="sbover" data-tip="Click or drag to paint the picked sub-zone onto black pixels"></canvas></div>
+      </div>
+      <div id="sbmsg"></div>
+    </div>
+    <aside id="sbside">
+      <h3>Sub-zones of black</h3>
+      <div id="sblegend"></div>
+      <div id="sbflags"></div>
+      <h3>Progress</h3><div id="sbprog"></div>
+      <div id="sbhint" class="sbdim"></div>
+    </aside>
+  </div>
+</div>
+
 <div id="modal" hidden><div id="modalbox"></div></div>
 <div id="tip"></div>
 <script src="app.js"></script>
 <script src="cz.js"></script>
 <script src="am.js"></script>
+<script src="sb.js"></script>
 <script src="button-icons.js"></script>
 </body></html>

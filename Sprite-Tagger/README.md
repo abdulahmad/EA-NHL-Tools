@@ -52,6 +52,19 @@ is the player's own. Both describe the frame as stored (unflipped); right-handed
 Badges under each sprite: dashed = automatic, **blue dashed with ?** = ambiguous or low confidence, **white ✔** = reviewed, **gold ?  dir** = direction flagged questionable (value unchanged).
 Hover a sprite for its details at once (source animation tables, candidates, shape-model scores).
 
+### Sub-zones (black colour zone split: skates, gloves, stick tape, eyes) - GEO-45 step 1
+
+Open it with the **Parts** button in the header (next to Animation Map; it then reads *Back to sheet*), on 94G, 93G, 94S and 95 PC. It reviews a layer of **sub-zones** that sits on top of the palette colour zones: this first step splits the **black** zone into `skate_R`, `skate_L`, `glove_R`, `glove_L`, `stick_tape` and `eye` (black eye pixels only; step 2 will split eyes into right and left). Right and left are always **the player's own**, not the screen's.
+
+- Detections come from `python3 scripts/detect_subzones.py` (writes `data/subzones_<game>.auto.json`). It uses the direction and orientation tags, the animation sequences (left/right is kept consistent along each sequence), rotation matches in other games (`frame_matches.json`) and geometry (skates at the bottom, gloves at the arm ends, tape on the stick). Every frame gets a confidence 0-1; under 0.5 is flagged and listed first.
+- The review mode shows the clean frame beside the overlay. Labels are big letters on black plates (RS, LS, RG, LG, T, E); the hue says the part, and left is hatched, so nothing relies on red against green. Hover anything for an instant tooltip.
+- **Approve frame** (A), **Approve all in animation** (Shift+A), Left/Right arrows step, **Reset to auto**; the brush (keys 1-6 pick a sub-zone, 0 = unassigned, brush size in the toolbar, Ctrl+Z / Ctrl+Y) only repaints black pixels. **Save** writes `data/subzones_<game>.json` (per-frame status `approved` or `edited`; a frame not in it is `auto`). Frame pixels and tag files are never changed.
+- `data/subzones_schema.json` lists the sub-zones and the planned later steps (eyes L/R, arm stripes, waist, yoke, pants, socks, torso, limbs), which reuse this mechanism. `python3 scripts/subzones_eval.py` writes `data/subzones_stats.json` (counts, confidence bands, accuracy against Abdul's labels, cross-platform agreement). `scripts/sb_check.py` is the headless check of the review mode; samples 80 and 81 are the sample sheet and a review screenshot.
+
+![Sub-zones sample sheet](samples/80_subzones_sample_sheet.png)
+
+![Sub-zones review mode](samples/81_subzones_review.png)
+
 ### Colour Zones (Genesis: 94G and 93G)
 
 **Colour Zones** on the toolbar opens a view under the main header (the button then reads *Back to sheet*) for naming
