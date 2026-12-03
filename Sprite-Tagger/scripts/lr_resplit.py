@@ -135,7 +135,7 @@ def run(apply_=True, games=GAMES):
         if apply_ and a.get('lr_resplit'): raise SystemExit('already applied to %s' % g)
         for f, e in a['frames'].items():
             if f not in fr or not e.get('skel'): continue
-            w = fr[f]['w']; pred = {k: tuple(v) for k, v in e['skel'].get('pred', {}).items()}
+            w = fr[f]['w']; pred = {k: tuple(v) for k, v in (e['skel'].get('pred_fit') or e['skel'].get('pred') or {}).items()}
             isap = f in ap
             px = {k: v for k, v in (ap[f]['px'] if isap else e['px']).items()}
             nbpx = []

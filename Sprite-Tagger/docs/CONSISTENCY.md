@@ -851,3 +851,30 @@ Caveats: 93G has only 2 measurable frames; 94S about 25; 95PC goalie blades are 
 Skeleton: `skeleton3d` adds the chain glove -> `stick_shaft` -> `stick_blade` (bones, adjacency `EXPECT` pairs and bone-length priors from these medians, used only when the data gives no bone). The stick swings freely, so its fit error is recorded in `skel.err` but it is never counted as an outlier and never lowers `conf_parts`.
 
 Consistency with the disassemblies, ports and NHL9X Studio: the code decides. This only splits the existing stick/tape palette zones into shaft and blade; no palette index or game data was changed.
+
+## Stick joints: knob, heel and tip
+
+The stick is three points, not shaft/blade centroids:
+
+- **knob** — top (butt) of the shaft, at or next to the top hand
+- **heel** — where the shaft meets the blade
+- **tip** — end of the blade
+
+`scripts/stick_parts.py` `landmarks()` finds them on each frame. Palette indexes that can be a stick come from `sz_parts.COLOUR` and `data/subzones_schema.json` (not guessed): shaft/blade is 46 on 93G/94G/94S and 136 on 95 PC; tape is 34 on 94S and 0 on 95 PC (Genesis has no tape). 94S 34 and 95 PC 0 are also used for other black parts, so a tape-index pixel counts only when it sits on the stick.
+
+- If the frame has no visible stick pixels, the stick is **missing** and no points are placed.
+- A **visible** point must sit on a visible stick-capable pixel.
+- A point hidden by the body (a glove, arm or leg in front of the stick) may be **occluded/inferred**: it is placed along the line of the visible stick segment, only on opaque body pixels, touching the visible stick, never on transparent pixels or far from the visible stick. Inferred points are listed in `skel.stick.occluded` and drawn as hollow K/H/T markers.
+- Distant stick-coloured fragments are ignored; pieces split by the hands are kept together.
+
+The Skeleton viewer and `skel.pred` export these points (the 3D chain is glove → knob → heel → tip). Body joints in `skel.pred` are snapped onto their own part pixels; a joint is omitted when that part is not in the frame, so rings do not sit on empty pixels. The unsapped 3D projection is kept as `skel.pred_fit` for `lr_resplit.py`.
+
+
+## 93G exclusive goalie-ready frames and 95 PC
+
+93G and 94G sprites match one-to-one by exact pixels. The 24 unique frames of 93G `SPAgready` / `SPAgready2` have no exact 94G match (census scores of 0.93–0.99 are similar art, not identical), so they are 93G exclusives. They still exist colour-expanded in 95 PC. Abdul's approved links in `data/anim_map.json` are the key:
+
+- 93G `SPAgready` ↔ 95 PC `PCSPA@2` (alias `SPAgready`). No approved link to 94S or 94G (the 94G `SPAgready` suggestion is a different 3-bounce pattern).
+- 93G `SPAgready2` ↔ 94G `SPAgready2` ↔ 94S `SPAgready2` and 95 PC `PCSPA@306` (alias `SPAgready2`).
+
+Both 95 PC animations have all 8 directions. Unique frames pair 1:1 with the 93G frames (93G id = 95 PC id + 1). A direction is not a game-data gap when the linked 95 PC animation covers it. The tagger catalog `frames/93g.frames.json` lists all 24 exclusive gready frames so every direction shows; the pixels are copied unchanged from `frames/93g.anim.frames.json`.

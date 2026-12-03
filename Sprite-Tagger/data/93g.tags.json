@@ -965,6 +965,326 @@
     }
    }
   },
+  "407": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFGoalie"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPAgready slot 0; SPAgready2 slot 0"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 23x31 (tall)"
+   }
+  },
+  "410": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFGoalie"
+   },
+   "direction": {
+    "value": "NE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NE: SPAgready slot 1; SPAgready2 slot 1"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 23x31 (tall)"
+   }
+  },
+  "413": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFGoalie"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPAgready slot 2; SPAgready2 slot 2"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 17x30 (tall)"
+   }
+  },
+  "416": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFGoalie"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAgready slot 3; SPAgready2 slot 3"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 24x28"
+   }
+  },
+  "419": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFGoalie"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAgready slot 4; SPAgready2 slot 4"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 31x29"
+   }
+  },
+  "422": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFGoalie"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgready slot 5; SPAgready2 slot 5"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 27x33"
+   }
+  },
+  "425": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFGoalie"
+   },
+   "direction": {
+    "value": "W",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces W: SPAgready slot 6; SPAgready2 slot 6"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 16x35 (tall)"
+   }
+  },
+  "428": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFGoalie"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPAgready slot 7; SPAgready2 slot 7"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 22x32 (tall)"
+   }
+  },
+  "539": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFgready"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPAgready slot 0"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 26x30"
+   }
+  },
+  "540": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFgready"
+   },
+   "direction": {
+    "value": "N",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces N: SPAgready slot 0"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 23x28"
+   }
+  },
+  "541": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFgready"
+   },
+   "direction": {
+    "value": "NE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NE: SPAgready slot 1"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 30x31"
+   }
+  },
+  "542": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFgready"
+   },
+   "direction": {
+    "value": "NE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NE: SPAgready slot 1"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 28x31"
+   }
+  },
+  "543": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFgready"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPAgready slot 2"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 26x28"
+   }
+  },
+  "544": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFgready"
+   },
+   "direction": {
+    "value": "E",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces E: SPAgready slot 2"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 24x31 (tall)"
+   }
+  },
+  "545": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFgready"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAgready slot 3"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 32x32"
+   }
+  },
+  "546": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFgready"
+   },
+   "direction": {
+    "value": "SE",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SE: SPAgready slot 3"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 24x28"
+   }
+  },
   "547": {
    "class": {
     "value": "goalie",
@@ -991,6 +1311,26 @@
     "why": "bbox 33x29"
    }
   },
+  "548": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFgready"
+   },
+   "direction": {
+    "value": "S",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces S: SPAgready slot 4"
+   },
+   "orientation": {
+    "value": "upright",
+    "src": "shape",
+    "conf": 0.6,
+    "why": "bbox 22x28 (tall)"
+   }
+  },
   "549": {
    "class": {
     "value": "goalie",
@@ -1015,6 +1355,26 @@
     "src": "shape",
     "conf": 0.3,
     "why": "bbox 28x34"
+   }
+  },
+  "550": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFgready"
+   },
+   "direction": {
+    "value": "SW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces SW: SPAgready slot 5"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 27x32"
    }
   },
   "551": {
@@ -1067,6 +1427,46 @@
     "src": "shape",
     "conf": 0.3,
     "why": "bbox 30x31"
+   }
+  },
+  "553": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFgready"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPAgready slot 7"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 26x32"
+   }
+  },
+  "554": {
+   "class": {
+    "value": "goalie",
+    "src": "auto",
+    "conf": 0.95,
+    "why": "SPF group SPFgready"
+   },
+   "direction": {
+    "value": "NW",
+    "src": "table",
+    "conf": 0.95,
+    "why": "faces NW: SPAgready slot 7"
+   },
+   "orientation": {
+    "value": "in_between",
+    "src": "shape",
+    "conf": 0.3,
+    "why": "bbox 26x32"
    }
   }
  }

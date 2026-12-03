@@ -44,119 +44,119 @@
  "stage2_pixel": {
   "none": {
    "support": 16683,
-   "precision": 0.845,
-   "recall": 0.938
+   "precision": 0.846,
+   "recall": 0.937
   },
   "waist": {
    "support": 1713,
-   "precision": 0.557,
-   "recall": 0.49
+   "precision": 0.556,
+   "recall": 0.493
   },
   "arm": {
    "support": 1117,
-   "precision": 0.607,
-   "recall": 0.229
+   "precision": 0.586,
+   "recall": 0.235
   },
   "pant": {
    "support": 968,
-   "precision": 0.528,
-   "recall": 0.134
+   "precision": 0.508,
+   "recall": 0.127
   },
   "sock": {
    "support": 1460,
-   "precision": 0.634,
-   "recall": 0.585
+   "precision": 0.628,
+   "recall": 0.573
   },
   "yoke_inner": {
    "support": 745,
-   "precision": 0.799,
-   "recall": 0.768
+   "precision": 0.806,
+   "recall": 0.792
   },
   "yoke_outer": {
    "support": 1255,
-   "precision": 0.799,
-   "recall": 0.759
+   "precision": 0.81,
+   "recall": 0.773
   }
  },
  "decoded_pixel": {
   "waist": {
-   "precision": 0.544,
-   "recall": 0.532,
-   "px_pred": 1677,
+   "precision": 0.551,
+   "recall": 0.539,
+   "px_pred": 1678,
    "px_true": 1713
   },
   "arm": {
-   "precision": 0.581,
-   "recall": 0.272,
-   "px_pred": 523,
+   "precision": 0.566,
+   "recall": 0.287,
+   "px_pred": 567,
    "px_true": 1117
   },
   "pant": {
-   "precision": 0.495,
-   "recall": 0.15,
-   "px_pred": 293,
+   "precision": 0.484,
+   "recall": 0.136,
+   "px_pred": 273,
    "px_true": 968
   },
   "sock": {
-   "precision": 0.58,
-   "recall": 0.631,
-   "px_pred": 1589,
+   "precision": 0.591,
+   "recall": 0.638,
+   "px_pred": 1575,
    "px_true": 1460
   },
   "yoke_inner": {
-   "precision": 0.814,
-   "recall": 0.753,
-   "px_pred": 689,
+   "precision": 0.813,
+   "recall": 0.764,
+   "px_pred": 700,
    "px_true": 745
   },
   "yoke_outer": {
-   "precision": 0.806,
-   "recall": 0.782,
-   "px_pred": 1219,
+   "precision": 0.807,
+   "recall": 0.787,
+   "px_pred": 1224,
    "px_true": 1255
   }
  },
  "frame_presence": {
   "waist": {
-   "precision": 0.701,
-   "recall": 0.932
+   "precision": 0.697,
+   "recall": 0.945
   },
   "arm": {
-   "precision": 0.857,
-   "recall": 0.725
+   "precision": 0.899,
+   "recall": 0.78
   },
   "pant": {
-   "precision": 0.561,
-   "recall": 0.5
+   "precision": 0.595,
+   "recall": 0.478
   },
   "sock": {
-   "precision": 0.917,
+   "precision": 0.908,
    "recall": 0.99
   },
   "yoke_inner": {
-   "precision": 0.971,
+   "precision": 0.952,
    "recall": 0.98
   },
   "yoke_outer": {
-   "precision": 0.944,
-   "recall": 0.99
+   "precision": 0.953,
+   "recall": 0.981
   }
  },
  "lr_agreement": {
   "arm": {
    "agree": 60,
-   "of": 67,
-   "rate": 0.896
+   "of": 71,
+   "rate": 0.845
   },
   "pant": {
-   "agree": 13,
-   "of": 24,
-   "rate": 0.542
+   "agree": 10,
+   "of": 19,
+   "rate": 0.526
   },
   "sock": {
-   "agree": 116,
-   "of": 134,
-   "rate": 0.866
+   "agree": 122,
+   "of": 138,
+   "rate": 0.884
   }
  },
  "frames_with_part": {
@@ -164,35 +164,35 @@
    "frames": 771,
    "paired_frames_in_training": 554,
    "parts": {
-    "arm_stripe_L": 412,
-    "arm_stripe_R": 460,
-    "pant_stripe_L": 209,
-    "pant_stripe_R": 220,
-    "sock_stripe_L": 582,
-    "sock_stripe_R": 573,
-    "waist_stripe": 641,
-    "yoke_inner": 687,
-    "yoke_outer": 717
+    "arm_stripe_L": 423,
+    "arm_stripe_R": 478,
+    "pant_stripe_L": 171,
+    "pant_stripe_R": 196,
+    "sock_stripe_L": 586,
+    "sock_stripe_R": 583,
+    "waist_stripe": 602,
+    "yoke_inner": 695,
+    "yoke_outer": 727
    },
    "mean_conf_before": 0.5803,
-   "mean_conf_after": 0.5421
+   "mean_conf_after": 0.541
   },
   "93G": {
    "frames": 27,
    "paired_frames_in_training": 4,
    "parts": {
-    "arm_stripe_L": 11,
+    "arm_stripe_L": 9,
     "arm_stripe_R": 13,
-    "pant_stripe_L": 5,
+    "pant_stripe_L": 6,
     "pant_stripe_R": 11,
     "sock_stripe_L": 22,
-    "sock_stripe_R": 16,
-    "waist_stripe": 26,
+    "sock_stripe_R": 17,
+    "waist_stripe": 25,
     "yoke_inner": 21,
-    "yoke_outer": 21
+    "yoke_outer": 26
    },
    "mean_conf_before": 0.1784,
-   "mean_conf_after": 0.1784
+   "mean_conf_after": 0.1777
   }
  },
  "model": {

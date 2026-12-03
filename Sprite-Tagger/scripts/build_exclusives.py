@@ -13,6 +13,7 @@ import os,sys,csv,json,base64,pickle,collections,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import anim_tables
+import spf_class
 
 ALL=os.environ.get('NHL_ALL_PKL','/workspace/preview_v2/platform_unique/v2/all.pkl')
 CENSUS=os.environ.get('NHL_CENSUS_CSV','/workspace/pc-sprite-gaps/tools/sprite-textures/docs/platform-census/frames_matrix.csv')
@@ -22,17 +23,25 @@ S94ASM=os.environ.get('NHL94S_FRAMES_ASM','/workspace/NHL94SNES/src/data/frames9
 # census category -> class
 CLS={'player':'player','celebration':'player','fight':'player','injury':'player','goalie':'goalie','nonplayer':'exclude'}
 FIGHT=set(range(353,377))  # 93 fight + blood; 94G these slots are empty
+# 93G SPAgready / SPAgready2 unique frames: no exact 94G pixel match (census is fuzzy).
+# Add them so all 8 directions show in the exclusives catalog. Pixels come from all.pkl,
+# identical to frames/93g.anim.frames.json.
+GREADY_93_EXACT={407,410,413,416,419,422,425,428,539,540,541,542,543,544,545,546,547,548,549,550,551,552,553,554}
 
 def select_ids(rows,s,use_fight=False):
     ids=[]
     for r in rows:
         if r['set']!=s:continue
         f=int(r['frame'])
-        if r['exclusive']=='True' or r['G94_class']=='none' or (use_fight and f in FIGHT):
+        if r['exclusive']=='True' or r['G94_class']=='none' or (use_fight and f in FIGHT) or (use_fight and f in GREADY_93_EXACT):
             ids.append(f)
     return sorted(set(ids))
 
-def auto_class(r):
+def auto_class(r, f=None, anims=None, opaque=None):
+    if anims is not None and f is not None:
+        got = spf_class.class_from_spf(anims, f, opaque=opaque)
+        if got:
+            return got
     # gloves on the ice are not a player/goalie sprite
     if (r.get('label') or '').startswith('gloves') or r.get('spf_group')=='gloves':
         return 'exclude',0.9,'SPF gloves (on the ice)'
@@ -93,6 +102,7 @@ def build_one(game,key,asm,parse,rows,A,use_fight=False):
         for f,ds in per.items():
             for d in ds:(strong if len(ds)==1 else weak)[f][d].append(a)
     old=load_tags(game) or {'frames':{}}
+    anims=spf_class.load_anims(game)
     out={'format':'nhl-sprite-tags','version':1,'game':game,'frame_base':g['base'],
          'zones':'../zones/'+g['zones'],'frames_file':'../frames/'+g['frames'],
          'layers':{
@@ -106,7 +116,7 @@ def build_one(game,key,asm,parse,rows,A,use_fight=False):
     n=collections.Counter();nd=collections.Counter()
     for f in sorted(F):
         o=old['frames'].get(str(f),{});e={}
-        c,cc,cn=auto_class(cen.get(f,{}))
+        c,cc,cn=auto_class(cen.get(f,{}), f=f, anims=anims, opaque=bool((F[f]!=tr).any()))
         e['class']=o['class'] if is_human(o.get('class')) else {'value':c,'src':'auto','conf':cc,'why':cn}
         C=e['class']['value']
         if C!='exclude':

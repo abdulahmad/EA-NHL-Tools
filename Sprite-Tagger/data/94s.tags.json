@@ -58,8 +58,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFcelebrate"
    },
    "direction": {
     "value": "SW",
@@ -78,8 +78,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFcelebrate"
    },
    "direction": {
     "value": "W",
@@ -98,8 +98,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFcelebrate"
    },
    "direction": {
     "value": "W",
@@ -118,8 +118,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump"
    },
    "direction": {
     "value": "W",
@@ -138,8 +138,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFcup"
    },
    "direction": {
     "value": "SE",
@@ -158,8 +158,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFcup"
    },
    "direction": {
     "value": "W",
@@ -178,8 +178,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFcup"
    },
    "direction": {
     "value": "NW",
@@ -198,8 +198,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFHold"
    },
    "direction": {
     "value": "E",
@@ -218,8 +218,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFPen"
    },
    "direction": {
     "value": "N",
@@ -420,8 +420,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFfaceoff"
    },
    "direction": {
     "value": null,
@@ -440,8 +440,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFfaceoff"
    },
    "direction": {
     "value": null,
@@ -460,8 +460,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFfaceoff"
    },
    "direction": {
     "value": null,
@@ -480,8 +480,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFfaceoff"
    },
    "direction": {
     "value": null,
@@ -500,8 +500,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFfaceoff"
    },
    "direction": {
     "value": null,
@@ -524,8 +524,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFfaceoff"
    },
    "direction": {
     "value": null,
@@ -624,8 +624,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFcrosscheck"
    },
    "direction": {
     "value": "N",
@@ -644,8 +644,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFcrosscheck"
    },
    "direction": {
     "value": "NE",
@@ -664,8 +664,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFcrosscheck"
    },
    "direction": {
     "value": "E",
@@ -684,8 +684,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFcrosscheck"
    },
    "direction": {
     "value": "SE",
@@ -704,8 +704,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFcrosscheck"
    },
    "direction": {
     "value": "S",
@@ -724,8 +724,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFcrosscheck"
    },
    "direction": {
     "value": "S",
@@ -744,8 +744,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFcrosscheck"
    },
    "direction": {
     "value": "SW",
@@ -764,8 +764,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFcrosscheck"
    },
    "direction": {
     "value": "SW",
@@ -2836,8 +2836,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "N",
@@ -2856,8 +2856,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "N",
@@ -2876,8 +2876,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "NE",
@@ -2896,8 +2896,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "NE",
@@ -2916,8 +2916,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "NE",
@@ -2936,8 +2936,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "NE",
@@ -2956,8 +2956,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "E",
@@ -2976,8 +2976,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "E",
@@ -2996,8 +2996,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "E",
@@ -3016,8 +3016,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "E",
@@ -3036,8 +3036,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "SE",
@@ -3056,8 +3056,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "SE",
@@ -3076,8 +3076,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "SE",
@@ -3096,8 +3096,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "SE",
@@ -3116,8 +3116,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "S",
@@ -3136,8 +3136,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "S",
@@ -3156,8 +3156,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "SW",
@@ -3176,8 +3176,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "SW",
@@ -3196,8 +3196,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "SW",
@@ -3216,8 +3216,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "W",
@@ -3240,8 +3240,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "W",
@@ -3264,8 +3264,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "NW",
@@ -3284,8 +3284,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "NW",
@@ -3304,8 +3304,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category celebration"
+    "conf": 0.95,
+    "why": "SPF group SPFpump2"
    },
    "direction": {
     "value": "NW",
@@ -3324,8 +3324,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFunused"
    },
    "direction": {
     "value": null,
@@ -3352,8 +3352,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFunused"
    },
    "direction": {
     "value": null,
@@ -3380,8 +3380,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFunused"
    },
    "direction": {
     "value": null,
@@ -3408,8 +3408,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFunused"
    },
    "direction": {
     "value": null,
@@ -3432,8 +3432,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFunused"
    },
    "direction": {
     "value": null,
@@ -3456,8 +3456,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFunused"
    },
    "direction": {
     "value": null,
@@ -3484,8 +3484,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFunused"
    },
    "direction": {
     "value": null,
@@ -3512,8 +3512,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFunused"
    },
    "direction": {
     "value": null,
@@ -3540,8 +3540,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFunused"
    },
    "direction": {
     "value": null,
@@ -3564,8 +3564,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3588,8 +3588,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3612,8 +3612,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3640,8 +3640,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3668,8 +3668,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3692,8 +3692,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3716,8 +3716,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3740,8 +3740,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3768,8 +3768,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3792,8 +3792,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3816,8 +3816,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3840,8 +3840,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3868,8 +3868,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3892,8 +3892,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3916,8 +3916,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3944,8 +3944,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardfront"
    },
    "direction": {
     "value": null,
@@ -3972,8 +3972,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -3996,8 +3996,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -4020,8 +4020,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -4048,8 +4048,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -4072,8 +4072,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -4096,8 +4096,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -4124,8 +4124,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -4152,8 +4152,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -4176,8 +4176,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -4200,8 +4200,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -4224,8 +4224,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -4248,8 +4248,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -4272,8 +4272,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -4296,8 +4296,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -4320,8 +4320,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardright"
    },
    "direction": {
     "value": null,
@@ -4344,8 +4344,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4368,8 +4368,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4392,8 +4392,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4420,8 +4420,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4448,8 +4448,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4476,8 +4476,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4504,8 +4504,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4528,8 +4528,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4552,8 +4552,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4576,8 +4576,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4600,8 +4600,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4624,8 +4624,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4652,8 +4652,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4676,8 +4676,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4700,8 +4700,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4728,8 +4728,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardback"
    },
    "direction": {
     "value": null,
@@ -4756,8 +4756,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardleft"
    },
    "direction": {
     "value": null,
@@ -4780,8 +4780,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardleft"
    },
    "direction": {
     "value": null,
@@ -4804,8 +4804,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardleft"
    },
    "direction": {
     "value": null,
@@ -4832,8 +4832,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardleft"
    },
    "direction": {
     "value": null,
@@ -4856,8 +4856,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardleft"
    },
    "direction": {
     "value": null,
@@ -4880,8 +4880,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardleft"
    },
    "direction": {
     "value": null,
@@ -4904,8 +4904,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardleft"
    },
    "direction": {
     "value": null,
@@ -4928,8 +4928,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardleft"
    },
    "direction": {
     "value": null,
@@ -4952,8 +4952,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardleft"
    },
    "direction": {
     "value": null,
@@ -4980,8 +4980,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardleft"
    },
    "direction": {
     "value": null,
@@ -5004,8 +5004,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardleft"
    },
    "direction": {
     "value": null,
@@ -5028,8 +5028,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardleft"
    },
    "direction": {
     "value": null,
@@ -5052,8 +5052,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFboardleft"
    },
    "direction": {
     "value": null,
@@ -5080,8 +5080,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5104,8 +5104,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5132,8 +5132,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5156,8 +5156,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5180,8 +5180,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5204,8 +5204,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5228,8 +5228,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5252,8 +5252,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5276,8 +5276,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5300,8 +5300,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5324,8 +5324,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5348,8 +5348,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5372,8 +5372,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5396,8 +5396,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5420,8 +5420,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5444,8 +5444,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5468,8 +5468,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5492,8 +5492,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5516,8 +5516,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,
@@ -5540,8 +5540,8 @@
    "class": {
     "value": "player",
     "src": "auto",
-    "conf": 0.85,
-    "why": "census category player"
+    "conf": 0.95,
+    "why": "SPF group SPFbenchcheck"
    },
    "direction": {
     "value": null,

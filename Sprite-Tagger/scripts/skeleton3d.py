@@ -18,6 +18,7 @@ Order: detect_subzones.py, genesis_stripes_ml.py, skeleton3d.py, subzones_eval.p
 Writes data/subzones_<game>.auto.json (conf_parts, flags, 'skel', 'suggest') and data/skeleton3d.json (metrics).
 Frame pixels and tag files are never changed."""
 import json, os, sys, math, base64, collections, time
+import stick_parts
 import numpy as np
 from scipy.optimize import least_squares
 from scipy.sparse import lil_matrix
@@ -28,9 +29,10 @@ NM = {'94g': '94G', '93g': '93G', '94s': '94S', '95pc': '95PC'}
 DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
 JOINTS = ['helmet', 'mask', 'face', 'eye_R', 'eye_L', 'mouth', 'yoke_outer', 'yoke_inner', 'arm_stripe_R', 'arm_stripe_L',
           'glove_R', 'glove_L', 'waist_stripe', 'pant_stripe_R', 'pant_stripe_L', 'pad_R', 'pad_L', 'sock_stripe_R',
-          'sock_stripe_L', 'skate_R', 'skate_L', 'skate_blade_R', 'skate_blade_L', 'stick_tape', 'stick_shaft', 'stick_blade']
+          'sock_stripe_L', 'skate_R', 'skate_L', 'skate_blade_R', 'skate_blade_L', 'stick_knob', 'stick_heel', 'stick_tip']
 # the stick shaft is left out: it swings freely and its centroid is not a joint
 JI = {j: i for i, j in enumerate(JOINTS)}
+STICK_J = ('stick_knob', 'stick_heel', 'stick_tip')
 ALIAS = {'hand_R': 'glove_R', 'hand_L': 'glove_L', 'blocker': 'glove_R', 'catcher': 'glove_L'}
 SIDED = ['glove', 'skate', 'skate_blade', 'eye', 'arm_stripe', 'pant_stripe', 'sock_stripe', 'pad']
 BONES = [('helmet', 'face'), ('mask', 'yoke_outer'), ('face', 'eye_R'), ('face', 'eye_L'), ('face', 'mouth'), ('eye_R', 'eye_L'),
@@ -39,13 +41,13 @@ BONES = [('helmet', 'face'), ('mask', 'yoke_outer'), ('face', 'eye_R'), ('face',
          ('waist_stripe', 'pant_stripe_R'), ('waist_stripe', 'pant_stripe_L'), ('pant_stripe_R', 'sock_stripe_R'),
          ('pant_stripe_L', 'sock_stripe_L'), ('sock_stripe_R', 'skate_R'), ('sock_stripe_L', 'skate_L'), ('skate_R', 'skate_blade_R'),
          ('skate_L', 'skate_blade_L'), ('skate_R', 'skate_L'), ('pad_R', 'skate_R'), ('pad_L', 'skate_L'), ('waist_stripe', 'pad_R'),
-         ('waist_stripe', 'pad_L'), ('glove_R', 'stick_shaft'), ('glove_L', 'stick_shaft'), ('stick_shaft', 'stick_blade')]   # hand -> shaft -> blade
+         ('waist_stripe', 'pad_L'), ('glove_R', 'stick_knob'), ('glove_L', 'stick_knob'), ('stick_knob', 'stick_heel'), ('stick_heel', 'stick_tip')]   # hand -> knob -> heel -> tip
 # part adjacency: pairs that should touch (expected) and pairs that cannot (impossible). Names are stored sub-zone names.
 EXPECT = [('glove_R', 'arm_stripe_R'), ('glove_L', 'arm_stripe_L'), ('skate_R', 'skate_blade_R'), ('skate_L', 'skate_blade_L'),
           ('sock_stripe_R', 'skate_R'), ('sock_stripe_L', 'skate_L'), ('sock_stripe_R', 'pant_stripe_R'), ('sock_stripe_L', 'pant_stripe_L'),
           ('eye_R', 'face'), ('eye_L', 'face'), ('mouth', 'face'), ('helmet', 'face'), ('yoke_outer', 'face'), ('yoke_outer', 'helmet'),
-          ('yoke_inner', 'yoke_outer'), ('stick_shaft', 'glove_R'), ('stick_shaft', 'glove_L'), ('stick_shaft', 'hand_R'), ('stick_shaft', 'hand_L'),
-          ('stick_shaft', 'blocker'), ('stick_shaft', 'catcher'), ('stick_shaft', 'stick_blade'), ('stick_tape', 'stick_blade'), ('pad_R', 'skate_R'), ('pad_L', 'skate_L')]
+          ('yoke_inner', 'yoke_outer'), ('stick_knob', 'glove_R'), ('stick_knob', 'glove_L'), ('stick_knob', 'hand_R'), ('stick_knob', 'hand_L'),
+          ('stick_knob', 'blocker'), ('stick_knob', 'catcher'), ('stick_knob', 'stick_heel'), ('stick_heel', 'stick_tip'), ('stick_tape', 'stick_heel'), ('stick_tape', 'stick_tip'), ('pad_R', 'skate_R'), ('pad_L', 'skate_L')]
 IMPOSSIBLE = [('glove_R', 'arm_stripe_L'), ('glove_L', 'arm_stripe_R'), ('skate_R', 'skate_blade_L'), ('skate_L', 'skate_blade_R'),
               ('sock_stripe_R', 'skate_L'), ('sock_stripe_L', 'skate_R'), ('pad_R', 'skate_L'), ('pad_L', 'skate_R'),
               ('eye_R', 'skate_R'), ('eye_L', 'skate_L'), ('eye_R', 'skate_L'), ('eye_L', 'skate_R'), ('helmet', 'skate_R'),
@@ -72,6 +74,62 @@ def approved(g):
 def cells_of(runs):
     return [i for s, n in runs for i in range(s, s + n)]
 
+def stick_cells(e):
+    px = e.get('px') or {}
+    S, T, H = [], [], []
+    for k, runs in px.items():
+        cs = cells_of(runs)
+        if k in ('stick', 'stick_shaft', 'stick_blade'): S += cs
+        elif k == 'stick_tape': T += cs
+        elif k in stick_parts.HANDS: H += cs
+    return S, T, H
+
+def frame_stick(g, f, mirror=False):
+    """origin-relative knob/heel/tip (visible points only, for the 3D fit), or {} if this frame has no visible stick"""
+    e = auto(g)['frames'].get(f); fr = frames(g)['frames'].get(f); o = origins(g).get(f)
+    if not e or not fr or not o: return {}
+    S, T, H = stick_cells(e)
+    px = base64.b64decode(fr['b64']); tr = frames(g)['transparent']
+    lm = stick_parts.landmarks(S, T, H, fr['w'], g, px, tr=tr, h=fr['h'])
+    if not lm: return {}
+    occ = set(lm.get('occluded') or [])
+    out = {}
+    for j, key in (('stick_knob', 'knob'), ('stick_heel', 'heel'), ('stick_tip', 'tip')):
+        if key in occ or key not in lm: continue   # inferred / missing points are not 3D observations
+        u, v = lm[key][0] - o[0], lm[key][1] - o[1]
+        if mirror: u = -u
+        out[j] = (u, v)
+    return out
+
+def export_joints(g, f, P_rel):
+    """sprite-pixel pred: body joints snapped onto their part pixels (omitted if the part is not in the frame); stick from landmarks or missing.
+    pred_fit is the unsapped 3D projection, kept for lr_resplit."""
+    e = auto(g)['frames'][f]; fr = frames(g)['frames'][f]; o = origins(g)[f]
+    w, h = fr['w'], fr['h']; px = base64.b64decode(fr['b64'])
+    part_cells = {}
+    for sub, runs in e.get('px', {}).items():
+        j = ALIAS.get(sub, sub)
+        if j in STICK_J or j not in JI: continue
+        part_cells.setdefault(j, []).extend(cells_of(runs))
+    pred_fit = {j: [round(q[0] + o[0], 1), round(q[1] + o[1], 1)] for j, q in (P_rel or {}).items() if j not in STICK_J}
+    pred = {}
+    for j, cells in part_cells.items():
+        if j not in (P_rel or {}) or not cells: continue
+        x, y = P_rel[j][0] + o[0], P_rel[j][1] + o[1]
+        best = min(cells, key=lambda i: (x - (i % w + .5)) ** 2 + (y - (i // w + .5)) ** 2)
+        pred[j] = [best % w + .5, best // w + .5]
+    S, T, H = stick_cells(e)
+    lm = stick_parts.landmarks(S, T, H, w, g, px, tr=frames(g)['transparent'], h=h)
+    stick = None
+    if lm:
+        stick = {k: [lm[k][0], lm[k][1]] for k in ('knob', 'heel', 'tip') if k in lm and k not in (lm.get('missing') or [])}
+        if lm.get('occluded'): stick['occluded'] = list(lm['occluded'])
+        if lm.get('missing'): stick['missing'] = list(lm['missing'])
+        for k in ('knob', 'heel', 'tip'):
+            if k in stick: pred['stick_' + k] = stick[k]
+    return pred, pred_fit, stick
+
+
 def frame_parts(g, f, mirror=False):
     """{joint: (u, v)} relative to the sprite origin (player position); mirrored frames flip u and swap R/L"""
     e = auto(g)['frames'].get(f); fr = frames(g)['frames'].get(f); o = origins(g).get(f)
@@ -79,7 +137,7 @@ def frame_parts(g, f, mirror=False):
     w = fr['w']; out = {}
     for sub, runs in e['px'].items():
         j = ALIAS.get(sub, sub)
-        if j not in JI: continue
+        if j not in JI or j in STICK_J: continue
         cs = cells_of(runs)
         u = sum(i % w for i in cs) / len(cs) + 0.5 - o[0]; v = sum(i // w for i in cs) / len(cs) + 0.5 - o[1]
         if mirror:
@@ -87,6 +145,7 @@ def frame_parts(g, f, mirror=False):
             if j.endswith('_R'): j = j[:-2] + '_L'
             elif j.endswith('_L'): j = j[:-2] + '_R'
         out[j] = (u, v)
+    out.update(frame_stick(g, f, mirror))
     return out
 
 def part_adjacency(g, f):
@@ -318,8 +377,9 @@ def priors(all_obs, s):
         M = json.load(open(os.path.join(ROOT, 'data/stick_measurements.json')))['games']
         sh = [M[g]['player']['shaft_len']['median'] for g in M if M[g].get('player', {}).get('shaft_len')]
         bd = [M[g]['player']['blade_len']['median'] for g in M if M[g].get('player', {}).get('blade_len')]
-        if sh and bd: bl.setdefault(('stick_shaft', 'stick_blade'), (float(np.median(sh)) + float(np.median(bd))) / 2)
-        if sh: bl.setdefault(('glove_R', 'stick_shaft'), float(np.median(sh)) / 2); bl.setdefault(('glove_L', 'stick_shaft'), float(np.median(sh)) / 2)
+        if sh: bl.setdefault(('stick_knob', 'stick_heel'), float(np.median(sh)))
+        if bd: bl.setdefault(('stick_heel', 'stick_tip'), float(np.median(bd)))
+        bl.setdefault(('glove_R', 'stick_knob'), 2.0); bl.setdefault(('glove_L', 'stick_knob'), 2.0)
     except Exception: pass
     return tmpl, bl
 
@@ -444,7 +504,7 @@ def judge(R, use_padj=True, use_time=True, use_regate=True):
             if strict and use_padj and use_time: swaps.append(rec)
             elif weak: maybe.append(rec)
         swp_j = lambda j: any(j.startswith(sw['part'] + '_') for sw in swaps)
-        FREE = ('stick_shaft', 'stick_blade')       # the stick swings freely (hands only hold it): its error is recorded in skel.err, never an outlier or a penalty
+        FREE = ('stick_knob', 'stick_heel', 'stick_tip')  # the stick swings freely: error is recorded, never an outlier or a penalty
         outl = [j for j, e in err.items() if e > FAR and not swp_j(j) and j not in FREE]
         toutl = [j for j, e in terr.items() if e > 1.5 * FAR and err.get(j, 99) > CLOSE and not swp_j(j) and j not in outl and j not in FREE]
         sugg = {}
@@ -545,7 +605,7 @@ def apply(R, jd, write=True):
                 if r:
                     base = sub.rsplit('_', 1)[0] if sub[-2:] in ('_R', '_L') else sub
                     if base in swapped: dsk = 0.05                          # the swapped labels now agree with the pose
-                    elif j in r['err'] and j not in ('stick_shaft', 'stick_blade'):
+                    elif j in r['err'] and j not in ('stick_knob', 'stick_heel', 'stick_tip'):
                         er = r['err'][j]
                         dsk = 0.08 if er <= CLOSE else (-min(0.25, 0.10 + 0.02 * (er - FAR)) if er > FAR else 0.0)
                     if j in r.get('toutliers', []): dsk -= 0.08
@@ -561,11 +621,14 @@ def apply(R, jd, write=True):
                     e['flags'].append('%s %s may be swapped left/right (3D pose %.1f vs %.1f px; not changed)' % (FLAG, m['part'], m['keep'], m['swapped']))
                 for j in r.get('toutliers', []):
                     e['flags'].append('%s %s jumps %.1f px against the previous / next SPF pose (temporal outlier)' % (FLAG, j, r['terr'][j]))
-                o = origins(g)[f]
+                pred, pred_fit, stick = export_joints(g, f, r['pred'])
                 e['skel'] = dict(err={j: round(v, 2) for j, v in sorted(r['err'].items())}, swapped=swapped, maybe_swapped=[m['part'] for m in r.get('maybe_swaps', [])], outliers=r['outliers'], temporal_outliers=r.get('toutliers', []), anims=r['n_anim'],
                                  terr={j: round(v, 2) for j, v in sorted(r.get('terr', {}).items())},
-                                 pred={j: [round(q[0] + o[0], 1), round(q[1] + o[1], 1)] for j, q in sorted(r['pred'].items())})
+                                 pred=pred, pred_fit=pred_fit, stick=stick if stick is not None else 'missing')
                 if r['suggest']: e['suggest'] = {j: dict(v, why=('3D pose: %s may really be this part' % v['relabel_from']) if 'relabel_from' in v else '3D pose: part missing here (may be hidden)') for j, v in sorted(r['suggest'].items())}
+            else:
+                pred, pred_fit, stick = export_joints(g, f, {})
+                e['skel'] = dict(pred=pred, pred_fit=pred_fit, stick=stick if stick is not None else 'missing', anims=0)
             imp = sorted({t for sub, v in pa.items() for t in v[2]})
             if imp: e['flags'].append('%s parts touching that cannot touch: %s' % (FLAG, ', '.join(imp)))
             if ds:
