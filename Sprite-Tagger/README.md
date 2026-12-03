@@ -61,9 +61,9 @@ Open it with the **Parts** button in the header (next to Animation Map; it then 
 
 Right and left are always **the player's own**, not the screen's.
 
-**Multi-frame approval** (opens first). Pick a part on the right (keys 1-9; 0 = all parts). The grid shows that part, highlighted, in many frames at once (lowest confidence first). Click frames to select them (Shift+click a range, Page / All LIKELY buttons, Ctrl+A), then **Approve selected** (Enter). Page Up / Page Down turn pages; *Medium/Small/Large* sizes the cells. Order, Show (needs review / all / done) and the header's Players / Goalies / Filter apply.
+**Multi-frame approval** (opens first). Tick the parts on the right you want to review (all are ticked to start). Only ticked parts are listed, bulk-approved, and used for the confidence score (the lowest of those parts when per-part scores are present). Click a part name, or use the Part filter (keys 1-9; 0 = all parts), to highlight it in the grid. Click frames to select them (Shift+click a range, Page / All LIKELY buttons, Ctrl+A), then **Approve selected** (Enter) to accept the ticked parts as detected; parts you already edited are left alone, and unticked parts stay automatic. Page Up / Page Down turn pages; *Medium/Small/Large* sizes the cells. Order (low or high confidence, or frame number), Show (needs review / all / done) and the header's Players / Goalies / Filter apply. Look (Outline, Dim others, and Tint) sits on its own toolbar row; Select / Approve / Page stay on one line below it at 1000 px. Dim others and Tint are independent sliders (0–100%): Dim fades pixels that are not the selected part, Tint blends the part toward its colour, and both at 0% shows the frame exactly as it is. Outline is its own toggle. These Look values are kept while you move between frames, pages, and the detail editor.
 
-**Detail editor.** Double-click a frame (or select it and press E, or the *Detail editor* button) to open the **Colour Zones editor in sub-zone mode**: the same canvas and tools as Colour Zones (Rectangle, Polygon, Magic, Pencil, Eraser, Hand; Replace / Add / Subtract; zoom; Dim others). Pick a part in the sidebar, then select or paint pixels and they take that part at once (one undo step). Parts are shown pixel by pixel in their own colour, with **no text on the canvas**; hover any pixel for the part name and state. The clean frame stays beside the canvas. *Approve all in sprite* approves the frame; an edited frame is saved as `edited`. *Back to grid* (or Esc) returns to the multi-frame view. Your real Colour Zones data is not touched: the editor works on a temporary document built from the sub-zones.
+**Detail editor.** Double-click a frame (or select it and press E, or the *Detail editor* button) to open the **Colour Zones editor in sub-zone mode**: the same canvas and tools as Colour Zones (Rectangle, Polygon, Magic, Pencil, Eraser, Hand; Replace / Add / Subtract; zoom; Dim others and Tint sliders, Outline toggle). Pick a part in the sidebar, then select or paint pixels and they take that part at once (one undo step). Parts are shown pixel by pixel in their own colour, with **no text on the canvas**; hover any pixel for the part name and state. The clean frame stays beside the canvas. *Approve all in sprite* approves the frame; an edited frame is saved as `edited`. *Back to grid* (or Esc) returns to the multi-frame view. Your real Colour Zones data is not touched: the editor works on a temporary document built from the sub-zones.
 
 ![Before and after the editor rebuild](samples/84_subzones_editor_before_after.png)
 
@@ -72,6 +72,12 @@ Right and left are always **the player's own**, not the screen's.
 ![Multi-frame approval](samples/81_subzones_multiframe_approval.png)
 
 ![Detail editor](samples/82_subzones_detail_editor.png)
+
+![Grid dim and outline, before and after](samples/85_subzones_grid_dim_outline_before_after.png)
+
+![Editor sidebar, before and after](samples/86_subzones_editor_sidebar_before_after.png)
+
+![Part checkboxes, Outline, Dim others, and Tint](samples/89_subzones_part_checkboxes_look.png)
 
 - Detections come from `python3 scripts/detect_subzones.py` (writes `data/subzones_<game>.auto.json`) using the direction and orientation tags, the animation sequences (left/right is kept consistent along each sequence), rotation matches in other games (`frame_matches.json`) and geometry (skates at the bottom, gloves at the arm ends, mask at the head, pads on the lower body, tape on the stick). Every frame gets a confidence 0-1; under 0.5 is flagged. Goalie detection is rougher than player detection (few black pixels per goalie frame): most goalie frames are flagged for review.
 - **Save** writes `data/subzones_<game>.json` (per-frame status `approved` or `edited`; a frame not in it is `auto`). Frame pixels and tag files are never changed.

@@ -41,11 +41,47 @@ with sync_playwright() as p:
     hi=pg.evaluate("()=>SB.list.slice(0,5).map(f=>sbConf(f))")
     ok(hi==sorted(hi,reverse=True) and hi[0]>=lo[0],'High confidence first puts the highest-confidence frames first')
     pg.evaluate("()=>{$('#sborder').value='conf';SB.order='conf';sbSetList()}")
-    # dim + outline: with a part selected, the canvas has a white outline and dimmed non-part pixels
-    pg.evaluate("()=>{$('#sbdim').checked=true;$('#sbdimamt').value='100';sbSyncDimUI();sbGridDraw()}")
+    # outline is its own toggle; dim and tint are independent sliders
+    pg.evaluate("()=>{$('#sboutline').checked=true;$('#sbdimamt').value='0';$('#sbhiamt').value='0';sbSyncLookUI();sbGridDraw()}")
     outline=pg.evaluate("""()=>{const cv=$('#sbgrid .sbcell canvas');if(!cv)return 0;const im=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;let n=0;for(let i=0;i<im.length;i+=4)if(im[i]>240&&im[i+1]>240&&im[i+2]>240)n++;return n}""")
-    ok(outline>8,'with a part selected, a white outline is drawn around that part (%d white px)'%outline)
-    pg.evaluate("()=>{$('#sbdim').checked=true;$('#sbdimamt').value='80';sbSyncDimUI();sbGridDraw()}")
+    ok(outline>8,'with Outline on and a part selected, a white outline is drawn around that part (%d white px)'%outline)
+    # both sliders at 0: a non-outline, non-transparent pixel matches the real palette
+    asis=pg.evaluate("""()=>{
+      const f=SB.list[0],fr=S.frames[f],pal=framePal(f)||S.pal,cv=$('#sbgrid .sbcell canvas');
+      if(!cv||!fr)return {ok:false,why:'no canvas'};
+      const sc=cv.width/fr.w,im=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
+      const m=sbMask(f),pk=SB.part==='all'?0:sbSubs().indexOf(SB.part)+1;
+      for(let i=0;i<fr.px.length;i++){
+        const v=fr.px[i];if(v===S.tr)continue;
+        const x=i%fr.w,y=(i/fr.w)|0;
+        // skip outline edge of the selected part
+        if(pk&&m[i]===pk){
+          const edge=[[-1,0],[1,0],[0,-1],[0,1]].some(([dx,dy])=>{const xx=x+dx,yy=y+dy;return xx<0||yy<0||xx>=fr.w||yy>=fr.h||m[yy*fr.w+xx]!==pk});
+          if(edge)continue}
+        const p=pal[v]||[90,90,90],o=((y*sc|0)*cv.width+(x*sc|0))*4;
+        if(Math.abs(im[o]-p[0])>8||Math.abs(im[o+1]-p[1])>8||Math.abs(im[o+2]-p[2])>8)
+          return {ok:false,why:'px '+i+' got '+[im[o],im[o+1],im[o+2]]+' want '+p};
+      }
+      return {ok:true}}""")
+    ok(asis.get('ok'),'with Dim 0 and Tint 0 the frame pixels match the real colours %s'%asis)
+    pg.evaluate("()=>{$('#sboutline').checked=false;$('#sbdimamt').value='100';$('#sbhiamt').value='0';sbSyncLookUI();sbGridDraw()}")
+    dimmed=pg.evaluate("""()=>{
+      const f=SB.list[0],fr=S.frames[f],pal=framePal(f)||S.pal,cv=$('#sbgrid .sbcell canvas');
+      if(!cv||!fr||SB.part==='all')return {ok:false};
+      const sc=cv.width/fr.w,im=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
+      const m=sbMask(f),pk=sbSubs().indexOf(SB.part)+1;let other=0,dark=0,partOk=0,partN=0;
+      for(let i=0;i<fr.px.length;i++){
+        const v=fr.px[i];if(v===S.tr)continue;const x=i%fr.w,y=(i/fr.w)|0,p=pal[v]||[90,90,90];
+        const o=((y*sc|0)*cv.width+(x*sc|0))*4,got=[im[o],im[o+1],im[o+2]];
+        const lum=(got[0]+got[1]+got[2])/3,rlum=(p[0]+p[1]+p[2])/3;
+        if(m[i]!==pk){other++;if(lum+15<rlum||lum<80)dark++}
+        else{partN++;if(Math.abs(got[0]-p[0])<=12&&Math.abs(got[1]-p[1])<=12&&Math.abs(got[2]-p[2])<=12)partOk++}
+      }
+      return {ok:other>0&&dark/other>0.7&&partN>0&&partOk/partN>0.7,other,dark,partN,partOk}}""")
+    ok(dimmed.get('ok'),'Dim 100 and Tint 0 dims other pixels and leaves the selected part in real colour %s'%dimmed)
+    pg.evaluate("()=>{$('#sboutline').checked=true;$('#sbdimamt').value='70';$('#sbhiamt').value='60';sbLookSave();sbSyncLookUI();sbGridDraw()}")
+    persist=pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('nhl-sprite-tagger-sb-look')||'null');return s&&s.dim===70&&s.hi===60&&s.outline===true}")
+    ok(persist,'Look slider values are saved and kept across frames and pages')
 
     cells=pg.locator('#sbgrid .sbcell');cells.nth(0).click();cells.nth(3).click(modifiers=['Shift'])
     ok(pg.evaluate("()=>SB.sel.size")==4,'click + Shift+click selects a range of 4 frames')
@@ -54,6 +90,51 @@ with sync_playwright() as p:
     pg.click('#sbsellike');ok(pg.evaluate("()=>[...SB.sel].every(f=>sbConf(f)>=0.7&&sbStatus(f)==='auto')"),'All LIKELY selects only LIKELY automatic frames')
     pg.click('#sbselnone')
     pg.evaluate("()=>{SB.part='all';sbSetList()}")
+    # ---- toolbar wrap at 1000 px, part checkboxes, checked-part approve and confidence
+    wrap=pg.evaluate("""()=>{
+      const top=$('#sbtop').getBoundingClientRect();
+      const look=$('#sblook').getBoundingClientRect(),act=$('#sbactions').getBoundingClientRect();
+      const sel=$('#sbselall').closest('.grp').getBoundingClientRect(),page=$('#sbpnext').closest('.grp').getBoundingClientRect();
+      const first=$('#sbmgrid').closest('.grp').getBoundingClientRect();
+      return {w:Math.round(top.width),lookBelow:look.top-first.top>8,actBelow:act.top-look.top>8,
+        sameRow:Math.abs(sel.top-page.top)<10,pageIn:page.right<=top.right+1,lookIn:look.right<=top.right+1};
+    }""")
+    ok(wrap['w']<=1000 and wrap['lookBelow'] and wrap['actBelow'] and wrap['sameRow'] and wrap['pageIn'] and wrap['lookIn'],
+       'at 1000 px Look is on its own row and Select/Approve/Page stay on one row below it %s'%wrap)
+    ok(pg.evaluate("()=>$$('#sblegend .sbchk').length>=8&&$$('#sblegend .sbchk').every(c=>c.checked)&&getComputedStyle($$('#sblegend .sbchk')[0]).display!=='none'"),
+       'every part has a visible checkbox, all ticked by default')
+    pg.evaluate("""()=>{SB.checked=new Set(['skate_R']);SB.checkedTouched=true;SB.part='all';SB.show='review';$('#sbshow').value='review';sbSetList()}""")
+    ok(pg.evaluate("()=>SB.list.length>0&&SB.list.every(f=>sbHasAuto(f,'skate_R'))&&$$('#sblegend .sbchk').filter(c=>c.checked).map(c=>c.dataset.id).join()==='skate_R'"),
+       'unticking every part but right skate lists only frames that have it and leaves one box ticked')
+    fchk=pg.evaluate("()=>SB.list.find(f=>sbHasAuto(f,'skate_R')&&sbHasAuto(f,'glove_R')&&!SB.appr.frames[f])")
+    ok(fchk is not None,'there is an unapproved frame with both right skate and right glove')
+    pg.evaluate("""(f)=>{SB.sel.clear();SB.sel.add(f);sbApproveSel()}""",fchk)
+    ok(pg.evaluate("""(f)=>{const p=SB.appr.frames[f]&&SB.appr.frames[f].px;return p&&Object.keys(p).join()==='skate_R'&&!sbNeedsReview(f)}""",fchk),
+       'Approve selected writes only the ticked part; the frame no longer needs review while only that part is ticked')
+    pg.evaluate("()=>{sbPartList().forEach(id=>SB.checked.add(id));SB.checkedTouched=true;sbSetList()}")
+    ok(pg.evaluate("(f)=>sbNeedsReview(f)&&Object.keys(SB.appr.frames[f].px).join()==='skate_R'",fchk),
+       'ticking every part again, the same frame still needs review for the other parts')
+    pg.evaluate("""()=>{
+      window._sbConfBak={};
+      for(const f of Object.keys(SB.auto.frames)){
+        const a=SB.auto.frames[f];_sbConfBak[f]=a.conf_parts;a.conf_parts={};
+        for(const id of Object.keys(a.px||{}))a.conf_parts[id]=id==='skate_R'?0.95:0.21;
+      }
+      SB.checked=new Set(['skate_R']);SB.checkedTouched=true;SB.order='confhi';$('#sborder').value='confhi';SB.part='all';SB.show='all';$('#sbshow').value='all';sbSetList();
+    }""")
+    ok(pg.evaluate("()=>SB.list.length>0&&SB.list.every(f=>sbHasAuto(f,'skate_R'))&&Math.abs(sbConf(SB.list[0])-0.95)<1e-9&&sbConf(SB.list[0])>=sbConf(SB.list[SB.list.length-1])"),
+       'with only right skate ticked, High confidence first uses that part\'s conf_parts score (0.95)')
+    pg.evaluate("""()=>{
+      SB.checked=new Set(['glove_R']);sbSetList();
+    }""")
+    ok(pg.evaluate("()=>SB.list.every(f=>sbHasAuto(f,'glove_R'))&&Math.abs(sbConf(SB.list[0])-0.21)<1e-9"),
+       'with only right glove ticked, the score falls to that part\'s 0.21')
+    pg.evaluate("""()=>{
+      for(const f of Object.keys(SB.auto.frames)){if(_sbConfBak[f]===undefined)delete SB.auto.frames[f].conf_parts;else SB.auto.frames[f].conf_parts=_sbConfBak[f]}
+      delete window._sbConfBak;
+      sbPartList().forEach(id=>SB.checked.add(id));SB.checkedTouched=false;SB.checked=new Set(sbPartList());
+      SB.order='conf';$('#sborder').value='conf';SB.show='review';$('#sbshow').value='review';SB.part='all';sbSetList();
+    }""")
     # ---- detail editor = the Colour Zones editor in sub-zone mode
     f0=pg.evaluate("()=>SB.list.find(f=>sbClsOf(f)==='player'&&sbStatus(f)==='auto'&&Object.keys(SB.auto.frames[f].px).length>=3&&SB.auto.frames[f].left_over!==0)")
     pg.evaluate("(f)=>{SB.show='all';$('#sbshow').value='all';sbSetList(f)}",f0)
@@ -89,11 +170,12 @@ with sync_playwright() as p:
     x,y=pg.evaluate(POS,[f0,tgt['i']]);pg.mouse.move(x-2,y-2);pg.mouse.down();pg.mouse.move(x+2,y+2,steps=4);pg.mouse.up()
     pg.wait_for_timeout(100)
     ok(pg.evaluate("([f,i])=>czGetLab(f,i)",[f0,tgt['i']])==str(tgt['v'])+'/glove_R','select a pixel with Rectangle and Apply assigns it to the active part (no Apply needed)')
-    ok(pg.evaluate("(f)=>Object.values(S.cz.labels[f]).every(e=>e.state==='approved')",f0),'editing approves the frame\'s parts')
+    ok(pg.evaluate("(f)=>Object.entries(S.cz.labels[f]).filter(([k])=>k.endsWith('/glove_R')).every(([,e])=>e.state==='approved')",f0),'editing approves only the part you painted')
+    ok(pg.evaluate("(f)=>Object.entries(S.cz.labels[f]).filter(([k])=>k!=='__empty'&&!k.endsWith('/glove_R')).some(([,e])=>e.state==='suggested')",f0),'the other parts stay automatic until you approve them')
     ok(pg.evaluate("(f)=>Array.from(S.frames[f].px)",f0)==pxb,'frame pixels unchanged')
     pg.keyboard.press('Control+z');ok(pg.evaluate("([f,i])=>czGetLab(f,i)",[f0,tgt['i']])!=str(tgt['v'])+'/glove_R','Ctrl+Z undoes it')
     pg.keyboard.press('Control+y');ok(pg.evaluate("([f,i])=>czGetLab(f,i)",[f0,tgt['i']])==str(tgt['v'])+'/glove_R','Ctrl+Y redoes it')
-    pg.click('#sbback');ok(pg.evaluate("()=>SB.open&&SB.mode==='grid'&&!CZ.sb&&!CZ.open")and pg.evaluate("()=>sbStatus(%s)"%f0)=='edited','Back to grid: the frame is now edited, real colour zones restored'+(' (S.cz restored)'))
+    pg.click('#sbback');ok(pg.evaluate("()=>SB.open&&SB.mode==='grid'&&!CZ.sb&&!CZ.open")and pg.evaluate("(f)=>SB.appr.frames[f]&&SB.appr.frames[f].status==='edited'&&sbPartApproved(f,'glove_R')",f0),'Back to grid: the painted part is saved as edited, real colour zones restored')
     ok(pg.evaluate("()=>!S.cz||!S.cz.sbsynth"),'the synthetic document is gone from S.cz')
     ok(pg.evaluate("(f)=>(sbMask(f)[%d])"%tgt['i'],f0)>0,'grid mask has the new pixel')
     ok(pg.evaluate('()=>workDirty()'),'unsaved changes flagged')

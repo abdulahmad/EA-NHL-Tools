@@ -379,9 +379,14 @@ body.sb #work,body.sb #tagbar,body.sb #sideopen,body.sb .sheetonly{display:none}
 body.sb .brand{display:none}
 #sbview{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
 #sbview[hidden]{display:none}
-#sbtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:stretch;padding:7px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
-#sbtop .ctl{min-height:46px}
-#sbtop button{padding:5px 9px}
+#sbtop{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-end;padding:6px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+#sbtop .ctl{min-height:36px;flex-wrap:wrap}
+#sbtop button{padding:4px 8px;font-size:14px}
+#sblook{display:flex;flex-wrap:wrap;gap:6px 8px;flex:1 1 100%;align-items:flex-end;min-width:0}
+#sbactions{display:flex;flex-wrap:nowrap;gap:6px 8px;flex:1 1 100%;align-items:flex-end;min-width:0}
+#sbdimamt,#sbhiamt,#czhiamt{width:80px;vertical-align:middle}
+#sbactions button{padding:4px 7px}
+#sbpart{max-width:11em}
 #sbpos{font-family:var(--mono);font-size:14px;color:var(--text);min-width:92px;text-align:center}
 #sbbody{flex:1;display:flex;min-height:0}
 #sbmain{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -395,9 +400,12 @@ body.sb .brand{display:none}
 #sbside{flex:0 0 330px;width:330px;overflow:auto;padding:4px 12px 12px;background:var(--raise);border-left:1px solid var(--line);font-size:14px}
 #sbside h3{margin:12px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:650}
 .sbrow{display:flex;align-items:center;gap:8px;padding:5px 7px;border:2px solid transparent;border-radius:8px;font-size:15px}
+.sbrow .sbrlab{display:flex;align-items:center;gap:8px;flex:1;min-width:0;cursor:pointer}
 .sbrow:hover{border-color:var(--amber)}
 .sbrow.on{border-color:#fff;background:var(--raise-2)}
-.sbrow input{display:none}
+.sbrow input[type=radio]{display:none}
+.sbrow input[type=checkbox]{display:inline-block;width:16px;height:16px;flex:0 0 16px;margin:0;accent-color:#86b4e9;cursor:pointer}
+.sbrow input[type=checkbox]:focus{outline:2px solid #fff}
 .sbsw{flex:0 0 26px;height:26px;border:2px solid #fff;border-radius:5px}
 .sbsh{flex:0 0 34px;font-weight:800;font-size:17px;color:#fff;text-align:center}
 .sbnm{flex:1;color:var(--text)}
@@ -424,7 +432,7 @@ body.sb .brand{display:none}
 .sbcell .sbck{position:absolute;left:5px;top:5px;width:22px;height:22px;border:2px solid #fff;border-radius:5px;background:#000;color:#fff;font-weight:900;font-size:16px;line-height:18px;text-align:center}
 .sbcell.sel .sbck{background:#0072b2}
 .sbcell .sbbadge{padding:0 6px;font-size:12px}
-#sbppos{font-family:var(--mono);font-size:14px;color:var(--text);min-width:80px;text-align:center}
+#sbppos{font-family:var(--mono);font-size:13px;color:var(--text);min-width:52px;text-align:center;white-space:nowrap}
 #sbmedit.on,#sbmgrid.on{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:650}
 .sbrow.on{border-color:#fff;background:#2c3850;box-shadow:inset 5px 0 0 #fff}
 .sbrow.on .sbnm{color:#fff;font-weight:800}
@@ -434,6 +442,9 @@ body.sb .brand{display:none}
 
 .sbonly{display:none}
 body.sbcz .sbonly{display:flex}
+.sbonly-inline{display:none}
+body.sbcz .sbonly-inline{display:inline-flex;align-items:center;gap:5px}
+body.sbcz #czdimlab{display:none}
 body.sbcz .grp:has(#czclass){display:none}
 #sbclwrap{display:flex;justify-content:center;padding:6px;background:#181c24;border:2px solid var(--line-2);border-radius:8px}
 #sbclean2{image-rendering:pixelated;max-width:100%}
@@ -446,8 +457,8 @@ body.sbcz .grp:has(#czclass){display:none}
 .sbpart .sbsw{flex:0 0 26px;height:26px;border:2px solid #fff;border-radius:5px}
 body.sbcz #czdl{display:none}
 
-#sbdimamt{width:90px;vertical-align:middle}
-#sbdimamtv{font-variant-numeric:tabular-nums;min-width:3ch;display:inline-block}
+#sbdimamt,#sbhiamt{width:80px;vertical-align:middle}
+#sbdimamtv,#sbhiamtv,#czhiamtv{font-variant-numeric:tabular-nums;min-width:3ch;display:inline-block}
 #sbpart{min-width:10em}
 #czside .czlab tr{cursor:pointer}
 #czside .czlab tr.on{background:#2c3850;outline:2px solid #fff}

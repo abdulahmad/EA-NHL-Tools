@@ -85,7 +85,7 @@ function czMasks(f){
   const o={src,keys,m};CZ.lab.set(f,o);return o}
 function czGetLab(f,i){const o=czMasks(f);const j=o.m[i];return j?o.keys[j-1]:null}
 // Set pixels idx of frame f to label key (null = remove). A label that gains pixels from a human edit becomes approved.
-function czWrite(f,idx,key,state='approved',src='human'){const n=czWrite0(f,idx,key,state,src);if(CZ.sb&&n&&typeof sbczAfterWrite==='function')sbczAfterWrite(f);return n}
+function czWrite(f,idx,key,state='approved',src='human'){const n=czWrite0(f,idx,key,state,src);if(CZ.sb&&n&&typeof sbczAfterWrite==='function')sbczAfterWrite(f,key);return n}
 function czWrite0(f,idx,key,state='approved',src='human'){
   const o=czMasks(f);const old=S.cz.labels[f]||{};const keys=[...o.keys];const m=new Uint16Array(o.m);
   let j=0;if(key){j=keys.indexOf(key)+1;if(!j){keys.push(key);j=keys.length}}
@@ -271,16 +271,21 @@ function czSprite1x(f){
   const ctx=cv.getContext('2d');const im=ctx.createImageData(fr.w,fr.h);const d=im.data;
   const hl=CZ.hl,dim=$('#czdim').checked&&hl.length>0,showL=$('#czlabels').checked;
   const lab=showL?czMasks(f):null;const lc=lab?lab.keys.map(czLabCol):null;const sug=lab?lab.keys.map(k=>!CZ.sb&&S.cz.labels[f][k].state==='suggested'):null;
-  const amt=czDimAmt(),act=CZ.sb&&CZ.sub?CZ.sub:null;
-  const dimTo=(c,a)=>{const y=(c[0]*.3+c[1]*.59+c[2]*.11)*.28+16;return a>=1?[y,y,y]:a<=0?c:c.map(ch=>ch+(y-ch)*a)};
-  const hiTo=(c,a)=>c.map(x=>Math.min(255,Math.round(x+(255-x)*0.35*a)));
+  const amt=CZ.sb&&typeof sbDimAmt==='function'?sbDimAmt():czDimAmt();
+  const hiAmt=CZ.sb&&typeof sbHiAmt==='function'?sbHiAmt():0;
+  const act=CZ.sb&&CZ.sub?CZ.sub:null;
+  const dimTo=(c,a)=>{const y=(c[0]*.3+c[1]*.59+c[2]*.11)*.28+16;return a>=1?[y,y,y]:a<=0?c.slice():c.map(ch=>ch+(y-ch)*a)};
+  const mix=(c,t,a)=>a<=0?c.slice():a>=1?t.slice():c.map((q,i)=>Math.round(q+(t[i]-q)*a));
   for(let i=0;i<fr.px.length;i++){const v=fr.px[i];if(v===S.tr){d[i*4+3]=0;continue}
-    let c=S.pal[v];const h=hl.length?hl.indexOf(v):-1;
-    if(h>=0)c=CZ.sb?[255,255,255]:CZ_HL[h%CZ_HL.length];else if(dim)c=dimTo(c,amt);
-    if(lab&&lab.m[i]&&(!hl.length||h>=0||!dim||(CZ.sb&&act))){const j=lab.m[i]-1;c=lc[j];
-      if(CZ.sb&&dim&&act){const id=lab.keys[j].slice(lab.keys[j].indexOf('/')+1);c=id===act?hiTo(c,amt):dimTo(c,amt)}
-      else if(sug[j])c=c.map(x=>x*.55)}
-    else if(CZ.sb&&dim&&act)c=dimTo(c,amt);
+    let c=(S.pal[v]||[90,90,90]).slice();
+    if(CZ.sb){
+      if(lab&&lab.m[i]){const j=lab.m[i]-1,id=lab.keys[j].slice(lab.keys[j].indexOf('/')+1),on=!act||id===act;
+        c=on?mix(c,lc[j],hiAmt):dimTo(c,amt)}
+      else c=dimTo(c,amt)}
+    else{
+      const h=hl.length?hl.indexOf(v):-1;
+      if(h>=0)c=CZ_HL[h%CZ_HL.length];else if(dim)c=dimTo(c,amt);
+      if(lab&&lab.m[i]&&(!hl.length||h>=0||!dim)){const j=lab.m[i]-1;c=lc[j];if(sug[j])c=c.map(x=>x*.55)}}
     d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=255}
   ctx.putImageData(im,0,0);CZ.cache.set(f,{ver:CZ.ver,cv});return cv}
 function czDraw(){if(!CZ.need){CZ.need=true;requestAnimationFrame(czPaint)}}
@@ -299,6 +304,7 @@ function czPaint(){
     ctx.fillStyle='#242424';ctx.fillRect(x+z,y+z,(cw-2)*z,(ch-2)*z);
     ctx.fillStyle='#363636';ctx.fillRect(sx,sy,fr.w*z,fr.h*z);
     ctx.drawImage(czSprite1x(f),sx,sy,fr.w*z,fr.h*z);
+    if(CZ.sb&&typeof sbczDrawOutline==='function')sbczDrawOutline(ctx,f,fr,sx,sy,z);
     if(z>=12){ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=1;ctx.beginPath();
       for(let i=1;i<fr.w;i++){ctx.moveTo(sx+i*z+.5,sy);ctx.lineTo(sx+i*z+.5,sy+fr.h*z)}
       for(let i=1;i<fr.h;i++){ctx.moveTo(sx,sy+i*z+.5);ctx.lineTo(sx+fr.w*z,sy+i*z+.5)}ctx.stroke()}
@@ -476,7 +482,15 @@ function czWire(){
   $('#czonlysel').onchange=()=>{czSetFrames();czPanel()};$('#czcols').onchange=()=>{czSetFrames();czFit()};
   czLoadDim();
   $('#czdim').onchange=$('#czlabels').onchange=()=>{czSyncDimUI();CZ.ver++;czDraw()};
-  $('#czdimamt').oninput=()=>{czSyncDimUI();try{localStorage.setItem(CZ_DIM_KEY,$('#czdimamt').value)}catch(e){}CZ.ver++;czDraw()};
+  $('#czdimamt').oninput=()=>{
+    if(CZ.sb&&typeof sbLookChanged==='function'){const a=$('#sbdimamt');if(a)a.value=$('#czdimamt').value;sbLookChanged();return}
+    czSyncDimUI();try{localStorage.setItem(CZ_DIM_KEY,$('#czdimamt').value)}catch(e){}CZ.ver++;czDraw()};
+  const czLook=id=>{const el=$(id);if(el)el.oninput=el.onchange=()=>{
+    if(CZ.sb&&typeof sbLookChanged==='function'){
+      if(id==='#czhiamt'&&$('#sbhiamt'))$('#sbhiamt').value=$('#czhiamt').value;
+      if(id==='#czoutline'&&$('#sboutline'))$('#sboutline').checked=$('#czoutline').checked;
+      sbLookChanged()}}};
+  czLook('#czhiamt');czLook('#czoutline');
   $('#czapply').onclick=czApplyLabel;$('#czclearlab').onclick=czClearLabels;$('#czdesel').onclick=czDeselect;
   $('#czdl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([czText(S.cz)],{type:'application/json'}));a.download=GAMES[S.game].czones.split('/').pop();a.click()};
   addEventListener('keyup',e=>{if(e.key===' '&&CZ.space){CZ.space=false;$('#czcv').style.cursor=''}});
