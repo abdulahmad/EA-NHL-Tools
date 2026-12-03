@@ -93,9 +93,14 @@
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 27x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "355": {
@@ -129,9 +134,14 @@
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 30x40 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "356": {
@@ -165,9 +175,14 @@
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 16x36 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "357": {
@@ -196,9 +211,14 @@
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x35 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "358": {
@@ -226,10 +246,15 @@
     "why": "table slots N:SPAfgrab/SPAfheld, NE:SPAfgrab/SPAfheld, E:SPAfgrab/SPAfheld"
    },
    "orientation": {
-    "value": "in_between",
-    "src": "shape",
-    "conf": 0.3,
-    "why": "bbox 26x32"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "shape",
+     "conf": 0.3
+    }
    }
   },
   "359": {
@@ -258,9 +283,14 @@
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 27x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "360": {
@@ -289,9 +319,14 @@
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 24x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "361": {
@@ -320,9 +355,14 @@
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x36 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "362": {
@@ -353,9 +393,14 @@
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "363": {
@@ -386,9 +431,14 @@
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 25x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "364": {
@@ -419,9 +469,14 @@
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 27x34 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "365": {
@@ -452,9 +507,14 @@
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 27x35 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "366": {
@@ -485,9 +545,14 @@
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 23x36 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "367": {
@@ -521,9 +586,14 @@
    },
    "orientation": {
     "value": "upright",
-    "src": "shape",
-    "conf": 0.6,
-    "why": "bbox 20x32 (tall)"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "upright",
+     "src": "shape",
+     "conf": 0.6
+    }
    }
   },
   "368": {
@@ -556,10 +626,15 @@
     "why": "table slots N:SPAffall/SPAfhith/SPAfinjury, NE:SPAffall/SPAfhith/SPAfinjury, E:SPAffall/SPAfhith/SPAfinjury, SE:SPAffall/SPAfhith/SPAfinjury, S:SPAffall/SPAfhith/SPAfinjury, SW:SPAffall/SPAfhith/SPAfinjury, W:SPAffall/SPAfhith/SPAfinjury, N"
    },
    "orientation": {
-    "value": "in_between",
-    "src": "table-name",
-    "conf": 0.7,
-    "why": "SPAffall"
+    "value": "upright",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "table-name",
+     "conf": 0.7
+    }
    }
   },
   "369": {
@@ -593,9 +668,14 @@
    },
    "orientation": {
     "value": "in_between",
-    "src": "table-name",
-    "conf": 0.7,
-    "why": "SPAffall"
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "in_between",
+     "src": "table-name",
+     "conf": 0.7
+    }
    }
   },
   "370": {
@@ -628,10 +708,15 @@
     "why": "table slots N:SPAffall/SPAfinjury, NE:SPAffall/SPAfinjury, E:SPAffall/SPAfinjury, SE:SPAffall/SPAfinjury, S:SPAffall/SPAfinjury, SW:SPAffall/SPAfinjury, W:SPAffall/SPAfinjury, NW:SPAffall/SPAfinjury"
    },
    "orientation": {
-    "value": "face_down",
-    "src": "table-name",
-    "conf": 0.7,
-    "why": "SPAffall"
+    "value": "in_between",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": "face_down",
+     "src": "table-name",
+     "conf": 0.7
+    }
    }
   },
   "371": {
@@ -664,14 +749,15 @@
     "why": "table slots N:SPAfinjury, NE:SPAfinjury, E:SPAfinjury, SE:SPAfinjury, S:SPAfinjury, SW:SPAfinjury, W:SPAfinjury, NW:SPAfinjury"
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 37x19 (wide: lying, front/back unknown)"
+    "value": "face_up",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    }
   },
   "372": {
@@ -704,14 +790,15 @@
     "why": "table slots N:SPAfinjury, NE:SPAfinjury, E:SPAfinjury, SE:SPAfinjury, S:SPAfinjury, SW:SPAfinjury, W:SPAfinjury, NW:SPAfinjury"
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 41x20 (wide: lying, front/back unknown)"
+    "value": "face_up",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    }
   },
   "373": {
@@ -744,14 +831,15 @@
     "why": "table slots N:SPAfinjury, NE:SPAfinjury, E:SPAfinjury, SE:SPAfinjury, S:SPAfinjury, SW:SPAfinjury, W:SPAfinjury, NW:SPAfinjury"
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 45x20 (wide: lying, front/back unknown)"
+    "value": "face_up",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    }
   },
   "374": {
@@ -784,14 +872,15 @@
     "why": "table slots N:SPAfinjury, NE:SPAfinjury, E:SPAfinjury, SE:SPAfinjury, S:SPAfinjury, SW:SPAfinjury, W:SPAfinjury, NW:SPAfinjury"
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 40x19 (wide: lying, front/back unknown)"
+    "value": "face_up",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    }
   },
   "375": {
@@ -824,14 +913,15 @@
     "why": "table slots N:SPAfinjury, NE:SPAfinjury, E:SPAfinjury, SE:SPAfinjury, S:SPAfinjury, SW:SPAfinjury, W:SPAfinjury, NW:SPAfinjury"
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 40x20 (wide: lying, front/back unknown)"
+    "value": "face_up",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    }
   },
   "376": {
@@ -864,14 +954,15 @@
     "why": "table slots N:SPAfinjury, NE:SPAfinjury, E:SPAfinjury, SE:SPAfinjury, S:SPAfinjury, SW:SPAfinjury, W:SPAfinjury, NW:SPAfinjury"
    },
    "orientation": {
-    "value": null,
-    "src": "shape",
-    "conf": 0,
-    "candidates": [
-     "face_down",
-     "face_up"
-    ],
-    "why": "bbox 45x20 (wide: lying, front/back unknown)"
+    "value": "face_up",
+    "src": "human",
+    "conf": 1,
+    "reviewed": true,
+    "auto": {
+     "value": null,
+     "src": "shape",
+     "conf": 0
+    }
    }
   },
   "547": {
