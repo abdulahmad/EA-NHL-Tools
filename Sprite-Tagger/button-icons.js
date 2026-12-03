@@ -75,6 +75,7 @@
     refresh: P('M20 11A8 8 0 1 0 18 17M20 4v7h-7'),
     // --- Sprite Tagger additions (same style) ---
     parts: P('M12 3.5L4 7.5l8 4 8-4-8-4zM4 12l8 4 8-4M4 16.5l8 4 8-4'),
+    skeleton: P('M10 4.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M12 6.5v7M12 9l-4.5 2.5M12 9l4.5-2M12 13.5l-3.5 7M12 13.5l3 3.5 1 3.5'),
     hand: P('M8 12.5V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8.5c0 3.5-2.5 6-5.5 6-2.2 0-3.6-1-4.7-2.7L4.5 13.5c-.7-1.2.8-2.4 1.8-1.4L8 14'),
     poly: P('M12 3.5l8 6-3 10H7l-3-10z'),
     link: P('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'),
@@ -101,6 +102,7 @@
     [/^adjacency/, 'place', 'Which zones touch which'],
     [/^animation map/, 'film', 'Animation Map: link animations across games'],
     [/^parts$/, 'parts', 'Review the detected sub-zones of the black colour zone'],
+    [/^skeleton/, 'skeleton', 'Skeleton viewer: fitted 3D skeleton over the animation'],
     [/^download map/, 'download', 'Download the Animation Map file'],
     [/^help/, 'help', 'Keys and how it works'],
     [/^eraser/, 'erase', 'Remove labels from single pixels'],
