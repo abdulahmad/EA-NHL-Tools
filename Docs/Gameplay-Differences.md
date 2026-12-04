@@ -1981,6 +1981,8 @@ assignments (see [CPU AI](#cpu-ai-and-difficulty)), crowd decay and friction.
 | | 94G | 94S | 95 PC |
 |---|---|---|---|
 | Driven by | the vblank handler: `gameclock+2` loses `jiffy` ($10000 / `jps` = `$AAA`) each vblank; a borrow takes one game second | `Gameloop`: per elapsed frame (`d7` times), the same `$0AAA` | `ClockTick` once per frame: `clockticks` counts 24 (`0x18`) per game second |
+
+Direction. `gameclock` counts down (time left) in all three: 95 PC `ClockTick.c` does `gameclock = gameclock - 1`, the period starts at `gameclock = PerTimeTotal` (`ResetClock.c`) and ends at 0 (`assrefwhistle.c`: `!gameclock && !clockticks[0]`); 94G `subq.w #1,(gameclock)`; 94S `Gameloop.asm` `dec.w gameclock` (the clock is loaded as "clock seconds left" in `SaveRegsStartHL2.asm`). So `chk4lc`'s `gameclock` < 15 means under 15 s left. 95 PC names the elapsed time `left` in `setInjuryType` (`left = PerTimeTotal - gameclock`, minus 1 when under 60 with `clockticks` running) and `GetPeriodTimeRemaining.c` returns elapsed time too; both mean time into the period, as `GetPeriodTimeRemaining.asm` in 94S does (`sbc.w gameclock`), so the injury clock stamp is elapsed time.
 | Steps per game second | 24 (`jps`) | 24 | 24 |
 | Real time per game second | 0.40 s at 60 Hz, 0.48 s at 50 Hz | 0.40 s on both | 0.40 s |
 | Drops a frame | the clock keeps running (it is in the vblank handler) | the clock ticks `d7` times | `n` frames run, so the clock catches up |
@@ -2295,8 +2297,7 @@ the rows above for each style.
   `+13h` as the faceoff rating (the 95 PC rating list has a Faceoffs entry and the `Endfaceoff` header names it; the record layout is not mapped); how the stance value (0, 8, `$10`)
   is set from input; whether 94S `a2touchpuck` after the drop gives possession or only the touch record.
 - **Phase 2, fatigue:** the 94S energy-to-speed index (`Mul16x8U` use) was read, not run; whether 94S Auto
-  changes lines for human teams; direction of `gameclock` in 95 PC `chk4lc` (header says time left,
-  `setInjuryType` computes left as `PerTimeTotal - gameclock`); 95 PC callers of `reenergizeteam`; `CompLine` tables
+  changes lines for human teams; 95 PC callers of `reenergizeteam`; `CompLine` tables
   for 94S and 95 PC not compared.
 - **Phase 2, CPU AI:** whether the larger 0-30 scale of 94G makes a bonus point worth the same in play as in 94S and 95 PC; whether 94S and 95 PC skip human-controlled skaters before the timer; the 95 PC team-data bytes `td[0x2DC..0x2DF]` as the PK / PP / home / away settings (named from use); whether the 94G third-period test really inverts the intended half (the source comment says bug, the effect was read, not run); 94S third-period (`beq .2` on equal) wording of the source is "probably".
 - **Phase 2, controls:** whether any 94G code reads `pflags3` bit 6 through an address form the search missed; 94S and 95 PC use of Select / hot keys beyond those listed. Settled since: the PC timer tick rate (100 Hz PIT, 20 records a second), 94S pad sampling (once per NMI), and 94G goalie C and A (see [Who can control the goalie](#who-can-control-the-goalie)).
