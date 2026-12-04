@@ -458,46 +458,216 @@ def _bind_x(x):
     return z
 
 
+def _basis(ax):
+    ax = unit(np.asarray(ax, float))
+    side = np.cross(np.array([0., 0., 1.]), ax)
+    if np.linalg.norm(side) < 0.3:
+        side = np.cross(np.array([1., 0., 0.]), ax)
+    side = unit(side)
+    return side, unit(np.cross(ax, side))
+
+
+def _body_mesh(J, p):
+    """One closed skin. Head, neck, torso, arms and legs share the joint rings.
+
+    The silhouette follows the turntable model: a short neck under the helmet,
+    shoulders that are the torso, and limbs that leave the surface instead of
+    poking through it. N is fixed so the bind pose and the animated pose match
+    vertex for vertex.
+    """
+    N = 8
+    P, F = [], []
+    region, bone, tv, av, cl = [], [], [], [], []
+
+    def add_ring(pts, reg, bn, t, ang, c):
+        i0 = len(P)
+        ang = np.asarray(ang, float)
+        for k in range(len(pts)):
+            P.append(np.asarray(pts[k], float))
+            region.append(reg)
+            bone.append(bn)
+            tv.append(float(t))
+            av.append(float(ang[k]))
+            cl.append(int(c))
+        return i0
+
+    def circle(c, side, front, rx, rz):
+        a = np.arange(N) * (2 * np.pi / N)
+        pts = np.asarray(c, float) + np.outer(np.sin(a) * rx, side) + np.outer(np.cos(a) * rz, front)
+        return pts, a
+
+    def bridge_idx(a, b, n=N):
+        for k in range(n):
+            k2 = (k + 1) % n
+            F.append((a + k, b + k, b + k2))
+            F.append((a + k, b + k2, a + k2))
+
+    def bridge_loop(loop, ring):
+        n = len(loop)
+        for k in range(n):
+            k2 = (k + 1) % n
+            F.append((loop[k], ring + k, ring + k2))
+            F.append((loop[k], ring + k2, loop[k2]))
+
+    def fan(center, ring, n=N, out=True):
+        for k in range(n):
+            k2 = (k + 1) % n
+            F.append((center, ring + k2, ring + k) if out else (center, ring + k, ring + k2))
+
+    def hole(a, b, seq):
+        """Boundary of the removed panels. seq is the ring vertices of one side, including the far end."""
+        top = [a + k for k in seq]
+        bot = [b + k for k in reversed(seq)]
+        return top + bot
+
+    s = J['spine']
+    side, front = _basis(s)
+    # Hip, waist, chest, yoke, neck. Two rings per section so a hole can be cut.
+    spec = [
+        ('hips', 'spine', C['pants'], (p['wh'] + p['rth'] * 0.35, p['rzw'] * 0.82), 0.0),
+        ('hips', 'spine', C['pants'], (p['wh'] + p['rth'] * 0.2, p['rzw'] * 0.9), 1.0),
+        ('torso', 'spine', C['torso'], (p['rxw'], p['rzw']), 0.06),
+        ('torso', 'spine', C['torso'], (p['rxw'], p['rzw']), 0.19),
+        ('torso', 'spine', C['torso'], ((p['rxw'] + p['rxc']) * 0.5, (p['rzw'] + p['rzc']) * 0.5), 0.31),
+        ('torso', 'spine', C['torso'], (p['rxc'] * 0.95, p['rzc'] * 0.95), 0.56),
+        ('chest', 'spine', C['torso'], (p['rxc'], p['rzc']), 0.20),
+        ('chest', 'spine', C['torso'], (max(p['ws'] * 0.72, p['rxc'] * 0.9), p['rzc'] * 0.82), 0.70),
+        ('yoke', 'spine', C['torso'], (p['ws'] * 0.62, p['rzc'] * 0.7), 0.16),
+        ('yoke', 'spine', C['torso'], (p['ws'] * 0.55, p['rzc'] * 0.62), 0.50),
+        ('yoke', 'spine', C['torso'], (p['ws'] * 0.48, p['rzc'] * 0.55), 0.83),
+        ('neck', 'spine', C['skin'], (1.15, 1.05), 0.5),
+    ]
+    rings = []
+    for i, (reg, bn, c, rad, t) in enumerate(spec):
+        u = i / (len(spec) - 1)
+        center = J['pelvis'] * (1 - u) + J['neck'] * u
+        pts, ang = circle(center, side, front, rad[0], rad[1])
+        rings.append(add_ring(pts, reg, bn, t, ang, c))
+    # Quads, with holes where the limbs leave: legs in the hip, arms in the chest.
+    cut = {0: (1, 2, 3, 5, 6, 7), 6: (1, 2, 3, 5, 6, 7)}
+    for i in range(len(rings) - 1):
+        skip = set(cut.get(i, ()))
+        for k in range(N):
+            if k in skip:
+                continue
+            a, b = rings[i], rings[i + 1]
+            k2 = (k + 1) % N
+            F.append((a + k, b + k, b + k2))
+            F.append((a + k, b + k2, a + k2))
+    # Close the pelvis. The neck stays open for the head.
+    tip = add_ring([J['pelvis'] - 0.8 * s], 'hips', 'spine', 0.0, [0.0], C['pants'])
+    fan(tip, rings[0], out=False)
+
+    def limb_from(loop, joints_c, radii, reg, bn, c, nseg):
+        """A tube whose first ring is `loop` (already on the body) and whose last ring is returned."""
+        start = np.array([P[i] for i in loop])
+        c0 = start.mean(0)
+        end = np.asarray(joints_c[-1], float)
+        direction = end - c0
+        sd, fr = _basis(direction)
+        # Spin the new rings so vertex 0 follows the first boundary vertex.
+        aim = start[0] - c0
+        prev_pts = start
+        prev_idx = None
+        last = None
+        for sgm in range(1, nseg + 1):
+            t = sgm / nseg
+            if len(joints_c) == 2:
+                center = (1 - t) * np.asarray(joints_c[0], float) + t * np.asarray(joints_c[1], float)
+            else:
+                center = (1 - t) * c0 + t * end
+            r = radii[0] * (1 - t) + radii[1] * t
+            pts, ang = circle(center, sd, fr, r, r * 0.82)
+            delta = pts - center
+            # Match vertex 0 to the boundary vertex's direction around the bone.
+            bdir = prev_pts[0] - (prev_pts.mean(0) if sgm == 1 else center)
+            if np.linalg.norm(bdir) > 1e-6 and np.linalg.norm(delta[0]) > 1e-6:
+                # roll to the closest vertex, then the rest follow
+                score = delta @ unit(bdir)
+                roll = int(np.argmax(score))
+                pts = np.roll(pts, -roll, axis=0)
+                ang = np.roll(ang, -roll)
+            idx = add_ring(pts, reg, bn, (sgm - 0.5) / nseg, ang, c)
+            if sgm == 1:
+                bridge_loop(loop, idx)
+            else:
+                bridge_idx(prev_idx, idx)
+            prev_idx = idx
+            prev_pts = pts
+            last = idx
+        return last
+
+    right = hole(rings[0], rings[1], (1, 2, 3, 4))
+    left = hole(rings[0], rings[1], (5, 6, 7, 0))
+    for sd, loop in (('R', right), ('L', left)):
+        knee = limb_from(loop, (J[sd + ' hip'], J[sd + ' knee']), (p['rth'] * 1.02, p['rth'] * 0.92),
+                         sd + ' thigh', 'th' + sd, C['pants'], 6)
+        ankle = limb_from([knee + k for k in range(N)], (J[sd + ' knee'], J[sd + ' ankle']),
+                          (p['rsh'], p['rsh'] * 0.82), sd + ' shin', 'sh' + sd, C['sock'], 4)
+        cap = add_ring([J[sd + ' ankle'] + 0.35 * unit(J[sd + ' ankle'] - J[sd + ' knee'])],
+                       sd + ' shin', 'sh' + sd, 1.05, [0.0], C['sock'])
+        fan(cap, ankle, out=True)
+
+    right = hole(rings[6], rings[7], (1, 2, 3, 4))
+    left = hole(rings[6], rings[7], (5, 6, 7, 0))
+    wrists = {}
+    for sd, loop in (('R', right), ('L', left)):
+        elbow = limb_from(loop, (J[sd + ' shoulder'], J[sd + ' elbow']), (p['rua'], p['rua'] * 0.92),
+                          sd + ' upper arm', 'up' + sd, C['sleeve'], 4)
+        wrist = limb_from([elbow + k for k in range(N)], (J[sd + ' elbow'], J[sd + ' wrist']),
+                          (p['rua'] * 0.92, p['rfa']), sd + ' forearm', 'fo' + sd, C['sleeve'], 6)
+        cap = add_ring([J[sd + ' wrist'] + 0.3 * unit(J[sd + ' wrist'] - J[sd + ' elbow'])],
+                       sd + ' forearm', 'fo' + sd, 1.05, [0.0], C['sleeve'])
+        fan(cap, wrist, out=True)
+        wrists[sd] = J[sd + ' wrist']
+
+    # Helmet continues the neck ring. The face is painted on the front; the shell stays closed.
+    neck_i = rings[-1]
+    neck_pts = np.array([P[neck_i + k] for k in range(N)])
+    up = unit(J['head'] - neck_pts.mean(0))
+    hs, hf = _basis(up)
+    head_c = J['head']
+    prev = neck_i
+    for i, (t, rad) in enumerate(((0.35, p['rh'] * 0.85), (0.7, p['rh'] * 1.05), (1.05, p['rh'] * 0.72))):
+        center = neck_pts.mean(0) * (1 - t / 1.4) + (head_c + up * p['rh'] * 0.15) * (t / 1.4)
+        pts, ang = circle(center, hs, hf, rad, rad * 0.78)
+        idx = add_ring(pts, 'head', 'head', t - 0.5, ang, C['head'])
+        bridge_idx(prev, idx)
+        prev = idx
+    pole = add_ring([head_c + up * p['rh'] * 0.95], 'head', 'head', 0.9, [0.0], C['head'])
+    fan(pole, prev, out=True)
+
+    pts = np.asarray(P, float)
+    faces = np.asarray(F, np.int32)
+    cls = np.asarray(cl, np.int16)
+    ang = np.asarray(av, float)
+    tt = np.asarray(tv, float)
+    reg = np.asarray(region)
+    face = (reg == 'head') & (np.abs(np.arctan2(np.sin(ang), np.cos(ang))) < 1.05) & (tt < 0.15)
+    cls[face] = C['skin']
+    return dict(name='body', cls=cls, pts=pts, t=tt, ang=ang, faces=faces, region=reg,
+                bone=np.asarray(bone), keep_nrm=True)
+
+
 def _geom(J, p, step, with_stick):
     ex = np.array([1., 0, 0]); ez = np.array([0., 0, 1.]); s = J['spine']; out = []
 
     def add(name, cls, pts, t, ang, faces):
         out.append(dict(name=name, cls=np.full(len(pts), cls) if np.isscalar(cls) else cls, pts=pts, t=t, ang=ang, faces=np.asarray(faces, np.int32)))
 
-    P, T, A, F = tube(J['pelvis'], J['chest'], (p['rxw'], p['rzw']), (p['rxc'], p['rzc']), None, step, caps=(True, False), ez=ex, sq=0.7, capk=0.25); add('torso', C['torso'], P, T, A, F)
-    top = (p['ws'] + 0.3, 0.85 * p['rzc'])
-    P, T, A, F = tube(J['chest'], J['shline'], (p['rxc'], p['rzc']), top, None, step, caps=(False, False), ez=ex, sq=0.7); add('chest', C['torso'], P, T, A, F)
-    P, T, A, F = tube(J['shline'], J['neck'] - 0.2 * s, top, (0.82 * p['ws'], 0.75 * p['rzc']), None, step, caps=(False, True), ez=ex, sq=0.8, capk=0.3); add('yoke', C['torso'], P, T, A, F)
-    for sd, sg in (('R', 1), ('L', -1)):
-        # A flat pad, not a ball: wide across the shoulder, thin along the spine.
-        P, U, F = ellipsoid(J[sd + ' shoulder'] - 0.35 * s, (p['rua'] + 1.05, 0.48, p['rua'] + 0.35), step); add(sd + ' shoulder pad', C['torso'], P, U[:, 1], np.arctan2(sg * U[:, 0], U[:, 2]), F)
-    P, T, A, F = tube(J['neck'] - 0.4 * s, J['head'], 1.25, 1.25, None, step, caps=(False, False), ez=ex, nrings=8); add('neck', C['skin'], P, T, A, F)
-    P, U, F = ellipsoid(J['head'], (p['rh'] * 1.15, p['rh'] * 1.08, p['rh'] * 0.72), step)
-    face = (U[:, 2] > 0.15) & (U[:, 1] < 0.15)
-    # The face opening is the lower front of the shell. A few points stay so the face colours remain.
-    opening = (U[:, 2] > 0.42) & (U[:, 1] < -0.02)
-    keep = ~opening
-    hole = np.flatnonzero(opening & face)
-    if len(hole):
-        keep[hole[::4]] = True
-    F = _remap(F, keep)
-    P, U = P[keep], U[keep]
-    face = face[keep]
-    add('head', np.where(face, C['skin'], C['head']), P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]), F)
-    P, U, F = ellipsoid(J['pelvis'] - 1.6 * s, (min(p['wh'] + p['rth'], 0.95 * p['rxw']), p['rth'] * 0.5, 0.82 * p['rzw']), step); add('hips', C['pants'], P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]), F)
+    out.append(_body_mesh(J, p))
     for sd in 'RL':
-        P, T, A, F = tube(J[sd + ' shoulder'], J[sd + ' elbow'], p['rua'], p['rua'], ez, step); add(sd + ' upper arm', C['sleeve'], P, T, A, F)
-        P, T, A, F = tube(J[sd + ' elbow'], J[sd + ' wrist'], p['rua'], p['rfa'], ez, step); add(sd + ' forearm', C['sleeve'], P, T, A, F)
         fd = unit(J[sd + ' glove'] - J[sd + ' wrist'])
         palm = np.cross(fd, np.array([0., 1., 0.]))
         if np.linalg.norm(palm) < 0.3:
             palm = np.cross(fd, ex)
         palm = unit(palm)
-        # Cuff behind the wrist, padded hand in front. One rigid piece on the wrist.
-        P, T, A, F = tube(J[sd + ' wrist'] - 0.7 * fd, J[sd + ' wrist'] + 2.0 * fd, (1.85, 1.05), (1.25, 0.7), None, step, caps=(True, True), ez=palm, sq=0.42, capk=0.5)
+        # The cuff starts up the forearm and is wider than the sleeve, so it
+        # sits over the forearm end. The hand is in front of the wrist.
+        P, T, A, F = tube(J[sd + ' wrist'] - 1.15 * fd, J[sd + ' wrist'] + 2.05 * fd,
+                          (p['rfa'] + 0.45, p['rfa'] * 0.72), (1.15, 0.62), None, step,
+                          caps=(True, True), ez=palm, sq=0.42, capk=0.45)
         add(sd + ' glove', C['glove'], P, T, A, F)
-        P, T, A, F = tube(J[sd + ' hip'], J[sd + ' knee'], p['rth'] * 1.05, p['rth'], ez, step, sq=0.8); add(sd + ' thigh', C['pants'], P, T, A, F)
-        P, T, A, F = tube(J[sd + ' knee'], J[sd + ' ankle'], p['rsh'], p['rsh'] * 0.85, ez, step); add(sd + ' shin', C['sock'], P, T, A, F)
         shin = unit(J[sd + ' ankle'] - J[sd + ' knee'])
         # The boot hangs off the ankle, not inside the shin. Upright keeps the blade on the ice.
         if abs(p['lean']) >= 45:
@@ -542,6 +712,27 @@ def _skin(parts, bind, J, Jb):
     seen = {}
     recs = []
     for q in parts:
+        if q.get('bone') is not None and q['name'] in by:
+            i = seen.get(q['name'], 0)
+            seen[q['name']] = i + 1
+            bq = by[q['name']][i]
+            rest = np.asarray(bq['pts'], float)
+            outp = np.empty_like(rest)
+            bones, wts = [], []
+            for k, pnt in enumerate(rest):
+                ww = _weights(pnt, str(bq['bone'][k]), Jb)
+                acc = np.zeros(3)
+                bs, ws = [], []
+                for bn, w in ww:
+                    X, t = aff[bn]
+                    acc += w * (X @ pnt + t)
+                    bs.append(bn)
+                    ws.append(w)
+                outp[k] = acc
+                bones.append(tuple(bs))
+                wts.append(tuple(ws))
+            recs.append((q, bq, outp, bones, wts, rest))
+            continue
         bone = _primary(q['name'])
         if bone is None or q['name'] not in by:
             continue
@@ -622,6 +813,96 @@ def _coloured(name, cls, pts, t, ang, colors, faces):
                 nrm=np.zeros((n, 3)))
 
 
+_FUHR = {}
+MASK_ZONES = (189, 185, 186, 184, 187, 164, 0, 188)
+_MASK_PNG = 'sprite-textures/textures/goalie_fuhr/fuhr_goalie_mask_7x6.png'
+_PAD_PNG = 'sprite-textures/textures/goalie_fuhr/fuhr_pad_19x21.png'
+_BLOCK_PNG = 'sprite-textures/textures/goalie_fuhr/fuhr_blocker_10x10.png'
+_TRAP_PNG = 'sprite-textures/textures/goalie_fuhr/fuhr_catcher_10x10.png'
+_ATLAS_PNG = 'sprite-textures/v2_38x32/goalie29/fuhr_oilers_texture_v14.png'
+
+
+def _pal_act():
+    if 'act' not in _FUHR:
+        import os
+        here = os.path.dirname(os.path.abspath(__file__))
+        repo = os.path.dirname(os.path.dirname(here))
+        raw = np.frombuffer(open(os.path.join(repo, 'NHL-exclusive-sprites-PC-colors', 'abdul', 'act', 'abdul_palette_complete.act'), 'rb').read()[:768], np.uint8)
+        _FUHR['act'] = raw.reshape(256, 3).astype(int)
+        _FUHR['repo'] = repo
+    return _FUHR['act']
+
+
+def _tex(path):
+    if path not in _FUHR:
+        import os
+        from PIL import Image
+        _pal_act()
+        im = np.asarray(Image.open(os.path.join(_FUHR['repo'], path)).convert('RGB')).astype(int)
+        pal = _pal_act()
+        d = ((im.reshape(-1, 1, 3) - pal[None]) ** 2).sum(2)
+        _FUHR[path] = d.argmin(1).reshape(im.shape[:2]).astype(np.int16)
+    return _FUHR[path]
+
+
+def _sample(idx, u, v):
+    h, w = idx.shape
+    x = np.clip((np.mod(np.asarray(u, float), 1) * (w - 1)).astype(int), 0, w - 1)
+    y = np.clip(((1 - np.clip(np.asarray(v, float), 0, 1)) * (h - 1)).astype(int), 0, h - 1)
+    return idx[y, x]
+
+
+def _snap(cols, allow):
+    pal = _pal_act()
+    allow = np.asarray(allow, int)
+    d = ((pal[np.asarray(cols, int)][:, None, :] - pal[allow][None, :, :]) ** 2).sum(2)
+    return allow[d.argmin(1)].astype(np.int16)
+
+
+def _paint_tex(q, path, allow=None, crop=None):
+    idx = _tex(path)
+    if crop is not None:
+        idx = idx[crop[0]:crop[1], crop[2]:crop[3]]
+    u = np.mod(q['ang'], 2 * np.pi) / (2 * np.pi)
+    col = _sample(idx, u, np.clip(q['t'], 0, 1))
+    if allow is not None:
+        col = _snap(col, allow)
+    col = np.asarray(col, np.int16)
+    for k in ('iL', 'iM', 'iD'):
+        q[k] = col
+    q['step'] = np.ones(len(col), np.int16)
+
+
+def dress_goalie(parts):
+    """Goalie surfaces use the Grant Fuhr equipment textures, not the skater bands.
+
+    The mask is snapped onto the goalie mask zones, so it cannot pick up the
+    player helmet yellow.
+    """
+    for q in parts:
+        if q.get('region') is None:
+            continue
+        reg = np.asarray(q['region'])
+        u = np.mod(q['ang'], 2 * np.pi) / (2 * np.pi)
+        v = np.clip(q['t'], 0, 1)
+        for names, path, allow, crop in (
+            (('head', 'neck'), _MASK_PNG, MASK_ZONES, None),
+            (('torso', 'chest', 'yoke'), _ATLAS_PNG, None, (0, 10, 0, 23)),
+        ):
+            m = np.isin(reg, list(names))
+            if not np.any(m):
+                continue
+            idx = _tex(path)
+            if crop is not None:
+                idx = idx[crop[0]:crop[1], crop[2]:crop[3]]
+            col = _sample(idx, u[m], v[m])
+            if allow is not None:
+                col = _snap(col, allow)
+            for k in ('iL', 'iM', 'iD'):
+                q[k][m] = col
+            q['step'][m] = 1
+
+
 def goalie(J, p, step=0.45):
     """Mask, trapper, blocker, pads and a wide paddle. Rigid on the joints.
 
@@ -645,7 +926,9 @@ def goalie(J, p, step=0.45):
     F = _remap(F, keep)
     P, U = P[keep], U[keep]
     ang = np.arctan2(U[:, 0], U[:, 2])
-    out.append(_coloured('goalie mask', C['head'], P, U[:, 1], ang, (189, 185, 186, 184, 187, 164, 0, 188), F))
+    mask = _coloured('goalie mask', C['head'], P, U[:, 1], ang, MASK_ZONES, F)
+    _paint_tex(mask, _MASK_PNG, MASK_ZONES)
+    out.append(mask)
     for sd, colors, name in (
         ('L', (144, 145, 146, 147, 148, 149, 150, 151, 152), 'L trapper'),
         ('R', (147, 144, 146), 'R blocker'),
@@ -656,14 +939,18 @@ def goalie(J, p, step=0.45):
             palm = np.cross(fd, ex)
         wide = (2.8, 1.45) if sd == 'L' else (2.7, 0.8)
         P, T, A, F = tube(J[sd + ' wrist'] - 0.4 * fd, J[sd + ' wrist'] + 3.6 * fd, wide, (wide[0] * 0.7, wide[1] * 0.7), None, step, caps=(True, True), ez=unit(palm), sq=0.35, capk=0.4)
-        out.append(_coloured(name, C['glove'], P, T, A, colors, F))
+        piece = _coloured(name, C['glove'], P, T, A, colors, F)
+        _paint_tex(piece, _TRAP_PNG if sd == 'L' else _BLOCK_PNG)
+        out.append(piece)
     for sd in 'RL':
         shin = unit(J[sd + ' ankle'] - J[sd + ' knee'])
         top = J[sd + ' knee'] - 0.4 * shin
         bot = J[sd + ' ankle'] + 0.8 * shin
         side = unit(np.cross(shin, np.array([0., 0., 1.]))) if np.linalg.norm(np.cross(shin, np.array([0., 0., 1.]))) > 0.2 else ex
         P, T, A, F = tube(top, bot, (2.4, 1.3), (2.2, 1.2), None, step, caps=(True, True), ez=side, sq=0.35, capk=0.25)
-        out.append(_coloured(sd + ' pad', C['pants'], P, T, A, (164,), F))
+        pad = _coloured(sd + ' pad', C['pants'], P, T, A, (164,), F)
+        _paint_tex(pad, _PAD_PNG)
+        out.append(pad)
     # Wide paddle. The heel and the toe stay the stick joints; the shaft is a board.
     shaft = unit(J['stick butt'] - J['stick heel'])
     wide = unit(np.cross(shaft, np.array([0., 1., 0.]))) if np.linalg.norm(np.cross(shaft, np.array([0., 1., 0.]))) > 0.2 else ex

@@ -172,9 +172,37 @@ def _apply_ramp(iL, iM, iD, step, sel, name):
     step[sel] = 1
 
 
+def iter_surfaces(parts):
+    """Named pieces. A welded body yields one surface per region, for stripes and the warp."""
+    for q in parts:
+        if not q.get('surfaces'):
+            yield q
+            continue
+        rest = q.get('rest')
+        for s in q['surfaces']:
+            if rest is not None:
+                s['rest'] = rest[s['_idx']]
+            yield s
+
+
 def decorate(parts):
     """Add iL, iM, iD, nrm, row, u, v, ellipsoid, nbands. Does not change cls."""
+    flat = []
+    bodies = []
     for q in parts:
+        if q.get('region') is None:
+            flat.append(q)
+            continue
+        bodies.append(q)
+        q['surfaces'] = []
+        regs = np.asarray(q['region'])
+        for name in list(dict.fromkeys(regs.tolist())):
+            m = np.flatnonzero(regs == name)
+            sub = dict(name=str(name), pts=np.array(q['pts'][m], float), t=np.array(q['t'][m], float),
+                       ang=np.array(q['ang'][m], float), _idx=m)
+            q['surfaces'].append(sub)
+            flat.append(sub)
+    for q in flat:
         name = q['name']
         pts = np.asarray(q['pts'], float)
         t = np.asarray(q['t'], float).ravel()
@@ -247,9 +275,12 @@ def decorate(parts):
                 row[mask] = -1
         # 179 is the outer side strip, 178 the inner one. Constant angle, full length.
         if 'thigh' in name:
-            lat = nx * sign
-            outer = lat > 0.55
-            inner = (lat > 0.28) & ~outer
+            # One column of the leg. ang 0 is the front, so the side sits at ±pi/2.
+            # The sprite stripe is about two pixels on an eight-pixel thigh.
+            side_a = (np.pi / 2) if sign > 0 else (-np.pi / 2)
+            da = np.arctan2(np.sin(ang - side_a), np.cos(ang - side_a))
+            outer = np.abs(da) < 0.40
+            inner = (da > 0.40) & (da < 0.95)
             iL[outer] = iM[outer] = iD[outer] = 179
             iL[inner] = iM[inner] = iD[inner] = 178
             step[outer] = 1
@@ -303,7 +334,11 @@ def decorate(parts):
             for center, idx in BLADE_STRIPS:
                 sel = np.abs(np.arctan2(np.sin(aa - center), np.cos(aa - center))) < 0.18
                 iL[sel] = iM[sel] = iD[sel] = idx
-        if name == 'torso':
+        if name == 'yoke':
+            # 159 and 160 lived on the shoulder pad. A side wedge of the yoke keeps them.
+            outer = np.abs(np.sin(ang)) > 0.75
+            _paint_cycle(iL, iM, iD, step, outer, ang, (163, 160, 159))
+        if name in ('torso', 'chest'):
             # Two crest blocks around the chest. The jersey colours stay between them,
             # so a facing sees the crest and 165/166/167.
             jersey = (row >= 3) & (row <= 6)
@@ -318,7 +353,65 @@ def decorate(parts):
         q['row'] = row
         q['u'] = u
         q['v'] = v
+    for q in bodies:
+        n = len(q['pts'])
+        iL = np.zeros(n, np.int16)
+        iM = np.zeros(n, np.int16)
+        iD = np.zeros(n, np.int16)
+        step = np.ones(n, np.int16)
+        row = np.full(n, -1, np.int16)
+        u = np.zeros(n)
+        v = np.zeros(n)
+        nrm = np.zeros((n, 3))
+        for s in q['surfaces']:
+            m = s['_idx']
+            iL[m] = s['iL']
+            iM[m] = s['iM']
+            iD[m] = s['iD']
+            step[m] = s['step']
+            row[m] = s['row']
+            u[m] = s['u']
+            v[m] = s['v']
+            nrm[m] = s['nrm']
+        q['iL'], q['iM'], q['iD'], q['step'] = iL, iM, iD, step
+        q['row'], q['u'], q['v'], q['nrm'] = row, u, v, nrm
+        q['nbands'] = 1
+        q['ellipsoid'] = False
+        _cover(q, CREST.ravel(), 'torso')
+        _cover(q, (159, 160), 'yoke')
+        _cover(q, (135,), 'head')
     return parts
+
+
+def _cover(q, cols, region_name):
+    """One spare vertex each for a zone the coarse rings did not land on.
+
+    A spare vertex is one whose colour is already on another vertex, so a
+    stripe that only has one sample stays put.
+    """
+    have = {int(v) for v in q['iL']} | {int(v) for v in q['iM']} | {int(v) for v in q['iD']}
+    m = np.flatnonzero(np.asarray(q['region']) == region_name)
+    if len(m) == 0:
+        return
+    counts = {}
+    for v in q['iL']:
+        counts[int(v)] = counts.get(int(v), 0) + 1
+    spare = [int(j) for j in m if counts[int(q['iL'][j])] > 1]
+    if not spare:
+        spare = [int(j) for j in m]
+    k = 0
+    for c in cols:
+        c = int(c)
+        if c in have:
+            continue
+        j = spare[k % len(spare)]
+        k += 1
+        old = int(q['iL'][j])
+        counts[old] = counts.get(old, 1) - 1
+        q['iL'][j] = q['iM'][j] = q['iD'][j] = np.int16(c)
+        have.add(c)
+        counts[c] = counts.get(c, 0) + 1
+        spare = [s for s in spare if counts[int(q['iL'][s])] > 1] or spare
 
 
 # Ice under the skater. It is not a colour of the body.

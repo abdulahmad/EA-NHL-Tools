@@ -110,6 +110,19 @@ def apply(parts, d, ax, ay, off, shape, f):
     Jinv = _inv(d)
     shifts = {}
     for q in parts:
+        if q.get('region') is not None:
+            pts = np.array(q['pts'], float)
+            regs = np.asarray(q['region'])
+            for name in list(dict.fromkeys(regs.tolist())):
+                key = _key(str(name))
+                m = regs == name
+                mask = None if key is None else masks.get(key)
+                dx, dy = _shift(pts[m], d, ax, ay, off, shape, mask, cache, key or name)
+                shifts[str(name)] = (dx, dy)
+                if dx or dy:
+                    pts[m] = pts[m] + Jinv @ np.array([dx, dy, 0.0])
+            q['pts'] = pts
+            continue
         key = _key(q['name'])
         mask = None if key is None else masks.get(key)
         dx, dy = _shift(q['pts'], d, ax, ay, off, shape, mask, cache, key or '')
@@ -174,7 +187,14 @@ def _chamfer(x, f, d, off):
     if int(np.count_nonzero(sleeve)) < 8:
         return 0.0
     parts, _, _ = tmpl.build(np.asarray(x, float), 1.6, None)
-    arm = [q for q in parts if 'upper arm' in q['name'] or 'forearm' in q['name']]
+    arm = []
+    for q in parts:
+        if q.get('region') is not None:
+            m = np.array(['upper arm' in str(r) or 'forearm' in str(r) for r in q['region']])
+            if m.any():
+                arm.append(dict(name='R upper arm', pts=q['pts'][m]))
+        elif 'upper arm' in q['name'] or 'forearm' in q['name']:
+            arm.append(q)
     if not arm:
         return 0.0
     ax, ay = FJ._OR[str(int(f))]

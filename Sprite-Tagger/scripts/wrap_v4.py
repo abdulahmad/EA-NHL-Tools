@@ -80,7 +80,7 @@ def occupancy():
 def checker(parts):
     """A 2x2 checker in (u, v) lands on a 2x2 block. Band widths along the bone are equal."""
     bad = 0
-    for q in parts:
+    for q in Z.iter_surfaces(parts):
         nb = int(q['nbands'])
         if nb < 2:
             continue
@@ -131,7 +131,7 @@ def bands_of(parts, d):
     """Screen thickness of each straight band, in pixels. Tubes only."""
     worst = 0.0
     fails = []
-    for q in parts:
+    for q in Z.iter_surfaces(parts):
         if q['ellipsoid'] or q['nbands'] < 2:
             continue
         # Stripes are judged on the rest pose. Skinning bends the vertex and leaves u, v.
