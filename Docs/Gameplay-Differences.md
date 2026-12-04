@@ -34,6 +34,7 @@ Short form of the sections below. "-" means not found in the code searched.
 | Minor penalty length | 2 min | not read | not read |
 | Penalty roll (`checkagr`) | ((40-A)/2) x 13 | (20-A) x 16 | (20-A) x 16, many modifiers |
 | Pass speed | 2 x passacc + $A0, intercept solve | from distance, rating adds jitter | 4 x passacc + $A0, intercept solve, random lift |
+| Shot-speed multiplier | $5249, halved rating | $2570, velocity doubled | $5249 plus boosts |
 | Foul on a breakaway | penalty form of the foul | automatic penalty shot | automatic penalty shot (`QuickShotChk`) |
 
 
@@ -730,6 +731,86 @@ A value `pass_style` of GENESIS, SNES or PC selects:
 6. **Test:** with the receiver stationary 100 px away, record puck speed, lift and arrival frame per style at
    passacc 0, 8 and 15.
 
+## Shooting (other than one-timers)
+
+Re-verified against the code on 4 Dec 2026; the lineage-page numbers are marked as confirmed or corrected.
+Files: 94G `src/engine/logic94.asm` (`ShotMode`, `doshot`, `shotsets`, `shotdiradj`); 94S
+`src/routines/logic/controls/ShotMode.asm`, `src/routines/logic/puck/doshot.asm`; 95 PC `src/engine/puckphys/ShotMode.c`
+and `src/engine/pass/dopass.c` (`doshot`, `shotdiradj`). The nine target spots (`shotsets`) and the one-timer aim are
+above. `passspeed` below is the wind-up value that `doshot` turns into the shot speed.
+
+### Wind-up and release
+
+| | 94G (`ShotMode`) | 94S (`ShotMode.asm`) | 95 PC (`ShotMode.c`) |
+|---|---|---|---|
+| Shot taken at animation counter | $1C | $18 | 14 (0xE) |
+| `passspeed` grows | by `d7` per call while the counter is under $10 | by `d7` per call while the counter is under $10 | by 1 per call while the counter is under 8 |
+| Release of the shoot button | swings through from the current frame | same | same (mirrored frame, 14 - counter) |
+| Weak shooter | `shotspd` under $14: swings automatically once the counter passes 8 | not found | `shotspd` under 10: swings once the counter passes 4 |
+| Fake shot | none | none | Releasing B or A before counter 10 aborts: no shot, fake animation |
+| In-close top shelf | `prepshot`: aim up the middle or at a side from `passdir` 0, 1 or 7 with the puck at depth $D8 or more sets `sflags5` bit 4; `puckvzadj` then lifts the shot (not for one-timers) | not found | not found |
+
+Code. The counter units differ (94G and 94S step 4 per animation frame, the 95 PC header counts frames), so the
+numbers are not comparable without the animation timing; the wind-up length in game steps is open. The in-close
+top-shelf search was by name (`puckvzadj`) in the 94S and 95 PC trees.
+
+### Shot speed
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Shot-power input | `shotspd` / 2, scaled by energy (`makepde`), + $14 | `shotspd`, scaled by energy, + $14 | `shotspd` with boosts (below), times energy >> 12, + $14 |
+| Multiplier on `passspeed` | $5249 >> 16 | $2570 >> 16, then x, y velocity doubled when the shot vector is built | $5249 >> 16 |
+| Backhand | minus a quarter | to three quarters | minus a quarter (backhand and backhand one-timer) |
+| Shot-power boosts | none | none | +2 above 12 when |x| + |y| < $1F4; +1 above 14; +1 above 13; +1 above 10 (each on the running value) |
+| Odd `shotspd` | 1/16 bonus computed but only used for the shot sound | not found | not found |
+| One-timer floor | `passspeed` = $1F | $24 (set in `asspassrec`) | `shotspd / 2 + $1E` |
+| Penalty shot | - | - | speed at least the shooter's velocity + $1F4 per axis (`penshotlive`) |
+
+Code. Confirmed: $5249, $2570 with the doubling, the backhand cut, and the 95 PC boosts. Corrections to the lineage
+tables: the 95 PC "+2 above 12 when closer than 500" is tested on |x| + |y| from centre ice, and since the board
+limits are x $A0 and y $108 (`checkwallcoll`), the sum stays under $1F4 everywhere on the ice, so the +2 always
+applies (Inferred from those limits). The consoles' rating byte appears to be on a doubled scale in 94G (halved before use) against
+94S, which would make 94S's $2570 x 2 the 0.91 x of 94G's $5249 that the lineage page derives (Inferred, as in the
+checking section).
+
+### Accuracy, aim error and velocity
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Aim target | `shotsets` entry for `passdir` at the goal line y = +/-$108 | same, x +/-15 | same as 94G at y = +/-$E8, x +/-16 |
+| Always perfect | Highlight; goalie pulled (`ReadGoaliePulled`); shootout | Highlight only (in `doshot`) | Highlight only (`gmode` bit 4) |
+| Perfect when | Distance <= $C8 and `randomd0($10 + shotacc)` > $E | Distance <= $C8 and `randoma8($10 + shotacc)` >= $0F | Distance <= $C8 and `randomd0(shotacc + $10)` > $E |
+| Aim error otherwise | (`passspeed` / 16 - `shotacc` / 2 + 16) x distance >> 6 | (`passspeed` / 8 - `shotacc` + 16) x distance >> 6 | (`passspeed` / 16 - `shotacc`\' + 16) x distance >> 6, where `shotacc`\' = `shotacc` + 1 above 14 and + 1 above 13 |
+| Halved inside | distance <= 250 | distance <= 250 | distance < 250 |
+| x cap | $88 | $88 (`Sideline`) | $A0 |
+| y cap | $3C, halved when the y diff is negative | same | same |
+| Height scatter | random up to error / 2 | same | error / 2, error / 3 inside $A0, error / 4 inside $50 |
+| Puck velocity | speed x $44 x diff / distance | same, then x 2 | speed x 59 ($3B) x diff / distance |
+| Lift (`puckvz`) | height x speed x $44 / distance + distance x $B33 / speed, cap $1800 | the first term x 2, the second halved, cap $1800 | height x speed x 68 / distance + distance x $B33 / speed, cap $1800 (the lift uses 68, not 59) |
+| Puck y limit | $3810 / $C7F0 | sign forced toward the goal | not found |
+| Who is aimed by `shotdiradj` | CPU shooters, and every one-timer (the source comment says the opposite) | CPU shooters | CPU shooters (human skipped: `pflags` bit 3) |
+
+Code. Confirmed against the lineage tables: the $C8 perfect-shot range, the 250 halving, x caps 136 (consoles) and
+160 (95 PC), y cap 60, $44 and 0x3B, $B33, $1800, and 94S's `#$C9` / `#$0F` test. Corrections: (1) the 94G cell
+"perfect: accuracy / 2" does not match `doshot`: the perfect test adds `shotacc` unhalved; the halving is in the aim
+error. (2) The 95 PC accuracy boosts ("+1 above 14 and 13") feed the aim error only, not the perfect test. (3) The 95
+PC always-perfect rule has no pulled-goalie or shootout case in `doshot` (94G has both; 94S has neither).
+Wrist versus slap: `doshot` in all three distinguishes only forehand and backhand; no separate slap constants found.
+
+### Option spec: shot style
+
+A value `shot_style` of GENESIS, SNES or PC selects:
+
+1. **Wind-up:** swing counter, `passspeed` growth, and the weak-shooter auto-swing (GENESIS $14, PC 10, SNES none);
+   fake shot PC only.
+2. **Speed:** power input (halved rating GENESIS, raw SNES, boosted PC), multiplier ($5249, $2570 with doubled
+   velocity, $5249), and backhand cut.
+3. **Accuracy:** perfect-shot test (all three), always-perfect cases, error formula and caps (x $88 / $88 / $A0).
+4. **Velocity and lift:** vector constants ($44, $44 x 2, 59) and the lift terms; the lift uses $44 in PC style.
+5. **Top shelf:** `puckvzadj` in GENESIS style only.
+6. **Test:** fire a shot from 100 and 220 px with `shotacc` 0 and 15, fixed seed, per style; assert `puckvx`,
+   `puckvy`, `puckvz` against the formulas, and the perfect-shot rate over 10,000 shots.
+
 ## Penalty table (94G)
 
 `Penaltylist` (`src/tables94.asm`) gives each penalty a slow-down time (half seconds) and a minutes byte; the
@@ -766,6 +847,8 @@ once when the guilty team has it. 94S and 95 PC penalty lengths were not read.
 - **94S penalty lengths** and the 94S `AddPenalty2` effects.
 - **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
 - **Pass control hand-off** after a skater's pass in 94S and 95 PC; `puckdist2` scale in 94S; 95 PC `pad1dev` meaning; computer pass choice (`chk4pass`) and auto-pass in all three.
+- **Wind-up length in game steps** per game (animation timing), and the `passspeed` start value ($F per the lineage page, not re-read here).
+- **Shot sounds and the 94S `ShotMode` weak-shooter rule** (none found).
 - **94S icing wave-off** trigger (the `updateplayers.asm` loop entry).
 - **Icing faceoff spot** in 94S and 95 PC.
 - **Timeout in 95 PC:** only a text and label search of `src/` was done.
@@ -779,9 +862,9 @@ the top.
 
 | Area | Status |
 |---|---|
-| Checking and collisions | Lineage: 94 PC and 95 PC check animations and fall rules compared with the consoles. Missing: check power, hit chance and fall odds per game (`checkcheck`, `checkint`), board and bench check triggers, 94S "harder hitting defenders". |
-| Passing and flip passes | Lineage: pass speed formulas for 93G / 94 PC; 95 PC drop pass. Missing: 94G / 94S / 95 PC pass speed, receiver choice (`dopass`), pass lanes, flip pass input and lift per game. |
-| Shooting (non-one-timer) | Lineage: `doshot` formula for 93G, 94G, 94 PC and 95 PC. Missing: 94S `doshot` constants ($2570 scaling, perfect-shot test) against 94G ($5249), slap vs wrist, shot lane and shot-block hooks. |
+| Checking and collisions | Done above: hit strength, penalty roll, holds, trips, penalty shots. Missing: `FallDown` odds, `checkint` for 94S and 95 PC, board and bench check triggers, 94S "harder hitting defenders". |
+| Passing and flip passes | Done above: speed, receiver choice, flight, lift, lane check. Missing: computer pass choice (`chk4pass`), auto-pass, flip-pass input, control hand-off in 94S and 95 PC. |
+| Shooting (non-one-timer) | Done above: wind-up, speed, accuracy, velocity. Missing: shot lane and shot-block hooks, shot sounds, wind-up length in steps. |
 | AI (skaters) | Lineage: roles table (95 PC). Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
 | Goalie saves | Lineage: roll tables for 93G through 94 PC. Missing: 94S positioning and save list in full, 94G vs 95 PC save-frame values, poke and knee-hold odds (not measured). |
 | Penalty shots and shootout | Lineage: 94G / 94S have `PenShotChk`; 95 PC uses 94G path code with a different trigger. Missing: trigger conditions side by side, shot-speed floor, goalie behaviour. |
