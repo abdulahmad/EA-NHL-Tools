@@ -2187,4 +2187,4 @@ the top.
 | Penalties and injuries | Partly done | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. Missing: 94S `AddPenalty2` effects. |
 | Player ratings use | Partly done | Done above (index of readers per rating). Missing: the 95 PC asm modules, numbers for `aioff` / `aidef` in the assignments. |
 | Faceoffs | Partly done | Done above: winner odds, direction, speed, stance input, computer draw rule, formation tables. 94G pulled-goalie formation. Missing: 94S `ReturnGoalies` body. |
-| 95S physics | Not started | Not traced (Lineage "Limits"). |
+| 95S physics | Out of scope | The page covers 94G, 94S and 95 PC (Lineage "Limits"). |
