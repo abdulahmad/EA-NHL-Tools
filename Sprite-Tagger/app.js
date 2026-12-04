@@ -747,6 +747,7 @@ function afterEdit(){
 function undo(){
   if(typeof AM!=='undefined'&&AM.open){amUndo();return}
   if(typeof SB!=='undefined'&&SB.open){sbUndo();return}
+  if(typeof CM!=='undefined'&&CM.open){cmUndo();return}
   if(S.histI<=0)return;
   S.histI--;applySnap(S.hist[S.histI]);S.dirty=S.histI!==S.saveI?1:0;
   pruneHiddenSel();updHistBtns();render();updateSide();if(!$('#zoomview').hidden)drawZoom();czRefresh();
@@ -754,6 +755,7 @@ function undo(){
 function redo(){
   if(typeof AM!=='undefined'&&AM.open){amRedo();return}
   if(typeof SB!=='undefined'&&SB.open){sbRedo();return}
+  if(typeof CM!=='undefined'&&CM.open){cmRedo();return}
   if(S.histI>=S.hist.length-1)return;
   S.histI++;applySnap(S.hist[S.histI]);S.dirty=S.histI!==S.saveI?1:0;
   pruneHiddenSel();updHistBtns();render();updateSide();if(!$('#zoomview').hidden)drawZoom();czRefresh();
@@ -761,6 +763,7 @@ function redo(){
 function updHistBtns(){
   const u=$('#undo'),r=$('#redo');if(!u)return;
   if(typeof SB!=='undefined'&&SB.open){sbHistBtns();return}
+  if(typeof CM!=='undefined'&&CM.open){cmHistBtns();return}
   u.disabled=!(S.histI>0);r.disabled=!(S.histI>=0&&S.histI<S.hist.length-1);
 }
 
