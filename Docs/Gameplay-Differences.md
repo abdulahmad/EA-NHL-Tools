@@ -1784,7 +1784,9 @@ and `$22` and assert bounce or out of play per style.
 ## Shootout and penalty shot: shooter behaviour
 
 Scope: who shoots and how the computer shooter skates and fires. The trigger for a penalty shot is in
-[Penalty shots from contact](#penalty-shots-from-contact); setup, scoring and the shootout screens are not compared.
+[Penalty shots from contact](#penalty-shots-from-contact); setup and scoring are in [Shootout scoring and the shooter order](#shootout-scoring-and-the-shooter-order) and the
+shootout rows of [Game modes and options](#game-modes-and-options) (94G forces penalties and line changes off in `GameSetUp`;
+94S forces only line changes off in `PlayShootout`; the 25-tick shot clock). The shootout screens are display only.
 Files: 94G `src/engine/logic94.asm` (`SelectPenaltyShotSkater`, `puckpenshot`, `puckshootout`),
 `src/engine/shootoutpath94.asm` (`StartShootoutPath`, `ShootoutShootCheck`); 94S `src/routines/shootout/*.asm`
 (`PlayShootout`, `InitShooters`, `PickShooterRow`, `SetShooter`, `ShootoutWonBy`); 95 PC
