@@ -88,7 +88,7 @@ Sources, all at `origin/main` of each repo on 3 Dec 2026:
 
 ## One-timer targeting
 
-### Verdict on the community claim
+### Verdict on the community claim: one-timers
 
 The claim: SNES one-timers are aimed by the player; Genesis one-timers go to fixed spots (middle sides of both nets,
 middle of the net, or top of the middle).
@@ -323,7 +323,7 @@ diff of 95S against 94S.
 
 ## Goalie control and movement
 
-### Verdict on the community claim
+### Verdict on the community claim: goalie control
 
 The claim: goalie control on 95 PC is more like the SNES, and SNES goalies are faster than Genesis goalies.
 
