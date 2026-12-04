@@ -2439,7 +2439,7 @@ the top.
 
 | Area | State | Written / missing |
 |---|---|---|
-| Checking and collisions | Partly done | Done above: hit strength, penalty roll, holds, trips, penalty shots. Falls, board and bench checks, fights and `checkint` are done in their own sections. Missing: 94S "harder hitting defenders". |
+| Checking and collisions | Done | Done above: hit strength, penalty roll, holds, trips, penalty shots. Falls, board and bench checks, fights and `checkint` are done in their own sections. The 94S box line "harder hitting defenders" (`Game-Lineage.md`) has no matching constant: 94S uses the base hit strength `$78` for every checker, where 94G doubles it to `$F0` for a human checker (see [The hit](#the-hit-ccstart--checkcheck)), so by the numbers 94S hits a human checker softer than 94G, and the box claim can only refer to the new cross-check and board-check animations. |
 | Passing and flip passes | Done | Done: speed, receiver choice, flight, lift, drop-pass test, computer pass choice, goalie pass hand-off, who starts a pass (no auto-pass or flip-pass routine exists), skater hand-off at pickup. |
 | Shooting (non-one-timer) | Done | Done: wind-up, wind-up length in steps, speed, accuracy, velocity, shot sounds, shot lane and shot-block hooks (95 PC only). |
 | AI (skaters) | Partly done | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Done: assignment numbers, offence spot tables and defence assignment tables. Defence assignment tables done. Missing: "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
