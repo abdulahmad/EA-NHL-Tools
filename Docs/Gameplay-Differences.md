@@ -30,7 +30,7 @@ Short form of the sections below. "-" means not found in the code searched.
 | Icing wide-of-net test | yes | no | yes |
 | Timeout | both teams rest | caller's team only | - |
 | CPU goalie pull, goals behind | exactly 2 | 1 or 2 | 1 or 2 |
-| Pause menu | Change Goalie, Record Holders | Def. Control, Exit Game | not read |
+| Pause menu | Change Goalie, Record Holders | Def. Control, Exit Game | no list: hot keys (`HandleHotKey`): Esc exit request, R replay, F1-F8 line changes, F9 / F10 goalie banner, Tab numbers, S / M sound |
 | Minor penalty length | 2 min | 2 min | 2 min minors, 5 min majors (`penmintab`) |
 | Penalty roll (`checkagr`) | ((40-A)/2) x 13 | (20-A) x 16 | (20-A) x 16, many modifiers |
 | Pass speed | 2 x passacc + $A0, intercept solve | from distance, rating adds jitter | 4 x passacc + $A0, intercept solve, random lift |
@@ -611,7 +611,7 @@ shown.
 | Pause list (in game) | Resume Game, Instant Replay, Change Goalie, Edit Lines, Game Stats, Player Stats, Scoring Summary, Penalty Summary, Team Roster, Other Scores, Crowd Meter, Timeout, Player Cards, Record Holders, Period Stats, Manual Goalie (`Pausemode_mlist`; `PauseText2` drops Timeout) | Resume Game, Instant Replay, Game Stats, Team Roster, Edit Lines, Timeout, Player Stats, Scoring Summary, Penalty Summary, Period Stats, Goalie, Def. Control, Player Cards, Other Scores, Crowd Level, Exit Game (`PauseMenuItems.asm`) |
 | Only in this game | Change Goalie (`Pausemode_go`: pick the goalie or none), Record Holders, `Crowd Meter` | Def. Control (`PauseDefControl`: L / R take the defencemen, `PadTakeLeftDefense`, `PadTakeRightDefense`), Exit Game |
 
-Code for the strings and handlers. 95 PC's pause and hot-key menus were not read (see open items). The
+Code for the strings and handlers. 95 PC has no in-game pause list: `ReadHotKeys` queues the key (byte 2 of a `joyqueue` record) and `HandleHotKey` (`front/main/HandleHotKey.c`) acts on it: F1-F4 / F5-F8 set `lcrequest` / `lcreqchoice` for the home / away line, F9 / F10 show the goalie banners, Tab toggles `shownumbers`, S and M toggle sound effects and music (`gameopts` bits 7 / 6), Esc sets `escrequest`, R (not in a replay or before the game) runs `InstantReplay`. The
 Genesis lists `PauseMenuItems` (short, pre-game) and the other lists in `tables94.asm` are the ones named by the labels;
 which list is on screen at each moment was not traced.
 
@@ -1687,12 +1687,12 @@ ends a penalty shot if the puck is loose or beyond y `$E8`.
 | Out of play when z is | > `$1D`, or > `$12` with y < `$118` | >= `$21`, or from `$16` with y < `$112` | > `$1D`, or > `$12` with y < `$F8` |
 | Glass break (end glass) at | x `$0D`-`$0F`, `Yvel` >= `$FA0` | x 13-15, `puckvy` >= `$FA0` | |x| `$28`-`$38`, `Yvel` >= `$FA0`, `lty` >= `$26` |
 | On a glass break | `Yvel` / 2, `SPAbglass`, sfx `$0E`, crowd +`$258`, excitement +15 | same, streamed sound 6, crowd +`$258` held 90 frames | `Yvel` / 2, glass at x `$3F` / -`$40`, y `$10B`, sfx `AEh`, crowd +1200 (cap 1500), excitement +15 |
-| Out of play | whistle `PenOOP` (6) for `ltplayer` while the clock runs | same call (not read in full) | penalty 3 for `lasttouch`, `EndPenaltyShot`, flags cleared |
+| Out of play | whistle `PenOOP` (6) for `ltplayer` while the clock runs | `wallcollb_out`: screen lock (`sfslock`), puck to no-collision, sprite y-flipped below centre; while the clock runs `ShootoutWonBy` with d0 = 6 (`PenOOP`) for `ltplayer` (the shootout winner check, else the penalty); then `EndPenaltyShotPlay`, `breakaway` and `onetimer` cleared (`wallcollb.asm` lines 60-85) | penalty 3 for `lasttouch`, `EndPenaltyShot`, flags cleared |
 
 Code. The 94S glass is about 4 units taller than 94G's (`$16` / `$21` against `$12` / `$1D`). The 95 PC rink is
 larger, so its glass-break x range (`$28`-`$38`) is a different place in the rink (see the rink-size note at the top);
 whether it is the same spot as 94G's `$0D`-`$0F` was not worked out. The 94S out-of-play routine
-(`wallcollb_out`) was read to its entry.
+(`wallcollb_out`) is read in full (row above).
 
 ### Net frame and goal mouth (`checkgoal`)
 
@@ -2667,7 +2667,7 @@ found).
   a player sets it, and what the screen calls it, was not found. `GetPeriodTime.c` tests `curperiod > 3` while
   `PeriodOver.c` counts `gsp`; whether `curperiod` and `gsp` count alike was not checked.
 - **95 PC period menu.** Whether the fourth period length entry (1200 s, same as the third) can be picked.
-- **Goal in overtime** ending the game at once (sudden death) was not traced in any of the three.
+- **Goal in overtime (settled):** sudden death in all three. After the goal, the next faceoff routine ends the period when `gsp` = 3 and the scores differ: 94G `logic94.asm` lines 5670-5674 (`HmGoals` / `AwGoals`, `clockcont_0`), 94S `puckfaceoff.asm` lines 36-44 (`tmscore`), 95 PC `puckfaceoff.c` line 55 (also `assrefwhistle.c` line 568, `assgoalie.c` line 555).
 - **95 PC penalty names** are matched to numbers through `penaltynames` (`pen - 9`) and `penmintab`; only the match is Inferred (the minutes and names were read).
 - **94S `AddPenalty2` effects:** settled, see [Calling a penalty](#calling-a-penalty-addpenalty-and-addpenalty2).
 - **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
