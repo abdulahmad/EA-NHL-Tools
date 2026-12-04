@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Refit the 95 PC skater on the joint centres from joints95.py.
+"""Refit the 95 PC skater on the joint centres, one pose per animation step.
 
-The Nov 2026 model (3D-Player-Model-EXPERIMENTAL fit6r.json, 18 sprites) is the baseline.
-Bone lengths and radii stay at that model: a previous refit pinned them at their minimums
-and the legs disappeared. Each frame may take a new pose only when wrong-colour share does
-not rise and silhouette IoU does not fall. The stick is rendered and scored.
+Bone lengths and radii stay at the Nov 2026 model. A previous refit pinned them at their
+minimums and the legs disappeared. The root pitch (`lean`) may sit anywhere from -90
+(face up, along -z) to +90 (face down, along +z). It is not a band around the old pose.
+The facings of one SPA step share that root pitch. Each facing keeps its own limb
+angles when that still meets the side-view axis. When it does not (a lying frame whose
+old legs still point at the ice), the legs follow the shared pose: tmpl.joints does not
+parent the legs to `lean`, and the bone lengths stay as they are.
 
-Score, same function for the old model and the new one:
-  silhouette IoU — every non-transparent, non-shadow pixel, outline included, stick included
-  wrong-colour   — among sprite pixels with a part class (shades of one part count as one
-                   class, outline and shadow ignored), the fraction the render misses or paints
-                   with a different class
-Alignment is the fit's anchor plus the integer offset, old or new, that maximises IoU inside ±3 px.
+The score weights the side facings and adds the body-axis error in degrees (head to the
+ankles, and the trunk from neck to the hips). An upright body on a lying frame loses on
+the side views even when the end-on silhouette matches. The stick is the previous one,
+rendered in the reported numbers and left out of the search.
 
-Writes data/fit_joints95.json. Does not replace data/model_old_95pc.json; the caller does that
-only when both means improve. Tags and frame pixels are not written.
+Writes data/fit_joints95.json. Tags and frame pixels are not written.
 """
 import os, sys, json, math, base64
 import numpy as np
@@ -55,9 +55,10 @@ POSE = ['zp', 'lean', 'y0', 'tx',
         'Rb1', 'Rb2', 'Rc1', 'Rc2', 'Lb1', 'Lb2', 'Lc1', 'Lc2']
 STICKP = ['sA', 'sB', 'sa1', 'sa2', 'sba', 'sbl']
 NI = {n: i for i, n in enumerate(tmpl.NAMES)}
-# how far a coordinate step may move a pose number from the old fit
+# lean is absolute degrees in [-90, +90], not a band around the old pose.
+# Every other range is how far that number may move from the old fit. Lengths are not here.
 STEP = {
-    'zp': (-3, 3), 'lean': (-25, 35), 'y0': (-3, 3), 'tx': (-3, 3),
+    'zp': (-3, 3), 'lean': (-90, 90), 'y0': (-3, 3), 'tx': (-3, 3),
     'Ra1': (-160, 160), 'Ra2': (-70, 70), 'Rf1': (-140, 140), 'Rf2': (-70, 70),
     'La1': (-160, 160), 'La2': (-70, 70), 'Lf1': (-140, 140), 'Lf2': (-70, 70),
     'Rb1': (-80, 80), 'Rb2': (-50, 50), 'Rc1': (-70, 70), 'Rc2': (-50, 50),
@@ -219,44 +220,38 @@ def joint_rmse(joints, f0, d, off):
         err += (sx[i] + ax + off[0] - x) ** 2 + (sy[i] + ay + off[1] - y) ** 2
     return float(np.sqrt(err / len(want)))
 
-def loss(x, stick, f0, d, off):
-    m, _, joints = score(x, stick, f0, d, off, search=0)
-    je = joint_rmse(joints, f0, d, off)
-    # ankles far from the sprite are how frame 306 lost its legs last time
-    return m['wrong'] + 0.55 * (1.0 - m['iou']) + 0.010 * je + (0.08 if je > 12 else 0.0)
+
+# Side facings carry the pitch. End-on facings (N, S) hide a sagittal lean, so they
+# weigh the silhouette only lightly and do not contribute an axis term.
+FACE_W = (0.35, 1.0, 2.5, 1.0, 0.35, 1.0, 2.5, 1.0)  # N NE E SE S SW W NW
+LEG_PITCH = ('Rb1', 'Lb1', 'Rc1', 'Lc1')
+LEG_YAW = ('Rb2', 'Lb2', 'Rc2', 'Lc2')
+# (label, SPA id, step index). 369 is one drawing, not eight facings of one pose.
+STEP_SPECS = [
+    ('SPAglide step 0', 'PCSPA@1298', 0),
+    ('SPAcelebrate step 0', 'PCSPA@3682', 0),
+    ('SPAfallback step 0', 'PCSPA@3506', 0),
+    ('SPAfallback step 1', 'PCSPA@3506', 1),
+    ('SPAfallback step 2', 'PCSPA@3506', 2),
+    ('SPAfallfwd step 0', 'PCSPA@3330', 0),
+    ('SPAfallfwd step 1', 'PCSPA@3330', 1),
+    ('SPAfallfwd step 2', 'PCSPA@3330', 2),
+]
+# Hold out the east facing. The fit still sees the west view.
+HOLDOUT = (
+    ('SPAglide step 0', 2),
+    ('SPAfallfwd step 0', 2),
+    ('SPAfallfwd step 2', 2),
+)
 
 def _clip_pose(x, base):
     for n, (lo, hi) in STEP.items():
         i = NI[n]
-        x[i] = min(base[i] + hi, max(base[i] + lo, x[i]))
+        if n == 'lean':
+            x[i] = min(90.0, max(-90.0, float(x[i])))
+        else:
+            x[i] = min(base[i] + hi, max(base[i] + lo, float(x[i])))
     return x
-
-def _eval(x, stick, f0, d, off):
-    m, _, joints = score(x, stick, f0, d, off, search=0)
-    je = joint_rmse(joints, f0, d, off)
-    L = m['wrong'] + 0.55 * (1.0 - m['iou']) + 0.010 * je + (0.08 if je > 12 else 0.0)
-    return L, m
-
-def descend(x0, stick, f0, d, off, names, rounds=2, band=None):
-    """band is the old frame's metrics. A step may not be 0.02 worse than that on either number."""
-    x = x0.copy()
-    base = x0.copy()
-    cur, cur_m = _eval(x, stick, f0, d, off)
-    for _ in range(rounds):
-        for n in names:
-            i = NI[n]
-            lo, hi = STEP[n]
-            best_x, best_c, best_m = x, cur, cur_m
-            for delta in _deltas(n):
-                trial = x.copy()
-                trial[i] = min(base[i] + hi, max(base[i] + lo, x[i] + delta))
-                c, m = _eval(trial, stick, f0, d, off)
-                if band is not None and (m['wrong'] > band['wrong'] + 0.02 or m['iou'] < band['iou'] - 0.02):
-                    continue
-                if c < best_c - 1e-4:
-                    best_c, best_x, best_m = c, trial, m
-            x, cur, cur_m = best_x, best_c, best_m
-    return x, cur
 
 def _deltas(n):
     if n in ('tx', 'y0', 'zp'):
@@ -265,14 +260,13 @@ def _deltas(n):
         return (-20, -10, -5, 5, 10, 20)
     if n[0] in 'RL' and n[1] in 'abc':
         return (-60, -30, -15, 15, 30, 60)
-    if n in ('sa1', 'sa2', 'sba'):
-        return (-30, -15, 15, 30)
     return (-2, -1, 1, 2)
 
 def arms_up_start(x, f0):
     """If either cuff sits above its shoulder in the sprite, start with the arms raised."""
     J = targets(f0)
-    up = any(J.get('wrist_' + s) and J.get('shoulder_' + s) and J['wrist_' + s]['y'] + 2 < J['shoulder_' + s]['y'] for s in 'RL')
+    up = any(J.get('wrist_' + s) and J.get('shoulder_' + s)
+             and J['wrist_' + s]['y'] + 2 < J['shoulder_' + s]['y'] for s in 'RL')
     if not up:
         return None
     z = x.copy()
@@ -282,107 +276,490 @@ def arms_up_start(x, f0):
     z[NI['La2']] = 40
     return z
 
-def fit_frame(k):
-    f0 = _FIT['frames'][k] - 1
-    d = _FIT['dirs'][k]
-    off0 = tuple(_FIT['offs'][k])
-    x_old = np.array(_FIT['xv'][k], float)
-    stick_old = _FIT['stick'][k]
-    old_m, old_off, _ = score(x_old, stick_old, f0, d, off0, search=3)
-    cands = [x_old]
-    raised = arms_up_start(x_old, f0)
-    if raised is not None:
-        cands.append(raised)
-    best_x, best_c = x_old, _eval(x_old, stick_old, f0, d, old_off)[0]
-    for start in cands:
-        x, c = descend(start, stick_old, f0, d, old_off, POSE, rounds=2, band=old_m)
-        if c < best_c:
-            best_x, best_c = x, c
-    # stick: try the parametric stick as well as the stored one, on the chosen body pose
-    x_stick, _ = descend(best_x, None, f0, d, old_off, STICKP, rounds=1, band=old_m)
-    m_body, off_b, _ = score(best_x, stick_old, f0, d, old_off, search=3)
-    m_stk, off_s, _ = score(x_stick, None, f0, d, old_off, search=3)
-    # accept a new pose only when neither metric gets worse
-    chosen = (x_old, stick_old, old_m, old_off, 'kept')
-    for tag, xx, st, mm, oo in (('pose', best_x, stick_old, m_body, off_b), ('pose+stick', x_stick, None, m_stk, off_s)):
-        if mm['wrong'] <= old_m['wrong'] + 0.003 and mm['iou'] >= old_m['iou'] - 0.003:
-            better = (mm['wrong'] < chosen[2]['wrong'] - 0.004) or (mm['iou'] > chosen[2]['iou'] + 0.004)
-            not_worse = mm['wrong'] <= chosen[2]['wrong'] + 0.003 and mm['iou'] >= chosen[2]['iou'] - 0.003
-            if better and not_worse:
-                chosen = (xx, st, mm, oo, tag)
-    x, st, m, oo, tag = chosen
-    return dict(frame=f0, dir=d, tag=tag,
-                old=old_m, new=m, off=[round(float(oo[0]), 1), round(float(oo[1]), 1)],
-                x=x.tolist(), stick=st if st is None or isinstance(st, dict) else None)
+def body_cloud(x):
+    """Mesh without the stick. The search fits the body; the stick is scored afterwards."""
+    pts, cls, joints = build_pts(x, None)
+    keep = cls != 8
+    return pts[keep], cls[keep], joints
 
-def summarise(rows, key):
-    return dict(wrong=float(np.mean([r[key]['wrong'] for r in rows])),
-                iou=float(np.mean([r[key]['iou'] for r in rows])),
-                n=len(rows))
+_LAB_BODY = {}
+def labels_body(f0):
+    f0 = int(f0)
+    if f0 not in _LAB_BODY:
+        lab = labels(f0).copy()
+        lab[lab == 8] = -9
+        _LAB_BODY[f0] = lab
+    return _LAB_BODY[f0]
 
-def held_out():
-    """Pose-only on frames the old fit never saw. Old template vs the same template with the joint term.
-    The viewer has no stored pose for these, so this is not the replacement test."""
-    shape = np.array(_FIT['x'], float)
-    frames = [2, 40, 64, 96, 144, 160, 200, 272]
-    rows = []
-    for f0 in frames:
-        dname = TF.direction('95PC', f0)
-        if dname not in J95.DIRS or TF.klass('95PC', f0) != 'player':
+_SVEC = {}
+def sprite_vec(f0, kind):
+    """Screen vector from the upper landmark to the lower one, y down. None if it is shorter than 6 px."""
+    key = (int(f0), kind)
+    if key in _SVEC:
+        return _SVEC[key]
+    J = targets(f0)
+    if kind == 'body':
+        up = J.get('head')
+        lows = [J[k] for k in ('ankle_R', 'ankle_L') if k in J]
+    else:
+        up = J.get('neck')
+        lows = [J[k] for k in ('hip_R', 'hip_L') if k in J]
+    if up is None or not lows:
+        _SVEC[key] = None
+        return None
+    lx = sum(p['x'] for p in lows) / len(lows)
+    ly = sum(p['y'] for p in lows) / len(lows)
+    v = (lx - up['x'], ly - up['y'])
+    if math.hypot(*v) < 6.0:
+        v = None
+    _SVEC[key] = v
+    return v
+
+def model_vec(joints, d, kind):
+    if kind == 'body':
+        up = joints.get('head')
+        lows = [joints[n] for n in ('R ankle', 'L ankle') if n in joints]
+    else:
+        up = joints.get('neck')
+        lows = [joints[n] for n in ('R hip', 'L hip') if n in joints]
+    if up is None or not lows:
+        return None
+    low = np.mean(np.stack([np.asarray(p, float) for p in lows]), axis=0)
+    P = np.stack([np.asarray(up, float), low])
+    sx, sy, _ = project(P, d)
+    v = (float(sx[1] - sx[0]), float(sy[1] - sy[0]))
+    if math.hypot(*v) < 1.0:
+        return None
+    return v
+
+def ang_err(v, w):
+    """Absolute angle between two screen vectors, in degrees, in [0, 180]."""
+    if v is None or w is None:
+        return None
+    a = math.atan2(v[0], v[1])
+    b = math.atan2(w[0], w[1])
+    return abs(math.degrees(math.atan2(math.sin(a - b), math.cos(a - b))))
+
+def axis_cost(eb, et, d):
+    """Degrees of body-axis and trunk error, capped, and only where the facing can see a pitch."""
+    if d in (0, 4):
+        return 0.0
+    cost = 0.0
+    if eb is not None:
+        cost += min(0.35, 0.005 * eb)
+    if et is not None:
+        cost += min(0.18, 0.0025 * et)
+    return cost
+
+def step_loss(x, views, offs):
+    pts, cls, joints = body_cloud(x)
+    total, wsum = 0.0, 0.0
+    for f, d in views:
+        lab = labels_body(f)
+        ax, ay = _OR[str(int(f))]
+        off = offs.get(int(f), (0.0, 0.0))
+        img = render(pts, cls, d, ax, ay, off, lab.shape)
+        m = metrics_of(img, lab)
+        je = joint_rmse(joints, f, d, off)
+        eb = ang_err(sprite_vec(f, 'body'), model_vec(joints, d, 'body'))
+        et = ang_err(sprite_vec(f, 'trunk'), model_vec(joints, d, 'trunk'))
+        L = (m['wrong'] + 0.55 * (1.0 - m['iou']) + 0.010 * je
+             + (0.08 if je > 12 else 0.0) + axis_cost(eb, et, d))
+        w = FACE_W[d]
+        total += w * L
+        wsum += w
+    return total / max(wsum, 1e-9)
+
+def side_body_error(x, views):
+    """Mean absolute body-axis error, degrees, on the east and west sprites of this pose."""
+    _, _, joints = body_cloud(x)
+    errs = []
+    for f, d in views:
+        if d not in (2, 6):
             continue
-        d = J95.DIRS.index(dname)
-        # colour-only: joint weight zeroed by passing a pose that we descend with a patched loss
-        off = (0.0, 0.0)
-        x0 = shape.copy()
-        # use the glide pose of this facing as the colour-only start (the old model's pose for that direction)
-        for k, n1 in enumerate(_FIT['frames']):
-            if _FIT['dirs'][k] == d and n1 - 1 <= 35:
-                x0 = np.array(_FIT['xv'][k], float)
-                break
-        x_col, _ = descend(x0, None, f0, d, off, POSE, rounds=1)
-        # joint-guided, including an arms-up start
-        cands = [x0]
-        raised = arms_up_start(x0, f0)
+        e = ang_err(sprite_vec(f, 'body'), model_vec(joints, d, 'body'))
+        if e is not None:
+            errs.append(e)
+    if not errs:
+        return None
+    return float(sum(errs) / len(errs))
+
+def seed_lean(views):
+    """Ice pitch from the east and west body axes. + is face-down. None when neither side is usable."""
+    est = []
+    cp = math.cos(math.radians(PHI))
+    for f, d in views:
+        if d not in (2, 6):
+            continue
+        v = sprite_vec(f, 'body')
+        if v is None:
+            continue
+        dx, dy = v
+        s = math.sin(math.radians(45 * d))
+        if abs(s) < 0.2:
+            continue
+        if abs(dy) < 1.0:
+            alpha = 90.0 if (-dx / s) > 0 else -90.0
+        else:
+            alpha = math.degrees(math.atan(-(dx / dy) * cp / s))
+            if dy < 0:
+                alpha = math.copysign(90.0, (-dx / s) if abs(dx) > 1e-6 else alpha)
+        est.append(max(-90.0, min(90.0, alpha)))
+    if not est:
+        return None
+    return float(np.median(est))
+
+def with_leg_seed(x, base, lean):
+    """Point the thighs and shins along the spine. tmpl keeps those angles in the body frame, not on `lean`."""
+    if lean is None or abs(lean) < 25:
+        return None
+    z = np.array(x, float)
+    z[NI['lean']] = lean
+    for n in LEG_PITCH:
+        i = NI[n]
+        lo, hi = STEP[n]
+        z[i] = min(base[i] + hi, max(base[i] + lo, -lean))
+    for n in LEG_YAW:
+        i = NI[n]
+        lo, hi = STEP[n]
+        z[i] = min(base[i] + hi, max(base[i] + lo, 0.0))
+    return _clip_pose(z, base)
+
+def align_offs(x, views):
+    pts, cls, _ = body_cloud(x)
+    out = {}
+    for f, d in views:
+        lab = labels_body(f)
+        ax, ay = _OR[str(int(f))]
+        best = None
+        for dy in range(-3, 4):
+            for dx in range(-3, 4):
+                img = render(pts, cls, d, ax, ay, (dx, dy), lab.shape)
+                m = metrics_of(img, lab)
+                key = (m['iou'], -m['wrong'])
+                if best is None or key > best[0]:
+                    best = (key, (float(dx), float(dy)))
+        out[int(f)] = best[1]
+    return out
+
+def descend_step(x0, base, views, offs, rounds=2):
+    x = _clip_pose(x0.copy(), base)
+    cur = step_loss(x, views, offs)
+    for _ in range(rounds):
+        improved = False
+        for n in POSE:
+            i = NI[n]
+            best_x, best_c = x, cur
+            for delta in _deltas(n):
+                trial = x.copy()
+                trial[i] = x[i] + delta
+                trial = _clip_pose(trial, base)
+                if trial[i] == x[i]:
+                    continue
+                c = step_loss(trial, views, offs)
+                if c < best_c - 1e-4:
+                    best_c, best_x = c, trial
+            if best_c < cur - 1e-4:
+                x, cur = best_x, best_c
+                improved = True
+        if not improved:
+            break
+    return x
+
+def fit_step(views, x_base):
+    """One pose for every facing in `views`. Root pitch is free. Side facings dominate the score."""
+    base = np.asarray(x_base, float).copy()
+    offs = {int(f): (0.0, 0.0) for f, _ in views}
+    seed = seed_lean(views)
+    best = None
+    leans = list(range(-90, 91, 10))
+    if seed is not None:
+        leans.append(int(round(seed)))
+    # a step with no side view (frame 369) must not sweep lean: every pitch looks alike end-on
+    if seed is None:
+        leans = [float(base[NI['lean']])]
+    for lean in leans:
+        z = base.copy()
+        z[NI['lean']] = lean
+        z = _clip_pose(z, base)
+        trials = [z]
+        leg = with_leg_seed(z, base, lean)
+        if leg is not None:
+            trials.append(leg)
+        for trial in trials:
+            L = step_loss(trial, views, offs)
+            if best is None or L < best[0]:
+                best = (L, trial.copy())
+    raised = None
+    for f, _d in views:
+        raised = arms_up_start(base, f)
         if raised is not None:
-            cands.append(raised)
-        best, best_c = x0, loss(x0, None, f0, d, off)
-        for start in cands:
-            x, c = descend(start, None, f0, d, off, POSE, rounds=1)
-            if c < best_c:
-                best, best_c = x, c
-        m_col, _, _ = score(x_col, None, f0, d, off, search=3)
-        m_new, _, _ = score(best, None, f0, d, off, search=3)
-        rows.append(dict(frame=f0, dir=dname, colour_only=m_col, joints=m_new))
-        print('  held', f0, dname, 'colour %.3f/%.3f' % (m_col['wrong'], m_col['iou']),
-              'joints %.3f/%.3f' % (m_new['wrong'], m_new['iou']), flush=True)
-    return rows
+            break
+    if raised is not None:
+        raised = _clip_pose(raised, base)
+        raised[NI['lean']] = best[1][NI['lean']]
+        L = step_loss(raised, views, offs)
+        if L < best[0]:
+            best = (L, raised)
+    x = best[1]
+    offs = align_offs(x, views)
+    x = descend_step(x, base, views, offs, rounds=2)
+    offs = align_offs(x, views)
+    x = descend_step(x, base, views, offs, rounds=1)
+    return _clip_pose(x, base)
+
+def framed_metrics(x, stick, f, d):
+    """Wrong-colour and IoU with the stick, plus this facing's body-axis error in degrees."""
+    m, off, joints = score(x, stick, f, d, (0.0, 0.0), search=3)
+    eb = ang_err(sprite_vec(f, 'body'), model_vec(joints, d, 'body'))
+    return m, off, eb
+
+def _anim_views(spa, step):
+    anims = json.load(open(os.path.join(ROOT, 'data', 'anims_95pc.json')))['anims']
+    a = next(x for x in anims if x['name'] == spa)
+    out = []
+    for i in range(8):
+        f = int(a['dirs'][str(i)]['f'][step])
+        if TF.is_final('95PC', f, 'direction') and TF.direction('95PC', f) != J95.DIRS[i]:
+            # a human direction wins. Do not score this slot under the other yaw.
+            continue
+        out.append((f, i))
+    return out
+
+def _load_baseline():
+    path = os.path.join(ROOT, 'data', 'fit_joints95.json')
+    doc = json.load(open(path))
+    if doc.get('format') == 'nhl-fit-tilt' and 'baseline_xv' in doc:
+        return doc['baseline_xv'], doc['baseline_stick'], doc['baseline_off']
+    offs = [r['off'] for r in doc['frames']]
+    return doc['xv'], doc['stick'], offs
+
+def _mean(rows, key, field):
+    vals = [r[key][field] for r in rows if r[key].get(field) is not None]
+    return float(np.mean(vals)) if vals else None
+
+def _base_pose(views, base_xv, base_k):
+    """Previous pose of the longer side facing, else the first fitted facing of the step."""
+    fitted = [(f, d) for f, d in views if f in base_k]
+    pool = [fd for fd in fitted if fd[1] in (2, 6)] or fitted
+    if not pool:
+        raise RuntimeError('step has none of the 18 fitted frames')
+
+    def leng(fd):
+        v = sprite_vec(fd[0], 'body')
+        return 0.0 if v is None else math.hypot(*v)
+
+    f, _d = max(pool, key=leng)
+    return np.array(base_xv[base_k[f]], float), f
+
+def _pack(m, axis):
+    return dict(wrong=m['wrong'], iou=m['iou'],
+                axis=None if axis is None else round(float(axis), 2))
+
+def _shape_at(x, f, d, off):
+    pts, cls, _ = body_cloud(x)
+    lab = labels_body(f)
+    ax, ay = _OR[str(int(f))]
+    img = render(pts, cls, d, ax, ay, off, lab.shape)
+    m = metrics_of(img, lab)
+    return m['wrong'] + 0.55 * (1.0 - m['iou']), m
+
+def refine_facing(old, shared, f, d, views):
+    """This facing's limbs, the step's lean. The side-view axis stops the legs standing back up."""
+    lean = float(shared[NI['lean']])
+    base = np.asarray(old, float)
+    x0 = base.copy()
+    x0[NI['lean']] = lean
+    x0 = _clip_pose(x0, base)
+    starts = [x0]
+    leg = with_leg_seed(x0, base, lean)
+    if leg is not None:
+        starts.append(leg)
+    best = None
+    for st in starts:
+        off = align_offs(st, [(f, d)])[int(f)]
+
+        def L(z, off=off):
+            sh, m = _shape_at(z, f, d, off)
+            side = side_body_error(z, views)
+            axis = 0.0 if side is None else min(0.30, 0.004 * side)
+            return sh + axis, side
+
+        z = st.copy()
+        z[NI['lean']] = lean
+        cur, side = L(z)
+        for _ in range(2):
+            for n in POSE:
+                if n == 'lean':
+                    continue
+                i = NI[n]
+                bz, bc = z, cur
+                for delta in _deltas(n):
+                    trial = z.copy()
+                    trial[i] = z[i] + delta
+                    trial = _clip_pose(trial, base)
+                    trial[NI['lean']] = lean
+                    if abs(trial[i] - z[i]) < 1e-9:
+                        continue
+                    c, _ = L(trial)
+                    if c < bc - 1e-4:
+                        bc, bz = c, trial
+                z, cur = bz, bc
+        cur, side = L(z)
+        if best is None or cur < best[0]:
+            best = (cur, z, side)
+    return best[1], best[2]
+
+_ARMS = ('Ra1', 'Ra2', 'Rf1', 'Rf2', 'La1', 'La2', 'Lf1', 'Lf2', 'tx', 'y0', 'zp')
+
+def polish_arms(shared, f, d):
+    """Move the arms of a shared lying pose. The legs and the root pitch stay."""
+    lean = float(shared[NI['lean']])
+    legs = {n: float(shared[NI[n]]) for n in LEG_PITCH + LEG_YAW}
+    x0 = np.asarray(shared, float).copy()
+    off = align_offs(x0, [(f, d)])[int(f)]
+    z = x0.copy()
+
+    def L(z, off=off):
+        return _shape_at(z, f, d, off)[0]
+
+    cur = L(z)
+    for _ in range(2):
+        for n in _ARMS:
+            i = NI[n]
+            bz, bc = z, cur
+            for delta in _deltas(n):
+                trial = z.copy()
+                trial[i] = z[i] + delta
+                trial = _clip_pose(trial, x0)
+                trial[NI['lean']] = lean
+                for n2, v in legs.items():
+                    trial[NI[n2]] = v
+                if abs(trial[i] - z[i]) < 1e-9:
+                    continue
+                c = L(trial)
+                if c < bc - 1e-4:
+                    bc, bz = c, trial
+            z, cur = bz, bc
+    return z
 
 def main():
-    rows = []
-    for k in range(len(_FIT['frames'])):
-        r = fit_frame(k)
-        rows.append(r)
-        print('%4d %s  old %.3f/%.3f  new %.3f/%.3f' % (
-            r['frame'], r['tag'], r['old']['wrong'], r['old']['iou'], r['new']['wrong'], r['new']['iou']), flush=True)
-    old, new = summarise(rows, 'old'), summarise(rows, 'new')
-    print('MEAN old wrong %.4f iou %.4f' % (old['wrong'], old['iou']))
-    print('MEAN new wrong %.4f iou %.4f' % (new['wrong'], new['iou']))
-    print('held-out (not the replacement test)')
-    held = held_out()
-    out = dict(format='nhl-fit-joints95',
+    base_xv, base_stick, base_off = _load_baseline()
+    base_k = {_FIT['frames'][k] - 1: k for k in range(len(_FIT['frames']))}
+    steps = []
+    for name, spa, idx in STEP_SPECS:
+        views = _anim_views(spa, idx)
+        steps.append(dict(name=name, spa=spa, step=idx, views=views))
+    steps.append(dict(name='frame 369', spa=None, step=None, views=[(369, 4)]))
+    by_frame = {}
+    for st in steps:
+        for f, d in st['views']:
+            if f in base_k:
+                by_frame[f] = st
+
+    xv = [None] * len(base_xv)
+    stick_out = [None] * len(base_xv)
+    rows = [None] * len(base_xv)
+    print('fitting %d steps' % len(steps), flush=True)
+    for st in steps:
+        fitted = [(f, d) for f, d in st['views'] if f in base_k]
+        if not fitted:
+            continue
+        x_base, src = _base_pose(st['views'], base_xv, base_k)
+        print(' %s  base frame %d  seed %s' % (st['name'], src,
+              '%.0f' % seed_lean(st['views']) if seed_lean(st['views']) is not None else '-'), flush=True)
+        x = fit_step(st['views'], x_base)
+        side_new = side_body_error(x, st['views'])
+        print('   lean %.1f  side-axis %.1f' % (x[NI['lean']], side_new if side_new is not None else float('nan')), flush=True)
+        for f, d in fitted:
+            k = base_k[f]
+            old_x = np.array(base_xv[k], float)
+            old_stick = base_stick[k]
+            x_face, side_face = refine_facing(old_x, x, f, d, st['views'])
+            # a facing whose own legs cannot lie down takes the shared legs
+            if side_new is not None and side_face is not None and side_face > side_new + 12.0:
+                x_use = polish_arms(x, f, d)
+                tag = 'root+arms'
+            else:
+                x_use = x_face
+                tag = 'root+limbs'
+            m_old, off_old, here_old = framed_metrics(old_x, old_stick, f, d)
+            m_new, off_new, here_new = framed_metrics(x_use, old_stick, f, d)
+            side_old = side_body_error(old_x, st['views'])
+            side_use = side_body_error(x_use, st['views'])
+            # end-on frames report the side-view error, which is the pitch. A lone drawing reports its own.
+            axis_old = side_old if side_old is not None else here_old
+            axis_new = side_use if side_use is not None else here_new
+            xv[k] = x_use.tolist()
+            stick_out[k] = old_stick
+            rows[k] = dict(frame=f, dir=d, tag=tag, step=st['name'],
+                           lean_old=round(float(old_x[NI['lean']]), 2),
+                           lean_new=round(float(x_use[NI['lean']]), 2),
+                           old=_pack(m_old, axis_old), new=_pack(m_new, axis_new),
+                           axis_here_old=None if here_old is None else round(float(here_old), 2),
+                           axis_here_new=None if here_new is None else round(float(here_new), 2),
+                           off=[round(float(off_new[0]), 1), round(float(off_new[1]), 1)])
+            print('   %4d  old %.3f/%.3f  axis %s   new %.3f/%.3f  axis %s' % (
+                f, m_old['wrong'], m_old['iou'],
+                '-' if axis_old is None else '%.1f' % axis_old,
+                m_new['wrong'], m_new['iou'],
+                '-' if axis_new is None else '%.1f' % axis_new), flush=True)
+
+    rows = [r for r in rows if r is not None]
+    held = held_facing(steps, base_xv, base_stick, base_k)
+    old_m = dict(wrong=_mean(rows, 'old', 'wrong'), iou=_mean(rows, 'old', 'iou'),
+                 axis=_mean(rows, 'old', 'axis'), n=len(rows))
+    new_m = dict(wrong=_mean(rows, 'new', 'wrong'), iou=_mean(rows, 'new', 'iou'),
+                 axis=_mean(rows, 'new', 'axis'), n=len(rows))
+    print('MEAN old wrong %.4f iou %.4f axis %.2f' % (old_m['wrong'], old_m['iou'], old_m['axis']))
+    print('MEAN new wrong %.4f iou %.4f axis %.2f' % (new_m['wrong'], new_m['iou'], new_m['axis']))
+    shape_beats = new_m['wrong'] < old_m['wrong'] and new_m['iou'] > old_m['iou']
+    axis_beats = new_m['axis'] < old_m['axis'] - 1.0
+    out = dict(format='nhl-fit-tilt',
                about=__doc__,
-               metric='wrong-colour share (class, outline ignored) / silhouette IoU (outline included), stick rendered, offset ±3',
-               old=old, new=new,
-               beats=new['wrong'] < old['wrong'] and new['iou'] > old['iou'],
-               frames=[{k: r[k] for k in ('frame', 'dir', 'tag', 'old', 'new', 'off')} for r in rows],
-               held_out=held)
-    # full pose vectors are large; keep them so a winning export can rebuild the meshes
-    out['xv'] = [r['x'] for r in rows]
-    out['stick'] = [r['stick'] for r in rows]
+               metric='wrong-colour / silhouette IoU (stick rendered, offset ±3) and side-view body-axis error in degrees',
+               old=old_m, new=new_m,
+               beats=shape_beats, axis_beats=axis_beats,
+               frames=[{k: r[k] for k in ('frame', 'dir', 'tag', 'step', 'lean_old', 'lean_new',
+                                          'old', 'new', 'axis_here_old', 'axis_here_new', 'off')}
+                       for r in rows],
+               held_out=held,
+               baseline_xv=base_xv, baseline_stick=base_stick, baseline_off=base_off)
+    out['xv'] = xv
+    out['stick'] = stick_out
     path = os.path.join(ROOT, 'data', 'fit_joints95.json')
     json.dump(out, open(path, 'w'))
     open(path, 'a').write('\n')
-    print('wrote', path, 'beats', out['beats'])
+    print('wrote', path, 'shape_beats', shape_beats, 'axis_beats', axis_beats)
+
+def held_facing(steps, base_xv, base_stick, base_k):
+    """Fit each named step again with the east facing removed, then score that facing."""
+    by_name = {st['name']: st for st in steps}
+    # which fitted frame's stick to borrow when the held-out frame has none of its own
+    rows = []
+    for name, drop in HOLDOUT:
+        st = by_name[name]
+        kept = [(f, d) for f, d in st['views'] if d != drop]
+        held = next((f, d) for f, d in st['views'] if d == drop)
+        x_base, src = _base_pose(kept, base_xv, base_k)
+        print(' hold out %s dir %d (frame %d), base %d' % (name, drop, held[0], src), flush=True)
+        x = fit_step(kept, x_base)
+        f, d = held
+        stick = base_stick[base_k[f]] if f in base_k else base_stick[base_k[src]]
+        m, off, eb = framed_metrics(x, stick, f, d)
+        # the previous pose, turned to this facing: the fitted frame we would have shown before
+        old_src = src if f not in base_k else f
+        old_x = np.array(base_xv[base_k[old_src]], float)
+        m_old, _, eb_old = framed_metrics(old_x, stick, f, d)
+        row = dict(step=name, frame=f, dir=J95.DIRS[d],
+                   old=_pack(m_old, eb_old), new=_pack(m, eb),
+                   lean_new=round(float(x[NI['lean']]), 2))
+        rows.append(row)
+        print('   held %d %s  old %.3f/%.3f axis %s   new %.3f/%.3f axis %s' % (
+            f, J95.DIRS[d], m_old['wrong'], m_old['iou'],
+            '-' if eb_old is None else '%.1f' % eb_old,
+            m['wrong'], m['iou'], '-' if eb is None else '%.1f' % eb), flush=True)
+    return rows
 
 if __name__ == '__main__':
     main()
