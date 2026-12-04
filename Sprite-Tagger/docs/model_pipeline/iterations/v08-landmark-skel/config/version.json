@@ -1,6 +1,7 @@
 {
  "version": "v08-landmark-skel",
- "parent": "293219a4",
+  "commit": "b5f55394",
+  "parent": "293219a4",
  "pr": null,
  "branch": "cursor/celebrate-skel-11fa",
  "changed": "Place each Celebrate joint on the anatomical landmark read off the sprite.",

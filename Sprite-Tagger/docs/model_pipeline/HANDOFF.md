@@ -4,7 +4,7 @@ Read `PIPELINE.md` and `ITERATIONS.md` before changing the model. `CURRENT` name
 
 ## Where things stand
 
-Branch `cursor/celebrate-skel-11fa`, parent merge `293219a4` (PR #297, v07). No pull request for v08. The owner merges.
+Branch `cursor/celebrate-skel-11fa`, commit `b5f55394`, parent merge `293219a4` (PR #297, v07). No pull request for v08. The owner merges.
 
 v08 places a 2D landmark skeleton on the 16 Celebrate frames (SPA `PCSPA@3682`, steps 0 and 1, all eight directions). The mesh, `tmpl.py`, the textures, `celebrate.gif` and `turntable.gif` were not edited.
 

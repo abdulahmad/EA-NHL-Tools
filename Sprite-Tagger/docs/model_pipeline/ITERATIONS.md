@@ -68,7 +68,7 @@ Update this file at the end of every round.
 
 ## v08-landmark-skel
 
-- Branch `cursor/celebrate-skel-11fa`, from merge `293219a4`. No pull request. The commit is the one that adds this folder.
+- Branch `cursor/celebrate-skel-11fa`, from merge `293219a4`. Work `b5f55394`. No pull request.
 - Celebrate joints only. The mesh, the textures and the GIFs were not changed.
 - Each joint is the landmark measured from the pixels. The sheet reports the distance to that landmark. Pass is 1 px or less. Heel replaces ankle.
 - Frames 184 and 185, facing north, were placed first. Wrists are the centre of the sleeve/glove edge. Heels are the centre of the skate just above the back of the blade. The other fourteen frames use the same rules.
