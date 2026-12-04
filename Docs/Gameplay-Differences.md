@@ -33,6 +33,7 @@ Short form of the sections below. "-" means not found in the code searched.
 | Pause menu | Change Goalie, Record Holders | Def. Control, Exit Game | not read |
 | Minor penalty length | 2 min | not read | not read |
 | Penalty roll (`checkagr`) | ((40-A)/2) x 13 | (20-A) x 16 | (20-A) x 16, many modifiers |
+| Pass speed | 2 x passacc + $A0, intercept solve | from distance, rating adds jitter | 4 x passacc + $A0, intercept solve, random lift |
 | Foul on a breakaway | penalty form of the foul | automatic penalty shot | automatic penalty shot (`QuickShotChk`) |
 
 
@@ -672,6 +673,63 @@ A value `check_style` of GENESIS, SNES or PC selects (names are the disassembly 
 6. **Test:** with a seeded RNG, replay 10,000 contacts per style at aggression 0 and 10 and assert the call rates
    against the table; assert that a hold on a breakaway carrier gives a penalty shot with no roll in SNES and PC.
 
+## Passing
+
+Files: 94G `src/engine/logic94.asm` (`setpassmode`, `passmode`, `dopass`, `passto`, `passtoa0`); 94S
+`src/routines/logic/{setpassmode,controls/passmode,puck/dopass}.asm`; 95 PC `src/engine/pass/{setpassmode,passmode,dopass,passtoa0,PassLaneChk,ScatterPass}.c`.
+The one-timer pass is in [One-timer targeting](#one-timer-targeting); the 95 PC drop pass is in the
+[95 PC lineage page](https://github.com/abdulahmad/NHL95PC/blob/main/docs/CONSOLE_LINEAGE.md#drop-pass).
+`passacc` is the passer's pass-accuracy byte (94G 0-30, 94S and 95 PC 0-15).
+
+### Pass input
+
+All three: the pass button starts pass mode (`setpassmode`: `passdir` = facing, 0-7). In pass mode a d-pad press
+sets `passdir` and passes at once (`passmode` falls into `dopass`); a change of the pass button also passes.
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Goalie holding the puck behind the net | not special-cased | no default direction when the puck is within x -16..15 and y 264..271 | not special-cased |
+| Extra start | Holding A for $F counts starts a one-timer pass (`sflags5` bit 3 makes `passmode` pass) | - | - |
+| Pass-aim timer during a penalty shot | `BA_PS_flags` timer (`passmodetimer` = $64) | not read | none (`setpassmode.c` says so) |
+| Device gate | - | - | a pad player whose `pad1dev` is 1 waits (meaning not traced) |
+
+### Pass speed, receiver and flight
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Speed seed | passacc x 2 + $A0 (goalie: 8, giving $B0); odd passacc adds seed / 16 | passacc x 4 + $90 (goalie: 7) | passacc x 4 + $A0 (goalie: 8) |
+| Is the seed used? | Yes: the intercept below and the blind pass | **No for a pass to a player**: `dopass_count` replaces `passspeed` by a distance band (below); not used by the blind pass either. Passer's accuracy only widens the random spread (`randomas(16 - passacc)`) | Yes, as 94G |
+| Candidates | Teammates on the ice, not the passer, not a goalie, not unavailable (`pf2unav`) | Same, plus not off the ice (`position` < 0) | Same (`pflags2` bit 2) |
+| Direction window | Within one 45 degree step of `passdir` | Same | Same |
+| Choice | Smallest squared distance; one step off adds 65,536 | Smallest `puckdist2`; one step off adds $1000 (scale of `puckdist2` not checked) | Smallest squared distance; one step off adds $10000 |
+| Intercept | Solve for the time t (1/8 s, 1 to $18) at which a pass at seed / 4 meets the receiver's velocity, trying both roots (`passtoa0`) | No solve: aim 24 frames ahead of the receiver; speed `2d/3` if that is $40-$4F, $40 (with lead d/4) if below, $50 (with lead d/5) if above | Same solve as 94G (`passtoa0.c`) |
+| Lift (`puckvz` byte) | min(t, $C) | distance x 8 | min(t, $C); above 6 it becomes (n + 1) / 2 plus `randomd0(n / 2)` |
+| Receiver's wait | `temp1` = 8t - 10; puck lockout 8t - 16 | `passwait` = lead + 6; passer's `nopuck` = lead; puck lockout 10 | Same as 94G |
+| Passer lockout | `nopuck` $10 | $10, then the lead | $10 |
+| No receiver (blind pass) | dirtab step x seed x 1024 / 3000, plus the passer's velocity, random lift 0-$FFF | dirtab step / 2 x $50 x 2, plus half the passer's velocity, random lift 0-$FFF | dirtab step x seed x 1024 / 3000 (`$BB8`), plus the passer's velocity, random lift 0-$FFF |
+| Lane check | none | none | A human passer's pass goes through `PassLaneChk`; a blocked lane scatters it (`ScatterPass`). A computer passer uses its stored `passlane` |
+| Goalie's pass | Turned up the ice; swing animation | Turned up the ice; the goalie stops and the pad goes to the receiver (`AssignPadIfFree`) | Turned up the ice; human goalie's pad goes to the receiver (`restorepl`) or the next player (`changeplayer`) |
+| Pass count | `tmpasses` + 1 | `tmpasses` + 1 unless the clock is stopped | `tmpasses` + 1 unless highlight mode |
+
+Code. A 94S pass is therefore not the 94G / 95 PC pass at a different scale: the speed comes from the distance, the
+rating only adds jitter, and the lift is proportional to distance. A 95 PC pass keeps the 94G solve but lowers and
+randomises the lift for longer passes (a 12-step pass gets 6-11 instead of 12). Who takes the pad after a skater's
+pass: 94G `passto` moves it to the receiver for a human passer (`setc1player` / `setc2player`); the 94S and 95 PC
+equivalents were not traced.
+
+### Option spec: pass style
+
+A value `pass_style` of GENESIS, SNES or PC selects:
+
+1. **Speed seed** formula and goalie constant; in SNES style the seed is dropped for passes to players.
+2. **Flight:** GENESIS / PC intercept solve against SNES distance bands; lift rule per style (PC randomised).
+3. **Rating use:** SNES style turns passacc into spread only.
+4. **Lane check and scatter:** PC style only.
+5. **Input:** one pass button with d-pad direction in all three; the A-hold start is GENESIS only, the goalie
+   no-direction rule is SNES only.
+6. **Test:** with the receiver stationary 100 px away, record puck speed, lift and arrival frame per style at
+   passacc 0, 8 and 15.
+
 ## Penalty table (94G)
 
 `Penaltylist` (`src/tables94.asm`) gives each penalty a slow-down time (half seconds) and a minutes byte; the
@@ -707,6 +765,7 @@ once when the guilty team has it. 94S and 95 PC penalty lengths were not read.
 - **95 PC penalty numbers** 0x13-0x17, 0x19, 0x1A: their names and minutes (the 95 PC penalty table was not read).
 - **94S penalty lengths** and the 94S `AddPenalty2` effects.
 - **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
+- **Pass control hand-off** after a skater's pass in 94S and 95 PC; `puckdist2` scale in 94S; 95 PC `pad1dev` meaning; computer pass choice (`chk4pass`) and auto-pass in all three.
 - **94S icing wave-off** trigger (the `updateplayers.asm` loop entry).
 - **Icing faceoff spot** in 94S and 95 PC.
 - **Timeout in 95 PC:** only a text and label search of `src/` was done.
