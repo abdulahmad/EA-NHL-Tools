@@ -779,7 +779,7 @@ pass or shot press (`BA_PS_flags` bit 5) and ends the attempt when it runs out, 
 | Receiver's wait | `temp1` = 8t - 10; puck lockout 8t - 16 | `passwait` = lead + 6; passer's `nopuck` = lead; puck lockout 10 | Same as 94G |
 | Passer lockout | `nopuck` $10 | $10, then the lead | $10 |
 | No receiver (blind pass) | dirtab step x seed x 1024 / 3000, plus the passer's velocity, random lift 0-$FFF | dirtab step / 2 x $50 x 2, plus half the passer's velocity, random lift 0-$FFF | dirtab step x seed x 1024 / 3000 (`$BB8`), plus the passer's velocity, random lift 0-$FFF |
-| Lane check | none | none | A human passer's pass goes through `PassLaneChk`; a blocked lane scatters it (`ScatterPass`). A computer passer uses its stored `passlane` |
+| Drop pass (`PassLaneChk`) | none found | none found | A human passer's pass goes through `PassLaneChk`, which is a drop-pass test, not a lane check (see [Shot lane and shot blocks](#shot-lane-and-shot-blocks)); when it holds, the pass is scattered to a trailing team-mate (`ScatterPass`). A computer passer uses its stored `passlane` |
 | Goalie's pass | Turned up the ice; swing animation | Turned up the ice; the goalie stops and the pad goes to the receiver (`AssignPadIfFree`) | Turned up the ice; human goalie's pad goes to the receiver (`restorepl`) or the next player (`changeplayer`) |
 | Pass count | `tmpasses` + 1 | `tmpasses` + 1 unless the clock is stopped | `tmpasses` + 1 unless highlight mode |
 
@@ -796,7 +796,7 @@ A value `pass_style` of GENESIS, SNES or PC selects:
 1. **Speed seed** formula and goalie constant; in SNES style the seed is dropped for passes to players.
 2. **Flight:** GENESIS / PC intercept solve against SNES distance bands; lift rule per style (PC randomised).
 3. **Rating use:** SNES style turns passacc into spread only.
-4. **Lane check and scatter:** PC style only.
+4. **Drop pass and scatter:** PC style only (`PassLaneChk` is a drop-pass test).
 5. **Input:** one pass button with d-pad direction in all three; the A-hold start is GENESIS only, the goalie
    no-direction rule is SNES only.
 6. **Test:** with the receiver stationary 100 px away, record puck speed, lift and arrival frame per style at
@@ -1360,8 +1360,8 @@ Code. After the offset, the first three slots, 0 to 2 (94S: `d4` below 9, 4 byte
 test was not read line by line and is assumed the same) are pulled toward the faceoff spot by `fox` / 4 in x, and by `foy` / 8 in y when the spot is on the other side of the slot.
 Then the spot (`fox`, `foy`) is added. Each skater faces the direction from the puck to himself and starts the glide
 animation. 94S has a penalty-shot formation (`.20`: everyone at slot 4). 95 PC shifts the table row by one when the team
-has no goalie on the ice (`tmgoalie` < 0, a pulled goalie) so the extra skater takes a slot; 94G and 94S do not do this in
-the code read. 95 PC's table is a little tighter (goalie 30 units closer, skaters 5 closer in y, wingers 2 wider).
+has no goalie on the ice (`tmgoalie` < 0, a pulled goalie) so the extra skater takes a slot; 94G and 94S need no shift because their
+`tmap` row already counts the extra skater (see "Pulled goalie at a faceoff" below). 95 PC's table is a little tighter (goalie 30 units closer, skaters 5 closer in y, wingers 2 wider).
 
 Pulled goalie at a faceoff. 94G has no special formation. `tmap` is 6 minus the players in the box (at most 2)
 (`InProgress_ap`, `penalty94.asm`), so it is the on-ice count with or without a goalie. `SetPlList` skips position 0
@@ -1539,7 +1539,7 @@ Code. What the table shows, with the sections that hold the numbers:
 - **Same set in 94G and 94S.** Apart from `dopass` / `checkanim` for `aidef`, 94G and 94S read each byte in the same
   routines: `shotacc` only at the shot, `passacc` at the pass, `spodds` only in the computer shoot-or-pass decision,
   `stickhand` only in the fall and puck-stick routines, `endurance` only in the energy drain.
-- **95 PC uses a rating where the consoles do not:** `stickhand` in the pass-lane check (`PassLaneChk`, with energy
+- **95 PC uses a rating where the consoles do not:** `stickhand` in the drop-pass test (`PassLaneChk`, with energy
   as in [Fatigue and line changes](#fatigue-and-line-changes)), `shotspd` in the shot-block test (`CanBlockShot`),
   `aggress` in `checkcheck`, `passacc` in `ScatterPass`, `handed` in the shot-block dive, and the faceoff rating.
 - **`aidef` is the widest rating** in the consoles (9 routines): the computer's defensive assignments and goalie
