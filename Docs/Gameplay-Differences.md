@@ -748,7 +748,7 @@ above. `passspeed` below is the wind-up value that `doshot` turns into the shot 
 | Release of the shoot button | swings through from the current frame | same | same (mirrored frame, 14 - counter) |
 | Weak shooter | `shotspd` under $14: swings automatically once the counter passes 8 | not found | `shotspd` under 10: swings once the counter passes 4 |
 | Fake shot | none | none | Releasing B or A before counter 10 aborts: no shot, fake animation |
-| In-close top shelf | `prepshot`: aim up the middle or at a side from `passdir` 0, 1 or 7 with the puck at depth $D8 or more sets `sflags5` bit 4; `puckvzadj` then lifts the shot (not for one-timers) | not found | not found |
+| In-close top shelf | `prepshot`: a high aim (`passdir` 0, 1 or 7) with the puck at depth $D8 or more sets `sflags5` bit 4; `puckvzadj` then lifts the shot (not for one-timers) | not found | not found |
 
 Code. The counter units differ (94G and 94S step 4 per animation frame, the 95 PC header counts frames), so the
 numbers are not comparable without the animation timing; the wind-up length in game steps is open. The in-close
@@ -780,7 +780,7 @@ checking section).
 | Aim target | `shotsets` entry for `passdir` at the goal line y = +/-$108 | same, x +/-15 | same as 94G at y = +/-$E8, x +/-16 |
 | Always perfect | Highlight; goalie pulled (`ReadGoaliePulled`); shootout | Highlight only (in `doshot`) | Highlight only (`gmode` bit 4) |
 | Perfect when | Distance <= $C8 and `randomd0($10 + shotacc)` > $E | Distance <= $C8 and `randoma8($10 + shotacc)` >= $0F | Distance <= $C8 and `randomd0(shotacc + $10)` > $E |
-| Aim error otherwise | (`passspeed` / 16 - `shotacc` / 2 + 16) x distance >> 6 | (`passspeed` / 8 - `shotacc` + 16) x distance >> 6 | (`passspeed` / 16 - `shotacc`\' + 16) x distance >> 6, where `shotacc`\' = `shotacc` + 1 above 14 and + 1 above 13 |
+| Aim error otherwise | (`passspeed` / 16 - `shotacc` / 2 + 16) x distance >> 6 | (`passspeed` / 8 - `shotacc` + 16) x distance >> 6 | (`passspeed` / 16 - `shotacc`' + 16) x distance >> 6, where `shotacc`' = `shotacc` + 1 above 14 and + 1 above 13 |
 | Halved inside | distance <= 250 | distance <= 250 | distance < 250 |
 | x cap | $88 | $88 (`Sideline`) | $A0 |
 | y cap | $3C, halved when the y diff is negative | same | same |
