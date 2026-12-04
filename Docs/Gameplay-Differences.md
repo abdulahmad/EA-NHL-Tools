@@ -718,8 +718,9 @@ The seven values are in the order of the seven penalties they belong to (`PenCha
 the table is one entry early against its callers: it would be right if it began at `$16` (11 empty words first). The
 README says the retail build is verified byte for byte against `nhl94retail.bin`, so this is the retail ROM data and
 not a source slip: in 94G a breakaway Charging call gets the Slashing penalty-shot form (and so on down the list),
-and a breakaway Tripping call gets the Interference form. What the form changes is the text and the record in
-`Penaltylist` (minutes `$FF`, slow-down 4); the shot itself is the same. A native port should map each penalty to
+and a breakaway Tripping call gets the Interference form. `pspenalty` is read only by the summary text in `setup94.asm` (line 2541), and the seven forms share the same
+slow-down and minutes data (4 and `$FF`), so the visible effect is the penalty name shown; the form's own animation
+list was not compared. A native port should map each penalty to
 its own penalty-shot form; to match 94G exactly use the shifted mapping above.
 
 ### Option spec: checking style
