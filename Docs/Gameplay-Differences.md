@@ -2172,8 +2172,8 @@ the top.
 | Area | State | Written / missing |
 |---|---|---|
 | Checking and collisions | Partly done | Done above: hit strength, penalty roll, holds, trips, penalty shots. Falls, board and bench checks, fights and `checkint` are done in their own sections. Missing: 94S "harder hitting defenders". |
-| Passing and flip passes | Partly done | Done: speed, receiver choice, flight, lift, drop-pass test, computer pass choice, goalie pass hand-off. Missing: auto-pass, flip-pass input, skater hand-off through the receive assignment. |
-| Shooting (non-one-timer) | Partly done | Done above: wind-up, speed, accuracy, velocity, shot lane and shot-block hooks (95 PC only). Missing: shot sounds, wind-up length in steps. |
+| Passing and flip passes | Done | Done: speed, receiver choice, flight, lift, drop-pass test, computer pass choice, goalie pass hand-off, who starts a pass (no auto-pass or flip-pass routine exists), skater hand-off at pickup. |
+| Shooting (non-one-timer) | Done | Done: wind-up, wind-up length in steps, speed, accuracy, velocity, shot sounds, shot lane and shot-block hooks (95 PC only). |
 | AI (skaters) | Partly done | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
 | Goalie saves | Partly done | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Missing: 94S save-animation tables side by side, whether the save-attribute tables ever decide a save. |
 | Controls | Partly done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Done: 94S pad sampling, PC tick rate. Missing: goalie C-button behaviour. |
