@@ -1038,6 +1038,110 @@ A value `injury_style` of GENESIS, SNES or PC selects:
 5. **Test:** seeded RNG, 10,000 carrier falls per style; assert the injury rate at `impact` 20, 40 and 60 against
    the table, that a goalie hitter injures only in GENESIS and PC, and that a game injury never returns.
 
+## Fatigue and line changes
+
+Scope: the energy value of each player (`tmpde`, full = `$1000`), what drains and restores it, what it does to
+speed, the three line-change modes, and how the computer picks a line. Files: 94G `src/engine/logic94.asm`
+(`playeracc` tail at "energy drain", `burst`, `SetLCmode`, `chk4lc`, `CompLine`, `SetFaceoffComputerLine`),
+`src/engine/hockey94.asm` (`RestoreBenchEnergy`), `src/engine/scoreboard94.asm` (`reenergizeteam`,
+`SetupTeamForIntermission`), `src/front/optsetup94.asm` (`SetupStart`); 94S
+`src/routines/logic/skating/{playeracc,burst}.asm`, `src/routines/hockey/{RestoreBenchEnergy,periodicevents}.asm`,
+`src/routines/logic/computer/chk4lc.asm`, `src/routines/logic/lines/CompLine.asm`; 95 PC
+`src/engine/skate/EvadePlayers.c` (`playeracc`), `src/engine/pass/checkob.c` (`burst`, `chk4lc`),
+`src/engine/hockey/RestoreBenchEnergy.c`, `src/engine/autolines/{CompLine,AvgCline}.c`,
+`src/engine/linechange/SetLCmode.c`.
+
+### The three modes
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Setup choices | On, Off, Auto (`LineChangeValues`) | Off, On, Automatic | on or off (`gameopts` bit 2, `linechanges`); no Auto found |
+| Stored as | `OptLine` 0 = On, 1 = Off, 2 = Auto | `OptLine` 0 = Off, 1 = On, 2 = Auto | `gameopts.linechanges` |
+| Auto | `SetupStart` copies `OptLine` to `TmpOptLine2`, clears `OptLine` to 0 and sets `sflags7` bit 4: fatigue and lines run as On, with the changes below | `OptLine` = 2 tested directly | none |
+| Manual change | `SetLCmode` (carrier presses A) needs `OptLine` = 0 and `sflags7` bit 4 clear, so not in Auto | not read | `SetLCmode` needs `linechanges`, team not already in line-change mode |
+| Computer team | changes at faceoffs (`SetFaceoffComputerLine`) when On and the computer controls it; in Auto the computer changes for both teams | `puckfaceoff.asm` calls `CompLine`; the human-team rule was not read | `puckfaceoff.c` calls `CompLine` at faceoffs |
+| Off | no drain, no recovery | no drain, no recovery | no drain, no recovery |
+
+Code. In the 94G line editor (`CopyTeamLines`, `setup94.asm`) Off and Auto use line 1 (the no-line-change line) and
+lines 3-8, On uses lines 2-8. In 94G the Auto branch (`bset #4,(sflags7)`) is the only place the bit is set that
+was found; every other test of the bit is
+a `btst`. What Auto does in 94G is therefore: no manual line-change box (`SetLCmode`, `SetFaceoffComputerLine`,
+`chk4lc` all check bit 4), the computer changes lines for both teams at faceoffs (`.dochange`), and speed and burst
+use energy `$1000` regardless (`playeracc` and `burst` set `d0` = `$1000` when the bit is set). The drain still runs
+(`OptLine` = 0). 94S Auto: `playeracc` and `burst` use a fixed `$1000` for the speed class, the drain still runs,
+and `burst` still charges `$CC`. Whether 94S Auto switches lines for the human teams was not read (see Unverified).
+
+### Drain, burst cost and recovery
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Drain trigger (inside `playeracc`, so only while accelerating) | when `HVcount` & `$7F` = 0, about 1 call in 128 (beam counter) | when `seed` & `$3F` = 0, 1 call in 64 | `randomd0(128)` = 0, 1 call in 128 |
+| Drain amount | `$21` (33) | `$21` (33) | `$28` (40) |
+| Below `$C00` after the drain | stored | stored | stored (floor 0) |
+| `$C00` or more | + `endurance` / 2 (+ 1 when `endurance` is odd and `Vcount` bit 0 is set) | + `endurance` | + `endurance`, capped at `$1000` |
+| Who | any player, clock state not tested | any player, clock state not tested | not the referee, not goalies, clock running |
+| Burst cost (check button) | `$CC` | `$CC` | `$CC` (floored at 0) |
+| Burst speed | `energy` >> 7 along `facedir`, in `dirtab` units | `energy` x `$233` >> 16 (about `energy` / 117) | `energy` >> 7 |
+| Bench recovery per second | + 9 (`RestoreBenchEnergy`, `tmpdst` = `$FFFE`) | + 10 (`tmpdst` = `TMPDBENCH`) | + 8 (`tmpdst` = bench) |
+| Intermission | all players to `$1000`; period-injured go to the bench | same, through `reenergizeteam` and `PeriodOver` (`TMPDOUT` to bench) | `reenergizeteam` to `ENERGYMAX`; -3 to bench |
+| Other `tmpde` writes | none found | none found | box exit `$800` (`assboxenter`), Stanley Cup `$300` (`assstanley`) |
+
+Code. "Per second" is the once-a-second pass of the game loop (every 24 steps: `lldisp` is reloaded with `$18` in
+94S and in 95 PC `hockey.asm`; 94G's `RestoreBenchEnergy` comment says "called once per second"). The 94G drain test
+uses the beam counter `HVcount`, so its per-frame odds depend on the display; the port needs a fixed rate. The
+recovery per call is 9, 10 and 8 on the same `$1000` scale, so recovery runs at about 0.22 %, 0.24 % and 0.20 % of
+full per second. 94G `reenergizeteam` skips `$FFFC` (game injury) and `RestoreTeamEnergy` has a skip that can never
+be true (the comment says so).
+
+### Energy and speed
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Speed class | (`legspd` / 2) x `energy` / `$1000` (0-15 table index) | `legspd` x ((`energy` / 2 + `$800`) / `$1000`), so a drained player keeps at least half | `legspd` x `energy` / `$1000` (the table index) |
+| Lowest class | 0 (energy 0) | half of the full-energy class | 0 (energy 0) |
+| Odd `legspd` | the odd class is rounded halfway to the next (class < 15) | not read | not read |
+| Max speed table | `MaxSpeed`: ((n + 20) x 275)^2, 16 entries | `MaxSpeed` | `MaxSpeed` |
+| Other effects of energy | none found | none found | scales pass speed (`dopass.c`) and the pass-lane checks (`PassLaneChk.c`), by `energy` x `stickhand` >> 12 |
+
+Code, with the 94S numbers read from `Mul16x8U` use and not run. The 94G and 95 PC `legspd` values differ in scale
+(94G halves it, 95 PC does not), which is again the doubled-scale reading; the 94S index arithmetic was read to the
+`MaxSpeed` lookup only.
+
+### Computer line changes in play (`chk4lc`)
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Off in | Auto (`sflags7` bit 4), line changes Off | `OptLine` = 2 (Auto) or 0 (Off) | line changes off |
+| Puck | between centre ice and the attacking blue line: y 0 to `$58` toward the goal the carrier shoots at | same, 0 to `$57` | same, 0 to `$4E` (the 95 PC header says "own half"; the sign test is the same as 94G's) |
+| Roll | 1 in 4 (`HVcount` & 3 = 0) | 1 in 4 (`seed` & 3 = 0) | `randomd0(4)` = 0 |
+| Not when | already in line-change mode | already in line-change mode, penalty shot active | line-change mode, penalty shot live, `gameclock` < 15, shortest penalty < 15 (unequal teams) |
+| Energy test | average line energy (`AvgCline`) <= `$C00` | average line energy <= `$C00` | skipped when the coach flag (team byte `+$D4`, bit 6) is set; else average <= `$F33` when the teams are unequal, otherwise the coach-mode limit (+`$D6`), and <= `$800` while `gameclock` is 15-29 |
+| After | `CompLine`, `setpersonel`, then `CompShoot` | same | same |
+
+Code. The line is picked by `CompLine`. 94G: with unequal skater counts it takes the pair of lines 3-4 (more
+players) or 5-6 and the one with the higher energy; with equal counts it walks a table of line orders indexed by
+the other team's current line and the score in the third period (rows: tied, leading, trailing), taking the first
+line with energy above `$C00`. 94S: same opening; table walk not read in full. 95 PC: unequal counts use lines 4 or 6
+and the next if its energy is higher and the first is under `$F33`; otherwise it walks four candidates in
+`coachlinetab`, chosen by a coach mode, and keeps the freshest one whose energy is within the coach limit
+(`UpdateCoachModes` sets `coachenergy`; `$CCC` appears as its reset value). The 95 PC coach modes are an addition
+the consoles do not have.
+
+### Option spec: fatigue style
+
+A value `fatigue_style` of GENESIS, SNES or PC selects:
+
+1. **Mode set:** GENESIS and SNES three modes (Off, On, Auto) with the flag rules above; PC on or off only.
+2. **Drain:** amount (33 / 33 / 40), rate (1 in 128 / 64 / 128 per accelerate call), endurance add-back
+   (half / full), PC exclusions (goalies, clock stopped). The port should key the rate to its own step so it does
+   not depend on a display counter.
+3. **Recovery:** 9, 10 or 8 per second on the bench; intermission refill.
+4. **Speed from energy:** the three formulas; SNES keeps a half-speed floor.
+5. **Burst:** cost `$CC` in all three; speed constants (SNES `$233`, others `>> 7`).
+6. **Computer changes:** `chk4lc` conditions per column; `CompLine` per game (PC coach modes only in PC style).
+7. **Test:** run 60 s of a skater accelerating at `legspd` just below the table step and assert energy after 60 s
+   against the drain constants; assert that Off style has no drain, and that Auto never opens the change box.
+
 ## Penalty table (94G)
 
 `Penaltylist` (`src/tables94.asm`) gives each penalty a slow-down time (half seconds) and a minutes byte; the
