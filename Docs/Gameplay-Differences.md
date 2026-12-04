@@ -1962,7 +1962,8 @@ Code. A better offence or defence rating gives a shorter timer, so the player re
 The 94G and PC routines replace the timer on expiry; the 94S routines add the rating to what is left, so a long frame
 (`d7` > 1) shortens the next period in 94S only. `aioff` is the timer of `assdefo`, `asspuckc` and `assnearest` in 94G
 (`aidef` for the other roles). In 94G a human-controlled skater (`pfjoycon`) leaves the assignment routine before the
-timer; the same test in 94S and 95 PC was not checked.
+timer; so do 94S (`playerpad` >= 0, after `check4bench`, `assdefo.asm` `.t2`) and 95 PC (`pflags & 8` returns before the
+`aidef` countdown, `assdefo.c`), so in all three the timers only run for computer players.
 
 ### Situational bonuses (power play, penalty kill, home, third period) and hot / cold
 
