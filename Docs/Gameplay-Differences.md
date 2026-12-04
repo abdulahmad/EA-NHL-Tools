@@ -1158,7 +1158,7 @@ its 450h-467h frames". Listed in [Unverified / open](#unverified--open).
 Code. 94G and 94S start `InjCntDown` = 4 (seconds); 94G `CheckInjury` runs once a second and, at zero, shows the
 injury box (`ShowInjuryBox`: "Injury to:" + player + "Out for period" or "Out for game"). 95 PC posts a game-log
 event (`PostInjuryEvent`: side, number, kind, minutes and seconds into the period) and removes the player from the
-lines (`RemoveFromLines`); the on-screen box in 95 PC was not read.
+lines (`RemoveFromLines`); 95 PC shows no separate injury box: `PostInjuryEvent` queues the event and `BuildEventLines` rebuilds the game-log text lines, then `CloseTextOverlay` (`PostInjuryEvent.c`).
 
 ### Severity and return
 
@@ -2703,7 +2703,7 @@ found).
 - **Phase 2, faceoff stance and formations:** the 94G `.ptab` goalie slot (y -250) versus the 94S table is identical by value; none left for `ReturnGoalies`.
 - **Settled, 95 PC `chk4pass` limits:** the C in `checkob.c` is a same-size draft of the EXE function (`NHL95PC/C_PROGRESS.md`: "881 vs 881, every statement in place; register picks only"), so the constants `0xAC` and `0xEB` come from code that recompiles to the EXE's size with only register differences, which is the cross-check against the asm.
 - **Settled, 95 PC computer centre's `temp5` countdown** (`assfaceoffpl.c`): `pflags2` bit 1 is `pf2aip`, "animation in progress" (`consts.h`). `updateanim` clears it when `SPA` is 0 or when the animation list ends (`hockey.asm` lines 1538 and 1601, `findpc.c` lines 692 and 714). So the countdown block runs once per finished animation, not once per frame: `temp5` (40 for the home side, 20 + `randomd0(10)` for the visitor) falls by one each time the ready animation finishes, and reaches -1 (the draw) after that many loops, unless the drop timer is over `$10` and the 7-in-8 roll lets him draw at once. The length of one loop in steps was not read, so the wait in seconds is not given.
-- **Phase 2, computer pass choice:** whether the 95 PC `p->passlane` result stored by `chk4pass` is read later (by `dopass` it picks `ScatterPass`; the 94G / 94S drop pass is a separate `dopass` test not compared here); the hand-off after a skater pass was not traced past `passtoa0`; the 94S lane test `puckdist2` units are assumed squared distances like 94G.
+- **Settled, computer pass choice:** 95 PC `p->passlane` (set by `chk4pass`) is read only by `dopass` (`dopass.c` line 61: a computer passer with a lane result uses `ScatterPass`) and cleared by `ScatterPass`, `changeplayer` and `puckfaceoff`. 94G `passtoa0` (`logic94.asm` line 1544) counts the pass, sets `passReceiverPlayerNum`, gives the receiver `apassrec` ($13) and solves the puck velocity to meet him; that is the whole hand-off. 94S `puckdist2` is settled above.
 - **Phase 2, shot lane and blocks:** the `ShotLaneOpen` comment says "low confidence" in `penalty.asm`; the dive direction numbers 1-9 are described only by their use as a side in `BlockShotDive`.
 - **Settled, 94S `lsr.b d4` in `chk4shot`:** `chk4shot.asm` has no `sep` / `rep` and loads word immediates (`lda.w #$0005`, `cmp.w #$2711`), so the accumulator and memory width is 16 bits and the four `lsr.b d4` (direct page, the `.b` is the address size) shift a 16-bit value.
 - **Phase 2, computer shot decision:** the meaning of `chkpk` in 94G was taken from the source comment ("killing penalty"); the 94G `assshoot` release button.
