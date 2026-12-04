@@ -175,8 +175,11 @@ Files: `src/engine/onetimer94.asm`, `src/engine/logic94.asm`, `src/helpers94.asm
 
 **`OneTimerPass`** (Code). `puckvz` = `Sroot((12 * onetimerheight) << 16)`, that is 256 * sqrt(12 * height); `puckvx`
 and `puckvy` are the distance to the target divided by `puckvz / 3`; then `puckflip`. The height is $12 for the
-centre slot (flat, quick) and $3A for the wing pass (lofted). Units of `puckvz` and the real flight time are Inferred,
-not traced.
+centre slot (flat, quick) and $3A for the wing pass (lofted). With the NTSC step (position += velocity x `$11` / 65536 per frame, gravity 102 per frame) the numbers close:
+the puck reaches the target in (`puckvz` / 3) / 17 = `puckvz` / 51 frames, the same as its air time 2 x `puckvz` / 102, so it
+lands on the target; the peak is `puckvz`^2 / 204 x 17 / 65536 = the height value in pixels. So `onetimerheight` is the
+peak height in pixels: $12 (18 px) lands in about 74 frames (1.2 s), $3A (58 px) in about 132 frames (2.2 s). PAL
+(`$16` step, gravity 132) gives the same shape in fewer frames. (Worked from the code; Inferred only in that it was not run.)
 
 **`assonetimer`** (Code). On a new assignment it sets `pf3onetimer`, takes pad control of the receiver
 (`setc1player` / `setc2player`, also pads 3 and 4), plays `SPAshotf` or `SPAshotb` (`setonetimeranim`, from the angle to
