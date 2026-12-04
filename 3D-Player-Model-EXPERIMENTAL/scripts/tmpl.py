@@ -363,29 +363,59 @@ def _geom(J, p, step, with_stick):
     P, T, A = tube(J['chest'], J['shline'], (p['rxc'], p['rzc']), top, None, step, caps=(False, False), ez=ex, sq=0.7); add('chest', C['torso'], P, T, A)
     P, T, A = tube(J['shline'], J['neck'] - 0.2 * s, top, (0.82 * p['ws'], 0.75 * p['rzc']), None, step, caps=(False, True), ez=ex, sq=0.8, capk=0.3); add('yoke', C['torso'], P, T, A)
     for sd, sg in (('R', 1), ('L', -1)):
-        P, U = ellipsoid(J[sd + ' shoulder'] - 0.5 * s, (p['rua'] + 0.45, p['rua'] + 0.2, p['rua'] + 0.7), step); add(sd + ' shoulder pad', C['torso'], P, U[:, 1], np.arctan2(sg * U[:, 0], U[:, 2]))
+        # A flat pad, not a ball: wide across the shoulder, thin along the spine.
+        P, U = ellipsoid(J[sd + ' shoulder'] - 0.35 * s, (p['rua'] + 1.05, 0.48, p['rua'] + 0.35), step); add(sd + ' shoulder pad', C['torso'], P, U[:, 1], np.arctan2(sg * U[:, 0], U[:, 2]))
     P, T, A = tube(J['neck'] - 0.4 * s, J['head'], 1.25, 1.25, None, step, caps=(False, False), ez=ex, nrings=14); add('neck', C['skin'], P, T, A)
-    P, U = ellipsoid(J['head'], (p['rh'], p['rh'] * 1.3, p['rh'] * 1.1), step)
-    face = (U[:, 2] > 0.15) & (U[:, 1] < 0.15); add('head', np.where(face, C['skin'], C['head']), P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]))
-    P, U = ellipsoid(J['pelvis'] - 2.2 * s, (min(p['wh'] + p['rth'], 0.95 * p['rxw']), p['rth'] * 1.1, 0.9 * p['rzw']), step); add('hips', C['pants'], P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]))
+    P, U = ellipsoid(J['head'], (p['rh'] * 1.15, p['rh'] * 1.08, p['rh'] * 0.72), step)
+    face = (U[:, 2] > 0.15) & (U[:, 1] < 0.15)
+    # The face opening is the lower front of the shell. A few points stay so the face colours remain.
+    opening = (U[:, 2] > 0.42) & (U[:, 1] < -0.02)
+    keep = ~opening
+    hole = np.flatnonzero(opening & face)
+    if len(hole):
+        keep[hole[::4]] = True
+    P, U = P[keep], U[keep]
+    face = face[keep]
+    add('head', np.where(face, C['skin'], C['head']), P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]))
+    P, U = ellipsoid(J['pelvis'] - 1.6 * s, (min(p['wh'] + p['rth'], 0.95 * p['rxw']), p['rth'] * 0.5, 0.82 * p['rzw']), step); add('hips', C['pants'], P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]))
     for sd in 'RL':
         P, T, A = tube(J[sd + ' shoulder'], J[sd + ' elbow'], p['rua'], p['rua'], ez, step); add(sd + ' upper arm', C['sleeve'], P, T, A)
         P, T, A = tube(J[sd + ' elbow'], J[sd + ' wrist'], p['rua'], p['rfa'], ez, step); add(sd + ' forearm', C['sleeve'], P, T, A)
-        P, U = ellipsoid(J[sd + ' glove'], (p['rg'],) * 3, step); add(sd + ' glove', C['glove'], P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]))
+        fd = unit(J[sd + ' glove'] - J[sd + ' wrist'])
+        palm = np.cross(fd, np.array([0., 1., 0.]))
+        if np.linalg.norm(palm) < 0.3:
+            palm = np.cross(fd, ex)
+        palm = unit(palm)
+        # Cuff behind the wrist, padded hand in front. One rigid piece on the wrist.
+        P, T, A = tube(J[sd + ' wrist'] - 0.7 * fd, J[sd + ' wrist'] + 2.0 * fd, (1.85, 1.05), (1.25, 0.7), None, step, caps=(True, True), ez=palm, sq=0.42, capk=0.5)
+        add(sd + ' glove', C['glove'], P, T, A)
         P, T, A = tube(J[sd + ' hip'], J[sd + ' knee'], p['rth'] * 1.05, p['rth'], ez, step, sq=0.8); add(sd + ' thigh', C['pants'], P, T, A)
         P, T, A = tube(J[sd + ' knee'], J[sd + ' ankle'], p['rsh'], p['rsh'] * 0.85, ez, step); add(sd + ' shin', C['sock'], P, T, A)
         shin = unit(J[sd + ' ankle'] - J[sd + ' knee'])
-        # A flat torso keeps the boot on the leg. Upright keeps the blade on the ice, under the ankle.
+        # The boot hangs off the ankle, not inside the shin. Upright keeps the blade on the ice.
         if abs(p['lean']) >= 45:
-            boot = J[sd + ' ankle'] + 1.1 * shin
-            b0 = J[sd + ' ankle'] + 0.15 * shin
-            b1 = J[sd + ' ankle'] + 2.6 * shin
-            bez = unit(np.cross(b1 - b0, np.array([0., 1., 0.]))) if np.linalg.norm(np.cross(b1 - b0, np.array([0., 1., 0.]))) > 1e-6 else ex
+            down = np.array([0., -1., 0.]) - shin * float(np.dot(np.array([0., -1., 0.]), shin))
+            down = unit(down) if np.linalg.norm(down) > 0.3 else np.array([0., 0., 1.])
+            heel = J[sd + ' ankle'] + 0.2 * shin + 0.35 * down
+            toe = J[sd + ' ankle'] + 3.2 * shin + 0.55 * down
+            b0 = J[sd + ' ankle'] + 0.4 * shin + 1.7 * down
+            b1 = J[sd + ' ankle'] + 2.8 * shin + 1.7 * down
+            bez = unit(np.cross(toe - heel, down)) if np.linalg.norm(np.cross(toe - heel, down)) > 1e-6 else ex
         else:
-            boot = J[sd + ' ankle'] + np.array([0, -0.6, 0.8])
-            b0 = J[sd + ' ankle'] + np.array([0, -2.3, -1.6]); b1 = b0 + np.array([0, 0, 5.2]); bez = ex
-        P, U = ellipsoid(boot, (1.3, 1.5, 2.3), step); add(sd + ' skate', C['skate'], P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]))
-        P, T, A = tube(b0, b1, (.35, .5), (.35, .5), None, step, caps=(False, False), ez=bez); add(sd + ' blade', C['skate'], P, T, A)
+            heel = J[sd + ' ankle'] + np.array([0, -0.9, -1.6])
+            toe = J[sd + ' ankle'] + np.array([0, -0.9, 3.2])
+            b0 = J[sd + ' ankle'] + np.array([0, -2.6, -1.5]); b1 = b0 + np.array([0, 0, 5.4]); bez = ex
+        # Boot, then a short holder down to the blade.
+        Pb, Tb, Ab = tube(heel, toe, (1.45, 1.2), (1.05, 0.9), None, step, caps=(True, True), ez=bez, sq=0.4, capk=0.5)
+        # A ring on the sole carries the six blade colours. The boot stays the size the sprite sees.
+        if len(Tb):
+            Tb = np.array(Tb, copy=True)
+            Tb[np.argsort(Tb)[:8]] = -0.2
+        hold = unit(b0 - (heel + toe) * 0.5) if np.linalg.norm(b0 - (heel + toe) * 0.5) > 1e-6 else np.array([0., -1., 0.])
+        mid = (heel + toe) * 0.5
+        Ph, Th, Ah = tube(mid, mid + 1.15 * hold, (0.35, 0.45), (0.28, 0.3), None, step, caps=(False, False), ez=bez)
+        add(sd + ' skate', C['skate'], np.concatenate([Pb, Ph]), np.concatenate([Tb, Th]), np.concatenate([Ab, Ah]))
+        P, T, A = tube(b0, b1, (.22, .28), (.18, .22), None, step, caps=(False, False), ez=bez); add(sd + ' blade', C['skate'], P, T, A)
     if with_stick:
         P, T, A = tube(J['stick heel'], J['stick butt'], .2, .2, ez, step, caps=(False, False)); add('stick shaft', C['stick'], P, T, A)
         P, T, A = tube(J['stick heel'], J['stick toe'], (.2, .7), (.2, .7), None, step, caps=(False, False), ez=unit(np.cross(J['stick toe'] - J['stick heel'], [0, 1., 0]))); add('stick blade', C['stick'], P, T, A)
@@ -465,3 +495,83 @@ def build(x, step=0.45, stick=None):
     Jb, pb = joints(_bind_x(x), None)
     _skin(parts, _geom(Jb, pb, step, False), J, Jb)
     return parts, J, p
+
+
+def _cycle(ang, colors):
+    colors = np.asarray(colors, np.int16)
+    k = len(colors)
+    slot = np.floor(np.mod(ang, 2 * math.pi) / (2 * math.pi) * k).astype(int) % k
+    return colors[slot]
+
+
+def _coloured(name, cls, pts, t, ang, colors):
+    """A rigid piece with its own colours. Not run through the skater band painter."""
+    cols = _cycle(ang, colors)
+    n = len(pts)
+    return dict(name=name, cls=np.full(n, cls), pts=pts, t=t, ang=ang,
+                iL=cols, iM=cols, iD=cols, step=np.ones(n, np.int16),
+                row=np.zeros(n, np.int16), u=np.mod(ang, 2 * math.pi) / (2 * math.pi),
+                v=np.clip(t, 0, 1), ellipsoid=False, nbands=1,
+                nrm=np.zeros((n, 3)))
+
+
+def goalie(J, p, step=0.45):
+    """Mask, trapper, blocker, pads and a wide paddle. Rigid on the joints.
+
+    Not called from build(), so a skater fit cannot grow pads.
+    Names follow colour_zone_map.json and goalie_pc_snes_map.json:
+    mask 189/185/186/184/187/164/0/188, blocker 147/144/146,
+    trapper 144-152, pads 164.
+    """
+    ex = np.array([1., 0., 0.])
+    out = []
+    up = unit(J['head'] - J['neck'])
+    fwd = np.array([0., 0., 1.]) - up * float(np.dot(np.array([0., 0., 1.]), up))
+    fwd = unit(fwd) if np.linalg.norm(fwd) > 0.3 else np.array([0., 0., 1.])
+    P, U = ellipsoid(J['head'] + 0.4 * fwd, (p['rh'] * 1.05, p['rh'] * 1.15, p['rh'] * 0.7), step)
+    # Shell with a cage. A few bars stay so the mask colours, including index 0, remain.
+    opening = (U[:, 2] > 0.25) & (U[:, 1] < 0.1)
+    keep = ~opening
+    hole = np.flatnonzero(opening)
+    if len(hole):
+        keep[hole[::3]] = True
+    P, U = P[keep], U[keep]
+    ang = np.arctan2(U[:, 0], U[:, 2])
+    out.append(_coloured('goalie mask', C['head'], P, U[:, 1], ang, (189, 185, 186, 184, 187, 164, 0, 188)))
+    for sd, colors, name in (
+        ('L', (144, 145, 146, 147, 148, 149, 150, 151, 152), 'L trapper'),
+        ('R', (147, 144, 146), 'R blocker'),
+    ):
+        fd = unit(J[sd + ' glove'] - J[sd + ' wrist'])
+        palm = np.cross(fd, np.array([0., 1., 0.]))
+        if np.linalg.norm(palm) < 0.3:
+            palm = np.cross(fd, ex)
+        wide = (2.8, 1.45) if sd == 'L' else (2.7, 0.8)
+        P, T, A = tube(J[sd + ' wrist'] - 0.4 * fd, J[sd + ' wrist'] + 3.6 * fd, wide, (wide[0] * 0.7, wide[1] * 0.7), None, step, caps=(True, True), ez=unit(palm), sq=0.35, capk=0.4)
+        out.append(_coloured(name, C['glove'], P, T, A, colors))
+    for sd in 'RL':
+        shin = unit(J[sd + ' ankle'] - J[sd + ' knee'])
+        top = J[sd + ' knee'] - 0.4 * shin
+        bot = J[sd + ' ankle'] + 0.8 * shin
+        side = unit(np.cross(shin, np.array([0., 0., 1.]))) if np.linalg.norm(np.cross(shin, np.array([0., 0., 1.]))) > 0.2 else ex
+        P, T, A = tube(top, bot, (2.4, 1.3), (2.2, 1.2), None, step, caps=(True, True), ez=side, sq=0.35, capk=0.25)
+        out.append(_coloured(sd + ' pad', C['pants'], P, T, A, (164,)))
+    # Wide paddle. The heel and the toe stay the stick joints; the shaft is a board.
+    shaft = unit(J['stick butt'] - J['stick heel'])
+    wide = unit(np.cross(shaft, np.array([0., 1., 0.]))) if np.linalg.norm(np.cross(shaft, np.array([0., 1., 0.]))) > 0.2 else ex
+    P, T, A = tube(J['stick heel'], J['stick butt'], (0.5, 2.3), (0.4, 2.0), None, step, caps=(False, False), ez=wide, sq=0.3)
+    shaft = _coloured('goalie paddle', C['stick'], P, T, A, (136,))
+    _tape(shaft)
+    out.append(shaft)
+    P, T, A = tube(J['stick heel'], J['stick toe'], (0.35, 1.8), (0.3, 1.2), None, step, caps=(False, False), ez=wide, sq=0.35)
+    blade = _coloured('goalie paddle blade', C['stick'], P, T, A, (136,))
+    _tape(blade)
+    out.append(blade)
+    return out
+
+
+def _tape(q):
+    """Black tape on the middle of the paddle. The ends stay shaft wood."""
+    mid = (q['t'] > 0.35) & (q['t'] < 0.65)
+    for k in ('iL', 'iM', 'iD'):
+        q[k] = np.where(mid, np.int16(0), np.int16(136))

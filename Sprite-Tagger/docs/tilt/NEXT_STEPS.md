@@ -129,9 +129,11 @@ If the bounded warp still leaves a zone over 2 px, the base is wrong and the bas
 
 **Risk.** A bigger glove covers different pixels and can add a glove miss. The overlay coverage, not the nine-class score, decides. A goalie pad that shares the pants class would move the skater score; it stays out of `tmpl.build`.
 
+Built. The helmet is a shell with a face opening. The glove is a cuff and a padded hand. The skate is a boot, a holder and a blade. The shoulder pad and the hips are flatter. The goalie mask, trapper, blocker, pads and paddle are `tmpl.goalie`. They are not in `tmpl.build`. The warp cap is still 2 px.
+
 ## Rig and a skinned mesh, before the equipment shapes
 
-Built. The body is one rest-pose mesh with a clavicle, linear blend skinning, and dual-quaternion skinning only where a joint pinches. UV is taken from the rest pose, so a stripe stays straight there. The warp cap is still 2 px. Equipment is still rigid on its joint; the shapes below are still step 6.
+Built. The body is one rest-pose mesh with a clavicle, linear blend skinning, and dual-quaternion skinning only where a joint pinches. UV is taken from the rest pose, so a stripe stays straight there. The warp cap is still 2 px. Equipment stays rigid on its joint. The shapes are the ones in step 6.
 
 The notes that follow are the specification of that build. With the arms out, a separate tube used to start at the shoulder and the chest did not follow it. The skin is what closes that join. The texture wrap stays non-wavy, and the 1–2 px boundary test stays the number that accepts a frame.
 
