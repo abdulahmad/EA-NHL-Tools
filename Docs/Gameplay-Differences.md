@@ -1671,6 +1671,23 @@ whenever", so a 94G penalty-shot shooter uses the normal computer logic. 95 PC u
 (a slow shot), which is a floor of sorts: this was read only here, not in the `doshot` speed formula, which is
 in [Shooting](#shooting-other-than-one-timers).
 
+### The defending goalie in a penalty shot or shootout
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Flag for "penalty shot or shootout" | `BA_PS_flags` bit 2 (`logic94.asm` "check for PS or SO") | `PenShotActive` (+ `shootoutmode`) | `penshotmode`, `penshotlive`, `penshotplayer` |
+| Goalie's own logic | the normal `assgoaliectrl` (pad) or `assgoaliecpu` (computer); neither tests `BA_PS_flags` | the normal `assgoalie` / `assgoalietopuck`; neither tests `PenShotActive` (checked in `assgoalie.asm`, `assgoalietopuck.asm`) | the normal `assgoalie`; its only penalty-shot test (`assgoalie.c` line 349: `p->SCnum != penshotplayer` before the nearest-skater search) is always true for a goalie |
+| Who controls him | pads can switch only to the shooter (`BA_Sktr_SCnum`) and the goalie (`BA_Goalie_SCnum`) (`logic94.asm` line 1675); B does not switch (`.noswitch`) | `SetupPenaltyShot`: if the defending team has a pad and manual goalie mode (`goaliemode1`), `PadTakeGoalie` gives that pad the goalie | a pad can take him as in play; no penalty-shot rule found |
+| The other goalie | `assgoaliebreakwait` parks him off the ice (y +401 or -401, speed cleared) | the other team's players are reassigned by `SetupPenaltyShot` | `PenShotAssign`: the goalie of side `penshotteam` stays (2Dh), the other leaves (27h) |
+| Line changes | `check4bench` returns at once with bit 2 set | `chk4lc` tests `PenShotActive` | no line change (28h) |
+| Shot timer | `passmodetimer` `$64` (via `setpassmode` / `SetShotMode`, bit 5 of `BA_PS_flags`) | `pstimer` = 1000, counted down by `d7` in `Gameloop`; at 0 `EndPenaltyShotPlay` | `penshottimer`; `EndPenaltyShot` at 0 (`ClockTick.c`) |
+
+Code. In all three games the defending goalie plays with the ordinary goalie code: the penalty shot adds no extra reaction,
+positioning or save rule. A human goalie is still limited by the zone flags (see [94S goalie flags](#94s-goalie-flags)).
+The differences that matter are who may be controlled (94G only the shooter and goalie), the penalty-shot clock (94S 1000
+steps, 94G `$64` for the aim mode, 95 PC `penshottimer`) and that line changes are off. The 94G `PSandSOpassdir` aim
+direction is the only penalty-shot code in the pass and shot start (`logic94.asm` lines 2169-2178).
+
 ### Option spec: penalty-shot style
 
 A value `penshot_style` of GENESIS, SNES or PC selects: the shooter pick (rating sum, human list, or the fouled
@@ -2492,7 +2509,7 @@ the top.
 | Controls | Done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Done: 94S pad sampling, PC tick rate, goalie buttons. |
 | Rink and camera | Done (rendering aside) | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Net geometry done and re-checked against the code (see [Net geometry](#net-geometry-puck-against-the-net)). Missing: the 94S scroll row updates (rendering only). |
 | Game modes and options | Partly done | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Option bits and 94S mode consumers done. Missing: the 94S series-length mechanism, 95 PC mode-state contents. |
-| Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Computer shot decision done above. Missing: goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
+| Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Computer shot decision done above. Done: defending goalie. Missing: shootout scoring, `BA_Skater_Offset` use. |
 | Line changes and energy | Partly done | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
 | Frame-rate and `d7` | Partly done | Done above: step source, `d7` scaling, clock steps, PAL handling, RNG per game. Missing: measured overrun rate on hardware, per-frame RNG calls in 94G and 95 PC. |
 | Crowd boost | Done | Done above: 94G `sflags8` bit 1 is always set, so the +2 applies always; 94S and 95 PC use the crowd for sound and graphics only. |
