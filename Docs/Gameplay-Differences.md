@@ -2668,7 +2668,8 @@ found).
 - **95 PC overtime option naming.** `gameopts` bit 9 is named `fullot` in the decompilation (`vars.h`: "overtime
   periods are full length"). Its effect is read above (`GetPeriodTime.c`, `PeriodOver.c`, `clockcont_0`), but where
   a player sets it, and what the screen calls it, was not found. `GetPeriodTime.c` tests `curperiod > 3` while
-  `PeriodOver.c` counts `gsp`; whether `curperiod` and `gsp` count alike was not checked.
+  `PeriodOver.c` counts `gsp`; they are one apart: `gsp` starts at 0 (`StartGame.c`, `SetupGame.c`) and `curperiod` at 1
+  (`ResetGameVars.c` line 120), each intermission adds 1 to both (`IntermissionPC.c` line 21), so `curperiod > 3` is overtime, as `gsp >= 3`.
 - **95 PC period menu.** Whether the fourth period length entry (1200 s, same as the third) can be picked.
 - **Goal in overtime (settled):** sudden death in all three. After the goal, the next faceoff routine ends the period when `gsp` = 3 and the scores differ: 94G `logic94.asm` lines 5670-5674 (`HmGoals` / `AwGoals`, `clockcont_0`), 94S `puckfaceoff.asm` lines 36-44 (`tmscore`), 95 PC `puckfaceoff.c` line 55 (also `assrefwhistle.c` line 568, `assgoalie.c` line 555).
 - **95 PC penalty names (settled):** `penaltynames[pen - 9]`, see [Penalty table (95 PC)](#penalty-table-95-pc).
