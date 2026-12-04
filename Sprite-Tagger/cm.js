@@ -348,7 +348,7 @@ function cmTeamOpts(st){
   st.team=cur;
   return ks.map(k=>'<option value="'+cmEsc(k)+'"'+(k===cur?' selected':'')+'>'+cmEsc(k)+'</option>').join('')}
 function cmSwatch(rgb,i,tip,cls){
-  return '<button type="button" class="cmsw '+(cls||'')+'" style="background:'+cmCss(rgb)+';color:'+cmInk(rgb)+'" data-tip="'+cmEsc(tip||('#'+i))+'">'+i+'</button>'}
+  return '<button type="button" data-ico-lock class="cmsw '+(cls||'')+'" style="background:'+cmCss(rgb)+';color:'+cmInk(rgb)+'" data-tip="'+cmEsc(tip||('#'+i))+'">'+i+'</button>'}
 function cmPcTip(i){
   const e=cmEntry(i),rgb=cmRgbPC(i);
   let t='95 PC  #'+i+'  '+zoneDisplayName('95PC',i);
