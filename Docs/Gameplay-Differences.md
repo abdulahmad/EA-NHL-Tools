@@ -323,9 +323,7 @@ routines of the same names):
 6. **Test.** Per style, replay the same pass with the shooter's d-pad held in each of nine directions and with
    no goalie, and assert the `passdir` seen by `doshot`; this separates the three styles in a few lines.
 
-Open items (not decoded here): the exact B / A / C button sequence for starting a Genesis one-timer in play (the
-trigger order above is read from the routines, not played), the units of `puckvz` in `OneTimerPass`, and a numeric
-diff of 95S against 94S.
+Open items: the exact B / A / C button sequence for starting a Genesis one-timer in play (the trigger order above is read from the routines, not played: run-only), and a numeric diff of 95S against 94S (out of scope). The units of `puckvz` in `OneTimerPass` are worked out above.
 
 ## Goalie control and movement
 
@@ -438,7 +436,7 @@ Constants read (Code):
 | "Far enough to scale" threshold | squared distance > $384 (30 px) | 30 px (`cmp #$001E`) | 30 px (`dist >= 0x1E`) |
 | Save starts | `pcframes` <= $22, crossing x within $18 | `pcframes` < $23, crossing x from -$19 to $18 | no frame test (see [the save](#when-the-computer-goalie-starts-a-save-side-by-side)) |
 | Puck-hold release | `temp5` = $5A, opponent check within $1C y and $19 x, then `chk4pass` | after $5A frames held, a 1-in-4 roll per frame (`RandomWord` >= $C000); then an opponent within $23 (`puckdist`) makes him cover (knee hold within $14, `pf2aip` 90), else `chk4pass` with `threat` 1 (`.17`-`.19`) | `temp5` = $5A; knee hold (`SPAgokneehold`) when an attacker is within $14, else `chk4pass`; `AddPenalty2` reason 4 when `temp5` runs out |
-| Reaction timer (`temp1`) | `aidef` / 4, one less with the crowd meter broken | defensive awareness / 2 per the 94 PC lineage page, not re-read | `aidef` / 3 |
+| Reaction timer (`temp1`) | `aidef` / 4, one less with the crowd meter broken | the timer is added to its leftover: `temp1` += `aidef` / 2, floored at 0 (`assgoalie.asm` lines 189-195) | `aidef` / 3 |
 
 What the "vector speed" (`regd4` in 95 PC) is, traced in `assgoalie.c` (`angle:` block) and `ClampYPosition.c`: the
 predicted puck point (puck + velocity x the lead above) is turned into a vector from the middle of the goal line (y minus
@@ -466,12 +464,11 @@ A style value `goalie_style` of GENESIS, SNES or PC selects:
    take him); PC has none. In PC style hide the option and keep the goalie computer-controlled except with the puck.
    GENESIS also needs `assgoaliectrl` with the `pf3gctrl` camera hand-back and the out-of-position stoppage.
 5. **Positioning:** one parameter block (crease y, lead time, vector speed pair, x factor offset, close threshold) per
-   style, from the table above. 94S's lead gate needs a trace before it can be fixed.
+   style, from the table above (the 94S lead gate is the `seed` & $380 / $180 test in the lead row).
 6. **Test:** with a scripted puck path, record goalie x over 60 steps per style; SNES / PC should lead the puck more
    than GENESIS's lead-time rule at the same ratings. (Inferred expectation, to be confirmed by the first run.)
 
-Open items (not decoded here): 94S `goalieacc.asm` turning, 94S crease-spot geometry beyond `cmp #$00E4`, and the
-save logic itself (`goaliesave`, `puckgoalie`; the 94 PC lineage page has the roll tables for 93G through 94 PC).
+The 94S `goalieacc.asm` turning, the crease-spot geometry and the save logic (`goaliesave`, `puckgoalie`) are read in the sections above and below; the 94 PC lineage page has the roll tables for 93G through 94 PC.
 
 ## Period length and overtime
 
@@ -483,7 +480,7 @@ Directions for `gsp` (game section): 0-2 are the three periods, 3 is overtime, 4
 | | 94G | 94S | 95 PC |
 |---|---|---|---|
 | Period length choices (seconds) | 300, 600, 1200, 30 (`GetPeriodTime` `.timetab`, `src/engine/hockey94.asm`; option `Optperlen`) | 300, 600, 1200, 30 (`src/data/tables/GetPeriodTime_timetab.asm`) | 300, 600, 1200, 1200 (`PerTimeTab`, `src/data/engine/game_state.asm`; index `gameopts.pertime`, `GetPeriodTime.c`) |
-| Setup text | "Per. Length": 5 Minutes, 10 Minutes, 20 Minutes, 30 Seconds (`PerLengthValues`, `src/front/optsetup94.asm`) | "Period": 5 Minutes, 10 Minutes, 20 Minutes, 30 Seconds (`GameSetupChoices.asm`) | not found (see open items) |
+| Setup text | "Per. Length": 5 Minutes, 10 Minutes, 20 Minutes, 30 Seconds (`PerLengthValues`, `src/front/optsetup94.asm`) | "Period": 5 Minutes, 10 Minutes, 20 Minutes, 30 Seconds (`GameSetupChoices.asm`) | in the dialog art, not in code (see Unverified / open: setup text) |
 | Regular-season overtime length | 600 s whatever the period length (`ResetClock`: `$258` when `gsp` >= 3 and `OptPlayMode` = 0) | 300 s (`ResetClock.asm`: `$012C`, same test) | the period length (`GetPeriodTime.c`); with `gameopts.fullot` set, `PerTimeTab[0]` = 300 s |
 | Playoff overtime length | the period length | the period length | the period length: `fullot` is clear in playoff league games (`PlayLeagueGame.c` lines 249-252), so the split is through `fullot` |
 | Tied at the end of overtime | Regular season: the game ends (`clockcont_0` `.eop`, `hockey94.asm`, `gsp` 3 and `OptPlayMode` 0 goes to the end-of-game path). Playoffs: another overtime (`PeriodOver` keeps `gsp` at 3) | Same structure: after overtime `gsp` is set back to 3, then to 4 unless `OptPlayMode` is non-zero (`PeriodOver.asm`) | Without `fullot`: `gsp` goes back to 3, another overtime. With `fullot`: `gsp` = 4, the game ends (`PeriodOver.c`) |
@@ -568,8 +565,8 @@ A value `icing_style` of GENESIS, SNES or PC selects:
 
 1. **Goal line y** for the check: follow the port's rink ($108 GENESIS and SNES, $E8 PC on the PC rink only).
 2. **Wide-of-net test:** GENESIS and PC apply |x| > $2C; SNES style skips it.
-3. **Wave-off:** SNES style only, with the `updateplayers.asm` condition once decoded.
-4. **Faceoff spot:** GENESIS rule as read; SNES and PC rule is open.
+3. **Wave-off:** SNES style only, with the `updateplayers.asm` condition in the Icing table (lines 259-286).
+4. **Faceoff spot:** the three rules are in the Icing table above (94G and 94S: end dot y +/-$CE, x +/-$46; 95 PC: y +/-$B8, x +/-$60).
 5. **Test:** shoot the puck down the ice at x = 0, 40 and 60 and assert icing or not per style.
 
 ## Timeout
@@ -676,7 +673,7 @@ Code. Worked example, aggression 0, computer player, away from the puck, no modi
 The 95 PC header calls the roll a "fight penalty" roll and says "x8 after the second period"; the code tests
 `gsp > 2`, which is overtime, and the code is what is described here.
 
-94G `aggress` wraps. `setplayer` (`collide94.asm` lines 2989-2995) loads the roster nibble into `d3`, runs it through `AttributeCalc` (x 5, plus the hot / cold value / 3, limited to 0-30; the other ratings are stored as that value), stores it, then does `andi.b #$F,aggress(a3)`. So the stored value is (5 x rating + hot / cold) mod 16 and is not monotonic in the rating. With roster ratings 0 to 6 (the sample data in `teamdata94.asm` lines 126-140 uses nibbles up to 6, the 6 x 5 = 30 limit matches the `$1E` clamp) and a zero hot / cold value, ratings 0, 1, 2, 3, 4, 5, 6 give 0, 5, 10, 15, 4, 9, 14, so the `checkagr` range is 260, 221, 195, 156, 234, 195, 169 (x 13 of 20, 17, 15, 12, 18, 15, 13) (a smaller range means more penalties) so a rating 3 player is the most penalty-prone, more than ratings 4, 5 or 6. No 94G skater can reach a stored value above 15, so 94S's (20 - aggress) x 16 and 94G's ((40 - aggress) / 2) x 13 are not on the same footing: at the top 94G has 12 x 13 = 156 against 94S's 5 x 16 = 80. The masked value is the one read by `checkagr` and the interference roll (lines 343 and 468). The goalie's `aggress` slot is the left glove value (`GGSleft`), wrapped the same way, but the 94G save sums are dead (the `puckgoalie` note in Unverified / open, settled).
+94G `aggress` wraps. `setplayer` (`collide94.asm` lines 2989-2995) loads the roster nibble into `d3`, runs it through `AttributeCalc` (x 5, plus the hot / cold value / 3, limited to 0-30; the other ratings are stored as that value), stores it, then does `andi.b #$F,aggress(a3)`. So the stored value is (5 x rating + hot / cold) mod 16 and is not monotonic in the rating. With roster ratings 0 to 6 (the sample data in `teamdata94.asm` lines 126-140 uses nibbles up to 6, the 6 x 5 = 30 limit matches the `$1E` clamp) and a zero hot / cold value, ratings 0, 1, 2, 3, 4, 5, 6 give 0, 5, 10, 15, 4, 9, 14, so the `checkagr` range is 260, 221, 195, 156, 234, 195, 169 (x 13 of 20, 17, 15, 12, 18, 15, 13; a smaller range means more penalties), so a rating 3 player is the most penalty-prone, more than ratings 4, 5 or 6. No 94G skater can reach a stored value above 15, so 94S's (20 - aggress) x 16 and 94G's ((40 - aggress) / 2) x 13 are not on the same footing: at the top 94G has 12 x 13 = 156 against 94S's 5 x 16 = 80. The masked value is the one read by `checkagr` and the interference roll (lines 343 and 468). The goalie's `aggress` slot is the left glove value (`GGSleft`), wrapped the same way, but the 94G save sums are dead (the `puckgoalie` note in Unverified / open, settled).
 
 ### The hit (`CCStart` / `checkcheck`)
 
