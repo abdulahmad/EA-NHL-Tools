@@ -1041,7 +1041,7 @@ A fall that pins the player against the boards plays a board animation (`SPAboar
 |---|---|---|---|
 | Wall test | `wallcollduringcheck` sets `pf3wall` on a2 (a real contact with the wall) | position only: |x| >= `$68` (sides), y >= `$112` (front) or y < -`$113` (back) | position only: x >= `$80` or <= -`$80` (sides), y >= `$EE` or <= -`$F2` (ends) |
 | Hitter direction | decided from where a2 and a3 are in x/y (towards or away from centre ice), see below | sides: direction to hitter 5-7 (right wall) or 1-3 (left wall); front (d+2) mod 8 >= 5; back (d+1) mod 8 < 3 | right wall d >= 5; left wall d = 1-3; top (d+2) mod 8 >= 5; bottom (d+1) mod 8 < 3 |
-| Near the net / corner | needs a2 beyond the goal lines (y > `$10C` or < -`$10C`) or |x| > `$68`; inside that box the fall is the open-ice one; goalies (position 0) skip the wall code | corners (y beyond `$F0` / -`$F6` on a side, or |x| > `$50` at an end): a corner fall along a circle of centre (`$48`, `$EA`) (`.27`; read to its entry only) | `NetCollide` near the nets (|x| >= `$60`, |y| >= `$CA`) and in the corners; it may pick the fall |
+| Near the net / corner | needs a2 beyond the goal lines (y > `$10C` or < -`$10C`) or |x| > `$68`; inside that box the fall is the open-ice one; goalies (position 0) skip the wall code | corners (y beyond `$F0` / -`$F6` on a side, or |x| > `$50` at an end): a corner fall along a circle of centre (+/-`$48`, +/-`$EA`) (`.27`, `FallDown.asm` lines 393-480; settled in Unverified / open, falls and injuries) | `NetCollide` near the nets (|x| >= `$60`, |y| >= `$CA`) and in the corners; it may pick the fall |
 | Pins a2 to the wall | no (zeroes Xvel / Yvel) | yes: x set to `$82` / -`$82`, y set to `$128` / -`$128` | yes: from the `FallDown_pin*` tables by `facedir` |
 | Mirrored by sprite flip | `attribute` bit 3 | `attribute` bit `$0800` | `attribute` bit 3 |
 | Bench check (`SPAbenchcheckl/r`) | left wall |y| <= `$59`, right wall |y| <= `$38`; left case also runs arena animation 7 | left wall |y| < `$58`; x set to -`$82` | left wall, y in -`$54`..-`$0A` or `$27`..`$74` (two ranges; `SPAbenchcheckr` `1027h` / `SPAbenchcheckl` `1055h`, by sprite flip) |
@@ -1154,8 +1154,7 @@ Code. The 94S comment calls the roll "random 0-298" and the test is `sbc impact 
 at or above `impact`). 95 PC has a second route: the puck object (`h->SCnum == 0Eh`) hits a player from the side
 (directions 3 or 7), the same gates apply, and the roll is `randomd0($C8 or $A0)` <= `$14`, with
 `AddPenalty2(h, 0xA)` on the puck. The decompiled frame test for that route reads
-`h->frame > 0x44F || h->frame > 0x467`, which would make the second clause dead; the header comment says "outside
-its 450h-467h frames". Listed in [Unverified / open](#unverified--open).
+`h->frame > 0x44F || h->frame > 0x467`; the EXE has both compares (`bodycheck.asm` lines 551-554), so the second clause is real code that can never decide, and the route needs the puck's frame at or below `0x44F` whatever the header comment ("outside its 450h-467h frames") says (settled, see [Unverified / open](#unverified--open)).
 
 ### The penalty on the hitter
 
@@ -1179,7 +1178,7 @@ lines (`RemoveFromLines`); 95 PC shows no separate injury box: `PostInjuryEvent`
 | Sound, crowd | sfx `$0D`, crowd +`$12C`, excite +`$1E`, screen locked on him | stream sound 4, crowd +`$12C` (held 60 frames), excite +30, screen locked | sfx `A1h`, crowd +300 (cap 1000), excite +30, screen locked |
 | Back after the period | `reenergizeteam` turns `$FFFD` into bench (`$FFFE`); `$FFFC` stays out | `PeriodOver` turns `TMPDOUT` into bench; `TMPDINJGAME` stays out | `reenergizeteam`: -3 goes to bench; -4 stays out |
 | Replacement | from the `sublist` (the "replace injured or penalized players" loop in `collide94.asm`) | `TryAddPlayerToList` / `SetPlList` skip `TMPDOUT` and `TMPDINJGAME` | `findpc.c` list builder skips `tmpdst` <= -3 |
-| Reset by | intermission (`SetupTeamForIntermission`) | period change | period change (see Unverified for the caller) |
+| Reset by | intermission (`SetupTeamForIntermission`) | period change | period change and game start: `reenergizeteam` from `SetupTeamForIntermission.c` line 17, `FadeOutPalCycle.c` lines 101-104, `StartHL2.c` lines 137-143 |
 
 Code. In 94G the severity depends on the hitter's rating field, the only deterministic rule; in 94S it is a flat
 one in eight; in 95 PC it depends on the injured player's own roster byte and on the force of the last collision.
