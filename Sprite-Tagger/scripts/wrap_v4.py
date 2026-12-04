@@ -134,7 +134,8 @@ def bands_of(parts, d):
     for q in parts:
         if q['ellipsoid'] or q['nbands'] < 2:
             continue
-        coord = _axis_coord(q['pts'], q['t'], d)
+        # Stripes are judged on the rest pose. Skinning bends the vertex and leaves u, v.
+        coord = _axis_coord(q['rest'] if q.get('rest') is not None else q['pts'], q['t'], d)
         if coord is None:
             continue
         kept = []

@@ -357,6 +357,75 @@ def viewer(fit, pal):
     return sheet
 
 
+def arms_viewer(fit, pal):
+    """Arms out, so the shoulder blend is visible. Not a sprite frame."""
+    x, _d, k = _pose(fit, 184)
+    x = np.array(x, float, copy=True)
+    x[FJ.NI['lean']] = 8.0
+    for sd in 'RL':
+        x[FJ.NI[sd + 'a1']] = 50.0
+        x[FJ.NI[sd + 'a2']] = 64.0
+        x[FJ.NI[sd + 'f1']] = 35.0
+        x[FJ.NI[sd + 'f2']] = 64.0
+    _pts, _n, iL, iM, iD, st, Jn, parts = Z.cloud(x, None, 0.4)
+    body = [q for q in parts if 'stick' not in q['name']]
+    pts = np.concatenate([q['pts'] for q in body])
+    iL = np.concatenate([q['iL'] for q in body])
+    iM = np.concatenate([q['iM'] for q in body])
+    iD = np.concatenate([q['iD'] for q in body])
+    st = np.concatenate([q['step'] for q in body])
+    idx = Z.shade(st, iL, iM, iD)
+    near = np.linalg.norm(pts - np.asarray(Jn['neck'], float), axis=1) < 16
+    pts, idx = pts[near], idx[near]
+    ph = math.cos(math.radians(12))
+    yaw = math.radians(48)
+    c, n = math.cos(yaw), math.sin(yaw)
+    sq = math.sin(math.radians(12))
+    Q = np.stack([pts[:, 0], pts[:, 2], pts[:, 1] * ph], 1)
+    w = -Q[:, 0] * n + Q[:, 1] * c
+    sx = Q[:, 0] * c + Q[:, 1] * n
+    sy = -Q[:, 2] - sq * w
+    span = max(float(sx.max() - sx.min()), float(sy.max() - sy.min()), 1)
+    scale = 520 / span
+    Wd, H = 960, 500
+    canvas = np.full((H, Wd, 3), 214, np.uint8)
+    cx = Wd / 2 - (float(sx.min()) + float(sx.max())) / 2 * scale
+    cy = H / 2 - (float(sy.min()) + float(sy.max())) / 2 * scale
+
+    def pix_of(p2):
+        return int(cx + p2[0] * scale), int(cy + p2[1] * scale)
+
+    for i in np.argsort(w):
+        x0, y0 = int(cx + sx[i] * scale), int(cy + sy[i] * scale)
+        if 1 <= x0 < Wd - 2 and 1 <= y0 < H - 2:
+            canvas[y0 - 1:y0 + 2, x0 - 1:x0 + 2] = pal[int(idx[i])]
+    im = Image.fromarray(canvas)
+    dr = ImageDraw.Draw(im)
+
+    def qproj(P):
+        P = np.asarray(P, float)
+        qq = np.array([P[0], P[2], P[1] * ph])
+        ww = -qq[0] * n + qq[1] * c
+        return np.array([qq[0] * c + qq[1] * n, -qq[2] - sq * ww])
+
+    def seg(a, b, fill):
+        dr.line([pix_of(qproj(a)), pix_of(qproj(b))], fill=fill, width=4)
+
+    for sd in 'RL':
+        seg(Jn['sternum'], Jn[sd + ' shoulder'], (0, 90, 200))
+        seg(Jn[sd + ' shoulder'], Jn[sd + ' elbow'], (230, 159, 0))
+    sheet = Image.new('RGB', (1000, 660), (255, 255, 255))
+    sd = ImageDraw.Draw(sheet)
+    ft, fs = MC.font(26), MC.font(20)
+    sd.text((16, 10), '95 PC', font=ft, fill=NAVY)
+    sd.text((130, 10), 'arms out, shoulders', font=ft, fill=(0, 0, 0))
+    sd.text((16, 48), 'Blue line: clavicle.  Orange line: upper arm.  This pose is the rig, not a sprite frame.', font=fs, fill=(0, 0, 0))
+    sd.text((16, 78), 'The chest follows the clavicle.  The sleeve blends into the shoulder.', font=fs, fill=(0, 0, 0))
+    sheet.paste(im, (16, 116))
+    assert sheet.width <= 1000
+    return sheet
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fit = json.load(open(os.path.join(ROOT, 'data', 'fit_joints95.json')))
@@ -413,6 +482,8 @@ def main():
             print(path, im.size)
     viewer(fit, pal).save(os.path.join(OUT, 'frame_306_viewer.png'))
     print('viewer', os.path.join(OUT, 'frame_306_viewer.png'))
+    arms_viewer(fit, pal).save(os.path.join(OUT, 'frame_arms_viewer.png'))
+    print('viewer', os.path.join(OUT, 'frame_arms_viewer.png'), 'pinch', list(tmpl.PINCHED))
     MC.export(fit)
     print('--- per frame ---')
     for r in report:
