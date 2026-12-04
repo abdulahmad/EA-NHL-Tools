@@ -2665,9 +2665,11 @@ found).
 
 ## Unverified / open
 
-- **95 PC overtime option naming.** `gameopts` bit 9 is named `fullot` in the decompilation (`vars.h`: "overtime
-  periods are full length"). Its effect is read above (`GetPeriodTime.c`, `PeriodOver.c`, `clockcont_0`), but where
-  a player sets it, and what the screen calls it, was not found. `GetPeriodTime.c` tests `curperiod > 3` while
+- **95 PC overtime option naming (settled).** `gameopts` bit 9 is named `fullot` in the decompilation (`vars.h`: "overtime
+  periods are full length"). Its effect is read above (`GetPeriodTime.c`, `PeriodOver.c`, `clockcont_0`). Settled: no
+  screen sets it. It is the regular-season flag: `MenuNewExhibition` sets it (`MainDeskLoop.c` line 451), and a league game
+  sets it when its schedule index is below `0x444` (the regular season) and clears it otherwise (playoffs; `PlayLeagueGame.c`
+  lines 249-252). So 95 PC regular-season overtime is one 5:00 period that can end tied, and playoff overtime repeats. `GetPeriodTime.c` tests `curperiod > 3` while
   `PeriodOver.c` counts `gsp`; they are one apart: `gsp` starts at 0 (`StartGame.c`, `SetupGame.c`) and `curperiod` at 1
   (`ResetGameVars.c` line 120), each intermission adds 1 to both (`IntermissionPC.c` line 21), so `curperiod > 3` is overtime, as `gsp >= 3`.
 - **95 PC period menu.** Whether the fourth period length entry (1200 s, same as the third) can be picked.
