@@ -616,8 +616,10 @@ shown.
 | Only in this game | Change Goalie (`Pausemode_go`: pick the goalie or none), Record Holders, `Crowd Meter`; "Exit Game" is only on the end-of-game lists (`ExitGameText`, `ExitGameTextPO`, `tables94.asm` lines 671-701, shown at `gsp` 4), not in play | Def. Control (`PauseDefControl`: L / R take the defencemen, `PadTakeLeftDefense`, `PadTakeRightDefense`), Exit Game in the in-game list and "Exit Shootout" in the shootout lists (`PauseMenuItems.asm` lines 18, 65, 71) |
 
 Code for the strings and handlers. 95 PC has no in-game pause list: `ReadHotKeys` queues the key (byte 2 of a `joyqueue` record) and `HandleHotKey` (`front/main/HandleHotKey.c`) acts on it: F1-F4 / F5-F8 set `lcrequest` / `lcreqchoice` for the home / away line, F9 / F10 show the goalie banners, Tab toggles `shownumbers`, S and M toggle sound effects and music (`gameopts` bits 7 / 6), Esc sets `escrequest`, R (not in a replay or before the game) runs `InstantReplay`. The
-Genesis lists `PauseMenuItems` (short, pre-game) and the other lists in `tables94.asm` are the ones named by the labels;
-which list is on screen at each moment was not traced.
+Genesis list on screen (`Pausemode`, `hockey94.asm` lines 433-441): `PauseMenuItems` (the short list) in a shootout or
+penalty shot (`gmode2` bit 0), `PauseText2` (no Timeout) once the pausing pad's team has used its timeout, else
+`Pausemode_mlist`. Between periods `scoreboard94.asm` `.sslist` (lines 597-598) picks `StartGameText`, `IntermissionText`
+(periods 1-3) or `ExitGameText` (after the game), each with a playoff form.
 
 ### Option spec: menu style
 
