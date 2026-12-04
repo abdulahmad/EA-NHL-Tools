@@ -46,6 +46,8 @@ Short form of the sections below. "-" means not found in the code searched.
 | Rating bonuses (PP, PK, home, third period) | yes, plus hot / cold | yes, plus hot / cold | yes (0-2 from team data), no hot / cold, `legspd` / `legstr` -3 |
 | Crowd boost in play | +2 speed and agility, always on | none | none |
 | Controller read | 3-button pad (A, B, C, Start) | SNES pad (B, A, Y, X, L, R, Select, Start) | keyboard, joystick or mouse: B, C and an A chord |
+| Rink (sides x ends) | 136 x 298, blue 88, goal line 264 | same | 160 x 264, blue 78, goal line 232 |
+| Camera dead zone / limits | 10 / 40; y -200..256, x +-60 | same | 10 / 40; y -188..236, x steps capped at 32 |
 | Foul on a breakaway | penalty form of the foul | automatic penalty shot | automatic penalty shot (`QuickShotChk`) |
 
 
@@ -1635,6 +1637,76 @@ its buttons; the style fixes the *actions*, not the physical keys. **Test:** fee
 (pass, shot, hold, change player, burst) and assert the same assignment results; assert that a GENESIS B + C press does
 not change the controlled player and that its release is swallowed.
 
+## Rink geometry, scaling and camera
+
+Scope: the rink dimensions the physics and AI use, the projection from rink units to the screen, and how the camera
+follows the puck. Re-verified against code the numbers on the lineage pages
+([95 PC lineage](https://github.com/abdulahmad/NHL95PC/blob/main/docs/CONSOLE_LINEAGE.md#rink-size-aspect-ratio-and-per-axis-scale)):
+every wall, blue-line and goal-line value there matches the code; the "units per foot" and "feet" rows are arithmetic
+on those values with real rink sizes, not code.
+Files: 94G `src/ram94.asm` (`Blueline`, `Sideline`, `goalline`), `src/engine/collide94.asm` (`checkwallcoll`),
+`src/engine/logic94.asm` (`checkwindow`, `freezewindow`), `src/engine/video94.asm` (`updatescroll`, `find3d`); 94S
+`src/routines/collide/checkwallcoll.asm`, `src/routines/logic/collisions/checkwindow.asm`,
+`src/routines/video/rink/{find3d,updatescroll}.asm`; 95 PC `src/engine/collide/checkwallcoll.c`,
+`src/engine/hud/checkwindow.c`, `src/engine/input/CanBlockShot.c`, `src/engine/pass/dopass.c`,
+`src/engine/intro/FadeOutPalCycle.c` (`viewscrollx`, `viewscrolly`), `src/front/main/DrawFrameSprite.c`.
+
+### Rink dimensions (rink units; one unit is one pixel on both axes)
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Side boards (x, from centre) | `$88` = 136 (`checkwallcoll`; `Sideline`) | `$88` | `0xA0` = 160 |
+| End boards (y, from centre) | `$12A` = 298 | `$12A` | `0x108` = 264 |
+| Corner circle radius | `$40` = 64, centres at (boards - 64) on both axes | same | `0x40` = 64 |
+| Corner test | inside when distance squared <= `$1000` | same (not compared line by line) | pushes back at distance >= `0x40` |
+| Blue line (y, from centre) | `$58` = 88 (`Blueline`) | `$58` (`DumpInTarget`, `assdefo`) | `0x4E` = 78 (`CanBlockShot`, `OneTimerChk`) |
+| Goal line (y, from centre) | `$108` = 264 (the puck / shot code) | `$108` (`assgoalie.asm:417`) | `0xE8` = 232 (`dopass.c`) |
+| Boards behind the goal line | 34 | 34 | 32 |
+| Blue line to goal line | 176 (`goalline`) | 176 | 154 |
+
+Code. 94G and 94S share a rink. 95 PC's is 24 units wider and 34 shorter, with both blue lines and goal lines pulled
+in; the code has no per-axis scale factor, so x and y are the same unit. The lineage page's conversion to feet
+(3.20 / 2.98 for 94G, 3.76 / 2.64 for 95 PC units per foot) comes from dividing these by a 200 x 85 ft rink and is
+only a description. The 94G constants `goalline` (176) and the `$108` goal-line y give the same 264 as `Blueline` + 176.
+Not compared: the net position and size (the goal-mouth numbers are in [Net frame and goal mouth](#net-frame-and-goal-mouth-checkgoal)).
+
+### Projection to the screen
+
+| | 94G (`find3d`) | 94S (`find3d.asm`) | 95 PC |
+|---|---|---|---|
+| Screen x | x - `Hpos` + `$100` (sprite origin), off screen outside -144..144 | x - `Hpos` + `$80`, off screen outside the same range | sprite x = x + `0xC0` minus the scroll (`DrawFrameSprite`) |
+| Screen y | `$F0` - (y - `Vpos` + 1.5 z) | y - `Vpos` plus 1.5 z, then flipped | sprite y = `0x140` - y minus the scroll |
+| Height lift | 1.5 z (z + z / 2) | 1.5 z (z x 3 / 2) | 1.5 z for the puck (lineage; not re-read here) |
+| Horizontal screen (`sfhor`) | x and y swapped, one axis negated, offset `horoff` | swapped, y negated, minus `$C5` | none |
+| Visible area | 256 x 224 | 256 x 224 | 320 x 168 above a 32-line score bar (`SetZoneScreen` width `0x140`, height `0xA8`) |
+| Rink scroll | `Hscroll` = -`$40` - `Hpos`, `Vscroll` = -`Vpos` (`updatescroll`) | `updatescroll.asm` (rows queued as the view moves) | `viewscrollx` = `camx` + `0x20` clamped 0 to `0x40`; `viewscrolly` = `0x140` - `camy` - `0x54` clamped 0 to `0x1A8` |
+
+### Camera (`checkwindow`)
+
+The camera follows a target: the puck carrier (or the puck when loose), plus a lead in y.
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Target y | carrier `Ypos` + `Yvel` / 128 + `yleader` | the same | carrier `Ypos` + `Yvel` / 256 + `yleader` |
+| `yleader` | grows toward the attacked end by 2 x `d7` per call, limit +-`$32` (50) | limit +-50 (grows by `impactstep`) | +-2 per call toward the attacked end, limit +-`0x32`; when the referee carries the puck it is set to -`Yvel` / 256 |
+| Dead zone | y within -10..+10 of `Vpos`; x within -40..+40 of `Hpos` | the same (`$FFF6`, `$000A`, `$FFD8`, `$0028`) | `ym` = 10, `xm` = `0x28` = 40 (0 at a faceoff dot) |
+| Scroll limits | `Vpos` -200 to `$100` (256); `Hpos` +-`$3C` (60) | `Vpos` -199 to `$100`; `Hpos` +-60 | `camy` -188 (`-0xBC`) to 236 (`0xEC`); x target within +-`0x20` (32) of `camx` per step |
+| Step | distance / 16, at least 1 | distance / 16, at least 1 (the comment says 8) | distance / 16 (/ 8 when the carrier skates fast, `Yvel` over 100 toward the goal), at least 1; capped at `0x20` per step in y (play stopped) and x |
+| Lock | `freezewindow` sets `sfslock`; the old `xc1` / `yc1` are used | `sfslock` keeps the old target | `sflags` bit 6 keeps the old target |
+| Extras | none | none | highlight mode (`gmode` bit 7): fixed point (-100, 15) with a slow pan; penalty count-down and referee steps follow the referee and lock onto the faceoff dot when he skates to it |
+
+Code. `Yvel` is 8.8 fixed in 95 PC (`>> 8`) and 7 fractional bits in the 94 games (`>> 7`), so the 95 PC lead
+is half as long for the same velocity number; the velocity scales also differ, so this was not converted. The 94G lead
+grows by `d7` and so depends on the frame time; the 95 PC lead grows by a fixed 2 per step.
+
+### Option spec: rink and camera style
+
+A value `rink_style` of GENESIS (also SNES) or PC selects the wall, blue-line and goal-line constants above, and
+`camera_style` selects dead zones, limits, lead and step. The projection (1.5 z lift, unit per pixel) is common; a
+port that draws at a different resolution scales it afterwards, not inside the physics. **Test:** drive a puck at a
+side board and an end board in each style and assert the contact positions are 136 / 298 (GENESIS, SNES) or 160 / 264
+(PC); assert a carrier at the neutral zone moves the camera only after leaving the 10 / 40 unit dead zone.
+
 ## Unverified / open
 
 - **95 PC overtime option naming.** `gameopts` bit 9 is named `fullot` in the decompilation (`vars.h`: "overtime
@@ -1675,6 +1747,7 @@ not change the controlled player and that its release is swallowed.
   for 94S and 95 PC not compared.
 - **Phase 2, CPU AI:** whether the larger 0-30 scale of 94G makes a bonus point worth the same in play as in 94S and 95 PC; whether 94S and 95 PC skip human-controlled skaters before the timer; the 95 PC team-data bytes `td[0x2DC..0x2DF]` as the PK / PP / home / away settings (named from use); whether the 94G third-period test really inverts the intended half (the source comment says bug, the effect was read, not run); 94S third-period (`beq .2` on equal) wording of the source is "probably".
 - **Phase 2, controls:** the PC timer tick rate (samples per second); whether any 94G code reads `pflags3` bit 6 through an address form the search missed; 94S pad read and sampling rate; 94S and 95 PC use of Select / hot keys beyond those listed; 94G `doinput_cbut` for goalies (C faces the puck with a lead) was read but not compared with the other games.
+- **Phase 2, rink and camera:** the 95 PC puck lift and the 94S `updatescroll` row logic were not re-read; the 94S `find3d` y flip constant; the 94G `horoff` and 94S `$C5` horizontal-screen offsets; 95 PC `yleader` for the referee case; whether the 95 PC `Yvel` shift of 8 equals the 94 shift of 7 in speed terms (velocity units differ).
 
 ## Gap list (phase 2)
 
@@ -1689,6 +1762,7 @@ the top.
 | AI (skaters) | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
 | Goalie saves (hold / rebound done above) | Done above: hold or rebound limit, dive pass-over, big-save flag. Missing: `goaliesave` in 94S and 95 PC, poke and knee-hold odds, whether the save-attribute tables ever decide a save. |
 | Controls | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Missing: 94S pad sampling, PC tick rate, goalie C-button behaviour. |
+| Rink and camera | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Missing: net geometry per game side by side, 95 PC puck lift re-read, scroll row updates. |
 | Penalty shots and shootout | Shooter pick, approach and shoot test done above. Missing: 94S computer shooter, goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
 | Line changes and energy | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
 | Frame-rate and `d7` | Lineage: 24 steps per second on the PC, `d7` on the consoles, stated per step. Missing: the real `d7` on NTSC / PAL (a measurement), and how it should map to a fixed-step C port, which decides every "per call" number on this page. |
