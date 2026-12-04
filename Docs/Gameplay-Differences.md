@@ -425,6 +425,14 @@ Constants read (Code):
 | Puck-hold release | `temp5` = $5A, opponent check within $1C y and $19 x, then `chk4pass` | not diffed | `temp5` = $5A; knee hold (`SPAgokneehold`) when an attacker is within $14, else `chk4pass`; `AddPenalty2` reason 4 when `temp5` runs out |
 | Reaction timer (`temp1`) | `aidef` / 4, one less with the crowd meter broken | defensive awareness / 2 per the 94 PC lineage page, not re-read | `aidef` / 3 |
 
+What the "vector speed" (`regd4` in 95 PC) is, traced in `assgoalie.c` (`angle:` block) and `ClampYPosition.c`: the
+predicted puck point (puck + velocity x the lead above) is turned into a vector from the middle of the goal line (y minus
+the goal-line y, x unchanged, y limited to +-$E3 first). When its length (`vecdist`) is at least $1E, y is multiplied by
+`regd4` and x by `regd4` + 8, and both are divided by length + 1. So the goalie's target is on a small ellipse around the
+goal-line centre, in the direction of the puck, with a depth of about `regd4` ($12 to $1C, 18 to 28 units) and a width 8
+more. A larger `regd4` (open lane, or the shot being aimed) makes him come further out and across; `regd4` is a gain on
+that arc, not a speed in units per step. Under $1E units from the goal-line centre the target is the point itself.
+
 The 95 PC tracking speeds ($14 / $1C) match 94S; its $12 / $1A pair and the +8 x factor follow 94G. All three use a
 30 px threshold. This is a mix, in line with the 95 PC page's reading that 95 PC is the 94 PC engine, retuned.
 
@@ -2337,7 +2345,7 @@ routine then takes him back. The 94G and 95 PC equivalents (if any) were not tra
 - **Phase 2, goalie decisions:** whether the 94G `HVcount` test is evenly distributed; the 94S computer goalie's "stack right / left" use; 94G `goaliesave` direction rows against 94S and 95 PC (compared by the trigger and 94S / 95 PC direction rule only, see [When the computer goalie starts a save](#when-the-computer-goalie-starts-a-save-side-by-side)).
 - **Phase 2, faceoff stance and formations:** whether the 95 PC computer centre's `temp5` countdown can reach zero (the decompiled C sets `pflags2` bit 1 before the branch); the 94G `.ptab` goalie slot (y -250) versus the 94S table is identical by value; none left for `ReturnGoalies`.
 - **Phase 2, computer pass choice:** whether the 95 PC `p->passlane` result stored by `chk4pass` is read later (by `dopass` it picks `ScatterPass`; the 94G / 94S drop pass is a separate `dopass` test not compared here); the 95 PC y-limits for the own-end rule were read from the decompiled C (`0xAC`, `0xEB`) and not cross-checked against the EXE bytes; the hand-off after a skater pass was not traced past `passtoa0`; the 94S lane test `puckdist2` units are assumed squared distances like 94G.
-- **Phase 2, shot lane and blocks:** what `regd4` (0x12 / 0x14 / 0x1A / 0x1C) means in `assgoalie` (a goalie depth or timing parameter, not traced past the assignment); whether 94G and 94S count shots on goal some other way (no `shotongoal` symbol, not traced); the `ShotLaneOpen` comment says "low confidence" in `penalty.asm`; the dive direction numbers 1-9 are described only by their use as a side in `BlockShotDive`.
+- **Phase 2, shot lane and blocks:** whether 94G and 94S count shots on goal some other way (no `shotongoal` symbol, not traced); the `ShotLaneOpen` comment says "low confidence" in `penalty.asm`; the dive direction numbers 1-9 are described only by their use as a side in `BlockShotDive`.
 - **Phase 2, computer shot decision:** the 94S `lsr.b d4` in `chk4shot` is read as a 16-bit shift; the meaning of `chkpk` in 94G was taken from the source comment ("killing penalty"); the 94G `assshoot` release button.
 - **Phase 2, offence tables:** the 95 PC `Setplass_alist` bytes were not decoded; the defence routines (`assdefd`, `asswingd`, `asscenterd`, `assdefo`) were not tabulated; whether the 95 PC winger side rule (`position` 5) matches 94G's winger mirroring.
 
