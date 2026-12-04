@@ -2362,11 +2362,11 @@ past the blue line; in SNES he becomes `assdefo` on the next call.
 | Counted by `ChkShotStat` | puck hits the goalie (`collide94.asm` 2282, 2125 on a goalie touch), a post or bar deflection (1174), a goal (1255, 1364) | `Goal`, `checkgoal`, `puckglue` (goalie made a save), `puckgoalie` | `findpc` (goal), `puckglue`, `puckgoalie` |
 | Counted once | the call clears `sf2shot` first (`bclr`) | `trb sflags` | `gmode2 &= ~0x10` |
 | Not counted | clock stopped (`gmclock`) or highlight | `gmclock` set | `gmode` bit 0 (nothing counted); a shot going away from the shooter's attacking goal; in a replay (`gmode` bit 4) only the crowd rises |
-| Cleared otherwise | `logic94.asm` line 6646 when another player takes the puck (assist update) | not read | not read |
+| Cleared otherwise | `logic94.asm` line 6646 when a player takes the puck (assist update, `a2touchpuck` path); 94G `wallcoll` was not read | `a2touchpuck.asm` (`trb sflags`) when a skater touches the puck, and `wallcoll.asm` when the puck hits a wall | `a2touchpuck.c` when a player with a position touches the puck, `wallcoll` (`dopass.c`, the puck, `SCnum` 0xE) when it hits a wall, and `checkgoal.c` before the goal-area bookkeeping |
 | Also | a second path (`sflags4` bit 0) counts for the last scorer | none found | `ChkOffsides` calls `CountShotOnGoal` when the puck crosses the blue line (AI flag `shotongoal`, not the stat) |
 
 Code. So a shot is a statistic only when the puck reaches the goalie, a post or the net before another player touches it;
-a shot blocked by a skater, or one that goes wide, is not counted. In all three the stat adds `tmshots`, the shooter's
+a shot blocked by a skater, one that hits the boards (94S, 95 PC), or one that goes wide, is not counted. In all three the stat adds `tmshots`, the shooter's
 shot count, the goalie's shots against, and raises the crowd (94G `Crowdlevel` +$64 and `CwdExciteLvl` +$A; 95 PC +100
 and +10). The 95 PC `ChkShotStat` is in `checkob.c`. 94G and 94S therefore both use a shot flag plus call sites at
 save and goal points; no other shots-on-goal counter exists in 94G.
