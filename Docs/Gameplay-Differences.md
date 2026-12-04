@@ -50,6 +50,7 @@ Short form of the sections below. "-" means not found in the code searched.
 | Camera dead zone / limits | 10 / 40; y -200..256, x +-60 | same | 10 / 40; y -188..236, x steps capped at 32 |
 | Frame step | vblank, `d7` scaling, `$11` / `$16` step | 60-unit time base, `velstep` = `$10` x `d7` | 100 Hz timer to 60 fixed frames, step `0x10` |
 | Random number | LCG `x $BB40E62D + 1` | two shift registers, `$1D87` | same LCG as 94G |
+| Goalie poke / dive | no poke; dive when the puck is slow and close | poke 3.9 %, dive 1 / 32, cooldowns 240 / 360 | poke and dive 3.9 %, cooldowns 240 / 360 |
 | Foul on a breakaway | penalty form of the foul | automatic penalty shot | automatic penalty shot (`QuickShotChk`) |
 
 
@@ -1270,6 +1271,42 @@ A value `save_style` of GENESIS, SNES or PC selects:
 5. **Test:** 10,000 shots at fixed speeds against `shotspd` 5, 10 and 15; assert the hold rate against the limit
    distributions, and that a puck at height 6 passes a diving goalie in SNES and PC but not GENESIS.
 
+## Computer goalie: poke, dive and knee-hold odds
+
+Scope: the decisions the computer goalie makes when the puck is not a shot: cover the puck, poke check, dive, pass. The
+save animation chosen for a shot (`goaliesave`) and the hold or rebound rule are in
+[Goalie saves (puck hits goalie)](#goalie-saves-puck-hits-goalie).
+Files: 94G `src/engine/logic94.asm` (`assgoaliectrl`, `goaliesave`); 94S
+`src/routines/logic/assignments/assgoalie.asm`, `src/routines/logic/players/updateplayers.asm`; 95 PC
+`src/engine/goalie/assgoalie.c`, `assgoalietopuck.c`.
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Decision rate | every `aidef` / 4 frames (`assgoaliectrl`; 1 lower with the crowd flag) | every `aidef` / 2 frames, adding the leftover (`lsr aidef`) | every `aidef` / 3 steps (`temp1`) |
+| Holding the puck: hold count | `temp5` set to `$5A` (90) | `$5A` | `$5A` |
+| Holding the puck: act | 1 frame in 4 (`HVcount` & 3 = 0, the beam position) | 1 in 4 (`RandomWord` >= `$C000`) | 1 in 4 (`randomd0(4)` = 0) |
+| Opponent close: cover (knee-hold) | never (`SPAgokneehold` is not used in the 94G logic); the goalie just does not pass while an opponent is within x +-25 and y +-28 of the puck | an opponent with `puckdist` < `$14` triggers `SPAgokneehold` (lock 90 frames); one at `$14`-`$22` stops the scan and he keeps the puck | an opponent (skater, available) with `puckdist` < `0x14` triggers `SPAgokneehold`; one at `0x14`-`0x22` is skipped and the scan goes on |
+| No opponent close | `threat` = 1 then `chk4pass` | same | same |
+| Poke check | none (`SPAgoaliepoke` is not used in the 94G logic) | the other team carries the puck, `goaliedivewait` = 0, `puckdist` < `$23`, puck y inside the goal lines, `RandomWord` < `$0A00` (10 / 256, 3.9 %; the source comment says "1 in 6") | the other team carries the puck, cooldown (`+4A`) = 0, `puckdist` < `0x23`, \|puck y\| < `0xE9`, `randomd0(256)` < 10 (3.9 %) |
+| Poke cooldown | - | 240 frames (`goaliedivewait`, counted down by `timestep`) | 240 steps (`+4A`, counted down each step) |
+| Dive for a loose puck | no random: puck x within +-`$14` of the goalie and y within +-`$1E`, inside the goal lines, `\|puckvx\| + \|puckvy\|` <= `$1000` (a slow puck) | `temp4` = 0, `puckdist` < `$2D`, puck y inside the goal lines, nearest opponent (`tmnear`) < `$3C`, `RandomWord` < `$0800` (1 / 32) | `temp4` = 0, `puckdist` < `0x2D`, \|puck y\| < `0xE9`, nearest opponent < `0x3C`, `randomd0(256)` < 10 (3.9 %) |
+| Dive cooldown | none | 360 frames (`goaliedivewait`) | 360 steps (`+4A`) |
+| Crowd | +150 crowd level on a dive | +150 level, +10 excitement | the `CROWDUP` macro (+150 up to `0x4B0`) |
+
+Code. Poke and dive share one cooldown word in 94S and 95 PC, so a poke blocks a dive for 4 s and a dive blocks a
+poke for 6 s. The 94S poke rate compares with `$0A00` of `$10000`, which is the same 10 in 256 as 95 PC, although the
+comment says 1 in 6. The 94S human-goalie code (`.23`) uses buttons: Y presses poke (d-pad aims it; neutral pokes at the
+puck), B held dives; it is not a computer decision. The 94G dive has no random roll, so it fires every decision while the
+conditions hold, which makes a slow loose puck near a 94G goalie almost always draw a dive.
+
+### Option spec: goalie behaviour style
+
+A value `goalie_ai_style` of GENESIS, SNES or PC selects: whether poke and knee-hold exist (SNES and PC only); the
+dive trigger (a deterministic slow-puck window in GENESIS, a roll in the others); the roll sizes (1 / 32 or 10 / 256);
+the cooldowns (none, 240 / 360); and the decision interval divisor (`aidef` / 4, / 2, / 3). **Test:** drop a loose
+puck 20 units from each style's goalie 10,000 times with an opponent near and count dives: GENESIS every time, SNES
+about 3 %, PC about 3.9 %; assert no GENESIS poke ever occurs.
+
 ## Player ratings: which routine reads which rating
 
 Scope: where each skater rating byte is read in the gameplay code. This is the index to the per-area sections above,
@@ -1861,6 +1898,7 @@ options cannot change; in PC set line changes off and assert every energy word i
 - **Phase 2, rink and camera:** the 95 PC puck lift and the 94S `updatescroll` row logic were not re-read; the 94S `find3d` y flip constant; the 94G `horoff` and 94S `$C5` horizontal-screen offsets; 95 PC `yleader` for the referee case; whether the 95 PC `Yvel` shift of 8 equals the 94 shift of 7 in speed terms (velocity units differ).
 - **Phase 2, timing and random:** the real frame rate of a Genesis or SNES frame that overruns (a measurement); whether 94G `PalMode` is set in every build (the one-timer comment says never); 94S `randomd0s` and 94S `RandomWord` call counts per frame (read: `Gameloop` calls it once unconditionally and once in the song check); whether 94G and 95 PC call `randomd0` every frame; 95 PC `randomd0s`; the PC timer rate is from the PIT divisor in `InstallTimer` (not run).
 - **Phase 2, modes and options:** the effect of `gameopts` bits 0, 4 and 5 (read in the dialogs, no consumer found); which boxes the 95 PC mode dialog (as opposed to the exhibition dialog) edits; 94S `OptPlayMode` consumers and the 94S series-length mechanism (not read); 95 PC mode state `exhstate` / `postate` contents.
+- **Phase 2, goalie decisions:** the 94S `goaliesave` side and height tables were not compared with 94G / 95 PC (the 94G and 95 PC save-selection code has the same low / high / side structure); whether the 94G `HVcount` test is evenly distributed; the 94S computer goalie's "stack right / left" use.
 
 ## Gap list (phase 2)
 
@@ -1873,7 +1911,7 @@ the top.
 | Passing and flip passes | Done above: speed, receiver choice, flight, lift, lane check. Missing: computer pass choice (`chk4pass`), auto-pass, flip-pass input, control hand-off in 94S and 95 PC. |
 | Shooting (non-one-timer) | Done above: wind-up, speed, accuracy, velocity. Missing: shot lane and shot-block hooks, shot sounds, wind-up length in steps. |
 | AI (skaters) | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
-| Goalie saves (hold / rebound done above) | Done above: hold or rebound limit, dive pass-over, big-save flag. Missing: `goaliesave` in 94S and 95 PC, poke and knee-hold odds, whether the save-attribute tables ever decide a save. |
+| Goalie saves | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Missing: 94S save-animation tables side by side, whether the save-attribute tables ever decide a save. |
 | Controls | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Missing: 94S pad sampling, PC tick rate, goalie C-button behaviour. |
 | Rink and camera | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Missing: net geometry per game side by side, 95 PC puck lift re-read, scroll row updates. |
 | Game modes and options | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Missing: unknown option bits, 94S mode consumers. |
