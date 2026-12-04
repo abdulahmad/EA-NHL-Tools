@@ -64,8 +64,14 @@ def _key(name):
         return 'pants'
     if 'shin' in name:
         return 'sock'
-    if 'head' in name or name == 'neck':
+    if 'head' in name or name == 'neck' or 'mask' in name:
         return 'head'
+    if 'trapper' in name or 'blocker' in name:
+        return 'hand'
+    if name in ('R pad', 'L pad'):
+        return 'pants'
+    if 'paddle' in name:
+        return 'stick'
     if 'skate' in name or (name.endswith('blade') and 'stick' not in name):
         return 'skate'
     if 'stick' in name:

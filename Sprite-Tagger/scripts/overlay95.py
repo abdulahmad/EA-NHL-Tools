@@ -139,9 +139,9 @@ def _roles(px, img, parts, draw, f, d):
         sl = slice(o, o + n)
         black = draw[sl] == 0
         nm = q['name']
-        if 'glove' in nm:
+        if 'glove' in nm or 'trapper' in nm or 'blocker' in nm:
             code = 1
-        elif 'stick blade' in nm:
+        elif 'paddle' in nm or 'stick blade' in nm:
             code = 3
         elif 'skate' in nm or nm.endswith('blade'):
             code = 2
@@ -156,13 +156,20 @@ def _roles(px, img, parts, draw, f, d):
     return (out_s, glove_s, skate_s, tape_s), role
 
 
-def measure(f, x, stick, d, off):
+def measure(f, x, stick, d, off, extra=None, drop_stick=False):
     lab = FJ.labels(f)
     ax, ay = FJ._OR[str(int(f))]
-    _pts, _nrm, iL, iM, iD, st, _j, parts = Z.cloud(x, stick)
+    _pts, _nrm, _iL, _iM, _iD, _st, _j, parts = Z.cloud(x, stick)
+    if drop_stick:
+        parts = [q for q in parts if 'stick' not in q['name']]
+    if extra:
+        parts = list(parts) + list(extra)
     shifts = W.apply(parts, d, ax, ay, off, lab.shape, f)
     pts = np.concatenate([q['pts'] for q in parts])
-    idx = Z.shade(st, iL, iM, iD)
+    idx = Z.shade(np.concatenate([q['step'] for q in parts]),
+                  np.concatenate([q['iL'] for q in parts]),
+                  np.concatenate([q['iM'] for q in parts]),
+                  np.concatenate([q['iD'] for q in parts]))
     px = J95.sprite(f)
     draw = Z.present(pts, idx, d, ax, ay, off, lab.shape, px, _locked(parts))
     img = FJ.render(pts, draw, d, ax, ay, off, lab.shape)
@@ -426,6 +433,81 @@ def arms_viewer(fit, pal):
     return sheet
 
 
+def goalie_viewer(fit, pal):
+    """Mask, trapper, blocker, pads and a wide paddle. Not a sprite frame."""
+    x, _d, k = _pose(fit, 369)
+    x = np.array(x, float, copy=True)
+    x[FJ.NI['lean']] = 6.0
+    for sd, a1 in (('R', 28.0), ('L', 42.0)):
+        x[FJ.NI[sd + 'a1']] = a1
+        x[FJ.NI[sd + 'a2']] = 58.0
+        x[FJ.NI[sd + 'f1']] = 20.0
+        x[FJ.NI[sd + 'f2']] = 48.0
+    parts, Jn, _p = tmpl.build(x, 0.55, fit['stick'][k])
+    body = [q for q in parts if 'stick' not in q['name']]
+    Z.decorate(body)
+    parts = body + tmpl.goalie(Jn, _p, 0.55)
+    pts = np.concatenate([q['pts'] for q in parts])
+    idx = Z.shade(np.concatenate([q['step'] for q in parts]),
+                  np.concatenate([q['iL'] for q in parts]),
+                  np.concatenate([q['iM'] for q in parts]),
+                  np.concatenate([q['iD'] for q in parts]))
+    ph = math.cos(math.radians(16))
+    yaw = math.radians(68)
+    c, n = math.cos(yaw), math.sin(yaw)
+    sq = math.sin(math.radians(16))
+    Q = np.stack([pts[:, 0], pts[:, 2], pts[:, 1] * ph], 1)
+    w = -Q[:, 0] * n + Q[:, 1] * c
+    sx = Q[:, 0] * c + Q[:, 1] * n
+    sy = -Q[:, 2] - sq * w
+    span = max(float(sx.max() - sx.min()), float(sy.max() - sy.min()), 1)
+    scale = 500 / span
+    Wd, H = 640, 500
+    canvas = np.full((H, Wd, 3), 214, np.uint8)
+    cx = Wd / 2 - (float(sx.min()) + float(sx.max())) / 2 * scale
+    cy = H / 2 - (float(sy.min()) + float(sy.max())) / 2 * scale
+    for i in np.argsort(w):
+        x0, y0 = int(cx + sx[i] * scale), int(cy + sy[i] * scale)
+        if 1 <= x0 < Wd - 2 and 1 <= y0 < H - 2:
+            canvas[y0 - 1:y0 + 2, x0 - 1:x0 + 2] = pal[int(idx[i])]
+    im = Image.fromarray(canvas)
+    sheet = Image.new('RGB', (1000, 660), (255, 255, 255))
+    sd = ImageDraw.Draw(sheet)
+    ft, fs = MC.font(26), MC.font(18)
+    sd.text((16, 10), '95 PC', font=ft, fill=NAVY)
+    sd.text((130, 10), 'goalie equipment', font=ft, fill=(0, 0, 0))
+    sd.text((16, 46), 'Mask, L trapper, R blocker, pads, wide paddle. Rigid on the joint.', font=fs, fill=(0, 0, 0))
+    sd.text((16, 72), 'This pose is the goalie rig, not a sprite frame. Sprite 419 is beside it.', font=fs, fill=(0, 0, 0))
+    sheet.paste(im, (16, 108))
+    sp = MC.sprite_im(419, pal, 6)
+    sheet.paste(sp, (700, 180))
+    sd.text((700, 150), 'sprite 419', font=fs, fill=(0, 0, 0))
+    assert sheet.width <= 1000
+    return sheet
+
+
+def _goalie_report(fit):
+    """407 and 419, outside the skater mean. Same 2 px warp."""
+    x, _d, k = _pose(fit, 369)
+    stick = fit['stick'][k]
+    print('--- goalie, not in the mean ---')
+    for f, d in ((407, 4), (419, 0)):
+        off, _rep = FJ.seat_off(x, f, d, stick)
+        _parts, Jn, p = tmpl.build(x, 0.7, stick)
+        extra = tmpl.goalie(Jn, p, 0.7)
+        rows, _img, _idx, info = measure(f, x, stick, d, off, extra=extra, drop_stick=True)
+        worst = _worst(rows)
+        wtxt = '-' if worst is None else '%s p95 %.1f max %.1f' % (worst[0], worst[1][0], worst[1][1])
+        lab = FJ.labels(f)
+        ax, ay = FJ._OR[str(f)]
+        parts = [q for q in _parts if 'stick' not in q['name']] + extra
+        W.apply(parts, d, ax, ay, off, lab.shape, f)
+        pts = np.concatenate([q['pts'] for q in parts])
+        cls = np.concatenate([np.asarray(q['cls']).ravel() for q in parts])
+        m = FJ.metrics_of(FJ.render(pts, cls, d, ax, ay, off, lab.shape), lab)
+        print('F%-4d goalie   wrong %.3f / %.3f   worst %s   warp %.1f' % (f, m['wrong'], m['iou'], wtxt, info['warp']))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fit = json.load(open(os.path.join(ROOT, 'data', 'fit_joints95.json')))
@@ -433,8 +515,7 @@ def main():
     shade_path = os.path.join(REPO, 'sprite-textures', 'templates', 'derived', 'shade_v4.png')
     print('shade occupancy', Z.write_shade(shade_path))
     old_scores = {int(r['frame']): dict(r['new']) for r in fit['frames']}
-    print('arm base', flush=True)
-    W.fit_all(fit, old_scores)
+    # Arm angles stay the rig's. This step changes equipment shape, not the bones.
     wrongs, ious = [], []
     for i, r in enumerate(fit['frames']):
         f, d = int(r['frame']), int(r['dir'])
@@ -484,6 +565,9 @@ def main():
     print('viewer', os.path.join(OUT, 'frame_306_viewer.png'))
     arms_viewer(fit, pal).save(os.path.join(OUT, 'frame_arms_viewer.png'))
     print('viewer', os.path.join(OUT, 'frame_arms_viewer.png'), 'pinch', list(tmpl.PINCHED))
+    goalie_viewer(fit, pal).save(os.path.join(OUT, 'frame_goalie_viewer.png'))
+    print('viewer', os.path.join(OUT, 'frame_goalie_viewer.png'))
+    _goalie_report(fit)
     MC.export(fit)
     print('--- per frame ---')
     for r in report:
