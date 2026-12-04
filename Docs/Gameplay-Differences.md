@@ -1375,6 +1375,37 @@ fire the puck at a wall at 20 angles and assert `vn` / 4 and the tangent factor 
 post at x = 16 and 17 and assert frame hit or goal per style; lob the puck over the side glass at z = `$13`, `$17`
 and `$22` and assert bounce or out of play per style.
 
+## Shootout and penalty shot: shooter behaviour
+
+Scope: who shoots and how the computer shooter skates and fires. The trigger for a penalty shot is in
+[Penalty shots from contact](#penalty-shots-from-contact); setup, scoring and the shootout screens are not compared.
+Files: 94G `src/engine/logic94.asm` (`SelectPenaltyShotSkater`, `puckpenshot`, `puckshootout`),
+`src/engine/shootoutpath94.asm` (`StartShootoutPath`, `ShootoutShootCheck`); 94S `src/routines/shootout/*.asm`
+(`PlayShootout`, `InitShooters`, `PickShooterRow`, `SetShooter`, `ShootoutWonBy`); 95 PC
+`src/engine/shootoutpath/{asspenshooter,StartShootoutPath}.c` and `src/engine/faceoff/PenShotAssign.c`.
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Shootout mode | yes (`OptPlayMode` 4, run as league play with `gmode2` bit 0) | yes (`PlayShootout`: both shooter lists, a turn each, five rounds; `OptLine` forced to 0 for it) | no |
+| Who shoots | `SelectPenaltyShotSkater`: a roster skater with `pldstick` > 1 and the highest rating sum | the human picks shooters per row (`PickShooterRow`, `SetShooter`; the 6 starters by default, `InitShooters`) | the player fouled (`penshotplayer`), others clear the ice (`PenShotAssign`) |
+| Computer shooter's skating | one of 7 fixed paths, chosen at random (`StartShootoutPath`, `randomd0(8)` redrawn on 7) | no path routine found | a path from the distance: far out (>= `$27`) straight in or `$2C` to a side, close in `$3A` to a side; side by stick hand 3 times in 4 (`handed`), else a coin flip |
+| When he shoots | `ShootoutShootCheck`: not in the first 3 ticks; after the path ends or when farther than `sopathend` from its last point; with the puck stopped from tick `$F` | not read | past the path end (`sopathend` < 0): 1 in 4 per step if turned 3 or more steps from the path direction, else 1 in 32 |
+| Shot | the normal shot code | not read | pass direction 2-3 (+3 on the left), `passspeed` `$14`, aimed at the goal centre, `doshot` |
+
+Code. The 94G rating sum for the shooter pick (`.scorecandidate`) adds the low nibble of `pldweight`, both nibbles
+of `pldlegspd`, `pldaidef` and `pldstick`, and the high nibbles of `pldendur` and `pldpass`; a skater whose
+roster offset equals `BA_Skater_Offset` gets `$7FFF`. Outside a shootout, `ShootoutShootCheck` returns "shoot
+whenever", so a 94G penalty-shot shooter uses the normal computer logic. 95 PC uses the shot-speed `passspeed` of `$14`
+(a slow shot), which is a floor of sorts: this was read only here, not in the `doshot` speed formula, which is
+in [Shooting](#shooting-other-than-one-timers).
+
+### Option spec: penalty-shot style
+
+A value `penshot_style` of GENESIS, SNES or PC selects: the shooter pick (rating sum, human list, or the fouled
+player); the computer's approach (7 random paths, or the PC distance and hand rule); the shoot test; and whether a
+shootout mode exists (GENESIS and SNES). **Test:** run 10,000 computer penalty shots per style and assert that PC
+shooters pick the stick-hand side 75 % + 12.5 % of the time, and that GENESIS uses every path.
+
 ## Penalty table (94G)
 
 `Penaltylist` (`src/tables94.asm`) gives each penalty a slow-down time (half seconds) and a minutes byte; the
@@ -1460,6 +1491,7 @@ interference, `0x12` holding, `0x14` / `0x18` boarding, `0x16` referee, `0x17` f
   names of `gameopts` bits 0 and 4 (95 PC penalty switch and injury gate are inferred); goalie flag bit 2 in 94S
   (`goalieflags` value 4) and the byte at `+6` bit 2 in 95 PC used by `checkint`; whether 94G and 94S board-check
   zones give the same results in play.
+- **Phase 2, shootout:** the 94S computer shooter's behaviour; whether `BA_Skater_Offset` makes 94G repeat the last shooter (it is set to `$7FFF` in the pick); which `gmode2` bit marks a shootout (`SetupStart` sets bit 0, `ShootoutShootCheck` tests bit 1).
 - **Phase 2, saves and faceoffs:** whether the save-attribute sums and frame tables in `puckgoalie` (94G, 94S) ever
   decide a save (they look dead in the code read); `goaliesave` for 94S and 95 PC; the 95 PC roster byte
   `+13h` as the faceoff rating (the 95 PC rating list has a Faceoffs entry and the `Endfaceoff` header names it; the record layout is not mapped); how the stance value (0, 8, `$10`)
@@ -1481,7 +1513,7 @@ the top.
 | Shooting (non-one-timer) | Done above: wind-up, speed, accuracy, velocity. Missing: shot lane and shot-block hooks, shot sounds, wind-up length in steps. |
 | AI (skaters) | Lineage: roles table (95 PC). Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
 | Goalie saves (hold / rebound done above) | Done above: hold or rebound limit, dive pass-over, big-save flag. Missing: `goaliesave` in 94S and 95 PC, poke and knee-hold odds, whether the save-attribute tables ever decide a save. |
-| Penalty shots and shootout | Lineage: 94G / 94S have `PenShotChk`; 95 PC uses 94G path code with a different trigger. Missing: trigger conditions side by side, shot-speed floor, goalie behaviour. |
+| Penalty shots and shootout | Shooter pick, approach and shoot test done above. Missing: 94S computer shooter, goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
 | Line changes and energy | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
 | Frame-rate and `d7` | Lineage: 24 steps per second on the PC, `d7` on the consoles, stated per step. Missing: the real `d7` on NTSC / PAL (a measurement), and how it should map to a fixed-step C port, which decides every "per call" number on this page. |
 | Crowd boost | Code seen: 94G adds +2 agility and speed (`sflags8` bit 1 / `sflags7` bit 6) in `playeracc`; 94S has `CwdExciteLvl`. Missing: 94S and PC equivalents, what sets the flags. |
