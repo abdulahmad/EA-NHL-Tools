@@ -2716,8 +2716,10 @@ found).
   2262-2340; every touch is a save, the outcome set by `shotspd` and the puck speed); (`goaliesave` for 94S and 95 PC is compared in [When the computer goalie starts a save](#when-the-computer-goalie-starts-a-save-side-by-side)); (settled: the 95 PC 14h-byte attribute record, read in order by `setplayer`, `goal.asm` lines 850-1040, is 0 `handed`,
   1 `legspd`, 2 `legstr`, 3 `weight`, 4 `shotspd`, 5 `checking`, 6 `stickhand`, 7 `shotacc`, 8 skipped, 9 `passacc`, 0Ah `aioff`,
   0Bh `aidef`, 0Ch `aggress`, 0Dh `endurance`, 0Eh `spodds`; bytes 0Fh-12h are not loaded into the object and 13h is read only
-  by `Endfaceoff`, so it is the Faceoffs rating); how the stance value (0, 8, `$10`)
-  is set from input; (settled: 94S `a2touchpuck` after the drop records the touch only, no possession).
+  by `Endfaceoff`, so it is the Faceoffs rating); (settled: the stance value comes from input through the big-sprite frame: the index into `.ftab` is the record's frame
+  word, `SPAnum` / 4 + 1 (+3 right-handed, see [Stance and formations](#stance-and-formations)), so a centre still in the ready
+  stance at the drop gives 0, one partway into the B swing (`SPAfaceoff`) 8, one further on `$10`; pressing B so the swing is
+  further along at the drop wins more often; `Endfaceoff`, `logic94.asm`); (settled: 94S `a2touchpuck` after the drop records the touch only, no possession).
 - **Phase 2, fatigue:** settled except a run check of the 94S energy-to-speed index (`Mul16x8U`, read in
   `playeracc.asm` lines 115-138); 94S Auto changes lines for human teams and the `CompLine` tables are compared in
   [Fatigue and line changes](#fatigue-and-line-changes); 95 PC refills energy (`reenergizeteam`) only between periods and
