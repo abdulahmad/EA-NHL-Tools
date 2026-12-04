@@ -1981,13 +1981,13 @@ assignments (see [CPU AI](#cpu-ai-and-difficulty)), crowd decay and friction.
 | | 94G | 94S | 95 PC |
 |---|---|---|---|
 | Driven by | the vblank handler: `gameclock+2` loses `jiffy` ($10000 / `jps` = `$AAA`) each vblank; a borrow takes one game second | `Gameloop`: per elapsed frame (`d7` times), the same `$0AAA` | `ClockTick` once per frame: `clockticks` counts 24 (`0x18`) per game second |
-
-Direction. `gameclock` counts down (time left) in all three: 95 PC `ClockTick.c` does `gameclock = gameclock - 1`, the period starts at `gameclock = PerTimeTotal` (`ResetClock.c`) and ends at 0 (`assrefwhistle.c`: `!gameclock && !clockticks[0]`); 94G `subq.w #1,(gameclock)`; 94S `Gameloop.asm` `dec.w gameclock` (the clock is loaded as "clock seconds left" in `SaveRegsStartHL2.asm`). So `chk4lc`'s `gameclock` < 15 means under 15 s left. 95 PC names the elapsed time `left` in `setInjuryType` (`left = PerTimeTotal - gameclock`, minus 1 when under 60 with `clockticks` running) and `GetPeriodTimeRemaining.c` returns elapsed time too; both mean time into the period, as `GetPeriodTimeRemaining.asm` in 94S does (`sbc.w gameclock`), so the injury clock stamp is elapsed time.
 | Steps per game second | 24 (`jps`) | 24 | 24 |
 | Real time per game second | 0.40 s at 60 Hz, 0.48 s at 50 Hz | 0.40 s on both | 0.40 s |
 | Drops a frame | the clock keeps running (it is in the vblank handler) | the clock ticks `d7` times | `n` frames run, so the clock catches up |
 | Stopped by | `gmclock`, pause (`sfpz`), or shootout mode | `gmclock`, pause, penalty shot timer | `gmode` bit 0, penalty shot (`penshotlive`) |
 | "Once per second" jobs | `lldisp` counts down by `d7` and reloads `jps` (24) (`periodicevents`: goalie pull check, crowd excitement, late-game song, bench energy, injury box, power play) | `periodicevents` | every 24th frame (`lldisp`, toggling `lldispodd`) |
+
+Direction. `gameclock` counts down (time left) in all three: 95 PC `ClockTick.c` does `gameclock = gameclock - 1`, the period starts at `gameclock = PerTimeTotal` (`ResetClock.c`) and ends at 0 (`assrefwhistle.c`: `!gameclock && !clockticks[0]`); 94G `subq.w #1,(gameclock)`; 94S `Gameloop.asm` `dec.w gameclock` (the clock is loaded as "clock seconds left" in `SaveRegsStartHL2.asm`). So `chk4lc`'s `gameclock` < 15 means under 15 s left. 95 PC names the elapsed time `left` in `setInjuryType` (`left = PerTimeTotal - gameclock`, minus 1 when under 60 with `clockticks` running) and `GetPeriodTimeRemaining.c` returns elapsed time too; both mean time into the period, as `GetPeriodTimeRemaining.asm` in 94S does (`sbc.w gameclock`), so the injury clock stamp is elapsed time.
 
 Code. So a 5-minute period is 300 x 24 = 7200 steps, about 2 minutes real. A fixed-step port at 60 steps per second
 with the clock at 24 steps per game second reproduces all three; the PAL variant of 94G needs a 50-step-per-second
