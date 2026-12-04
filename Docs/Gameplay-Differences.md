@@ -1650,7 +1650,7 @@ the PC-only reads by style. **Test:** for each PC-only read, set the rating to 0
 ## Puck physics: boards, posts and glass
 
 Scope: the puck against the boards (`wallcoll`), over the glass (`wallcollb`), and against the net frame and goal
-mouth (`checkgoal`). Friction, gravity and puck glue are not compared here. Files: 94G `src/engine/collide94.asm`
+mouth (`checkgoal`), plus friction, gravity, the ground bounce and the stick catch (puck glue). Files: 94G `src/engine/collide94.asm`
 (`checkgoal`, `wallcollb`, `wallcoll`); 94S `src/routines/collide/{checkgoal,wallcollb,wallcoll}.asm`; 95 PC
 `src/engine/collide/{checkgoal,wallcollb}.c` and `src/engine/pass/dopass.c` (`wallcoll`, 54DF4 file, with the pass code).
 
@@ -1692,15 +1692,61 @@ whether it is the same spot as 94G's `$0D`-`$0F` was not worked out. The 94S out
 | | 94G | 94S | 95 PC |
 |---|---|---|---|
 | Over the frame | z > `$0D`: no contact | z >= `$0D`: no contact | z > `$0D`: no contact |
-| Contact box | x +/-(`$10` + puck radius), y +/-(2 + radius) around the goal | x -`$16` to `$16`, y -9 to 9 | as 94G |
+| Contact box | see [Net geometry](#net-geometry-puck-against-the-net) (puck radius is 5 in all three: x +/-21, y +/-7 in 94G and 95 PC; 94S -22 to 22, y +/-9) | | |
 | From above (old z >= `$0D`) | put back on top, z velocity bounced | same, z velocity made positive | same, z velocity halved |
-| Goal | below the bar, enters from the front, |x| <= 16 (`$10`) | same, x from -`$11` to `$11` | as 94G |
+| Goal | see [Net geometry](#net-geometry-puck-against-the-net): crossing within 20 of the centre (94G, 95 PC), -17 to 17 (94S) | | |
 | Post or bar (frame hit) | y speed random 0 to `$FFF` away from the net, x and z random +/-`$1000` | same | same |
 | Frame-hit effects | `ChkShotStat`, sfx `$08` (clock running, else `$25`), crowd +`$12C`, excitement +40 | `ChkShotStat`, breakaway and one-timer cleared, post sound 9, crowd +`$12C` held 60, excitement +40 | shot flag cleared (no `ChkShotStat`), sfx `ACh`, crowd +500 (cap 1200, clock running only), excitement +40, `EndPenaltyShot`, one-timer flags cleared |
 | Back or side entry | `wallcoll` | `wallcoll`, with y speed raised to at least +/-`$800` | `wallcoll` with `nethit` = 1 |
 
-Code. The goal-mouth widths are 33 (94G, 95 PC) and 35 (94S) units, within the unknown puck radius (`wcradiusx`).
-In 94S a shot at the exact bar height (z = `$0D`) is a frame hit, as in the others.
+Code. The goal opening and mouth widths are in [Net geometry](#net-geometry-puck-against-the-net) (the puck radius there
+is traced; the older "unknown radius" wording is withdrawn). In 94S a shot at exactly z = `$0D` never reaches the post test
+(z of 13 or more has already returned), unlike 94G and 95 PC.
+
+### Friction, gravity and the ground bounce
+
+Friction and gravity are applied to the puck by the same loop as the players (94G `updateplayers`, 94S `updateplayers.asm`
+`.9`-`.3x`, 95 PC `findpc.c` lines 560-600), once per step.
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Step unit | `d7` frames elapsed; position step `$11` x `d7` (NTSC) or `$16` x `d7` (PAL) | `timestep` (1-10); `velstep` = 16 x `d7`, `gravstep` = 96 x `d7` | one step; 16 |
+| When friction applies | only with `Zpos` = 0 (on the ice) | only with `puckz` = 0 (in the air no friction) | only with the integer part of `Zpos` = 0 |
+| Friction on the ice | each axis: v - max(1, v >> 6), once per pass (not scaled by `d7`) | each axis: v x f / 256, f from a table by `timestep`: `$FD`, `$FA`, `$F7`, `$F4`, `$F1`, `$EE`, `$EB`, `$E8`, `$E6`, `$E3` for 1-10 | v - max(1, v >> 6) per step |
+| Per step (1 step) | about 1.56 % off | `$FD` / 256: about 1.17 % off | about 1.56 % off |
+| "Gliding" friction (`pfdoff`) | v >> 9 (about 0.2 %) | f = `$FF`, `$FF`, `$FE`, ... (about 0.4 % at `timestep` 1) | v >> 9 |
+| Is the puck gliding | `pfdoff` is set on a falling player (`FallDown`) and a pass receiver (`asspassrec`), cleared on a stick touch (`puckstick`) and in `assnearest`; no writer for the puck itself found, so the puck uses >> 6 | same (`asspassrec`, `puckstick`, `assnearest`, `resetplstuff`); no puck writer | `pflags` bit 0 set in the pass-receive code (`CanBlockShot.c`), cleared on pickup |
+| Speed cap | none found | none found | players only (`SCnum` < 12): +/-`$3E80` per axis; not the puck |
+| Gravity (Zvel per step) | 6 x position step: 102 per `d7` NTSC (6 x `$11`), 132 PAL; the source comment says 96 but the step is `$11` | `gravstep`: 96 x `d7` | 6 x 16 = 96 |
+| Height from Zvel | `Zpos` += Zvel x (position step) | `puckz` += `puckvz` x `velstep` | `Zpos` += Zvel x 16 |
+| Landing | `Zpos` below 0: set to 0, `Zvel` = -`Zvel` / 2; sound `SFXpuckice` + (5 - Zvel low byte) when that is 0-3 | `puckz` below 0: 0, `puckvz` = -`puckvz` / 2; sound 7 with volume 4 x `puckvz` when `puckvz` >= `$200` | same halving; sfx `ABh` when (5 - `Zvel` byte) is 0-3 |
+| Air with Zvel > 0 on the ice | gravity runs when `Zpos` > 0, or `Zpos` = 0 and `Zvel` != 0 | same (`puckz` > 0, or 0 with `puckvz` != 0) | same |
+
+Code. The gravity-to-height ratio is 6 : 1 in all three, so a lift of the same `Zvel` gives the same arc; only the step
+unit differs (17 or 22, 16, 16). The puck's friction is about 1.56 % per step in 94G and 95 PC and about 1.17 % in 94S, so
+the 94S puck slides about a third farther. A port with one friction rule keeps the 94G numbers (`v - max(1, v >> 6)`) or the
+94S table. The step scale of 94G (`$11` against 16) makes the 94G puck about 6 % faster for the same velocity; whether the
+ratings and speeds are scaled to compensate is a ratings matter, not read here.
+
+### Puck glue (the stick catch in `puckstick`)
+
+A loose puck within reach of a skater's stick (the touch comes from `checkpuckcoll`) is caught (`puckglue`) when the puck
+is slow enough. The test is puck speed squared (`puckvx`^2 + `puckvy`^2) against `limit`^2.
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| `limit` | 350 x `stickhand` + `$32C8` (13000); no `stickhand` term after a shot (`sf2shot`) | 700 x `stickhand` + `$2710` (10000), + `$0BB8` (3000) for a goalie or the pass receiver; no `stickhand` term after a shot | 700 x `stickhand` + `$32C8` (13000); no `stickhand` term when `gmode2` bit 4 is set (the C name; the same bit as `sf2shot` is assumed, not proved) |
+| Too fast | `nopuck` 8, `SFXstdef`, `deflect` | skater: if the stick distance squared is `$25` or more the puck passes; else `nopuck` 8 and the deflect; goalie: always the deflect | `nopuck` 8, sfx `99h`, `deflect`; but the pass receiver (`passplayer`) still catches on `randomd0(2)` |
+| In an animation that cannot catch | see below | see below | `SPAblockleft` to `SPAblockknee` cannot catch |
+| After the catch | `puckc` = the player, pass and shot direction modes cleared, pad given to him (`.setd0player`); a goalie gets `temp5` `$8C` (5 after a dive) | same through `puckglue.asm` | `puckvz` = 0, `puckglue`; a goalie keeps it below z 8 and quarters the velocity |
+
+The 95 PC and 94S `stickhand` factor is 700, 94G's is 350, so the same `stickhand` byte catches a faster puck in 94S and 95 PC
+(for `stickhand` 10: 94G speed <= 16500, 94S <= 17000 (20000 for a goalie or receiver), 95 PC <= 20000). The scale of the
+`stickhand` byte itself (94G ratings halve some values) is a separate matter; with a doubled 94G byte the factors would agree.
+
+Post rebounds in game: no measurement is needed for the numbers: a post or bar hit (mouth but not goal, or z exactly `$0D`)
+gives the puck a y speed random 0 to `$FFF` away from the net and x and z random +/-`$1000` (table above), with the sound,
+crowd and shot-count effects there.
 
 ### Option spec: puck-physics style
 
@@ -2625,7 +2671,7 @@ the top.
 | Line changes and energy | Partly done | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Done: `CompLine` tables, 94S Auto for human teams, manual change box input. Missing: nothing found. |
 | Frame-rate and `d7` | Partly done | Done above: step source, `d7` scaling, clock steps, PAL handling, RNG per game. Per-frame RNG calls in 94G and 95 PC done above. Missing: measured overrun rate on hardware (run-only). |
 | Crowd boost | Done | Done above: 94G `sflags8` bit 1 is always set, so the +2 applies always; 94S and 95 PC use the crowd for sound and graphics only. |
-| Puck physics | Partly done | Boards, glass and net frame done above. Missing: friction, gravity, puck-glue, post rebounds in game (not measured). |
+| Puck physics | Partly done | Boards, glass, net frame, friction, gravity, the ground bounce, the stick catch and post rebounds done above. Missing: nothing found. |
 | Penalties and injuries | Partly done | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. Missing: 94S `AddPenalty2` effects. |
 | Player ratings use | Partly done | Done above (index of readers per rating). Missing: the 95 PC asm modules, numbers for `aioff` / `aidef` in the assignments. |
 | Faceoffs | Done | Done above: winner odds, direction, speed, stance input, computer draw rule, formation tables. 94G pulled-goalie formation, 94S `ReturnGoalies`. |
