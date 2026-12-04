@@ -35,6 +35,13 @@ Short form of the sections below. "-" means not found in the code searched.
 | Penalty roll (`checkagr`) | ((40-A)/2) x 13 | (20-A) x 16 | (20-A) x 16, many modifiers |
 | Pass speed | 2 x passacc + $A0, intercept solve | from distance, rating adds jitter | 4 x passacc + $A0, intercept solve, random lift |
 | Shot-speed multiplier | $5249, halved rating | $2570, velocity doubled | $5249 plus boosts |
+| Fights | none (`checkfight` is an `rts`) | none (fight penalty ids unused) | none |
+| Wall / board check test | wall contact (`pf3wall`) | coordinate band | coordinate band, plus boarding penalty |
+| Injury chance on a carrier fall | (`impact` + 1) / 160 | ceil(`impact` / 2) / 150 | (`impact` + 1) / 160 (/ 200 human), option bit 4 |
+| Game injury | hitter's checking field 6, 10, 12, 14 | 1 in 8 | roster byte and `lastimpact` |
+| Goalie interference roll | `randomd0(40 - aggr)` <= 4 | `randoma8(20 - aggr)` < 2 | `randomd0(20 - aggr)` <= 2 |
+| Energy drain per event | 33, 1 in 128 | 33, 1 in 64 | 40, 1 in 128 |
+| Line changes | On / Off / Auto | Off / On / Automatic | on / off |
 | Foul on a breakaway | penalty form of the foul | automatic penalty shot | automatic penalty shot (`QuickShotChk`) |
 
 
@@ -1185,6 +1192,15 @@ once when the guilty team has it. 94S and 95 PC penalty lengths were not read.
 - **Timeout in 95 PC:** only a text and label search of `src/` was done.
 - **95 PC pause / hot-key menus** and setup text for period length, penalties and offsides.
 - **94G `tmftimeout` reset** at game start.
+- **Phase 2, falls and injuries:** 94S corner fall (`.27`) read to its entry only; 95 PC puck-injury frame test is
+  decompiled as `frame > 0x44F || frame > 0x467` (second clause dead, header says "outside 450h-467h");
+  names of `gameopts` bits 0 and 4 (95 PC penalty switch and injury gate are inferred); goalie flag bit 2 in 94S
+  (`goalieflags` value 4) and the byte at `+6` bit 2 in 95 PC used by `checkint`; whether 94G and 94S board-check
+  zones give the same results in play.
+- **Phase 2, fatigue:** the 94S energy-to-speed index (`Mul16x8U` use) was read, not run; whether 94S Auto
+  changes lines for human teams; direction of `gameclock` in 95 PC `chk4lc` (header says time left,
+  `setInjuryType` computes left as `PerTimeTotal - gameclock`); 95 PC callers of `reenergizeteam`; `CompLine` tables
+  for 94S and 95 PC not compared.
 
 ## Gap list (phase 2)
 
@@ -1193,16 +1209,16 @@ the top.
 
 | Area | Status |
 |---|---|
-| Checking and collisions | Done above: hit strength, penalty roll, holds, trips, penalty shots. Missing: `FallDown` odds, `checkint` for 94S and 95 PC, board and bench check triggers, 94S "harder hitting defenders". |
+| Checking and collisions | Done above: hit strength, penalty roll, holds, trips, penalty shots. Falls, board and bench checks, fights and `checkint` are done in their own sections. Missing: 94S "harder hitting defenders". |
 | Passing and flip passes | Done above: speed, receiver choice, flight, lift, lane check. Missing: computer pass choice (`chk4pass`), auto-pass, flip-pass input, control hand-off in 94S and 95 PC. |
 | Shooting (non-one-timer) | Done above: wind-up, speed, accuracy, velocity. Missing: shot lane and shot-block hooks, shot sounds, wind-up length in steps. |
 | AI (skaters) | Lineage: roles table (95 PC). Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
-| Goalie saves | Lineage: roll tables for 93G through 94 PC. Missing: 94S positioning and save list in full, 94G vs 95 PC save-frame values, poke and knee-hold odds (not measured). |
+| Goalie saves (not started) | Lineage: roll tables for 93G through 94 PC. Missing: 94S positioning and save list in full, 94G vs 95 PC save-frame values, poke and knee-hold odds (not measured). |
 | Penalty shots and shootout | Lineage: 94G / 94S have `PenShotChk`; 95 PC uses 94G path code with a different trigger. Missing: trigger conditions side by side, shot-speed floor, goalie behaviour. |
-| Line changes and energy | Lineage: 95 PC page lists them as "not compared" to the consoles. Missing: change timing, energy drain and recovery constants (`getpde`, `setpde`), line-change input, "automatic line changes" option. |
+| Line changes and energy | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
 | Frame-rate and `d7` | Lineage: 24 steps per second on the PC, `d7` on the consoles, stated per step. Missing: the real `d7` on NTSC / PAL (a measurement), and how it should map to a fixed-step C port, which decides every "per call" number on this page. |
 | Crowd boost | Code seen: 94G adds +2 agility and speed (`sflags8` bit 1 / `sflags7` bit 6) in `playeracc`; 94S has `CwdExciteLvl`. Missing: 94S and PC equivalents, what sets the flags. |
 | Puck physics | Lineage: friction, gravity, puck-glue constants for some games. Missing: puck friction and bounce per game, wall rebounds. |
-| Penalties and injuries | Lineage: 95 PC page. Missing: odds and durations per game. |
-| Faceoffs | Not documented per game. |
+| Penalties and injuries | Injuries done above (trigger, penalty, severity, return). Missing: 95 PC penalty numbers and minutes, 94S penalty lengths. |
+| Faceoffs | Not documented per game. Not started. |
 | 95S physics | Not traced (Lineage "Limits"). |
