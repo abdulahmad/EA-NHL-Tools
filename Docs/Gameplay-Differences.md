@@ -1469,19 +1469,20 @@ is no `goaliesave` routine in 94S: the choice is inline at `.t1x2` to `.42`, wit
 | Shortcut save | not in a shootout, shot direction mode, puck beyond +/-208 in y toward the net, goalie x within +/-20, `gameclock` bit 1 clear | none | none |
 | Human goalie | C or A (see [Who can control the goalie](#who-can-control-the-goalie)) | A press | none |
 | Once per shot | `pf2aip` blocks a second save | not traced | `pflags2` bit 1 (`pf2aip`) set at the save |
-| On the save | not read | Xvel and Yvel halved | Xvel and Yvel halved |
-| Direction rule | puck direction against facing (`goaliesave`; not compared line by line) | `vtoa` of the puck plus 1/1024 of its velocity from the goalie, minus `facedir` (`.t1x2`) | the same as 94S (`regd3` from `vtoa`, or `puckdir` for a deflection) |
-| Facing 0 or 4 | not compared | side by the sign of dx | the same |
-| Facing 1 / 5, 3 / 7 | not compared | side by |dx| against |dy| | the same |
-| Other facings | not compared | `seed` & 1 | `randomd0(2)` |
-| Stand-up (centre) save | not read | puck coming straight at him, |`puckvy`| under `$800` | puck straight at him and |`puckvx`| + |`puckvy`| at most `$1200` |
-| High or low | `puckz` over 8 or `puckvz` over `$800` is high | turn of 3 steps or more is a wide save; otherwise low | `puckz` under 10 and `puckvz` under `$800` with a turn of 2 or more is the wide row (+6); `puckz` under 8 is low (+4, -2 for a carried puck in close) |
+| On the save | `Xvel` and `Yvel` quartered (two `asr`); glove-left save becomes the reach-out glove (`SPAgglovel2`) when the turn is not 0 or 4 and the goalie's glove-left rating is 11 or more | Xvel and Yvel halved | Xvel and Yvel halved |
+| Direction rule | `vtoa` from the goalie to the crossing point (`puckcross`), minus `facedir`, 0-7; the side is the turn halved (0-3 one side, 4-7 the other), flipped for a mirrored goalie (`attribute` bit 3). No random choice | `vtoa` of the puck plus 1/1024 of its velocity from the goalie, minus `facedir` (`.t1x2`) | the same as 94S (`regd3` from `vtoa`, or `puckdir` for a deflection) |
+| Facing 0 or 4 | not special: the same half-turn rule | side by the sign of dx | the same |
+| Facing 1 / 5, 3 / 7 | the same half-turn rule | side by |dx| against |dy| | the same |
+| Other facings | the same half-turn rule (no random side) | `seed` & 1 | `randomd0(2)` |
+| Stand-up (centre) save | none: the table has no stand-up entry | puck coming straight at him, |`puckvy`| under `$800` | puck straight at him and |`puckvx`| + |`puckvy`| at most `$1200` |
+| High or low | `puckz` over 8 or `puckvz` over `$800` is high: glove (side by the turn) unless the crossing x is within 16 of the goalie, then high shoulder (+6). Otherwise low (+4): kick when `pcframes` is 8 or fewer and the crossing is within 16 of the goalie, stick save (+4 more) when it is wider; with `pcframes` over 8 the kick, or when he faces 2 or 6 or the puck is loose; a carried puck gives a pad stack with a slide toward the post (x moved by 6, `Xvel` `$1000`) | turn of 3 steps or more is a wide save; otherwise low | `puckz` under 10 and `puckvz` under `$800` with a turn of 2 or more is the wide row (+6); `puckz` under 8 is low (+4, -2 for a carried puck in close) |
 | Crowd | +`$96`, excitement +10 | not read | `CROWDUP` |
 
-Code. 94S and 95 PC share the direction rule and the facing table; 94G's `goaliesave` was not compared line by line. The
+Code. 94S and 95 PC share the direction rule and the facing table; 94G (`goaliesave`, read line by line) uses a fixed
+half-turn rule with no random side and no stand-up save. The
 differences that change play are the timing and the stand-up rule: 94S starts the save 6 frames earlier than 94G (18
 against 12 frames from the line), 95 PC has no frame window and starts the save whenever the puck is near, and the stand-up
-test differs (94G not read, 94S y speed only, 95 PC the sum of both speeds). The animation tables themselves (`SPAgglover`,
+test differs (94G has none, 94S y speed only, 95 PC the sum of both speeds). The animation tables themselves (`SPAgglover`,
 `SPAgstackr` and the rest) were listed by name only: `assgoalie_list` in 94S holds glove, stack, stick and fall saves to each side,
 and `goaliesave_saveanim_m2` in 95 PC is indexed by `regd0` (0 to 8 plus the side). A frame-by-frame comparison of the save
 sprites is graphics work and is not attempted here.
@@ -2421,7 +2422,7 @@ routine then takes him back. The 94G and 95 PC equivalents (if any) were not tra
 - **Phase 2, rink and camera:** the 95 PC puck lift and the 94S `updatescroll` row logic were not re-read; the 94S `find3d` y flip constant; the 94G `horoff` and 94S `$C5` horizontal-screen offsets; 95 PC `yleader` for the referee case; whether the 95 PC `Yvel` shift of 8 equals the 94 shift of 7 in speed terms (velocity units differ).
 - **Phase 2, timing and random:** the real frame rate of a Genesis or SNES frame that overruns (a measurement); 94S `randomd0s` and 94S `RandomWord` call counts per frame (read: `Gameloop` calls it once unconditionally and once in the song check); whether 94G and 95 PC call `randomd0` every frame; 95 PC `randomd0s`; the PC timer rate is from the PIT divisor in `InstallTimer` (not run).
 - **Phase 2, modes and options:** the effect of `gameopts` bits 0, 4 and 5 (read in the dialogs, no consumer found); which boxes the 95 PC mode dialog (as opposed to the exhibition dialog) edits; 94S `OptPlayMode` consumers and the 94S series-length mechanism (not read); 95 PC mode state `exhstate` / `postate` contents.
-- **Phase 2, goalie decisions:** whether the 94G `HVcount` test is evenly distributed; the 94S computer goalie's "stack right / left" use; 94G `goaliesave` direction rows against 94S and 95 PC (compared by the trigger and 94S / 95 PC direction rule only, see [When the computer goalie starts a save](#when-the-computer-goalie-starts-a-save-side-by-side)).
+- **Phase 2, goalie decisions:** whether the 94G `HVcount` test is evenly distributed; the 94S computer goalie's "stack right / left" use.
 - **Phase 2, faceoff stance and formations:** the 94G `.ptab` goalie slot (y -250) versus the 94S table is identical by value; none left for `ReturnGoalies`.
 - **Settled, 95 PC `chk4pass` limits:** the C in `checkob.c` is a same-size draft of the EXE function (`NHL95PC/C_PROGRESS.md`: "881 vs 881, every statement in place; register picks only"), so the constants `0xAC` and `0xEB` come from code that recompiles to the EXE's size with only register differences, which is the cross-check against the asm.
 - **Settled, 95 PC computer centre's `temp5` countdown** (`assfaceoffpl.c`): `pflags2` bit 1 is `pf2aip`, "animation in progress" (`consts.h`). `updateanim` clears it when `SPA` is 0 or when the animation list ends (`hockey.asm` lines 1538 and 1601, `findpc.c` lines 692 and 714). So the countdown block runs once per finished animation, not once per frame: `temp5` (40 for the home side, 20 + `randomd0(10)` for the visitor) falls by one each time the ready animation finishes, and reaches -1 (the draw) after that many loops, unless the drop timer is over `$10` and the 7-in-8 roll lets him draw at once. The length of one loop in steps was not read, so the wait in seconds is not given.
@@ -2441,7 +2442,7 @@ the top.
 | Passing and flip passes | Done | Done: speed, receiver choice, flight, lift, drop-pass test, computer pass choice, goalie pass hand-off, who starts a pass (no auto-pass or flip-pass routine exists), skater hand-off at pickup. |
 | Shooting (non-one-timer) | Done | Done: wind-up, wind-up length in steps, speed, accuracy, velocity, shot sounds, shot lane and shot-block hooks (95 PC only). |
 | AI (skaters) | Partly done | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Done: assignment numbers, offence spot tables and defence assignment tables. Defence assignment tables done. Missing: "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
-| Goalie saves | Partly done | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Save start and direction rules side by side (94S, 95 PC). Missing: 94G `goaliesave` direction rows line by line; the save sprites. |
+| Goalie saves | Done (sprites aside) | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Save start and direction rules side by side (94S, 95 PC). 94G `goaliesave` read line by line. Missing: the save sprites. |
 | Controls | Done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Done: 94S pad sampling, PC tick rate, goalie buttons. |
 | Rink and camera | Partly done | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Missing: net geometry per game side by side, 95 PC puck lift re-read, scroll row updates. |
 | Game modes and options | Partly done | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Missing: unknown option bits, 94S mode consumers. |
