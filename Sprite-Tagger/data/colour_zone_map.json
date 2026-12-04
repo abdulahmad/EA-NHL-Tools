@@ -25,12 +25,12 @@
    "prefill_from": "v1 also_pc of console 33: zone_map.genesis_to_pc_most_pixels"
   },
   "31": {
-   "console": 33,
+   "console": null,
    "prefill": 33,
    "prefill_from": "v1 also_pc of console 33: zone_map.genesis_to_pc_most_pixels"
   },
   "82": {
-   "console": 47,
+   "console": null,
    "prefill": 47,
    "prefill_from": "v1 also_pc of console 47: zone_map.genesis_to_pc_most_pixels"
   },
@@ -40,17 +40,17 @@
    "prefill_from": "v1 primary: zone_map.genesis_to_pc_most_pixels"
   },
   "99": {
-   "console": 47,
+   "console": null,
    "prefill": 47,
    "prefill_from": "v1 also_pc of console 47: zone_map.genesis_to_pc_most_pixels"
   },
   "100": {
-   "console": 47,
+   "console": null,
    "prefill": 47,
    "prefill_from": "v1 also_pc of console 47: zone_map.genesis_to_pc_most_pixels"
   },
   "132": {
-   "console": 39,
+   "console": null,
    "prefill": 39,
    "prefill_from": "v1 also_pc of console 39: zone_map.genesis_to_pc_most_pixels"
   },
@@ -70,12 +70,12 @@
    "prefill_from": "v1 also_pc of console 39: zone_map.genesis_to_pc_most_pixels"
   },
   "136": {
-   "console": 46,
+   "console": 39,
    "prefill": 46,
    "prefill_from": "v1 primary: zone_map.genesis_to_pc_most_pixels"
   },
   "140": {
-   "console": 39,
+   "console": 43,
    "prefill": 39,
    "prefill_from": "v1 also_pc of console 39: zone_map.genesis_to_pc_most_pixels"
   },
@@ -100,7 +100,7 @@
    "prefill_from": "v1 primary: zone_map.genesis_to_pc_most_pixels"
   },
   "148": {
-   "console": 41,
+   "console": 40,
    "prefill": 41,
    "prefill_from": "v1 also_pc of console 41: zone_map.genesis_to_pc_most_pixels"
   },
@@ -130,7 +130,7 @@
    "prefill_from": "v1 also_pc of console 41: zone_map.genesis_to_pc_most_pixels"
   },
   "154": {
-   "console": 41,
+   "console": 40,
    "prefill": 41,
    "prefill_from": "v1 also_pc of console 41: zone_map.genesis_to_pc_most_pixels"
   },
@@ -160,7 +160,7 @@
    "prefill_from": "v1 also_pc of console 41: zone_map.genesis_to_pc_most_pixels"
   },
   "160": {
-   "console": 41,
+   "console": 40,
    "prefill": 41,
    "prefill_from": "v1 also_pc of console 41: zone_map.genesis_to_pc_most_pixels"
   },
@@ -180,7 +180,7 @@
    "prefill_from": "v1 primary: zone_map.genesis_to_pc_most_pixels"
   },
   "164": {
-   "console": 43,
+   "console": null,
    "prefill": 43,
    "prefill_from": "v1 also_pc of console 43: zone_map.genesis_to_pc_most_pixels"
   },
@@ -210,7 +210,7 @@
    "prefill_from": "v1 also_pc of console 43: zone_map.genesis_to_pc_most_pixels"
   },
   "170": {
-   "console": 45,
+   "console": null,
    "prefill": 45,
    "prefill_from": "v1 also_pc of console 45: zone_map.genesis_to_pc_most_pixels"
   },
@@ -220,7 +220,7 @@
    "prefill_from": "v1 also_pc of console 41: zone_map.genesis_to_pc_most_pixels"
   },
   "172": {
-   "console": 41,
+   "console": 40,
    "prefill": 41,
    "prefill_from": "v1 also_pc of console 41: zone_map.genesis_to_pc_most_pixels"
   },
@@ -286,7 +286,7 @@
    "prefill_from": "v1 also_pc of console 41: zone_map.genesis_to_pc_most_pixels"
   },
   "185": {
-   "console": 41,
+   "console": 40,
    "prefill": 41,
    "prefill_from": "v1 also_pc of console 41: zone_map.genesis_to_pc_most_pixels"
   },
@@ -752,8 +752,7 @@
    "42": 163,
    "43": 166,
    "44": 165,
-   "45": 191,
-   "46": 136,
+   "45": 167,
    "47": 88
   },
   "snes": {
@@ -776,7 +775,7 @@
  },
  "names": {
   "95PC": {
-   "0": "black outline",
+   "0": "skates / gloves / stick tape / eyes",
    "1": "light grey",
    "2": "rink palette (identity)",
    "3": "rink palette (identity)",
@@ -804,10 +803,10 @@
    "25": "rink palette (identity)",
    "26": "rink palette (identity)",
    "27": "rink palette (identity)",
-   "28": "blade dark 2",
+   "28": "skate blade light",
    "29": "rink palette (identity)",
    "30": "rink palette (identity)",
-   "31": "rink palette (identity)",
+   "31": "unknown rink palette (identity)",
    "32": "rink palette (identity)",
    "33": "rink palette (identity)",
    "34": "rink palette (identity)",
@@ -858,7 +857,7 @@
    "79": "rink palette (identity)",
    "80": "rink palette (identity)",
    "81": "rink palette (identity)",
-   "82": "shadow (remapped to 99)",
+   "82": "unknown grey",
    "83": "rink palette (identity)",
    "84": "rink palette (identity)",
    "85": "rink palette (identity)",
@@ -875,8 +874,8 @@
    "96": "rink palette (identity)",
    "97": "rink palette (identity)",
    "98": "rink palette (identity)",
-   "99": "rink palette (identity)",
-   "100": "rink palette (identity)",
+   "99": "unknown rink palette (identity)",
+   "100": "unknown rink palette (identity)",
    "101": "rink palette (identity)",
    "102": "rink palette (identity)",
    "103": "rink palette (identity)",
@@ -908,15 +907,15 @@
    "129": "skin tones / eyes / stick (fixed)",
    "130": "skin tones / eyes / stick (fixed)",
    "131": "skin tones / eyes / stick (fixed)",
-   "132": "skin tones / eyes / stick (fixed)",
+   "132": "unmapped skin",
    "133": "skin light",
    "134": "skin medium",
-   "135": "skin tones / eyes / stick (fixed)",
+   "135": "goalie skin dark",
    "136": "stick / skin darkest",
    "137": "skin tones / eyes / stick (fixed)",
    "138": "skin tones / eyes / stick (fixed)",
    "139": "skin tones / eyes / stick (fixed)",
-   "140": "skin shadow",
+   "140": "eyes",
    "141": "skin tones / eyes / stick (fixed)",
    "142": "skin tones / eyes / stick (fixed)",
    "143": "skin tones / eyes / stick (fixed)",
@@ -940,32 +939,32 @@
    "161": "yoke 3",
    "162": "yoke 1",
    "163": "yoke 2",
-   "164": "jersey zones (team)",
+   "164": "gmask6",
    "165": "jersey light",
    "166": "jersey medium",
    "167": "jersey dark",
    "168": "waist 1 odd",
    "169": "waist 1 even",
-   "170": "jersey zones (team)",
+   "170": "unmapped jersey zone",
    "171": "waist 2 light",
    "172": "waist 2 medium",
    "173": "waist 2 dark",
    "174": "waist 3 light",
    "175": "waist 3 medium",
    "176": "waist 3 dark",
-   "177": "pants dark",
-   "178": "jersey zones (team)",
-   "179": "pants stripe 1",
+   "177": "pants dark /  gmask2",
+   "178": "side rear pant stripe",
+   "179": "side front pant stripe",
    "180": "pants medium",
    "181": "socks light",
    "182": "socks medium",
    "183": "socks dark",
-   "184": "socks stripe 1 light",
-   "185": "socks stripe 1 medium",
-   "186": "socks stripe 1 dark",
-   "187": "socks stripe 2 light",
-   "188": "socks stripe 2 medium",
-   "189": "socks stripe 2 dark",
+   "184": "socks stripe 1 light / gmask7",
+   "185": "socks stripe 1 medium / gmask5",
+   "186": "socks stripe 1 dark / gmask3",
+   "187": "socks stripe 2 light / gmask4",
+   "188": "socks stripe 2 medium / gmask8",
+   "189": "socks stripe 2 dark / gmask1",
    "190": "helmet medium",
    "191": "helmet dark",
    "192": "crest r1c1",
@@ -1046,18 +1045,18 @@
    "28": "blood (line 1 idx 12)",
    "29": "blood (line 1 idx 13)",
    "33": "skate blade",
-   "34": "black: outline, gloves, boots, eyes on some frames",
-   "35": "pants dark (team colour A ramp)",
-   "36": "pants medium (team colour A ramp)",
+   "34": "skates /gloves",
+   "35": "pants dark",
+   "36": "pants medium",
    "37": "pants light (team colour A ramp)",
    "38": "skin light",
    "39": "skin dark",
-   "40": "ramp B dark (stripes, trim)",
-   "41": "ramp B light (stripes, trim)",
-   "42": "colour C (stripes, trim)",
-   "43": "jersey / helmet / socks medium",
-   "44": "jersey / helmet / socks light",
-   "45": "jersey / helmet / socks dark (also the eyes)",
+   "40": "stripe 1 dark (arm, sock, pant, yoke)",
+   "41": "stripe 1 light (arm, sock, pant, yoke)",
+   "42": "stripe 2 (arm, sock, pant, yoke)",
+   "43": "base medium (jersey/helmet/socks)",
+   "44": "base light (jersey/helmet/socks)",
+   "45": "base dark (jersey/helmet/socks/eyes)",
    "46": "stick",
    "47": "ice shadow / spray"
   },
