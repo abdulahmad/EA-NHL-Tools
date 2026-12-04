@@ -1,0 +1,28 @@
+{
+ "previous_final3l": {
+  "frames": 129,
+  "mean": 0.37479887017943736,
+  "pixels": 42659
+ },
+ "real_95pc": {
+  "frames": 75,
+  "mean": 0.273863448702428,
+  "pixels": 19598
+ },
+ "arm_stripe_vs_pc": {
+  "frames": 66,
+  "mean": 0.05412706739106644,
+  "pixels": 1863
+ },
+ "waist_vs_pc": {
+  "frames": 66,
+  "mean": 0.15662475203525025,
+  "pixels": 1273
+ },
+ "sock_stripe_vs_pc": {
+  "frames": 65,
+  "mean": 0.11733215502446272,
+  "pixels": 912
+ },
+ "note": "Agreement is the fraction of opaque pixels whose index matches, on frames whose bitmaps are the same size. final3l published 0.797 vs_pc on 55 held-out skaters; that set is not recomputed here because those pairs are not all the same size."
+}

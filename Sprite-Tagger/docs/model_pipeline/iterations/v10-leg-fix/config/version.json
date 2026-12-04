@@ -1,6 +1,6 @@
 {
  "version": "v10-leg-fix",
- "commit": "pending",
+ "commit": "884c809c",
  "parent": "1bdb80ee",
  "pr": null,
  "branch": "cursor/leg-fix-11fa",

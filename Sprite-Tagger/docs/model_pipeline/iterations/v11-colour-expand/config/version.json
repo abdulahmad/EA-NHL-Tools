@@ -1,0 +1,11 @@
+{
+ "version": "v11-colour-expand",
+ "commit": "pending",
+ "parent": "884c809c",
+ "pr": null,
+ "branch": "cursor/leg-fix-11fa",
+ "changed": "Expand every 94 Genesis frame to 95 PC zones, and pull the glove, yoke, pants, socks and stick tip in.",
+ "rerun": "scripts/expand_94g.py",
+ "live_outputs": "Sprite-Tagger/docs/model_pipeline/iterations/v11-colour-expand/",
+ "reproduce": "python3 Sprite-Tagger/scripts/expand_94g.py"
+}

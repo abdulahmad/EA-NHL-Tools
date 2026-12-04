@@ -4,9 +4,29 @@ Read `PIPELINE.md` and `ITERATIONS.md` before changing the model. `CURRENT` name
 
 ## Where things stand
 
-Branch `cursor/leg-fix-11fa`, from `origin/main` at `1bdb80ee` (PR #299, v09). No pull request. The owner merges.
+Branch `cursor/leg-fix-11fa`, from `origin/main` at `1bdb80ee` (PR #299, v09). No pull request. The owner merges. v10 is `884c809c`. v11 is the colour expansion on top of it.
 
-v10 fixes the Celebrate legs. Arms, the neck, the spine, the mesh and the textures were not changed. The 18-frame mean is still the v07 number, 0.570 wrong-colour and 0.563 IoU. Run 1 is 0.287 and 0.786 and is still ahead. Frame 290 is still 0.697 and 0.408 against run 1's 0.246 and 0.772.
+The 18-frame mean was not rerun. It is still v07: 0.570 wrong-colour, 0.563 IoU. Run 1 is 0.287 and 0.786 and is still ahead. Frame 290 is still 0.697 and 0.408 against run 1's 0.246 and 0.772.
+
+## v11 results
+
+845 Genesis frames are expanded. The files are `iterations/v11-colour-expand/export/94g/idx/g94_<n>_idx.png` (paletted, his palette) and `preview_bos_h/g94_<n>_bos_h.png`.
+
+Same-size index agreement:
+
+| comparison | frames | mean | pixels |
+|---|---|---|---|
+| previous final3l genesis-locs | 129 | 0.375 | 42659 |
+| real 95 PC, `match` rows, same bitmap size | 75 | 0.274 | 19598 |
+| arm-stripe pixels of those real frames | 66 | 0.054 | 1863 |
+| waist pixels | 66 | 0.157 | 1273 |
+| sock-stripe pixels | 65 | 0.117 | 912 |
+
+final3l published 0.797 vs_pc on 55 aligned held-out skaters. That pair dump is not in this tree, so it was not recomputed. The numbers above are lower. The stripe gap is the cost of leaving the bands on the Genesis pixels.
+
+Sheets, both 664 px wide: `renders/compare_abdul.png`, `renders/compare_boston.png`. Columns are 94G, the new expansion, the previous expansion where that exclusive exists, and real 95 PC where the coverage map has a match. `celebrate.gif` is one north Celebrate cycle at game speed. `turntable.gif` is the model, eight facings. `textures_used.png` is unchanged.
+
+Still wrong: 196's far ankle is the inner pixel of a two-pixel boot. On 192 the stick still splits the left boot. The east turntable still shows the stick tip off the shaft. 191 of 212 goalie frames have no pad label, so those pads are pants and jersey indices instead of 164. The crest is pasted only on N, NE and NW.
 
 ## v10 legs
 
