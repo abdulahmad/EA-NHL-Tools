@@ -999,41 +999,46 @@ In that joint refit, frame 288 kept the old pose. Frame 289's IoU fell by 0.003 
 
 ### Root pitch
 
-`scripts/fit_joints95.py` fits one 3D pose per animation step. Every facing of that step (N, NE, E, SE, S, SW, W, NW) scores the same pose through the game projection. No facing is fit on its own, and no one view sets a limb's depth. Root pitch runs from −90° (face up) to +90° (face down). Limb bone lengths and radii stay at the Nov 2026 model. When the torso lies flat, both legs follow the spine, side by side, and the boots follow the shins. Upright steps keep the shared stride. The stick is read from that sprite's shaft and blade and shifted so the shaft passes through the hand.
+`scripts/fit_joints95.py` fits one 3D pose per animation step. Every facing of that step (N, NE, E, SE, S, SW, W, NW) scores the same pose through the game projection. No facing is fit on its own, and no one view sets a limb's depth. Root pitch runs from −90° (face up) to +90° (face down). Torso, thigh and shin may stretch together, from 85% to 120% of the Nov 2026 length. Radii stay. When the torso lies flat, both legs follow the spine, side by side, and the boots follow the shins. Upright steps keep each facing's run-1 angles. The stick is read from that sprite's shaft and blade and shifted so the shaft passes through the hand.
 
 A glove, skate or helmet joint that misses its own pixels by more than 1 px is a failure, counted per frame and facing. It is not a term in the colour score. The hand is the black blob on the sleeve. The glove part name says left from right when it sits on that hand. A glove tag out on the stick blade is the blade. Where one facing's glove name disagrees with the side the other facings give that same hand, the hand keeps the side the facings agree on.
 
-On the same 18 sprites, old and new are scored the same way against the joint refit above. The violation columns are glove, skate and helmet joints off their pixels.
+Torso, thigh and shin lengths may scale together from 0.85 to 1.20. The scale stays at 1 when a longer bone does not remove a skate miss, and on an upright step it is also refused when the mean wrong-colour or IoU leaves the run-1 scores. Upright steps keep each facing's run-1 angles. Lying steps stay one pose.
+
+Means on the 18 frames. Run 1 is the joint refit. Run 3 is the shared pose before bone stretch. Joint misses are glove, skate and helmet joints more than 1 px off their own pixels.
 
 | | wrong-colour | silhouette IoU | side-view axis | joint misses |
 |---|---|---|---|---|
-| old (joint refit) | 0.287 | 0.786 | 25.5° | 1.94 |
-| new (one pose per step) | 0.626 | 0.523 | 6.5° | 1.50 |
+| run 1 | 0.287 | 0.786 | 25.5° | 1.83 |
+| run 3 | 0.626 | 0.523 | 6.5° | 1.50 |
+| this pass | 0.398 | 0.692 | 7.7° | 1.39 |
 
-The silhouette is worse: one pose cannot match eight drawings, and the placement prefers a joint on its pixels over the colour score. The axis is the lie. Frame 306 goes from 89.4° to 10.2° (root pitch +77°, face down) and frame 290 from 77.7° to 4.3° (root pitch −83°, face up). On 306 and on its east drawing (frame 314) both gloves land on the black hands and the helmet lands on the helmet. Both ankles miss the skate pixels: the bones are shorter than the side drawing, and the feet stay on the body line instead of dropping to the ice. `data/model_old_95pc.json` holds these poses. Sheets, each at most 1000 px wide, with the new joints drawn on the sprite: `docs/tilt/`.
+Run 1 is still ahead on wrong-colour and IoU. This pass is ahead of run 3 on both, and ahead of both on joint misses. Frame 25 is 0.414 / 0.693 against run 1's 0.414 / 0.700, with the same one glove miss. Frame 306 is 0.310 / 0.649 with one glove miss and both ankles on skate pixels; run 1 on that same north sprite is 0.233 / 0.793 with no joint miss. East drawing 314 of that pose still has both ankles off the skate pixels (the 20% cap does not cover both side drawings). Sheets: `docs/tilt/`.
 
-| frame | old wrong | old IoU | old axis | new wrong | new IoU | new axis | pitch | gloves | skates | helmet |
+This pass, per frame. Joint counts are glove, skate, helmet. Run 1's joint count is at the offset used for its colour score.
+
+| frame | r1 wrong | r1 IoU | r1 axis | r1 miss | wrong | IoU | axis | gloves | skates | helmet |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0 | 0.227 | 0.886 | 10.0° | 0.643 | 0.584 | 7.3° | −1° | 0 | 1 | 0 |
-| 5 | 0.289 | 0.801 | 6.8° | 0.704 | 0.431 | 7.3° | −1° | 0 | 2 | 0 |
-| 10 | 0.335 | 0.793 | 14.8° | 0.673 | 0.525 | 7.3° | −1° | 1 | 1 | 0 |
-| 15 | 0.511 | 0.656 | 16.1° | 0.734 | 0.488 | 7.3° | −1° | 1 | 1 | 0 |
-| 20 | 0.486 | 0.704 | 7.7° | 0.768 | 0.518 | 7.3° | −1° | 0 | 1 | 0 |
-| 25 | 0.414 | 0.700 | 6.3° | 0.640 | 0.512 | 7.3° | −1° | 0 | 1 | 0 |
-| 30 | 0.324 | 0.763 | 12.4° | 0.741 | 0.491 | 7.3° | −1° | 0 | 1 | 0 |
-| 35 | 0.254 | 0.814 | 5.9° | 0.674 | 0.488 | 7.3° | −1° | 0 | 2 | 0 |
-| 184 | 0.229 | 0.817 | 14.3° | 0.567 | 0.587 | 15.5° | −12° | 0 | 2 | 0 |
-| 288 | 0.196 | 0.858 | 23.8° | 0.347 | 0.664 | 6.0° | −48° | 0 | 0 | 0 |
-| 289 | 0.165 | 0.828 | 55.3° | 0.483 | 0.458 | 4.6° | −60° | 0 | 1 | 0 |
-| 290 | 0.246 | 0.772 | 77.7° | 0.686 | 0.424 | 4.3° | −83° | 1 | 2 | 1 |
-| 304 | 0.260 | 0.808 | 33.5° | 0.524 | 0.636 | 2.6° | +49° | 0 | 2 | 0 |
-| 305 | 0.296 | 0.790 | 72.9° | 0.570 | 0.526 | 9.2° | +54° | 0 | 0 | 0 |
-| 306 | 0.233 | 0.793 | 89.4° | 0.570 | 0.603 | 10.2° | +77° | 0 | 2 | 0 |
-| 312 | 0.254 | 0.703 | 7.4° | 0.686 | 0.476 | 2.6° | +49° | 1 | 0 | 0 |
-| 328 | 0.302 | 0.737 | 3.2° | 0.809 | 0.366 | 2.6° | +49° | 1 | 1 | 1 |
-| 369 | 0.150 | 0.920 | 0.8° | 0.442 | 0.636 | 0.8° | −19° | 0 | 0 | 0 |
+| 0 | 0.227 | 0.886 | 10.0° | 2 | 0.201 | 0.889 | 9.9° | 0 | 0 | 0 |
+| 5 | 0.289 | 0.801 | 6.8° | 3 | 0.311 | 0.793 | 7.1° | 0 | 0 | 0 |
+| 10 | 0.335 | 0.793 | 14.8° | 3 | 0.371 | 0.783 | 14.6° | 2 | 1 | 0 |
+| 15 | 0.511 | 0.656 | 16.1° | 3 | 0.496 | 0.665 | 15.9° | 2 | 0 | 1 |
+| 20 | 0.486 | 0.704 | 7.7° | 3 | 0.475 | 0.719 | 7.2° | 2 | 0 | 1 |
+| 25 | 0.414 | 0.700 | 6.3° | 1 | 0.414 | 0.693 | 6.3° | 1 | 0 | 0 |
+| 30 | 0.324 | 0.763 | 12.4° | 2 | 0.328 | 0.759 | 12.3° | 1 | 1 | 0 |
+| 35 | 0.254 | 0.814 | 5.9° | 3 | 0.247 | 0.812 | 5.9° | 1 | 1 | 0 |
+| 184 | 0.229 | 0.817 | 14.3° | 1 | 0.241 | 0.809 | 14.0° | 0 | 0 | 0 |
+| 288 | 0.196 | 0.858 | 23.8° | 1 | 0.367 | 0.711 | 6.5° | 0 | 0 | 0 |
+| 289 | 0.165 | 0.828 | 55.3° | 1 | 0.521 | 0.438 | 4.7° | 0 | 0 | 0 |
+| 290 | 0.246 | 0.772 | 77.7° | 1 | 0.666 | 0.410 | 4.3° | 1 | 2 | 1 |
+| 304 | 0.260 | 0.808 | 33.5° | 1 | 0.365 | 0.726 | 3.2° | 0 | 0 | 0 |
+| 305 | 0.296 | 0.790 | 72.9° | 1 | 0.433 | 0.598 | 9.2° | 0 | 0 | 0 |
+| 306 | 0.233 | 0.793 | 89.4° | 0 | 0.310 | 0.649 | 10.1° | 1 | 0 | 0 |
+| 312 | 0.254 | 0.703 | 7.4° | 4 | 0.743 | 0.458 | 3.2° | 1 | 1 | 0 |
+| 328 | 0.302 | 0.737 | 3.2° | 2 | 0.525 | 0.621 | 3.2° | 2 | 1 | 0 |
+| 369 | 0.150 | 0.920 | 0.8° | 1 | 0.150 | 0.920 | 0.8° | 0 | 0 | 1 |
 
-Every facing of a step is in the fit, so this pass has no held-out facing. Frame 314 is the east drawing of frame 306's step and has no pose of its own. The sheet `docs/tilt/frame_314_side_of_306.png` turns frame 306's pose onto that sprite: wrong-colour 0.668, IoU 0.377, axis 10.5°, gloves 0, skates 2, helmet 0. The joint-refit pose on the same sprite is 0.887 / 0.169 / 89.6°.
+Frame 314 is the east drawing of frame 306's step and has no pose of its own. The sheet `docs/tilt/frame_314_side_of_306.png` turns frame 306's pose onto that sprite: wrong-colour 0.603, IoU 0.397, axis 10.3°, gloves 0, skates 2, helmet 0. Run 1 on the same sprite is 0.887 / 0.169 / 89.6°.
 
 A goalie mesh was tried and not shipped. The skater template with a larger head (radius 4.2), posed on the eight `SPAgready` facings 406, 409, 412, 415, 418, 421, 424 and 427, scored 0.660 wrong-colour and 0.669 IoU. That is well behind the skater, and the pads and the catcher are not in the template. The viewer still shows no goalie mesh. The mask centre is on the review sheet.
 

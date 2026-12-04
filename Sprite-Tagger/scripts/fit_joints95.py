@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """One 3D pose per animation step, scored jointly on every facing.
 
-Bone lengths and radii stay at the Nov 2026 model. Root pitch (`lean`) may sit anywhere
+Leg and torso lengths may stretch together, from 85% to 120% of the Nov 2026
+length, and only as far as the skates require. Radii stay put. Root pitch (`lean`) may sit anywhere
 from -90 (face up) to +90 (face down). The facings of one SPA step share that whole pose.
 No facing is fit on its own, and no single view is allowed to set a limb's depth.
 
@@ -1054,19 +1055,144 @@ def solve_stick(x, f, d):
         toe = heel + (toe - heel) / np.linalg.norm(toe - heel) * 5
     return dict(heel=heel.tolist(), butt=butt.tolist(), toe=toe.tolist(), hand=gname)
 
-def seat_off(x, f, d):
-    """±3 px. Fewest glove, skate and helmet misses, then the closest joints."""
+# One scale for the whole step, shared by every facing. 1.0 is the Nov 2026 length.
+_BONE = ('Lt', 'Lth', 'Lsh')
+_SCALE_MIN, _SCALE_MAX = 0.85, 1.20
+
+def _apply_scale(x, scale):
+    z = np.array(x, float).copy()
+    for n in _BONE:
+        z[NI[n]] = float(x[NI[n]]) * float(scale)
+    return z
+
+def _hold_colour(x, views, fitted):
+    """Nudge the shared pose toward the sprites. A move that adds a glove, skate or helmet miss is refused."""
+    z = np.array(x, float).copy()
+
+    def rank(p):
+        _, report, _ = joint_misses(p, views)
+        gloves = sum(m['kind'] == 'glove' for m in report)
+        skates = sum(m['kind'] == 'skate' for m in report)
+        helmet = sum(m['kind'] == 'helmet' for m in report)
+        wrong = iou = 0.0
+        for f, d in fitted:
+            m, _, _ = score(p, None, f, d, (0.0, 0.0), search=0)
+            wrong += m['wrong']
+            iou += m['iou']
+        n = max(1, len(fitted))
+        return gloves, skates, helmet, wrong / n, -iou / n
+
+    cur = rank(z)
+    for step in (2.0, 1.0):
+        for n in ('tx', 'y0', 'zp', 'Ra1', 'Ra2', 'La1', 'La2'):
+            i = NI[n]
+            bz, bk = z, cur
+            for delta in (-step, step):
+                trial = z.copy()
+                trial[i] = float(z[i]) + delta
+                if n in ('tx', 'y0', 'zp') and abs(float(trial[i])) > 14:
+                    continue
+                if not anatomy_ok(trial):
+                    continue
+                key = rank(trial)
+                if key[0] > cur[0] or key[1] > cur[1] or key[2] > cur[2]:
+                    continue
+                if key[3:] < bk[3:]:
+                    bk, bz = key, trial
+            z, cur = bz, bk
+    return z
+
+def _stretch(x, views):
+    """Lengthen the torso and the legs together until the ankles stop getting closer to the skates.
+
+    The smallest scale that reaches that miss count wins, so a length stays at the base when
+    stretching does not put another ankle on a skate.
+    """
     best = None
+    for scale in np.linspace(1.0, _SCALE_MAX, 5):
+        z = _apply_scale(x, scale)
+        if abs(float(z[NI['lean']])) >= 45:
+            z = _place_head(z, views)
+        if not anatomy_ok(z):
+            continue
+        key, report = _key(z, views)
+        skates = sum(m['kind'] == 'skate' for m in report)
+        helmet = sum(m['kind'] == 'helmet' for m in report)
+        rank = (key[0], skates, helmet, abs(float(scale) - 1.0), key[3])
+        if best is None or rank < best[0]:
+            best = (rank, z, float(scale))
+    if best is None:
+        return x, 1.0
+    return best[1], best[2]
+
+def _upright_scales(fitted, base_xv, base_k, base_stick):
+    """One scale for an upright step. Each facing keeps its own run-1 angles.
+
+    Those drawings do not share one arm pose. A scale is kept only when it removes a skate
+    miss without moving the mean wrong-colour or IoU off the run-1 scores.
+    """
+    poses = {f: np.array(base_xv[base_k[f]], float) for f, _d in fitted}
+    sticks = {f: base_stick[base_k[f]] for f, _d in fitted}
+
+    def measure(scale):
+        gloves = skates = helmet = 0
+        wrong = iou = 0.0
+        for f, d in fitted:
+            z = _apply_scale(poses[f], scale)
+            m, off, _ = score(z, sticks[f], f, d, (0.0, 0.0), search=3)
+            _, report, _ = joint_misses(z, [(f, d)], {int(f): off})
+            gloves += sum(m['kind'] == 'glove' for m in report)
+            skates += sum(m['kind'] == 'skate' for m in report)
+            helmet += sum(m['kind'] == 'helmet' for m in report)
+            wrong += m['wrong']
+            iou += m['iou']
+        n = max(1, len(fitted))
+        return skates, gloves, helmet, wrong / n, iou / n
+
+    base_m = measure(1.0)
+    best = (base_m[0], base_m[1], base_m[2], 0.0), 1.0
+    for scale in np.linspace(_SCALE_MIN, _SCALE_MAX, 8):
+        if abs(scale - 1.0) < 1e-6:
+            continue
+        skates, gloves, helmet, wrong, iou = measure(float(scale))
+        if wrong > base_m[3] + 0.02 or iou < base_m[4] - 0.02:
+            continue
+        rank = (skates, gloves, helmet, abs(float(scale) - 1.0))
+        if rank < best[0]:
+            best = (rank, float(scale))
+    scale = best[1]
+    return {f: _apply_scale(p, scale) for f, p in poses.items()}, scale
+
+def seat_off(x, f, d, stick=None):
+    """±3 px. Fewest glove, then skate, then helmet misses. Colour breaks the remaining ties."""
+    raw, bestj = [], None
     for dy in range(-3, 4):
         for dx in range(-3, 4):
-            _, report, dist = joint_misses(x, [(f, d)], {int(f): (float(dx), float(dy))})
+            off = (float(dx), float(dy))
+            _, report, dist = joint_misses(x, [(f, d)], {int(f): off})
             gloves = sum(1 for m in report if m['kind'] == 'glove')
-            key = (gloves, len(report), dist)
-            if best is None or key < best[0]:
-                best = (key, (float(dx), float(dy)), report)
+            skates = sum(1 for m in report if m['kind'] == 'skate')
+            helmet = sum(1 for m in report if m['kind'] == 'helmet')
+            key = (gloves + skates + helmet, gloves, skates, helmet)
+            raw.append((key, dist, off, report))
+            if bestj is None or key < bestj:
+                bestj = key
+    best = None
+    for key, dist, off, report in raw:
+        if key != bestj:
+            continue
+        if stick is None:
+            colour = (dist,)
+        else:
+            m, _, _ = score(x, stick, f, d, off, search=0)
+            colour = (round(m['wrong'], 4), round(-m['iou'], 4), dist)
+        if best is None or colour < best[0]:
+            best = (colour, off, report)
     return best[1], best[2]
 
 def main():
+    prev = json.load(open(os.path.join(ROOT, 'data', 'fit_joints95.json')))
+    run3 = {int(r['frame']): r for r in prev.get('frames') or []}
     base_xv, base_stick, base_off = _load_baseline()
     base_k = {_FIT['frames'][k] - 1: k for k in range(len(_FIT['frames']))}
     steps = []
@@ -1089,21 +1215,34 @@ def main():
         if not fitted:
             continue
         x_base, src = _base_pose(st['views'], base_xv, base_k)
-        print(' %s  base frame %d  seed %s' % (st['name'], src,
-              '%.0f' % seed_lean(st['views']) if seed_lean(st['views']) is not None else '-'), flush=True)
-        x = fit_pose(st['views'], x_base)
-        _, report, _ = joint_misses(x, st['views'])
-        side_new = side_body_error(x, st['views'])
-        print('   lean %.1f  side-axis %s  joint misses %d' % (
-            x[NI['lean']], '-' if side_new is None else '%.1f' % side_new, len(report)), flush=True)
+        seed = seed_lean(st['views'])
+        upright = seed is None or abs(seed) < 35
+        print(' %s  base frame %d  seed %s  %s' % (st['name'], src,
+              '-' if seed is None else '%.0f' % seed,
+              'upright angles kept' if upright else 'one pose'), flush=True)
+        if upright:
+            posed, scale = _upright_scales(fitted, base_xv, base_k, base_stick)
+            x_shared = None
+        else:
+            x_shared, scale = _stretch(fit_pose(st['views'], x_base), st['views'])
+            x_shared = _hold_colour(x_shared, st['views'], fitted)
+            posed = {f: x_shared for f, _d in fitted}
+        print('   bone scale %.3f' % scale, flush=True)
         for f, d in fitted:
             k = base_k[f]
+            x = posed[f]
             old_x = np.array(base_xv[k], float)
             old_stick = base_stick[k]
-            new_stick = solve_stick(x, f, d) or old_stick
             m_old, _, here_old = framed_metrics(old_x, old_stick, f, d)
-            off_new, rep_new = seat_off(x, f, d)
-            m_new, _, _ = score(x, new_stick, f, d, off_new, search=0)
+            if upright:
+                # same stick and the colour offset, so a scale of 1 reproduces the run-1 scores
+                new_stick = old_stick
+                m_new, off_new, _ = score(x, new_stick, f, d, (0.0, 0.0), search=3)
+                _, rep_new, _ = joint_misses(x, [(f, d)], {int(f): off_new})
+            else:
+                new_stick = solve_stick(x, f, d) or old_stick
+                off_new, rep_new = seat_off(x, f, d, new_stick)
+                m_new, _, _ = score(x, new_stick, f, d, off_new, search=0)
             _, rep_old, _ = joint_misses(old_x, [(f, d)])
             side_old = side_body_error(old_x, st['views'])
             side_use = side_body_error(x, st['views'])
@@ -1112,20 +1251,26 @@ def main():
                 sprite_vec(f, 'body'), model_vec(tmpl.joints(x)[0], d, 'body'))
             xv[k] = x.tolist()
             stick_out[k] = new_stick
-            rows[k] = dict(frame=f, dir=d, tag='shared', step=st['name'],
+            r3 = run3.get(int(f))
+            rows[k] = dict(frame=f, dir=d, tag='upright' if upright else 'shared',
+                           step=st['name'], scale=round(float(scale), 3),
                            lean_old=round(float(old_x[NI['lean']]), 2),
                            lean_new=round(float(x[NI['lean']]), 2),
                            old=_pack(m_old, axis_old), new=_pack(m_new, axis_new),
+                           run3=None if r3 is None else r3.get('new'),
                            viol_old=len(rep_old), viol_new=len(rep_new),
                            viol=rep_new,
                            axis_here_old=None if here_old is None else round(float(here_old), 2),
                            axis_here_new=None if axis_new is None else round(float(axis_new), 2),
                            off=[round(float(off_new[0]), 1), round(float(off_new[1]), 1)])
-            print('   %4d  old %.3f/%.3f  axis %s  viol %d   new %.3f/%.3f  axis %s  viol %d' % (
+            ng = sum(m['kind'] == 'glove' for m in rep_new)
+            ns = sum(m['kind'] == 'skate' for m in rep_new)
+            nh = sum(m['kind'] == 'helmet' for m in rep_new)
+            print('   %4d  r1 %.3f/%.3f  axis %s  viol %d   new %.3f/%.3f  axis %s  g%d s%d h%d' % (
                 f, m_old['wrong'], m_old['iou'],
                 '-' if axis_old is None else '%.1f' % axis_old, len(rep_old),
                 m_new['wrong'], m_new['iou'],
-                '-' if axis_new is None else '%.1f' % axis_new, len(rep_new)), flush=True)
+                '-' if axis_new is None else '%.1f' % axis_new, ng, ns, nh), flush=True)
 
     rows = [r for r in rows if r is not None]
     held = []
@@ -1144,8 +1289,8 @@ def main():
                metric='wrong-colour / silhouette IoU (stick from its pixels), side-view body-axis error in degrees, and glove/skate/helmet joints off their pixels',
                old=old_m, new=new_m,
                beats=shape_beats, axis_beats=axis_beats,
-               frames=[{k: r[k] for k in ('frame', 'dir', 'tag', 'step', 'lean_old', 'lean_new',
-                                          'old', 'new', 'viol_old', 'viol_new', 'viol',
+               frames=[{k: r[k] for k in ('frame', 'dir', 'tag', 'step', 'scale', 'lean_old', 'lean_new',
+                                          'old', 'new', 'run3', 'viol_old', 'viol_new', 'viol',
                                           'axis_here_old', 'axis_here_new', 'off')}
                        for r in rows],
                held_out=held,
