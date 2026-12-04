@@ -2139,11 +2139,29 @@ base and the larger step to match. The "24 steps per second" of the 95 PC lineag
 | Range 0..n-1 | bits 8-23 of the seed x n >> 16 | n < 256: low byte of the word x n >> 8 (`randoma8`); n >= 256: 16-bit multiply (`randomd0A`) | bits 8-23 x n >> 16 |
 | Signed range | `randomd0s`: random(2n) - n, values -(n-1)..n-1 | `randomd0s` | not checked |
 | Seeding | from `HVcount` (the beam position) at Start press and demo start (`SetupStart`, `SetupDemo`) | not read | mixed with `VisTeam` and `HomeTeam` at the game intro; the seed is saved and restored in saved games |
-| Advanced per frame | not checked | `Gameloop` calls `RandomWord` once or twice every frame, before the logic | not checked |
+| Advanced per frame | no fixed call; only state-dependent calls (see below) | `Gameloop` calls `RandomWord` once or twice every frame, before the logic | yes: `DecayCrowdLevel` rolls every step while the crowd level is 0, plus state-dependent calls (see below) |
 
 Code. A port that wants repeatable replays needs a seed it controls; 94G and 95 PC share the same sequence for the same
 seed. 94S advances its generator every frame whether or not anything asks for a number, so 94S outcomes depend on the
-frame count; the other two were not checked for per-frame calls.
+frame count; 94G and 95 PC are traced below.
+
+**RNG calls per frame (94G and 95 PC).**
+
+| | 94G | 95 PC |
+|---|---|---|
+| Loop | `Gameloop` -> `DoGameFrame` once per vblank batch (`d7` = frames elapsed), `periodicevents`, `updateplayers` | `DoGameFrame`: `periodicevents`, `updateplayers`, `checkwindow`, `updatereplay`, once per step |
+| Unconditional `seed` use | none: `Gameloop`, `DoGameFrame`, `periodicevents`, `PenaltyManager`, sound and arena animation have no `randomd0` (the engine files with `randomd0` are `collide94`, `logic94`, `hockey94` (`ResetClock`), `middle94`, `onetimer94`, `scoreboard94`, `setup94`, `shootoutpath94`) | `DecayCrowdLevel` (from `periodicevents`, every step): `randomd0(0x10)` whenever `Crowdlevel` is 0 after the decay, so one call per step in a quiet arena |
+| Crowd | animation and the extra frame use `HVcount` (`updatecrowdf`), not the generator | the 20 rink-object slots: a free slot rolls `randomd0` when its timer runs out (spawn id, release delay); `updatecrowdf` once a second: `randomd0` for a crowd sound while the clock is stopped and `Crowdlevel` > `$258`; `Crowd_Noise` rolls 6 for pitch and pan when it runs |
+| Energy drain | `HVcount` & `$7F` (no call) | `EvadePlayers` `.sube`: `randomd0(0x80)` per accelerating skater per step (not the referee or goalies, clock running, line changes on) |
+| Computer puck carrier (`asspuckc`) | `chk4pass`: `randomd0` of `$10` + `spodds` every pass unless `threat` is set, and `randomd0(6)` for the target when it passes; `chk4shot` only when `Vcount` bit 1 is clear (human-team carriers always) | `chk4shot` then `chk4pass` (`asspuckc.c`), each returning at the first that acts; `randomd0(4)` for `temp3` |
+| Computer skaters | `check4check` rolls `randomd0` (range `$28` - `checking`, doubled with penalties on) each pass for a skater reached through `assnearest`, `asswingd` or `assfwatch`; `asswingo` and `asscentero` roll `randomd0s` only when `temp1` (a countdown of `aidef` frames) expires | `checkcheck`, `PassLaneChk`, `checkob` rolls, same pattern; not counted per step |
+| Per frame total | not constant: 0 with nobody carrying and nobody near the puck; otherwise 1 to several per pass | at least 1 per step in a quiet arena, more in play |
+
+Code. Two ports that must keep `seed`-dependent behaviour in step with the originals have to advance the generator the
+same way, which in 95 PC means the quiet-arena roll every step and in 94G means that a skipped (merged) frame also
+skips its rolls, because `DoGameFrame` runs once for `d7` frames. A port with its own seed does not need either: the
+gameplay does not depend on the number of calls, only on the distribution of each roll. The calls were counted from the
+code paths named, not run, and the computer-skater rows list call sites, not an exact per-frame number.
 
 ### Option spec: timing and random style
 
@@ -2573,7 +2591,7 @@ routine then takes him back. The 94G and 95 PC equivalents (if any) were not tra
 - **Phase 2, CPU AI:** whether the larger 0-30 scale of 94G makes a bonus point worth the same in play as in 94S and 95 PC; whether 94S and 95 PC skip human-controlled skaters before the timer; the 95 PC team-data bytes `td[0x2DC..0x2DF]` as the PK / PP / home / away settings (named from use); whether the 94G third-period test really inverts the intended half (the source comment says bug, the effect was read, not run); 94S third-period (`beq .2` on equal) wording of the source is "probably".
 - **Phase 2, controls:** whether any 94G code reads `pflags3` bit 6 through an address form the search missed; 94S and 95 PC use of Select / hot keys beyond those listed. Settled since: the PC timer tick rate (100 Hz PIT, 20 records a second), 94S pad sampling (once per NMI), and 94G goalie C and A (see [Who can control the goalie](#who-can-control-the-goalie)).
 - **Phase 2, rink and camera:** the 94S `updatescroll` row logic (graphics only) was not re-read; the 95 PC lift is settled (the `find3d` flip constant and horizontal offsets are settled in [Projection to the screen](#projection-to-the-screen)); 95 PC `yleader` for the referee case.
-- **Phase 2, timing and random:** the real frame rate of a Genesis or SNES frame that overruns (a measurement); 94S `randomd0s` and 94S `RandomWord` call counts per frame (read: `Gameloop` calls it once unconditionally and once in the song check); whether 94G and 95 PC call `randomd0` every frame; 95 PC `randomd0s`; the PC timer rate is from the PIT divisor in `InstallTimer` (not run).
+- **Phase 2, timing and random:** the real frame rate of a Genesis or SNES frame that overruns (a measurement); 94S `randomd0s` and 94S `RandomWord` call counts per frame (read: `Gameloop` calls it once unconditionally and once in the song check); (settled: 94G calls `randomd0` on no fixed path, 95 PC every step through `DecayCrowdLevel`, see [Random numbers](#random-numbers)); 95 PC `randomd0s`; the PC timer rate is from the PIT divisor in `InstallTimer` (not run).
 - **Settled, 95 PC `gameopts` bits 0, 4 and 5:** bit 0 has many consumers and is the penalties switch (`AddPenalty.c` line 19 returns when it is clear; `Bcheck.c`, `FallDown.c`, `QuickShotChk.c`, `checkob.c` line 485 and the asm tests at `bodycheck.asm` 733 / 832, `checking.asm` 332, `penalty.asm` 94 / 1965). Bit 4 is read only in `FallDown.c` (lines 130, 171: the injury branch needs it set) and `bodycheck.asm` lines 562 and 700, so it gates injuries (the dialog name is not in the code). Bit 5 is written and read by the three dialogs (`ExhOptsToBits`, `LeagueOptsToBits`, `ModeOptsToBits`) and has no `test` or `bt` in the C or asm (the asm only copies `gameopts` as a dword), so it has no effect in play that could be found.
 - **Phase 2, modes and options:** which boxes the 95 PC mode dialog (as opposed to the exhibition dialog) edits; the 94S series-length mechanism (not read); 95 PC mode state `exhstate` / `postate` contents.
 - **Phase 2, goalie decisions:** whether the 94G `HVcount` test is evenly distributed; the 94S computer goalie's "stack right / left" use.
@@ -2603,7 +2621,7 @@ the top.
 | Game modes and options | Partly done | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Option bits and 94S mode consumers done. Missing: the 94S series-length mechanism, 95 PC mode-state contents. |
 | Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Computer shot decision done above. Done: defending goalie, shootout scoring, `BA_Skater_Offset`. Missing: nothing found. |
 | Line changes and energy | Partly done | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Done: `CompLine` tables, 94S Auto for human teams, manual change box input. Missing: nothing found. |
-| Frame-rate and `d7` | Partly done | Done above: step source, `d7` scaling, clock steps, PAL handling, RNG per game. Missing: measured overrun rate on hardware, per-frame RNG calls in 94G and 95 PC. |
+| Frame-rate and `d7` | Partly done | Done above: step source, `d7` scaling, clock steps, PAL handling, RNG per game. Per-frame RNG calls in 94G and 95 PC done above. Missing: measured overrun rate on hardware (run-only). |
 | Crowd boost | Done | Done above: 94G `sflags8` bit 1 is always set, so the +2 applies always; 94S and 95 PC use the crowd for sound and graphics only. |
 | Puck physics | Partly done | Boards, glass and net frame done above. Missing: friction, gravity, puck-glue, post rebounds in game (not measured). |
 | Penalties and injuries | Partly done | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. Missing: 94S `AddPenalty2` effects. |
