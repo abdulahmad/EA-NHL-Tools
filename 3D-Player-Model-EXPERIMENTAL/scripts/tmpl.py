@@ -72,7 +72,13 @@ def joints(x,stick=None):
         J[sd+' ankle']=J[sd+' knee']+p['Lsh']*limb(sg,p[sd+'c1'],p[sd+'c2'])
     a1,a2=np.deg2rad(p['sa1']),np.deg2rad(p['sa2']);sd=np.array([np.cos(a1)*np.sin(a2),np.sin(a1),-np.cos(a1)*np.cos(a2)])
     J['stick heel']=J['R glove']-p['sB']*sd;J['stick butt']=J['R glove']+p['sA']*sd
-    b=np.deg2rad(p['sba']);J['stick toe']=J['stick heel']+p['sbl']*np.array([np.sin(b),0,np.cos(b)])
+    # The blade lies in the plane of the shaft and the spine, not in the horizontal plane.
+    n=np.cross(s,np.array([1.,0,0]))
+    if np.linalg.norm(n)<0.25: n=np.cross(s,np.array([0.,0,1.]))
+    n=unit(n); side=np.cross(n,sd)
+    if np.linalg.norm(side)<0.25: side=np.cross(np.array([0.,1.,0.]),sd)
+    side=unit(side); b=np.deg2rad(p['sba'])
+    J['stick toe']=J['stick heel']+p['sbl']*(np.cos(b)*side+np.sin(b)*sd)
     if stick:
         for k in ('heel','butt','toe'):J['stick '+k]=np.asarray(stick[k],float)
     return J,p

@@ -53,8 +53,8 @@ def _panel(sprite_f, pose_x, stick, d, pal, scale, off=None, zoned=False):
         m, off, joints = FJ.score(pose_x, stick, sprite_f, d, off, search=0)
     axis = FJ.ang_err(FJ.sprite_vec(sprite_f, 'body'), FJ.model_vec(joints, d, 'body'))
     if zoned:
-        pts, nrm, iL, iM, iD, _, _ = ZN.cloud(pose_x, stick)
-        idx = ZN.shade(nrm[:, 1], iL, iM, iD)
+        pts, nrm, iL, iM, iD, st, _, _ = ZN.cloud(pose_x, stick)
+        idx = ZN.shade(st, iL, iM, iD)
         im = MC.paint_idx(pts, idx, d, ax, ay, off, lab.shape, pal, scale)
     else:
         pts, cls, _ = FJ.build_pts(pose_x, stick)

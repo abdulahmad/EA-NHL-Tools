@@ -132,10 +132,10 @@ def export(fit):
             # Viewer axes: x = body x, y = body z, z = body y. The normal's z is up.
             N = np.stack([q['nrm'][:, 0], q['nrm'][:, 2], q['nrm'][:, 1]], 1)
             X = np.stack([P[:, 0], P[:, 2], P[:, 1] * ph], 1)
-            for a, b, iL, iM, iD in zip(X, N, q['iL'], q['iM'], q['iD']):
+            for a, b, iL, iM, iD, st in zip(X, N, q['iL'], q['iM'], q['iD'], q['step']):
                 pts.append([round(float(a[0]), 1), round(float(a[1]), 1), round(float(a[2]), 1),
                             round(float(b[0]), 2), round(float(b[1]), 2), round(float(b[2]), 2),
-                            int(iL), int(iM), int(iD)])
+                            int(iL), int(iM), int(iD), int(st)])
         models[str(f0)] = pts
     pal = J95.palette()
     doc['palette'] = [[int(c) for c in row] for row in pal]
@@ -143,8 +143,8 @@ def export(fit):
     doc['about'] = (
         'Viewer mesh for Views > Model. The Nov 2026 shape, pose frozen at the bone-stretch fit. '
         'Each point carries a light, medium and dark index from abdul_palette_complete.act. '
-        'Shade follows the surface normal: a face toward the ice uses the dark index. '
-        'Stripes are equal bands along the bone. 18 sprites. Sheets are in docs/tilt/.'
+        'A shade step around the body picks the index. Waist rows are 174-176, 171-173 and 168/169. '
+        'Tape is index 0. The stick lies in the plane of the spine. Sheets are in docs/tilt/.'
     )
     json.dump(doc, open(path, 'w'), separators=(',', ':'))
     open(path, 'a').write('\n')

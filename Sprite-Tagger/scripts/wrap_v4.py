@@ -163,16 +163,18 @@ def bands_of(parts, d):
 def missing_of(f, x, stick, d, off):
     lab = FJ.labels(f)
     ax, ay = FJ._OR[str(int(f))]
-    pts, nrm, iL, iM, iD, _, _ = Z.cloud(x, stick)
-    idx = Z.shade(nrm[:, 1], iL, iM, iD)
-    img = FJ.render(pts, idx, d, ax, ay, off, lab.shape)
+    pts, nrm, iL, iM, iD, st, _, parts = Z.cloud(x, stick)
+    idx = Z.shade(st, iL, iM, iD)
+    px = J95.sprite(f)
+    locked = np.concatenate([np.full(len(q['pts']), 'stick' in q['name']) for q in parts])
+    draw = Z.present(pts, idx, d, ax, ay, off, lab.shape, px, locked)
+    img = FJ.render(pts, draw, d, ax, ay, off, lab.shape)
+    tex_miss, ren_miss = Z.absent(idx, img, px)
     pts9, cls, _ = FJ.build_pts(x, stick)
     img9 = FJ.render(pts9, np.array(MC.CLASS_IDX, np.int16)[cls], d, ax, ay, off, lab.shape)
-    px = J95.sprite(f)
-    want = {int(v) for v in np.unique(px) if int(v) != 255 and int(v) not in SHADOW}
-    got = {int(v) for v in np.unique(img) if int(v) >= 0}
     got9 = {int(v) for v in np.unique(img9) if int(v) >= 0}
-    return sorted(want - got), sorted(want - got9)
+    want9 = {int(v) for v in np.unique(px) if int(v) != 255 and int(v) not in SHADOW}
+    return tex_miss, ren_miss, sorted(want9 - got9)
 
 
 def main():
@@ -182,7 +184,7 @@ def main():
     fit = json.load(open(os.path.join(ROOT, 'data', 'fit_joints95.json')))
     # The checker is the same on every pose. Measure it once, then the rings on every frame.
     x0 = np.array(fit['xv'][0], float)
-    _, _, _, _, _, _, parts0 = Z.cloud(x0, fit['stick'][0])
+    _, _, _, _, _, _, _, parts0 = Z.cloud(x0, fit['stick'][0])
     check_bad = checker(parts0)
     worst = 0.0
     fails = []
@@ -197,12 +199,13 @@ def main():
         worst = max(worst, w)
         for name, delta, inter in fl:
             fails.append((f, name, delta, inter))
-        miss, miss9 = missing_of(f, x, fit['stick'][k], d, tuple(r['off']))
+        tex_miss, ren_miss, miss9 = missing_of(f, x, fit['stick'][k], d, tuple(r['off']))
         m, _, _ = FJ.score(x, fit['stick'][k], f, d, tuple(r['off']), search=0)
-        rows.append(dict(frame=f, missing=len(miss), missing9=len(miss9),
+        rows.append(dict(frame=f, missing=len(ren_miss), missing_tex=len(tex_miss),
+                         missing9=len(miss9),
                          wrong=m['wrong'], iou=m['iou'],
                          stored_wrong=r['new']['wrong'], stored_iou=r['new']['iou'],
-                         miss_idx=miss))
+                         tex_idx=tex_miss, ren_idx=ren_miss))
     print('template bytes', nbyte, 'copy', byte_ok)
     print('swatches', swatch_ok)
     print('occupancy diff', occ, 'colour diff', colour, 'drawn', drawn,
@@ -215,15 +218,27 @@ def main():
     print('missing mean', round(miss_m, 2), 'nine-class mean', round(miss9_m, 2))
     score_ok = all(abs(r['wrong'] - r['stored_wrong']) < 1.5e-3 and abs(r['iou'] - r['stored_iou']) < 1.5e-3 for r in rows)
     print('nine-class matches stored', score_ok)
+    zones_ok = all(r['missing'] == 0 and r['missing_tex'] == 0 for r in rows)
+    print('every sprite zone in the texture and the render', zones_ok)
     for r in rows:
-        print('%4d  missing %2d  (nine %2d)  wrong %.3f/%.3f' % (
-            r['frame'], r['missing'], r['missing9'], r['wrong'], r['iou']))
+        print('%4d  texture %s' % (r['frame'], 'none' if not r['tex_idx'] else r['tex_idx']))
+        print('      render  %s' % ('none' if not r['ren_idx'] else r['ren_idx']))
+        print('      nine %2d  wrong %.3f/%.3f' % (r['missing9'], r['wrong'], r['iou']))
     out = dict(byte_ok=byte_ok, swatch_ok=swatch_ok, occupancy=occ, colour=colour,
                checker=check_bad, band_worst=worst, band_fails=len(fails),
                missing_mean=miss_m, missing9_mean=miss9_m, score_ok=score_ok,
                frames=[{k: r[k] for k in ('frame', 'missing', 'missing9', 'wrong', 'iou')} for r in rows])
     json.dump(out, open(os.path.join(ROOT, 'data', 'zone_round_a.json'), 'w'), indent=1)
-    ok = byte_ok and swatch_ok and occ == 0 and colour == 0 and occ_sub == 0 and crest_same and check_bad == 0 and not fails and score_ok
+    shade_path = os.path.join(REPO, 'sprite-textures', 'templates', 'derived', 'shade_v4.png')
+    shade_occ = -1
+    if os.path.exists(shade_path):
+        from PIL import Image
+        sh = np.asarray(Image.open(shade_path).convert('RGB'), int)
+        tpl = np.asarray(Image.open(TPL).convert('RGB'), int)
+        shade_occ = int(np.sum((~np.all(tpl == MAG, axis=2)) != (~np.all(sh == MAG, axis=2))))
+    print('shade occupancy diff', shade_occ)
+    ok = (byte_ok and swatch_ok and occ == 0 and colour == 0 and occ_sub == 0 and crest_same
+          and check_bad == 0 and not fails and score_ok and shade_occ == 0 and zones_ok)
     if not ok:
         sys.exit(1)
     print('ROUND A CHECKS PASS')

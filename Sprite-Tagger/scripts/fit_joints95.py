@@ -1041,19 +1041,85 @@ def solve_stick(x, f, d):
         if best is None or dist < best[0]:
             best = (dist, name, t, h + t * axis)
     _, gname, t, q2 = best
-    w = _depth(Jn[gname], d)
+    G = np.asarray(Jn[gname], float)
+    spine = np.asarray(Jn['spine'], float)
+    nrm = np.cross(spine, np.array([1.0, 0.0, 0.0]))
+    if np.linalg.norm(nrm) < 0.25:
+        nrm = np.cross(spine, np.array([0.0, 0.0, 1.0]))
+    nrm = nrm / max(float(np.linalg.norm(nrm)), 1e-9)
 
     def up(q):
-        return _lift(float(q[0] - ax), float(q[1] - ay), w, d)
+        # Depth varies so the point lies in the plane of the spine. A screen-vertical
+        # shaft then stays in that plane instead of standing up.
+        return _lift_plane(float(q[0] - ax), float(q[1] - ay), nrm, G, d)
 
     heel, butt = up(h), up(b)
-    # the shaft point nearest the glove projection becomes the glove point
-    shift = Jn[gname] - up(q2)
+    shift = G - up(q2)
     heel, butt = heel + shift, butt + shift
-    toe = up(s['toe']) + shift if s['toe'] is not None else heel + np.array([0.0, 0.0, 3.0])
+    heel, butt = _toward_spine(heel, butt, G, spine, d, ax, ay)
+    if s['toe'] is not None:
+        toe = up(s['toe']) + shift
+    else:
+        side = np.cross(nrm, butt - heel)
+        if np.linalg.norm(side) < 1e-6:
+            side = np.array([0.0, 1.0, 0.0])
+        toe = heel + side / np.linalg.norm(side) * 3.0
     if float(np.linalg.norm(toe - heel)) > 5:
         toe = heel + (toe - heel) / np.linalg.norm(toe - heel) * 5
     return dict(heel=heel.tolist(), butt=butt.tolist(), toe=toe.tolist(), hand=gname)
+
+
+def _toward_spine(heel, butt, G, spine, d, ax, ay):
+    """Pull the shaft toward the spine, but not by more than 2 px on this frame.
+
+    The drawing often sits off the spine. Closing that whole gap would move the
+    shaft off its pixels. Two pixels is as far as this step reaches.
+    """
+    shaft = butt - heel
+    L = float(np.linalg.norm(shaft))
+    if L < 1:
+        return heel, butt
+    u = shaft / L
+    sp = np.asarray(spine, float)
+    sp = sp / max(float(np.linalg.norm(sp)), 1e-9)
+    if float(np.dot(u, sp)) < 0:
+        sp = -sp
+    ang = math.degrees(math.acos(float(np.clip(abs(np.dot(u, sp)), -1, 1))))
+    if ang <= 14:
+        return heel, butt
+
+    def screen(P):
+        sx, sy, _ = project(np.asarray(P, float).reshape(1, 3), d)
+        return np.array([float(sx[0] + ax), float(sy[0] + ay)])
+
+    h0, b0 = screen(heel), screen(butt)
+    tt = float(np.clip(np.dot(G - heel, shaft) / (L * L), 0, 1))
+    best = (heel, butt)
+    for a in np.linspace(0.05, 1.0, 20):
+        direc = u * (1 - a) + sp * a
+        direc = direc / np.linalg.norm(direc)
+        nh = G - tt * L * direc
+        nb = G + (1 - tt) * L * direc
+        move = max(float(np.linalg.norm(screen(nh) - h0)), float(np.linalg.norm(screen(nb) - b0)))
+        if move > 2.05:
+            break
+        best = (nh, nb)
+        nang = math.degrees(math.acos(float(np.clip(abs(np.dot(direc, sp)), -1, 1))))
+        if nang <= 14:
+            break
+    return best
+
+
+def _lift_plane(sx, sy, nrm, G, d):
+    """The 3D point that projects to (sx, sy) and lies in the plane through G."""
+    th = math.radians(45 * d)
+    c, s = math.cos(th), math.sin(th)
+    cp, sp = math.cos(math.radians(PHI)), math.sin(math.radians(PHI))
+    A = np.array([sx * c, -sy / cp, sx * s], float)
+    B = np.array([-s, -sp / cp, c], float)
+    denom = float(np.dot(nrm, B))
+    w = _depth(G, d) if abs(denom) < 1e-5 else float(np.dot(nrm, G - A) / denom)
+    return A + w * B
 
 # One scale for the whole step, shared by every facing. 1.0 is the Nov 2026 length.
 _BONE = ('Lt', 'Lth', 'Lsh')

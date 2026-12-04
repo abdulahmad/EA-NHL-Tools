@@ -16,7 +16,8 @@ function mvRender(ctx,pts,yaw,sq,scale,cx,cy,W,H){const t=yaw*Math.PI/180,c=Math
   for(const q of pts){const w=-q[0]*n+q[1]*c,x=q[0]*c+q[1]*n,y=-q[2]-sq*w,dep=w-sq*q[2];
     const px=Math.floor(x*scale+cx),py=Math.floor(y*scale+cy),sp=scale>1?4:1;if(px<0||py<0||px>=W-1||py>=H-1)continue;
     let col,sh=1;
-    if(q.length>=9&&MV.data&&MV.data.palette){const up=q[5],idx=up>0.35?q[6]:up<-0.35?q[8]:q[7];col=MV.data.palette[idx]||[0,0,0]}
+    if(q.length>=10&&MV.data&&MV.data.palette){const st=q[9]|0,idx=st<=0?q[6]:st>=2?q[8]:q[7];col=MV.data.palette[idx]||[0,0,0]}
+    else if(q.length>=9&&MV.data&&MV.data.palette){const up=q[5],idx=up>0.35?q[6]:up<-0.35?q[8]:q[7];col=MV.data.palette[idx]||[0,0,0]}
     else{sh=.45+.55*Math.max(0,q[3]*L[0]+q[4]*L[1]+q[5]*L[2]);col=MV_COLS[q[6]|0]||[255,0,255]}
     for(let a=0;a<sp;a++)for(let b=0;b<sp;b++){const k=(py+a)*W+px+b;if(dep>=z[k])continue;z[k]=dep;d[k*4]=Math.min(255,col[0]*sh);d[k*4+1]=Math.min(255,col[1]*sh);d[k*4+2]=Math.min(255,col[2]*sh)}}
   return img}
