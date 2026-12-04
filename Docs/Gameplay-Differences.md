@@ -1983,7 +1983,7 @@ The bonuses reach these ratings (the same set in all three, apart from the notes
 | `passacc` | PP, home | PP, home | PP, home |
 | `spodds` | 2 x third | 2 x third | 2 x third |
 | `legstr`, `legspd`, `shotspd`, `endurance`, `aggress` | none (hot / cold only) | none (hot / cold only) | none (and no hot / cold) |
-| `weight` | none, no hot / cold | not checked | none |
+| `weight` | none, no hot / cold | none, no hot / cold (`setplayer.asm` lines 184-188: high nibble x 8, stored as is) | none |
 
 Code. 95 PC lowers `legspd` and `legstr` by `min(rating, 3)` for every skater and goalie (`changeplayer.c`, the
 `d = p->legspd < 3 ? ...` lines); no such step was found in the console `setplayer` routines. 94G rebuilds the rating on a 0-30 scale and clamps to `$1E`
@@ -2141,7 +2141,7 @@ The camera follows a target: the puck carrier (or the puck when loose), plus a l
 | | 94G | 94S | 95 PC |
 |---|---|---|---|
 | Target y | carrier `Ypos` + `Yvel` / 128 + `yleader` | the same | carrier `Ypos` + `Yvel` / 256 + `yleader` |
-| `yleader` | grows toward the attacked end by 2 x `d7` per call, limit +-`$32` (50) | limit +-50 (a step variable named `impactstep` in the label comments; amount not read) | +-2 per call toward the attacked end, limit +-`0x32`; when the referee carries the puck it is set to -`Yvel` / 256 |
+| `yleader` | grows toward the attacked end by 2 x `d7` per call, limit +-`$32` (50) | limit +-50 by `impactstep` per call, which `Gameloop.asm` sets to 2 x `d7` (lines 27-37), so the same rate as 94G (`checkwindow.asm` lines 14-33) | +-2 per call toward the attacked end, limit +-`0x32`; when the referee carries the puck it is set to -`Yvel` / 256 |
 | Dead zone | y within -10..+10 of `Vpos`; x within -40..+40 of `Hpos` | the same (`$FFF6`, `$000A`, `$FFD8`, `$0028`) | `ym` = 10, `xm` = `0x28` = 40 (0 at a faceoff dot) |
 | Scroll limits | `Vpos` -200 to `$100` (256); `Hpos` +-`$3C` (60) | `Vpos` -199 to `$100`; `Hpos` +-60 | `camy` -188 (`-0xBC`) to 236 (`0xEC`); x target within +-`0x20` (32) of `camx` per step |
 | Step | distance / 16, at least 1 | distance / 16, at least 1 (the comment says 8) | distance / 16 (/ 8 when the carrier skates fast, `Yvel` over 100 toward the goal), at least 1; capped at `0x20` per step in y (play stopped) and x |
