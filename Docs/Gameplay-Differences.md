@@ -1438,8 +1438,7 @@ Files: 94G `src/engine/logic94.asm` (`faceoffinput`, `assfaceoffpl`, `puckfaceof
 Code. The source comments on the 94G and 94S computer-stance code say "1 in 8 take the alternate stance"; the code does
 the opposite (7 in 8 take the ready stance while the timer is over `$10`). Because the roll is taken once, a
 computer centre has no frame-by-frame chance of drawing early in 94G and 94S. The 95 PC wait counter makes the home
-centre draw 20 steps after the visitor on average (home 40, visitor 20 to 29), but the decompiled C sets `pflags2` bit 1 before the
-branch, so whether the countdown can run to zero is not settled (Unverified).
+centre draw 20 steps after the visitor on average (home 40, visitor 20 to 29), and the countdown runs once per finished animation, not once per frame, so it does reach zero (settled in Unverified / open; the length of one loop in steps was not read, so the wait in seconds is not given).
 
 Formation. The 6 skaters (or 5, or 4 when someone is in the box) are placed at slots from a table indexed by the
 number on the ice:
@@ -1521,9 +1520,8 @@ All three build a "save side" value (low or high puck by `Zpos` <= 8, left or ri
 flip). 94G and 94S also build `d1` = goalie save attribute + 15 from `GGSleft`, `passacc`, `spodds` or `endurance`
 (`.list`), and 94G indexes the frame tables `.list2` and `.list3` (2 bits per quadrant per goalie frame, values 0-3)
 with it. In the code read, neither the attribute sum nor the table value is compared with a random number, so they
-do not decide anything in `puckgoalie`; 95 PC has the side value only. That reading is Inferred (the values are
-overwritten before any test), and the lineage pages describe save rolls for 93G to 94 PC that these routines do not
-show. Listed in [Unverified / open](#unverified--open).
+do not decide anything in `puckgoalie`; 95 PC has the side value only. That is settled for both: in 94G both registers are overwritten before any read on every path (`collide94.asm` lines 2262-2340), and in 94S `d1` (`GGSleft` etc. + 15, `puckgoalie.asm` lines 46-66) is only reassigned at `.6` (the puck-goalie y difference) and `.9` never reads it (lines 142-207), so nothing tests the sum. The lineage pages describe save rolls for 93G to 94 PC that these routines do not
+show.
 
 `goaliesave` in 94G (`logic94.asm`) picks the animation for a puck about to cross the goal line: glove, stack, kick,
 high shoulder or stick save by the puck's direction relative to the goalie's facing, its height (`puckz` > 8 or
