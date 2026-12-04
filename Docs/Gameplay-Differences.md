@@ -32,6 +32,8 @@ Short form of the sections below. "-" means not found in the code searched.
 | CPU goalie pull, goals behind | exactly 2 | 1 or 2 | 1 or 2 |
 | Pause menu | Change Goalie, Record Holders | Def. Control, Exit Game | not read |
 | Minor penalty length | 2 min | not read | not read |
+| Penalty roll (`checkagr`) | ((40-A)/2) x 13 | (20-A) x 16 | (20-A) x 16, many modifiers |
+| Foul on a breakaway | penalty form of the foul | automatic penalty shot | automatic penalty shot (`QuickShotChk`) |
 
 
 ## How to read this page
@@ -570,6 +572,105 @@ A value `menu_style` selects which rows are shown: Change Goalie / Record Holder
 Control / Exit Game / Crowd Level (SNES). Defence control needs the `defcontrol` flag and the L / R button
 handlers; Change Goalie needs `tmgoalie` and `setpersonel`. These are optional extras, not rules.
 
+## Checking, holds and the penalty roll
+
+Scope: the contact routines that decide whether a hit, hold or trip is called, and the penalty-shot trigger. Fall
+animation odds (`FallDown`), the interference rule (`checkint`) outside 94G, and board-check triggers are still in the
+[Gap list](#gap-list-phase-2). Files: 94G `src/engine/collide94.asm` (`CCStart`, `checkagr`, `holdcheck`, `Bcheck`,
+`PenShotChk`); 94S `src/routines/collide/{checkcheck,checkagr,holdcheck,Bcheck}.asm` and
+`src/routines/penalty/PenShotChk.asm`; 95 PC `src/engine/checking/{checkagr,checkcheck}.c`,
+`src/engine/bodycheck/{holdcheck,Bcheck}.c` and `src/engine/penalty/QuickShotChk.c`.
+
+Notation: `aggr`, `chk`, `legstr` are the player's aggression, checking and agility bytes. A "human" player is one
+the pad controls (94G `pfjoycon`, 94S `playerpad` >= 0, 95 PC `pflags` bit 3). `randomd0(n)` is 0 to n - 1. 94G
+rating bytes appear to be on a doubled scale compared with 94S (the 94G Bcheck constants are $20 / $18 against
+94S's $10 / $0C); that reading is Inferred, so the tables give the code constants and do not equate them.
+
+### The aggression roll (`checkagr`)
+
+Every penalty from contact is a roll of `checkagr`; the caller calls the penalty when the result is at or below a
+cut-off. A low range means more penalties.
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Range before modifiers | ((40 - aggr) / 2) x 13 | (20 - aggr) x 16 | (20 - aggr) x 16 |
+| Human checker | x 2 | x 2 | x 2 |
+| Puck within $28 in x and y | / 2 | / 2 | / 2 |
+| Overtime (`gsp` > 2) | - | - | x 8 |
+| Without `fullot` | - | - | x 2 |
+| Opponent short-handed | - | - | x 4 per man up to 2 (x 16 at two men) |
+| During a delayed-penalty call (`gmode` bit 3) | - | - | x 4 against the team without the puck |
+| Final scaling | - | - | x 1.5 |
+| Breakaway victim | Re-roll in 8 / 7 / 4 / 3 by distance from the goal line (y over $75, $3A, $2C) | - | - |
+| Other team has a delayed penalty | Result forced to $7F (no penalty) | - | see delayed-penalty row |
+| Call when result is | <= 4 charge / slash, <= 3 rough, <= 6 hold, <= 4 trip | = 0 for charge / rough / hold, < 5 for trip | <= 4 charge, <= 3 rough, <= 6 hold, <= 4 trip |
+
+Code. Worked example, aggression 0, computer player, away from the puck, no modifiers: the charge roll hits 5 in
+260 (1.9%) in 94G, 1 in 320 (0.3%) in 94S, and 5 in 960 (0.5%) in 95 PC without `fullot` (5 in 480, 1.0%, with it).
+The 95 PC header calls the roll a "fight penalty" roll and says "x8 after the second period"; the code tests
+`gsp > 2`, which is overtime, and the code is what is described here.
+
+### The hit (`CCStart` / `checkcheck`)
+
+A skater in the burst animation who touches another skater picks a check animation; for a hit on a skater the
+strength decides whether the victim falls or the hitter may be penalised.
+
+| | 94G (`CCStart`) | 94S (`checkcheck.asm`) | 95 PC (`checkcheck.c`) |
+|---|---|---|---|
+| Minimum impact | $14 | $20 | $14 (`force`) |
+| Hit strength | $78, $F0 for a human checker; plus victim weight minus checker weight, halved | $78; same weight terms, halved | $A0 if the checker is human, $64 if not; $78 when the pair differ; same weight terms |
+| Victim's impact subtracted | yes | yes | yes |
+| Strength <= 0 or `pf3wall` | victim falls, then the roughing roll | victim falls, then the roughing roll | the fall branch (below) |
+| Otherwise | `randomd0(strength)` against `chk` / 2: above it, a charging roll and **no fall**; at or below, the fall branch | `randomd0(strength)` against `chk`: at or above it, the charging roll and no fall; below, the fall branch | `randomd0(strength)` above `chk`: charging roll (not on the referee, not highlight) and no fall; else the fall branch |
+| Charging penalty | Charging or Slashing by `HVcount` bit 1, with `PenShotChk` | Same pair by `seed+1` bit 1, **no** `PenShotChk` | 0x0C or 0x0B by `randomd0(2)` |
+| Fall branch penalty | Roughing or Cross Check by `HVcount` bit 1 when the roll is <= 3 | Roughing pair when the roll is 0 | Roll <= 3: by chance Cross-check pair (0x13 / 0x0E when the checker is in the cross-check animation), 0x19 (when `impact` > $23, 1 in 4), or 0x15 / 0x0D |
+| Boarding | not in `CCStart` | not in `checkcheck` | 0x17 when `impact` > $23, both players face the boards (`FacingBoards`) and the roll is under $14 |
+| Referee hit | no rule found | no rule found | Every third hit on the referee: penalty 0x16 |
+| Fight chance after whistle | `impact` set to $100 when the clock is stopped | same | same (`gmode` bit 0) |
+
+Code. 95 PC's hit animation is also chosen differently: a random number under $14 (victim near the side boards
+or behind the net) or $1E below the checker's aggression selects animation `$ED7` when the victim is in front and
+nearly still; the consoles use the facing table only (`checkinglist`). Penalty numbers 0x0B-0x12 in 95 PC follow 94G's
+numbering (`Penaltylist` offset / 2: charging 0x0B, slashing 0x0C, roughing 0x0D, cross check 0x0E, hooking 0x0F,
+tripping 0x10, interference 0x11, holding 0x12); 0x13-0x17, 0x19 and 0x1A are 95 PC additions whose names were not
+mapped (see open items).
+
+### Holds, hooks and trips
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Hold / hook roll | `checkagr` <= 6: Holding after `SPAHold2`, Hooking after `SPAhook2` | `checkagr` = 0: Holding (`#$28`) or Hooking | `checkagr` <= 6: 0x12 after `SPAHold2`, else 0x0F |
+| Not on | goalies, fighters, locked animations | goalies, locked animations | locked / held players, the referee, non-skaters |
+| Sweep check (`Bcheck`) human-only gate with penalties off | `randomd0($20 + chk - legstr)` (minus 2 with the crowd boost) must be >= $18 | `randomd0($10 + chk - legstr)` must be >= $0C | `randomd0(chk + $10 - legstr)` must be >= 12 |
+| Trip roll | `checkagr` <= 4: Tripping | `checkagr` < 5: Tripping | `checkagr` <= 4: 0x10 |
+| Direction | victim within one step of the hitter's facing | same | same |
+
+Code. In every game the victim of a sweep check falls first, then the roll is taken for the penalty on the hitter.
+
+### Penalty shots from contact
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Trigger | A penalty roll succeeds and the victim is on a breakaway (`pf3break`) with no shot pending (`PenShotChk`): the penalty becomes its penalty-shot form (7 forms, minutes $FF) | Any hold, sweep check or fall-branch hit on the **puck carrier on a breakaway** (`breakaway`, `CheckBreakaway`) is a penalty shot (`PenShot`), with **no** penalty roll | Any hold, sweep check or fall-branch hit on a human-side puck carrier who is skating at the goal and facing it, with an open lane and a goalie in net (`QuickShotChk`, within |y| <= $E4) is a penalty shot (penalty 0x1A), with **no** penalty roll, only if penalties are on |
+| Limit | one at a time (`BA_PS_flags`) | one at a time (`BA_Sktr_SCnum`) | one at a time (`penshotplayer`) |
+| After a hold | puck stays | puck stays | puck set loose (`puckc` = -1) and the holder's `nopuck` = $20 |
+
+Code. 94G's `PenShotPenalties` indexing is flagged in [Unverified / open](#unverified--open).
+
+### Option spec: checking style
+
+A value `check_style` of GENESIS, SNES or PC selects (names are the disassembly labels):
+
+1. **Roll range** in `checkagr`: the three formulas above, with the 95 PC modifiers only in PC style. Rating bytes
+   need a per-game scale if the port shares one rating file.
+2. **Call cut-offs:** per the last row of the first table.
+3. **Hit:** minimum impact ($14 / $20 / $14), strength constants and the `chk` comparison (half rating in GENESIS).
+4. **Penalty shot:** GENESIS = penalty form on a successful roll; SNES = automatic on any foul against a breakaway
+   carrier; PC = automatic when `QuickShotChk` holds. All three need the "no shot pending" guard.
+5. **PC-only rules:** boarding (0x17), referee hits (0x16), the 0x19 and cross-check variants.
+6. **Test:** with a seeded RNG, replay 10,000 contacts per style at aggression 0 and 10 and assert the call rates
+   against the table; assert that a hold on a breakaway carrier gives a penalty shot with no roll in SNES and PC.
+
 ## Penalty table (94G)
 
 `Penaltylist` (`src/tables94.asm`) gives each penalty a slow-down time (half seconds) and a minutes byte; the
@@ -602,6 +703,9 @@ once when the guilty team has it. 94S and 95 PC penalty lengths were not read.
   `PenInterference`) are at `$16`-`$22`. That would send a Charging call to the Slashing penalty-shot form, and so
   on. Either the table is one entry early in the source or the lookup adds an offset; needs a trace or an
   emulator run.
+- **95 PC penalty numbers** 0x13-0x17, 0x19, 0x1A: their names and minutes (the 95 PC penalty table was not read).
+- **94S penalty lengths** and the 94S `AddPenalty2` effects.
+- **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
 - **94S icing wave-off** trigger (the `updateplayers.asm` loop entry).
 - **Icing faceoff spot** in 94S and 95 PC.
 - **Timeout in 95 PC:** only a text and label search of `src/` was done.
