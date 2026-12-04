@@ -2298,7 +2298,7 @@ the rows above for each style.
 | Flag set | `doshot` (`logic94.asm` line 1922): `sf2shot` when the shooter has the puck or is shooting a one-timer | `doshot.asm` (`sf2shot`) | `gmode2` bit 4 (93G `sf2shot`), set at the shot start |
 | Counted by `ChkShotStat` | puck hits the goalie (`collide94.asm` 2282, 2125 on a goalie touch), a post or bar deflection (1174), a goal (1255, 1364) | `Goal`, `checkgoal`, `puckglue` (goalie made a save), `puckgoalie` | `findpc` (goal), `puckglue`, `puckgoalie` |
 | Counted once | the call clears `sf2shot` first (`bclr`) | `trb sflags` | `gmode2 &= ~0x10` |
-| Not counted | clock stopped (`gmclock`) or highlight | `gmclock` set | replay (`gmode` bit 0 or 4); a shot going away from the shooter's attacking goal |
+| Not counted | clock stopped (`gmclock`) or highlight | `gmclock` set | `gmode` bit 0 (nothing counted); a shot going away from the shooter's attacking goal; in a replay (`gmode` bit 4) only the crowd rises |
 | Cleared otherwise | `logic94.asm` line 6646 when another player takes the puck (assist update) | not read | not read |
 | Also | a second path (`sflags4` bit 0) counts for the last scorer | none found | `ChkOffsides` calls `CountShotOnGoal` when the puck crosses the blue line (AI flag `shotongoal`, not the stat) |
 
