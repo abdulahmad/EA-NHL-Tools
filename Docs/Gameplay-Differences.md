@@ -771,8 +771,8 @@ pass or shot press (`BA_PS_flags` bit 5) and ends the attempt when it runs out, 
 Code. A 94S pass is therefore not the 94G / 95 PC pass at a different scale: the speed comes from the distance, the
 rating only adds jitter, and the lift is proportional to distance. A 95 PC pass keeps the 94G solve but lowers and
 randomises the lift for longer passes (a 12-step pass gets 6-11 instead of 12). Who takes the pad after a skater's
-pass: 94G `passto` moves it to the receiver for a human passer (`setc1player` / `setc2player`); the 94S and 95 PC
-equivalents were not traced.
+pass is settled in [Control hand-off after a skater's pass](#control-hand-off-after-a-skaters-pass): it moves at pickup, not
+at the pass.
 
 ### Option spec: pass style
 
@@ -1988,6 +1988,38 @@ rule (no pass, or only a drop pass), the goalie-passer lane distances (PC only) 
 (PC only). **Test:** with `threat` = 0, `spodds` = 0 and 100000 seeded calls count the pass starts: 81 %, 56 % and 62 %
 within 1 %; with offsides on put a receiver across the blue line and assert 94G / 94S refuse and 95 PC passes only when the drop-pass test holds.
 
+### Control hand-off after a skater's pass
+
+Files: 94G `src/engine/logic94.asm` (`passtoa0`, `asspassrec`, `doinput`), `src/engine/collide94.asm`
+(`.setd0player` in `puckglue`); 94S `src/routines/logic/puck/dopass.asm`, `assignments/asspassrec.asm`,
+`collide/puckglue.asm`, `logic/PuckCarrierPad.asm`, `logic/AssignPadIfFree.asm`; 95 PC `src/engine/pass/passtoa0.c`,
+`pass/dopass.c`, `input/doinput.c`, `puckphys/puckglue.c`, `goal/GiveControl.c`. Only a goalie's pass moves a pad at the
+moment of the pass (see [Computer pass choice](#computer-pass-choice-chk4pass-and-the-control-hand-off)). For a skater's
+pass the pad moves later:
+
+| Moment | 94G | 94S | 95 PC |
+|---|---|---|---|
+| At the pass | `passtoa0`: `passReceiverPlayerNum` = receiver, receiver gets assignment `$13` (`apassrec`); no pad change | `dopass` stores the passer's pad in `passpad` for his team; the receiver gets `asspassrec` | `passtoa0`: `passplayer` = receiver, assignment `$13`; no pad change |
+| Receiver's assignment, receiver already under a pad | `asspassrec` ends at once (`pfjoycon` set); control of a one-timer goes through `doinput_onetimer` / `assonetimer` with `inputjoy` = the pad | pad owner presses A (`$0080`) for `onetimerreq`, or B to leave | `asspassrec` hands over to `assonetimer` at once |
+| Receiver without a pad | waits (`temp4` counter, `pfdoff` set); the computer may start a one-timer when his team has no pad, in the attacking zone (1 in 8 outside it, `randomd0(8)`) | waits `passwait`; a one-timer starts at random (half the time, bit 7 of `RandomWord`) only when his team has no pads and only beyond the blue line | waits until the puck is slow; the computer may arm a one-timer (`OneTimerChk`) only when neither pad is on his team |
+| Human presses the one-timer button while the pass is in flight | `doinput_onetimer`: `assreplace` of `assonetimer` (`$23`) on the receiver; the pad stays on the passer | A: `onetimerreq` and `AssignPadPlayer` to the receiver | C: the pad is moved to the receiver at once with `restorepl`, `onetimerflag` = 1 |
+| Receiver takes the puck | `puckglue` (`collide94.asm` `.setd0player`): nothing if a pad already has him; else the pad of his team (`cont1team` / `cont2team`; pads 3 and 4 are also checked when present) switches to him, pad 2 first if `lastplayer` is pad 2's player | the pad saved in `passpad` goes to him if he is the intended receiver (`AssignPadIfFree`); any other pickup: `PuckCarrierPad` gives the next pad of his team in turn (`puckpadnext`), if he has none | `puckglue` calls `GiveControl`: the same rule as 94G (pad 2 first when `lastplayer` is pad 2's player), through `restorepl` |
+| Missed pass, picked up by the opponent | the same pickup rule for the new carrier's team | the same | the same |
+
+Code. The 94G and 95 PC rule picks the pad by team and `lastplayer`: pad 2 if `lastplayer` is pad 2's player, else pad 1
+(when his team is that pad's team). A pass therefore comes back to the pad that threw it, but a loose puck picked up by a
+pad-less teammate always goes to pad 1, whoever was last. 94S ties the intended receiver to the passer's pad through
+`passpad`, and for every other pickup rotates between the team's pads (`puckpadnext`). The difference shows only with two
+pads on one team. The 94G `pflags3` bit-6 write in `passto` is for a goalie pass only (the receiver is not joystick
+controlled), so a skater's pass never sets it.
+
+Option spec addition: `pass_handoff_style` = `94g` | `94s` | `95pc` selects the pickup rule (team and `lastplayer`, or
+`passpad` with rotating pads) and whether the one-timer button moves the pad at once (PC, 94S) or only the assignment
+(94G). **Test:** two pads on the home team, a computer teammate loses the puck and a pad-less teammate picks it up twice in a row;
+assert pad 1 both times for `94g` / `95pc`, and pad 1 then pad 2 (rotation) for `94s`. Then pad 2 passes to a free
+player; assert pad 2 takes him in all three.
+
+
 ## Shot lane and shot blocks
 
 Files: 95 PC `src/engine/penalty/InProgress.c` (`ShotLaneOpen`), `src/engine/penalty/QuickShotChk.c`,
@@ -2041,7 +2073,7 @@ a shot frame within 80 and none for a shooter on the defender's own team; with `
 - **95 PC penalty names** are matched to numbers through `penaltynames` (`pen - 9`) and `penmintab`; only the match is Inferred (the minutes and names were read).
 - **94S `AddPenalty2` effects** (the 94S penalty lengths are read above).
 - **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
-- **Pass control hand-off** after a skater's pass in 94S and 95 PC; `puckdist2` scale in 94S; (95 PC `pad1dev` = mouse and auto-pass: settled in [Who starts a pass](#who-starts-a-pass-and-automatic-passes); `chk4pass` is written up above).
+- **`puckdist2` scale in 94S**; (95 PC `pad1dev` = mouse and auto-pass: settled in [Who starts a pass](#who-starts-a-pass-and-automatic-passes); `chk4pass` is written up above).
 - **Wind-up length in game steps** per game (animation timing), and the `passspeed` start value ($F per the lineage page, not re-read here).
 - **Shot sounds and the 94S `ShotMode` weak-shooter rule** (none found).
 - **94S icing wave-off** trigger (the `updateplayers.asm` loop entry).
