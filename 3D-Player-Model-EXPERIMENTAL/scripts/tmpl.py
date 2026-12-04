@@ -19,6 +19,15 @@ PAR=[('hp',11,1.5),('zp',-1.5,1.5),('lean',35,12),('Lt',9,1.2),('y0',0,1.5),('tx
      ('Lb1',40,15),('Lb2',12,10),('Lc1',-25,15),('Lc2',0,10),
      ('sA',5,3),('sB',15,3),('sa1',40,15),('sa2',-30,30),('sba',0,40),('sbl',4,1)]
 NAMES=[p[0] for p in PAR];X0=np.array([p[1] for p in PAR],float);SIG=np.array([p[2] for p in PAR],float)
+# Mesh radii. Glove, yoke, thigh and stick toe are the run-1 numbers.
+# The shin scale is the v12 refit: bigger socks. On the live 18-frame scorer
+# that was 0.5028 wrong-colour and 0.6401 IoU, against 0.5162 and 0.6321 for
+# the run-1 shin. It does not reach the stored run-1 mean of 0.287 / 0.786.
+GLOVE_ALONG = 1.3
+YOKE_BACK = (0.7, 0.62, 0.55)
+THIGH_SCALE = (1.02, 0.92)
+SHIN_SCALE = (1.18, 1.02)
+STICK_TOE = 1.0
 MESHSEG=0     # >0: fixed number of points per ring (mesh export)
 def unit(v): return v/max(1e-9,np.linalg.norm(v))
 def _rot_map(src, dst):
@@ -420,9 +429,8 @@ def joints(x, stick=None):
         fd = _limit_dir(limb(sg, p[sd + 'f1'], p[sd + 'f2']), h, ELBOW_DEG)
         J[sd + ' wrist'] = J[sd + ' elbow'] + p['Lfa'] * fd
         # The hand stays within WRIST_DEG of the forearm. It lies on the forearm, so the bend is 0.
-        # 0.55 keeps the glove on the hand. 1.3 put the glove centre a forearm
-        # past the wrist, so the forearm mesh ended inside the glove.
-        J[sd + ' glove'] = J[sd + ' wrist'] + 0.55 * fd
+        # GLOVE_ALONG is how far past the wrist the glove centre sits, in forearm lengths.
+        J[sd + ' glove'] = J[sd + ' wrist'] + GLOVE_ALONG * fd
         J[sd + ' hip'] = J['pelvis'] + sg * p['wh'] * ex
         J[sd + ' knee'] = J[sd + ' hip'] + p['Lth'] * limb(sg, p[sd + 'b1'], p[sd + 'b2'])
         J[sd + ' ankle'] = J[sd + ' knee'] + p['Lsh'] * limb(sg, p[sd + 'c1'], p[sd + 'c2'])
@@ -434,8 +442,8 @@ def joints(x, stick=None):
     n = unit(n); side = np.cross(n, sd)
     if np.linalg.norm(side) < 0.25: side = np.cross(np.array([0., 1., 0.]), sd)
     side = unit(side); b = np.deg2rad(p['sba'])
-    # the toe stays on the blade. The old length left the tip clear of the shaft.
-    J['stick toe'] = J['stick heel'] + 0.82 * p['sbl'] * (np.cos(b) * side + np.sin(b) * sd)
+    # STICK_TOE is the fraction of the blade length. 1 puts the tip on the end of the blade.
+    J['stick toe'] = J['stick heel'] + STICK_TOE * p['sbl'] * (np.cos(b) * side + np.sin(b) * sd)
     if stick:
         for k in ('heel', 'butt', 'toe'): J['stick ' + k] = np.asarray(stick[k], float)
     return J, p
@@ -540,10 +548,10 @@ def _body_mesh(J, p):
         ('torso', 'spine', C['torso'], (p['rxc'] * 0.95, p['rzc'] * 0.95), 0.56),
         ('chest', 'spine', C['torso'], (p['rxc'], p['rzc']), 0.20),
         ('chest', 'spine', C['torso'], (max(p['ws'] * 0.72, p['rxc'] * 0.9), p['rzc'] * 0.82), 0.70),
-        # the back radius is pulled in so the yoke does not stand off the shoulders
-        ('yoke', 'spine', C['torso'], (p['ws'] * 0.62, p['rzc'] * 0.48), 0.16),
-        ('yoke', 'spine', C['torso'], (p['ws'] * 0.55, p['rzc'] * 0.42), 0.50),
-        ('yoke', 'spine', C['torso'], (p['ws'] * 0.48, p['rzc'] * 0.36), 0.83),
+        # YOKE_BACK is the back radius as a fraction of rzc, low ring to high ring.
+        ('yoke', 'spine', C['torso'], (p['ws'] * 0.62, p['rzc'] * YOKE_BACK[0]), 0.16),
+        ('yoke', 'spine', C['torso'], (p['ws'] * 0.55, p['rzc'] * YOKE_BACK[1]), 0.50),
+        ('yoke', 'spine', C['torso'], (p['ws'] * 0.48, p['rzc'] * YOKE_BACK[2]), 0.83),
         ('neck', 'spine', C['skin'], (1.15, 1.05), 0.5),
     ]
     rings = []
@@ -609,10 +617,12 @@ def _body_mesh(J, p):
     right = hole(rings[0], rings[1], (1, 2, 3, 4))
     left = hole(rings[0], rings[1], (5, 6, 7, 0))
     for sd, loop in (('R', right), ('L', left)):
-        knee = limb_from(loop, (J[sd + ' hip'], J[sd + ' knee']), (p['rth'] * 0.86, p['rth'] * 0.76),
+        knee = limb_from(loop, (J[sd + ' hip'], J[sd + ' knee']),
+                         (p['rth'] * THIGH_SCALE[0], p['rth'] * THIGH_SCALE[1]),
                          sd + ' thigh', 'th' + sd, C['pants'], 6)
         ankle = limb_from([knee + k for k in range(N)], (J[sd + ' knee'], J[sd + ' ankle']),
-                          (p['rsh'] * 1.18, p['rsh'] * 1.02), sd + ' shin', 'sh' + sd, C['sock'], 4)
+                          (p['rsh'] * SHIN_SCALE[0], p['rsh'] * SHIN_SCALE[1]),
+                          sd + ' shin', 'sh' + sd, C['sock'], 4)
         cap = add_ring([J[sd + ' ankle'] + 0.35 * unit(J[sd + ' ankle'] - J[sd + ' knee'])],
                        sd + ' shin', 'sh' + sd, 1.05, [0.0], C['sock'])
         fan(cap, ankle, out=True)

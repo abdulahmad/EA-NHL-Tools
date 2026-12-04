@@ -1,0 +1,540 @@
+{
+ "scorer": "fit_joints95.framed_metrics, search 3 px, 18 frames, goalies excluded",
+ "stored_run1": {
+  "wrong": 0.287315630703456,
+  "iou": 0.7857299642240402
+ },
+ "stored_v11": {
+  "wrong": 0.5695826649597678,
+  "iou": 0.563440783986411
+ },
+ "stored_frame_290": {
+  "run1": {
+   "wrong": 0.24571428571428572,
+   "iou": 0.7719298245614035
+  },
+  "new": {
+   "wrong": 0.6971428571428572,
+   "iou": 0.40789473684210525
+  }
+ },
+ "remeasured_run1_constants_on_run1_poses": {
+  "wrong": 0.5162301897867414,
+  "iou": 0.6321461066359029,
+  "n": 18
+ },
+ "remeasured_run1_constants_on_stored_new_poses": {
+  "wrong": 0.6128510034313881,
+  "iou": 0.5490108089537112,
+  "n": 18
+ },
+ "remeasured_v11_constants_on_run1_poses": {
+  "wrong": 0.5177266456734443,
+  "iou": 0.6257093170367868,
+  "n": 18
+ },
+ "remeasured_v11_constants_on_stored_new_poses": {
+  "wrong": 0.6240417234479403,
+  "iou": 0.5405542651782138,
+  "n": 18
+ },
+ "refit_on_run1_poses": {
+  "wrong": 0.5028022880098767,
+  "iou": 0.6400541266533007,
+  "n": 18
+ },
+ "refit_on_stored_new_poses": {
+  "wrong": 0.6092281203449129,
+  "iou": 0.5548181263629005,
+  "n": 18
+ },
+ "refit_beats_remeasured_run1": true,
+ "constants_kept": "refit",
+ "constants": {
+  "GLOVE_ALONG": 1.3,
+  "YOKE_BACK": [
+   0.7,
+   0.62,
+   0.55
+  ],
+  "THIGH_SCALE": [
+   1.02,
+   0.92
+  ],
+  "SHIN_SCALE": [
+   1.18,
+   1.02
+  ],
+  "STICK_TOE": 1.0
+ },
+ "frame_290_remeasured": {
+  "run1": {
+   "wrong": 0.4542857142857143,
+   "iou": 0.6894736842105263
+  },
+  "stored_new_pose": {
+   "wrong": 0.7828571428571428,
+   "iou": 0.3660477453580902
+  },
+  "v11_constants": {
+   "wrong": 0.4514285714285714,
+   "iou": 0.6780104712041884
+  },
+  "refit": {
+   "wrong": 0.44285714285714284,
+   "iou": 0.6875
+  }
+ },
+ "goalie": [
+  {
+   "lean_delta": 0,
+   "lean": 3.0,
+   "wrong": 0.7536644641907799,
+   "iou": 0.4928142033405191,
+   "frames": [
+    {
+     "frame": 407,
+     "wrong": 0.7207792207792207,
+     "iou": 0.46115288220551376
+    },
+    {
+     "frame": 419,
+     "wrong": 0.7865497076023392,
+     "iou": 0.5244755244755245
+    }
+   ]
+  },
+  {
+   "lean_delta": 12,
+   "lean": 15.0,
+   "wrong": 0.7632433356117567,
+   "iou": 0.4954616923956547,
+   "frames": [
+    {
+     "frame": 407,
+     "wrong": 0.737012987012987,
+     "iou": 0.4696969696969697
+    },
+    {
+     "frame": 419,
+     "wrong": 0.7894736842105263,
+     "iou": 0.5212264150943396
+    }
+   ]
+  },
+  {
+   "lean_delta": -12,
+   "lean": -9.0,
+   "wrong": 0.7474937343358397,
+   "iou": 0.48675804660842065,
+   "frames": [
+    {
+     "frame": 407,
+     "wrong": 0.7142857142857143,
+     "iou": 0.4513715710723192
+    },
+    {
+     "frame": 419,
+     "wrong": 0.7807017543859649,
+     "iou": 0.5221445221445221
+    }
+   ]
+  },
+  {
+   "lean_delta": 20,
+   "lean": 23.0,
+   "wrong": 0.7747683602946761,
+   "iou": 0.48909774436090225,
+   "frames": [
+    {
+     "frame": 407,
+     "wrong": 0.762987012987013,
+     "iou": 0.46867167919799496
+    },
+    {
+     "frame": 419,
+     "wrong": 0.7865497076023392,
+     "iou": 0.5095238095238095
+    }
+   ]
+  }
+ ],
+ "goalie_decision": "goalie_x unchanged; a crouch did not beat the stored lean on both wrong-colour and IoU",
+ "note": "The live scorer does not reproduce the stored 0.287/0.786. Those numbers stay the historical run 1. Better, in this round, means better than the remeasured run-1 constants on the same 18 poses.",
+ "trials": [
+  {
+   "wrong": 0.5162301897867414,
+   "iou": 0.6321461066359029,
+   "axis": null,
+   "consts": {
+    "GLOVE_ALONG": 1.3,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.0,
+     0.82
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5162301897867414,
+   "iou": 0.6321461066359029,
+   "axis": "GLOVE_ALONG",
+   "consts": {
+    "GLOVE_ALONG": 1.3,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.0,
+     0.82
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5162301897867414,
+   "iou": 0.6321461066359029,
+   "axis": "GLOVE_ALONG",
+   "consts": {
+    "GLOVE_ALONG": 1.0,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.0,
+     0.82
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5160236635579102,
+   "iou": 0.6319538728796553,
+   "axis": "GLOVE_ALONG",
+   "consts": {
+    "GLOVE_ALONG": 0.7,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.0,
+     0.82
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5160236635579102,
+   "iou": 0.6319538728796553,
+   "axis": "GLOVE_ALONG",
+   "consts": {
+    "GLOVE_ALONG": 0.55,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.0,
+     0.82
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5162301897867414,
+   "iou": 0.6321461066359029,
+   "axis": "YOKE_BACK",
+   "consts": {
+    "GLOVE_ALONG": 1.3,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.0,
+     0.82
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5166201733663801,
+   "iou": 0.6316041132291232,
+   "axis": "YOKE_BACK",
+   "consts": {
+    "GLOVE_ALONG": 1.3,
+    "YOKE_BACK": [
+     0.6,
+     0.53,
+     0.47
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.0,
+     0.82
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5172040186924936,
+   "iou": 0.631075542314117,
+   "axis": "YOKE_BACK",
+   "consts": {
+    "GLOVE_ALONG": 1.3,
+    "YOKE_BACK": [
+     0.48,
+     0.42,
+     0.36
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.0,
+     0.82
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5162301897867414,
+   "iou": 0.6321461066359029,
+   "axis": "THIGH_SCALE",
+   "consts": {
+    "GLOVE_ALONG": 1.3,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.0,
+     0.82
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5242465484505006,
+   "iou": 0.6260288140205915,
+   "axis": "THIGH_SCALE",
+   "consts": {
+    "GLOVE_ALONG": 1.3,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     0.94,
+     0.84
+    ],
+    "SHIN_SCALE": [
+     1.0,
+     0.82
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5311385924058846,
+   "iou": 0.6186690584151754,
+   "axis": "THIGH_SCALE",
+   "consts": {
+    "GLOVE_ALONG": 1.3,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     0.86,
+     0.76
+    ],
+    "SHIN_SCALE": [
+     1.0,
+     0.82
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5162301897867414,
+   "iou": 0.6321461066359029,
+   "axis": "SHIN_SCALE",
+   "consts": {
+    "GLOVE_ALONG": 1.3,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.0,
+     0.82
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5054937841265048,
+   "iou": 0.6367198592216694,
+   "axis": "SHIN_SCALE",
+   "consts": {
+    "GLOVE_ALONG": 1.3,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.09,
+     0.92
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5028022880098767,
+   "iou": 0.6400541266533007,
+   "axis": "SHIN_SCALE",
+   "consts": {
+    "GLOVE_ALONG": 1.3,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.18,
+     1.02
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5028022880098767,
+   "iou": 0.6400541266533007,
+   "axis": "STICK_TOE",
+   "consts": {
+    "GLOVE_ALONG": 1.3,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.18,
+     1.02
+    ],
+    "STICK_TOE": 1.0
+   }
+  },
+  {
+   "wrong": 0.5028022880098767,
+   "iou": 0.6400541266533007,
+   "axis": "STICK_TOE",
+   "consts": {
+    "GLOVE_ALONG": 1.3,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.18,
+     1.02
+    ],
+    "STICK_TOE": 0.9
+   }
+  },
+  {
+   "wrong": 0.500323973263904,
+   "iou": 0.6398658027361632,
+   "axis": "STICK_TOE",
+   "consts": {
+    "GLOVE_ALONG": 1.3,
+    "YOKE_BACK": [
+     0.7,
+     0.62,
+     0.55
+    ],
+    "THIGH_SCALE": [
+     1.02,
+     0.92
+    ],
+    "SHIN_SCALE": [
+     1.18,
+     1.02
+    ],
+    "STICK_TOE": 0.82
+   }
+  }
+ ]
+}

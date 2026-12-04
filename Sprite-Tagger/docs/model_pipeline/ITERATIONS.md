@@ -103,7 +103,21 @@ Update this file at the end of every round.
 - The 18-frame colour score was not rerun. It is still v07: 0.570 wrong-colour, 0.563 IoU. Run 1 is 0.287 and 0.786 and is still ahead. Frame 290 is still 0.697 and 0.408 against run 1's 0.246 and 0.772.
 - Sheets: `docs/tilt/skel_check/celebrate_<dir>.png` and `ankle_check_1.png`, `ankle_check_2.png`. Both check sheets are under 1000 px wide. Work `884c809c`.
 
+## v12-from-final3l
+
+- Branch `cursor/v12-from-final3l-11fa`, from `origin/main` at `dc0b16f9` (PR #300). No pull request. v11's fresh expansion was rejected: black or olive torsos, pads missing, crest only on N/NE/NW, empty previous column, mesh constants never scored.
+- Base is the committed final3l pixels: `rendered_final3l_genesis_locs` for the 129 exclusives, and `pc_sprite_gaps/npy` for 53 more. Not a new expansion from `colour_zone_map.json`.
+- A rule edit (arm against torso, goalie right arm, arm bands, two sock stripes, waist 2/1/3, crest under the collar, pad index 164 on a labeled pad, mask eye at most 1 px) was scored and then rejected. On 38 frames with body IoU ≥ 0.70 and final3l family vs_pc ≥ 0.50, final3l is 0.645 and the candidate is 0.519 (12,199 pixels). Arm / waist / sock agreement is 0.564 / 0.393 / 0.519 for final3l and 0.297 / 0.381 / 0.476 for the candidate. The gate kept final3l on every frame. Delivered v12 equals final3l.
+- The published 0.797 is not recomputed. The 55 held-out canvases and `percolor.aligned_arrays` are not in the tree. Zero of those 55 frames have a committed final3l image.
+- Mesh, live `framed_metrics` on the 18 skater frames. Stored run 1 stays 0.287 / 0.786 and is still ahead. The live scorer reads the run-1 poses at 0.5162 / 0.6321, so it does not reproduce the stored pair. v11's five constant edits score 0.5177 / 0.6257 on those poses and 0.6240 / 0.5406 on the stored new poses, worse than the run-1 constants. Bigger socks (shin scale 1.18, 1.02) are the only change that raised both numbers, to 0.5028 / 0.6401 on the run-1 poses and 0.6092 / 0.5548 on the stored new poses. Glove, yoke, thigh and stick toe stayed at the run-1 numbers. A goalie crouch did not beat the stored lean on both numbers, and goalie frames stay out of the 18. Frame 290, remeasured on the run-1 pose, is 0.454 / 0.689, against stored run 1's 0.246 / 0.772. The stored new pose on 290 is still 0.697 / 0.408. The east turntable still shows the stick tip off the shaft.
+- Sheets, both palettes, pages under 900 px and under 1000 px wide: `renders/compare_abdul_1.png` through `_3.png` and `compare_boston_1.png` through `_3.png`. Columns are 94G, v12, final3l, real 95 PC. The final3l column is filled. Real 95 PC is shown only where the alignment passed; otherwise the cell says "no aligned 95 PC". Celebrate skeleton sheets are `celebrate_skel_<dir>.png` for frames 184–199. `celebrate.gif` is the native 95 PC cycle (frames 184, 185, 184) at 60 Hz, 200 / 667 / 83 ms. `turntable.gif` is eight facings. `textures/textures_used.png`.
+- Still wrong: the delivered pixels are final3l, so final3l's own misses remain. 79 goalie frames in this set have no pad label and 43 have no right-arm label; those were flagged and not invented. On 196 the far boot is still the inner pixel. On 192 the stick still splits the left boot. The east stick tip is still detached.
+
 ## v11-colour-expand
+
+Abdul rejected this round. The entry stays as the record.
+
+
 
 - Branch `cursor/leg-fix-11fa`, after v10. No pull request.
 - The mesh constants in `tmpl.py` moved: the glove centre is 0.55 forearm-lengths past the wrist instead of 1.3, the thigh tube is narrower, the shin tube is wider, the yoke's back radius is smaller, and the stick toe is 0.82 of its old length. No joint refit was run. The 18-frame mean is still v07: 0.570 wrong-colour, 0.563 IoU. Run 1 is 0.287 and 0.786 and is still ahead. Frame 290 is still 0.697 and 0.408 against run 1's 0.246 and 0.772. The east turntable frame still shows the stick tip detached.

@@ -4,11 +4,21 @@ Read `PIPELINE.md` and `ITERATIONS.md` before changing the model. `CURRENT` name
 
 ## Where things stand
 
-Branch `cursor/leg-fix-11fa`, from `origin/main` at `1bdb80ee` (PR #299, v09). No pull request. The owner merges. v10 is `884c809c`. v11 is the colour expansion on top of it.
+Branch `cursor/v12-from-final3l-11fa`, from `origin/main` at `dc0b16f9` (PR #300). No pull request. v11's expansion was rejected. v12 starts from the committed final3l pixels and keeps them: the rule edit scored worse on the frames that actually align, so the gate did not ship it.
 
-The 18-frame mean was not rerun. It is still v07: 0.570 wrong-colour, 0.563 IoU. Run 1 is 0.287 and 0.786 and is still ahead. Frame 290 is still 0.697 and 0.408 against run 1's 0.246 and 0.772.
+Stored run 1 is still 0.287 wrong-colour and 0.786 IoU, and it is still ahead. The live scorer does not reproduce that pair. On the run-1 poses it reads 0.5162 and 0.6321. Bigger socks (shin scale 1.18 and 1.02) are the only constant that improved both numbers on that scorer, to 0.5028 and 0.6401. That does not beat stored run 1. Frame 290's stored new pose is still 0.697 and 0.408 against stored run 1's 0.246 and 0.772. The east turntable still shows the stick tip off the shaft.
+
+## v12
+
+Delivered frames are the 129 genesis-locs exclusives plus the 53 gap frames, unchanged from final3l. `export/94g/idx/`. The other Genesis frames have no committed final3l render, and they were not rebuilt from `colour_zone_map.json`.
+
+The 55 held-out canvases behind the published 0.797 are not in the tree. On 38 committed frames whose body overlaps a coverage partner at IoU ≥ 0.70 and whose final3l family score is at least 0.50, final3l's reconstructed vs_pc is 0.645 (12,199 pixels). The rule candidate on those same frames is 0.519. Arm / waist / sock-stripe agreement is 0.564 / 0.393 / 0.519 for final3l and 0.297 / 0.381 / 0.476 for the candidate. The gate kept final3l on all 182 frames, so delivered v12 matches those final3l numbers. This reconstruction is not a rerun of the published 0.797.
 
 ## v11 results
+
+Abdul rejected this expansion. The numbers below are the record of that round, not the current frames.
+
+
 
 845 Genesis frames are expanded. The files are `iterations/v11-colour-expand/export/94g/idx/g94_<n>_idx.png` (paletted, his palette) and `preview_bos_h/g94_<n>_bos_h.png`.
 
