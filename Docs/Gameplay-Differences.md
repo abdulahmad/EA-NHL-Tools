@@ -391,6 +391,21 @@ per call, show `SPAgskate`, and call `playeracc`. Direction 9 stops him; 8 or ab
   the puck; `doinput.c` returns for a goalie (`position` = 0) in every other case. See the 95 PC lineage page ("Manual
   goalie control").
 
+Goalie buttons while a human has the goalie (and not the puck):
+
+| Button | 94G (`doinput`, `doinput_cbut`, `logic94.asm`) | 94S (`assgoalie.asm`) | 95 PC |
+|---|---|---|---|
+| C | A new press turns the goalie to the puck and starts a save (`goaliesave`). The target is the puck's position plus its velocity x a lead time: (`gameclock` & 7) x 16 + `$A0`, minus `$40` when the puck is outside y -219..219 (`$FF25`..`$DB`). A target within 30 units is used as is; farther targets are scaled by `$12` / `$1A` over the distance (`$1A` when `sfssdir` is set). Held, it keeps the animation counter at `$A` once the save frame is reached (`.held`); `pf2aip` blocks a second save | none (C is not a goalie button in 94S) | none |
+| A | with a direction held: dive toward it (`SPAgdive`, `nopuck` 8, `facedir` set, `Crowdlevel` + `$96`); without a direction, falls through to the C handler | A press saves | none |
+| B | change player, or hold `$11` frames to take the goalie when manual mode is off | B held dives in the pad direction, or at the puck when neutral | none |
+| Y | - | pokes | none |
+| X | - | takes the goalie (`PadTakeGoalie`) when `goaliemode1` is set | none |
+
+Code. 94G is the only game where C starts a goalie save and the lead time depends on the clock count (`gameclock` & 7), so
+the lead factor runs from 160 to 272 (before the velocity scaling). 94S has no C-button goalie action. 95 PC ignores the pad for a goalie
+that has no puck (`doinput.c`: `position` = 0 returns). In 94S `goalieflags` bit 1 (set by `assgoalie` / `assgoalietopuck`) blocks pad input for the goalie (`doinput.asm` `.13`); what
+sets it in play was not traced.
+
 ### Computer goalie positioning
 
 All three share the same skeleton in `assgoalie` (94G `assgoaliecpu` in `logic94.asm`, 94S `assgoalie.asm`, 95 PC
@@ -565,7 +580,7 @@ restored and that a second call is refused.
 | Extra | - | - | not during a penalty shot (`penshotmode`) |
 
 Code. `ChkGoalies` runs only while the clock is running in all three. 94G enters `CPgoalie` from `ReturnGoalies` at
-faceoffs (source comment); the 94S `ReturnGoalies.asm` was not read.
+faceoffs; 94S calls `ReturnGoalies` from `puckfaceoff.asm`; both are covered in [Stance and formations](#stance-and-formations).
 
 ### Option spec: goalie-pull style
 
@@ -717,7 +732,38 @@ sets `passdir` and passes at once (`passmode` falls into `dopass`); a change of 
 | Goalie holding the puck behind the net | not special-cased | no default direction when the puck is within x -16..15 and y 264..271 | not special-cased |
 | Extra start | Holding A for $F counts starts a one-timer pass (`sflags5` bit 3 makes `passmode` pass) | - | - |
 | Pass-aim timer during a penalty shot | `BA_PS_flags` timer (`passmodetimer` = $64) | not read | none (`setpassmode.c` says so) |
-| Device gate | - | - | a pad player whose `pad1dev` is 1 waits (meaning not traced) |
+| Device gate | - | - | a mouse player (`pad1dev` = 1) waits for the button change |
+
+### Who starts a pass, and automatic passes
+
+Searched in all three trees for an auto-pass, flip-pass, lob-pass or saucer routine by name (`autopass`, `flippass`,
+`lobpass`, `saucer`): none exists. `dopass` has exactly two callers in each game, so these are the only ways a pass
+starts:
+
+| Caller | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Human puck carrier | `passmode` (`logic94.asm`), from `doinput_ispc` | `passmode.asm` from `doinput.asm` | `passmode.c` from `doinput.c` |
+| Computer carrier or goalie | `chk4pass` | `chk4pass` | `chk4pass` |
+| Anything else (timer, referee, scripts) | none | none | none |
+
+The pass height is not an input. Each game's `dopass` computes the lift from the pass itself (see
+[Pass speed, receiver and flight](#pass-speed-receiver-and-flight)), so there is no flip-pass button or double-tap. The
+routine `puckflip` (94G `logic94.asm`) starts the puck's spin animation (`SPApflip`, called from `checkgoal` and `wallcoll`), not a pass type.
+
+| Input detail | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Pass-mode direction | `passdir` = facing at `setpassmode`; a d-pad press (`passmode`: bit 3 of `d0` clear) sets it and falls into `dopass` | the same (`passmode.asm`) | the same, except for a mouse player (below) |
+| Pass on the button | a change of B (`d2` bit 4) passes | a change of the pass button (`$8000`) passes | a change of B (`regd2` bit 4) passes |
+| Pass mode entered without B | A released before 15 counts, or held to 15 counts: `sflags5` bit 3 is set, `setpassmode` runs, and the next `passmode` call goes straight to `dopass` (one-timer pass: `OneTimerTarget`, `OneTimerPass`, `onetimerheight` `$12`, or `$3A` when `sflags6` bit 2) | none | none |
+| Mouse | none | none | `pad1dev` = 1 is the mouse device (see [95 PC devices](#95-pc-devices)). The pointer always gives a direction, so a mouse player's direction only sets `passdir` and the pass waits for the button change; the direction follows the pointer until then |
+| Goalie | `passmode` the same; `dopass` uses attribute 8 for a goalie | the same with 7 | the same with 8 |
+
+Code. The 94G A-release pass (`sflags5` bit 3) is the only pass that fires without the pass button. It is tied to the
+one-timer flow: a pass made that way goes to the one-timer target and the pass height is `onetimerheight`, not the
+normal lift. In 94S and 95 PC the one-timer is requested by the receiver (see
+[What each button does in play](#what-each-button-does-in-play)); the passer's input is the same as a normal pass.
+The shot clock `passmodetimer` (`$64`) in 94G belongs to the penalty shot and shootout; it starts at the first
+pass or shot press (`BA_PS_flags` bit 5) and ends the attempt when it runs out, so it is not an auto-pass either.
 
 ### Pass speed, receiver and flight
 
@@ -727,21 +773,21 @@ sets `passdir` and passes at once (`passmode` falls into `dopass`); a change of 
 | Is the seed used? | Yes: the intercept below and the blind pass | **No for a pass to a player**: `dopass_count` replaces `passspeed` by a distance band (below); not used by the blind pass either. Passer's accuracy only widens the random spread (`randomas(16 - passacc)`) | Yes, as 94G |
 | Candidates | Teammates on the ice, not the passer, not a goalie, not unavailable (`pf2unav`) | Same, plus not off the ice (`position` < 0) | Same (`pflags2` bit 2) |
 | Direction window | Within one 45 degree step of `passdir` | Same | Same |
-| Choice | Smallest squared distance; one step off adds 65,536 | Smallest `puckdist2`; one step off adds $1000 (scale of `puckdist2` not checked) | Smallest squared distance; one step off adds $10000 |
+| Choice | Smallest squared distance; one step off adds 65,536 | Smallest `puckdist2`; one step off adds $1000 (`puckdist2` is (dx^2 + dy^2) / 16: each offset is shifted right by 2 before squaring in `updateplayers.asm` and `CalcPuckDistances.asm`, so $1000 is $10000 squared, the same penalty as 94G) | Smallest squared distance; one step off adds $10000 |
 | Intercept | Solve for the time t (1/8 s, 1 to $18) at which a pass at seed / 4 meets the receiver's velocity, trying both roots (`passtoa0`) | No solve: aim 24 frames ahead of the receiver; speed `2d/3` if that is $40-$4F, $40 (with lead d/4) if below, $50 (with lead d/5) if above | Same solve as 94G (`passtoa0.c`) |
 | Lift (`puckvz` byte) | min(t, $C) | distance x 8 | min(t, $C); above 6 it becomes (n + 1) / 2 plus `randomd0(n / 2)` |
 | Receiver's wait | `temp1` = 8t - 10; puck lockout 8t - 16 | `passwait` = lead + 6; passer's `nopuck` = lead; puck lockout 10 | Same as 94G |
 | Passer lockout | `nopuck` $10 | $10, then the lead | $10 |
 | No receiver (blind pass) | dirtab step x seed x 1024 / 3000, plus the passer's velocity, random lift 0-$FFF | dirtab step / 2 x $50 x 2, plus half the passer's velocity, random lift 0-$FFF | dirtab step x seed x 1024 / 3000 (`$BB8`), plus the passer's velocity, random lift 0-$FFF |
-| Lane check | none | none | A human passer's pass goes through `PassLaneChk`; a blocked lane scatters it (`ScatterPass`). A computer passer uses its stored `passlane` |
+| Drop pass (`PassLaneChk`) | none found | none found | A human passer's pass goes through `PassLaneChk`, which is a drop-pass test, not a lane check (see [Shot lane and shot blocks](#shot-lane-and-shot-blocks)); when it holds, the pass is scattered to a trailing team-mate (`ScatterPass`). A computer passer uses its stored `passlane` |
 | Goalie's pass | Turned up the ice; swing animation | Turned up the ice; the goalie stops and the pad goes to the receiver (`AssignPadIfFree`) | Turned up the ice; human goalie's pad goes to the receiver (`restorepl`) or the next player (`changeplayer`) |
 | Pass count | `tmpasses` + 1 | `tmpasses` + 1 unless the clock is stopped | `tmpasses` + 1 unless highlight mode |
 
 Code. A 94S pass is therefore not the 94G / 95 PC pass at a different scale: the speed comes from the distance, the
 rating only adds jitter, and the lift is proportional to distance. A 95 PC pass keeps the 94G solve but lowers and
 randomises the lift for longer passes (a 12-step pass gets 6-11 instead of 12). Who takes the pad after a skater's
-pass: 94G `passto` moves it to the receiver for a human passer (`setc1player` / `setc2player`); the 94S and 95 PC
-equivalents were not traced.
+pass is settled in [Control hand-off after a skater's pass](#control-hand-off-after-a-skaters-pass): it moves at pickup, not
+at the pass.
 
 ### Option spec: pass style
 
@@ -750,7 +796,7 @@ A value `pass_style` of GENESIS, SNES or PC selects:
 1. **Speed seed** formula and goalie constant; in SNES style the seed is dropped for passes to players.
 2. **Flight:** GENESIS / PC intercept solve against SNES distance bands; lift rule per style (PC randomised).
 3. **Rating use:** SNES style turns passacc into spread only.
-4. **Lane check and scatter:** PC style only.
+4. **Drop pass and scatter:** PC style only (`PassLaneChk` is a drop-pass test).
 5. **Input:** one pass button with d-pad direction in all three; the A-hold start is GENESIS only, the goalie
    no-direction rule is SNES only.
 6. **Test:** with the receiver stationary 100 px away, record puck speed, lift and arrival frame per style at
@@ -772,12 +818,61 @@ above. `passspeed` below is the wind-up value that `doshot` turns into the shot 
 | `passspeed` grows | by `d7` per call while the counter is under $10 | by `d7` per call while the counter is under $10 | by 1 per call while the counter is under 8 |
 | Release of the shoot button | swings through from the current frame | same | same (mirrored frame, 14 - counter) |
 | Weak shooter | `shotspd` under $14: swings automatically once the counter passes 8 | not found | `shotspd` under 10: swings once the counter passes 4 |
-| Fake shot | none | none | Releasing B or A before counter 10 aborts: no shot, fake animation |
+| Fake shot | none | none | A new press of B or A before counter 10 aborts: no shot, fake animation |
 | In-close top shelf | `prepshot`: a high aim (`passdir` 0, 1 or 7) with the puck at depth $D8 or more sets `sflags5` bit 4; `puckvzadj` then lifts the shot (not for one-timers) | not found | not found |
 
 Code. The counter units differ (94G and 94S step 4 per animation frame, the 95 PC header counts frames), so the
-numbers are not comparable without the animation timing; the wind-up length in game steps is open. The in-close
+numbers are not comparable without the animation timing; [the next subsection](#wind-up-length-in-game-steps-and-shot-sounds) converts them to steps. The in-close
 top-shelf search was by name (`puckvzadj`) in the 94S and 95 PC trees.
+
+
+### Wind-up length in game steps and shot sounds
+
+Files: 94G `src/engine/logic94.asm` (`ShotMode`, `doshot`, `updateanim`), `src/frames94.asm` (`SPAshotf`); 94S
+`src/routines/logic/controls/ShotMode.asm`, `puck/doshot.asm`, `display/updateanim.asm`, `src/data/frames94s.asm`
+(`SPAshotf`), `PuckSfx`; 95 PC `src/engine/puckphys/ShotMode.c`, `src/engine/pass/dopass.c` (`doshot`),
+`src/engine/control/findpc.c` (animation step), `src/data/engine/frames.asm` (`SPAshotf`).
+
+The counters in [Wind-up and release](#wind-up-and-release) are different units for the same animation: one animation
+entry is 4 `SPAnum` bytes in 94G and 94S and 2 in 95 PC. Each entry of the forehand shot animation has a time of 4. The
+animation counter `SPAcnt` loses one per step (94G and 94S: `d7` or `timestep`, which is 1 on a step that is not late; 95 PC:
+`--SPAcnt`) and the entry changes when it goes below zero, so a time of 4 lasts 5 steps. At 60 steps a second:
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Entries before the shot is taken | 7 (`SPAnum` `$1C`) | 6 (`$18`); entries 5 and 6 have time 0 and last one step each | 7 (`SPAnum` 14) |
+| Steps from the press to the shot, button held | 35 (0.58 s) | 22 (0.37 s) | 35 (0.58 s) |
+| Steps in which shot power grows | 20 (first 4 entries; `d7` added per step) | 20 | 20 (+1 per step) |
+| Release after k entries (k = 0 to 3) | the animation jumps to `$1C` - `SPAnum`; the shot is taken after about 10 k steps in all (k = 0 is at once, 1 is 10, 2 is 20, 3 is 30) | the same jump, clamped at `$18`: the shot is taken at once for k = 1 and 2 to 3 steps later for 2 and 3 | `SPAnum` set to 14 - `SPAnum`, but see the fake shot: B or A pressed before entry 5 aborts instead; a C release only jumps while `SPAnum` is under 8 |
+| Weak shooter (swings on its own) | `shotspd` under `$14`: at entry 3, 30 steps in all | none | `shotspd` under 10: at entry 3, 30 steps in all |
+| After the shot is taken | `pfalock`; the follow-through finishes the animation | the same | the same |
+
+Code. In steps the three games have the same wind-up (35 steps, 20 of them counting power) except 94S, whose last two
+entries take one step each, so its shot comes 13 steps (0.22 s) sooner. The 94G and 95 PC numbers match to the step, which
+the different counters ($1C against 14) hid. The 94S comparison is by the data in `frames94s.asm` and `updateanim.asm`;
+it assumes `timestep` is 1 on an on-time step. The fake-shot input in 95 PC is a new press of B or A (the code tests
+`regd1`, the new presses), not a release; the first table row of [Wind-up and release](#wind-up-and-release) is corrected to say so.
+
+Shot sound. Each game picks the shot sound inside `doshot`:
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Shooter has no puck (and not a one-timer) | `SFXshotwiff` (`$05`) | code 7 | `0x99` |
+| Forehand | `SFXshotfh` (`$18`) + variant | code 1; code 2 when the power (`passspeed`, backhand cut included) is 30 or more | `0xAA`, or `0x9A` when slow |
+| Backhand | `SFXshotbh` (`$14`) + variant (power cut by 1/4 first) | code 1 (power cut by 1/4 first), code 2 on 30 or more | `0xAA` (power cut by 1/4 first for backhand and one-timer backhand), `0x9A` when slow |
+| Variant or slow test | variant 0-3 = max(0, 3 - `passspeed` / 16) after the energy and rating scaling; 0 above 47 | none; loudness and pitch come from the puck velocity (`PuckSfx`) | slow = 3 - `passspeed` / 16 above 0, i.e. `passspeed` under 48 after scaling |
+| Pass sound for comparison | `SFXpass` (`$10`) + variant by `puckvz` | `PuckSfx` from `dopass` | `0x9A` when `3 - passspeed / 16` is above 0 (`dopass.c`) |
+
+Code. The variants are real differences only for very weak shots: in 94G a variant above 0 needs `passspeed` under 48
+after the scaling, which only a tap-released shot of a weak shooter reaches. The decompiled 95 PC code sets `snd` to
+`0xAA` in both branches of the backhand test; that is kept as read (DRAFT status in the header).
+
+The start power is 15 (`$F`) in all three (`SetShotMode`), so power before scaling runs 15 to 35. The 94S "hard" sound (30 or
+more) needs 15 growing steps for a forehand; a backhand never reaches it (75 % of the maximum 35 is 26).
+
+Option spec addition: `shot_timing_style` = `94s` shortens the wind-up to 22 steps; `94g` and `95pc` use 35 and the
+weak-shooter swing at 30. The sound IDs follow the same switch. **Test:** hold the shoot button with a shooter of
+`shotspd` 20 and count steps to the shot: 35, 22, 35. With `shotspd` 5 count 30, 22, 30.
 
 ### Shot speed
 
@@ -1245,7 +1340,7 @@ branch, so whether the countdown can run to zero is not settled (Unverified).
 Formation. The 6 skaters (or 5, or 4 when someone is in the box) are placed at slots from a table indexed by the
 number on the ice:
 
-| Skaters on ice | Position 1 to 6 to slot (94G `.apl`, 94S `.19`, 95 PC `apl`; the same) |
+| Players on ice (`tmap`, the goalie or the extra skater counts) | Position 1 to 6 to slot (94G `.apl`, 94S `.19`, 95 PC `apl`; the same) |
 |---|---|
 | 6 | 1, 2, 3, 4, 5, 6 |
 | 5 | 1, 5, 3, 4, 2 |
@@ -1265,8 +1360,20 @@ Code. After the offset, the first three slots, 0 to 2 (94S: `d4` below 9, 4 byte
 test was not read line by line and is assumed the same) are pulled toward the faceoff spot by `fox` / 4 in x, and by `foy` / 8 in y when the spot is on the other side of the slot.
 Then the spot (`fox`, `foy`) is added. Each skater faces the direction from the puck to himself and starts the glide
 animation. 94S has a penalty-shot formation (`.20`: everyone at slot 4). 95 PC shifts the table row by one when the team
-has no goalie on the ice (`tmgoalie` < 0, a pulled goalie) so the extra skater takes a slot; 94G and 94S do not do this in
-the code read. 95 PC's table is a little tighter (goalie 30 units closer, skaters 5 closer in y, wingers 2 wider).
+has no goalie on the ice (`tmgoalie` < 0, a pulled goalie) so the extra skater takes a slot; 94G and 94S need no shift because their
+`tmap` row already counts the extra skater (see "Pulled goalie at a faceoff" below). 95 PC's table is a little tighter (goalie 30 units closer, skaters 5 closer in y, wingers 2 wider).
+
+Pulled goalie at a faceoff. 94G has no special formation. `tmap` is 6 minus the players in the box (at most 2)
+(`InProgress_ap`, `penalty94.asm`), so it is the on-ice count with or without a goalie. `SetPlList` skips position 0
+when `tmgoalie` is negative and fills position 6 instead, so the extra skater takes row 0's slot 6 and the goalie slot is
+unused (`position` below 0 is skipped in `puckfaceoff2`). `ReturnGoalies` runs before every faceoff (`puckfaceoff`):
+it clears `tmgoalie`, so a pulled goalie returns; a human team stays in net, and a computer team may pull again at once
+through `CPgoalie` (third period, exactly 2 behind, 60 s or less, faceoff in the attacking half). 94S's `ReturnGoalies.asm` does the
+same, called from `puckfaceoff.asm` at the same point: for each team with a pulled goalie (`tmgoalie` negative; the low byte
+is the goalie 0 / 1 and survives the pull) it restores the low byte, stops there when the team has pads (`teampads`),
+and otherwise runs `CPgoalie` with the faceoff y (`foy`). 94G tests `cont1team` / `cont2team` instead of `teampads`;
+the effect is the same. 95 PC's row shift differs only for a pulled goalie
+combined with a penalty (`tmap` < 6): 94G uses the normal row for `tmap`, 95 PC the row one up.
 
 Option spec addition: `faceoff_style` also selects the formation table (94G and 94S share one, 95 PC its own), the
 pulled-goalie row shift (PC only) and the computer centre's draw rule. **Test:** place 6 skaters at a neutral-zone spot
@@ -1318,7 +1425,38 @@ show. Listed in [Unverified / open](#unverified--open).
 high shoulder or stick save by the puck's direction relative to the goalie's facing, its height (`puckz` > 8 or
 `puckvz` > `$800` is high) and the frames until the crossing (`pcframes`); a glove save becomes a reach-out glove
 save (`SPAgglovel2`) if `GGSleft` >= `$0B`. It also adds crowd +`$96` and excitement +10. The 94S and 95 PC
-`goaliesave` were not read.
+equivalents are in [When the computer goalie starts a save](#when-the-computer-goalie-starts-a-save-side-by-side).
+
+### When the computer goalie starts a save, side by side
+
+Files: 94G `src/engine/logic94.asm` (`assgoalie` save test, `goaliesave`); 94S `src/routines/logic/assignments/assgoalie.asm` (there
+is no `goaliesave` routine in 94S: the choice is inline at `.t1x2` to `.42`, with the table `assgoalie_list` in
+`src/data/tables/assgoalie_list.asm`); 95 PC `src/engine/goalie/assgoalie.c` (`goaliesave_saveanim_m2` table).
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Time test (`pcframes`, frames until the puck crosses) | 34 or fewer, and 12 or fewer to save at once | fewer than 35, and fewer than 19 to save | no frame test; the save runs when the puck is not carried, |`puckx`| < 100 and `puckz` < 20, and the goalie is not skating to a crossing point (`puckdist` over 25 or |`pucky`| over 232 means skate instead) |
+| Crossing x test | within +/-24 (`$18`, `$FFE8`) | within -25..24 (`$FFE7`, `$19`) | in the "skate or save" test, via the `pc` entry |
+| Puck y | within +/-264 (`$108`, `$FEF8`) | within -265..264 | no y test beyond the 232 skate test |
+| Shortcut save | not in a shootout, shot direction mode, puck beyond +/-208 in y toward the net, goalie x within +/-20, `gameclock` bit 1 clear | none | none |
+| Human goalie | C or A (see [Who can control the goalie](#who-can-control-the-goalie)) | A press | none |
+| Once per shot | `pf2aip` blocks a second save | not traced | `pflags2` bit 1 (`pf2aip`) set at the save |
+| On the save | not read | Xvel and Yvel halved | Xvel and Yvel halved |
+| Direction rule | puck direction against facing (`goaliesave`; not compared line by line) | `vtoa` of the puck plus 1/1024 of its velocity from the goalie, minus `facedir` (`.t1x2`) | the same as 94S (`regd3` from `vtoa`, or `puckdir` for a deflection) |
+| Facing 0 or 4 | not compared | side by the sign of dx | the same |
+| Facing 1 / 5, 3 / 7 | not compared | side by |dx| against |dy| | the same |
+| Other facings | not compared | `seed` & 1 | `randomd0(2)` |
+| Stand-up (centre) save | not read | puck coming straight at him, |`puckvy`| under `$800` | puck straight at him and |`puckvx`| + |`puckvy`| at most `$1200` |
+| High or low | `puckz` over 8 or `puckvz` over `$800` is high | turn of 3 steps or more is a wide save; otherwise low | `puckz` under 10 and `puckvz` under `$800` with a turn of 2 or more is the wide row (+6); `puckz` under 8 is low (+4, -2 for a carried puck in close) |
+| Crowd | +`$96`, excitement +10 | not read | `CROWDUP` |
+
+Code. 94S and 95 PC share the direction rule and the facing table; 94G's `goaliesave` was not compared line by line. The
+differences that change play are the timing and the stand-up rule: 94S starts the save 6 frames earlier than 94G (18
+against 12 frames from the line), 95 PC has no frame window and starts the save whenever the puck is near, and the stand-up
+test differs (94G not read, 94S y speed only, 95 PC the sum of both speeds). The animation tables themselves (`SPAgglover`,
+`SPAgstackr` and the rest) were listed by name only: `assgoalie_list` in 94S holds glove, stack, stick and fall saves to each side,
+and `goaliesave_saveanim_m2` in 95 PC is indexed by `regd0` (0 to 8 plus the side). A frame-by-frame comparison of the save
+sprites is graphics work and is not attempted here.
 
 ### Option spec: goalie save style
 
@@ -1401,7 +1539,7 @@ Code. What the table shows, with the sections that hold the numbers:
 - **Same set in 94G and 94S.** Apart from `dopass` / `checkanim` for `aidef`, 94G and 94S read each byte in the same
   routines: `shotacc` only at the shot, `passacc` at the pass, `spodds` only in the computer shoot-or-pass decision,
   `stickhand` only in the fall and puck-stick routines, `endurance` only in the energy drain.
-- **95 PC uses a rating where the consoles do not:** `stickhand` in the pass-lane check (`PassLaneChk`, with energy
+- **95 PC uses a rating where the consoles do not:** `stickhand` in the drop-pass test (`PassLaneChk`, with energy
   as in [Fatigue and line changes](#fatigue-and-line-changes)), `shotspd` in the shot-block test (`CanBlockShot`),
   `aggress` in `checkcheck`, `passacc` in `ScatterPass`, `handed` in the shot-block dive, and the faceoff rating.
 - **`aidef` is the widest rating** in the consoles (9 routines): the computer's defensive assignments and goalie
@@ -1684,7 +1822,7 @@ Files: 94G `src/sound/sound94.asm` (`ReadJoyData`, `ReadPad3Button`, `PadDirTabl
 | Buttons used in play | B (bit 4), C (bit 5), A (bit 6), Start (bit 7) | B, A, Y, X, L, R, Select, Start | B (`$10`), C (`$20`), A (`$40`); no Start in `doinput`, the pause is a hot key |
 | Players on pads | 2, or 4 through the 4-way adaptor (`FourWayPlay`; pads 3 and 4 read the same way) | not traced | 2 controllers |
 | Opposite d-pad directions | remapped by `PadDirTable` (left + right gives one of them, not neutral) | not traced | the key-direction table `keydirtab` (below) |
-| Pad sampling | every vblank (`ReadJoyData`) | not traced | a timer callback every 5th tick appends a 3-byte record (pad 1, pad 2, hot key) to a 50-record queue; the game reads `joyrec` from the queue |
+| Pad sampling | every vblank (`ReadJoyData`) | once per NMI: `NMI_FrameHookReturn` calls `Multi5Bios`, which waits for the auto joypad read (`HVBJOY` bit 0 clear), then reads pads 1 and 2 from `JOY1L` / `JOY2L` and pads 3 to 5 through the multitap serial port (`JOYSER1`); 60 reads a second | a timer callback every 5th tick appends a 3-byte record (pad 1, pad 2, hot key) to a 50-record queue; the game reads `joyrec` from the queue |
 
 ### What each button does in play
 
@@ -1725,7 +1863,9 @@ buttons in bits 4-6.
 
 Code. A pressed together with another button replaces the pair: A is a chord on all three devices, not a third
 button. A player on a one-button input would have no A (line change, hold). The queue entry rate is one per 5 timer
-ticks; the tick rate itself was not measured, so samples per second are open.
+ticks. The timer is the 100 Hz PIT (divisor `$2E9C`, see [Frame timing](#frame-timing-d7-and-random-numbers)), so
+20 records a second, and each record is read for 3 frames, which gives the 60 fixed frames a second. The three games
+therefore sample input at the same effective rate; only the 95 PC samples are held for 3 frames.
 
 ### Option spec: control style
 
@@ -1957,6 +2097,38 @@ rule (no pass, or only a drop pass), the goalie-passer lane distances (PC only) 
 (PC only). **Test:** with `threat` = 0, `spodds` = 0 and 100000 seeded calls count the pass starts: 81 %, 56 % and 62 %
 within 1 %; with offsides on put a receiver across the blue line and assert 94G / 94S refuse and 95 PC passes only when the drop-pass test holds.
 
+### Control hand-off after a skater's pass
+
+Files: 94G `src/engine/logic94.asm` (`passtoa0`, `asspassrec`, `doinput`), `src/engine/collide94.asm`
+(`.setd0player` in `puckglue`); 94S `src/routines/logic/puck/dopass.asm`, `assignments/asspassrec.asm`,
+`collide/puckglue.asm`, `logic/PuckCarrierPad.asm`, `logic/AssignPadIfFree.asm`; 95 PC `src/engine/pass/passtoa0.c`,
+`pass/dopass.c`, `input/doinput.c`, `puckphys/puckglue.c`, `goal/GiveControl.c`. Only a goalie's pass moves a pad at the
+moment of the pass (see [Computer pass choice](#computer-pass-choice-chk4pass-and-the-control-hand-off)). For a skater's
+pass the pad moves later:
+
+| Moment | 94G | 94S | 95 PC |
+|---|---|---|---|
+| At the pass | `passtoa0`: `passReceiverPlayerNum` = receiver, receiver gets assignment `$13` (`apassrec`); no pad change | `dopass` stores the passer's pad in `passpad` for his team; the receiver gets `asspassrec` | `passtoa0`: `passplayer` = receiver, assignment `$13`; no pad change |
+| Receiver's assignment, receiver already under a pad | `asspassrec` ends at once (`pfjoycon` set); control of a one-timer goes through `doinput_onetimer` / `assonetimer` with `inputjoy` = the pad | pad owner presses A (`$0080`) for `onetimerreq`, or B to leave | `asspassrec` hands over to `assonetimer` at once |
+| Receiver without a pad | waits (`temp4` counter, `pfdoff` set); the computer may start a one-timer when his team has no pad, in the attacking zone (1 in 8 outside it, `randomd0(8)`) | waits `passwait`; a one-timer starts at random (half the time, bit 7 of `RandomWord`) only when his team has no pads and only beyond the blue line | waits until the puck is slow; the computer may arm a one-timer (`OneTimerChk`) only when neither pad is on his team |
+| Human presses the one-timer button while the pass is in flight | `doinput_onetimer`: `assreplace` of `assonetimer` (`$23`) on the receiver; the pad stays on the passer | A: `onetimerreq` and `AssignPadPlayer` to the receiver | C: the pad is moved to the receiver at once with `restorepl`, `onetimerflag` = 1 |
+| Receiver takes the puck | `puckglue` (`collide94.asm` `.setd0player`): nothing if a pad already has him; else the pad of his team (`cont1team` / `cont2team`; pads 3 and 4 are also checked when present) switches to him, pad 2 first if `lastplayer` is pad 2's player | the pad saved in `passpad` goes to him if he is the intended receiver (`AssignPadIfFree`); any other pickup: `PuckCarrierPad` gives the next pad of his team in turn (`puckpadnext`), if he has none | `puckglue` calls `GiveControl`: the same rule as 94G (pad 2 first when `lastplayer` is pad 2's player), through `restorepl` |
+| Missed pass, picked up by the opponent | the same pickup rule for the new carrier's team | the same | the same |
+
+Code. The 94G and 95 PC rule picks the pad by team and `lastplayer`: pad 2 if `lastplayer` is pad 2's player, else pad 1
+(when his team is that pad's team). A pass therefore comes back to the pad that threw it, but a loose puck picked up by a
+pad-less teammate always goes to pad 1, whoever was last. 94S ties the intended receiver to the passer's pad through
+`passpad`, and for every other pickup rotates between the team's pads (`puckpadnext`). The difference shows only with two
+pads on one team. The 94G `pflags3` bit-6 write in `passto` is for a goalie pass only (the receiver is not joystick
+controlled), so a skater's pass never sets it.
+
+Option spec addition: `pass_handoff_style` = `94g` | `94s` | `95pc` selects the pickup rule (team and `lastplayer`, or
+`passpad` with rotating pads) and whether the one-timer button moves the pad at once (PC, 94S) or only the assignment
+(94G). **Test:** two pads on the home team, a computer teammate loses the puck and a pad-less teammate picks it up twice in a row;
+assert pad 1 both times for `94g` / `95pc`, and pad 1 then pad 2 (rotation) for `94s`. Then pad 2 passes to a free
+player; assert pad 2 takes him in all three.
+
+
 ## Shot lane and shot blocks
 
 Files: 95 PC `src/engine/penalty/InProgress.c` (`ShotLaneOpen`), `src/engine/penalty/QuickShotChk.c`,
@@ -1993,6 +2165,101 @@ count, the goalie `regd4` choice and the drop-pass test. **Test:** with `95pc`, 
 goal and assert `ShotLaneOpen` returns 0; put him behind and assert 1; for the block assert the dive for a shooter in
 a shot frame within 80 and none for a shooter on the defender's own team; with `off` assert no block animation starts.
 
+## Computer shot decision (`chk4shot`, `CompShoot`)
+
+Files: 94G `src/engine/logic94.asm` (`chk4shot`, `chkpk`, `CompShoot`, `assshoot`); 94S
+`src/routines/logic/puck/chk4shot.asm`, `puck/CompShoot.asm`, `assignments/assshoot.asm`; 95 PC
+`src/engine/pass/checkob.c` (`chk4shot`), `src/engine/shoot/CompShoot.c`. All three are called for a computer puck
+carrier (`asspuckc`) after the pass test. The shooter in a penalty shot or shootout uses the same routine in 94S and
+95 PC (see [Shootout and penalty shot](#shootout-and-penalty-shot-shooter-behaviour)); 94G's penalty-shot shooter also uses
+it, gated by `ShootoutShootCheck` in a shootout.
+
+| Step | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Forced shot | none by the clock | clock running and `gameclock` under 5: shoots whatever the score | under 4 and behind (`tmscore`); or short-handed on the `gmode2` bit 6 side (`gmode2` bit 5) with `threat`, 1 in 4. Not in a penalty shot |
+| Threatened carrier, not killing a penalty | `threat` and `HVcount` & 3 = 0 (1 in 4 on the video counter): beyond his own blue line (y under -88 toward the goal he shoots at) he clears the puck by a straight pass (`sflags5` bit 3, `dopass`); elsewhere `CompShoot` | `threat`, |y| under 237 and `seed` & 3 = 0 (1 in 4): `StartDumpIn` (assignment `$14`) | none |
+| Penalty-killer rule | `chkpk` true: a breakaway roll `randomd0($1E)` + `$82` against the puck y, then `facedir` is jittered by `randomd0s(2)` and he shoots | `chkpk` true skips the dump-in test | none |
+| Odds base `d4` | (`$20` - `spodds` / 2) x 16 | (`$20` - `spodds`) x 16 | `$20` - `spodds` |
+| Distance test | radial: distance squared to the goal-line point over `$2710` (100 squared) keeps x16; inside it the base is divided by 16 | box: |dx| and |dy| under 100 divides by 16 (the radial compare in the source is not branched on) | radial over 10000 shifts the base left by 4; inside it the base stays |
+| Each opposing skater in the shot line | base x 2 (direction `vtoa` to the goal equals his direction) | base x 2 (`puckdir` - 4 and 7 equals the goal direction) | base x 2 (`vtoa` equal) |
+| Goalie busy (`pf2aip`) | base = 1 | base = 1 | base = 1 |
+| Opponent net empty | not tested | not tested | base = 1 (`tmgoalie` < 0) |
+| Roll | `randomd0(base)`: 7 or less shoots with odd `spodds`, 8 or less with even | `randomd0A(base)` under 9: 8 or less shoots | `randomd0(base)` 8 or less shoots |
+| Zone limit | puck y toward his goal at least 0 and not past `$108`; `sf2offsig` blocks | the same, plus in a penalty shot (`PenShotActive`) the puck must be past 132 (`$84`); `sf2offsig` blocks | 0 to `0xE8`; in a penalty shot from 116 (`0x74`); `gmode2` bit 7 blocks |
+| `CompShoot` | swing delay `temp2` = min((`$108` - y) / 8, 20); assignment `$12` | `temp2b` = the same delay; assignment `$13` (`assshoot`), released by the `$0080` button after the delay | `temp2` = min((`0xE8` - y) / 8, 20); assignment `0x12` |
+
+Code. Close in, with no defender in the line and the goalie not busy, a shot rolls 9 of `d4` (8 of `d4` with an odd `spodds` in
+94G). At `spodds` 0 that is 9 of 32 (28 %) in all three. At `spodds` 8, 94G's base is 28 (9 of 28, 32 %), 94S and 95 PC's is 24
+(9 of 24, 38 %): 94G gives `spodds` half the weight. Each defender in the line doubles the base. 94S alone has the
+unconditional clock shot and the dump-in clear; 95 PC alone has the empty-net rule and the score-aware end-of-game shot. 94S
+releases the swing with the shoot button (`$0080`) in `assshoot`, so its swing timing is the one in
+[Wind-up length in game steps](#wind-up-length-in-game-steps-and-shot-sounds). The 94S base shift is `lsr.b d4` in the
+source; `d4` holds up to 512 there, so the disassembly is read as a 16-bit shift (Unverified).
+
+Option spec: `cpu_shot_style` = `94g` | `94s` | `95pc` selects the odds base and distance test, the forced-shot rules,
+the clear-the-puck rule (pass, dump-in, none) and the empty-net rule. **Test:** with `spodds` 0 and 8, a carrier 60 units from
+the goal line with no defenders, count shots in 100000 calls: 28 % and 32 % (94G), 28 % and 38 % (94S, 95 PC), within 1 %.
+Then add a defender in the line and assert the base doubles.
+
+## Assignment numbers and offence positioning tables (`asswingo`, `asscentero`)
+
+Files: 94G `src/tables94.asm` (`asstab`), `src/engine/logic94.asm` (`asswingo`, `asscentero`), `src/engine/collide94.asm`
+(`Setplass`); 94S `src/data/tables/asstab.asm`, `src/routines/logic/assignments/{asswingo,asscentero}.asm`,
+`src/routines/logic/CenterOSpots.asm`, `collide/Setplass.asm`; 95 PC `src/data/engine/faceoff_hockey.asm` (`asstab`),
+`src/engine/referee/assrefwhistle.c` (`asswingo`, `asscentero`), `src/data/engine/game_saveload.asm` (the `*_dedata`
+tables, `Setplass_alist`).
+
+Assignment numbers. 94G and 95 PC share the first 24 entries (`$00` empty, `$01` `assdefo`, `$02` `assdefd`, `$03` `asswingd`,
+`$04` `asswingo`, `$05` `asscenterd`, `$06` `asscentero`, `$07` `assscore`, `$08` `assstanley`, `$09` `asseben`, `$0A` `assepen`,
+`$0B` `assbench`, `$0C` `asspenalty`, `$0D` `assdopen`, `$0E` `assgoalie`, `$0F` `assgoalietopuck`, `$10` `asspuckc`, `$11`
+`assnearest`, `$12` `assshoot`, `$13` `asspassrec`; 94G then `$14` fight, `$15` fight watch, `$16` `assfaceoff`, `$17`
+`assfaceoffpl`; 95 PC `$14` `assstarskate`, `$15` `assthreestars`, `$16` `assfaceoff`, `$17` `assfaceoffpl`). 94S numbers the
+same roles differently: `$07` is the goalie and `abreakaway` (`$10`) and `adumpin` (`$14`) are extra entries, so a port
+that shares assignment code must map by role, not by number. All three give a new player his first assignment from his
+position through `Setplass`: goalie, defence, defence, winger-defence, centre-defence, winger-defence, centre-defence
+(`assgoalie`, `assdefd`, `assdefd`, `asswingd`, `asscenterd`, `asswingd`, `asscenterd`) in 94G and 94S; the 95 PC list
+`Setplass_alist` was not decoded.
+
+Zone choice. Both offence routines pick a skating zone from the puck's y plus its y speed / 64 (`puckvy` >> 6), mirrored by
+`pfgoal`: defensive, neutral, offensive, and past the goal line. A new spot is drawn when the zone changes or 1 frame in 128
+(94G and 94S `HVcount` & `$7F`, 95 PC `randomd0($80)` = 0). The zone limits follow the rink:
+
+| | 94G and 94S | 95 PC |
+|---|---|---|
+| Neutral zone starts | y >= -88 | y >= -78 |
+| Offensive zone starts | puck y >= 88 and the team is not offside (`tmfoside` / `tmflags` bit 4) | puck y >= 78 and not offside |
+| Past the goal line | y >= 264 | y >= 232 |
+| Timer reload | `aidef` (`sflags7` bit 6 lowers it by 1) | `aioff` |
+| Spot x | zone x + signed random | zone x + signed random + `aioff` (winger only) |
+| Winger side | by position | by position (`position` 5 against the others) |
+
+Winger spots `asswingo` (x, x random, y, y random, per zone: defensive, neutral, offensive, past goal line):
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Defensive | 80, 20, -70, 10 | 80, 20, -70, 10 | 100, 20, -64, 10 |
+| Neutral | 100, 20, 58, 5 | 100, 20, 60, 10 | 120, 20, 50, 5 |
+| Offensive | 60, 50, 230, 20 | 60, 50, 230, 20 | 55, 50, 190, 20 |
+| Past goal line | 80, 30, 250, 20 | 80, 30, 250, 20 | 100, 30, 218, 20 |
+
+Centre spots `asscentero` (the same fields):
+
+| | 94G | 94S (`CenterOSpots`) | 95 PC |
+|---|---|---|---|
+| Defensive | 0, 60, -70, 10 | 0, 60, -70, 10 | 0, 70, -64, 10 |
+| Neutral | 0, 60, 60, 10 | 0, 60, 60, 10 | 0, 70, 52, 10 |
+| Offensive | 0, 40, 170, 30 | 0, 40, 170, 30 | 0, 60, 160, 30 |
+| Past goal line | 0, 80, 170, 20 | 0, 80, 170, 20 | 0, 100, 155, 20 |
+
+Code. 94G and 94S agree except for the 94S winger neutral-zone y (60 +/- 10 against 58 +/- 5). 95 PC's tables are the same shape
+with its smaller rink (goal line 232 against 264): the y values are about 0.88 of the 94G values and the x values are a little
+wider; the 95 PC winger also shifts x by his offence rating `aioff`, which 94G and 94S do not. In 95 PC the centre's
+x spread is wider by 10, 10 and 20 units in the first three zones.
+
+Option spec: `cpu_offence_style` = `94g` | `94s` | `95pc` selects the zone limits, spot tables and the winger x offset. **Test:** put the
+puck in the neutral zone with the team in possession, draw 1000 winger spots, and assert the mean and spread of x and y against
+the rows above for each style.
+
 
 ## Unverified / open
 
@@ -2010,9 +2277,8 @@ a shot frame within 80 and none for a shooter on the defender's own team; with `
 - **95 PC penalty names** are matched to numbers through `penaltynames` (`pen - 9`) and `penmintab`; only the match is Inferred (the minutes and names were read).
 - **94S `AddPenalty2` effects** (the 94S penalty lengths are read above).
 - **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
-- **Pass control hand-off** after a skater's pass in 94S and 95 PC; `puckdist2` scale in 94S; 95 PC `pad1dev` meaning; computer pass choice (`chk4pass`) and auto-pass in all three.
-- **Wind-up length in game steps** per game (animation timing), and the `passspeed` start value ($F per the lineage page, not re-read here).
-- **Shot sounds and the 94S `ShotMode` weak-shooter rule** (none found).
+- **Settled:** 94S `puckdist2` is (dx^2 + dy^2) / 16 (the source comment says / 4; the code shifts each offset by 2 before squaring); 95 PC `pad1dev` = mouse and auto-pass: [Who starts a pass](#who-starts-a-pass-and-automatic-passes).
+- **Wind-up length and shot sounds:** settled in [Wind-up length in game steps and shot sounds](#wind-up-length-in-game-steps-and-shot-sounds); the start power is 15 in all three. The 94S wind-up assumes `timestep` is 1 per step. The weak-shooter rule does not exist in 94S (checked in `ShotMode.asm`).
 - **94S icing wave-off** trigger (the `updateplayers.asm` loop entry).
 - **Icing faceoff spot** in 94S and 95 PC.
 - **Timeout in 95 PC:** only a text and label search of `src/` was done.
@@ -2023,9 +2289,9 @@ a shot frame within 80 and none for a shooter on the defender's own team; with `
   names of `gameopts` bits 0 and 4 (95 PC penalty switch and injury gate are inferred); goalie flag bit 2 in 94S
   (`goalieflags` value 4) and the byte at `+6` bit 2 in 95 PC used by `checkint`; whether 94G and 94S board-check
   zones give the same results in play.
-- **Phase 2, shootout:** the 94S computer shooter's behaviour; whether `BA_Skater_Offset` makes 94G repeat the last shooter (it is set to `$7FFF` in the pick); which `gmode2` bit marks a shootout (`SetupStart` sets bit 0, `ShootoutShootCheck` tests bit 1).
+- **Phase 2, shootout:** (the 94S computer shooter uses `chk4shot` / `assshoot`, see [Computer shot decision](#computer-shot-decision-chk4shot-compshoot)); whether `BA_Skater_Offset` makes 94G repeat the last shooter (it is set to `$7FFF` in the pick); which `gmode2` bit marks a shootout (`SetupStart` sets bit 0, `ShootoutShootCheck` tests bit 1).
 - **Phase 2, saves and faceoffs:** whether the save-attribute sums and frame tables in `puckgoalie` (94G, 94S) ever
-  decide a save (they look dead in the code read); `goaliesave` for 94S and 95 PC; the 95 PC roster byte
+  decide a save (they look dead in the code read); (`goaliesave` for 94S and 95 PC is compared in [When the computer goalie starts a save](#when-the-computer-goalie-starts-a-save-side-by-side)); the 95 PC roster byte
   `+13h` as the faceoff rating (the 95 PC rating list has a Faceoffs entry and the `Endfaceoff` header names it; the record layout is not mapped); how the stance value (0, 8, `$10`)
   is set from input; whether 94S `a2touchpuck` after the drop gives possession or only the touch record.
 - **Phase 2, fatigue:** the 94S energy-to-speed index (`Mul16x8U` use) was read, not run; whether 94S Auto
@@ -2033,14 +2299,16 @@ a shot frame within 80 and none for a shooter on the defender's own team; with `
   `setInjuryType` computes left as `PerTimeTotal - gameclock`); 95 PC callers of `reenergizeteam`; `CompLine` tables
   for 94S and 95 PC not compared.
 - **Phase 2, CPU AI:** whether the larger 0-30 scale of 94G makes a bonus point worth the same in play as in 94S and 95 PC; whether 94S and 95 PC skip human-controlled skaters before the timer; the 95 PC team-data bytes `td[0x2DC..0x2DF]` as the PK / PP / home / away settings (named from use); whether the 94G third-period test really inverts the intended half (the source comment says bug, the effect was read, not run); 94S third-period (`beq .2` on equal) wording of the source is "probably".
-- **Phase 2, controls:** the PC timer tick rate (samples per second); whether any 94G code reads `pflags3` bit 6 through an address form the search missed; 94S pad read and sampling rate; 94S and 95 PC use of Select / hot keys beyond those listed; 94G `doinput_cbut` for goalies (C faces the puck with a lead) was read but not compared with the other games.
+- **Phase 2, controls:** whether any 94G code reads `pflags3` bit 6 through an address form the search missed; 94S and 95 PC use of Select / hot keys beyond those listed. Settled since: the PC timer tick rate (100 Hz PIT, 20 records a second), 94S pad sampling (once per NMI), and 94G goalie C and A (see [Who can control the goalie](#who-can-control-the-goalie)).
 - **Phase 2, rink and camera:** the 95 PC puck lift and the 94S `updatescroll` row logic were not re-read; the 94S `find3d` y flip constant; the 94G `horoff` and 94S `$C5` horizontal-screen offsets; 95 PC `yleader` for the referee case; whether the 95 PC `Yvel` shift of 8 equals the 94 shift of 7 in speed terms (velocity units differ).
 - **Phase 2, timing and random:** the real frame rate of a Genesis or SNES frame that overruns (a measurement); whether 94G `PalMode` is set in every build (the one-timer comment says never); 94S `randomd0s` and 94S `RandomWord` call counts per frame (read: `Gameloop` calls it once unconditionally and once in the song check); whether 94G and 95 PC call `randomd0` every frame; 95 PC `randomd0s`; the PC timer rate is from the PIT divisor in `InstallTimer` (not run).
 - **Phase 2, modes and options:** the effect of `gameopts` bits 0, 4 and 5 (read in the dialogs, no consumer found); which boxes the 95 PC mode dialog (as opposed to the exhibition dialog) edits; 94S `OptPlayMode` consumers and the 94S series-length mechanism (not read); 95 PC mode state `exhstate` / `postate` contents.
-- **Phase 2, goalie decisions:** the 94S `goaliesave` side and height tables were not compared with 94G / 95 PC (the 94G and 95 PC save-selection code has the same low / high / side structure); whether the 94G `HVcount` test is evenly distributed; the 94S computer goalie's "stack right / left" use.
-- **Phase 2, faceoff stance and formations:** whether the 95 PC computer centre's `temp5` countdown can reach zero (the decompiled C sets `pflags2` bit 1 before the branch); the 94G `.ptab` goalie slot (y -250) versus the 94S table is identical by value; the 94G formation for a pulled goalie was not read.
+- **Phase 2, goalie decisions:** whether the 94G `HVcount` test is evenly distributed; the 94S computer goalie's "stack right / left" use; 94G `goaliesave` direction rows against 94S and 95 PC (compared by the trigger and 94S / 95 PC direction rule only, see [When the computer goalie starts a save](#when-the-computer-goalie-starts-a-save-side-by-side)).
+- **Phase 2, faceoff stance and formations:** whether the 95 PC computer centre's `temp5` countdown can reach zero (the decompiled C sets `pflags2` bit 1 before the branch); the 94G `.ptab` goalie slot (y -250) versus the 94S table is identical by value; none left for `ReturnGoalies`.
 - **Phase 2, computer pass choice:** whether the 95 PC `p->passlane` result stored by `chk4pass` is read later (by `dopass` it picks `ScatterPass`; the 94G / 94S drop pass is a separate `dopass` test not compared here); the 95 PC y-limits for the own-end rule were read from the decompiled C (`0xAC`, `0xEB`) and not cross-checked against the EXE bytes; the hand-off after a skater pass was not traced past `passtoa0`; the 94S lane test `puckdist2` units are assumed squared distances like 94G.
 - **Phase 2, shot lane and blocks:** what `regd4` (0x12 / 0x14 / 0x1A / 0x1C) means in `assgoalie` (a goalie depth or timing parameter, not traced past the assignment); whether 94G and 94S count shots on goal some other way (no `shotongoal` symbol, not traced); the `ShotLaneOpen` comment says "low confidence" in `penalty.asm`; the dive direction numbers 1-9 are described only by their use as a side in `BlockShotDive`.
+- **Phase 2, computer shot decision:** the 94S `lsr.b d4` in `chk4shot` is read as a 16-bit shift; the meaning of `chkpk` in 94G was taken from the source comment ("killing penalty"); the 94G `assshoot` release button.
+- **Phase 2, offence tables:** the 95 PC `Setplass_alist` bytes were not decoded; the defence routines (`assdefd`, `asswingd`, `asscenterd`, `assdefo`) were not tabulated; whether the 95 PC winger side rule (`position` 5) matches 94G's winger mirroring.
 
 ## Gap list (phase 2)
 
@@ -2050,19 +2318,19 @@ the top.
 | Area | State | Written / missing |
 |---|---|---|
 | Checking and collisions | Partly done | Done above: hit strength, penalty roll, holds, trips, penalty shots. Falls, board and bench checks, fights and `checkint` are done in their own sections. Missing: 94S "harder hitting defenders". |
-| Passing and flip passes | Partly done | Done: speed, receiver choice, flight, lift, drop-pass test, computer pass choice, goalie pass hand-off. Missing: auto-pass, flip-pass input, skater hand-off through the receive assignment. |
-| Shooting (non-one-timer) | Partly done | Done above: wind-up, speed, accuracy, velocity, shot lane and shot-block hooks (95 PC only). Missing: shot sounds, wind-up length in steps. |
-| AI (skaters) | Partly done | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
-| Goalie saves | Partly done | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Missing: 94S save-animation tables side by side, whether the save-attribute tables ever decide a save. |
-| Controls | Partly done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Missing: 94S pad sampling, PC tick rate, goalie C-button behaviour. |
+| Passing and flip passes | Done | Done: speed, receiver choice, flight, lift, drop-pass test, computer pass choice, goalie pass hand-off, who starts a pass (no auto-pass or flip-pass routine exists), skater hand-off at pickup. |
+| Shooting (non-one-timer) | Done | Done: wind-up, wind-up length in steps, speed, accuracy, velocity, shot sounds, shot lane and shot-block hooks (95 PC only). |
+| AI (skaters) | Partly done | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Done: assignment numbers and offence spot tables. Missing: defence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
+| Goalie saves | Partly done | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Save start and direction rules side by side (94S, 95 PC). Missing: 94G `goaliesave` direction rows line by line; the save sprites. |
+| Controls | Done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Done: 94S pad sampling, PC tick rate, goalie buttons. |
 | Rink and camera | Partly done | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Missing: net geometry per game side by side, 95 PC puck lift re-read, scroll row updates. |
 | Game modes and options | Partly done | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Missing: unknown option bits, 94S mode consumers. |
-| Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Missing: 94S computer shooter, goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
+| Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Computer shot decision done above. Missing: goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
 | Line changes and energy | Partly done | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
 | Frame-rate and `d7` | Partly done | Done above: step source, `d7` scaling, clock steps, PAL handling, RNG per game. Missing: measured overrun rate on hardware, per-frame RNG calls in 94G and 95 PC. |
 | Crowd boost | Done | Done above: 94G `sflags8` bit 1 is always set, so the +2 applies always; 94S and 95 PC use the crowd for sound and graphics only. |
 | Puck physics | Partly done | Boards, glass and net frame done above. Missing: friction, gravity, puck-glue, post rebounds in game (not measured). |
 | Penalties and injuries | Partly done | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. Missing: 94S `AddPenalty2` effects. |
 | Player ratings use | Partly done | Done above (index of readers per rating). Missing: the 95 PC asm modules, numbers for `aioff` / `aidef` in the assignments. |
-| Faceoffs | Partly done | Done above: winner odds, direction, speed, stance input, computer draw rule, formation tables. Missing: 94G pulled-goalie formation. |
-| 95S physics | Not started | Not traced (Lineage "Limits"). |
+| Faceoffs | Done | Done above: winner odds, direction, speed, stance input, computer draw rule, formation tables. 94G pulled-goalie formation, 94S `ReturnGoalies`. |
+| 95S physics | Out of scope | The page covers 94G, 94S and 95 PC (Lineage "Limits"). |
