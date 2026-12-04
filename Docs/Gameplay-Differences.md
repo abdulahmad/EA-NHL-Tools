@@ -45,6 +45,7 @@ Short form of the sections below. "-" means not found in the code searched.
 | Difficulty setting | none | none | none |
 | Rating bonuses (PP, PK, home, third period) | yes, plus hot / cold | yes, plus hot / cold | yes (0-2 from team data), no hot / cold, `legspd` / `legstr` -3 |
 | Crowd boost in play | +2 speed and agility, always on | none | none |
+| Controller read | 3-button pad (A, B, C, Start) | SNES pad (B, A, Y, X, L, R, Select, Start) | keyboard, joystick or mouse: B, C and an A chord |
 | Foul on a breakaway | penalty form of the foul | automatic penalty shot | automatic penalty shot (`QuickShotChk`) |
 
 
@@ -1564,6 +1565,76 @@ and, for GENESIS only, `crowd_boost_always` (+2 acceleration and speed for every
 the top offence rating, assert `aioff` is 7 in all three styles, and 15 for the lowest; assert a GENESIS skater's speed term is 2 higher than a SNES skater's
 with identical ratings, and that a PC skater's `legspd` is 3 lower than the roster value.
 
+## Controls: buttons, pads and PC input devices
+
+Scope: which button does what in each game, how the pads are read, and the 95 PC device layer. Pass and shot behaviour
+after the button press is in [Passing](#passing) and [Shooting (other than one-timers)](#shooting-other-than-one-timers).
+Files: 94G `src/sound/sound94.asm` (`ReadJoyData`, `ReadPad3Button`, `PadDirTable`), `src/engine/middle94.asm`
+(`ReadJoy1`..`ReadJoy4`, `jdtab`), `src/engine/logic94.asm` (`doinput`, `doinput_ispc`, `doinput_cbut`,
+`doinput_onetimer`, `Holdplayer`, `burst`); 94S `src/routines/logic/controls/doinput.asm`; 95 PC
+`src/engine/input/{doinput,ReadJoy1}.c` and `src/front/main/main.asm` (`SampleInputTick`, `ReadControllerPad`,
+`ReadKeyboardPad`, `ReadJoyPad`, `ReadMousePad`).
+
+### Pads and buttons read
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Controller type read | 3-button pad only (`ReadPad3Button`: TH low gives Start and A, TH high gives C, B and the d-pad). No 6-button (X, Y, Z, Mode) read | SNES pad: Start `$1000`, Select `$2000`, Y `$4000`, B `$8000`, A `$0080`, X `$0040`, L `$0020`, R `$0010` | no pad: mouse, keyboard or joystick, each reduced to a d-pad nibble and the buttons `$10`, `$20`, `$40` |
+| Buttons used in play | B (bit 4), C (bit 5), A (bit 6), Start (bit 7) | B, A, Y, X, L, R, Select, Start | B (`$10`), C (`$20`), A (`$40`); no Start in `doinput`, the pause is a hot key |
+| Players on pads | 2, or 4 through the 4-way adaptor (`FourWayPlay`; pads 3 and 4 read the same way) | not traced | 2 controllers |
+| Opposite d-pad directions | remapped by `PadDirTable` (left + right gives one of them, not neutral) | not traced | the key-direction table `keydirtab` (below) |
+| Pad sampling | every vblank (`ReadJoyData`) | not traced | a timer callback every 5th tick appends a 3-byte record (pad 1, pad 2, hot key) to a 50-record queue; the game reads `joyrec` from the queue |
+
+### What each button does in play
+
+| Situation | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Puck carrier: pass | B starts pass mode (`setpassmode`); releasing A (held less than 15 counts) also starts one with `sflags5` bit 3 set (the one-timer pass of [Pass input](#pass-input)) | B (`setpassmode`) | B (`setpassmode`) |
+| Puck carrier: shot | C (`SetShotMode`, skaters only) | A (`SetShotMode`) | C (`SetShotMode`, skaters only) |
+| Puck carrier: line change box | A held for 15 counts (`aholdtimer`) opens pass mode and then `SetLCmode` | Select (`.15`, not while the clock runs, one pad owns the box) | A at once (`SetLCmode`, not during a live penalty shot) |
+| Puck carrier: other | - | Y starts the dump-in assignment (`adumpin`, `$14`) | - |
+| No puck: hold | A (`Holdplayer`, when not set for a one-timer) | Y (`Holdplayer`) | A (`Holdplayer`) |
+| No puck: change player | B pressed and released (`changeplayer`) | B (`findpc`) | B (`changeplayer`) |
+| No puck: speed burst / check | C (`burst`; for the pass receiver C starts the one-timer instead) | A (`burst`) | C (`burst`) |
+| Take the goalie | hold B for `$11` frames when the pad's goalie mode is off (`bholdtimer`, `.goalie`) | X, when the team's `goaliemode1` is set (`PadTakeGoalie`) | not on a button (see [Who can control the goalie](#who-can-control-the-goalie)) |
+| Take a defenceman | - | L left, R right (`PadTakeLeftDefense`, `PadTakeRightDefense`) | - |
+| Receiver one-timer | C when the receiver is a free team-mate (`doinput_onetimer`) | A with a free receiver (`onetimerreq`, `AssignPadPlayer`) | C with the puck loose and a free team-mate receiver |
+| Pause | Start (`startpause1`..`4`) | Start (`startpause_pad`) | hot keys: Esc, Ctrl+S, Ctrl+M, F1-F10, Tab, R (`ReadHotKeys`) |
+| Horizontal screen turn | the d-pad is turned 90 degrees when `sfhor` is set | same | not traced in `doinput` |
+
+Code. The B+C chord in 94G: if B and C are both new presses, the code clears the B press and sets `pflags3` bit 6; the
+next change of B while that bit is set clears it, restarts the `bholdtimer` at `$11` and drops the B change bit, so a
+B + C press does not pass or change player and its release is swallowed too. The only other writers of that bit are
+`changeplayer` (the newly chosen player) and `passto` (a pass receiver that is not joystick controlled). No read of
+bit 6 was found in `src/engine` (the other `pflags3` tests use bits 3 and others), so those two writes have no effect
+that was found. 94S and 95 PC have no such chord. In 95 PC the hot-key and chord layers below replace it.
+
+### 95 PC devices
+
+`ReadControllerPad` takes a device code per controller (`pad1dev` / `pad2dev`): 8 keyboard, 2 joystick 1, 4 joystick 2,
+1 mouse, anything else no input (the pad byte 8). Each reader returns a direction in bits 0-3 (8 is neutral) and
+buttons in bits 4-6.
+
+| | Keyboard (`ReadKeyboardPad`) | Joystick (`ReadJoyPad`) | Mouse (`ReadMousePad`) |
+|---|---|---|---|
+| Direction | arrow keys (scan 48h up, 50h down, 4Bh left, 4Dh right) and the keypad diagonals (47h, 49h, 51h, 4Fh), mapped through `keydirtab` | the low or high byte of the sampled joystick bits through the same table, only when the joystick is present (`joypresent`) | the pointer's offset from the screen centre (`A0h`, `64h`) through `vtoa`; none inside a radius of 50 (`9C4h` is 2500, the squared radius) |
+| B (`$10`) | Ins (52h) or Alt (38h) | button 1 | left mouse button |
+| C (`$20`) | Enter (1Ch) or Space (39h) | button 2 | right mouse button |
+| A (`$40`) | Ins + Enter, or Alt + Space, together | buttons 1 and 2 together | both mouse buttons together |
+
+Code. A pressed together with another button replaces the pair: A is a chord on all three devices, not a third
+button. A player on a one-button input would have no A (line change, hold). The queue entry rate is one per 5 timer
+ticks; the tick rate itself was not measured, so samples per second are open.
+
+### Option spec: control style
+
+A value `control_style` of GENESIS, SNES or PC selects the button map of the second table (as data: action per button per
+situation), the goalie take-over rule (B hold, X, or none), whether defenders can be taken by L / R (SNES only), the line-change
+button (A hold, Select, A), and the B + C chord (GENESIS only). A port with a modern pad can bind the map to any of
+its buttons; the style fixes the *actions*, not the physical keys. **Test:** feed each style the same scripted presses
+(pass, shot, hold, change player, burst) and assert the same assignment results; assert that a GENESIS B + C press does
+not change the controlled player and that its release is swallowed.
+
 ## Unverified / open
 
 - **95 PC overtime option naming.** `gameopts` bit 9 is named `fullot` in the decompilation (`vars.h`: "overtime
@@ -1603,6 +1674,7 @@ with identical ratings, and that a PC skater's `legspd` is 3 lower than the rost
   `setInjuryType` computes left as `PerTimeTotal - gameclock`); 95 PC callers of `reenergizeteam`; `CompLine` tables
   for 94S and 95 PC not compared.
 - **Phase 2, CPU AI:** whether the larger 0-30 scale of 94G makes a bonus point worth the same in play as in 94S and 95 PC; whether 94S and 95 PC skip human-controlled skaters before the timer; the 95 PC team-data bytes `td[0x2DC..0x2DF]` as the PK / PP / home / away settings (named from use); whether the 94G third-period test really inverts the intended half (the source comment says bug, the effect was read, not run); 94S third-period (`beq .2` on equal) wording of the source is "probably".
+- **Phase 2, controls:** the PC timer tick rate (samples per second); whether any 94G code reads `pflags3` bit 6 through an address form the search missed; 94S pad read and sampling rate; 94S and 95 PC use of Select / hot keys beyond those listed; 94G `doinput_cbut` for goalies (C faces the puck with a lead) was read but not compared with the other games.
 
 ## Gap list (phase 2)
 
@@ -1616,6 +1688,7 @@ the top.
 | Shooting (non-one-timer) | Done above: wind-up, speed, accuracy, velocity. Missing: shot lane and shot-block hooks, shot sounds, wind-up length in steps. |
 | AI (skaters) | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
 | Goalie saves (hold / rebound done above) | Done above: hold or rebound limit, dive pass-over, big-save flag. Missing: `goaliesave` in 94S and 95 PC, poke and knee-hold odds, whether the save-attribute tables ever decide a save. |
+| Controls | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Missing: 94S pad sampling, PC tick rate, goalie C-button behaviour. |
 | Penalty shots and shootout | Shooter pick, approach and shoot test done above. Missing: 94S computer shooter, goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
 | Line changes and energy | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
 | Frame-rate and `d7` | Lineage: 24 steps per second on the PC, `d7` on the consoles, stated per step. Missing: the real `d7` on NTSC / PAL (a measurement), and how it should map to a fixed-step C port, which decides every "per call" number on this page. |
