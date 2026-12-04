@@ -391,6 +391,21 @@ per call, show `SPAgskate`, and call `playeracc`. Direction 9 stops him; 8 or ab
   the puck; `doinput.c` returns for a goalie (`position` = 0) in every other case. See the 95 PC lineage page ("Manual
   goalie control").
 
+Goalie buttons while a human has the goalie (and not the puck):
+
+| Button | 94G (`doinput`, `doinput_cbut`, `logic94.asm`) | 94S (`assgoalie.asm`) | 95 PC |
+|---|---|---|---|
+| C | A new press turns the goalie to the puck and starts a save (`goaliesave`). The target is the puck's position plus its velocity x a lead time: (`gameclock` & 7) x 16 + `$A0`, minus `$40` when the puck is outside y -219..219 (`$FF25`..`$DB`). A target within 30 units is used as is; farther targets are scaled by `$12` / `$1A` over the distance (`$1A` when `sfssdir` is set). Held, it keeps the animation counter at `$A` once the save frame is reached (`.held`); `pf2aip` blocks a second save | none (C is not a goalie button in 94S) | none |
+| A | with a direction held: dive toward it (`SPAgdive`, `nopuck` 8, `facedir` set, `Crowdlevel` + `$96`); without a direction, falls through to the C handler | A press saves | none |
+| B | change player, or hold `$11` frames to take the goalie when manual mode is off | B held dives in the pad direction, or at the puck when neutral | none |
+| Y | - | pokes | none |
+| X | - | takes the goalie (`PadTakeGoalie`) when `goaliemode1` is set | none |
+
+Code. 94G is the only game where C starts a goalie save and the lead time depends on the clock count (`gameclock` & 7), so
+the lead factor runs from 160 to 272 (before the velocity scaling). 94S has no C-button goalie action. 95 PC ignores the pad for a goalie
+that has no puck (`doinput.c`: `position` = 0 returns). In 94S `goalieflags` bit 1 (set by `assgoalie` / `assgoalietopuck`) blocks pad input for the goalie (`doinput.asm` `.13`); what
+sets it in play was not traced.
+
 ### Computer goalie positioning
 
 All three share the same skeleton in `assgoalie` (94G `assgoaliecpu` in `logic94.asm`, 94S `assgoalie.asm`, 95 PC
@@ -2179,7 +2194,7 @@ the top.
 | Shooting (non-one-timer) | Done | Done: wind-up, wind-up length in steps, speed, accuracy, velocity, shot sounds, shot lane and shot-block hooks (95 PC only). |
 | AI (skaters) | Partly done | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
 | Goalie saves | Partly done | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Missing: 94S save-animation tables side by side, whether the save-attribute tables ever decide a save. |
-| Controls | Partly done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Done: 94S pad sampling, PC tick rate. Missing: goalie C-button behaviour. |
+| Controls | Done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Done: 94S pad sampling, PC tick rate, goalie buttons. |
 | Rink and camera | Partly done | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Missing: net geometry per game side by side, 95 PC puck lift re-read, scroll row updates. |
 | Game modes and options | Partly done | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Missing: unknown option bits, 94S mode consumers. |
 | Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Missing: 94S computer shooter, goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
