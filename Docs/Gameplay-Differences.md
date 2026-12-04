@@ -761,7 +761,7 @@ sets `passdir` and passes at once (`passmode` falls into `dopass`); a change of 
 |---|---|---|---|
 | Goalie holding the puck behind the net | not special-cased | no default direction when the puck is within x -16..15 and y 264..271 | not special-cased |
 | Extra start | Holding A for $F counts starts a one-timer pass (`sflags5` bit 3 makes `passmode` pass) | - | - |
-| Pass-aim timer during a penalty shot | `BA_PS_flags` timer (`passmodetimer` = $64) | not read | none (`setpassmode.c` says so) |
+| Pass-aim timer during a penalty shot | `BA_PS_flags` timer (`passmodetimer` = $64) | none: `passmode.asm` passes on the button change or the first direction, no timer | none (`setpassmode.c` says so) |
 | Device gate | - | - | a mouse player (`pad1dev` = 1) waits for the button change |
 
 ### Who starts a pass, and automatic passes
@@ -2034,8 +2034,8 @@ Files: 94G `src/sound/sound94.asm` (`ReadJoyData`, `ReadPad3Button`, `PadDirTabl
 |---|---|---|---|
 | Controller type read | 3-button pad only (`ReadPad3Button`: TH low gives Start and A, TH high gives C, B and the d-pad). No 6-button (X, Y, Z, Mode) read | SNES pad: Start `$1000`, Select `$2000`, Y `$4000`, B `$8000`, A `$0080`, X `$0040`, L `$0020`, R `$0010` | no pad: mouse, keyboard or joystick, each reduced to a d-pad nibble and the buttons `$10`, `$20`, `$40` |
 | Buttons used in play | B (bit 4), C (bit 5), A (bit 6), Start (bit 7) | B, A, Y, X, L, R, Select, Start | B (`$10`), C (`$20`), A (`$40`); no Start in `doinput`, the pause is a hot key |
-| Players on pads | 2, or 4 through the 4-way adaptor (`FourWayPlay`; pads 3 and 4 read the same way) | not traced | 2 controllers |
-| Opposite d-pad directions | remapped by `PadDirTable` (left + right gives one of them, not neutral) | not traced | the key-direction table `keydirtab` (below) |
+| Players on pads | 2, or 4 through the 4-way adaptor (`FourWayPlay`; pads 3 and 4 read the same way) | up to 5 through the multitap (`Multi5Init`, `Multi5ConnectCheck`; `cont1team`-`cont5team`, `paddir` 5 words) | 2 controllers |
+| Opposite d-pad directions | remapped by `PadDirTable` (left + right gives one of them, not neutral) | `PadDirection` (`data/tables/PadDirection.asm`): left + right or up + down gives 8, no direction | the key-direction table `keydirtab` (below) |
 | Pad sampling | every vblank (`ReadJoyData`) | once per NMI: `NMI_FrameHookReturn` calls `Multi5Bios`, which waits for the auto joypad read (`HVBJOY` bit 0 clear), then reads pads 1 and 2 from `JOY1L` / `JOY2L` and pads 3 to 5 through the multitap serial port (`JOYSER1`); 60 reads a second | a timer callback every 5th tick appends a 3-byte record (pad 1, pad 2, hot key) to a 50-record queue; the game reads `joyrec` from the queue |
 
 ### What each button does in play
@@ -2053,7 +2053,7 @@ Files: 94G `src/sound/sound94.asm` (`ReadJoyData`, `ReadPad3Button`, `PadDirTabl
 | Take a defenceman | - | L left, R right (`PadTakeLeftDefense`, `PadTakeRightDefense`) | - |
 | Receiver one-timer | C when the receiver is a free team-mate (`doinput_onetimer`) | A with a free receiver (`onetimerreq`, `AssignPadPlayer`) | C with the puck loose and a free team-mate receiver |
 | Pause | Start (`startpause1`..`4`) | Start (`startpause_pad`) | hot keys: Esc, Ctrl+S, Ctrl+M, F1-F10, Tab, R (`ReadHotKeys`) |
-| Horizontal screen turn | the d-pad is turned 90 degrees when `sfhor` is set | same | not traced in `doinput` |
+| Horizontal screen turn | the d-pad is turned 90 degrees when `sfhor` is set | same | no turn: `sfhor` is only cleared (`hockey.asm` line 3023) |
 
 Code. The B+C chord in 94G: if B and C are both new presses, the code clears the B press and sets `pflags3` bit 6; the
 next change of B while that bit is set clears it, restarts the `bholdtimer` at `$11` and drops the B change bit, so a
@@ -2213,7 +2213,7 @@ base and the larger step to match. The "24 steps per second" of the 95 PC lineag
 |---|---|---|---|
 | Generator | 32-bit linear congruential: `seed = seed x $BB40E62D + 1` (`randomd0`) | two 16-bit shift-register generators (`seed`, `seed+2`; feedback `$1D87`; seeded `$A5A5` / `$B4B4` when 0), summed (`RandomWord`) | the 94G generator (`seed` x `$BB40E62D` + 1 in `randomd0`) |
 | Range 0..n-1 | bits 8-23 of the seed x n >> 16 | n < 256: low byte of the word x n >> 8 (`randoma8`); n >= 256: 16-bit multiply (`randomd0A`) | bits 8-23 x n >> 16 |
-| Signed range | `randomd0s`: random(2n) - n, values -(n-1)..n-1 | `randomd0s` | not checked |
+| Signed range | `randomd0s`: random(2n) - n, values -(n-1)..n-1 | `randomd0s` | no `randomd0s`: written inline as `randomd0(2n) - n`, values -n..n-1 (`checkgoal.c` line 115, `assrefwhistle.c` line 193) |
 | Seeding | from `HVcount` (the beam position) at Start press and demo start (`SetupStart`, `SetupDemo`) | no outside seed: both words start at 0 and become `$A5A5` / `$B4B4` on first use (`RandomWord.asm`); `IntroSequence` calls `RandomWord` every intro frame and `Gameloop` every game frame, so the state depends on how long the intro and menus run | mixed with `VisTeam` and `HomeTeam` at the game intro; the seed is saved and restored in saved games |
 | Advanced per frame | no fixed call; only state-dependent calls (see below) | `Gameloop` calls `RandomWord` once or twice every frame, before the logic | yes: `DecayCrowdLevel` rolls every step while the crowd level is 0, plus state-dependent calls (see below) |
 
