@@ -516,13 +516,17 @@ body.cmsidedrag{cursor:ew-resize;user-select:none}
 .cmpcgrp>b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
 .cmsw{flex:none;width:32px;height:26px;min-width:32px;padding:0;border:2px solid #fff;border-radius:5px;font-family:var(--mono);font-size:11px;font-weight:800;line-height:1;box-shadow:0 0 0 1px #101418}
 .cmsw.empty{background:transparent;border-style:dashed;border-color:#666;box-shadow:none;pointer-events:none;color:transparent}
-.cmsw:hover{border-color:var(--amber)}
-.cmsw.on{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber)}
+.cmsw:hover{border-style:dotted;border-color:#fff}
+.cmsw.on{border-style:solid;border-color:var(--amber);box-shadow:0 0 0 3px var(--amber)}
+.cmsw.on:hover{border-style:solid;border-color:var(--amber)}
 .cmrow{display:flex;flex-direction:column;gap:3px;padding:5px 6px;border:2px solid transparent;border-radius:8px;cursor:pointer;min-width:0;margin-bottom:4px}
-.cmrow:hover,.cmrow.hov{background:var(--raise-2)}
-.cmrow.on{border-color:var(--amber);background:#3a2f1c}
+.cmrow:hover,.cmrow.hov{background:var(--raise-2);border:2px dotted #fff}
+.cmrow.on{border:3px solid var(--amber);background:#3a2f1c;box-shadow:0 0 0 1px #101418}
+.cmrow.on:hover,.cmrow.on.hov{border:3px solid var(--amber)}
 .cmrow.edited{box-shadow:inset 4px 0 0 var(--acc)}
 .cmrow.uncertain{box-shadow:inset 4px 0 0 var(--amber)}
+.cmrow.on.edited{box-shadow:inset 4px 0 0 var(--acc),0 0 0 1px #101418}
+.cmrow.on.uncertain{box-shadow:inset 4px 0 0 var(--amber),0 0 0 1px #101418}
 .cmr1,.cmr2{display:flex;gap:5px;align-items:center;min-width:0;flex-wrap:wrap}
 .cmrow .cmlab{display:flex;align-items:center;gap:5px;font-size:13px;min-width:0;flex:1}
 .cmrow .cmlab b{font-family:var(--mono);font-weight:800}
@@ -536,17 +540,31 @@ body.cmsidedrag{cursor:ew-resize;user-select:none}
 .cmpri.on{background:var(--amber);color:#101418;border-color:#101418;font-weight:700}
 .cmchips{display:flex;flex-wrap:wrap;gap:4px;align-items:center;flex:1 1 100%}
 .cmchip{display:inline-flex;align-items:stretch;border:2px solid var(--line-2);border-radius:6px;background:var(--bg);max-width:100%}
-.cmchip.on{border-color:#fff}
+.cmchip:hover,.cmchip.hov{border-style:dotted;border-color:#fff}
+.cmchip.on{border-style:solid;border-color:#fff;box-shadow:0 0 0 1px #101418}
 .cmchip.pri{background:#3a2f1c;border-color:var(--amber)}
-.cmchip.pri.on{border-color:#fff}
+.cmchip.pri:hover,.cmchip.pri.hov{border-style:dotted;border-color:#fff}
+.cmchip.pri.on{border-style:solid;border-color:#fff}
 .cmchip button{border:0;border-radius:0;background:transparent;padding:1px 6px;font-size:12px;min-height:0;color:var(--text)}
 .cmchip button.cmchipsel{max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono)}
 .cmchip button.cmchipx{font-weight:800;font-size:15px;line-height:1;border-left:1px solid var(--line-2)}
 .cmchip button:hover{color:var(--amber)}
-.cmaddpc{font-size:12px;min-width:7em;max-width:100%}
 .cmlegend{flex:none;font-size:14px;line-height:1.35;color:var(--text);padding:4px 6px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
 .cmlegend b{color:var(--amber)}
-.cmtyped{margin:0;font-size:12px;color:var(--muted)}
+#cmpicker{flex:0 1 auto;display:flex;flex-direction:column;min-height:0;max-height:260px;border:1px solid var(--line);border-radius:8px;background:var(--bg);container-type:inline-size}
+#cmpicktog{width:100%;text-align:left;justify-content:flex-start;font-size:13px;padding:4px 8px;border:0;border-radius:8px;background:var(--raise);color:var(--text)}
+#cmpicker.open #cmpicktog{border-radius:8px 8px 0 0}
+#cmpicker:not(.open) #cmpickgrid{display:none}
+#cmpickgrid{max-height:200px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:6px;min-height:0;flex:1 1 auto}
+@container (min-width:440px){
+  #cmpickgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+}
+.cmpick{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;box-sizing:border-box;overflow:hidden;border:2px solid var(--line);border-radius:6px;background:var(--raise);padding:3px 8px;min-height:32px;min-width:0;text-align:left;color:var(--text);font-size:13px;line-height:1.3;font-weight:400}
+.cmpick:hover,.cmpick.hov{border-style:dotted;border-color:#fff;color:var(--text);background:var(--raise-2)}
+.cmpick.on,.cmpick.on:hover{border-style:solid;border-color:var(--amber);background:#3a2f1c;color:var(--text);font-weight:400}
+#cmpickgrid .cmsw{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:26px;min-width:32px;font-size:11px;border:2px solid #d0d0d0;box-shadow:0 0 0 1px #101418;pointer-events:none;overflow:hidden}
+.cmpickn{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-size:13px}
+.cmtyped{margin:0;font-size:12px;color:var(--muted);flex:none}
 #cmmain{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
 #cmstage{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}
 .cmpanel{display:flex;flex-direction:column;align-items:stretch;gap:4px;background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0;min-height:0}
