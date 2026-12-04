@@ -1,5 +1,5 @@
-/* Colour map view, v2: map each 95 PC colour zone to one 94 Genesis or 94 SNES zone
-   (many PC zones may share one console zone). Saved to data/colour_zone_map.json.
+/* Colour map view: 95 PC <-> 94 Genesis / 94 SNES, same stored many-to-one map.
+   Zone outlines and dimmers reuse Colour Zones (czDotOutline, CZ_HL, dimTo / mix).
    Frame pixels and tags are never changed. */
 'use strict';
 const CM_FILE='colour_zone_map.json';
@@ -15,20 +15,36 @@ const CM_PC_GROUPS=[
   ['Helmet',[190,191]]
 ];
 const CM_LINE=[33,34,35,36,37,38,39,40,41,42,43,44,45,46,47];
-const CM={open:false,map:null,saved:null,zones:{},sel:null,showExtras:false,target:'G',
-  frames:{},origins:{},tags:{},links:null,hover:null,
+const CM_DIRS=['N','NE','E','SE','S','SW','W','NW'];
+const CM_DIR_OPTS=[
+  ['P2G','95 PC \u2192 94 Genesis'],
+  ['P2S','95 PC \u2192 94 SNES'],
+  ['G2P','94 Genesis \u2192 95 PC'],
+  ['S2P','94 SNES \u2192 95 PC']
+];
+const CM={open:false,map:null,saved:null,zones:{},selPc:144,selCons:null,showExtras:false,dir:'P2G',
+  frames:{},origins:{},tags:{},anims:{},links:null,hover:null,outlineAll:false,
+  dimOthers:true,dimAmt:1,hiAmt:1,
+  view:{z:8,panX:0,panY:0,user:false},
+  sideW:320,anim:{name:null,dir:4,step:0},
   prev:{pc:0,cons:null},
-  pal:{P:{mode:'pcguide',team:'BOS',side:'home'},C:{mode:'abdulgen',team:'BOS',side:'home'}}};
+  pal:{P:{mode:'pcguide',team:'BOS',side:'home'},C:{mode:'abdulgen',team:'BOS',side:'home'}},
+  edgeCache:new Map()};
 
 function cmEsc(s){return (typeof esc==='function'?esc:function(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))})(s)}
 function cmInk(rgb){if(!rgb)return '#fff';const[r,g,b]=rgb;return (0.299*r+0.587*g+0.114*b)>150?'#101418':'#fff'}
 function cmCss(rgb){return rgb?'rgb('+rgb[0]+','+rgb[1]+','+rgb[2]+')':'#3a3a3a'}
-function cmConsoleGame(){return CM.target==='S'?'94S':'94G'}
-function cmConsoleLabel(){return CM.target==='S'?'94 SNES':'94 Genesis'}
-function cmPcBlock(){return (CM.map&&(CM.target==='S'?CM.map.pc_to_snes:CM.map.pc_to_genesis))||{}}
+function cmIsPcSrc(){return CM.dir==='P2G'||CM.dir==='P2S'}
+function cmConsoleGame(){return (CM.dir==='P2S'||CM.dir==='S2P')?'94S':'94G'}
+function cmConsoleLabel(){return cmConsoleGame()==='94S'?'94 SNES':'94 Genesis'}
+function cmSrcGame(){return cmIsPcSrc()?'95PC':cmConsoleGame()}
+function cmDstGame(){return cmIsPcSrc()?cmConsoleGame():'95PC'}
+function cmSrcLabel(){return cmIsPcSrc()?'95 PC':cmConsoleLabel()}
+function cmDstLabel(){return cmIsPcSrc()?cmConsoleLabel():'95 PC'}
+function cmPcBlock(){return (CM.map&&(cmConsoleGame()==='94S'?CM.map.pc_to_snes:CM.map.pc_to_genesis))||{}}
 function cmEntry(pc){return cmPcBlock()[String(pc)]||null}
-function cmPri(){return ((CM.map&&CM.map.reverse_priority)||{})[CM.target==='S'?'snes':'genesis']||{}}
-function cmSetPri(console,pc){if(!CM.map.reverse_priority)CM.map.reverse_priority={genesis:{},snes:{}};CM.map.reverse_priority[CM.target==='S'?'snes':'genesis'][String(console)]=+pc}
+function cmPri(){return ((CM.map&&CM.map.reverse_priority)||{})[cmConsoleGame()==='94S'?'snes':'genesis']||{}}
+function cmSetPri(console,pc){if(!CM.map.reverse_priority)CM.map.reverse_priority={genesis:{},snes:{}};CM.map.reverse_priority[cmConsoleGame()==='94S'?'snes':'genesis'][String(console)]=+pc}
 function cmNameKey(game){return game==='93G'?'94G':game}
 function zoneDisplayName(game,i){
   const key=cmNameKey(game==='P'?'95PC':game==='G'?'94G':game==='S'?'94S':game);
@@ -44,7 +60,7 @@ function cmSetName(game,i,name){
   if(typeof applyZoneNames==='function')applyZoneNames()}
 function applyZoneNames(){
   const N=(CM.map&&CM.map.names)||(typeof XP!=='undefined'&&XP.zoneNames);
-  if(!N||!S||!S.zones)return;
+  if(!N||typeof S==='undefined'||!S||!S.zones)return;
   const key=cmNameKey(S.game),block=N[key];if(!block)return;
   for(const[i,name]of Object.entries(block)){
     const idx=+i;if(!name)continue;
@@ -52,18 +68,18 @@ function applyZoneNames(){
     const e=(S.zones.entries||[]).find(z=>z.index===idx);if(e)e.name=name}}
 function cmRgbPC(i){const e=CM.zones.P&&CM.zones.P[i];return e&&e.rgb?e.rgb:null}
 function cmRgbCons(i){
-  const pal=CM.target==='S'?((XP.xpal&&XP.xpal.snesguide&&XP.xpal.snesguide.S)||{}):(XP.abdulgen||{});
+  const pal=cmConsoleGame()==='94S'?((XP.xpal&&XP.xpal.snesguide&&XP.xpal.snesguide.S)||{}):(XP.abdulgen||{});
   return pal[i]||pal[String(i)]||null}
+function cmPcsFor(cons){return Object.keys(cmPcBlock()).map(Number).filter(p=>{const e=cmEntry(p);return e&&e.console===cons}).sort((a,b)=>a-b)}
 function cmPcList(){
   const used=new Set(CM_PC_GROUPS.flatMap(g=>g[1]));
   const mapped=Object.keys(cmPcBlock()).map(Number).filter(i=>cmEntry(i)&&cmEntry(i).console!=null);
   const extra=mapped.filter(i=>!used.has(i)&&i<=191);
-  const hidden=mapped.filter(i=>!used.has(i)&&i>191);
-  return {groups:CM_PC_GROUPS,extra:extra.sort((a,b)=>a-b),hidden:hidden.sort((a,b)=>a-b)}}
+  return {groups:CM_PC_GROUPS,extra:extra.sort((a,b)=>a-b)}}
 function cmConsoles(){
   const line=CM_LINE.slice();
   if(CM.showExtras){
-    const more=Object.keys(CM.zones[CM.target]||{}).map(Number).filter(i=>i&&!line.includes(i)&&i!==255);
+    const more=Object.keys(CM.zones[cmConsoleGame()==='94S'?'S':'G']||{}).map(Number).filter(i=>i&&!line.includes(i)&&i!==255);
     more.sort((a,b)=>a-b);return line.concat(more)}
   return line}
 
@@ -94,17 +110,19 @@ async function cmOpen(){
   if(typeof SB!=='undefined'&&SB.open)sbClose();
   if(!$('#zoomview').hidden)closeZoom();
   if(!$('#modal').hidden){$('#modal').hidden=true;$('#modalbox').classList.remove('skbox')}
-  CM.open=true;$('#cmview').hidden=false;document.body.classList.add('cm');cmBtn();tip.style.display='none';
-  $('#cmmain').innerHTML='<div class="cmdim">Loading the colour map, frames and links\u2026</div>';
-  try{await cmLoad()}catch(e){$('#cmmain').innerHTML='<div class="cmwarn">Could not load the colour map ('+cmEsc(e.message)+'). Run serve.py.</div>';return}
+  CM.open=true;$('#cmview').hidden=false;document.body.classList.add('cm');cmBtn();
+  const tipEl=typeof tip!=='undefined'?tip:null;if(tipEl)tipEl.style.display='none';
+  $('#cmbody').innerHTML='<div class="cmdim">Loading the colour map, frames and animations\u2026</div>';
+  try{await cmLoad()}catch(e){$('#cmbody').innerHTML='<div class="cmwarn">Could not load the colour map ('+cmEsc(e.message)+'). Run serve.py.</div>';return}
   if(!CM.open)return;
-  if(CM.sel==null)CM.sel=144; // a typical body zone
+  if(CM.selPc==null)CM.selPc=144;
+  if(CM.selCons==null){const e=cmEntry(CM.selPc);CM.selCons=e&&e.console!=null?e.console:45}
   cmRender()}
 function cmClose(){CM.open=false;document.body.classList.remove('cm');$('#cmview').hidden=true;cmBtn();if(typeof render==='function')render()}
 function cmBtn(){const b=$('#cmbtn');if(!b)return;b.textContent=CM.open?'Back to sheet':'Colour map';b.classList.toggle('on',CM.open);
-  b.dataset.tip=CM.open?'Back to the sheet of frames (Esc)':'Colour map: map each 95 PC colour zone to a 94 Genesis or 94 SNES zone. Saved to data/colour_zone_map.json. Does not change frames or tags.'}
+  b.dataset.tip=CM.open?'Back to the sheet of frames (Esc)':'Colour map: map 95 PC colour zones to 94 Genesis or 94 SNES (and the reverse views). Saved to data/colour_zone_map.json. Does not change frames or tags.'}
 async function cmLoad(){
-  if(CM.map&&CM.map.version===2&&CM.zones.P&&CM.links)return;
+  if(CM.map&&CM.map.version===2&&CM.zones.P&&CM.links&&CM.anims['95PC'])return;
   const [pmap,pc,gen,snes]=await Promise.all([
     getJSON('data/'+CM_FILE),getJSON('zones/pc95.json'),getJSON('zones/genesis94.json'),getJSON('zones/snes94.json')]);
   if(!pmap||pmap.format!=='nhl-colour-zone-map')throw new Error('data/'+CM_FILE+' is missing or the wrong format');
@@ -116,16 +134,16 @@ async function cmLoad(){
   CM.saved=cmText();
   await cmLoadAssets();
   await cmBuildLinks();
-  if(!CM._pickedFrame){CM.prev.pc=cmDefaultPc();CM._pickedFrame=true}}
+  if(!CM._pickedFrame){cmDefaultAnim();CM._pickedFrame=true}}
 async function cmLoadAssets(){
   const games=['95PC','94G','94S'];
   await Promise.all(games.map(async g=>{
     const G=GAMES[g];if(!G)return;
-    // 94S sheet frames are exclusives only; Animation Map keeps every SNES frame in 94s.anim.frames.json.
     const frameUrl=(typeof AM_GAMES!=='undefined'&&AM_GAMES[g]&&AM_GAMES[g].frames)||(g==='94S'?'frames/94s.anim.frames.json':G.frames);
     if(!CM.frames[g]){const j=await getJSON(frameUrl);CM.frames[g]=cmDecodeFrames(j)}
     if(!CM.origins[g]){const o=await getJSON(G.origins).catch(()=>null);CM.origins[g]=indexOrigins(o)}
-    if(!CM.tags[g])CM.tags[g]=await getJSON(G.tags).catch(()=>null)
+    if(!CM.tags[g])CM.tags[g]=await getJSON(G.tags).catch(()=>null);
+    if(!CM.anims[g])CM.anims[g]=await getJSON(G.anims).catch(()=>null);
   }))}
 function cmDecodeFrames(j){const out={};for(const[k,v]of Object.entries(j.frames||{})){const b=atob(v.b64),a=new Uint8Array(b.length);for(let i=0;i<a.length;i++)a[i]=b.charCodeAt(i);out[+k]={w:v.w,h:v.h,px:a}}return out}
 function cmClass(game,f){const t=CM.tags[game];const e=t&&t.frames&&(t.frames[f]||t.frames[String(f)]);return e&&e.class&&e.class.value}
@@ -166,15 +184,66 @@ async function cmBuildLinks(){
   if(tab)for(const[pf,arr]of Object.entries(tab)){const cf=arr[0],score=arr[1]||0;set(+pf,+cf,'census',score)}
   CM.links={toC,toP,cons}}
 function cmPair(){
-  const p=CM.prev.pc,cons=cmConsoleGame();
-  const link=CM.links&&CM.links.cons===cons&&CM.links.toC[p];
-  const c=CM.prev.consOverride!=null?CM.prev.consOverride:(link?link.f:null);
-  return {pc:p,cons:c,link,game:cons}}
-function cmDefaultPc(){
-  const toC=CM.links&&CM.links.toC||{};
-  const keys=Object.keys(toC).map(Number).sort((a,b)=>a-b);
-  const prefer=keys.find(f=>cmClass('95PC',f)==='player'&&(toC[f].how==='map'||(toC[f].score||0)>=0.85));
-  return prefer!=null?prefer:(keys[0]!=null?keys[0]:0)}
+  const src=cmSrcGame();
+  let pc=CM.prev.pc,cons=CM.prev.cons,link=null;
+  if(cmIsPcSrc()){
+    link=CM.links&&CM.links.cons===cmConsoleGame()&&CM.links.toC[pc];
+    cons=link?link.f:(CM.prev.cons!=null?CM.prev.cons:null);
+  }else{
+    link=CM.links&&CM.links.cons===cmConsoleGame()&&CM.links.toP[cons];
+    pc=link?link.f:(CM.prev.pc!=null?CM.prev.pc:null);
+  }
+  return {pc,cons,link,src,dst:cmDstGame()}}
+
+/* ---------- SPA / direction / frame ---------- */
+function cmDirNames(game){const a=CM.anims[game];return (a&&a.dirs)||CM_DIRS}
+function cmAnimByName(game,name){return ((CM.anims[game]&&CM.anims[game].anims)||[]).find(a=>a.name===name)||null}
+function cmAnimLabel(a){return a.alias?a.alias:a.name}
+function cmSeq(game,name,dir){const a=cmAnimByName(game,name);if(!a)return null;return a.dirs[dir]||a.dirs[String(dir)]||null}
+function cmSeqFrames(game,name,dir){const s=cmSeq(game,name,dir);return s?[...new Set((s.f||[]).map(Number))]:[]}
+function cmFindSpa(game,frame){
+  const anims=(CM.anims[game]&&CM.anims[game].anims)||[];
+  for(const a of anims){
+    for(const[d,seq]of Object.entries(a.dirs||{})){
+      const fs=(seq.f||[]).map(Number);
+      const i=[...new Set(fs)].indexOf(+frame);
+      if(i>=0)return {name:a.name,dir:+d,step:i}
+    }
+  }
+  return null}
+function cmApplyAnim(){
+  const src=cmSrcGame(),frs=cmSeqFrames(src,CM.anim.name,CM.anim.dir);
+  if(!frs.length)return;
+  if(CM.anim.step>=frs.length)CM.anim.step=0;
+  const f=frs[CM.anim.step];
+  if(cmIsPcSrc()){CM.prev.pc=f;CM.prev.cons=(CM.links&&CM.links.toC[f])?CM.links.toC[f].f:null}
+  else{CM.prev.cons=f;CM.prev.pc=(CM.links&&CM.links.toP[f])?CM.links.toP[f].f:null}}
+function cmDefaultAnim(){
+  const src=cmSrcGame();
+  const anims=(CM.anims[src]&&CM.anims[src].anims)||[];
+  const prefer=n=>{
+    const a=anims.find(x=>(x.alias||x.name)===n||x.name===n);return a||null};
+  const skate=prefer('SPAskate')||prefer('SPAskatewp')||anims[0];
+  if(!skate){CM.prev.pc=0;CM.prev.cons=1;return}
+  CM.anim.name=skate.name;
+  const dirs=Object.keys(skate.dirs||{}).map(Number).sort((a,b)=>a-b);
+  let dir=dirs.includes(4)?4:(dirs[0]??0),step=0;
+  // Prefer a direction/frame that has a linked pair.
+  const links=CM.links||{toC:{},toP:{}};
+  const has=f=>cmIsPcSrc()?(links.toC[f]&&CM.frames[cmConsoleGame()]&&CM.frames[cmConsoleGame()][links.toC[f].f]):(links.toP[f]&&CM.frames['95PC']&&CM.frames['95PC'][links.toP[f].f]);
+  let found=false;
+  for(const d of (dirs.includes(4)?[4,...dirs]:dirs)){
+    const frs=cmSeqFrames(src,skate.name,d);
+    const i=frs.findIndex(has);
+    if(i>=0){dir=d;step=i;found=true;break}
+  }
+  CM.anim.dir=dir;CM.anim.step=found?step:0;
+  cmApplyAnim()}
+function cmSyncAnimFromFrame(){
+  const src=cmSrcGame(),f=cmIsPcSrc()?CM.prev.pc:CM.prev.cons;
+  if(f==null)return;
+  const hit=cmFindSpa(src,f);if(!hit)return;
+  CM.anim.name=hit.name;CM.anim.dir=hit.dir;CM.anim.step=hit.step}
 
 /* ---------- live palettes ---------- */
 function cmPcBase(){const pal=new Array(256).fill([90,90,90]);for(const e of Object.values(CM.zones.P||{}))if(e.rgb)pal[e.index]=e.rgb;return pal}
@@ -200,7 +269,7 @@ function cmLivePal(game,mode,team,side){
   const base=game==='95PC'?cmPcBase():cmConsBase(game);
   const lock=pal=>typeof applyObjectPal==='function'?applyObjectPal(game,pal):pal;
   if(mode==='groups')return buildPal(game,'groups',team,side,base,entries);
-  if(mode==='gguide')mode=(game==='95PC'?'pcguide':game==='94S'?'snesguide':'abdulgen'); // never debug index colours
+  if(mode==='gguide')mode=(game==='95PC'?'pcguide':game==='94S'?'snesguide':'abdulgen');
   const nativePc=game==='95PC'&&cmIsPcMode(mode);
   const nativeG=game!=='95PC'&&game!=='94S'&&(mode==='abdulgen'||mode==='gteam');
   const nativeS=game==='94S'&&mode==='snesguide';
@@ -223,17 +292,35 @@ function cmPanelPal(which){
   const st=CM.pal[which];
   return cmLivePal(game,st.mode,st.team,st.side)}
 
-/* ---------- assign / select ---------- */
-function cmSelect(pc){CM.sel=pc==null?null:+pc;cmPaintList();cmDrawPair()}
+/* ---------- select / assign ---------- */
+function cmSelectPc(pc,opts){CM.selPc=pc==null?null:+pc;const e=cmEntry(CM.selPc);CM.selCons=e&&e.console!=null?e.console:CM.selCons;cmAfterSelect(opts)}
+function cmSelectCons(cons,opts){
+  CM.selCons=cons==null?null:+cons;
+  const who=cmPcsFor(CM.selCons),pri=+cmPri()[String(CM.selCons)];
+  CM.selPc=who.includes(pri)?pri:(who[0]!=null?who[0]:CM.selPc);
+  cmAfterSelect(opts)}
+function cmAfterSelect(opts){
+  cmPaintList();cmDrawPair();
+  if(opts&&opts.focus===false)return;
+  cmFocusList()}
+function cmFocusList(){
+  const list=$('#cmlist');if(!list)return;
+  const key=cmIsPcSrc()?CM.selPc:CM.selCons;
+  const row=list.querySelector('.cmrow[data-z="'+key+'"]');
+  if(!row)return;
+  row.scrollIntoView({block:'nearest',inline:'nearest'});
+  const inp=row.querySelector('.cmname');
+  if(inp){try{inp.focus({preventScroll:true})}catch(e){inp.focus()}}
+  else{row.tabIndex=0;try{row.focus({preventScroll:true})}catch(e){row.focus()}}}
 function cmAssign(pc,console){
   const key=String(pc);let e=cmEntry(pc);
-  if(!e){e={console:null,prefill:null,prefill_from:null};(CM.target==='S'?CM.map.pc_to_snes:CM.map.pc_to_genesis)[key]=e}
+  if(!e){e={console:null,prefill:null,prefill_from:null};(cmConsoleGame()==='94S'?CM.map.pc_to_snes:CM.map.pc_to_genesis)[key]=e}
   e.console=console==null||console===''?null:+console;
   const pri=cmPri();
   if(e.console!=null&&pri[String(e.console)]==null)cmSetPri(e.console,pc);
-  CM.sel=+pc;cmRender()}
-function cmTogglePri(pc){const e=cmEntry(pc);if(!e||e.console==null)return;cmSetPri(e.console,pc);cmRender()}
-function cmHint(t){CM.hint=t;cmInfo();clearTimeout(CM.hintT);CM.hintT=setTimeout(()=>{CM.hint='';cmInfo()},5000)}
+  CM.selPc=+pc;CM.selCons=e.console;cmRender()}
+function cmTogglePri(pc){const e=cmEntry(pc);if(!e||e.console==null)return;cmSetPri(e.console,pc);CM.selPc=+pc;CM.selCons=e.console;cmRender()}
+function cmHint(t){CM.hint=t;cmInfo();clearTimeout(CM.hintT);CM.hintT=setTimeout(()=>{CM.hint='';cmInfo()},4000)}
 function cmCounts(){
   const b=cmPcBlock(),vals=Object.values(b).filter(e=>e&&e.console!=null);
   const dest=new Set(vals.map(e=>e.console));
@@ -241,36 +328,33 @@ function cmCounts(){
 function cmInfo(){
   const el=$('#cminfo');if(!el||!CM.map)return;
   const c=cmCounts(),lab=cmConsoleLabel();
-  el.innerHTML='<span class="cmleft">'+(CM.hint?'<b class="cmhint">'+cmEsc(CM.hint)+'</b>':'Each 95 PC zone maps to one '+lab+' zone. Save writes data/'+CM_FILE+' only.')+'</span>'+
-    '<span class="cmright">'+c.mapped+' PC zones \u2192 '+c.dest+' '+lab+' zones'+(c.uncertain?' \u2022 '+c.uncertain+' uncertain':'')+(c.edited?' \u2022 '+c.edited+' edited':'')+
-    ' \u2022 '+(cmDirty()?'<b class="cmdirty">unsaved</b>':'saved')+'</span>'}
+  el.innerHTML=(CM.hint?'<b class="cmhint">'+cmEsc(CM.hint)+'</b>':c.mapped+' PC \u2192 '+c.dest+' '+lab+(c.uncertain?' \u2022 '+c.uncertain+' uncertain':'')+(c.edited?' \u2022 '+c.edited+' edited':''))+
+    ' \u2022 '+(cmDirty()?'<b class="cmdirty">unsaved</b>':'saved')}
 
 /* ---------- render ---------- */
 function cmPalOptions(which){
-  const skip=new Set(['gguide']); // never debug index colours
+  const skip=new Set(['gguide']);
   const cur=CM.pal[which].mode;
   let h='';
   $$('#palmode option').forEach(o=>{
     if(skip.has(o.value))return;
-    h+='<option value="'+cmEsc(o.value)+'" data-tip="'+cmEsc(o.dataset.tip||o.textContent)+'"'+(o.value===cur?' selected':'')+'>'+cmEsc(o.textContent)+'</option>'});
+    h+='<option value="'+cmEsc(o.value)+'"'+(o.value===cur?' selected':'')+'>'+cmEsc(o.textContent)+'</option>'});
   return h}
 function cmTeamOpts(st){
   const kind=st.mode==='gteam'?'g94':'pc95';
-  const T=(kind==='g94'?XP.g94:XP.pc95)&& (kind==='g94'?XP.g94:XP.pc95).teams;
+  const T=(kind==='g94'?XP.g94:XP.pc95)&&(kind==='g94'?XP.g94:XP.pc95).teams;
   if(!T)return '';
   const ks=Object.keys(T);const cur=ks.includes(st.team)?st.team:(ks.includes('BOS')?'BOS':ks[0]);
   st.team=cur;
   return ks.map(k=>'<option value="'+cmEsc(k)+'"'+(k===cur?' selected':'')+'>'+cmEsc(k)+'</option>').join('')}
 function cmSwatch(rgb,i,tip,cls){
-  return '<button type="button" class="cmsw '+(cls||'')+'" style="background:'+cmCss(rgb)+';color:'+cmInk(rgb)+'" data-tip="'+cmEsc(tip)+'">'+i+'</button>'}
+  return '<button type="button" class="cmsw '+(cls||'')+'" style="background:'+cmCss(rgb)+';color:'+cmInk(rgb)+'" data-tip="'+cmEsc(tip||('#'+i))+'">'+i+'</button>'}
 function cmPcTip(i){
   const e=cmEntry(i),rgb=cmRgbPC(i);
   let t='95 PC  #'+i+'  '+zoneDisplayName('95PC',i);
   if(rgb)t+='\nRGB '+rgb.join(', ');
-  t+='\nPalette: Abdul\'s 95 PC guide (abdul_palette_complete.act)';
   if(e&&e.console!=null)t+='\nMaps to '+cmConsoleLabel()+'  #'+e.console+'  '+zoneDisplayName(cmConsoleGame(),e.console);
   else t+='\nNot mapped yet';
-  if(e&&e.prefill!=null)t+='\nPrefill: '+cmConsoleLabel()+' #'+e.prefill+(e.prefill_from?'  ('+e.prefill_from+')':'');
   if(e&&e.uncertain)t+='\nUncertain: check this mapping';
   if(e&&e.console!=null&&+cmPri()[String(e.console)]===i)t+='\nPriority for the reverse (console \u2192 95 PC) recolour';
   return t}
@@ -278,79 +362,135 @@ function cmConsTip(i){
   const rgb=cmRgbCons(i);
   let t=cmConsoleLabel()+'  #'+i+'  '+zoneDisplayName(cmConsoleGame(),i);
   if(rgb)t+='\nRGB '+rgb.join(', ');
-  const who=Object.keys(cmPcBlock()).map(Number).filter(p=>{const e=cmEntry(p);return e&&e.console===i}).sort((a,b)=>a-b);
+  const who=cmPcsFor(i);
   if(who.length)t+='\n95 PC zones that map here: '+who.map(p=>'#'+p+' '+zoneDisplayName('95PC',p)).join(', ');
   const pri=cmPri()[String(i)];if(pri!=null)t+='\nReverse priority: 95 PC #'+pri+'  '+zoneDisplayName('95PC',pri);
   return t}
-
-function cmRow(pc){
+function cmRowPc(pc){
   const e=cmEntry(pc)||{console:null,prefill:null};
-  const sel=CM.sel===pc, edited=e.console!==e.prefill, unc=!!e.uncertain;
-  const dest=e.console;
-  const who=dest!=null?Object.keys(cmPcBlock()).map(Number).filter(p=>{const x=cmEntry(p);return x&&x.console===dest}):[];
+  const sel=CM.selPc===pc,edited=e.console!==e.prefill,unc=!!e.uncertain,dest=e.console;
+  const who=dest!=null?cmPcsFor(dest):[];
   const isPri=dest!=null&&+cmPri()[String(dest)]===pc;
   const opts=['<option value="">not mapped</option>'].concat(cmConsoles().map(c=>'<option value="'+c+'"'+(c===dest?' selected':'')+'>#'+c+'  '+cmEsc(zoneDisplayName(cmConsoleGame(),c))+'</option>'));
   let acts='';
-  if(who.length>1&&dest!=null)acts+='<button type="button" class="cmpri'+(isPri?' on':'')+'" data-tip="When several 95 PC zones map to this '+cmConsoleLabel()+' zone, this one supplies the colour for a console\u219295 PC recolour">'+(isPri?'Priority for reverse':'Use for reverse')+'</button>';
-  return '<div class="cmrow'+(sel?' on':'')+(edited?' edited':'')+(unc?' uncertain':'')+'" data-pc="'+pc+'" data-tip="'+cmEsc(cmPcTip(pc))+'">'+
-    cmSwatch(cmRgbPC(pc),pc,cmPcTip(pc),'src'+(sel?' on':''))+
-    '<span class="cmlab"><b>#'+pc+'</b> <input class="cmname" type="text" value="'+cmEsc(zoneDisplayName('95PC',pc))+'" data-tip="Rename this 95 PC zone. The name is saved in the colour map and shown wherever zones are listed."></span>'+
-    '<span class="cmarrow" aria-hidden="true">\u2192</span>'+
+  if(who.length>1&&dest!=null)acts+='<button type="button" class="cmpri'+(isPri?' on':'')+'" data-tip="When several 95 PC zones map here, this one supplies the colour for a console\u219295 PC recolour">'+(isPri?'Priority for reverse':'Use for reverse')+'</button>';
+  return '<div class="cmrow'+(sel?' on':'')+(edited?' edited':'')+(unc?' uncertain':'')+'" data-z="'+pc+'" data-kind="P" data-tip="'+cmEsc(cmPcTip(pc))+'">'+
+    '<div class="cmr1">'+cmSwatch(cmRgbPC(pc),pc,cmPcTip(pc),'src'+(sel?' on':''))+
+    '<span class="cmlab"><b>#'+pc+'</b> <input class="cmname" type="text" value="'+cmEsc(zoneDisplayName('95PC',pc))+'" data-game="95PC" data-i="'+pc+'" data-tip="Rename this 95 PC zone"></span></div>'+
+    '<div class="cmr2"><span class="cmarrow">\u2192</span>'+
     (dest!=null?cmSwatch(cmRgbCons(dest),dest,cmConsTip(dest),'dest'):'<span class="cmsw dest empty" aria-hidden="true"></span>')+
     '<select class="cmdest" data-tip="'+cmEsc(cmConsoleLabel())+' zone this 95 PC colour belongs to">'+opts.join('')+'</select>'+
-    (unc?'<span class="cmunc" data-tip="This prefill is uncertain and should be checked (Genesis #37 was mapped to waist 3 light / PC 174).">uncertain</span>':'')+
-    '<span class="cmacts">'+acts+'</span></div>'}
+    (dest!=null?'<input class="cmname cmdestname" type="text" value="'+cmEsc(zoneDisplayName(cmConsoleGame(),dest))+'" data-game="'+cmConsoleGame()+'" data-i="'+dest+'" data-tip="Rename this '+cmEsc(cmConsoleLabel())+' zone">':'')+
+    (unc?'<span class="cmunc">uncertain</span>':'')+acts+'</div></div>'}
+function cmRowCons(cons){
+  const who=cmPcsFor(cons),pri=+cmPri()[String(cons)],sel=CM.selCons===cons;
+  const unc=who.some(p=>{const e=cmEntry(p);return e&&e.uncertain});
+  const opts=who.length?who.map(p=>'<option value="'+p+'"'+(p===pri?' selected':'')+'>#'+p+'  '+cmEsc(zoneDisplayName('95PC',p))+'</option>').join(''):'<option value="">none mapped</option>';
+  const shown=who.filter(p=>CM.showExtras||p<=191);
+  const chips=shown.map(p=>cmSwatch(cmRgbPC(p),p,cmPcTip(p),'dest'+(p===CM.selPc?' on':''))).join('');
+  const priPc=who.includes(pri)?pri:who[0];
+  return '<div class="cmrow'+(sel?' on':'')+(unc?' uncertain':'')+'" data-z="'+cons+'" data-kind="C" data-tip="'+cmEsc(cmConsTip(cons))+'">'+
+    '<div class="cmr1">'+cmSwatch(cmRgbCons(cons),cons,cmConsTip(cons),'src'+(sel?' on':''))+
+    '<span class="cmlab"><b>#'+cons+'</b> <input class="cmname" type="text" value="'+cmEsc(zoneDisplayName(cmConsoleGame(),cons))+'" data-game="'+cmConsoleGame()+'" data-i="'+cons+'" data-tip="Rename this '+cmEsc(cmConsoleLabel())+' zone"></span></div>'+
+    '<div class="cmr2"><span class="cmarrow">\u2192</span>'+
+    (priPc!=null?cmSwatch(cmRgbPC(priPc),priPc,cmPcTip(priPc),'dest'):'<span class="cmsw dest empty"></span>')+
+    '<select class="cmpripick" data-tip="95 PC zone this '+cmEsc(cmConsoleLabel())+' zone recolours to (reverse priority)">'+opts+'</select>'+
+    (priPc!=null?'<input class="cmname cmdestname" type="text" value="'+cmEsc(zoneDisplayName('95PC',priPc))+'" data-game="95PC" data-i="'+priPc+'" data-tip="Rename this 95 PC zone">':'')+
+    (who.length?'<span class="cmchips">'+chips+'</span>':'<span class="cmunmap">no PC zones map here</span>')+
+    '</div></div>'}
+
+function cmSpaOptions(){
+  const src=cmSrcGame(),anims=(CM.anims[src]&&CM.anims[src].anims)||[];
+  let h='';
+  for(const a of anims){
+    const any=Object.values(a.dirs||{}).some(s=>(s.f||[]).length);
+    if(!any)continue;
+    const lab=a.alias?a.alias+'  ('+a.name+')':a.name;
+    h+='<option value="'+cmEsc(a.name)+'"'+(a.name===CM.anim.name?' selected':'')+'>'+cmEsc(lab)+'</option>'}
+  return h}
+function cmDirButtons(){
+  const src=cmSrcGame(),names=cmDirNames(src),a=cmAnimByName(src,CM.anim.name);
+  let h='';
+  for(let d=0;d<8;d++){
+    const seq=a&&(a.dirs[d]||a.dirs[String(d)]);
+    const on=CM.anim.dir===d,empty=!seq||!(seq.f||[]).length;
+    h+='<button type="button" class="cmdir'+(on?' on':'')+'" data-d="'+d+'" '+(empty?'disabled':'')+' data-tip="'+cmEsc(names[d]||('dir '+d))+'">'+cmEsc(names[d]||d)+'</button>'}
+  return h}
+function cmFrameOptions(){
+  const src=cmSrcGame(),frs=cmSeqFrames(src,CM.anim.name,CM.anim.dir);
+  return frs.map((f,i)=>'<option value="'+i+'"'+(i===CM.anim.step?' selected':'')+'>'+(i+1)+' / '+frs.length+'  #'+f+'</option>').join('')}
 
 function cmRender(){
   if(!CM.open||!CM.map)return;
-  const teamP=cmIsPcMode(CM.pal.P.mode)&&CM.pal.P.mode==='pcteam'||CM.pal.P.mode==='gteam';
+  const teamP=CM.pal.P.mode==='pcteam'||CM.pal.P.mode==='gteam';
   const teamC=CM.pal.C.mode==='gteam'||CM.pal.C.mode==='pcteam';
   const pair=cmPair();
-  const linkNote=pair.link?(pair.link.how==='map'?'Linked through the Animation Map (approved SPA alignment).':'Census frame match'+(pair.link.score!=null?' (score '+pair.link.score.toFixed(2)+')':'.')):(pair.cons!=null?'Manual console frame (not a stored link).':'No linked '+cmConsoleLabel()+' frame.');
+  const linkNote=pair.link?(pair.link.how==='map'?'Linked through the Animation Map (approved SPA alignment).':'Census frame match'+(pair.link.score!=null?' (score '+pair.link.score.toFixed(2)+')':'.')):(pair.pc==null||pair.cons==null?'No linked frame for this step.':'');
+  const leftG=cmIsPcSrc()?'P':'C', rightG=cmIsPcSrc()?'C':'P';
+  const leftLab=cmSrcLabel(),rightLab=cmDstLabel();
+  const leftF=cmIsPcSrc()?pair.pc:pair.cons,rightF=cmIsPcSrc()?pair.cons:pair.pc;
   $('#cmtop').innerHTML=
-    '<div class="cmmapsel" role="tablist" aria-label="Which mapping is being edited">'+
-      '<button type="button" data-t="G" class="'+(CM.target==='G'?'on':'')+'" data-tip="Edit the 95 PC to 94 Genesis mapping (93G uses the same Genesis palette)">95 PC \u2192 94 Genesis</button>'+
-      '<button type="button" data-t="S" class="'+(CM.target==='S'?'on':'')+'" data-tip="Edit the 95 PC to 94 SNES mapping">95 PC \u2192 94 SNES</button>'+
-    '</div>'+
-    '<div class="cmpals">'+
-      '<label class="cmpal"><b>95 PC palette</b><select id="cmpalP">'+cmPalOptions('P')+'</select>'+
-        '<select id="cmteamP" '+(teamP?'':'hidden')+'>'+cmTeamOpts(CM.pal.P)+'</select>'+
-        '<select id="cmsideP" '+(teamP?'':'hidden')+'><option value="home"'+(CM.pal.P.side==='home'?' selected':'')+'>Home</option><option value="away"'+(CM.pal.P.side==='away'?' selected':'')+'>Away</option></select></label>'+
-      '<label class="cmpal"><b>'+cmEsc(cmConsoleLabel())+' palette</b><select id="cmpalC">'+cmPalOptions('C')+'</select>'+
-        '<select id="cmteamC" '+(teamC?'':'hidden')+'>'+cmTeamOpts(CM.pal.C)+'</select>'+
-        '<select id="cmsideC" '+(teamC?'':'hidden')+'><option value="home"'+(CM.pal.C.side==='home'?' selected':'')+'>Home</option><option value="away"'+(CM.pal.C.side==='away'?' selected':'')+'>Away</option></select></label>'+
-    '</div>'+
+    '<label class="cmcompact">Mapping <select id="cmdir" data-tip="Which mapping you are looking at. All four are views of the same stored 95 PC \u2192 console map.">'+
+      CM_DIR_OPTS.map(([v,l])=>'<option value="'+v+'"'+(CM.dir===v?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
+    '<label class="cmcompact" data-tip="Outline every colour zone (off by default). Hover and selection always use the Colour Zones dotted outlines."><input type="checkbox" id="cmoutall"'+(CM.outlineAll?' checked':'')+'> Outline all zones</label>'+
+    '<label class="cmcompact" data-tip="Dim every pixel that is not in a highlighted zone, as in Colour Zones."><input type="checkbox" id="cmdim"'+(CM.dimOthers?' checked':'')+'> Dim others</label>'+
+    '<label class="cmcompact czdimamt" data-tip="Dim strength for pixels that are not in a highlighted zone. 0% = real colours, 100% = fully dimmed. Same control as Colour Zones.">Dim <input type="range" id="cmdimamt" min="0" max="100" value="'+Math.round(CM.dimAmt*100)+'" step="1" '+(CM.dimOthers?'':'disabled')+'> <span id="cmdimamtv">'+Math.round(CM.dimAmt*100)+'%</span></label>'+
+    '<label class="cmcompact czdimamt" data-tip="How strongly to tint highlighted zones in the Colour Zones highlight colours. 0% = real colours, 100% = full highlight colour (as in Colour Zones).">Highlight <input type="range" id="cmhiamt" min="0" max="100" value="'+Math.round(CM.hiAmt*100)+'" step="1"> <span id="cmhiamtv">'+Math.round(CM.hiAmt*100)+'%</span></label>'+
+    '<button type="button" id="cmfit" data-tip="Reset zoom and pan so both sprites fit, origin-aligned.">Fit</button>'+
     '<p id="cminfo"></p>';
-  const {groups,extra}=cmPcList();
   let list='';
-  for(const[title,idxs]of groups)list+='<div class="cmpcgrp"><b>'+cmEsc(title)+'</b>'+idxs.map(cmRow).join('')+'</div>';
-  if(extra.length)list+='<div class="cmpcgrp"><b>Also mapped</b>'+extra.map(cmRow).join('')+'</div>';
-  $('#cmmain').innerHTML=
-    '<div id="cmstage">'+
-      '<div class="cmpanel" data-side="P"><div class="cmplab">95 PC</div><div class="cmcvwrap"><canvas id="cmcvP"></canvas></div><div class="cmfrm">#'+(pair.pc)+'</div></div>'+
-      '<div class="cmpanel" data-side="C"><div class="cmplab">'+cmEsc(cmConsoleLabel())+'</div><div class="cmcvwrap"><canvas id="cmcvC"></canvas></div><div class="cmfrm">'+(pair.cons!=null?'#'+pair.cons:'no linked frame')+'</div></div>'+
-    '</div>'+
-    '<div class="cmprevbar">'+
-      '<button type="button" id="cmfprev" data-tip="Previous 95 PC frame">Prev</button>'+
-      '<label>95 PC frame <input id="cmfpc" type="number" min="0" value="'+pair.pc+'" data-tip="95 PC frame number (counts from 0)"></label>'+
-      '<span class="cmlink">\u2194</span>'+
-      '<label>'+cmEsc(cmConsoleLabel())+' frame <input id="cmfcons" type="number" min="1" value="'+(pair.cons!=null?pair.cons:'')+'" data-tip="Console frame (counts from 1). A linked pair is filled in when one exists."></label>'+
-      '<button type="button" id="cmfnext" data-tip="Next 95 PC frame">Next</button>'+
-      '<span class="cmlinknote">'+cmEsc(linkNote)+'</span>'+
-    '</div>'+
-    '<p class="cmnote">Click a 95 PC zone below, or a pixel on either sprite. Every 95 PC colour zone is outlined on the PC sprite. The selected zone is highlighted in bright yellow with a black dash, and the '+cmEsc(cmConsoleLabel())+' zone it maps to is highlighted the same way.</p>'+
-    '<div id="cmlist">'+list+'</div>'+
-    '<p class="cmtyped"><label><input type="checkbox" id="cmextras"'+(CM.showExtras?' checked':'')+'> Show other console indices (ice chips, blood, unused)</label></p>';
-  if(CM.pal.P.mode==='abdulgen'&&CM.target==='S'){/* keep */}
-  if(CM.target==='S'&&CM.pal.C.mode==='abdulgen'){/* allowed: Abdul Genesis ported via live map if we handle it; live pal falls back to buildPal */}
-  cmBind();cmInfo();cmDrawPair()}
+  if(cmIsPcSrc()){
+    const {groups,extra}=cmPcList();
+    for(const[title,idxs]of groups)list+='<div class="cmpcgrp"><b>'+cmEsc(title)+'</b>'+idxs.map(cmRowPc).join('')+'</div>';
+    if(extra.length)list+='<div class="cmpcgrp"><b>Also mapped</b>'+extra.map(cmRowPc).join('')+'</div>';
+  }else{
+    list+='<div class="cmpcgrp"><b>'+cmEsc(cmConsoleLabel())+' zones</b>'+cmConsoles().map(cmRowCons).join('')+'</div>';
+  }
+  const w=CM.sideW||320;
+  $('#cmbody').innerHTML=
+    '<aside id="cmside" style="width:'+w+'px;flex:0 0 '+w+'px">'+
+      '<div id="cmhandle" data-tip="Drag to resize this pane"></div>'+
+      '<div class="cmpals">'+
+        '<label class="cmpal"><b>95 PC palette</b><select id="cmpalP">'+cmPalOptions('P')+'</select>'+
+          '<select id="cmteamP" '+(teamP?'':'hidden')+'>'+cmTeamOpts(CM.pal.P)+'</select>'+
+          '<select id="cmsideP" '+(teamP?'':'hidden')+'><option value="home"'+(CM.pal.P.side==='home'?' selected':'')+'>Home</option><option value="away"'+(CM.pal.P.side==='away'?' selected':'')+'>Away</option></select></label>'+
+        '<label class="cmpal"><b>'+cmEsc(cmConsoleLabel())+' palette</b><select id="cmpalC">'+cmPalOptions('C')+'</select>'+
+          '<select id="cmteamC" '+(teamC?'':'hidden')+'>'+cmTeamOpts(CM.pal.C)+'</select>'+
+          '<select id="cmsideC" '+(teamC?'':'hidden')+'><option value="home"'+(CM.pal.C.side==='home'?' selected':'')+'>Home</option><option value="away"'+(CM.pal.C.side==='away'?' selected':'')+'>Away</option></select></label>'+
+      '</div>'+
+      '<div id="cmlist">'+list+'</div>'+
+      '<p class="cmtyped"><label><input type="checkbox" id="cmextras"'+(CM.showExtras?' checked':'')+'> Show other console indices</label></p>'+
+    '</aside>'+
+    '<div id="cmmain">'+
+      '<div id="cmstage">'+
+        '<div class="cmpanel" data-side="'+leftG+'"><div class="cmplab">'+cmEsc(leftLab)+'</div><div class="cmcvwrap"><canvas id="cmcvL"></canvas></div><div class="cmfrm">'+(leftF!=null?'#'+leftF:'no frame')+'</div></div>'+
+        '<div class="cmpanel" data-side="'+rightG+'"><div class="cmplab">'+cmEsc(rightLab)+'</div><div class="cmcvwrap"><canvas id="cmcvR"></canvas></div><div class="cmfrm">'+(rightF!=null?'#'+rightF:'no linked frame')+'</div></div>'+
+      '</div>'+
+      '<div id="cmbar">'+
+        '<label class="cmcompact">SPA <select id="cmspa" data-tip="Animation (SPA) on the '+cmEsc(leftLab)+' side. The other side follows a linked pair when one exists.">'+cmSpaOptions()+'</select></label>'+
+        '<span class="cmdirs" role="group" aria-label="Direction">'+cmDirButtons()+'</span>'+
+        '<label class="cmcompact">Frame <select id="cmframe" data-tip="Frame within this SPA and direction.">'+cmFrameOptions()+'</select></label>'+
+        '<span class="cmlinknote">'+cmEsc(linkNote)+'</span>'+
+      '</div>'+
+    '</div>';
+  cmBind();cmInfo();cmWireSide();
+  CM.view.user=false;
+  requestAnimationFrame(()=>{cmFit(false);cmDrawPair();cmFocusList()})}
 
 function cmBind(){
-  $$('#cmtop .cmmapsel button').forEach(b=>b.onclick=async()=>{
-    const t=b.dataset.t;if(t===CM.target)return;
-    CM.target=t;CM.prev.consOverride=null;
-    CM.pal.C.mode=t==='S'?'snesguide':'abdulgen';
-    await cmBuildLinks();cmRender()});
+  $('#cmdir').onchange=async()=>{
+    const d=$('#cmdir').value;if(d===CM.dir)return;
+    const prevCons=cmConsoleGame();
+    CM.dir=d;
+    if(cmConsoleGame()!==prevCons){
+      CM.pal.C.mode=cmConsoleGame()==='94S'?'snesguide':'abdulgen';
+      await cmBuildLinks()}
+    cmDefaultAnim();cmRender()};
+  $('#cmoutall').onchange=()=>{CM.outlineAll=$('#cmoutall').checked;cmDrawPair()};
+  $('#cmdim').onchange=()=>{CM.dimOthers=$('#cmdim').checked;$('#cmdimamt').disabled=!CM.dimOthers;cmDrawPair()};
+  const hookRange=(id,key,lab)=>{const el=$(id);if(!el)return;el.oninput=()=>{CM[key]=+el.value/100;$(lab).textContent=Math.round(+el.value)+'%';cmDrawPair()}};
+  hookRange('#cmdimamt','dimAmt','#cmdimamtv');hookRange('#cmhiamt','hiAmt','#cmhiamtv');
+  $('#cmfit').onclick=()=>cmFit(true);
   const hookPal=(which,modeId,teamId,sideId)=>{
     const mode=$(modeId),team=$(teamId),side=$(sideId);
     const apply=()=>{
@@ -360,134 +500,220 @@ function cmBind(){
       if(need){CM.pal[which].team=team.value;CM.pal[which].side=side.value;
         const html=cmTeamOpts(CM.pal[which]);if(team.innerHTML!==html){team.innerHTML=html;team.value=CM.pal[which].team}}
       cmDrawPair()};
-    mode.onchange=apply;if(team)team.onchange=apply;if(side)side.onchange=apply;
-  };
+    mode.onchange=apply;if(team)team.onchange=apply;if(side)side.onchange=apply};
   hookPal('P','#cmpalP','#cmteamP','#cmsideP');hookPal('C','#cmpalC','#cmteamC','#cmsideC');
-  $$('#cmlist .cmrow').forEach(row=>{
-    const pc=+row.dataset.pc;
-    row.addEventListener('click',e=>{if(e.target.closest('input,select,button'))return;cmSelect(pc)});
-    const dest=row.querySelector('.cmdest');if(dest)dest.onchange=()=>cmAssign(pc,dest.value===''?null:+dest.value);
-    const pri=row.querySelector('.cmpri');if(pri)pri.onclick=e=>{e.stopPropagation();cmTogglePri(pc)};
-    const name=row.querySelector('.cmname');
-    if(name){name.onclick=e=>e.stopPropagation();name.onchange=()=>{const v=name.value.trim();if(v){cmSetName('95PC',pc,v);cmPaintList();cmInfo()}}}
-  });
   $('#cmextras').onchange=()=>{CM.showExtras=$('#cmextras').checked;cmRender()};
-  $('#cmfprev').onclick=()=>cmStepFrame(-1);$('#cmfnext').onclick=()=>cmStepFrame(1);
-  $('#cmfpc').onchange=$('#cmfpc').onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;if(e.key==='Enter')e.stopPropagation();const n=parseInt($('#cmfpc').value,10);if(Number.isInteger(n)){CM.prev.pc=n;CM.prev.consOverride=null;cmRender()}};
-  $('#cmfcons').onchange=$('#cmfcons').onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;if(e.key==='Enter')e.stopPropagation();const n=parseInt($('#cmfcons').value,10);CM.prev.consOverride=Number.isInteger(n)?n:null;cmRender()};
-  const hit=(cv,side)=>e=>{
-    const h=cmHit(cv,e);if(!h)return;
-    if(side==='P')cmSelect(h.v);
-    else{
-      const who=Object.keys(cmPcBlock()).map(Number).filter(p=>{const x=cmEntry(p);return x&&x.console===h.v});
-      const pri=+cmPri()[String(h.v)];
-      cmSelect(who.includes(pri)?pri:(who[0]!=null?who[0]:null));
-    }};
-  const p=$('#cmcvP'),c=$('#cmcvC');
-  if(p)p.onclick=e=>hit(p,'P')(e);if(c)c.onclick=e=>hit(c,'C')(e);
-  if(p)p.onmousemove=e=>cmHoverTip(p,e,'95PC');if(c)c.onmousemove=e=>cmHoverTip(c,e,cmConsoleGame());
+  $('#cmspa').onchange=()=>{CM.anim.name=$('#cmspa').value;
+    const frs=cmSeqFrames(cmSrcGame(),CM.anim.name,CM.anim.dir);
+    if(!frs.length){const a=cmAnimByName(cmSrcGame(),CM.anim.name);const d=Object.keys((a&&a.dirs)||{}).map(Number).find(x=>cmSeqFrames(cmSrcGame(),CM.anim.name,x).length);if(d!=null)CM.anim.dir=d}
+    CM.anim.step=0;cmApplyAnim();cmRender()};
+  $$('#cmbar .cmdir').forEach(b=>b.onclick=()=>{CM.anim.dir=+b.dataset.d;CM.anim.step=0;cmApplyAnim();cmRender()});
+  $('#cmframe').onchange=()=>{CM.anim.step=+$('#cmframe').value;cmApplyAnim();cmDrawPair();cmPaintBar()};
+  $$('#cmlist .cmrow').forEach(row=>{
+    const z=+row.dataset.z,kind=row.dataset.kind;
+    row.addEventListener('click',e=>{if(e.target.closest('input,select,button'))return;kind==='P'?cmSelectPc(z):cmSelectCons(z)});
+    row.addEventListener('mouseenter',()=>{CM.hover={kind,zone:z};cmDrawPair()});
+    row.addEventListener('mouseleave',()=>{if(CM.hover&&CM.hover.zone===z){CM.hover=null;cmDrawPair()}});
+    const dest=row.querySelector('.cmdest');if(dest)dest.onchange=()=>cmAssign(z,dest.value===''?null:+dest.value);
+    const pri=row.querySelector('.cmpri');if(pri)pri.onclick=e=>{e.stopPropagation();cmTogglePri(z)};
+    const pripick=row.querySelector('.cmpripick');if(pripick)pripick.onchange=()=>{if(pripick.value!==''){cmSetPri(z,+pripick.value);CM.selCons=z;CM.selPc=+pripick.value;cmRender()}};
+    row.querySelectorAll('.cmname').forEach(name=>{
+      name.onclick=e=>e.stopPropagation();
+      name.onchange=()=>{const v=name.value.trim();if(v){cmSetName(name.dataset.game,+name.dataset.i,v);cmPaintList();cmInfo()}}});
+    row.querySelectorAll('.cmsw.dest').forEach(sw=>{
+      sw.onclick=e=>{e.stopPropagation();if(kind==='C')cmSelectPc(+sw.textContent);else cmSelectCons(+sw.textContent)}});
+  });
+  cmBindCanvas($('#cmcvL'));cmBindCanvas($('#cmcvR'));
+  if(CM._ro)CM._ro.disconnect();
+  const stage=$('#cmstage');
+  if(stage&&typeof ResizeObserver!=='undefined'){CM._ro=new ResizeObserver(()=>{if(!CM.view.user)cmFit(false);cmDrawPair()});CM._ro.observe(stage)}
 }
-
+function cmPaintBar(){
+  const fr=$('#cmframe');if(fr){const cur=fr.value;fr.innerHTML=cmFrameOptions();if([...fr.options].some(o=>o.value===cur))fr.value=cur}
+  const note=$('#cmbar .cmlinknote');if(note){const pair=cmPair();note.textContent=pair.link?(pair.link.how==='map'?'Linked through the Animation Map (approved SPA alignment).':'Census frame match'+(pair.link.score!=null?' (score '+pair.link.score.toFixed(2)+')':'.')):(pair.pc==null||pair.cons==null?'No linked frame for this step.':'')}
+  const cap=side=>{const p=document.querySelector('.cmpanel[data-side="'+side+'"] .cmfrm');const pair=cmPair();if(!p)return;
+    if(side==='P')p.textContent=pair.pc!=null?'#'+pair.pc:'no linked frame';
+    else p.textContent=pair.cons!=null?'#'+pair.cons:'no linked frame'};
+  cap('P');cap('C')}
 function cmPaintList(){
   $$('#cmlist .cmrow').forEach(r=>{
-    const pc=+r.dataset.pc;r.classList.toggle('on',CM.sel===pc);
-    const sw=r.querySelector('.cmsw.src');if(sw)sw.classList.toggle('on',CM.sel===pc)
+    const z=+r.dataset.z,kind=r.dataset.kind;
+    r.classList.toggle('on',kind==='P'?CM.selPc===z:CM.selCons===z);
   });
   cmInfo()}
+function cmWireSide(){
+  const h=$('#cmhandle'),side=$('#cmside');if(!h||!side)return;
+  const MIN=220,MAX=()=>Math.max(MIN,Math.min(560,Math.floor(innerWidth*0.5)));
+  const apply=w=>{w=Math.max(MIN,Math.min(MAX(),Math.round(w)));CM.sideW=w;side.style.width=w+'px';side.style.flex='0 0 '+w+'px';return w};
+  let drag=null;
+  h.onmousedown=e=>{if(e.button!==0)return;e.preventDefault();drag={x:e.clientX,w:CM.sideW||side.offsetWidth};h.classList.add('drag');document.body.classList.add('cmsidedrag')};
+  const move=e=>{if(!drag)return;apply(drag.w+(e.clientX-drag.x));if(!CM.view.user)cmFit(false);cmDrawPair()};
+  const up=()=>{if(!drag)return;drag=null;h.classList.remove('drag');document.body.classList.remove('cmsidedrag')};
+  addEventListener('mousemove',move);addEventListener('mouseup',up);
+}
 
-/* ---------- sprites ---------- */
-function cmHit(cv,e){
-  const d=cv._cm;if(!d)return null;
-  const r=cv.getBoundingClientRect();
-  const x=Math.floor((e.clientX-r.left)*cv.width/r.width),y=Math.floor((e.clientY-r.top)*cv.height/r.height);
-  const px=x-d.ox,py=y-d.oy;
-  if(px<0||py<0||px>=d.fr.w*d.z||py>=d.fr.h*d.z)return null;
-  const sx=Math.floor(px/d.z),sy=Math.floor(py/d.z);
-  const v=d.fr.px[sy*d.fr.w+sx];if(v===d.tr)return null;
-  return {x:sx,y:sy,v}}
-function cmHoverTip(cv,e,game){
-  const h=cmHit(cv,e);
-  if(!h){tip.style.display='none';return}
-  const t=game==='95PC'?cmPcTip(h.v):cmConsTip(h.v);
-  showTip('Pixel ('+h.x+', '+h.y+')\n'+t,e)}
+/* ---------- sprites: zoom/pan + Colour Zones outlines / dim ---------- */
 function cmOrigin(game,f,fr){
   const o=CM.origins[game]&&(CM.origins[game][f]||CM.origins[game][+f]);
   return o?o:[Math.floor((fr.w||1)/2),Math.floor((fr.h||1)/2)]}
+function cmUnionBox(pair){
+  let L=4,T=4,R=4,B=4;
+  const acc=(game,f)=>{const fr=f!=null&&CM.frames[game]&&CM.frames[game][f];if(!fr)return;
+    const[ox,oy]=cmOrigin(game,f,fr);L=Math.max(L,ox);T=Math.max(T,oy);R=Math.max(R,fr.w-ox);B=Math.max(B,fr.h-oy)};
+  acc('95PC',pair.pc);acc(cmConsoleGame(),pair.cons);
+  return {L,T,R,B,cw:L+R,ch:T+B}}
+function cmFit(redraw){
+  const wrap=$('#cmcvL')&&$('#cmcvL').parentElement;if(!wrap)return;
+  const W=Math.max(80,wrap.clientWidth),H=Math.max(80,wrap.clientHeight);
+  const box=cmUnionBox(cmPair()),pad=16;
+  const z=Math.max(4,Math.min(48,Math.floor(Math.min((W-pad)/Math.max(1,box.cw),(H-pad)/Math.max(1,box.ch)))));
+  const cx=(-box.L+box.R)/2,cy=(-box.T+box.B)/2;
+  CM.view.z=z;CM.view.panX=-cx*z;CM.view.panY=-cy*z;CM.view.user=false;
+  if(redraw!==false)cmDrawPair()}
+function cmHlFor(side){
+  // Highlighted zone indices on this sprite (picked + mapped), not hover.
+  if(side==='P'){
+    if(cmIsPcSrc())return CM.selPc!=null?[CM.selPc]:[];
+    return CM.selCons!=null?cmPcsFor(CM.selCons):[]}
+  if(cmIsPcSrc()){const e=CM.selPc!=null&&cmEntry(CM.selPc);return e&&e.console!=null?[e.console]:[]}
+  return CM.selCons!=null?[CM.selCons]:[]}
+function cmHoverFor(side){
+  if(!CM.hover)return null;
+  if(CM.hover.kind==='P'&&side==='P')return CM.hover.zone;
+  if(CM.hover.kind==='C'&&side==='C')return CM.hover.zone;
+  return null}
+function cmEdges(fr,zone){
+  const key=fr.w+'x'+fr.h+':'+zone+':'+fr.px.length;
+  // include a cheap identity: first/last px
+  const k=key+':'+(fr.px[0]|0)+':'+(fr.px[fr.px.length-1]|0);
+  let a=CM.edgeCache.get(k);if(a)return a;
+  const w=fr.w,h=fr.h,px=fr.px;a=[];
+  for(let i=0;i<px.length;i++){if(px[i]!==zone)continue;const x=i%w,y=(i/w)|0;
+    if(y===0||px[i-w]!==zone)a.push(x,y,x+1,y);if(y===h-1||px[i+w]!==zone)a.push(x,y+1,x+1,y+1);
+    if(x===0||px[i-1]!==zone)a.push(x,y,x,y+1);if(x===w-1||px[i+1]!==zone)a.push(x+1,y,x+1,y+1)}
+  CM.edgeCache.set(k,a);return a}
+function cmDimTo(c,a){const y=(c[0]*.3+c[1]*.59+c[2]*.11)*.28+16;return a>=1?[y,y,y]:a<=0?c.slice():c.map(ch=>ch+(y-ch)*a)}
+function cmMix(c,t,a){return a<=0?c.slice():a>=1?t.slice():c.map((q,i)=>Math.round(q+(t[i]-q)*a))}
 function cmDrawPair(){
   if(!CM.open)return;
   const pair=cmPair();
-  const frP=CM.frames['95PC']&&CM.frames['95PC'][pair.pc];
-  const frC=pair.cons!=null&&CM.frames[pair.game]&&CM.frames[pair.game][pair.cons];
-  const palP=cmPanelPal('P'),palC=cmPanelPal('C');
-  // Shared origin-anchored box so the pair lines up, then the box is centred in each column.
-  let L=8,T=8,R=8,B=8;
-  const acc=(game,f,fr)=>{if(!fr)return;const[ox,oy]=cmOrigin(game,f,fr);L=Math.max(L,ox);T=Math.max(T,oy);R=Math.max(R,fr.w-ox);B=Math.max(B,fr.h-oy)};
-  acc('95PC',pair.pc,frP);acc(pair.game,pair.cons,frC);
-  const box={L,T,cw:L+R+2,ch:T+B+2};
-  const z=Math.max(6,Math.min(12,Math.floor(240/Math.max(box.cw,box.ch))));
-  const selCons=(()=>{const e=CM.sel!=null&&cmEntry(CM.sel);return e&&e.console!=null?e.console:null})();
-  cmDrawSprite($('#cmcvP'),frP,palP,255,{game:'95PC',f:pair.pc,box,z,outlines:true,hi:CM.sel});
-  cmDrawSprite($('#cmcvC'),frC,palC,0,{game:pair.game,f:pair.cons,box,z,outlines:false,hi:selCons});
-  const capP=$('#cmstage .cmpanel[data-side="P"] .cmfrm');
-  const capC=$('#cmstage .cmpanel[data-side="C"] .cmfrm');
-  if(capP)capP.textContent='#'+pair.pc;
-  if(capC)capC.textContent=pair.cons!=null?'#'+pair.cons:'no linked frame'}
+  const left=cmIsPcSrc()?'P':'C',right=cmIsPcSrc()?'C':'P';
+  const draw=(id,side)=>{
+    const game=side==='P'?'95PC':cmConsoleGame();
+    const f=side==='P'?pair.pc:pair.cons;
+    const fr=f!=null&&CM.frames[game]&&CM.frames[game][f];
+    const pal=cmPanelPal(side);
+    const tr=side==='P'?255:0;
+    cmDrawSprite($(id),fr,pal,tr,{game,f,side});
+    const cap=document.querySelector('.cmpanel[data-side="'+side+'"] .cmfrm');
+    if(cap)cap.textContent=f!=null?'#'+f:'no linked frame';
+  };
+  draw('#cmcvL',left);draw('#cmcvR',right)}
 function cmDrawSprite(cv,fr,pal,tr,opt){
   if(!cv)return;
-  const z=opt.z||8,box=opt.box||{L:0,T:0,cw:(fr?fr.w:8),ch:(fr?fr.h:8)};
-  const W=box.cw*z,H=box.ch*z;cv.width=W;cv.height=H;cv.style.width=W+'px';cv.style.height=H+'px';
-  const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
-  ctx.fillStyle='#2a2a2a';ctx.fillRect(0,0,W,H);
+  const wrap=cv.parentElement,W=Math.max(40,wrap.clientWidth||200),H=Math.max(40,wrap.clientHeight||200);
+  const dpr=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  cv.style.width=W+'px';cv.style.height=H+'px';
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;
+  ctx.fillStyle='#101010';ctx.fillRect(0,0,W,H);
+  const z=CM.view.z,ox=W/2+CM.view.panX,oy=H/2+CM.view.panY;
   if(!fr){cv._cm=null;return}
-  const[ox,oy]=cmOrigin(opt.game,opt.f,fr);
-  const x0=(box.L-ox)*z,y0=(box.T-oy)*z;
-  cv._cm={fr,tr,z,ox:x0,oy:y0};
+  const[orx,ory]=cmOrigin(opt.game,opt.f,fr);
+  const x0=ox-orx*z,y0=oy-ory*z;
+  cv._cm={fr,tr,z,x0,y0,orx,ory,side:opt.side,game:opt.game,f:opt.f,W,H};
+  ctx.fillStyle='#242424';ctx.fillRect(x0,y0,fr.w*z,fr.h*z);
+  const hl=cmHlFor(opt.side),hov=cmHoverFor(opt.side);
+  const dim=CM.dimOthers&&hl.length>0,amt=CM.dimAmt,hiAmt=CM.hiAmt;
+  const cols=(typeof CZ_HL!=='undefined'?CZ_HL:[[255,212,0],[0,229,255],[255,110,199],[255,255,255],[230,159,0],[77,157,255]]);
   const tmp=document.createElement('canvas');tmp.width=fr.w;tmp.height=fr.h;
   const im=tmp.getContext('2d').createImageData(fr.w,fr.h),d=im.data;
   for(let i=0;i<fr.px.length;i++){
     const v=fr.px[i],o=i*4;
-    if(v===tr){d[o]=42;d[o+1]=42;d[o+2]=42;d[o+3]=255;continue}
-    const c=pal[v]||[160,160,160];d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255}
+    if(v===tr){d[o]=16;d[o+1]=16;d[o+2]=16;d[o+3]=255;continue}
+    let c=(pal[v]||[160,160,160]).slice();
+    const h=hl.length?hl.indexOf(v):-1;
+    if(h>=0)c=cmMix(c,cols[h%cols.length],hiAmt);
+    else if(dim)c=cmDimTo(c,amt);
+    d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255}
   tmp.getContext('2d').putImageData(im,0,0);
+  ctx.imageSmoothingEnabled=false;ctx.mozImageSmoothingEnabled=false;ctx.webkitImageSmoothingEnabled=false;
   ctx.drawImage(tmp,0,0,fr.w,fr.h,x0,y0,fr.w*z,fr.h*z);
-  // Outlines: every non-transparent PC zone, then a strong highlight (yellow wash + yellow/black dash).
-  if(opt.outlines)cmStrokeEdges(ctx,fr,tr,x0,y0,z,null,'#f7f7f7',1,false);
-  if(opt.hi!=null){
-    ctx.save();ctx.fillStyle='rgba(240,228,66,0.38)';
-    for(let y=0;y<fr.h;y++)for(let x=0;x<fr.w;x++){
-      if(fr.px[y*fr.w+x]!==opt.hi)continue;
-      ctx.fillRect(x0+x*z,y0+y*z,z,z)}
-    ctx.restore();
-    cmStrokeEdges(ctx,fr,tr,x0,y0,z,opt.hi,'#F0E442',3,true)}}
-function cmStrokeEdges(ctx,fr,tr,x0,y0,z,only,color,width,dashed){
-  const w=fr.w,h=fr.h,px=fr.px,at=(x,y)=>(x<0||y<0||x>=w||y>=h)?tr:px[y*w+x];
-  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='miter';
-  if(dashed){ctx.setLineDash([4,3]);ctx.strokeStyle='#F0E442';ctx.shadowColor='#000';ctx.shadowBlur=0}
-  ctx.beginPath();
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-    const v=at(x,y);if(v===tr)continue;if(only!=null&&v!==only)continue;
-    const X=x0+x*z,Y=y0+y*z;
-    if(at(x,y-1)!==v){ctx.moveTo(X,Y+0.5);ctx.lineTo(X+z,Y+0.5)}
-    if(at(x,y+1)!==v){ctx.moveTo(X,Y+z-0.5);ctx.lineTo(X+z,Y+z-0.5)}
-    if(at(x-1,y)!==v){ctx.moveTo(X+0.5,Y);ctx.lineTo(X+0.5,Y+z)}
-    if(at(x+1,y)!==v){ctx.moveTo(X+z-0.5,Y);ctx.lineTo(X+z-0.5,Y+z)}
-  }
-  if(dashed){ctx.stroke();ctx.strokeStyle='#101418';ctx.lineWidth=Math.max(1,width-2);ctx.setLineDash([4,3]);ctx.lineDashOffset=3.5;ctx.stroke();ctx.restore();return}
-  ctx.stroke();ctx.restore()}
-function cmStepFrame(d){
-  const frames=CM.frames['95PC']||{};
-  const keys=Object.keys(frames).map(Number).sort((a,b)=>a-b);if(!keys.length)return;
-  let i=keys.indexOf(+CM.prev.pc);if(i<0)i=d>0?-1:0;
-  i=(i+d+keys.length)%keys.length;CM.prev.pc=keys[i];CM.prev.consOverride=null;cmRender()}
+  const stroke=(zone,kind)=>{
+    if(zone==null)return;
+    const e=cmEdges(fr,zone);
+    if(typeof czDotOutline==='function')czDotOutline(ctx,e,x0,y0,z,kind);
+    else cmFallbackOutline(ctx,e,x0,y0,z,kind==='heavy')};
+  if(CM.outlineAll){
+    const seen=new Set();
+    for(let i=0;i<fr.px.length;i++){const v=fr.px[i];if(v===tr||seen.has(v))continue;seen.add(v);if(!hl.includes(v)&&v!==hov)stroke(v,'light')}}
+  for(const zi of hl)stroke(zi,'heavy');
+  if(hov!=null)stroke(hov,'heavy')}
+function cmFallbackOutline(ctx,e,sx,sy,z,heavy){
+  if(!e.length)return;ctx.save();ctx.beginPath();
+  for(let i=0;i<e.length;i+=4){ctx.moveTo(sx+e[i]*z,sy+e[i+1]*z);ctx.lineTo(sx+e[i+2]*z,sy+e[i+3]*z)}
+  ctx.lineCap='round';ctx.lineJoin='round';
+  const w=heavy?(z>=16?5:z>=12?4:z>=8?3:z>=6?2:1.25):(z>=16?2.5:z>=12?2:z>=8?1.75:1.15);
+  const under=heavy?(z>=8?2:1):(z>=8?1.5:.85);
+  ctx.setLineDash([]);ctx.lineWidth=w+under;ctx.strokeStyle=heavy?'rgba(0,0,0,.92)':'rgba(0,0,0,.88)';ctx.stroke();
+  ctx.lineWidth=w;ctx.strokeStyle=heavy?'#ffffff':'#d2b0ff';
+  ctx.setLineDash([.1,w*(heavy?1.55:3.15)]);ctx.stroke();ctx.restore()}
+function cmHit(cv,e){
+  const d=cv._cm;if(!d)return null;
+  const r=cv.getBoundingClientRect();
+  const mx=e.clientX-r.left,my=e.clientY-r.top;
+  const px=Math.floor((mx-d.x0)/d.z),py=Math.floor((my-d.y0)/d.z);
+  if(px<0||py<0||px>=d.fr.w||py>=d.fr.h)return null;
+  const v=d.fr.px[py*d.fr.w+px];if(v===d.tr)return null;
+  return {x:px,y:py,v,side:d.side,game:d.game}}
+function cmBindCanvas(cv){
+  if(!cv)return;
+  cv.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const d=cv._cm;if(!d)return;
+    const r=cv.getBoundingClientRect();
+    const mx=e.clientX-r.left,my=e.clientY-r.top;
+    const z=CM.view.z,worldX=(mx-(d.W/2+CM.view.panX))/z,worldY=(my-(d.H/2+CM.view.panY))/z;
+    const z2=Math.max(2,Math.min(64,z*(e.deltaY<0?1.12:1/1.12)));
+    CM.view.z=z2;CM.view.panX=mx-d.W/2-worldX*z2;CM.view.panY=my-d.H/2-worldY*z2;CM.view.user=true;
+    cmDrawPair()},{passive:false});
+  let drag=null;
+  cv.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    cv.setPointerCapture(e.pointerId);
+    drag={x:e.clientX,y:e.clientY,panX:CM.view.panX,panY:CM.view.panY,moved:false}});
+  cv.addEventListener('pointermove',e=>{
+    if(drag){
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(!drag.moved&&dx*dx+dy*dy>16)drag.moved=true;
+      if(drag.moved){CM.view.panX=drag.panX+dx;CM.view.panY=drag.panY+dy;CM.view.user=true;cmDrawPair();cv.style.cursor='grabbing'}
+      return}
+    const h=cmHit(cv,e);
+    const next=h?{kind:h.side,zone:h.v}:null;
+    const same=(!next&&!CM.hover)||(next&&CM.hover&&next.kind===CM.hover.kind&&next.zone===CM.hover.zone);
+    if(!same){CM.hover=next;cmDrawPair()}
+    if(h){const t=h.side==='P'?cmPcTip(h.v):cmConsTip(h.v);if(typeof showTip==='function')showTip('Pixel ('+h.x+', '+h.y+')\n'+t,e)}
+    else if(typeof tip!=='undefined')tip.style.display='none';
+    cv.style.cursor=h?'crosshair':'grab'});
+  const end=e=>{
+    if(!drag)return;
+    const moved=drag.moved;drag=null;cv.style.cursor='grab';
+    if(moved)return;
+    const h=cmHit(cv,e);
+    if(!h)return;
+    if(h.side==='P')cmSelectPc(h.v);
+    else cmSelectCons(h.v)};
+  cv.addEventListener('pointerup',end);
+  cv.addEventListener('pointercancel',()=>{drag=null});
+  cv.addEventListener('pointerleave',()=>{if(typeof tip!=='undefined')tip.style.display='none';if(!drag&&CM.hover){CM.hover=null;cmDrawPair()}})}
 
 function cmHelp(){
   modal('<h2>Colour map</h2><ul>'+
-    '<li>The selector at the top is the mapping you are editing: <b>95 PC \u2192 94 Genesis</b> or <b>95 PC \u2192 94 SNES</b>. Each 95 PC colour zone maps to exactly one console zone. Many PC zones may share one console zone.</li>'+
-    '<li>When several 95 PC zones map to the same console zone, <b>Use for reverse</b> picks which PC zone supplies the colour for a console\u219295 PC (ported) palette.</li>'+
-    '<li>The two sprites are a linked pair when one exists (approved Animation Map SPA alignment first, then a census frame match). 95 PC frames count from 0, console frames from 1. Abdul\'s tags are not changed. Each panel is labelled with its platform. Sprites sit on their origin, centred in the column.</li>'+
-    '<li>Every 95 PC colour zone is outlined on the PC sprite. Click a zone in the list or a pixel on a sprite: the selected PC zone is highlighted in bright yellow with a black dash, and the console zone it maps to is highlighted the same way. No red or green chrome.</li>'+
-    '<li>Each side has its own palette, including team palettes (try Boston home) and ported palettes. A ported palette uses this mapping and updates as you edit it. Defaults: 95 PC guide (<code>abdul_palette_complete.act</code>) and, on Genesis, Abdul\'s fight-PSD palette. Zone-view / debug index colours are not used.</li>'+
-    '<li>Rename a zone in the list. Names are stored in <code>data/colour_zone_map.json</code> and shown wherever zones are listed.</li>'+
+    '<li>The compact <b>Mapping</b> control chooses the view: <b>95 PC \u2192 94 Genesis</b>, <b>95 PC \u2192 94 SNES</b>, <b>94 Genesis \u2192 95 PC</b>, or <b>94 SNES \u2192 95 PC</b>. All four are views of the same stored map: each 95 PC zone maps to one console zone (many-to-one). The console\u2192PC views are where you pick <b>reverse priority</b> (which PC zone a console zone recolours to) and can rename both sides.</li>'+
+    '<li>Palette pickers sit in the <b>left-hand pane</b> (drag the edge to resize). Each side has the same palette list as the rest of the tagger, including team palettes and ported palettes that update as you edit the map. Defaults: 95 PC guide (<code>abdul_palette_complete.act</code>) and, on Genesis, Abdul\'s fight-PSD palette. Zone-view / debug index colours are not used.</li>'+
+    '<li>The two sprites are a linked pair when one exists (approved Animation Map SPA alignment first, then a census frame match). Pick an <b>SPA</b>, a <b>direction / facing</b>, and a <b>frame</b> within that SPA. 95 PC frames count from 0, console frames from 1. Wheel to zoom and drag to pan; both panels stay in sync (same origin spot). <b>Fit</b> resets that view. Abdul\'s tags are not changed.</li>'+
+    '<li>Outlines and dimming use the same behaviour as <b>Colour Zones</b>: a dotted outline on hover, a heavier dotted outline on the selected zone (and the mapped zone on the other sprite), plus <b>Dim others</b> and <b>Highlight</b> strength. <b>Outline all zones</b> is off by default. Click a zone on a sprite or in the list to select it; the list scrolls to that row and focuses it. No red or green chrome.</li>'+
+    '<li>Rename a zone in the list (both 95 PC and console names). Names are stored in <code>data/colour_zone_map.json</code> and shown wherever zones are listed.</li>'+
     '<li>Uncertain prefills (for example Genesis #37 \u2194 PC 174) are marked. Prefills come from the existing tables, not new guesses.</li>'+
     '<li><b>Save</b> (Ctrl+S) writes only <code>data/colour_zone_map.json</code>. Frame pixels and tags are never changed. <b>Esc</b> or <b>Back to sheet</b> returns to the sheet.</li></ul>')}
 
