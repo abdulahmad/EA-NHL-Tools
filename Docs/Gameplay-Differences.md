@@ -1773,7 +1773,7 @@ Files: 94G `src/sound/sound94.asm` (`ReadJoyData`, `ReadPad3Button`, `PadDirTabl
 | Buttons used in play | B (bit 4), C (bit 5), A (bit 6), Start (bit 7) | B, A, Y, X, L, R, Select, Start | B (`$10`), C (`$20`), A (`$40`); no Start in `doinput`, the pause is a hot key |
 | Players on pads | 2, or 4 through the 4-way adaptor (`FourWayPlay`; pads 3 and 4 read the same way) | not traced | 2 controllers |
 | Opposite d-pad directions | remapped by `PadDirTable` (left + right gives one of them, not neutral) | not traced | the key-direction table `keydirtab` (below) |
-| Pad sampling | every vblank (`ReadJoyData`) | not traced | a timer callback every 5th tick appends a 3-byte record (pad 1, pad 2, hot key) to a 50-record queue; the game reads `joyrec` from the queue |
+| Pad sampling | every vblank (`ReadJoyData`) | once per NMI: `NMI_FrameHookReturn` calls `Multi5Bios`, which waits for the auto joypad read (`HVBJOY` bit 0 clear), then reads pads 1 and 2 from `JOY1L` / `JOY2L` and pads 3 to 5 through the multitap serial port (`JOYSER1`); 60 reads a second | a timer callback every 5th tick appends a 3-byte record (pad 1, pad 2, hot key) to a 50-record queue; the game reads `joyrec` from the queue |
 
 ### What each button does in play
 
@@ -1814,7 +1814,9 @@ buttons in bits 4-6.
 
 Code. A pressed together with another button replaces the pair: A is a chord on all three devices, not a third
 button. A player on a one-button input would have no A (line change, hold). The queue entry rate is one per 5 timer
-ticks; the tick rate itself was not measured, so samples per second are open.
+ticks. The timer is the 100 Hz PIT (divisor `$2E9C`, see [Frame timing](#frame-timing-d7-and-random-numbers)), so
+20 records a second, and each record is read for 3 frames, which gives the 60 fixed frames a second. The three games
+therefore sample input at the same effective rate; only the 95 PC samples are held for 3 frames.
 
 ### Option spec: control style
 
@@ -2174,7 +2176,7 @@ the top.
 | Shooting (non-one-timer) | Partly done | Done above: wind-up, speed, accuracy, velocity, shot lane and shot-block hooks (95 PC only). Missing: shot sounds, wind-up length in steps. |
 | AI (skaters) | Partly done | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
 | Goalie saves | Partly done | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Missing: 94S save-animation tables side by side, whether the save-attribute tables ever decide a save. |
-| Controls | Partly done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Missing: 94S pad sampling, PC tick rate, goalie C-button behaviour. |
+| Controls | Partly done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Done: 94S pad sampling, PC tick rate. Missing: goalie C-button behaviour. |
 | Rink and camera | Partly done | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Missing: net geometry per game side by side, 95 PC puck lift re-read, scroll row updates. |
 | Game modes and options | Partly done | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Missing: unknown option bits, 94S mode consumers. |
 | Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Missing: 94S computer shooter, goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
