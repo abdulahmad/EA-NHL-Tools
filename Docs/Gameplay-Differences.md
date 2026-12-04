@@ -482,7 +482,7 @@ Directions for `gsp` (game section): 0-2 are the three periods, 3 is overtime, 4
 | Period length choices (seconds) | 300, 600, 1200, 30 (`GetPeriodTime` `.timetab`, `src/engine/hockey94.asm`; option `Optperlen`) | 300, 600, 1200, 30 (`src/data/tables/GetPeriodTime_timetab.asm`) | 300, 600, 1200, 1200 (`PerTimeTab`, `src/data/engine/game_state.asm`; index `gameopts.pertime`, `GetPeriodTime.c`) |
 | Setup text | "Per. Length": 5 Minutes, 10 Minutes, 20 Minutes, 30 Seconds (`PerLengthValues`, `src/front/optsetup94.asm`) | "Period": 5 Minutes, 10 Minutes, 20 Minutes, 30 Seconds (`GameSetupChoices.asm`) | not found (see open items) |
 | Regular-season overtime length | 600 s whatever the period length (`ResetClock`: `$258` when `gsp` >= 3 and `OptPlayMode` = 0) | 300 s (`ResetClock.asm`: `$012C`, same test) | the period length (`GetPeriodTime.c`); with `gameopts.fullot` set, `PerTimeTab[0]` = 300 s |
-| Playoff overtime length | the period length | the period length | no mode split in `PeriodOver.c` |
+| Playoff overtime length | the period length | the period length | the period length: `fullot` is clear in playoff league games (`PlayLeagueGame.c` lines 249-252), so the split is through `fullot` |
 | Tied at the end of overtime | Regular season: the game ends (`clockcont_0` `.eop`, `hockey94.asm`, `gsp` 3 and `OptPlayMode` 0 goes to the end-of-game path). Playoffs: another overtime (`PeriodOver` keeps `gsp` at 3) | Same structure: after overtime `gsp` is set back to 3, then to 4 unless `OptPlayMode` is non-zero (`PeriodOver.asm`) | Without `fullot`: `gsp` goes back to 3, another overtime. With `fullot`: `gsp` = 4, the game ends (`PeriodOver.c`) |
 | Shootout clock | `shootoutclock` = `$19` (25) at `.setstopped` (`logic94.asm` line 5188, also for penalty shots); the vblank (`video94.asm` lines 47-54) takes `$AAA` off `shootoutjiffy` and one tick off the clock on each borrow, about one tick per 24 vblanks | `$19` (25) in `ResetClock` when `shootoutmode` is set | no shootout |
 | Forced 30-second periods | Holding pad 1 = `$E0` as the game starts sets index 3 (`StartGame`) | not found | not found |
@@ -500,10 +500,10 @@ calls `AddPenalty2(p, 2)` (game over). If the score is tied otherwise, it calls 
 
 A value `period_style` of GENESIS, SNES or PC selects:
 
-1. **Overtime length** (regular season): GENESIS 600 s, SNES 300 s, PC the period length (or 300 s with the `fullot`
-   rule). Playoffs: the period length for GENESIS and SNES.
+1. **Overtime length** (regular season): GENESIS 600 s, SNES 300 s, PC 300 s (`fullot` is set for exhibition and
+   regular-season league games). Playoffs: the period length in all three.
 2. **Tied after overtime:** GENESIS and SNES end the game in a tie in the regular season and repeat overtime in the
-   playoffs. PC repeats overtime unless the `fullot` rule is on. The port needs a "game mode" input (regular season
+   playoffs. PC does the same, through `fullot`. The port needs a "game mode" input (regular season
    vs playoff) for the first two.
 3. **Period choices:** GENESIS and SNES offer 30 seconds as the fourth length; PC's fourth table entry is 1200 s.
    The port can keep one menu and map the fourth entry per style.
