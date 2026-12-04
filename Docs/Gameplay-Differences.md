@@ -853,7 +853,7 @@ after the scaling, which only a tap-released shot of a weak shooter reaches. The
 `0xAA` in both branches of the backhand test; that is kept as read (DRAFT status in the header).
 
 The start power is 15 (`$F`) in all three (`SetShotMode`), so power before scaling runs 15 to 35. The 94S "hard" sound (30 or
-more) needs 15 growing steps for a forehand and 20 for a backhand (75 % of 35 is 26, so a backhand never reaches it).
+more) needs 15 growing steps for a forehand; a backhand never reaches it (75 % of the maximum 35 is 26).
 
 Option spec addition: `shot_timing_style` = `94s` shortens the wind-up to 22 steps; `94g` and `95pc` use 35 and the
 weak-shooter swing at 30. The sound IDs follow the same switch. **Test:** hold the shoot button with a shooter of
