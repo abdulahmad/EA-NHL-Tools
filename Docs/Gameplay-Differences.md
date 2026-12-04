@@ -1279,7 +1279,44 @@ Code. The Fighting entries are not referenced by any code (`checkfight` is a bar
 The seven penalty-shot forms are Charging, Slashing, Roughing, Cross Check, Hooking, Tripping and Interference
 (`PenShotPenalties`, used by `PenShotChk`, which needs the victim's breakaway flag `pf3break`). Holding has none.
 A penalty with minutes sets a delayed call when the other team has the puck (`checkfornewpen`) and stops play at
-once when the guilty team has it. 94S and 95 PC penalty lengths were not read.
+once when the guilty team has it. 94S and 95 PC are below.
+
+### Penalty table (94S)
+
+`Penaltylist` in `src/data/tables/Penaltylist.asm` (numbers are word offsets, as in 94G, but with `PenNoText2` `$16`
+and `PenNoText3` `$32` added, so the numbers differ from 94G's from `$10` on). The data bytes are the same as 94G's:
+
+| Penalty | Type byte (minutes) | Slow-down |
+|---|---|---|
+| Charging, Slashing, Tripping, Roughing, Hooking, Cross Check, Interference, Holding | 2 | 4 |
+| `PenRoughing2` (`$14`, forced roughing) | 2 | `$0A` |
+| Fighting, Fighting *, Fight Instigator | 5, 5, 2 | `$28` |
+| Icing, Off-side, Face Off, Goal, Whistle, Delay, no-text entries | 0 | 0-3 |
+| `PenShot` (penalty shot) | type 1 | 4 |
+
+Code. 94S has no penalty-shot forms of the seven penalties (the penalty shot is automatic, see the checking
+section), and the fighting entries are unused (see Falls, board checks and fights). Minor penalties are 2 minutes in
+both consoles.
+
+### Penalty table (95 PC)
+
+Penalties are numbered, not offset: `penaltynames` (`data/front/summary.asm`) is indexed by `pen - 9`
+(`PostPenaltyEvent`), and `penmintab` (`data/engine/faceoff_hockey.asm`) by `pen`. Read together they give:
+
+| `pen` | Name | Minutes (`penmintab`) |
+|---|---|---|
+| 9 | Roughing (forced) | 2 |
+| `0xA` | no text (stoppage) | 0 |
+| `0xB`-`0x10` | Charging, Slashing, Roughing, Cross Checking, Hooking, Tripping | 2 |
+| `0x11`, `0x12` | Interference, Holding | 2 |
+| `0x13`, `0x14`, `0x15` | High Sticking, Boarding, Elbowing | 2 |
+| `0x16` | Abuse of Official | `$FF` (no time served, the 94G penalty-shot convention) |
+| `0x17`, `0x18`, `0x19` | Checking From Behind, Boarding, Elbowing (the major versions) | 5 |
+| `0x1A` | Penalty Shot | 0 |
+
+Code. The name-to-number match is Inferred: it agrees with every number already used in this page (`0x11`
+interference, `0x12` holding, `0x14` / `0x18` boarding, `0x16` referee, `0x17` from behind, `0xA` stoppage). The
+95 PC list has three penalties the consoles lack (High Sticking, Elbowing, Checking From Behind) and 5-minute majors.
 
 ## Unverified / open
 
@@ -1294,8 +1331,8 @@ once when the guilty team has it. 94S and 95 PC penalty lengths were not read.
   `PenInterference`) are at `$16`-`$22`. That would send a Charging call to the Slashing penalty-shot form, and so
   on. Either the table is one entry early in the source or the lookup adds an offset; needs a trace or an
   emulator run.
-- **95 PC penalty numbers** 0x13-0x17, 0x19, 0x1A: their names and minutes (the 95 PC penalty table was not read).
-- **94S penalty lengths** and the 94S `AddPenalty2` effects.
+- **95 PC penalty names** are matched to numbers through `penaltynames` (`pen - 9`) and `penmintab`; only the match is Inferred (the minutes and names were read).
+- **94S `AddPenalty2` effects** (the 94S penalty lengths are read above).
 - **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
 - **Pass control hand-off** after a skater's pass in 94S and 95 PC; `puckdist2` scale in 94S; 95 PC `pad1dev` meaning; computer pass choice (`chk4pass`) and auto-pass in all three.
 - **Wind-up length in game steps** per game (animation timing), and the `passspeed` start value ($F per the lineage page, not re-read here).
@@ -1336,6 +1373,6 @@ the top.
 | Frame-rate and `d7` | Lineage: 24 steps per second on the PC, `d7` on the consoles, stated per step. Missing: the real `d7` on NTSC / PAL (a measurement), and how it should map to a fixed-step C port, which decides every "per call" number on this page. |
 | Crowd boost | Code seen: 94G adds +2 agility and speed (`sflags8` bit 1 / `sflags7` bit 6) in `playeracc`; 94S has `CwdExciteLvl`. Missing: 94S and PC equivalents, what sets the flags. |
 | Puck physics | Lineage: friction, gravity, puck-glue constants for some games. Missing: puck friction and bounce per game, wall rebounds. |
-| Penalties and injuries | Injuries done above (trigger, penalty, severity, return). Missing: 95 PC penalty numbers and minutes, 94S penalty lengths. |
+| Penalties and injuries | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. Missing: 94S `AddPenalty2` effects. |
 | Faceoffs | Done above: winner odds, direction, speed. Missing: stance input (`faceoffinput`) and formations. |
 | 95S physics | Not traced (Lineage "Limits"). |
