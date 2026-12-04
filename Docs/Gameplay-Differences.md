@@ -2701,11 +2701,11 @@ found).
 - **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
 - **Settled:** 94S `puckdist2` is (dx^2 + dy^2) / 16 (the source comment says / 4; the code shifts each offset by 2 before squaring); 95 PC `pad1dev` = mouse and auto-pass: [Who starts a pass](#who-starts-a-pass-and-automatic-passes).
 - **Wind-up length and shot sounds:** settled in [Wind-up length in game steps and shot sounds](#wind-up-length-in-game-steps-and-shot-sounds); the start power is 15 in all three. Settled: 94S `timestep` is `Vcount - OldVcount` (`Gameloop.asm`), `Gameloop` waits until `Vcount` has advanced, and `NMI_Tick` adds 1 per NMI on NTSC, so an on-time step is exactly 1; on PAL `vcountstep` = `$3333` gives an extra tick every fifth NMI, so about one step in six is 2 (the average is 60 per second). A late frame gives 2 or more. The weak-shooter rule does not exist in 94S (checked in `ShotMode.asm`).
-- **94S icing wave-off** trigger (the `updateplayers.asm` loop entry).
-- **Icing faceoff spot** in 94S and 95 PC.
+- **94S icing wave-off (settled):** see the Icing table (`updateplayers.asm` lines 259-286).
+- **Icing faceoff spot (settled):** see the Icing table (`Stop4Pen.asm`, `Stop4Pen.c`).
 - **Timeout in 95 PC:** only a text and label search of `src/` was done.
 - **95 PC setup text** for period length, penalties and offsides (the in-game hot keys are settled: [menu style](#option-spec-menu-style) and the summary table).
-- **94G `tmftimeout` reset** at game start.
+- **94G `tmftimeout` reset (settled):** `ClearGameStats` clears it, see Timeout.
 - **Phase 2, falls and injuries:** 94S corner fall (`.27`) read to its entry only; 95 PC puck-injury frame test is
   decompiled as `frame > 0x44F || frame > 0x467` (second clause dead, header says "outside 450h-467h");
   whether 94G and 94S board-check
@@ -2724,7 +2724,7 @@ found).
   `playeracc.asm` lines 115-138); 94S Auto changes lines for human teams and the `CompLine` tables are compared in
   [Fatigue and line changes](#fatigue-and-line-changes); 95 PC refills energy (`reenergizeteam`) only between periods and
   at game start (`SetupTeamForIntermission.c` line 17, `FadeOutPalCycle.c` lines 101-104, `StartHL2.c` lines 137-143), never for a timeout (95 PC has none).
-- **Phase 2, CPU AI:** whether the larger 0-30 scale of 94G makes a bonus point worth the same in play as in 94S and 95 PC; whether 94S and 95 PC skip human-controlled skaters before the timer; the 95 PC team-data bytes `td[0x2DC..0x2DF]` as the PK / PP / home / away settings (named from use); whether the 94G third-period test really inverts the intended half (the source comment says bug, the effect was read, not run); 94S third-period (`beq .2` on equal) wording of the source is "probably".
+- **Phase 2, CPU AI:** (settled: a 94G bonus point is worth about half a 94S / 95 PC point, see the bonus table note); whether 94S and 95 PC skip human-controlled skaters before the timer; the 95 PC team-data bytes `td[0x2DC..0x2DF]` as the PK / PP / home / away settings (named from use); whether the 94G third-period test really inverts the intended half (the source comment says bug, the effect was read, not run); 94S third-period (`beq .2` on equal) wording of the source is "probably".
 - **Phase 2, controls:** whether any 94G code reads `pflags3` bit 6 through an address form the search missed; 94S and 95 PC use of Select / hot keys beyond those listed. Settled since: the PC timer tick rate (100 Hz PIT, 20 records a second), 94S pad sampling (once per NMI), and 94G goalie C and A (see [Who can control the goalie](#who-can-control-the-goalie)).
 - **Phase 2, rink and camera:** the 94S `updatescroll` row logic is graphics only (tile rows streamed for the camera; it does not touch positions or the camera target) and is outside this page; the 95 PC lift is settled (the `find3d` flip constant and horizontal offsets are settled in [Projection to the screen](#projection-to-the-screen)); 95 PC `yleader` for the referee case.
 - **Phase 2, timing and random:** the real frame rate of a Genesis or SNES frame that overruns (a measurement); 94S `randomd0s` and 94S `RandomWord` call counts per frame (read: `Gameloop` calls it once unconditionally and once in the song check); (settled: 94G calls `randomd0` on no fixed path, 95 PC every step through `DecayCrowdLevel`, see [Random numbers](#random-numbers)); 95 PC `randomd0s`; the PC timer rate is from the PIT divisor in `InstallTimer` (not run).
