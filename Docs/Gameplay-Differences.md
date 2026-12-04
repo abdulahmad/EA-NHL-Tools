@@ -1532,7 +1532,7 @@ is no `goaliesave` routine in 94S: the choice is inline at `.t1x2` to `.42`, wit
 | Puck y | within +/-264 (`$108`, `$FEF8`) | within -265..264 | no y test beyond the 232 skate test |
 | Shortcut save | not in a shootout, shot direction mode, puck beyond +/-208 in y toward the net, goalie x within +/-20, `gameclock` bit 1 clear | none | none |
 | Human goalie | C or A (see [Who can control the goalie](#who-can-control-the-goalie)) | A press | none |
-| Once per shot | `pf2aip` blocks a second save | not traced | `pflags2` bit 1 (`pf2aip`) set at the save |
+| Once per shot | `pf2aip` blocks a second save | `pf2aip` (a per-player word in 94S) non-zero skips the new animation (`assgoalie.asm` lines 142, 177) | `pflags2` bit 1 (`pf2aip`) set at the save |
 | On the save | `Xvel` and `Yvel` quartered (two `asr`); glove-left save becomes the reach-out glove (`SPAgglovel2`) when the turn is not 0 or 4 and the goalie's glove-left rating is 11 or more | Xvel and Yvel halved | Xvel and Yvel halved |
 | Direction rule | `vtoa` from the goalie to the crossing point (`puckcross`), minus `facedir`, 0-7; the side is the turn halved (0-3 one side, 4-7 the other), flipped for a mirrored goalie (`attribute` bit 3). No random choice | `vtoa` of the puck plus 1/1024 of its velocity from the goalie, minus `facedir` (`.t1x2`) | the same as 94S (`regd3` from `vtoa`, or `puckdir` for a deflection) |
 | Facing 0 or 4 | not special: the same half-turn rule | side by the sign of dx | the same |
@@ -1540,7 +1540,7 @@ is no `goaliesave` routine in 94S: the choice is inline at `.t1x2` to `.42`, wit
 | Other facings | the same half-turn rule (no random side) | `seed` & 1 | `randomd0(2)` |
 | Stand-up (centre) save | none: the table has no stand-up entry | puck coming straight at him, |`puckvy`| under `$800` | puck straight at him and |`puckvx`| + |`puckvy`| at most `$1200` |
 | High or low | `puckz` over 8 or `puckvz` over `$800` is high: glove (side by the turn) unless the crossing x is within 16 of the goalie, then high shoulder (+6). Otherwise low (+4): kick when `pcframes` is 8 or fewer and the crossing is within 16 of the goalie, stick save (+4 more) when it is wider; with `pcframes` over 8 the kick, or when he faces 2 or 6 or the puck is loose; a carried puck gives a pad stack with a slide toward the post (x moved by 6, `Xvel` `$1000`) | turn of 3 steps or more is a wide save; otherwise low | `puckz` under 10 and `puckvz` under `$800` with a turn of 2 or more is the wide row (+6); `puckz` under 8 is low (+4, -2 for a carried puck in close) |
-| Crowd | +`$96`, excitement +10 | not read | `CROWDUP` |
+| Crowd | +`$96`, excitement +10 | +`$96`, `crowdhold` 30, excitement +10, with `pfalock` 150 and no new dive for 360 frames (`goaliedivewait`; `assgoalie.asm` lines 386-406) | `CROWDUP` |
 
 Code. 94S and 95 PC share the direction rule and the facing table; 94G (`goaliesave`, read line by line) uses a fixed
 half-turn rule with no random side and no stand-up save. The
