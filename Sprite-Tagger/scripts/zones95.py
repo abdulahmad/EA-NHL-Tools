@@ -290,6 +290,14 @@ def decorate(parts):
             _apply_ramp(iL, iM, iD, step, np.ones(n, bool), 'skin')
             row[:] = 0
             q['nbands'] = 1
+        if name == 'stick blade':
+            # Tape wraps the middle of the blade. The heel and the toe stay wood.
+            mid = (t >= 0.35) & (t <= 0.65)
+            iL[mid] = iM[mid] = iD[mid] = 0
+            step[mid] = 1
+            ends = ~mid
+            iL[ends] = iM[ends] = iD[ends] = 136
+            step[ends] = 1
         if 'blade' in name and 'stick' not in name:
             aa = np.mod(ang, 2 * math.pi)
             for center, idx in BLADE_STRIPS:

@@ -16,6 +16,7 @@ import tmpl
 import zones95 as Z
 import joints95 as J95
 import model_compare95 as MC
+import warp95 as W
 
 TPL = os.path.join(REPO, 'sprite-textures', 'templates', 'abdul_layout_v4_template.png')
 DERIVED = os.path.join(REPO, 'sprite-textures', 'templates', 'derived', 'chicago_home_top.png')
@@ -163,7 +164,9 @@ def bands_of(parts, d):
 def missing_of(f, x, stick, d, off):
     lab = FJ.labels(f)
     ax, ay = FJ._OR[str(int(f))]
-    pts, nrm, iL, iM, iD, st, _, parts = Z.cloud(x, stick)
+    _pts, nrm, iL, iM, iD, st, _, parts = Z.cloud(x, stick)
+    W.apply(parts, d, ax, ay, off, lab.shape, f)
+    pts = np.concatenate([q['pts'] for q in parts])
     idx = Z.shade(st, iL, iM, iD)
     px = J95.sprite(f)
     locked = np.concatenate([np.full(len(q['pts']), 'stick' in q['name']) for q in parts])
@@ -200,7 +203,7 @@ def main():
         for name, delta, inter in fl:
             fails.append((f, name, delta, inter))
         tex_miss, ren_miss, miss9 = missing_of(f, x, fit['stick'][k], d, tuple(r['off']))
-        m, _, _ = FJ.score(x, fit['stick'][k], f, d, tuple(r['off']), search=0)
+        m = W.metrics(x, fit['stick'][k], f, d, tuple(r['off']))
         rows.append(dict(frame=f, missing=len(ren_miss), missing_tex=len(tex_miss),
                          missing9=len(miss9),
                          wrong=m['wrong'], iou=m['iou'],
