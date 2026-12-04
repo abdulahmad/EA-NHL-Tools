@@ -237,7 +237,7 @@ So a 94S computer one-timer is aimed to the open side but with a random height, 
 12 for the middle).
 
 95S (Inferred): the 94S family. `NHL95SNES/src/routines/engine/input/` has `Findhittype.asm`, `doshot.asm`, `dopass.asm`
-and `doinput.asm`, and `Goal.asm` counts one-timers. Not diffed against 94S.
+and `doinput.asm`, and `Goal.asm` counts one-timers. 95S is outside this page's scope (see the gap list), so it is not diffed.
 
 ### 95 PC
 
@@ -255,7 +255,7 @@ Files: `src/engine/input/input.asm` (`assonetimer`, 50B55), `src/engine/input/On
 **The swing** (Code). `assonetimer` plays `SPAonetimef` / `SPAonetimeb` (`Findhittype`: facing against the direction
 to the goal line y = +/-$E8, forehand or backhand by the x-flip attribute), steps the frames to meet the puck (blade
 offset table `assonetimer_blade`), and shoots when the blade is within 10 px of the puck (squared distance <= $64),
-or within 12 px (<= $90) under a further animation-byte condition that was not traced. A B or A event (`regd1` bit
+or within 12 px (<= $90) when the high byte of the shooter's `temp1` (signed, `ebx+027h`) is below -10 (`input.asm` lines 1572-1578). A B or A event (`regd1` bit
 $10 or $40) in the first frames (`SPAnum` <= 2) turns it into `SPAfakeonetimef` / `b` and no shot is taken (95 PC
 only, see the 95 PC lineage page).
 
