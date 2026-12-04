@@ -1353,8 +1353,11 @@ Pulled goalie at a faceoff. 94G has no special formation. `tmap` is 6 minus the 
 when `tmgoalie` is negative and fills position 6 instead, so the extra skater takes row 0's slot 6 and the goalie slot is
 unused (`position` below 0 is skipped in `puckfaceoff2`). `ReturnGoalies` runs before every faceoff (`puckfaceoff`):
 it clears `tmgoalie`, so a pulled goalie returns; a human team stays in net, and a computer team may pull again at once
-through `CPgoalie` (third period, exactly 2 behind, 60 s or less, faceoff in the attacking half). 94S calls the same
-routine from `puckfaceoff.asm` (the body was not read line by line). 95 PC's row shift differs only for a pulled goalie
+through `CPgoalie` (third period, exactly 2 behind, 60 s or less, faceoff in the attacking half). 94S's `ReturnGoalies.asm` does the
+same, called from `puckfaceoff.asm` at the same point: for each team with a pulled goalie (`tmgoalie` negative; the low byte
+is the goalie 0 / 1 and survives the pull) it restores the low byte, stops there when the team has pads (`teampads`),
+and otherwise runs `CPgoalie` with the faceoff y (`foy`). 94G tests `cont1team` / `cont2team` instead of `teampads`;
+the effect is the same. 95 PC's row shift differs only for a pulled goalie
 combined with a penalty (`tmap` < 6): 94G uses the normal row for `tmap`, 95 PC the row one up.
 
 Option spec addition: `faceoff_style` also selects the formation table (94G and 94S share one, 95 PC its own), the
@@ -2160,7 +2163,7 @@ a shot frame within 80 and none for a shooter on the defender's own team; with `
 - **Phase 2, timing and random:** the real frame rate of a Genesis or SNES frame that overruns (a measurement); whether 94G `PalMode` is set in every build (the one-timer comment says never); 94S `randomd0s` and 94S `RandomWord` call counts per frame (read: `Gameloop` calls it once unconditionally and once in the song check); whether 94G and 95 PC call `randomd0` every frame; 95 PC `randomd0s`; the PC timer rate is from the PIT divisor in `InstallTimer` (not run).
 - **Phase 2, modes and options:** the effect of `gameopts` bits 0, 4 and 5 (read in the dialogs, no consumer found); which boxes the 95 PC mode dialog (as opposed to the exhibition dialog) edits; 94S `OptPlayMode` consumers and the 94S series-length mechanism (not read); 95 PC mode state `exhstate` / `postate` contents.
 - **Phase 2, goalie decisions:** the 94S `goaliesave` side and height tables were not compared with 94G / 95 PC (the 94G and 95 PC save-selection code has the same low / high / side structure); whether the 94G `HVcount` test is evenly distributed; the 94S computer goalie's "stack right / left" use.
-- **Phase 2, faceoff stance and formations:** whether the 95 PC computer centre's `temp5` countdown can reach zero (the decompiled C sets `pflags2` bit 1 before the branch); the 94G `.ptab` goalie slot (y -250) versus the 94S table is identical by value; the 94S `ReturnGoalies.asm` body was not read line by line.
+- **Phase 2, faceoff stance and formations:** whether the 95 PC computer centre's `temp5` countdown can reach zero (the decompiled C sets `pflags2` bit 1 before the branch); the 94G `.ptab` goalie slot (y -250) versus the 94S table is identical by value; none left for `ReturnGoalies`.
 - **Phase 2, computer pass choice:** whether the 95 PC `p->passlane` result stored by `chk4pass` is read later (by `dopass` it picks `ScatterPass`; the 94G / 94S drop pass is a separate `dopass` test not compared here); the 95 PC y-limits for the own-end rule were read from the decompiled C (`0xAC`, `0xEB`) and not cross-checked against the EXE bytes; the hand-off after a skater pass was not traced past `passtoa0`; the 94S lane test `puckdist2` units are assumed squared distances like 94G.
 - **Phase 2, shot lane and blocks:** what `regd4` (0x12 / 0x14 / 0x1A / 0x1C) means in `assgoalie` (a goalie depth or timing parameter, not traced past the assignment); whether 94G and 94S count shots on goal some other way (no `shotongoal` symbol, not traced); the `ShotLaneOpen` comment says "low confidence" in `penalty.asm`; the dive direction numbers 1-9 are described only by their use as a side in `BlockShotDive`.
 
@@ -2186,5 +2189,5 @@ the top.
 | Puck physics | Partly done | Boards, glass and net frame done above. Missing: friction, gravity, puck-glue, post rebounds in game (not measured). |
 | Penalties and injuries | Partly done | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. Missing: 94S `AddPenalty2` effects. |
 | Player ratings use | Partly done | Done above (index of readers per rating). Missing: the 95 PC asm modules, numbers for `aioff` / `aidef` in the assignments. |
-| Faceoffs | Partly done | Done above: winner odds, direction, speed, stance input, computer draw rule, formation tables. 94G pulled-goalie formation. Missing: 94S `ReturnGoalies` body. |
+| Faceoffs | Done | Done above: winner odds, direction, speed, stance input, computer draw rule, formation tables. 94G pulled-goalie formation, 94S `ReturnGoalies`. |
 | 95S physics | Out of scope | The page covers 94G, 94S and 95 PC (Lineage "Limits"). |
