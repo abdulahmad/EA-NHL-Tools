@@ -154,10 +154,15 @@ def _remap(faces, keep):
     return idx[F[ok]]
 # Joint limits, in degrees. The shoulder cone is the sleeve axis (shoulder to wrist):
 # the arm fit refuses a new angle past 40°, and does not pull a pose that is already past it.
+# SHOULDER_RAISE is how far the upper arm may lift from hanging down. Overhead is allowed.
 CLAVICLE_DEG = 20.0
 SHOULDER_CONE = 40.0
+SHOULDER_RAISE = 170.0
 ELBOW_DEG = 150.0
 WRIST_DEG = 30.0
+# The closed tubes were thinner than the sprite, so sleeve and waist rows missed.
+# Joint positions stay put. Only the skin radii open.
+FILL = 1.42
 REACH = 2.6
 SOCKET = 0.9
 PINCHED = []
@@ -407,7 +412,7 @@ def joints(x, stick=None):
     # The clavicle starts on the chest line. It follows the arm, at most 20°.
     J['sternum'] = J['neck'] - 1.4 * s
     for sd, sg in (('R', 1), ('L', -1)):
-        h = limb(sg, p[sd + 'a1'], p[sd + 'a2'])
+        h = _limit_dir(limb(sg, p[sd + 'a1'], p[sd + 'a2']), np.array([0., -1., 0.]), SHOULDER_RAISE)
         clav = _swung(np.array([float(sg), 0., 0.]), h)
         J[sd + ' shoulder'] = J['sternum'] + p['ws'] * clav
         J[sd + ' elbow'] = J[sd + ' shoulder'] + p['Lua'] * h
@@ -650,6 +655,11 @@ def _body_mesh(J, p):
 
 
 def _geom(J, p, step, with_stick):
+    # Upright sprites are wider than the closed tubes. A lying body is already
+    # as wide as the sprite, and opening it again blows the silhouette out.
+    scale = FILL if abs(float(p.get('lean', 0.0))) < 35.0 else 1.0
+    for k in ('rua', 'rfa', 'rg', 'rth', 'rsh', 'rxw', 'rzw', 'rxc', 'rzc', 'rh', 'ws', 'wh'):
+        p[k] = float(p[k]) * scale
     ex = np.array([1., 0, 0]); ez = np.array([0., 0, 1.]); s = J['spine']; out = []
 
     def add(name, cls, pts, t, ang, faces):
@@ -873,34 +883,65 @@ def _paint_tex(q, path, allow=None, crop=None):
     q['step'] = np.ones(len(col), np.int16)
 
 
-def dress_goalie(parts):
-    """Goalie surfaces use the Grant Fuhr equipment textures, not the skater bands.
+def _write_cols(q, mask, col):
+    col = np.asarray(col, np.int16)
+    for k in ('iL', 'iM', 'iD'):
+        q[k][mask] = col
+    q['step'][mask] = 1
 
-    The mask is snapped onto the goalie mask zones, so it cannot pick up the
-    player helmet yellow.
+
+def dress_goalie(parts):
+    """Goalie chest, mask and yoke read the Grant Fuhr sheet.
+
+    The sheet's empty texels are palette 180 (magenta). Sampling those onto the
+    torso is what painted the chest pink. The chest uses the white island of the
+    sheet, snapped onto the light jersey and the yoke colours the goalie sprite
+    uses. The mask is the 7x6 Fuhr mask, on the face, snapped to the mask zones.
+    Arms and pants keep their straight stripe bands.
     """
+    atlas = _tex(_ATLAS_PNG)[23:31]
+    mask_tex = _tex(_MASK_PNG)
+    jersey = (165, 166, 167)
+    yoke_cols = (165, 166, 167, 161, 162, 163, 186)
     for q in parts:
-        if q.get('region') is None:
+        if q.get('region') is None or 'iL' not in q:
             continue
         reg = np.asarray(q['region'])
-        u = np.mod(q['ang'], 2 * np.pi) / (2 * np.pi)
-        v = np.clip(q['t'], 0, 1)
-        for names, path, allow, crop in (
-            (('head', 'neck'), _MASK_PNG, MASK_ZONES, None),
-            (('torso', 'chest', 'yoke'), _ATLAS_PNG, None, (0, 10, 0, 23)),
-        ):
-            m = np.isin(reg, list(names))
-            if not np.any(m):
-                continue
-            idx = _tex(path)
-            if crop is not None:
-                idx = idx[crop[0]:crop[1], crop[2]:crop[3]]
-            col = _sample(idx, u[m], v[m])
-            if allow is not None:
-                col = _snap(col, allow)
-            for k in ('iL', 'iM', 'iD'):
-                q[k][m] = col
-            q['step'][m] = 1
+        ang = np.asarray(q['ang'], float)
+        t = np.asarray(q['t'], float)
+        u = np.mod(ang, 2 * np.pi) / (2 * np.pi)
+        v = np.clip(t, 0, 1)
+        body = np.isin(reg, ['torso', 'chest'])
+        if body.any():
+            _write_cols(q, body, _snap(_sample(atlas, u[body], v[body]), jersey))
+        yoke = reg == 'yoke'
+        if yoke.any():
+            _write_cols(q, yoke, _snap(_sample(atlas, u[yoke], v[yoke]), yoke_cols))
+        # The pad covers the shin. Sock stripes would show green beside the black pad.
+        leg = np.array(['shin' in str(r) for r in reg])
+        if leg.any():
+            _write_cols(q, leg, np.full(int(leg.sum()), 0, np.int16))
+        # The skater pant stripe is green. The goalie pants are the magenta zones.
+        thigh = np.array(['thigh' in str(r) for r in reg])
+        if thigh.any():
+            col = np.array(q['iL'][thigh], copy=True)
+            col[np.isin(col, (178, 179))] = np.int16(180)
+            _write_cols(q, thigh, col)
+        head = np.isin(reg, ['head', 'neck'])
+        if not head.any():
+            continue
+        aa = np.arctan2(np.sin(ang), np.cos(ang))
+        uu = np.clip(0.5 + aa / 2.2, 0, 1)
+        pts = np.asarray(q['pts'], float)
+        ys = pts[:, 1]
+        span = float(ys.max() - ys.min()) or 1.0
+        vv = np.clip((ys.max() - ys) / span, 0, 1)
+        front = head & (np.abs(aa) < 1.15)
+        shell = head & ~front
+        if front.any():
+            _write_cols(q, front, _snap(_sample(mask_tex, uu[front], vv[front]), MASK_ZONES))
+        if shell.any():
+            _write_cols(q, shell, np.full(int(shell.sum()), 186, np.int16))
 
 
 def goalie(J, p, step=0.45):
@@ -941,6 +982,11 @@ def goalie(J, p, step=0.45):
         P, T, A, F = tube(J[sd + ' wrist'] - 0.4 * fd, J[sd + ' wrist'] + 3.6 * fd, wide, (wide[0] * 0.7, wide[1] * 0.7), None, step, caps=(True, True), ez=unit(palm), sq=0.35, capk=0.4)
         piece = _coloured(name, C['glove'], P, T, A, colors, F)
         _paint_tex(piece, _TRAP_PNG if sd == 'L' else _BLOCK_PNG)
+        # The Fuhr art is orange and white. The sprite's catcher and blocker are the red arm zones.
+        allow = (144, 145, 146, 147, 148, 149, 150, 151, 152, 0) if sd == 'L' else (147, 144, 146, 0)
+        snapped = _snap(piece['iL'], allow)
+        for k in ('iL', 'iM', 'iD'):
+            piece[k] = snapped
         out.append(piece)
     for sd in 'RL':
         shin = unit(J[sd + ' ankle'] - J[sd + ' knee'])
@@ -950,6 +996,14 @@ def goalie(J, p, step=0.45):
         P, T, A, F = tube(top, bot, (2.4, 1.3), (2.2, 1.2), None, step, caps=(True, True), ez=side, sq=0.35, capk=0.25)
         pad = _coloured(sd + ' pad', C['pants'], P, T, A, (164,), F)
         _paint_tex(pad, _PAD_PNG)
+        # The Fuhr pad is a white field with an orange band and a navy stripe.
+        # On the sprite that field is black and the stripe is the pad zone.
+        raw = np.asarray(pad['iL'], int)
+        light = np.isin(raw, (239, 248, 200, 1, 216, 212, 192, 170))
+        # White field of the Fuhr pad becomes the black pad; the coloured band stays a light stripe.
+        painted = np.where(light, np.int16(0), np.int16(248)).astype(np.int16)
+        for k in ('iL', 'iM', 'iD'):
+            pad[k] = painted
         out.append(pad)
     # Wide paddle. The heel and the toe stay the stick joints; the shaft is a board.
     shaft = unit(J['stick butt'] - J['stick heel'])
