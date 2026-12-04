@@ -1125,7 +1125,7 @@ The check runs only when the player who falls is the puck carrier, so only a hit
 
 | | 94G | 94S | 95 PC |
 |---|---|---|---|
-| Option | none (always on) | none (always on) | `gameopts` bit 4 (`optbit4`, the name is not in the code) must be set |
+| Option | none (always on) | none (always on) | `gameopts` bit 4 (`optbit4`, the injuries switch; the name is not in the code) must be set |
 | Not in | highlights | highlights, shootout (`OptPlayMode` = 4) | highlights, penalty shot (`penshotplayer` >= 0) |
 | Clock | must be running | must be running | must be running (`gmode` bit 0 clear) |
 | Hitter | a goalie can injure | a goalie cannot | a goalie can |
@@ -1149,7 +1149,7 @@ its 450h-467h frames". Listed in [Unverified / open](#unverified--open).
 |---|---|---|---|
 | Hitter is a goalie, or penalties off | `AddPenalty2($14)`, the `PenNoText` stoppage | `AddPenalty2($16)` (`PenNoText2`) | `AddPenalty2(0xA)` |
 | Penalties on, skater hitter | roughing (`$12`) plus `Stop4Pen` | `PenRoughing2` (`$14`) plus `Stop4Pen` | `0x17` if the hitter faces the faller from behind (both facing within 2 of the hitter's `facedir`), else `9`; both need room in the hitter's box (`PBnum` < 8) and a removable hitter; then `Stop4Pen` for the free slots |
-| Option tested | `OptPen` | `OptPen` | `gameopts` bit 0 (`optbit0`, unnamed in the code; presumably the penalties switch) |
+| Option tested | `OptPen` | `OptPen` | `gameopts` bit 0 (`optbit0`, unnamed in the code; the penalties switch, also tested by `AddPenalty.c`) |
 
 Code. 94G and 94S start `InjCntDown` = 4 (seconds); 94G `CheckInjury` runs once a second and, at zero, shows the
 injury box (`ShowInjuryBox`: "Injury to:" + player + "Out for period" or "Out for game"). 95 PC posts a game-log
@@ -2271,7 +2271,7 @@ Files: 94G `src/front/optsetup94.asm`, `src/ram94.asm` (`OptPlayMode`, `OptLine`
 | Option | 94G | 94S | 95 PC (`gameopts` bit) |
 |---|---|---|---|
 | Period length | `Optperlen` (5, 10, 20 index) | period row | `pertime` bits 10-11 (`PerTimeTab` index); shown only in the exhibition and league dialogs |
-| Penalties | `OptPen` (Off, On, No off-side) | Penalties row | separate bits: offsides (bit 1), two-line pass (bit 3); `optbit0`, `optbit4`, `optbit5` are read in the dialogs but their effects were not found |
+| Penalties | `OptPen` (Off, On, No off-side) | Penalties row | separate bits: offsides (bit 1), two-line pass (bit 3); `optbit0` is the penalties switch (`AddPenalty.c` line 19, `Bcheck.c` line 17, `FallDown.c` line 177, `QuickShotChk.c` line 11, and `checkob.c` line 485, where it adds half again to a value), `optbit4` is injuries (`FallDown.c` lines 130 and 171), `optbit5` is only stored by the dialogs (`MenuExhibitionSettings.c`, `LeagueSettingsDlg.c`; no reader in `src/engine`, C or asm) |
 | Line changes | `OptLine` (On, Off, Auto) | Off, On, Automatic | line changes (bit 2): on or off |
 | Full overtime | no | no | `fullot` (bit 9), see [Period length and overtime](#period-length-and-overtime) |
 | Goalie control | `OptGoalie` setup row | setup row | not a game option (see [Who can control the goalie](#who-can-control-the-goalie)) |
