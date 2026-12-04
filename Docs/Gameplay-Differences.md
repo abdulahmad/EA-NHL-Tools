@@ -2298,7 +2298,7 @@ the rows above for each style.
 - **94S `AddPenalty2` effects** (the 94S penalty lengths are read above).
 - **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
 - **Settled:** 94S `puckdist2` is (dx^2 + dy^2) / 16 (the source comment says / 4; the code shifts each offset by 2 before squaring); 95 PC `pad1dev` = mouse and auto-pass: [Who starts a pass](#who-starts-a-pass-and-automatic-passes).
-- **Wind-up length and shot sounds:** settled in [Wind-up length in game steps and shot sounds](#wind-up-length-in-game-steps-and-shot-sounds); the start power is 15 in all three. The 94S wind-up assumes `timestep` is 1 per step. The weak-shooter rule does not exist in 94S (checked in `ShotMode.asm`).
+- **Wind-up length and shot sounds:** settled in [Wind-up length in game steps and shot sounds](#wind-up-length-in-game-steps-and-shot-sounds); the start power is 15 in all three. Settled: 94S `timestep` is `Vcount - OldVcount` (`Gameloop.asm`), `Gameloop` waits until `Vcount` has advanced, and `NMI_Tick` adds 1 per NMI on NTSC, so an on-time step is exactly 1; on PAL `vcountstep` = `$3333` gives an extra tick every fifth NMI, so about one step in six is 2 (the average is 60 per second). A late frame gives 2 or more. The weak-shooter rule does not exist in 94S (checked in `ShotMode.asm`).
 - **94S icing wave-off** trigger (the `updateplayers.asm` loop entry).
 - **Icing faceoff spot** in 94S and 95 PC.
 - **Timeout in 95 PC:** only a text and label search of `src/` was done.
