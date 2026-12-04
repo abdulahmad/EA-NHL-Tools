@@ -1654,7 +1654,7 @@ Code. What the table shows, with the sections that hold the numbers:
   `spodds` or `shotspd` by the glove / stick animation and hand (`handed` = 0 or not) and feeds the goalie stick reach in
   `PassLaneChk` (`puckstick`). None of the other asm modules (`collide.asm` `checkcx`, `checking.asm`, `bodycheck.asm`,
   `puckphys.asm`) reads a rating that the C scan had not listed.
-- **Goalie bytes:** 94S `puckgoalie` reads the `.list` values (see Goalie saves, where they look unused) and 95 PC
+- **Goalie bytes:** 94S `puckgoalie` loads the `.list` values but never tests them (settled in Goalie saves) and 95 PC
   `puckgoalie` reads `shotspd` only.
 
 ### Option spec: rating-use style
@@ -1758,8 +1758,7 @@ is slow enough. The test is puck speed squared (`puckvx`^2 + `puckvy`^2) against
 | After the catch | `puckc` = the player, pass and shot direction modes cleared, pad given to him (`.setd0player`); a goalie gets `temp5` `$8C` (5 after a dive) | same through `puckglue.asm` | `puckvz` = 0, `puckglue`; a goalie keeps it below z 8 and quarters the velocity |
 
 The 95 PC and 94S `stickhand` factor is 700, 94G's is 350, so the same `stickhand` byte catches a faster puck in 94S and 95 PC
-(for `stickhand` 10: 94G speed <= 16500, 94S <= 17000 (20000 for a goalie or receiver), 95 PC <= 20000). The scale of the
-`stickhand` byte itself (94G ratings halve some values) is a separate matter; the 94G byte is on the 0-30 scale (settled, rating scale note), twice the 94S / 95 PC one for the same roster rating, so for the same roster rating 350 on 94G's byte is 700 on theirs and the factors agree.
+(for `stickhand` 10: 94G speed <= 16500, 94S <= 17000 (20000 for a goalie or receiver), 95 PC <= 20000). The 94G `stickhand` byte is on the 0-30 scale (settled, rating scale note), twice the 94S / 95 PC one for the same roster rating, so for the same roster rating 350 on 94G's byte is 700 on theirs and the factors agree.
 
 Post rebounds in game: no measurement is needed for the numbers: a post or bar hit (mouth but not goal, or z exactly `$0D`)
 gives the puck a y speed random 0 to `$FFF` away from the net and x and z random +/-`$1000` (table above), with the sound,
