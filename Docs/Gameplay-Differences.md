@@ -11,8 +11,28 @@ It does not repeat the lineage pages. Which game has which feature, and the olde
 - [NHL95PC `docs/CONSOLE_LINEAGE.md`](https://github.com/abdulahmad/NHL95PC/blob/main/docs/CONSOLE_LINEAGE.md): 95 PC against 94 PC and the consoles.
 - [Feature-Candidates](Feature-Candidates.md): what 94G and 95 PC could take from the other games.
 
-Phase 1 (this page now) covers one-timer targeting and goalie control. The remaining areas are listed in
-[Gap list](#gap-list-phase-2) with a one-line status each.
+Phase 1 covered one-timer targeting and goalie control. Phase 2 is under way: the sections from
+[Period length and overtime](#period-length-and-overtime) on are new, and the areas not yet written are in the
+[Gap list](#gap-list-phase-2) with a one-line status each. Anything that could not be settled from the code is in
+[Unverified / open](#unverified--open).
+
+## Summary table
+
+Short form of the sections below. "-" means not found in the code searched.
+
+| Area | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Period lengths | 5 / 10 / 20 min, 30 s | same | 5 / 10 / 20 / 20 min |
+| Overtime (regular season) | 10:00, one period | 5:00, one period | period length (or 5:00 with `fullot`) |
+| Tied after overtime | game ends | game ends | another overtime, unless `fullot` |
+| Penalty options | Off / On / No off-side | same | separate switches |
+| Two-line pass | - | - | yes |
+| Icing wide-of-net test | yes | no | yes |
+| Timeout | both teams rest | caller's team only | - |
+| CPU goalie pull, goals behind | exactly 2 | 1 or 2 | 1 or 2 |
+| Pause menu | Change Goalie, Record Holders | Def. Control, Exit Game | not read |
+| Minor penalty length | 2 min | not read | not read |
+
 
 ## How to read this page
 
@@ -386,6 +406,207 @@ A style value `goalie_style` of GENESIS, SNES or PC selects:
 
 Open items (not decoded here): 94S `goalieacc.asm` turning, 94S crease-spot geometry beyond `cmp #$00E4`, and the
 save logic itself (`goaliesave`, `puckgoalie`; the 94 PC lineage page has the roll tables for 93G through 94 PC).
+
+## Period length and overtime
+
+### What each game does
+
+Directions for `gsp` (game section): 0-2 are the three periods, 3 is overtime, 4 is game over (94G `PeriodOver`,
+`src/engine/setup94.asm`; 94S `src/routines/setup/PeriodOver.asm`; 95 PC `src/engine/hockey/PeriodOver.c`).
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Period length choices (seconds) | 300, 600, 1200, 30 (`GetPeriodTime` `.timetab`, `src/engine/hockey94.asm`; option `Optperlen`) | 300, 600, 1200, 30 (`src/data/tables/GetPeriodTime_timetab.asm`) | 300, 600, 1200, 1200 (`PerTimeTab`, `src/data/engine/game_state.asm`; index `gameopts.pertime`, `GetPeriodTime.c`) |
+| Setup text | "Per. Length": 5 Minutes, 10 Minutes, 20 Minutes, 30 Seconds (`PerLengthValues`, `src/front/optsetup94.asm`) | "Period": 5 Minutes, 10 Minutes, 20 Minutes, 30 Seconds (`GameSetupChoices.asm`) | not found (see open items) |
+| Regular-season overtime length | 600 s whatever the period length (`ResetClock`: `$258` when `gsp` >= 3 and `OptPlayMode` = 0) | 300 s (`ResetClock.asm`: `$012C`, same test) | the period length (`GetPeriodTime.c`); with `gameopts.fullot` set, `PerTimeTab[0]` = 300 s |
+| Playoff overtime length | the period length | the period length | no mode split in `PeriodOver.c` |
+| Tied at the end of overtime | Regular season: the game ends (`clockcont_0` `.eop`, `hockey94.asm`, `gsp` 3 and `OptPlayMode` 0 goes to the end-of-game path). Playoffs: another overtime (`PeriodOver` keeps `gsp` at 3) | Same structure: after overtime `gsp` is set back to 3, then to 4 unless `OptPlayMode` is non-zero (`PeriodOver.asm`) | Without `fullot`: `gsp` goes back to 3, another overtime. With `fullot`: `gsp` = 4, the game ends (`PeriodOver.c`) |
+| Shootout clock | not read | `$19` (25) in `ResetClock` when `shootoutmode` is set | no shootout |
+| Forced 30-second periods | Holding pad 1 = `$E0` as the game starts sets index 3 (`StartGame`) | not found | not found |
+
+Code. 94G and 94S also set the period-end song and swap ends (`gmdir`) in `PeriodOver`; the 95 PC `PeriodOver.c`
+swaps ends with `gmode ^= 2` and, with `fullot`, swaps back when overtime starts.
+
+95 PC `fullot` ends a tied overtime in `clockcont_0` (`src/engine/control/findpc.c`): it clears the penalty buffer,
+raises the crowd, sets `gmode |= 0x41` (clock stopped, end of game), removes joystick control from all 12 skaters and
+calls `AddPenalty2(p, 2)` (game over). The `else` branch (the usual period end) was not read.
+`MenuNewExhibition` (`src/front/desk_main/MainDeskLoop.c`) sets `gameopts.fullot = 1`, and `RunDemoGame`
+(`src/front/title/RunDemoGame.c`) leaves it set (`[gameopts+1] |= 2`, then `&= 3`).
+
+### Option spec: period style
+
+A value `period_style` of GENESIS, SNES or PC selects:
+
+1. **Overtime length** (regular season): GENESIS 600 s, SNES 300 s, PC the period length (or 300 s with the `fullot`
+   rule). Playoffs: the period length for GENESIS and SNES.
+2. **Tied after overtime:** GENESIS and SNES end the game in a tie in the regular season and repeat overtime in the
+   playoffs. PC repeats overtime unless the `fullot` rule is on. The port needs a "game mode" input (regular season
+   vs playoff) for the first two.
+3. **Period choices:** GENESIS and SNES offer 30 seconds as the fourth length; PC's fourth table entry is 1200 s.
+   The port can keep one menu and map the fourth entry per style.
+4. **Test:** for each style, run a tied game through period 3 and overtime and assert `gsp`, the overtime clock and
+   whether a second overtime starts.
+
+## Penalty and rule options
+
+### Option values and where they are applied
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Option | Penalties: Off / On / "On, Except Off-sides" (`PenaltiesValues`, `optsetup94.asm`; `OptPen` 0 / 1 / 2) | Penalties: Off / On / "On, No Offside" (`GameSetupChoices.asm`; `OptPen`) | Separate bits in `gameopts` (`include/vars.h`): bit 0 penalties, bit 1 offsides, bit 3 two-line pass |
+| Offsides switched on by | `StartGame` sets `gmoffs` in `gmode` only when `OptPen` = 1 | Same (`StartGame.asm`) | `gameopts.offsides` (`ChkDelayedOffside.c`, `checkob.c`) |
+| Gate (`AddPenalty`) | Clock stopped: none. Icing: always. `OptPen` = 0: none. Player flag `pflags2` bit 2: none. Offsides only when `gmoffs`. Everything else passes | Clock stopped or `PenShotActive`: none. Icing and penalty shot: always. `OptPen` = 0: none. Offsides filtered when `gmoffs` is clear; everything else passes | Clock stopped, player `SCnum` $10 or `penshotlive`: none. Icing (6): always. Offside (8): only with offsides on. Two-line pass ($1D): only with the two-line option. Others need penalties on, fewer than 8 in the team's box (`PBnum`) and `CanRemovePlayer` |
+| Two-line pass | not found | not found | `ChkTwoLinePass.c`, `MarkTwoLinePlayers.c`, penalty $1D from `a2touchpuck.c` |
+| Shootout mode | Penalties forced Off, line changes Off (`GameSetUp`) | not read | no shootout |
+
+Code. 95 PC numbers its penalties by table index (offside 8, icing 6), 94G by word offset into `Penaltylist`
+(offsides `$10`, icing `$C`); they are the same penalties.
+
+Defaults: `gameopts` defaults to `$FF` in its low byte (`vars.h`); the demo game sets all of them on
+(`RunDemoGame.c`).
+
+### Option spec: penalty option style
+
+A value `penalty_style` of GENESIS, SNES or PC selects:
+
+1. **Option shape:** GENESIS and SNES use one three-way setting (Off / On / On without off-sides). PC uses
+   independent flags for penalties, offsides and the two-line pass.
+2. **Icing:** always called in all three, with penalties off.
+3. **Two-line pass:** PC only. In GENESIS and SNES style the rule does not exist.
+4. **Box limit:** the "8 in the box" and `CanRemovePlayer` checks are PC only; 94G and 94S have none in `AddPenalty`
+   (a 94G `PenBuf` slot limit of $20 entries exists, `AddPenalty2`).
+5. **Test:** call the gate with each setting and each penalty kind and assert which pass.
+
+## Icing
+
+All three arm an icing check when a skater touches the puck in his own half, with his team not short-handed, and
+call icing when the loose puck reaches the far goal line and an opposing skater then touches it. 94G code is
+`a2touchpuck` and `PuckIChk` in `src/engine/logic94.asm`; 94S `a2touchpuck.asm` and `puckIChk.asm`; 95 PC
+`src/engine/offsides/a2touchpuck.c` and `src/engine/puckphys/PuckIChk.c`.
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Armed when | Touch with puck y in own half and team's `tmap` not below the other's | Same test in `a2touchpuck.asm` | Same test (`hmtmap[0] - awtmap`, `a2touchpuck.c`) |
+| Goal line | `Blueline + goalline` = $108 | $108 | $E8 |
+| Wide-of-net test | |x| > $2C: icing watch goes on to "crossed" (`ifcgl`). |x| <= $2C: watch cleared (`ifok` cleared) | None in `PuckIChk`: any loose puck past the line is "crossed" | |x| > $2C: icing. |x| <= $2C: watch cleared |
+| Called when | An opposing skater (not a goalie) touches the puck after it crossed; a goalie touch starts a new check | Same (`a2touchpuck.asm`, `PenIcing`) | Same (`a2touchpuck.c`, penalty 6 on `icingPlayer`) |
+| Wave-off | none found | `updateplayers.asm`: clears `ifcgl` and `ifok` when a player reaches the puck with `puckz` < $0D and the y speed under $2400 in magnitude (loop entry condition not read) | none found |
+| Faceoff spot | In the icing team's end: y = +/-$258 clamped to +/-$CE (206), x clamped to +/-$46 (`Stop4Pen`) | not read | not read |
+| Penalty | `PenIcing`, 0 minutes, whistle | `PenIcing` | penalty 6 |
+
+Code. 94G `AddPenalty` lets icing through with penalties off; so do 94S and 95 PC (see above).
+
+### Option spec: icing style
+
+A value `icing_style` of GENESIS, SNES or PC selects:
+
+1. **Goal line y** for the check: follow the port's rink ($108 GENESIS and SNES, $E8 PC on the PC rink only).
+2. **Wide-of-net test:** GENESIS and PC apply |x| > $2C; SNES style skips it.
+3. **Wave-off:** SNES style only, with the `updateplayers.asm` condition once decoded.
+4. **Faceoff spot:** GENESIS rule as read; SNES and PC rule is open.
+5. **Test:** shoot the puck down the ice at x = 0, 40 and 60 and assert icing or not per style.
+
+## Timeout
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Menu item | "Timeout" in `Pausemode_mlist` (`src/tables94.asm`) | "Timeout" in the in-game pause list (`PauseMenuItems.asm`) | no timeout string or label found by search of `src/` |
+| Uses | One per team: `TimeoutMenu` sets `tmftimeout` in `tmflags` and swaps the list to `PauseText2` (no Timeout) | One per team: `tmtimeouts` = 1 per team at `StartGame`, decremented in `TimeoutMenu` | - |
+| Who rests | **Both teams**: `RestoreTeamEnergy` on both team structs (`src/front/stats94.asm`) | **Only the calling team**: `reenergizeteam` on team `a2` (`src/routines/stats/TimeoutMenu.asm`) | - |
+| Pause after | `waitx` $78 | `WaitFrames_Inc` $96 (units not compared) | - |
+
+Code. Whether 94G clears `tmftimeout` at the start of each game was not traced.
+
+### Option spec: timeout style
+
+A value `timeout_style` of GENESIS, SNES or PC selects: GENESIS rests both teams and allows one per team; SNES
+rests the caller only, one per team; PC hides the menu item. Test: call the timeout and assert whose energy is
+restored and that a second call is refused.
+
+## CPU goalie pull
+
+| | 94G (`CPgoalie`, `ChkGoalies`, `logic94.asm`) | 94S (`CPgoalie.asm`, `ChkGoalies.asm`) | 95 PC (`CPgoalie.c`, `ChkGoalies.c`, `ChkPullGoalieLate.c`) |
+|---|---|---|---|
+| Period | third (`gsp` = 2) | third | third |
+| Goals behind | **exactly 2** (`cmp #2 / bne`; the source comment says "more than 2") | 1 or 2 (`bmi` / `beq` exit, `cmp #3 / bcs` exit) | 1 or 2 (`diff <= 0 \|\| diff > 2` returns) |
+| Time left | 60 s or less (`cmpi #$3C / bgt`) | 60 s or less (`cmp #$3D / bcs`) | 60 s or less (`gameclock > 60` returns) |
+| Puck | in the attacking half | in the attacking half | in the attacking half |
+| Human teams | not pulled by `ChkGoalies` if the team is on `cont1team` or `cont2team` | not pulled if `teampads` is non-zero | `cont1team` / `cont2team` checked in `ChkGoalies.c`; at faceoffs `ChkPullGoalieLate` tests only `cont1team` (twice) |
+| Delayed penalty | pulls (`gmpendel`, team has the puck) | pulls | pulls (`gmode & 8`) |
+| Extra | - | - | not during a penalty shot (`penshotmode`) |
+
+Code. `ChkGoalies` runs only while the clock is running in all three. 94G enters `CPgoalie` from `ReturnGoalies` at
+faceoffs (source comment); the 94S `ReturnGoalies.asm` was not read.
+
+### Option spec: goalie-pull style
+
+A value `pull_style` of GENESIS, SNES or PC selects: the goals-behind test (GENESIS: exactly 2; SNES and PC: 1 to
+2); the faceoff human check (PC style: controller 1 only, as decompiled; SNES and GENESIS: all human teams). Test:
+set scores to 0-1, 0-2 and 0-3, 60 s left, puck in the attacking half, and assert the pull per style.
+
+## Menus and setup options
+
+Setup screen and pause menu contents differ. These are UI items, not rules; a style switch can choose which are
+shown.
+
+| | 94G | 94S |
+|---|---|---|
+| Setup rows | Play Mode, Players, Team 1, Team 2, Per. Length, Goalies, User Records, Penalties, Line Changes (`OptionNames`, `optsetup94.asm`) | Play Mode, Home, Visitor, Period, Penalties, Line Changes, Goalie (`GameSetupNames.asm`) |
+| Play modes | Regular Season, Continue Playoffs, New Playoffs, New Playoffs/7 game, Shootout | Regular Season, Cont. Playoffs, New Playoffs, Best of 7, Shootout |
+| Line changes | On, Off, Auto | Off, On, Automatic |
+| Goalie | Manual Control / Auto Control | Automatic / Manual |
+| User Records row | yes | none |
+| Player counts | adds Three and Four (`FourWayPlay` list) | multitap, see the 95 PC lineage page |
+| Pause list (in game) | Resume Game, Instant Replay, Change Goalie, Edit Lines, Game Stats, Player Stats, Scoring Summary, Penalty Summary, Team Roster, Other Scores, Crowd Meter, Timeout, Player Cards, Record Holders, Period Stats, Manual Goalie (`Pausemode_mlist`; `PauseText2` drops Timeout) | Resume Game, Instant Replay, Game Stats, Team Roster, Edit Lines, Timeout, Player Stats, Scoring Summary, Penalty Summary, Period Stats, Goalie, Def. Control, Player Cards, Other Scores, Crowd Level, Exit Game (`PauseMenuItems.asm`) |
+| Only in this game | Change Goalie (`Pausemode_go`: pick the goalie or none), Record Holders, `Crowd Meter` | Def. Control (`PauseDefControl`: L / R take the defencemen, `PadTakeLeftDefense`, `PadTakeRightDefense`), Exit Game |
+
+Code for the strings and handlers. 95 PC's pause and hot-key menus were not read (see open items). The
+Genesis lists `PauseMenuItems` (short, pre-game) and the other lists in `tables94.asm` are the ones named by the labels;
+which list is on screen at each moment was not traced.
+
+### Option spec: menu style
+
+A value `menu_style` selects which rows are shown: Change Goalie / Record Holders / Crowd Meter (GENESIS), Def.
+Control / Exit Game / Crowd Level (SNES). Defence control needs the `defcontrol` flag and the L / R button
+handlers; Change Goalie needs `tmgoalie` and `setpersonel`. These are optional extras, not rules.
+
+## Penalty table (94G)
+
+`Penaltylist` (`src/tables94.asm`) gives each penalty a slow-down time (half seconds) and a minutes byte; the
+penalty is added by `AddPenalty` / `AddPenalty2` (`src/engine/penalty94.asm`).
+
+| Penalty | Slow-down | Minutes |
+|---|---|---|
+| Charging, Slashing, Tripping, Roughing, Hooking, Cross Check, Interference, Holding | 4 | 2 |
+| Roughing (`PenRoughing2`, forced) | $0A | 2 |
+| Fighting, Fighting *, Fight Instigator | $28 | 5, 5, 2 |
+| Icing, Offside, Face Off, Goal, Whistle, Delay | 1 or 0 | 0 |
+| Penalty-shot forms of 7 penalties | 4 | $FF (no time served) |
+
+Code. The Fighting entries are not referenced by any code (`checkfight` is a bare `rts`, `collide94.asm`).
+The seven penalty-shot forms are Charging, Slashing, Roughing, Cross Check, Hooking, Tripping and Interference
+(`PenShotPenalties`, used by `PenShotChk`, which needs the victim's breakaway flag `pf3break`). Holding has none.
+A penalty with minutes sets a delayed call when the other team has the puck (`checkfornewpen`) and stops play at
+once when the guilty team has it. 94S and 95 PC penalty lengths were not read.
+
+## Unverified / open
+
+- **95 PC overtime option naming.** `gameopts` bit 9 is named `fullot` in the decompilation (`vars.h`: "overtime
+  periods are full length"). Its effect is read above (`GetPeriodTime.c`, `PeriodOver.c`, `clockcont_0`), but where
+  a player sets it, and what the screen calls it, was not found. `GetPeriodTime.c` tests `curperiod > 3` while
+  `PeriodOver.c` counts `gsp`; whether `curperiod` and `gsp` count alike was not checked.
+- **95 PC period menu.** Whether the fourth period length entry (1200 s, same as the third) can be picked.
+- **Goal in overtime** ending the game at once (sudden death) was not traced in any of the three.
+- **94G `PenShotPenalties` index.** Read literally, the table's first non-empty entry sits at offset `$14` (the
+  `PenNoText` slot) and the seven entries run `$14`-`$20`, while the penalties they belong to (`PenCharging` ...
+  `PenInterference`) are at `$16`-`$22`. That would send a Charging call to the Slashing penalty-shot form, and so
+  on. Either the table is one entry early in the source or the lookup adds an offset; needs a trace or an
+  emulator run.
+- **94S icing wave-off** trigger (the `updateplayers.asm` loop entry).
+- **Icing faceoff spot** in 94S and 95 PC.
+- **Timeout in 95 PC:** only a text and label search of `src/` was done.
+- **95 PC pause / hot-key menus** and setup text for period length, penalties and offsides.
+- **94G `tmftimeout` reset** at game start.
 
 ## Gap list (phase 2)
 
