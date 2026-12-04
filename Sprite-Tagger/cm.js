@@ -386,7 +386,8 @@ function cmRowCons(cons){
   const who=cmPcsFor(cons),pri=+cmPri()[String(cons)],sel=CM.selCons===cons;
   const unc=who.some(p=>{const e=cmEntry(p);return e&&e.uncertain});
   const opts=who.length?who.map(p=>'<option value="'+p+'"'+(p===pri?' selected':'')+'>#'+p+'  '+cmEsc(zoneDisplayName('95PC',p))+'</option>').join(''):'<option value="">none mapped</option>';
-  const chips=who.map(p=>cmSwatch(cmRgbPC(p),p,cmPcTip(p),'dest'+(p===CM.selPc?' on':''))).join('');
+  const shown=who.filter(p=>CM.showExtras||p<=191);
+  const chips=shown.map(p=>cmSwatch(cmRgbPC(p),p,cmPcTip(p),'dest'+(p===CM.selPc?' on':''))).join('');
   const priPc=who.includes(pri)?pri:who[0];
   return '<div class="cmrow'+(sel?' on':'')+(unc?' uncertain':'')+'" data-z="'+cons+'" data-kind="C" data-tip="'+cmEsc(cmConsTip(cons))+'">'+
     '<div class="cmr1">'+cmSwatch(cmRgbCons(cons),cons,cmConsTip(cons),'src'+(sel?' on':''))+
@@ -636,6 +637,7 @@ function cmDrawSprite(cv,fr,pal,tr,opt){
     else if(dim)c=cmDimTo(c,amt);
     d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255}
   tmp.getContext('2d').putImageData(im,0,0);
+  ctx.imageSmoothingEnabled=false;ctx.mozImageSmoothingEnabled=false;ctx.webkitImageSmoothingEnabled=false;
   ctx.drawImage(tmp,0,0,fr.w,fr.h,x0,y0,fr.w*z,fr.h*z);
   const stroke=(zone,kind)=>{
     if(zone==null)return;
