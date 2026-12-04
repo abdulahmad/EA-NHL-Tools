@@ -1,0 +1,9 @@
+Model issues seen on the Celebrate turntable. Not fixed in this round.
+The mesh, the textures and the GIFs were left as they are.
+
+- Forearms jammed into the gloves and poking out of them.
+- A shoulder yoke sticking out of the back.
+- Pants too big.
+- Socks too small.
+- The stick tip floating loose from the blade.
+- The goalie on the south frame (419) is still too upright, with one arm out. Not part of the Celebrate skeleton.

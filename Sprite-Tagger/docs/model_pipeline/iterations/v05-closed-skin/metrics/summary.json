@@ -1,0 +1,11 @@
+{
+ "source": "Sprite-Tagger/data/fit_joints95.json",
+ "commit": "88b681f1",
+ "old_wrong": 0.287315630703456,
+ "old_iou": 0.7857299642240402,
+ "new_wrong": 0.5842912093499093,
+ "new_iou": 0.5299578422694435,
+ "new_axis_deg": 7.677222222222222,
+ "n": 18,
+ "note": "old is run 1. wrong is the wrong-colour fraction. iou is the silhouette IoU."
+}

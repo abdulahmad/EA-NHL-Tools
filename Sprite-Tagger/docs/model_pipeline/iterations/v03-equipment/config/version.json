@@ -1,0 +1,10 @@
+{
+ "version": "v03-equipment",
+ "commit": "960c17fc",
+ "merge": "eb0653ba",
+ "pr": 293,
+ "branch": "cursor/model-equipment-11fa",
+ "changed": "Shape the helmet, gloves and skates, and add goalie equipment.",
+ "rerun": null,
+ "reproduce": "Check out commit 960c17fc. A single command line for this round was not recorded."
+}

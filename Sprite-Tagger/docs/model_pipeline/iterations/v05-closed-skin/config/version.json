@@ -1,0 +1,10 @@
+{
+ "version": "v05-closed-skin",
+ "commit": "88b681f1",
+ "merge": "812cd884",
+ "pr": 295,
+ "branch": "cursor/model-body-11fa",
+ "changed": "Join the skater into one closed skin and fit every facing of each step.",
+ "rerun": null,
+ "reproduce": "Check out commit 88b681f1. A single command line for this round was not recorded."
+}

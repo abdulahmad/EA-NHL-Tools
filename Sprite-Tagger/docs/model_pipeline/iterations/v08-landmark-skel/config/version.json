@@ -1,0 +1,10 @@
+{
+ "version": "v08-landmark-skel",
+ "parent": "293219a4",
+ "pr": null,
+ "branch": "cursor/celebrate-skel-11fa",
+ "changed": "Place each Celebrate joint on the anatomical landmark read off the sprite.",
+ "rerun": "scripts/celebrate_skel.py",
+ "live_outputs": "Sprite-Tagger/docs/tilt/skel_check/",
+ "reproduce": "python3 Sprite-Tagger/scripts/pipeline_version.py --version v08-landmark-skel --run"
+}

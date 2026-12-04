@@ -1,0 +1,10 @@
+{
+ "version": "v07-pixel-first-skel",
+ "commit": "f881ea18",
+ "merge": "293219a4",
+ "pr": 297,
+ "branch": "cursor/model-skel-11fa",
+ "changed": "Read the skeleton off the sprite, then fit the pose to it.",
+ "rerun": null,
+ "reproduce": "Check out commit f881ea18. A single command line for this round was not recorded."
+}
