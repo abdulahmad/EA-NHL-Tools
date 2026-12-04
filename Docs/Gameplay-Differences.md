@@ -1262,6 +1262,55 @@ A value `save_style` of GENESIS, SNES or PC selects:
 5. **Test:** 10,000 shots at fixed speeds against `shotspd` 5, 10 and 15; assert the hold rate against the limit
    distributions, and that a puck at height 6 passes a diving goalie in SNES and PC but not GENESIS.
 
+## Player ratings: which routine reads which rating
+
+Scope: where each skater rating byte is read in the gameplay code. This is the index to the per-area sections above,
+not a re-derivation. Method: a script over the sources. 94G: references to the field offsets (`weight(a3)` ...) in
+`logic94`, `collide94`, `hockey94`, `setup94`, `scoreboard94` and `penalty94`, attributed to the enclosing label.
+94S: references in `src/routines/**` by file. 95 PC: `->field` in `src/engine/**/*.c` only; the assembly modules
+(`logic.asm`, `skate.asm`, `puckphys.asm`) were not scanned, so a 95 PC entry can be missing. `setplayer` /
+`changeplayer` only load the byte. The byte names are the 94G RAM names (`ram94.asm`); goalies reuse four of them
+(`GGSleft` = `aggress`, then `passacc`, `spodds`, `endurance` as glove / stick save values, see
+[Goalie saves](#goalie-saves-puck-hits-goalie)).
+
+| Rating byte (rating name) | 94G | 94S | 95 PC |
+|---|---|---|---|
+| `weight` (Weight) | `CCStart`, `checkcx`, `playeracc` | `checkcheck`, `checkplcoll`, `playeracc` | `EvadePlayers` (`playeracc`), `checkcheck`, `checkcx` |
+| `legstr` (Agility) | `Bcheck`, `checkpuckcoll`, `playeracc` | `Bcheck`, `dostop`, `playeracc` | `Bcheck`, `EvadePlayers` |
+| `legspd` (Speed) | `playeracc`, `assnearest` | `playeracc` | `EvadePlayers` |
+| `aioff` (Off. Awareness) | `assdefo`, `assnearest`, `asspuckc` | `assdefo`, `assnearest`, `asspuckc` | `asscenterd`, `assgoalie`, `assrefwhistle` |
+| `aidef` (Def. Awareness) | `asscenterd`, `asscentero`, `assdefd`, `asswingd`, `asswingo`, `assgoaliectrl`, `assgoalietopuck`, `checkanim` | the same set plus `dopass` (instead of `checkanim`) | `assdefo`, `assgoalie`, `assgoalietopuck`, `assrefwhistle` |
+| `shotspd` (Shot Power) | `ShotMode`, `doshot`, `puckgoalie` | `doshot`, `puckgoalie` | `ShotMode`, `dopass` (`doshot`), `CanBlockShot`, `checkob`, `puckgoalie` |
+| `shotacc` (Accuracy) | `doshot` | `doshot` | `dopass` (`doshot`) |
+| `passacc` (Passing) | `dopass` | `dopass`, `assdumpin`, `puckgoalie` (goalie value) | `dopass`, `ScatterPass`, `checkob` |
+| `spodds` (Shoot/Pass Bias) | `chk4pass`, `chk4shot` | `chk4pass`, `chk4shot`, `puckgoalie` (goalie value) | `checkob` (`chk4pass`, `chk4shot`) |
+| `stickhand` (StickHandling) | `FallDown`, `puckstick` | `FallDown`, `puckstick` | `FallDown`, `PassLaneChk` |
+| `endurance` (Endurance) | `playeracc` | `playeracc`, `puckgoalie` (goalie value) | `EvadePlayers`, `checkob` |
+| `aggress` (Aggressiveness) | `checkagr`, `checkint` | `checkagr`, `checkint` | `checkagr`, `checkcheck`, `checkint`, `checkob`, `assgoalie` |
+| `checking` (Checking) | `Bcheck`, `CCStart`, `FallDown`, `check4check`, `assnearest` | `Bcheck`, `checkcheck`, `FallDown`, `check4check`, `assnearest` | `Bcheck`, `checkcheck`, `FallDown`, `checkob` (`check4check`), `assgoalie` |
+| `handed` (hand) | `assfaceoffpl`, `asspenalty`, `checkpuckcoll`, `goaliesave` | `assfaceoffpl`, `asspenalty` | `assfaceoffpl`, `puckfaceoff`, `BlockShotDive`, `StartShootoutPath`, `checkob` |
+| Faceoffs | none | none | `Endfaceoff` (roster byte `+13h`) |
+
+Code. What the table shows, with the sections that hold the numbers:
+
+- **Same set in 94G and 94S.** Apart from `dopass` / `checkanim` for `aidef`, 94G and 94S read each byte in the same
+  routines: `shotacc` only at the shot, `passacc` at the pass, `spodds` only in the computer shoot-or-pass decision,
+  `stickhand` only in the fall and puck-stick routines, `endurance` only in the energy drain.
+- **95 PC uses a rating where the consoles do not:** `stickhand` in the pass-lane check (`PassLaneChk`, with energy
+  as in [Fatigue and line changes](#fatigue-and-line-changes)), `shotspd` in the shot-block test (`CanBlockShot`),
+  `aggress` in `checkcheck`, `passacc` in `ScatterPass`, `handed` in the shot-block dive, and the faceoff rating.
+- **`aidef` is the widest rating** in the consoles (9 routines): the computer's defensive assignments and goalie
+  behaviour read it; 95 PC has it in fewer routines (the asm modules were not scanned).
+- **Goalie bytes:** 94S `puckgoalie` reads the `.list` values (see Goalie saves, where they look unused) and 95 PC
+  `puckgoalie` reads `shotspd` only.
+
+### Option spec: rating-use style
+
+A value `ratings_style` of GENESIS, SNES or PC selects which rows apply: GENESIS and SNES share the console column
+(with `dopass` reading `aidef` in SNES), PC adds the extra reads above. The port should keep one rating struct and gate
+the PC-only reads by style. **Test:** for each PC-only read, set the rating to 0 and to max and assert the output
+(lane result, block chance, scatter angle, faceoff odds) changes in PC style and does not in the console styles.
+
 ## Penalty table (94G)
 
 `Penaltylist` (`src/tables94.asm`) gives each penalty a slow-down time (half seconds) and a minutes byte; the
@@ -1348,8 +1397,8 @@ interference, `0x12` holding, `0x14` / `0x18` boarding, `0x16` referee, `0x17` f
   (`goalieflags` value 4) and the byte at `+6` bit 2 in 95 PC used by `checkint`; whether 94G and 94S board-check
   zones give the same results in play.
 - **Phase 2, saves and faceoffs:** whether the save-attribute sums and frame tables in `puckgoalie` (94G, 94S) ever
-  decide a save (they look dead in the code read); `goaliesave` for 94S and 95 PC; the meaning of roster byte
-  `+13h` in 95 PC (taken from the `Endfaceoff` header as the faceoff rating); how the stance value (0, 8, `$10`)
+  decide a save (they look dead in the code read); `goaliesave` for 94S and 95 PC; the 95 PC roster byte
+  `+13h` as the faceoff rating (the 95 PC rating list has a Faceoffs entry and the `Endfaceoff` header names it; the record layout is not mapped); how the stance value (0, 8, `$10`)
   is set from input; whether 94S `a2touchpuck` after the drop gives possession or only the touch record.
 - **Phase 2, fatigue:** the 94S energy-to-speed index (`Mul16x8U` use) was read, not run; whether 94S Auto
   changes lines for human teams; direction of `gameclock` in 95 PC `chk4lc` (header says time left,
@@ -1374,5 +1423,6 @@ the top.
 | Crowd boost | Code seen: 94G adds +2 agility and speed (`sflags8` bit 1 / `sflags7` bit 6) in `playeracc`; 94S has `CwdExciteLvl`. Missing: 94S and PC equivalents, what sets the flags. |
 | Puck physics | Lineage: friction, gravity, puck-glue constants for some games. Missing: puck friction and bounce per game, wall rebounds. |
 | Penalties and injuries | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. Missing: 94S `AddPenalty2` effects. |
+| Player ratings use | Done above (index of readers per rating). Missing: the 95 PC asm modules, numbers for `aioff` / `aidef` in the assignments. |
 | Faceoffs | Done above: winner odds, direction, speed. Missing: stance input (`faceoffinput`) and formations. |
 | 95S physics | Not traced (Lineage "Limits"). |
