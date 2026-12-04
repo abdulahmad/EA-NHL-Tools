@@ -1213,6 +1213,57 @@ A value `faceoff_style` of GENESIS, SNES or PC selects:
 5. **Test:** 20,000 draws with equal stances: second side wins 16/33, 15/32 and 16/33; PC with a rating gap of 5
    shifts the chance by 5/33.
 
+### Stance and formations
+
+Files: 94G `src/engine/logic94.asm` (`faceoffinput`, `assfaceoffpl`, `puckfaceoff2` with `.apl` and `.ptab`); 94S
+`src/routines/logic/controls/faceoffinput.asm`, `src/routines/logic/assignments/assfaceoffpl.asm`,
+`src/routines/logic/puck/puckfaceoff2.asm` (`.19`, `.20`, `.21`); 95 PC `src/engine/input/faceoffinput.c`,
+`src/engine/puckcarrier/assfaceoffpl.c`, `src/engine/faceoff/puckfaceoff.c`, `src/data/engine/game_state.asm`
+(`apl`, `puckfaceoff2_ptab`).
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Human input | the stick direction goes to `fodir1` / `fodir2` by end every frame; B starts the draw (`SPAfaceoff`), otherwise the ready stance (`SPAfaceoffr`) | the same (B = `$8000`) | the same, plus: B before the drop timer `pucktemp1` is 11h or more gives `SPAfaceoffpoke`, from 11h down `SPAfaceoff` and the player is frozen (`pflags` bit 5); `temp5` counts down to the ready stance while B is not pressed |
+| Computer centre's draw | decides once, when the faceoff opens: if the drop timer (`temp1` of the puck) is over `$10`, 1 in 8 draws at once and 7 in 8 stand ready (`SPAfaceoffr`); at `$10` or under, always draws | the same rule (`RandomWord` & 7 = 0 draws) | a wait counter `temp5` is set at the start: 40 for the home side, 20 + `randomd0(10)` for the visitor; he stands ready until it runs out unless the drop timer is over `0x10` with a 7 in 8 roll, else he draws |
+| Frame for the big faceoff sprite | `SPAnum` / 4 + 1, +3 when right-handed (`fofdata2`, +4 for the visitor) | the same | frames `0x169` / `0x16E` give 2, `0x16A` / `0x16F` give 3, else 1; +3 when right-handed; sound `0x9E` + side on the last count |
+
+Code. The source comments on the 94G and 94S computer-stance code say "1 in 8 take the alternate stance"; the code does
+the opposite (7 in 8 take the ready stance while the timer is over `$10`). Because the roll is taken once, a
+computer centre has no frame-by-frame chance of drawing early in 94G and 94S. The 95 PC wait counter makes the home
+centre draw 20 steps after the visitor on average (home 40, visitor 20 to 29), but the decompiled C sets `pflags2` bit 1 before the
+branch, so whether the countdown can run to zero is not settled (Unverified).
+
+Formation. The 6 skaters (or 5, or 4 when someone is in the box) are placed at slots from a table indexed by the
+number on the ice:
+
+| Skaters on ice | Position 1 to 6 to slot (94G `.apl`, 94S `.19`, 95 PC `apl`; the same) |
+|---|---|
+| 6 | 1, 2, 3, 4, 5, 6 |
+| 5 | 1, 5, 3, 4, 2 |
+| 4 | 3, 5, 1, 4 |
+
+| Slot (x, y offset from the spot, home side at the bottom; negated for the other) | 94G and 94S | 95 PC |
+|---|---|---|
+| 0 goalie | (0, -250) | (0, -220) |
+| 1 | (-35, -50) | (-35, -45) |
+| 2 | (35, -50) | (35, -45) |
+| 3 | (-50, -10) | (-52, -10) |
+| 4 centre | (0, -15) | (0, -8) |
+| 5 | (50, -10) | (52, -10) |
+| 6 | (0, -60) | (0, -55) |
+
+Code. After the offset, the defence slots (94G: table entries up to the first three; 94S: `d4` below 9; 95 PC: slot index 4 or
+less) are pulled toward the faceoff spot by `fox` / 4 in x, and by `foy` / 8 in y when the spot is on the other side of the slot.
+Then the spot (`fox`, `foy`) is added. Each skater faces the direction from the puck to himself and starts the glide
+animation. 94S has a penalty-shot formation (`.20`: everyone at slot 4). 95 PC shifts the table row by one when the team
+has no goalie on the ice (`tmgoalie` < 0, a pulled goalie) so the extra skater takes a slot; 94G and 94S do not do this in
+the code read. 95 PC's table is a little tighter (goalie 30 units closer, skaters 5 closer in y, wingers 2 wider).
+
+Option spec addition: `faceoff_style` also selects the formation table (94G and 94S share one, 95 PC its own), the
+pulled-goalie row shift (PC only) and the computer centre's draw rule. **Test:** place 6 skaters at a neutral-zone spot
+for each style and assert the slot positions of the table; assert PC with no goalie uses the 5-skater row.
+
+
 ## Goalie saves (puck hits goalie)
 
 Scope: what happens when the puck touches a goalie's body: hold, rebound, or pass over a diving goalie. The goalie's
@@ -1899,6 +1950,7 @@ options cannot change; in PC set line changes off and assert every energy word i
 - **Phase 2, timing and random:** the real frame rate of a Genesis or SNES frame that overruns (a measurement); whether 94G `PalMode` is set in every build (the one-timer comment says never); 94S `randomd0s` and 94S `RandomWord` call counts per frame (read: `Gameloop` calls it once unconditionally and once in the song check); whether 94G and 95 PC call `randomd0` every frame; 95 PC `randomd0s`; the PC timer rate is from the PIT divisor in `InstallTimer` (not run).
 - **Phase 2, modes and options:** the effect of `gameopts` bits 0, 4 and 5 (read in the dialogs, no consumer found); which boxes the 95 PC mode dialog (as opposed to the exhibition dialog) edits; 94S `OptPlayMode` consumers and the 94S series-length mechanism (not read); 95 PC mode state `exhstate` / `postate` contents.
 - **Phase 2, goalie decisions:** the 94S `goaliesave` side and height tables were not compared with 94G / 95 PC (the 94G and 95 PC save-selection code has the same low / high / side structure); whether the 94G `HVcount` test is evenly distributed; the 94S computer goalie's "stack right / left" use.
+- **Phase 2, faceoff stance and formations:** whether the 95 PC computer centre's `temp5` countdown can reach zero (the decompiled C sets `pflags2` bit 1 before the branch); the 94G `.ptab` goalie slot (y -250) versus the 94S table is identical by value; the 94G formation for a pulled goalie was not read.
 
 ## Gap list (phase 2)
 
@@ -1922,5 +1974,5 @@ the top.
 | Puck physics | Boards, glass and net frame done above. Missing: friction, gravity, puck-glue, post rebounds in game (not measured). |
 | Penalties and injuries | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. Missing: 94S `AddPenalty2` effects. |
 | Player ratings use | Done above (index of readers per rating). Missing: the 95 PC asm modules, numbers for `aioff` / `aidef` in the assignments. |
-| Faceoffs | Done above: winner odds, direction, speed. Missing: stance input (`faceoffinput`) and formations. |
+| Faceoffs | Done above: winner odds, direction, speed, stance input, computer draw rule, formation tables. Missing: 94G pulled-goalie formation. |
 | 95S physics | Not traced (Lineage "Limits"). |
