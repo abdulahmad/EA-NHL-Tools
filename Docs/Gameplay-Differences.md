@@ -2248,7 +2248,8 @@ same roles differently: `$07` is the goalie and `abreakaway` (`$10`) and `adumpi
 that shares assignment code must map by role, not by number. All three give a new player his first assignment from his
 position through `Setplass`: goalie, defence, defence, winger-defence, centre-defence, winger-defence, centre-defence
 (`assgoalie`, `assdefd`, `assdefd`, `asswingd`, `asscenterd`, `asswingd`, `asscenterd`) in 94G and 94S; the 95 PC list
-`Setplass_alist` was not decoded.
+`Setplass_alist` is `0E 02 02 03 05 03 05` (`game_saveload.asm`), the same list, so a port can take the 94G
+order for all three.
 
 Zone choice. Both offence routines pick a skating zone from the puck's y plus its y speed / 64 (`puckvy` >> 6), mirrored by
 `pfgoal`: defensive, neutral, offensive, and past the goal line. A new spot is drawn when the zone changes or 1 frame in 128
@@ -2290,6 +2291,67 @@ Option spec: `cpu_offence_style` = `94g` | `94s` | `95pc` selects the zone limit
 puck in the neutral zone with the team in possession, draw 1000 winger spots, and assert the mean and spread of x and y against
 the rows above for each style.
 
+
+### Defence assignment tables (`assdefd`, `asswingd`, `asscenterd`, `assdefo`)
+
+Files: 94G `src/engine/logic94.asm` (`assdefo` line 2700, `assdefd` 2768, `asswingd` 2901, `asscenterd` 3093); 94S
+`src/routines/logic/assignments/{assdefo,assdefd,asswingd,asscenterd}.asm`; 95 PC `src/engine/logic/{assdefo,asscenterd}.c`,
+`src/engine/referee/assrefwhistle.c` (`assdefd`, `asswingd`). Coordinates are in the player's own end view (the table
+gives the value for `pfgoal` set; the other end is the mirror). 94G and 94S rink is 264 to the goal line, 95 PC 232.
+
+Skeleton shared by all four routines: not while locked (`pfalock`); clock stopped = `donothing`; `check4bench`; a joystick
+(94S pad) player is left alone; a new assignment clears `temp1` and sets `temp2` 8; then a re-think timer.
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Timer source | `assdefd`, `asswingd`, `asscenterd`: `aidef`; `assdefo`: `aioff` | `assdefd`, `asswingd`, `asscenterd`: `aidef`; `assdefo`: `aioff` | `assdefd`: `aidef`; `asswingd`, `asscenterd`: `aioff`; `assdefo`: `aidef` |
+| Timer detail | reload one lower (not below 0) when the crowd meter is broken (`sflags7` bit 6) | the leftover is added on reload (`assdefd`, `asswingd`, `assdefo`); `asscenterd` reloads `aidef` plain; no crowd rule | the byte at `+$27` counts down and reloads |
+| When the switch is tested | every tick, before the timer is used (`asswingd`, `asscenterd`, `assdefo`); `assdefd` inside the timer block | on every call, before the timer (all four) | inside the timer block (all four) |
+| Own-team puck | `assdefd`: to `assdefo` only if the puck (plus its y velocity / 64) is past the blue line, not offside, `chkpk` and the carrier on his team; `asswingd` to `asswingo`; `asscenterd` to `asscentero` | all three switch to the offence routine as soon as his team has the puck; there is no blue-line or `chkpk` test (the code that computes it in `assdefd` is not used) | `assdefd` to 1 only past `$4E`, not offside, his own team has it (and the `gmode2` bit 5 / 6 side rule); `asswingd` to 4; `asscenterd` to 6 |
+
+`assdefd` (defence on defence):
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Spot x | +65 for position 2, -65 for the other; cleared to 0 when the puck is on the other side | the same | +80 for position 2, -80; 0 when the puck is on the other side |
+| Spot y | $32 (50) beyond the deepest opposing skater (his y + forward y velocity / 16; the unavailable and empty are skipped), at most 190, else 220 | $28 (40) beyond; velocity / 32; the same 190 / 220 limit | $32 beyond; velocity / 16; $AA limit (170), else $C3 (195); with the puck on the other side and the limit hit, y = $B6 (182) |
+| Move | `skateto` with `EvadePC`, then `check4check` | `skateto` with no evade, then `check4check` | `skateto` with `EvadePC`, then `check4check` |
+
+`assdefo` (defence on offence, holds the blue line):
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Back to `assdefd` when | team offside; puck y (own view) under $5D (93); other team has the puck | other team has the puck only; offside holds the line instead | team offside (`tmflags` bit 4); puck y under $53 (83); other team has the puck |
+| Spot x | +80 for position 2, else -80; the puck's x when it is on that side, else halfway | the same | +100 / -100, the same puck rule |
+| Spot y | $62 (98) | by puck y: puck deeper than -88: -216; -88 to 88: -78; past 88: 98. Offside: 98 | $58 (88) |
+| Move | `EvadePC` | `EvadePC` | `EvadePC` |
+
+`asswingd` (winger on defence):
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Spot x | +100 (position 5: -100), mirrored with the end; the puck's x when the puck is on that side | the same | +120 (position 5: -120), the same puck rule |
+| Spot y | default $9E (158); when the puck y is up to $4E, the puck y; past $108, the goal line ($108); offside: $4E | the same, plus: when the puck carrier is a goalie the winger holds at $4E | default $8E; puck y up to $44; the goal line $E8; offside $44 |
+| Move | `skateto`, no evade | `skateto`, no evade | `skateto`, no evade |
+
+`asscenterd` (centre on defence):
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Spot x | puck x / 2 | puck x / 2 | puck x / 2 |
+| Spot y | $80 (128) deep in own end while the puck is deeper than -88; otherwise halfway between $80 and the puck y | the same | $71 (113) deep while the puck is deeper than -78; otherwise halfway (as decompiled: `(pucky - 0x71) >> 1`, negated for the other end; the mirror symmetry of that expression was not checked) |
+| Move | `skateto`, no evade | `skateto`, no evade | `skateto`, no evade |
+
+Code. The 95 PC numbers are the 94 numbers scaled by about 0.88 (232 / 264) for y, with x scaled 1.2 for the winger and
+the defenceman ($50 against $41) in `assdefd` and `asswingd`. 94S differs from 94G mainly in not testing the puck zone
+before it hands the player to the offence routine, in leaving out the crowd-meter timer boost, and in the `assdefo` y
+spots. A port that wants 94G behaviour should keep the blue-line and `chkpk` test in `assdefd`.
+
+**Option spec: defence style.** `defence_style = GENESIS | SNES | PC`. GENESIS: timers per the table with the crowd
+boost; `assdefd` hands to `assdefo` only past the blue line; `assdefo` holds y 98. SNES: hand-off on own-team puck at
+once; `assdefo` y by puck zone (-216, -78, 98). PC: scaled spots, `aioff` or `aidef` per routine. **Test:** place the
+puck at y = 0 and give the puck to the player's team: in GENESIS the defenceman stays in `assdefd` until the puck is
+past the blue line; in SNES he becomes `assdefo` on the next call.
 
 ### Shots on goal counting
 
@@ -2366,7 +2428,7 @@ routine then takes him back. The 94G and 95 PC equivalents (if any) were not tra
 - **Phase 2, computer pass choice:** whether the 95 PC `p->passlane` result stored by `chk4pass` is read later (by `dopass` it picks `ScatterPass`; the 94G / 94S drop pass is a separate `dopass` test not compared here); the hand-off after a skater pass was not traced past `passtoa0`; the 94S lane test `puckdist2` units are assumed squared distances like 94G.
 - **Phase 2, shot lane and blocks:** the `ShotLaneOpen` comment says "low confidence" in `penalty.asm`; the dive direction numbers 1-9 are described only by their use as a side in `BlockShotDive`.
 - **Phase 2, computer shot decision:** the 94S `lsr.b d4` in `chk4shot` is read as a 16-bit shift; the meaning of `chkpk` in 94G was taken from the source comment ("killing penalty"); the 94G `assshoot` release button.
-- **Phase 2, offence tables:** the 95 PC `Setplass_alist` bytes were not decoded; the defence routines (`assdefd`, `asswingd`, `asscenterd`, `assdefo`) were not tabulated; whether the 95 PC winger side rule (`position` 5) matches 94G's winger mirroring.
+- **Phase 2, offence tables:** whether the 95 PC winger side rule (`position` 5) matches 94G's winger mirroring (the x sign is the same in `asswingd`; `asswingo` was compared above).
 
 ## Gap list (phase 2)
 
@@ -2378,7 +2440,7 @@ the top.
 | Checking and collisions | Partly done | Done above: hit strength, penalty roll, holds, trips, penalty shots. Falls, board and bench checks, fights and `checkint` are done in their own sections. Missing: 94S "harder hitting defenders". |
 | Passing and flip passes | Done | Done: speed, receiver choice, flight, lift, drop-pass test, computer pass choice, goalie pass hand-off, who starts a pass (no auto-pass or flip-pass routine exists), skater hand-off at pickup. |
 | Shooting (non-one-timer) | Done | Done: wind-up, wind-up length in steps, speed, accuracy, velocity, shot sounds, shot lane and shot-block hooks (95 PC only). |
-| AI (skaters) | Partly done | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Done: assignment numbers and offence spot tables. Missing: defence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
+| AI (skaters) | Partly done | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Done: assignment numbers, offence spot tables and defence assignment tables. Defence assignment tables done. Missing: "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
 | Goalie saves | Partly done | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Save start and direction rules side by side (94S, 95 PC). Missing: 94G `goaliesave` direction rows line by line; the save sprites. |
 | Controls | Done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Done: 94S pad sampling, PC tick rate, goalie buttons. |
 | Rink and camera | Partly done | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Missing: net geometry per game side by side, 95 PC puck lift re-read, scroll row updates. |
