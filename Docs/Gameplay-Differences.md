@@ -2254,7 +2254,7 @@ Centre spots `asscentero` (the same fields):
 Code. 94G and 94S agree except for the 94S winger neutral-zone y (60 +/- 10 against 58 +/- 5). 95 PC's tables are the same shape
 with its smaller rink (goal line 232 against 264): the y values are about 0.88 of the 94G values and the x values are a little
 wider; the 95 PC winger also shifts x by his offence rating `aioff`, which 94G and 94S do not. In 95 PC the centre's
-spread is wider by 10 units in the first three zones.
+x spread is wider by 10, 10 and 20 units in the first three zones.
 
 Option spec: `cpu_offence_style` = `94g` | `94s` | `95pc` selects the zone limits, spot tables and the winger x offset. **Test:** put the
 puck in the neutral zone with the team in possession, draw 1000 winger spots, and assert the mean and spread of x and y against
