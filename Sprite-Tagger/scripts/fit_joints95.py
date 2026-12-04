@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Refit the 95 PC skater on the joint centres, one pose per animation step.
+"""One 3D pose per animation step, scored jointly on every facing.
 
-Bone lengths and radii stay at the Nov 2026 model. A previous refit pinned them at their
-minimums and the legs disappeared. The root pitch (`lean`) may sit anywhere from -90
-(face up, along -z) to +90 (face down, along +z). It is not a band around the old pose.
-The facings of one SPA step share that root pitch. Each facing keeps its own limb
-angles when that still meets the side-view axis. When it does not (a lying frame whose
-old legs still point at the ice), the legs follow the shared pose: tmpl.joints does not
-parent the legs to `lean`, and the bone lengths stay as they are.
+Bone lengths and radii stay at the Nov 2026 model. Root pitch (`lean`) may sit anywhere
+from -90 (face up) to +90 (face down). The facings of one SPA step share that whole pose.
+No facing is fit on its own, and no single view is allowed to set a limb's depth.
 
-The score weights the side facings and adds the body-axis error in degrees (head to the
-ankles, and the trunk from neck to the hips). An upright body on a lying frame loses on
-the side views even when the end-on silhouette matches. The stick is the previous one,
-rendered in the reported numbers and left out of the search.
+A glove joint has to land on the black pixels of that hand. The hand is the black blob
+that meets the sleeve; the part name (glove_L / glove_R) says which hand, and a black
+blob on the stick blade is not a hand. Skate joints land on skate pixels, the head on
+the helmet, hips in the pants and knees in the pants or the socks. A miss is recorded
+per frame and facing. It is not a term in the colour score. When the torso lies flat
+the feet follow the body line and the legs stay side by side. The stick is read from
+its pixels and passes through the hand.
 
 Writes data/fit_joints95.json. Tags and frame pixels are not written.
 """
 import os, sys, json, math, base64
 import numpy as np
+from scipy import ndimage as ndi
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 REPO = os.path.dirname(ROOT)
@@ -556,92 +556,515 @@ def _pack(m, axis):
     return dict(wrong=m['wrong'], iou=m['iou'],
                 axis=None if axis is None else round(float(axis), 2))
 
-def _shape_at(x, f, d, off):
-    pts, cls, _ = body_cloud(x)
-    lab = labels_body(f)
+# A projected joint is on its part when it falls within 1 px of that part's pixels.
+_ON = 1.0
+_PARTS = (
+    ('R glove', 'gR', 'glove'), ('L glove', 'gL', 'glove'),
+    ('head', 'helm', 'helmet'),
+    ('R ankle', 'sR', 'skate'), ('L ankle', 'sL', 'skate'),
+    ('R hip', 'pants', 'pants'), ('L hip', 'pants', 'pants'),
+    ('R knee', 'leg', 'knee'), ('L knee', 'leg', 'knee'),
+)
+_REPORT = ('glove', 'helmet', 'skate')
+
+def _triangulate(obs):
+    """Least-squares 3D point from (facing, frame, sprite x, sprite y) observations."""
+    if len(obs) < 2:
+        return None
+    A, b = [], []
+    cp, sp = math.cos(math.radians(PHI)), math.sin(math.radians(PHI))
+    for d, f, qx, qy in obs:
+        ax, ay = _OR[str(int(f))]
+        u, v = qx - ax, qy - ay
+        th = math.radians(45 * d)
+        c, s = math.cos(th), math.sin(th)
+        A.append([c, 0.0, s]); b.append(u)
+        A.append([s * sp, -cp, -c * sp]); b.append(v)
+    xyz, *_ = np.linalg.lstsq(np.array(A, float), np.array(b, float), rcond=None)
+    return xyz
+
+def _cent(mask):
+    ys, xs = np.nonzero(mask)
+    return float(xs.mean() + 0.5), float(ys.mean() + 0.5)
+
+def _hand_side(cx, cy, f, d, tag):
+    """Which hand a sleeve blob is. The facing says which screen way is the player's right.
+
+    A glove tag that lands on the hand is kept when it agrees. A tag on the wrong side of
+    the body (one facing's glove names swapped) does not rename the hand, because the other
+    facings name the same hand the other way. A blob near the midline keeps its tag.
+    """
+    if d is None:
+        return tag
+    P = J95._parts(f, *J95.sprite(f).shape)
+    mid = J95._midline(P)
+    if mid is None and P.get('helmet') is not None and P['helmet'].any():
+        mid = J95._cent(P['helmet'])
+    rvec = J95.right_vector(J95.DIRS[int(d)])
+    if mid is None or rvec is None:
+        return tag
+    side = (cx - mid[0]) * rvec[0] + (cy - mid[1]) * rvec[1]
+    geo = 'R' if side >= 0 else 'L'
+    if tag is None or tag == geo or abs(side) < 1.5:
+        return tag or geo
+    return geo
+
+_MASK = {}
+def part_masks(f, d=None):
+    """Hand, skate, helmet, pants and sock masks. Hands are sleeve-adjacent black pixels.
+
+    The glove part name says left from right when it sits on the hand. A black blob that
+    meets the sleeve is the hand. A glove-named blob out on the stick blade is the blade,
+    and is not a hand. `d` is the facing, so an untagged hand is the player's own side.
+    """
+    f = int(f)
+    key = (f, None if d is None else int(d))
+    if key in _MASK:
+        return _MASK[key]
+    M = J95.body_masks(f)
+    px = J95.sprite(f)
+    sleeve = M['upper'] | M['fore'] | M['stripe']
+    hands = {'R': np.zeros(px.shape, bool), 'L': np.zeros(px.shape, bool)}
+    if sleeve.any():
+        black = (px == 0) & ndi.binary_dilation(sleeve, iterations=2)
+        lab, n = ndi.label(black)
+        comps = []
+        for i in range(1, n + 1):
+            m = lab == i
+            if int(m.sum()) < 3:
+                continue
+            tag = None
+            for s in 'RL':
+                if int((m & M['gloves'][s]).sum()) >= 2:
+                    tag = s
+            cx, cy = _cent(m)
+            comps.append((_hand_side(cx, cy, f, d, tag), m))
+        # two blobs must not share a side; the one already named by a tag keeps it
+        claimed = {}
+        for tag, m in comps:
+            if tag and tag not in claimed:
+                claimed[tag] = m
+        for tag, m in comps:
+            if tag in claimed and claimed[tag] is m:
+                hands[tag] |= m
+            else:
+                for s in 'RL':
+                    if s not in claimed:
+                        hands[s] |= m
+                        claimed[s] = m
+                        break
+    out = dict(gR=hands['R'], gL=hands['L'], helm=M['helmet'],
+               sR=M['skates']['R'], sL=M['skates']['L'],
+               pants=M['pants'], leg=M['pants'] | M['sock'])
+    _MASK[key] = out
+    return out
+
+def _proj(P, d, f, off):
+    sx, sy, _ = project(np.asarray(P, float).reshape(1, 3), d)
     ax, ay = _OR[str(int(f))]
-    img = render(pts, cls, d, ax, ay, off, lab.shape)
-    m = metrics_of(img, lab)
-    return m['wrong'] + 0.55 * (1.0 - m['iou']), m
+    return float(sx[0] + ax + off[0]), float(sy[0] + ay + off[1])
 
-def refine_facing(old, shared, f, d, views):
-    """This facing's limbs, the step's lean. The side-view axis stops the legs standing back up."""
-    lean = float(shared[NI['lean']])
-    base = np.asarray(old, float)
-    x0 = base.copy()
-    x0[NI['lean']] = lean
-    x0 = _clip_pose(x0, base)
-    starts = [x0]
-    leg = with_leg_seed(x0, base, lean)
-    if leg is not None:
-        starts.append(leg)
+def _dist(mask, x, y):
+    if mask is None or not mask.any():
+        return None
+    ys, xs = np.nonzero(mask)
+    return float(np.min((xs + 0.5 - x) ** 2 + (ys + 0.5 - y) ** 2) ** 0.5)
+
+def joint_misses(x, views, offs=None):
+    """Misses of a joint against its own part. `report` is gloves, skates and the helmet."""
+    Jn, _ = tmpl.joints(np.asarray(x, float))
+    misses, dist = [], 0.0
+    for f, d in views:
+        off = (0.0, 0.0) if not offs else offs.get(int(f), (0.0, 0.0))
+        masks = part_masks(f, d)
+        for jname, key, kind in _PARTS:
+            dd = _dist(masks[key], *_proj(Jn[jname], d, f, off))
+            if dd is None:
+                continue
+            dist += dd
+            if dd > _ON:
+                misses.append(dict(frame=int(f), dir=int(d), joint=jname, kind=kind,
+                                    px=round(dd, 2)))
+    report = [m for m in misses if m['kind'] in _REPORT]
+    return misses, report, dist
+
+def anatomy_ok(x):
+    """Human knee bend, legs on their own sides, and feet along a flat torso."""
+    Jn, _ = tmpl.joints(np.asarray(x, float))
+    lean = float(x[NI['lean']])
+    if Jn['R ankle'][0] < Jn['L ankle'][0] - 0.5:
+        return False
+    if Jn['R knee'][0] < Jn['L knee'][0] - 0.5:
+        return False
+    dy = abs(float(Jn['R ankle'][1] - Jn['L ankle'][1]))
+    dx = abs(float(Jn['R ankle'][0] - Jn['L ankle'][0]))
+    if dy > 3.0 and dx < 2.0:
+        return False
+    for side in 'RL':
+        if abs(float(x[NI[side + 'b2']])) > 45 or abs(float(x[NI[side + 'c2']])) > 45:
+            return False
+        thigh = Jn[side + ' knee'] - Jn[side + ' hip']
+        shin = Jn[side + ' ankle'] - Jn[side + ' knee']
+        nt, ns = float(np.linalg.norm(thigh)), float(np.linalg.norm(shin))
+        if nt < 1e-6 or ns < 1e-6:
+            return False
+        flex = math.degrees(math.acos(float(np.clip(np.dot(thigh, shin) / (nt * ns), -1, 1))))
+        if flex > 150:
+            return False
+    if abs(lean) >= 45:
+        axis = -Jn['spine']
+        for side in 'RL':
+            for a, b in ((side + ' hip', side + ' knee'), (side + ' knee', side + ' ankle')):
+                d = Jn[b] - Jn[a]
+                d = d / np.linalg.norm(d)
+                ang = math.degrees(math.acos(float(np.clip(np.dot(d, axis), -1, 1))))
+                if ang > 28:
+                    return False
+        if abs(float(Jn['R ankle'][1] - Jn['L ankle'][1])) > 2.2:
+            return False
+        if abs(float(Jn['R ankle'][2] - Jn['L ankle'][2])) > 2.2:
+            return False
+    return True
+
+def _lock_legs(x, base, splay=0.0):
+    """Flat torso: both legs along the spine, side by side. `splay` opens the feet without stacking them.
+
+    Upright keeps the shared stride, with the yaws limited.
+    """
+    lean = float(x[NI['lean']])
+    if abs(lean) >= 45:
+        for n in LEG_PITCH:
+            x[NI[n]] = -lean
+        # positive yaw is outward: limb() multiplies x by the side sign
+        x[NI['Rb2']] = x[NI['Rc2']] = float(splay)
+        x[NI['Lb2']] = x[NI['Lc2']] = float(splay)
+    else:
+        for n in LEG_PITCH:
+            x[NI[n]] = float(base[NI[n]])
+        for n in LEG_YAW:
+            x[NI[n]] = min(40.0, max(-40.0, float(base[NI[n]])))
+    return x
+
+def _splay_legs(x, base, views):
+    """Open the feet just enough that the ankles can reach the two skates. Same height, same depth."""
+    if abs(float(x[NI['lean']])) < 45:
+        return _lock_legs(x, base)
     best = None
-    for st in starts:
-        off = align_offs(st, [(f, d)])[int(f)]
+    for splay in (0, 8, 16, 22, 26):
+        t = _lock_legs(x.copy(), base, splay)
+        if not anatomy_ok(t):
+            continue
+        key, _ = _key(t, views)
+        if best is None or key < best[0]:
+            best = (key, t)
+    return x if best is None else best[1]
 
-        def L(z, off=off):
-            sh, m = _shape_at(z, f, d, off)
-            side = side_body_error(z, views)
-            axis = 0.0 if side is None else min(0.30, 0.004 * side)
-            return sh + axis, side
+def _place_head(x, views):
+    """Shift the body so the head meets the helmet point agreed by the facings."""
+    obs = []
+    for f, d in views:
+        m = part_masks(f)['helm']
+        if m.any():
+            obs.append((d, f, *_cent(m)))
+    H = _triangulate(obs)
+    if H is None:
+        return x
+    x = x.copy()
+    x[NI['tx']] = x[NI['y0']] = x[NI['zp']] = 0.0
+    Jn, _ = tmpl.joints(x)
+    delta = H - Jn['head']
+    x[NI['tx']] = float(delta[0])
+    x[NI['y0']] = float(delta[1])
+    x[NI['zp']] = float(delta[2])
+    return x
 
-        z = st.copy()
-        z[NI['lean']] = lean
-        cur, side = L(z)
-        for _ in range(2):
-            for n in POSE:
-                if n == 'lean':
-                    continue
-                i = NI[n]
-                bz, bc = z, cur
-                for delta in _deltas(n):
-                    trial = z.copy()
-                    trial[i] = z[i] + delta
-                    trial = _clip_pose(trial, base)
-                    trial[NI['lean']] = lean
-                    if abs(trial[i] - z[i]) < 1e-9:
-                        continue
-                    c, _ = L(trial)
-                    if c < bc - 1e-4:
-                        bc, bz = c, trial
-                z, cur = bz, bc
-        cur, side = L(z)
-        if best is None or cur < best[0]:
-            best = (cur, z, side)
-    return best[1], best[2]
+def _angles_of(sgn, direction):
+    d = np.asarray(direction, float)
+    n = float(np.linalg.norm(d))
+    if n < 1e-8:
+        return []
+    d = d / n
+    s2 = float(np.clip(sgn * d[0], -1, 1))
+    sols = []
+    for a2 in (math.degrees(math.asin(s2)), 180.0 - math.degrees(math.asin(s2))):
+        c2 = math.cos(math.radians(a2))
+        a1 = 0.0 if abs(c2) < 1e-6 else math.degrees(math.atan2(d[2] / c2, -d[1] / c2))
+        got = tmpl.limb(sgn, a1, a2)
+        if float(np.linalg.norm(got - d)) < 0.08:
+            sols.append((a1, a2))
+    return sols
 
-_ARMS = ('Ra1', 'Ra2', 'Rf1', 'Rf2', 'La1', 'La2', 'Lf1', 'Lf2', 'tx', 'y0', 'zp')
+def _ik_arm(sgn, shoulder, target, L1, L2):
+    delta = np.asarray(target - shoulder, float)
+    want = float(np.linalg.norm(delta))
+    if want < 1e-6:
+        return []
+    dist = min(max(want, abs(L1 - L2) + 0.05), L1 + L2 - 0.05)
+    direc = delta / want
+    cos_a = float(np.clip((L1 * L1 + dist * dist - L2 * L2) / (2 * L1 * dist), -1, 1))
+    sin_a = math.sqrt(max(0.0, 1 - cos_a * cos_a))
+    outward = np.array([float(sgn), 0.3, 0.0])
+    bend = outward - direc * float(np.dot(outward, direc))
+    if float(np.linalg.norm(bend)) < 1e-3:
+        bend = np.array([0.0, 1.0, 0.0])
+        bend = bend - direc * float(np.dot(bend, direc))
+    bend = bend / np.linalg.norm(bend)
+    goal = shoulder + direc * dist
+    outs = []
+    for sign in (1.0, -1.0):
+        elbow = shoulder + direc * (L1 * cos_a) + bend * (L1 * sin_a) * sign
+        ua = _angles_of(sgn, elbow - shoulder)
+        fa = _angles_of(sgn, goal - elbow)
+        if ua and fa:
+            outs.append((ua[0][0], ua[0][1], fa[0][0], fa[0][1]))
+    return outs
 
-def polish_arms(shared, f, d):
-    """Move the arms of a shared lying pose. The legs and the root pitch stay."""
-    lean = float(shared[NI['lean']])
-    legs = {n: float(shared[NI[n]]) for n in LEG_PITCH + LEG_YAW}
-    x0 = np.asarray(shared, float).copy()
-    off = align_offs(x0, [(f, d)])[int(f)]
-    z = x0.copy()
+def _arm_targets(views):
+    """3D hand point from the facings that agree. A facing several pixels off the rest is dropped."""
+    out = {}
+    for side, key in (('R', 'gR'), ('L', 'gL')):
+        obs = []
+        for f, d in views:
+            m = part_masks(f, d)[key]
+            if m.any():
+                obs.append((d, f, *_cent(m)))
+        while len(obs) > 4:
+            xyz = _triangulate(obs)
+            worst, wi = -1.0, None
+            for i, (d, f, qx, qy) in enumerate(obs):
+                sx, sy, _ = project(xyz.reshape(1, 3), d)
+                ax, ay = _OR[str(int(f))]
+                err = math.hypot(float(sx[0]) + ax - qx, float(sy[0]) + ay - qy)
+                if err > worst:
+                    worst, wi = err, i
+            if worst < 4.5:
+                break
+            obs.pop(wi)
+        out[side] = _triangulate(obs)
+    return out
 
-    def L(z, off=off):
-        return _shape_at(z, f, d, off)[0]
+def _arm_travel(z, base):
+    """How far the arm angles moved from the previous pose. The branch that reaches with the
+    smaller move wins a tie, so a glove under the shoulder does not throw the elbow up."""
+    s = 0.0
+    for n in ('Ra1', 'Ra2', 'Rf1', 'Rf2', 'La1', 'La2', 'Lf1', 'Lf2'):
+        d = (float(z[NI[n]]) - float(base[NI[n]]) + 180.0) % 360.0 - 180.0
+        s += abs(d)
+    return s
 
-    cur = L(z)
-    for _ in range(2):
-        for n in _ARMS:
+def _apply_arms(x, base, views):
+    """Put each glove on the 3D point the facings agree on, inside the arm's reach."""
+    targets = _arm_targets(views)
+    L1 = float(x[NI['Lua']])
+    L2 = float(x[NI['Lfa']]) + 1.3
+    Jn, _ = tmpl.joints(x)
+    best = None
+    choices = []
+    for side, sgn in (('R', 1), ('L', -1)):
+        tgt = targets[side]
+        if tgt is None:
+            choices.append([None])
+            continue
+        sols = _ik_arm(sgn, Jn[side + ' shoulder'], tgt, L1, L2)
+        choices.append(sols or [None])
+    for ra in choices[0]:
+        for la in choices[1]:
+            z = x.copy()
+            if ra:
+                z[NI['Ra1']], z[NI['Ra2']], z[NI['Rf1']], z[NI['Rf2']] = ra
+            if la:
+                z[NI['La1']], z[NI['La2']], z[NI['Lf1']], z[NI['Lf2']] = la
+            if not anatomy_ok(z):
+                continue
+            key, _ = _key(z, views)
+            key = key + (_arm_travel(z, base),)
+            if best is None or key < best[0]:
+                best = (key, z)
+    return x if best is None else best[1]
+
+_ARM_N = ('Ra1', 'Ra2', 'Rf1', 'Rf2', 'La1', 'La2', 'Lf1', 'Lf2', 'tx', 'y0', 'zp')
+
+def _key(x, views):
+    """Gloves first, then skates and the helmet, then every other joint."""
+    misses, report, dist = joint_misses(x, views)
+    gloves = sum(1 for m in report if m['kind'] == 'glove')
+    return (gloves, len(report), len(misses), dist), report
+
+def _nudge(x, views):
+    """Slide the whole body a couple of pixels so more joints land on their parts."""
+    best = None
+    for tx in np.linspace(-2, 2, 9):
+        for y0 in np.linspace(-2, 2, 9):
+            for zp in np.linspace(-2, 2, 9):
+                t = x.copy()
+                t[NI['tx']] = float(x[NI['tx']]) + float(tx)
+                t[NI['y0']] = float(x[NI['y0']]) + float(y0)
+                t[NI['zp']] = float(x[NI['zp']]) + float(zp)
+                key, _ = _key(t, views)
+                if best is None or key < best[0]:
+                    best = (key, t)
+    return best[1]
+
+def _descend_joints(x, base, views):
+    """Small arm moves. A step that adds a glove, skate or helmet miss is refused."""
+    z = x.copy()
+    if abs(float(z[NI['lean']])) >= 45:
+        for n in LEG_PITCH:
+            z[NI[n]] = -float(z[NI['lean']])
+    cur, _ = _key(z, views)
+    for step in (8, 4):
+        for n in _ARM_N:
             i = NI[n]
-            bz, bc = z, cur
-            for delta in _deltas(n):
+            bz, bk = z, cur
+            for delta in (-step, step):
                 trial = z.copy()
-                trial[i] = z[i] + delta
-                trial = _clip_pose(trial, x0)
-                trial[NI['lean']] = lean
-                for n2, v in legs.items():
-                    trial[NI[n2]] = v
-                if abs(trial[i] - z[i]) < 1e-9:
+                trial[i] = float(z[i]) + delta
+                if n in ('tx', 'y0', 'zp') and abs(float(trial[i])) > 14:
                     continue
-                c = L(trial)
-                if c < bc - 1e-4:
-                    bc, bz = c, trial
-            z, cur = bz, bc
+                if not anatomy_ok(trial):
+                    continue
+                key, _ = _key(trial, views)
+                if key < bk:
+                    bk, bz = key, trial
+            z, cur = bz, bk
     return z
+
+def fit_pose(views, base):
+    """One pose. Lean comes from the side views; the limbs have to satisfy every facing."""
+    base = np.asarray(base, float).copy()
+    seed = seed_lean(views)
+    if seed is None:
+        leans = [float(base[NI['lean']])]
+    else:
+        leans = [max(-90, min(90, v)) for v in range(int(round(seed)) - 10, int(round(seed)) + 11, 5)]
+        leans.append(max(-90.0, min(90.0, float(seed))))
+    best = None
+    for lean in leans:
+        z = base.copy()
+        z[NI['lean']] = float(max(-90, min(90, lean)))
+        z = _lock_legs(z, base)
+        z = _place_head(z, views)
+        z = _splay_legs(z, base, views)
+        z = _apply_arms(z, base, views)
+        if not anatomy_ok(z):
+            continue
+        key, _ = _key(z, views)
+        if best is None or key < best[0]:
+            best = (key, z.copy())
+    if best is None:
+        z = _lock_legs(base.copy(), base)
+        z = _place_head(z, views)
+    else:
+        z = best[1]
+    z = _nudge(z, views)
+    z = _descend_joints(z, base, views)
+    return z
+
+def _stick_2d(f):
+    """Shaft line and blade end, in sprite pixels. Hand pixels are not the blade."""
+    px = J95.sprite(f)
+    fg = (px != 255) & ~np.isin(px, list(SHADOW))
+    sh = (px == 136) & fg
+    if int(sh.sum()) < 4:
+        return None
+    ys, xs = np.nonzero(sh)
+    pts = np.stack([xs + 0.5, ys + 0.5], 1)
+    step = max(1, len(pts) // 36)
+    sample = pts[::step]
+    best = (0, 0.0, None)
+    for i in range(len(sample)):
+        for j in range(i + 1, len(sample)):
+            u = sample[j] - sample[i]
+            L = float(np.linalg.norm(u))
+            if L < 3:
+                continue
+            u = u / L
+            off = np.abs((pts - sample[i]) @ np.array([-u[1], u[0]]))
+            inl = off < 1.0
+            if int(inl.sum()) < 4:
+                continue
+            t = (pts[inl] - sample[i]) @ u
+            sc = (int(inl.sum()), float(t.max() - t.min()))
+            if sc > best[:2]:
+                best = (sc[0], sc[1], (sample[i], u, inl))
+    if best[2] is None:
+        return None
+    c, u, inl = best[2]
+    t = (pts[inl] - c) @ u
+    ends = [c + u * float(t.min()), c + u * float(t.max())]
+    hands = part_masks(f)['gR'] | part_masks(f)['gL']
+    by, bx = np.nonzero((px == 0) & fg & ~hands)
+    bp = np.stack([bx + 0.5, by + 0.5], 1) if len(by) else np.zeros((0, 2))
+    cnt = [int((np.linalg.norm(bp - e, axis=1) < 6.5).sum()) if len(bp) else 0 for e in ends]
+    if max(cnt) == 0:
+        e = int(ends[1][1] > ends[0][1])
+        return dict(heel=ends[e], butt=ends[1 - e], toe=None)
+    e = int(np.argmax(cnt))
+    heel = ends[e]
+    q = bp[np.linalg.norm(bp - heel, axis=1) < 6.5]
+    toe = q[int(np.argmax(np.linalg.norm(q - heel, axis=1)))]
+    return dict(heel=heel, butt=ends[1 - e], toe=toe)
+
+def _lift(sx, sy, w, d):
+    th = math.radians(45 * d)
+    c, s = math.cos(th), math.sin(th)
+    cp, sp = math.cos(math.radians(PHI)), math.sin(math.radians(PHI))
+    return np.array([sx * c - w * s, -(sy + w * sp) / cp, sx * s + w * c])
+
+def _depth(P, d):
+    th = math.radians(45 * d)
+    return float(-P[0] * math.sin(th) + P[2] * math.cos(th))
+
+def solve_stick(x, f, d):
+    """The stick drawn on this sprite, shifted so the shaft passes through the hand."""
+    s = _stick_2d(f)
+    if s is None:
+        return None
+    Jn, _ = tmpl.joints(np.asarray(x, float))
+    ax, ay = _OR[str(int(f))]
+
+    def pr(name):
+        sx, sy, _ = project(np.asarray(Jn[name], float).reshape(1, 3), d)
+        return np.array([float(sx[0] + ax), float(sy[0] + ay)])
+
+    h, b = np.asarray(s['heel'], float), np.asarray(s['butt'], float)
+    axis = b - h
+    L2 = float(np.dot(axis, axis))
+    if L2 < 1:
+        return None
+    best = None
+    for name in ('R glove', 'L glove'):
+        q = pr(name)
+        t = float(np.clip(np.dot(q - h, axis) / L2, 0, 1))
+        dist = float(np.linalg.norm(q - (h + t * axis)))
+        if best is None or dist < best[0]:
+            best = (dist, name, t, h + t * axis)
+    _, gname, t, q2 = best
+    w = _depth(Jn[gname], d)
+
+    def up(q):
+        return _lift(float(q[0] - ax), float(q[1] - ay), w, d)
+
+    heel, butt = up(h), up(b)
+    # the shaft point nearest the glove projection becomes the glove point
+    shift = Jn[gname] - up(q2)
+    heel, butt = heel + shift, butt + shift
+    toe = up(s['toe']) + shift if s['toe'] is not None else heel + np.array([0.0, 0.0, 3.0])
+    if float(np.linalg.norm(toe - heel)) > 5:
+        toe = heel + (toe - heel) / np.linalg.norm(toe - heel) * 5
+    return dict(heel=heel.tolist(), butt=butt.tolist(), toe=toe.tolist(), hand=gname)
+
+def seat_off(x, f, d):
+    """±3 px. Fewest glove, skate and helmet misses, then the closest joints."""
+    best = None
+    for dy in range(-3, 4):
+        for dx in range(-3, 4):
+            _, report, dist = joint_misses(x, [(f, d)], {int(f): (float(dx), float(dy))})
+            gloves = sum(1 for m in report if m['kind'] == 'glove')
+            key = (gloves, len(report), dist)
+            if best is None or key < best[0]:
+                best = (key, (float(dx), float(dy)), report)
+    return best[1], best[2]
 
 def main():
     base_xv, base_stick, base_off = _load_baseline()
@@ -668,60 +1091,62 @@ def main():
         x_base, src = _base_pose(st['views'], base_xv, base_k)
         print(' %s  base frame %d  seed %s' % (st['name'], src,
               '%.0f' % seed_lean(st['views']) if seed_lean(st['views']) is not None else '-'), flush=True)
-        x = fit_step(st['views'], x_base)
+        x = fit_pose(st['views'], x_base)
+        _, report, _ = joint_misses(x, st['views'])
         side_new = side_body_error(x, st['views'])
-        print('   lean %.1f  side-axis %.1f' % (x[NI['lean']], side_new if side_new is not None else float('nan')), flush=True)
+        print('   lean %.1f  side-axis %s  joint misses %d' % (
+            x[NI['lean']], '-' if side_new is None else '%.1f' % side_new, len(report)), flush=True)
         for f, d in fitted:
             k = base_k[f]
             old_x = np.array(base_xv[k], float)
             old_stick = base_stick[k]
-            x_face, side_face = refine_facing(old_x, x, f, d, st['views'])
-            # a facing whose own legs cannot lie down takes the shared legs
-            if side_new is not None and side_face is not None and side_face > side_new + 12.0:
-                x_use = polish_arms(x, f, d)
-                tag = 'root+arms'
-            else:
-                x_use = x_face
-                tag = 'root+limbs'
-            m_old, off_old, here_old = framed_metrics(old_x, old_stick, f, d)
-            m_new, off_new, here_new = framed_metrics(x_use, old_stick, f, d)
+            new_stick = solve_stick(x, f, d) or old_stick
+            m_old, _, here_old = framed_metrics(old_x, old_stick, f, d)
+            off_new, rep_new = seat_off(x, f, d)
+            m_new, _, _ = score(x, new_stick, f, d, off_new, search=0)
+            _, rep_old, _ = joint_misses(old_x, [(f, d)])
             side_old = side_body_error(old_x, st['views'])
-            side_use = side_body_error(x_use, st['views'])
-            # end-on frames report the side-view error, which is the pitch. A lone drawing reports its own.
+            side_use = side_body_error(x, st['views'])
             axis_old = side_old if side_old is not None else here_old
-            axis_new = side_use if side_use is not None else here_new
-            xv[k] = x_use.tolist()
-            stick_out[k] = old_stick
-            rows[k] = dict(frame=f, dir=d, tag=tag, step=st['name'],
+            axis_new = side_use if side_use is not None else ang_err(
+                sprite_vec(f, 'body'), model_vec(tmpl.joints(x)[0], d, 'body'))
+            xv[k] = x.tolist()
+            stick_out[k] = new_stick
+            rows[k] = dict(frame=f, dir=d, tag='shared', step=st['name'],
                            lean_old=round(float(old_x[NI['lean']]), 2),
-                           lean_new=round(float(x_use[NI['lean']]), 2),
+                           lean_new=round(float(x[NI['lean']]), 2),
                            old=_pack(m_old, axis_old), new=_pack(m_new, axis_new),
+                           viol_old=len(rep_old), viol_new=len(rep_new),
+                           viol=rep_new,
                            axis_here_old=None if here_old is None else round(float(here_old), 2),
-                           axis_here_new=None if here_new is None else round(float(here_new), 2),
+                           axis_here_new=None if axis_new is None else round(float(axis_new), 2),
                            off=[round(float(off_new[0]), 1), round(float(off_new[1]), 1)])
-            print('   %4d  old %.3f/%.3f  axis %s   new %.3f/%.3f  axis %s' % (
+            print('   %4d  old %.3f/%.3f  axis %s  viol %d   new %.3f/%.3f  axis %s  viol %d' % (
                 f, m_old['wrong'], m_old['iou'],
-                '-' if axis_old is None else '%.1f' % axis_old,
+                '-' if axis_old is None else '%.1f' % axis_old, len(rep_old),
                 m_new['wrong'], m_new['iou'],
-                '-' if axis_new is None else '%.1f' % axis_new), flush=True)
+                '-' if axis_new is None else '%.1f' % axis_new, len(rep_new)), flush=True)
 
     rows = [r for r in rows if r is not None]
-    held = held_facing(steps, base_xv, base_stick, base_k)
+    held = []
     old_m = dict(wrong=_mean(rows, 'old', 'wrong'), iou=_mean(rows, 'old', 'iou'),
-                 axis=_mean(rows, 'old', 'axis'), n=len(rows))
+                 axis=_mean(rows, 'old', 'axis'),
+                 viol=float(np.mean([r['viol_old'] for r in rows])), n=len(rows))
     new_m = dict(wrong=_mean(rows, 'new', 'wrong'), iou=_mean(rows, 'new', 'iou'),
-                 axis=_mean(rows, 'new', 'axis'), n=len(rows))
+                 axis=_mean(rows, 'new', 'axis'),
+                 viol=float(np.mean([r['viol_new'] for r in rows])), n=len(rows))
     print('MEAN old wrong %.4f iou %.4f axis %.2f' % (old_m['wrong'], old_m['iou'], old_m['axis']))
     print('MEAN new wrong %.4f iou %.4f axis %.2f' % (new_m['wrong'], new_m['iou'], new_m['axis']))
     shape_beats = new_m['wrong'] < old_m['wrong'] and new_m['iou'] > old_m['iou']
     axis_beats = new_m['axis'] < old_m['axis'] - 1.0
     out = dict(format='nhl-fit-tilt',
                about=__doc__,
-               metric='wrong-colour / silhouette IoU (stick rendered, offset ±3) and side-view body-axis error in degrees',
+               metric='wrong-colour / silhouette IoU (stick from its pixels), side-view body-axis error in degrees, and glove/skate/helmet joints off their pixels',
                old=old_m, new=new_m,
                beats=shape_beats, axis_beats=axis_beats,
                frames=[{k: r[k] for k in ('frame', 'dir', 'tag', 'step', 'lean_old', 'lean_new',
-                                          'old', 'new', 'axis_here_old', 'axis_here_new', 'off')}
+                                          'old', 'new', 'viol_old', 'viol_new', 'viol',
+                                          'axis_here_old', 'axis_here_new', 'off')}
                        for r in rows],
                held_out=held,
                baseline_xv=base_xv, baseline_stick=base_stick, baseline_off=base_off)

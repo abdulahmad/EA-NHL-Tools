@@ -42,16 +42,87 @@ def _metrics_line(name, m, axis):
     return '%s   wrong-colour %.3f    IoU %.3f    axis %s' % (
         name, m['wrong'], m['iou'], '-' if axis is None else '%.1f°' % axis)
 
-def _panel(sprite_f, pose_x, stick, d, pal, scale):
+def _panel(sprite_f, pose_x, stick, d, pal, scale, off=None):
     lab = FJ.labels(sprite_f)
     ax, ay = FJ._OR[str(int(sprite_f))]
-    m, off, joints = FJ.score(pose_x, stick, sprite_f, d, (0.0, 0.0), search=3)
+    if off is None:
+        m, off, joints = FJ.score(pose_x, stick, sprite_f, d, (0.0, 0.0), search=3)
+    else:
+        m, off, joints = FJ.score(pose_x, stick, sprite_f, d, off, search=0)
     axis = FJ.ang_err(FJ.sprite_vec(sprite_f, 'body'), FJ.model_vec(joints, d, 'body'))
     pts, cls, _ = FJ.build_pts(pose_x, stick)
     im = MC.paint(pts, cls, d, ax, ay, off, lab.shape, pal, scale)
-    return im, m, axis
+    return im, m, axis, joints
 
-def _sheet(title, subtitle, sprite_f, columns, pal):
+# Same marker language as the joint sheets. No red, no green.
+_MARK = {
+    'head': ((255, 255, 255), 'circle'),
+    'neck': ((0, 0, 0), 'square'),
+    'shoulder': ((0, 90, 200), 'triangle'),
+    'elbow': ((230, 159, 0), 'diamond'),
+    'wrist': ((120, 70, 170), 'circle'),
+    'glove': ((0, 0, 0), 'circle'),
+    'hip': ((90, 50, 20), 'square'),
+    'knee': ((86, 180, 233), 'triangle'),
+    'ankle': ((20, 30, 80), 'diamond'),
+}
+_BONES = (
+    ('head', 'neck'), ('neck', 'pelvis'),
+    ('neck', 'R shoulder'), ('R shoulder', 'R elbow'), ('R elbow', 'R wrist'), ('R wrist', 'R glove'),
+    ('neck', 'L shoulder'), ('L shoulder', 'L elbow'), ('L elbow', 'L wrist'), ('L wrist', 'L glove'),
+    ('pelvis', 'R hip'), ('R hip', 'R knee'), ('R knee', 'R ankle'),
+    ('pelvis', 'L hip'), ('L hip', 'L knee'), ('L knee', 'L ankle'),
+)
+
+def _shape(d, kind, x, y, r):
+    fill, shape = _MARK[kind]
+    box = [x - r, y - r, x + r, y + r]
+    if shape == 'circle':
+        d.ellipse(box, fill=fill, outline=(0, 0, 0), width=2)
+    elif shape == 'square':
+        d.rectangle(box, fill=fill, outline=(255, 255, 255) if fill == (0, 0, 0) else (0, 0, 0), width=2)
+    elif shape == 'diamond':
+        d.polygon([(x, y - r), (x + r, y), (x, y + r), (x - r, y)], fill=fill, outline=(0, 0, 0))
+    else:
+        d.polygon([(x, y - r), (x + r, y + r * 0.8), (x - r, y + r * 0.8)], fill=fill, outline=(0, 0, 0))
+
+def _joints_on_sprite(base, pose, f, d, off, scale):
+    """The new pose, projected through the game camera, drawn on a copy of the sprite."""
+    im = base.copy()
+    dr = ImageDraw.Draw(im)
+    Jn, _ = FJ.tmpl.joints(np.asarray(pose, float))
+    ax, ay = FJ._OR[str(int(f))]
+
+    def xy(name):
+        sx, sy, _ = FJ.project(np.asarray(Jn[name], float).reshape(1, 3), d)
+        return ((float(sx[0]) + ax + off[0]) * scale, (float(sy[0]) + ay + off[1]) * scale)
+
+    pts = {n: xy(n) for n in Jn if n.split(' ')[0] in ('head', 'neck', 'pelvis', 'R', 'L')}
+    for a, b in _BONES:
+        if a in pts and b in pts:
+            dr.line([pts[a], pts[b]], fill=(0, 0, 0), width=max(3, scale // 2))
+            dr.line([pts[a], pts[b]], fill=(255, 255, 255), width=max(1, scale // 4))
+    fl = MC.font(max(18, scale * 2))
+    order = [n for n in pts if 'glove' not in n] + [n for n in pts if 'glove' in n]
+    for name in order:
+        kind = 'glove' if 'glove' in name else name.split(' ')[-1]
+        if kind not in _MARK:
+            continue
+        x, y = pts[name]
+        _shape(dr, kind, x, y, 8 if 'glove' in name else 6)
+        if 'glove' not in name:
+            continue
+        tag = 'R' if name.startswith('R') else 'L'
+        lx = x + (16 if tag == 'R' else -16)
+        ly = y - 14
+        for dx in (-2, 0, 2):
+            for dy in (-2, 0, 2):
+                if dx or dy:
+                    dr.text((lx + dx, ly + dy), tag, font=fl, fill=(255, 255, 255), anchor='mm')
+        dr.text((lx, ly), tag, font=fl, fill=(0, 0, 0), anchor='mm')
+    return im
+
+def _sheet(title, subtitle, sprite_f, columns, pal, note=None):
     """columns: list of (name, image or None, metric line). First image is the sprite."""
     scale_src = FJ.labels(sprite_f).shape
     W = 1000
@@ -64,7 +135,8 @@ def _sheet(title, subtitle, sprite_f, columns, pal):
     d.text((16, 8), '95 PC', font=ft, fill=NAVY)
     d.text((16 + int(d.textlength('95 PC  ', font=ft)), 8), title, font=ft, fill=(0, 0, 0))
     d.text((16, 46), subtitle, font=fs, fill=(0, 0, 0))
-    d.text((16, 76), 'stick included', font=fs, fill=(0, 0, 0))
+    note = note or 'stick from its pixels.   Joints on the sprite are the new pose.   L and R are the gloves.'
+    d.text((16, 76), note, font=fs, fill=(0, 0, 0))
     n = len(columns)
     col_w = W // n
     for i, (name, pic, line) in enumerate(columns):
@@ -80,28 +152,36 @@ def _sheet(title, subtitle, sprite_f, columns, pal):
     assert im.width <= 1000
     return im
 
+def _viol_text(rep):
+    gloves = sum(1 for m in rep if m['kind'] == 'glove')
+    skates = sum(1 for m in rep if m['kind'] == 'skate')
+    helmet = sum(1 for m in rep if m['kind'] == 'helmet')
+    return 'off pixels   gloves %d   skates %d   helmet %d' % (gloves, skates, helmet)
+
 def own_sheet(fit, f, pal):
     k = _k(f)
     row = _row(fit, f)
     d = int(row['dir'])
     scale = _scale(FJ.labels(f).shape)
+    off = tuple(row['off'])
     sp = MC.sprite_im(f, pal, scale)
     old_x = np.array(fit['baseline_xv'][k], float)
     new_x = np.array(fit['xv'][k], float)
-    stick = fit['baseline_stick'][k]
-    old_im, _, _ = _panel(f, old_x, stick, d, pal, scale)
-    new_im, _, _ = _panel(f, new_x, stick, d, pal, scale)
+    old_im, _, _, _ = _panel(f, old_x, fit['baseline_stick'][k], d, pal, scale)
+    new_im, _, _, _ = _panel(f, new_x, fit['stick'][k], d, pal, scale, off)
+    marked = _joints_on_sprite(sp, new_x, f, d, off, scale)
     orient = TF.orientation('95PC', f) or 'upright'
     facing = TF.direction('95PC', f) or J95.DIRS[d]
     title = 'frame %d    %s    %s' % (f, facing, orient.replace('_', ' '))
     sub = 'old  wrong %.3f   IoU %.3f   axis %.1f°      new  wrong %.3f   IoU %.3f   axis %.1f°' % (
         row['old']['wrong'], row['old']['iou'], row['old']['axis'],
         row['new']['wrong'], row['new']['iou'], row['new']['axis'])
+    note = 'New pose drawn on the sprite.   %s' % _viol_text(row.get('viol') or [])
     return _sheet(title, sub, f, [
-        ('sprite', sp, None),
+        ('sprite', marked, None),
         ('old model', old_im, None),
         ('new model', new_im, None),
-    ], pal)
+    ], pal, note)
 
 def side_sheet(fit, pal):
     """East sprite 314 beside frame 306's old pose and new pose, both turned east."""
@@ -111,18 +191,21 @@ def side_sheet(fit, pal):
     sp = MC.sprite_im(SIDE, pal, scale)
     old_x = np.array(fit['baseline_xv'][k], float)
     new_x = np.array(fit['xv'][k], float)
-    stick = fit['baseline_stick'][k]
-    old_im, m_old, a_old = _panel(SIDE, old_x, stick, d, pal, scale)
-    new_im, m_new, a_new = _panel(SIDE, new_x, stick, d, pal, scale)
+    new_stick = FJ.solve_stick(new_x, SIDE, d) or fit['stick'][k]
+    off, rep = FJ.seat_off(new_x, SIDE, d)
+    old_im, m_old, a_old, _ = _panel(SIDE, old_x, fit['baseline_stick'][k], d, pal, scale)
+    new_im, m_new, a_new, _ = _panel(SIDE, new_x, new_stick, d, pal, scale, off)
+    marked = _joints_on_sprite(sp, new_x, SIDE, d, off, scale)
     title = 'frame 314 east, side view of frame 306'
     sub = 'old  wrong %.3f   IoU %.3f   axis %.1f°      new  wrong %.3f   IoU %.3f   axis %.1f°' % (
         m_old['wrong'], m_old['iou'], a_old if a_old is not None else float('nan'),
         m_new['wrong'], m_new['iou'], a_new if a_new is not None else float('nan'))
+    note = 'Frame 306 turned east.   %s' % _viol_text(rep)
     return _sheet(title, sub, SIDE, [
-        ('sprite', sp, None),
+        ('sprite', marked, None),
         ('old model', old_im, None),
         ('new model', new_im, None),
-    ], pal), m_old, a_old, m_new, a_new
+    ], pal, note), m_old, a_old, m_new, a_new
 
 def main():
     os.makedirs(OUT, exist_ok=True)

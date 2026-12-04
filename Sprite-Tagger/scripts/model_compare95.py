@@ -130,8 +130,8 @@ def export(fit):
         models[str(f0)] = pts
     doc['about'] = (
         'Viewer mesh for Views > Model. The Nov 2026 shape (fit6r.json bone lengths and radii). '
-        'One root pitch per animation step, from -90 to +90 degrees, scored on the side facings '
-        '(data/fit_joints95.json). The stick is the Nov 2026 stick. 18 sprites, 0-based frame '
+        'One root pitch per animation step, from -90 to +90 degrees, scored on every facing together. Gloves, skates and the helmet land on their own pixels '
+        '(data/fit_joints95.json). The stick is read from each sprite. 18 sprites, 0-based frame '
         'numbers. Means and the body-axis error are in docs/CONSISTENCY.md. Sheets are in docs/tilt/.'
     )
     json.dump(doc, open(path, 'w'), separators=(',', ':'))
