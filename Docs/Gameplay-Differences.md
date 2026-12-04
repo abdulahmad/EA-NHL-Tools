@@ -2304,8 +2304,8 @@ Files: 94G `src/engine/collide94.asm` (`checkgoal`, line 1090); 94S `src/routine
 | Mouth (x) | half width `$10` (16) + the puck's radius x (`wcradiusx`) | -22 to +22 as fixed numbers (`$FFEA` to `$17`) | `$10` + `wcradiusx` |
 | Depth (y) | half depth 2 + `wcradiusy` | 9 each way as fixed numbers (`$A` / `$FFF7`) | 2 + `wcradiusy` |
 | Came over the top | `OldZpos` of 13 or more: the puck is put back on the bar and deflects | the same (`puckoldz`, "lands on the net") | the same; the z speed is halved when it falls |
-| Goal | crossing point inside the mouth less 1 (|x| under about 16) and z not exactly 13: `Goal` | within the mouth and not exactly 13: goal; post at `$12` / `$FFEF`, sound `9` | by the same crossing test |
-| Post or bar | `ChkShotStat`, sfx `$25` (clock stopped) or 8 with crowd +`$12C` and excite +`$28` | post sound 9, 1 s timer | random rebound velocity: y 0 to `$FFF`, x and z +/-`$1000` |
+| Goal | crossing point inside the mouth less 1 and z not exactly 13: `Goal` | within the mouth and not exactly 13: goal; post at `$12` / `$FFEF`, sound `9` | not compared line by line |
+| Post or bar | `ChkShotStat`, sfx `$25` (clock stopped) or 8 with crowd +`$12C` and excite +`$28` | post sound 9, 1 s timer | random rebound velocity (`randomd0(0x1000)` y, `randomd0(0x2000) - 0x1000` x and z) |
 
 Code. 94G and 95 PC use the same `$10` and 2 plus the puck's radius; 94S writes a single fixed box (22 half width, 9 half
 depth) instead, which is the same as 94G's only if the puck's radius is 6 in x and 7 in y; the puck radius values
