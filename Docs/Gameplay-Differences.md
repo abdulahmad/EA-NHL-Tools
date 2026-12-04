@@ -1948,6 +1948,42 @@ rule (no pass, or only a drop pass), the goalie-passer lane distances (PC only) 
 (PC only). **Test:** with `threat` = 0, `spodds` = 0 and 100000 seeded calls count the pass starts: 81 %, 56 % and 62 %
 within 1 %; with offsides on put a receiver across the blue line and assert 94G / 94S refuse and 95 PC passes only when the drop-pass test holds.
 
+## Shot lane and shot blocks
+
+Files: 95 PC `src/engine/penalty/InProgress.c` (`ShotLaneOpen`), `src/engine/penalty/QuickShotChk.c`,
+`src/engine/pass/dopass.c`, `src/engine/pass/PassLaneChk.c`, `src/engine/goalie/assgoalie.c`,
+`src/engine/input/CanBlockShot.c`, `src/engine/input/Holdplayer.c`, `src/engine/checking/TryBlockShot.c`,
+`src/engine/checking/BlockShotDive.c`, `src/engine/pass/checkob.c` (`check4check`); data `blockspd` and `blockspd_y` in
+`src/data/engine/game_saveload.asm`. 94G (`logic94.asm`) and 94S (`src/routines/...`) were searched for `ShotLaneOpen`,
+`shotontarget`, `shotongoal`, `CanBlockShot`, `BlockShotDive` and the block frames (`SPAblockleft`, `SPAblockright`,
+`SPAblockfront`, `SPAblockknee`) and have none of them. Only 94G's `shotplayer` store at line 1912 and its use at
+2683 are shared.
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Shot-lane test (`ShotLaneOpen`) | none | none | the puck carrier's lane is open (result 1, `shotontarget` = 1) when he is in the attacking half and every opposing skater (`position` > 0) is either behind him (y more than 4 past the carrier toward the goal is a fail) or skating away, or farther from the goal point (y = 232) than he is |
+| Where it is used | | | `dopass` (shot start: `shotongoal` = `shotontarget`), `QuickShotChk`, `assgoalie`, `PassLaneChk` |
+| Goalie response | | | `assgoalie`: when the puck is 30 or more away and `|pucky|` is under 116, an open lane sets `regd4` to `0x14` (`0x1C` when `sflags` bit 3), else `0x12` (`0x1A`) |
+| Quick-shot test (`QuickShotChk`) | none | none | option bit 0 on, play on, the carrier skates toward the goal and faces it (direction 3-5 toward the top goal, not 2-6 by end), an open lane, `|y|` at most 228, goalie in net: a shot on goal counts |
+| Drop-pass test (`PassLaneChk`) | no equivalent test found | no equivalent test found | not a goalie, lane blocked, passer past 78 toward the goal and not deeper than 118, receiver behind him within 60 in y and 40 in x, both skating that way, and the receiver's travel direction within one step of the way to the passer: the pass is a drop pass (`ScatterPass`) |
+| Shot block by a skater | none | none | `CanBlockShot` then `BlockShotDive` |
+
+Shot-block rules in 95 PC.
+
+| Item | Rule |
+|---|---|
+| Computer trigger | `check4check` finds nobody to check, then `TryBlockShot`: `n` = 8 (4 when `gmode2` bit 5 is set and the player is on the side `gmode2` bit 6 names), + 15 - `aidef` (byte `5Ah`), halved; `randomd0(n)` of 0 or 1 passes (2 chances in `n`) |
+| Human trigger | the hold button (`Holdplayer`): no impact target, no opponent in reach for a hook (`OppInReach`), then `CanBlockShot` |
+| `CanBlockShot` | not when the player's team has the puck; puck 78 to 232 from centre; puck within 80 of him; puck heading for his goal (`puckcross` side at least 10); the shooter (carrier, or `shotplayer` of the other team when the puck is loose and moving at him) is in a shot / one-timer / fake shot frame; the player is between the puck and his goal and nearer the goalie than the puck; a computer-controlled player (no `pfjoy`) may not be straight sideways, must be 128 or more deep and within 100 of the middle |
+| Dive direction | result 10 or 3 means a high block; otherwise a slide to the side (1 to 9 by the angle to the shot) |
+| `BlockShotDive` | locks the animation (`pfalock`), faces the puck; high block: `SPAblockknee` if `puckz` < 3 and `puckvz` < 2000 else `SPAblockfront`; slide: speed from `blockspd` / `blockspd_y` (axis 4242, diagonal 3000 for a facing), old velocity cut by 1/8 when it opposes, otherwise by 1/2 when faster than the new speed, else 1/8, then the speed is added; `SPAblockleft` or `SPAblockright` by handedness and side |
+
+Option spec: `shot_block` = `off` (94G, 94S) | `95pc` turns on `CanBlockShot`, `TryBlockShot` (in the computer's
+check4check) and the human hold-button dive. `shot_lane` = `off` | `95pc` enables `ShotLaneOpen`, the quick-shot
+count, the goalie `regd4` choice and the drop-pass test. **Test:** with `95pc`, place a defender between the carrier and the
+goal and assert `ShotLaneOpen` returns 0; put him behind and assert 1; for the block assert the dive for a shooter in
+a shot frame within 80 and none for a shooter on the defender's own team; with `off` assert no block animation starts.
+
 
 ## Unverified / open
 
@@ -1995,6 +2031,7 @@ within 1 %; with offsides on put a receiver across the blue line and assert 94G 
 - **Phase 2, goalie decisions:** the 94S `goaliesave` side and height tables were not compared with 94G / 95 PC (the 94G and 95 PC save-selection code has the same low / high / side structure); whether the 94G `HVcount` test is evenly distributed; the 94S computer goalie's "stack right / left" use.
 - **Phase 2, faceoff stance and formations:** whether the 95 PC computer centre's `temp5` countdown can reach zero (the decompiled C sets `pflags2` bit 1 before the branch); the 94G `.ptab` goalie slot (y -250) versus the 94S table is identical by value; the 94G formation for a pulled goalie was not read.
 - **Phase 2, computer pass choice:** whether the 95 PC `p->passlane` result stored by `chk4pass` is read later (by `dopass` it picks `ScatterPass`; the 94G / 94S drop pass is a separate `dopass` test not compared here); the 95 PC y-limits for the own-end rule were read from the decompiled C (`0xAC`, `0xEB`) and not cross-checked against the EXE bytes; the hand-off after a skater pass was not traced past `passtoa0`; the 94S lane test `puckdist2` units are assumed squared distances like 94G.
+- **Phase 2, shot lane and blocks:** what `regd4` (0x12 / 0x14 / 0x1A / 0x1C) means in `assgoalie` (a goalie depth or timing parameter, not traced past the assignment); whether 94G and 94S count shots on goal some other way (no `shotongoal` symbol, not traced); the `ShotLaneOpen` comment says "low confidence" in `penalty.asm`; the dive direction numbers 1-9 are described only by their use as a side in `BlockShotDive`.
 
 ## Gap list (phase 2)
 
@@ -2005,7 +2042,7 @@ the top.
 |---|---|
 | Checking and collisions | Done above: hit strength, penalty roll, holds, trips, penalty shots. Falls, board and bench checks, fights and `checkint` are done in their own sections. Missing: 94S "harder hitting defenders". |
 | Passing and flip passes | Done above: speed, receiver choice, flight, lift, lane check. Done: computer pass choice, goalie pass hand-off. Missing: auto-pass, flip-pass input, skater hand-off through the receive assignment. |
-| Shooting (non-one-timer) | Done above: wind-up, speed, accuracy, velocity. Missing: shot lane and shot-block hooks, shot sounds, wind-up length in steps. |
+| Shooting (non-one-timer) | Done above: wind-up, speed, accuracy, velocity, shot lane and shot-block hooks (95 PC only). Missing: shot sounds, wind-up length in steps. |
 | AI (skaters) | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
 | Goalie saves | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Missing: 94S save-animation tables side by side, whether the save-attribute tables ever decide a save. |
 | Controls | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Missing: 94S pad sampling, PC tick rate, goalie C-button behaviour. |
