@@ -676,6 +676,8 @@ Code. Worked example, aggression 0, computer player, away from the puck, no modi
 The 95 PC header calls the roll a "fight penalty" roll and says "x8 after the second period"; the code tests
 `gsp > 2`, which is overtime, and the code is what is described here.
 
+94G `aggress` wraps. `setplayer` (`collide94.asm` lines 2989-2995) loads the roster nibble into `d3`, runs it through `AttributeCalc` (x 5, plus the hot / cold value / 3, limited to 0-30; the other ratings are stored as that value), stores it, then does `andi.b #$F,aggress(a3)`. So the stored value is (5 x rating + hot / cold) mod 16 and is not monotonic in the rating. With roster ratings 0 to 6 (the sample data in `teamdata94.asm` lines 126-140 uses nibbles up to 6, the 6 x 5 = 30 limit matches the `$1E` clamp) and a zero hot / cold value, ratings 0, 1, 2, 3, 4, 5, 6 give 0, 5, 10, 15, 4, 9, 14, so the `checkagr` range is 260, 221, 195, 156, 234, 195, 169 (x 13 of 20, 17, 15, 12, 18, 15, 13) (a smaller range means more penalties) so a rating 3 player is the most penalty-prone, more than ratings 4, 5 or 6. No 94G skater can reach a stored value above 15, so 94S's (20 - aggress) x 16 and 94G's ((40 - aggress) / 2) x 13 are not on the same footing: at the top 94G has 12 x 13 = 156 against 94S's 5 x 16 = 80. The masked value is the one read by `checkagr` and the interference roll (lines 343 and 468). The goalie's `aggress` slot is the left glove value (`GGSleft`), wrapped the same way, but the 94G save sums are dead (the `puckgoalie` note in Unverified / open, settled).
+
 ### The hit (`CCStart` / `checkcheck`)
 
 A skater in the burst animation who touches another skater picks a check animation; for a hit on a skater the
@@ -1027,7 +1029,7 @@ The fall animation, when the hit is not against a wall (all three):
   (`SPAfallback`). Otherwise fall forward (`SPAfallfwd`).
 - Flip (`SPAflip`) instead of the forward fall: faller `facedir` & 3 = 0 (facing straight along an axis), hitter a
   skater, and hitter `checking` >= `$14` in 94G, >= `$0A` in 94S, >= `$0A` in 95 PC (the 94G constant is double,
-  which fits the doubled-scale reading). 94G also requires that the faller is not already in a board fall. 95 PC
+  which matches the 0-30 scale of 94G ratings, settled in the rating scale note). 94G also requires that the faller is not already in a board fall. 95 PC
   does this only for a hit from behind and also opens the penalty-box door (`SetBoxDoorObject`).
 - Crowd bench cheers: 94S starts a bench cheer (`StartBenchCheer`) for the hitter's bench on an open-ice fall and for
   the faller's bench on a board fall. 94G and 95 PC have no bench-cheer call in `FallDown`.
@@ -1103,8 +1105,7 @@ collision code (header comment in `checkint.c`).
 | Penalty number | `$22` (`PenInterference`) | `$26` (`PenInterference`) | `0x11` |
 
 Code, with the registers of the 94S routine traced (`x` = skater, `y` = goalie after the swaps). At aggression 10
-the three call odds are 5/30 = 17 %, 2/10 = 20 % and 3/10 = 30 % per qualifying contact; at the rating-scale
-equivalent for 94G (aggression 20, doubled scale, Inferred) 5/20 = 25 %. 94G's `.ci` comments call the goalie
+the three call odds are 5/30 = 17 %, 2/10 = 20 % and 3/10 = 30 % per qualifying contact; in 94G the interference roll is `randomd0(40 - aggress)` with a call at 4 or less (`collide94.asm` lines 340-348), 5 / (40 - aggress): 5/30 = 17 % at a stored value of 10 (rating 2), 5/25 = 20 % at 15 and 5/36 = 14 % for a rating 4 (stored 4) — the doubled-scale equivalent of aggression 20 is never reached because of the `aggress` wrap (see the aggression roll). 94G's `.ci` comments call the goalie
 check "needs a3 in the crease area", but the code tests `Ypos(a2)` and `(a2)`, the goalie's, not the skater's;
 the table follows the code. In 94G the skater's team decides the joystick rule: a skater on a pad-controlled team (`cont1team` /
 `cont2team` equals its team) can be called only if it is the joystick-controlled skater (`pfjoycon`); a skater on a
@@ -1268,7 +1269,7 @@ be true (the comment says so).
 | Other effects of energy | none found | none found | scales pass speed (`dopass.c`) and the pass-lane checks (`PassLaneChk.c`), by `energy` x `stickhand` >> 12 |
 
 Code, with the 94S numbers read from `Mul16x8U` use and not run. The 94G and 95 PC `legspd` values differ in scale
-(94G halves it, 95 PC does not), which is again the doubled-scale reading; the 94S index arithmetic was read to the
+(94G halves it, 95 PC does not), which follows from the 0-30 rating scale of 94G (rating scale note); the 94S index arithmetic was read to the
 `MaxSpeed` lookup only.
 
 ### Computer line changes in play (`chk4lc`)
@@ -1764,7 +1765,7 @@ is slow enough. The test is puck speed squared (`puckvx`^2 + `puckvy`^2) against
 
 The 95 PC and 94S `stickhand` factor is 700, 94G's is 350, so the same `stickhand` byte catches a faster puck in 94S and 95 PC
 (for `stickhand` 10: 94G speed <= 16500, 94S <= 17000 (20000 for a goalie or receiver), 95 PC <= 20000). The scale of the
-`stickhand` byte itself (94G ratings halve some values) is a separate matter; with a doubled 94G byte the factors would agree.
+`stickhand` byte itself (94G ratings halve some values) is a separate matter; the 94G byte is on the 0-30 scale (settled, rating scale note), twice the 94S / 95 PC one for the same roster rating, so for the same roster rating 350 on 94G's byte is 700 on theirs and the factors agree.
 
 Post rebounds in game: no measurement is needed for the numbers: a post or bar hit (mouth but not goal, or z exactly `$0D`)
 gives the puck a y speed random 0 to `$FFF` away from the net and x and z random +/-`$1000` (table above), with the sound,
@@ -1988,7 +1989,7 @@ bonus. The bonuses are, in rating points:
 | Home / away | home the high nibble of `srhomeaway`, away minus the low nibble | same (byte 2) | home 0 to 2 from `td[0x2DE]`, away minus (2 - the 0-2 value from `td[0x2DF]`) |
 | Third period | 2 when the team is tied or trailing; when the period clock compares as below | same as 94G | 2 when tied or trailing |
 | Third-period clock test | 3rd period only while `gameclock` >= half the period time (the comment says bug); always in overtime. The 94G clock counts down (`subq.w #1,(gameclock)` in `video94.asm`), so this is the first half of the period | same test as 94G | 3rd period only while `gameclock` < half the period time; always in overtime. The count direction of the 95 PC clock is open (see Unverified) |
-| Hot / cold | per-player table, random -9 to 8 per rating slot (`Create_HotCold_Table`), added as value / 3 on the 0-30 scale | one table for both teams, 52 players x 12 bytes, -12 to 12, added as value / 4 on the 0-15 scale; `LowerHotColdTable` drops four bytes per player by 2 while `HotColdRaised` is non-zero | none found |
+| Hot / cold | per-player table of 16 random bytes, -9 to 8 each (`Create_HotCold_Table`), but `AttributeCalc` clears `d1` after loading the stat index `TempWord2`, so every rating of a player reads the same byte (`pnum` x 16, `crowd94.asm` lines 211-225); added as value / 3 on the 0-30 scale | one table for both teams, 52 players x 12 bytes, -12 to 12, added as value / 4 on the 0-15 scale; `LowerHotColdTable` drops four bytes per player by 2 while `HotColdRaised` is non-zero | none found |
 
 The bonuses reach these ratings (the same set in all three, apart from the notes):
 
