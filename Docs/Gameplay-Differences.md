@@ -1252,8 +1252,8 @@ number on the ice:
 | 5 | (50, -10) | (52, -10) |
 | 6 | (0, -60) | (0, -55) |
 
-Code. After the offset, the defence slots (94G: table entries up to the first three; 94S: `d4` below 9; 95 PC: slot index 4 or
-less) are pulled toward the faceoff spot by `fox` / 4 in x, and by `foy` / 8 in y when the spot is on the other side of the slot.
+Code. After the offset, the first three slots, 0 to 2 (94S: `d4` below 9, 4 bytes a slot; 95 PC: the doubled index 4 or less; the 94G
+test was not read line by line and is assumed the same) are pulled toward the faceoff spot by `fox` / 4 in x, and by `foy` / 8 in y when the spot is on the other side of the slot.
 Then the spot (`fox`, `foy`) is added. Each skater faces the direction from the puck to himself and starts the glide
 animation. 94S has a penalty-shot formation (`.20`: everyone at slot 4). 95 PC shifts the table row by one when the team
 has no goalie on the ice (`tmgoalie` < 0, a pulled goalie) so the extra skater takes a slot; 94G and 94S do not do this in
