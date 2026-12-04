@@ -31,7 +31,7 @@ Short form of the sections below. "-" means not found in the code searched.
 | Icing wide-of-net test | yes | no | yes |
 | Timeout | both teams rest | caller's team only | - |
 | CPU goalie pull, goals behind | exactly 2 | 1 or 2 | 1 or 2 |
-| Pause menu | Change Goalie, Record Holders | Def. Control, Exit Game | no list: hot keys (`HandleHotKey`): Esc exit request, R replay, F1-F8 line changes, F9 / F10 goalie banner, Tab numbers, S / M sound |
+| Pause menu | Change Goalie, Record Holders | Def. Control, Exit Game | no list: hot keys (`HandleHotKey`): Esc exit request, R replay, F1-F8 line changes, F9 / F10 goalie banner, Tab numbers, Ctrl+S / Ctrl+M sound |
 | Minor penalty length | 2 min | 2 min | 2 min minors, 5 min majors (`penmintab`) |
 | Penalty roll (`checkagr`) | ((40-A)/2) x 13 | (20-A) x 16 | (20-A) x 16, many modifiers |
 | Pass speed | 2 x passacc + $A0, intercept solve | from distance, rating adds jitter | 4 x passacc + $A0, intercept solve, random lift |
@@ -623,7 +623,7 @@ shown.
 | Pause list (in game) | Resume Game, Instant Replay, Change Goalie, Edit Lines, Game Stats, Player Stats, Scoring Summary, Penalty Summary, Team Roster, Other Scores, Crowd Meter, Timeout, Player Cards, Record Holders, Period Stats, Manual Goalie (`Pausemode_mlist`; `PauseText2` drops Timeout) | Resume Game, Instant Replay, Game Stats, Team Roster, Edit Lines, Timeout, Player Stats, Scoring Summary, Penalty Summary, Period Stats, Goalie, Def. Control, Player Cards, Other Scores, Crowd Level, Exit Game (`PauseMenuItems.asm`) |
 | Only in this game | Change Goalie (`Pausemode_go`: pick the goalie or none), Record Holders, `Crowd Meter`; "Exit Game" is only on the end-of-game lists (`ExitGameText`, `ExitGameTextPO`, `tables94.asm` lines 671-701, shown at `gsp` 4), not in play | Def. Control (`PauseDefControl`: L / R take the defencemen, `PadTakeLeftDefense`, `PadTakeRightDefense`), Exit Game in the in-game list and "Exit Shootout" in the shootout lists (`PauseMenuItems.asm` lines 18, 65, 71) |
 
-Code for the strings and handlers. 95 PC has no in-game pause list: `ReadHotKeys` queues the key (byte 2 of a `joyqueue` record) and `HandleHotKey` (`front/main/HandleHotKey.c`) acts on it: F1-F4 / F5-F8 set `lcrequest` / `lcreqchoice` for the home / away line, F9 / F10 show the goalie banners, Tab toggles `shownumbers`, S and M toggle sound effects and music (`gameopts` bits 7 / 6), Esc sets `escrequest`, R (not in a replay or before the game) runs `InstantReplay`. The
+Code for the strings and handlers. 95 PC has no in-game pause list: `ReadHotKeys` queues the key (byte 2 of a `joyqueue` record) and `HandleHotKey` (`front/main/HandleHotKey.c`) acts on it: F1-F4 / F5-F8 set `lcrequest` / `lcreqchoice` for the home / away line, F9 / F10 show the goalie banners, Tab toggles `shownumbers`, Ctrl+S and Ctrl+M toggle sound effects and music (`gameopts` bits 7 / 6; `ReadHotKeys` in `main.asm` line 1027 tests the Ctrl key, scan `1Dh`, before S and M, and `HandleHotKey.c` only sees the key codes `1Fh` / `32h`), Esc sets `escrequest`, R (not in a replay or before the game) runs `InstantReplay`. The
 Genesis list on screen (`Pausemode`, `hockey94.asm` lines 433-441): `PauseMenuItems` (the short list) in a shootout or
 penalty shot (`gmode2` bit 0), `PauseText2` (no Timeout) once the pausing pad's team has used its timeout, else
 `Pausemode_mlist`. Between periods `scoreboard94.asm` `.sslist` (lines 597-598) picks `StartGameText`, `IntermissionText`
@@ -1994,7 +1994,7 @@ The bonuses reach these ratings (the same set in all three, apart from the notes
 | `stickhand`, `shotacc` | PP, PK, home | PP, PK, home | PP, PK, home |
 | `passacc` | PP, home | PP, home | PP, home |
 | `spodds` | 2 x third | 2 x third | 2 x third |
-| `legstr`, `legspd`, `shotspd`, `endurance`, `aggress` | none (hot / cold only) | none (hot / cold only) | none (and no hot / cold) |
+| `legstr`, `legspd`, `shotspd`, `endurance`, `aggress` | none (hot / cold only; `aggress` is also masked with `$F`) | none (hot / cold only) | none (and no hot / cold) |
 | `weight` | none, no hot / cold | none, no hot / cold (`setplayer.asm` lines 184-188: high nibble x 8, stored as is) | none |
 
 Code. 95 PC lowers `legspd` and `legstr` by `min(rating, 3)` for every skater and goalie (`changeplayer.c`, the
@@ -2072,9 +2072,7 @@ Files: 94G `src/sound/sound94.asm` (`ReadJoyData`, `ReadPad3Button`, `PadDirTabl
 Code. The B+C chord in 94G: if B and C are both new presses, the code clears the B press and sets `pflags3` bit 6; the
 next change of B while that bit is set clears it, restarts the `bholdtimer` at `$11` and drops the B change bit, so a
 B + C press does not pass or change player and its release is swallowed too. The only other writers of that bit are
-`changeplayer` (the newly chosen player) and `passto` (a pass receiver that is not joystick controlled). No read of
-bit 6 was found in `src/engine` (the other `pflags3` tests use bits 3 and others), so those two writes have no effect
-that was found. 94S and 95 PC have no such chord. In 95 PC the hot-key and chord layers below replace it.
+`changeplayer` (the newly chosen player) and `passto` (a pass receiver that is not joystick controlled). Bit 6 is never read (every `pflags3` reference was listed; settled in Unverified / open), so those two writes have no effect. 94S and 95 PC have no such chord. In 95 PC the hot-key and chord layers below replace it.
 
 ### 95 PC devices
 
