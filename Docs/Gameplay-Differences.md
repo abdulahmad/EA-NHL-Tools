@@ -373,7 +373,11 @@ PC does not. Real acceleration per second therefore depends on `d7`, which has n
 
 **Turning** (Code): 94G `goalieacc` and 95 PC `goalieacc.c` both turn `facedir` one step toward the wanted direction
 per call, show `SPAgskate`, and call `playeracc`. Direction 9 stops him; 8 or above is the ready stance (`SPAgready`).
-94S `goalieacc.asm` was not diffed.
+94S `goalieacc.asm` differs: only the carrier, a goalie going to the bench, or a goalie less than $98 from centre ice
+turns one step per call; a goalie in his own end (|y| >= $98) skates toward the wanted direction in the ready stance
+without turning (`facedir` kept), and a pad goalie in a dive or injury animation only gets friction (`stopna`).
+Direction 8 stops a pad goalie only while he moves; a computer goalie stops only on 9 (`goalieacc.asm` `.t2`-`.2x`).
+So the 94S goalie slides sideways facing the play, where 94G and 95 PC turn him.
 
 ### Who can control the goalie
 
