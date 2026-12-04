@@ -940,9 +940,9 @@ Code, with the registers of the 94S routine traced (`x` = skater, `y` = goalie a
 the three call odds are 5/30 = 17 %, 2/10 = 20 % and 3/10 = 30 % per qualifying contact; at the rating-scale
 equivalent for 94G (aggression 20, doubled scale, Inferred) 5/20 = 25 %. 94G's `.ci` comments call the goalie
 check "needs a3 in the crease area", but the code tests `Ypos(a2)` and `(a2)`, the goalie's, not the skater's;
-the table follows the code. In 94G the whole penalty branch is skipped for a human goalie's opponents unless the
-skater is joystick-controlled, so a CPU skater can be called against a human goalie team but a pad skater only
-when it is on the joystick; that reading of `cont1team` / `cont2team` is Inferred.
+the table follows the code. In 94G the skater's team decides the joystick rule: a skater on a pad-controlled team (`cont1team` /
+`cont2team` equals its team) can be called only if it is the joystick-controlled skater (`pfjoycon`); a skater on a
+CPU team can be called whichever it is. That reading is Inferred.
 
 What the goalie flag bit 2 in 94S and the byte at `+6` bit 2 in 95 PC mean was not established: in 94S
 `assgoalie.asm` sets and clears `goalieflags` bits 2 and 4 (value 4 is the bit tested here); 95 PC's header calls
