@@ -698,7 +698,29 @@ Code. In every game the victim of a sweep check falls first, then the roll is ta
 | Limit | one at a time (`BA_PS_flags`) | one at a time (`BA_Sktr_SCnum`) | one at a time (`penshotplayer`) |
 | After a hold | puck stays | puck stays | puck set loose (`puckc` = -1) and the holder's `nopuck` = $20 |
 
-Code. 94G's `PenShotPenalties` indexing is flagged in [Unverified / open](#unverified--open).
+Code. 94G's `PenShotPenalties` (`tables94.asm`) is read by `PenShotChk` as `move.w 0(a0,d0.w),d1` with no offset, so
+`d0` is a byte offset into the table. The table has 24 words: 10 empty words, then `$38,$3C,$36,$3A,$2E,$30,$34`, then
+7 empty words. So the offsets `$14`-`$20` hold those seven values and offset `$22` onward is empty. The callers pass
+`PenCharging` + 0 or 2 (`$16` / `$18`, `collide94.asm` line 434), `PenRoughing` + 0 or 2 (`$1A` / `$1C`, line 446),
+`$24` or `$1E` for a hold (line 580), and `$20` for a trip (line 632). Reading the table at those offsets:
+
+| Roll | `d0` | Table value | Penalty-shot form it becomes |
+|---|---|---|---|
+| Charging | `$16` | `$3C` | Slashing PS |
+| Slashing | `$18` | `$36` | Roughing PS |
+| Roughing | `$1A` | `$3A` | Cross Check PS |
+| Cross Check | `$1C` | `$2E` | Hooking PS |
+| Hooking (hold animation `SPAhook2`) | `$1E` | `$30` | Tripping PS |
+| Tripping | `$20` | `$34` | Interference PS |
+| Holding (`SPAHold2`) | `$24` | -1 | none |
+
+The seven values are in the order of the seven penalties they belong to (`PenChargingPS` ... `PenInterferencePS`), so
+the table is one entry early against its callers: it would be right if it began at `$16` (11 empty words first). The
+README says the retail build is verified byte for byte against `nhl94retail.bin`, so this is the retail ROM data and
+not a source slip: in 94G a breakaway Charging call gets the Slashing penalty-shot form (and so on down the list),
+and a breakaway Tripping call gets the Interference form. What the form changes is the text and the record in
+`Penaltylist` (minutes `$FF`, slow-down 4); the shot itself is the same. A native port should map each penalty to
+its own penalty-shot form; to match 94G exactly use the shifted mapping above.
 
 ### Option spec: checking style
 
@@ -2271,11 +2293,6 @@ the rows above for each style.
   `PeriodOver.c` counts `gsp`; whether `curperiod` and `gsp` count alike was not checked.
 - **95 PC period menu.** Whether the fourth period length entry (1200 s, same as the third) can be picked.
 - **Goal in overtime** ending the game at once (sudden death) was not traced in any of the three.
-- **94G `PenShotPenalties` index.** Read literally, the table's first non-empty entry sits at offset `$14` (the
-  `PenNoText` slot) and the seven entries run `$14`-`$20`, while the penalties they belong to (`PenCharging` ...
-  `PenInterference`) are at `$16`-`$22`. That would send a Charging call to the Slashing penalty-shot form, and so
-  on. Either the table is one entry early in the source or the lookup adds an offset; needs a trace or an
-  emulator run.
 - **95 PC penalty names** are matched to numbers through `penaltynames` (`pen - 9`) and `penmintab`; only the match is Inferred (the minutes and names were read).
 - **94S `AddPenalty2` effects** (the 94S penalty lengths are read above).
 - **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
