@@ -825,11 +825,16 @@ def _coloured(name, cls, pts, t, ang, colors, faces):
 
 _FUHR = {}
 MASK_ZONES = (189, 185, 186, 184, 187, 164, 0, 188)
-_MASK_PNG = 'sprite-textures/textures/goalie_fuhr/fuhr_goalie_mask_7x6.png'
-_PAD_PNG = 'sprite-textures/textures/goalie_fuhr/fuhr_pad_19x21.png'
-_BLOCK_PNG = 'sprite-textures/textures/goalie_fuhr/fuhr_blocker_10x10.png'
-_TRAP_PNG = 'sprite-textures/textures/goalie_fuhr/fuhr_catcher_10x10.png'
-_ATLAS_PNG = 'sprite-textures/v2_38x32/goalie29/fuhr_oilers_texture_v14.png'
+# Abdul's goalie sheet stores 95 PC zone indices (goalie10). The Fuhr RGB
+# sheets do not: their nearest palette slots are not these zones.
+# Boxes are inclusive, from sprite-textures/v2_38x32/goalie10/g10tex.py.
+_GEAR_PNG = 'sprite-textures/v2_38x32/goalie10/goalie_texture_v2_indexed.png'
+_GEAR_BOX = {
+    'blocker': (0, 0, 9, 6),
+    'mask': (12, 0, 20, 7),
+    'pad': (0, 9, 12, 22),
+    'catcher': (15, 10, 22, 21),
+}
 
 
 def _pal_act():
@@ -883,6 +888,17 @@ def _paint_tex(q, path, allow=None, crop=None):
     q['step'] = np.ones(len(col), np.int16)
 
 
+def _paint_tex_idx(q, idx):
+    """Sample a sheet that is already 95 PC palette indices."""
+    u = np.mod(q['ang'], 2 * np.pi) / (2 * np.pi)
+    col = _sample(idx, u, np.clip(q['t'], 0, 1)).astype(np.int16)
+    # 255 is the sheet's empty cell, not a colour.
+    col = np.where(col == 255, q['iL'], col)
+    for k in ('iL', 'iM', 'iD'):
+        q[k] = col
+    q['step'] = np.ones(len(col), np.int16)
+
+
 def _write_cols(q, mask, col):
     col = np.asarray(col, np.int16)
     for k in ('iL', 'iM', 'iD'):
@@ -890,17 +906,27 @@ def _write_cols(q, mask, col):
     q['step'][mask] = 1
 
 
-def dress_goalie(parts):
-    """Goalie chest, mask and yoke read the Grant Fuhr sheet.
+def _gear(name):
+    """One piece of the zone-index goalie sheet, as palette indices."""
+    if 'gear' not in _FUHR:
+        import os
+        from PIL import Image
+        _pal_act()
+        im = np.array(Image.open(os.path.join(_FUHR['repo'], _GEAR_PNG)))
+        out = {}
+        for key, (x0, y0, x1, y1) in _GEAR_BOX.items():
+            out[key] = im[y0:y1 + 1, x0:x1 + 1].astype(np.int16)
+        _FUHR['gear'] = out
+    return _FUHR['gear'][name]
 
-    The sheet's empty texels are palette 180 (magenta). Sampling those onto the
-    torso is what painted the chest pink. The chest uses the white island of the
-    sheet, snapped onto the light jersey and the yoke colours the goalie sprite
-    uses. The mask is the 7x6 Fuhr mask, on the face, snapped to the mask zones.
-    Arms and pants keep their straight stripe bands.
+
+def dress_goalie(parts):
+    """Goalie chest stays on the jersey zones. The mask reads the zone-index sheet.
+
+    Arms and pants keep their straight stripe bands. The green pant stripe
+    (178, 179) is the skater's, so on a goalie it becomes the magenta pants.
     """
-    atlas = _tex(_ATLAS_PNG)[23:31]
-    mask_tex = _tex(_MASK_PNG)
+    mask_tex = _gear('mask')
     jersey = (165, 166, 167)
     yoke_cols = (165, 166, 167, 161, 162, 163, 186)
     for q in parts:
@@ -913,10 +939,16 @@ def dress_goalie(parts):
         v = np.clip(t, 0, 1)
         body = np.isin(reg, ['torso', 'chest'])
         if body.any():
-            _write_cols(q, body, _snap(_sample(atlas, u[body], v[body]), jersey))
+            col = np.array(q['iL'][body], copy=True)
+            bad = ~np.isin(col, jersey)
+            col[bad] = np.int16(166)
+            _write_cols(q, body, col)
         yoke = reg == 'yoke'
         if yoke.any():
-            _write_cols(q, yoke, _snap(_sample(atlas, u[yoke], v[yoke]), yoke_cols))
+            col = np.array(q['iL'][yoke], copy=True)
+            bad = ~np.isin(col, yoke_cols)
+            col[bad] = np.int16(166)
+            _write_cols(q, yoke, col)
         # The pad covers the shin. Sock stripes would show green beside the black pad.
         leg = np.array(['shin' in str(r) for r in reg])
         if leg.any():
@@ -968,7 +1000,7 @@ def goalie(J, p, step=0.45):
     P, U = P[keep], U[keep]
     ang = np.arctan2(U[:, 0], U[:, 2])
     mask = _coloured('goalie mask', C['head'], P, U[:, 1], ang, MASK_ZONES, F)
-    _paint_tex(mask, _MASK_PNG, MASK_ZONES)
+    _paint_tex_idx(mask, _gear('mask'))
     out.append(mask)
     for sd, colors, name in (
         ('L', (144, 145, 146, 147, 148, 149, 150, 151, 152), 'L trapper'),
@@ -981,12 +1013,7 @@ def goalie(J, p, step=0.45):
         wide = (2.8, 1.45) if sd == 'L' else (2.7, 0.8)
         P, T, A, F = tube(J[sd + ' wrist'] - 0.4 * fd, J[sd + ' wrist'] + 3.6 * fd, wide, (wide[0] * 0.7, wide[1] * 0.7), None, step, caps=(True, True), ez=unit(palm), sq=0.35, capk=0.4)
         piece = _coloured(name, C['glove'], P, T, A, colors, F)
-        _paint_tex(piece, _TRAP_PNG if sd == 'L' else _BLOCK_PNG)
-        # The Fuhr art is orange and white. The sprite's catcher and blocker are the red arm zones.
-        allow = (144, 145, 146, 147, 148, 149, 150, 151, 152, 0) if sd == 'L' else (147, 144, 146, 0)
-        snapped = _snap(piece['iL'], allow)
-        for k in ('iL', 'iM', 'iD'):
-            piece[k] = snapped
+        _paint_tex_idx(piece, _gear('catcher' if sd == 'L' else 'blocker'))
         out.append(piece)
     for sd in 'RL':
         shin = unit(J[sd + ' ankle'] - J[sd + ' knee'])
@@ -995,15 +1022,7 @@ def goalie(J, p, step=0.45):
         side = unit(np.cross(shin, np.array([0., 0., 1.]))) if np.linalg.norm(np.cross(shin, np.array([0., 0., 1.]))) > 0.2 else ex
         P, T, A, F = tube(top, bot, (2.4, 1.3), (2.2, 1.2), None, step, caps=(True, True), ez=side, sq=0.35, capk=0.25)
         pad = _coloured(sd + ' pad', C['pants'], P, T, A, (164,), F)
-        _paint_tex(pad, _PAD_PNG)
-        # The Fuhr pad is a white field with an orange band and a navy stripe.
-        # On the sprite that field is black and the stripe is the pad zone.
-        raw = np.asarray(pad['iL'], int)
-        light = np.isin(raw, (239, 248, 200, 1, 216, 212, 192, 170))
-        # White field of the Fuhr pad becomes the black pad; the coloured band stays a light stripe.
-        painted = np.where(light, np.int16(0), np.int16(248)).astype(np.int16)
-        for k in ('iL', 'iM', 'iD'):
-            pad[k] = painted
+        _paint_tex_idx(pad, _gear('pad'))
         out.append(pad)
     # Wide paddle. The heel and the toe stay the stick joints; the shaft is a board.
     shaft = unit(J['stick butt'] - J['stick heel'])
