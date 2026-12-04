@@ -18,6 +18,8 @@ import tmpl
 import zones95 as Z
 import model_compare95 as MC
 import boundary95 as B
+import warp95 as W
+from scipy import ndimage as ndi
 
 OUT = os.path.join(ROOT, 'docs', 'tilt')
 SHOW = [306, 314, 25, 184, 290]
@@ -51,11 +53,20 @@ def _fmt(dev):
     return 'p95 %.1f  max %.1f' % (p95, mx)
 
 
+# Tape and the skate blade are scored, at a low weight, so they do not set the worst zone.
+_LOW = {'tape', '8', '11', '17', '28', '30', '31'}
+
+
 def _worst(rows):
     scored = [(n, d) for n, d in rows if d is not None]
     if not scored:
         return None
-    return max(scored, key=lambda nd: (nd[1][1], nd[1][0]))
+
+    def rank(nd):
+        w = 0.2 if nd[0] in _LOW else 1.0
+        return (w * nd[1][1], w * nd[1][0])
+
+    return max(scored, key=rank)
 
 
 def _pose(fit, f):
@@ -111,10 +122,46 @@ def _locked(parts):
     return np.concatenate([np.full(len(q['pts']), 'stick' in q['name']) for q in parts])
 
 
+def _roles(px, img, parts, draw, f, d):
+    """Index 0 split by job: outline, glove, skate, tape."""
+    pm = FJ.part_masks(f, d)
+    M = J95.body_masks(f)
+    hands = pm['gR'] | pm['gL']
+    sk = M['skates']['R'] | M['skates']['L']
+    tape_s = (px == 0) & ndi.binary_dilation(px == 136, iterations=3) & ~hands
+    glove_s = (px == 0) & ndi.binary_dilation(hands, iterations=1) & ~tape_s
+    skate_s = (px == 0) & ndi.binary_dilation(sk, iterations=1) & ~tape_s & ~glove_s
+    out_s = (px == 0) & ~tape_s & ~glove_s & ~skate_s
+    role = np.full(len(draw), -1, np.int16)
+    o = 0
+    for q in parts:
+        n = len(q['pts'])
+        sl = slice(o, o + n)
+        black = draw[sl] == 0
+        nm = q['name']
+        if 'glove' in nm:
+            code = 1
+        elif 'stick blade' in nm:
+            code = 3
+        elif 'skate' in nm or nm.endswith('blade'):
+            code = 2
+        else:
+            code = 4
+        role[sl] = np.where(black, code, -1)
+        o += n
+    ax, ay = FJ._OR[str(int(f))]
+    # img is already the colour render. Rebuild roles on the same points by a second render
+    # is done by the caller, which passes pts through img's companion. Here img is unused
+    # for the model; the caller renders `role`.
+    return (out_s, glove_s, skate_s, tape_s), role
+
+
 def measure(f, x, stick, d, off):
     lab = FJ.labels(f)
     ax, ay = FJ._OR[str(int(f))]
-    pts, _nrm, iL, iM, iD, st, _j, parts = Z.cloud(x, stick)
+    _pts, _nrm, iL, iM, iD, st, _j, parts = Z.cloud(x, stick)
+    shifts = W.apply(parts, d, ax, ay, off, lab.shape, f)
+    pts = np.concatenate([q['pts'] for q in parts])
     idx = Z.shade(st, iL, iM, iD)
     px = J95.sprite(f)
     draw = Z.present(pts, idx, d, ax, ay, off, lab.shape, px, _locked(parts))
@@ -123,9 +170,14 @@ def measure(f, x, stick, d, off):
     body_s = (px != 255) & ~np.isin(px, list(SHADOW))
     body_m = img >= 0
     rows = [('shape', B.deviation(body_s, body_m))]
+    (out_s, glove_s, skate_s, tape_s), role = _roles(px, img, parts, draw, f, d)
+    img_r = FJ.render(pts, role, d, ax, ay, off, lab.shape)
+    for name, sm, code in (('outline', out_s, 4), ('glove', glove_s, 1),
+                           ('skate', skate_s, 2), ('tape', tape_s, 3)):
+        rows.append((name, B.deviation(sm, img_r == code)))
     want = set(int(v) for v in np.unique(px) if int(v) != 255 and int(v) not in SHADOW)
     want |= set(int(v) for v in np.unique(img) if int(v) >= 0)
-    order = [i for i in NAMED if i in want] + sorted(i for i in want if i not in NAMED)
+    order = [i for i in NAMED if i in want and i != 0] + sorted(i for i in want if i not in NAMED and i != 0)
     for i in order:
         rows.append((str(i), B.deviation(px == i, img == i)))
     for name, group in SHADE:
@@ -143,6 +195,7 @@ def measure(f, x, stick, d, off):
         blade=int(np.sum(np.isin(stick_idx, list(BLADE)))),
         texture=tex_miss,
         render=ren_miss,
+        warp=W.warp_px(shifts),
     )
 
 
@@ -174,10 +227,10 @@ def _sheet(f, rows, sprite, overlay, model, old, new, zones):
         sub = 'was  wrong %.3f   IoU %.3f     now  wrong %.3f   IoU %.3f' % (
             old['wrong'], old['iou'], new['wrong'], new['iou'])
     dr.text((16, 44), sub, font=fs, fill=(0, 0, 0))
-    dr.text((16, 72), 'worst  ' + wtxt, font=fs, fill=(0, 0, 0))
+    dr.text((16, 72), 'worst  ' + wtxt + '    warp %.1f px' % zones.get('warp', 0.0), font=fs, fill=(0, 0, 0))
     dr.text((16, 96), 'absent from texture: %s' % _miss_txt(zones['texture']), font=fs, fill=(0, 0, 0))
     dr.text((16, 118), 'absent from render: %s' % _miss_txt(zones['render']), font=fs, fill=(0, 0, 0))
-    dr.text((16, 140), '50% model on the sprite.  L and R are the gloves.  listed = under 8 boundary px.', font=fs, fill=(0, 0, 0))
+    dr.text((16, 140), 'Warp at most 2 px.  Tape and the blade weigh 0.2.  L and R are the gloves.', font=fs, fill=(0, 0, 0))
     col_w = W // 3
     y0 = head_h
     for i, p in enumerate(panels):
@@ -311,6 +364,8 @@ def main():
     shade_path = os.path.join(REPO, 'sprite-textures', 'templates', 'derived', 'shade_v4.png')
     print('shade occupancy', Z.write_shade(shade_path))
     old_scores = {int(r['frame']): dict(r['new']) for r in fit['frames']}
+    print('arm base', flush=True)
+    W.fit_all(fit, old_scores)
     wrongs, ious = [], []
     for i, r in enumerate(fit['frames']):
         f, d = int(r['frame']), int(r['dir'])
@@ -319,9 +374,14 @@ def main():
         if st is not None:
             fit['stick'][i] = st
         off = tuple(r['off'])
-        m, _, _ = FJ.score(x, fit['stick'][i], f, d, off, search=0)
+        m = W.metrics(x, fit['stick'][i], f, d, off)
         r['new']['wrong'] = m['wrong']
         r['new']['iou'] = m['iou']
+        parts, _, _ = tmpl.build(x, 0.7, fit['stick'][i])
+        ax, ay = FJ._OR[str(f)]
+        shifts = W.apply(parts, d, ax, ay, off, FJ.labels(f).shape, f)
+        r['warp'] = {n: [round(dx, 2), round(dy, 2)] for n, (dx, dy) in shifts.items()}
+        r['warp_px'] = round(W.warp_px(shifts), 2)
         wrongs.append(m['wrong'])
         ious.append(m['iou'])
     fit['new']['wrong'] = float(np.mean(wrongs))
@@ -334,7 +394,7 @@ def main():
         off = tuple(next(r for r in fit['frames'] if r['frame'] == (306 if f == 314 else f))['off'])
         if f == 314:
             off, _rep = FJ.seat_off(x, 314, d, fit['stick'][k])
-            m, _, _ = FJ.score(x, fit['stick'][k], f, d, off, search=0)
+            m = W.metrics(x, fit['stick'][k], f, d, off)
             old = None
         else:
             m = next(r['new'] for r in fit['frames'] if r['frame'] == f)
@@ -360,8 +420,9 @@ def main():
         was = 'no stored row' if o is None else 'was %.3f / %.3f' % (o['wrong'], o['iou'])
         w = r['worst']
         wtxt = '-' if w is None else '%s p95 %.1f max %.1f' % w
-        print('F%-4d %s   now %.3f / %.3f   worst %s   spine-gap %s   angle %s   stick-idx1 %d blade %d' % (
+        print('F%-4d %s   now %.3f / %.3f   worst %s   warp %.1f   spine-gap %s   angle %s   stick-idx1 %d blade %d' % (
             r['frame'], was, r['new']['wrong'], r['new']['iou'], wtxt,
+            r['stick']['warp'],
             '-' if r['gap'] is None else '%.1f' % r['gap'],
             '-' if r['ang'] is None else '%.1f' % r['ang'],
             r['stick']['index1'], r['stick']['blade']))

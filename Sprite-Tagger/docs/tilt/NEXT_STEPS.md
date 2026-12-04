@@ -129,6 +129,24 @@ If the bounded warp still leaves a zone over 2 px, the base is wrong and the bas
 
 **Risk.** A bigger glove covers different pixels and can add a glove miss. The overlay coverage, not the nine-class score, decides. A goalie pad that shares the pants class would move the skater score; it stays out of `tmpl.build`.
 
+## Rig and a skinned mesh, before the equipment shapes
+
+Not built yet. The body is still separate tapered tubes. With the arms out, a tube starts at the shoulder and the chest does not follow it, so the shoulder reads as a pill stuck on the torso. Abdul wants a standard humanoid rig and one skinned mesh. This is the smallest version that keeps the current pipeline: the texture wrap stays non-wavy, and the 1–2 px boundary test stays the number that accepts a frame.
+
+**Where it goes.** After step 5 (the shared arm base and the 2 px warp) and before the equipment shapes in step 6. The skinned surface is the base those shapes attach to. Doing the shapes first would parent them to the tubes and then move the surface under them. The wrap-seam shift in step 6 stays after the skin, because the seam is measured on the surface that ships.
+
+**Skeleton.** Keep the bones we already fit: shoulder, elbow, wrist, hip, knee, ankle. Add a clavicle from the chest line out to the shoulder, so the shoulder joint is the end of the clavicle and not a point on the torso shell. Limits, in the rest pose the fit already uses: clavicle raise and swing about ±20°, shoulder inside a 40° cone of the clavicle (the same idea as the sleeve-axis cap), elbow a hinge from straight to about 150°, wrist about ±30°, hip and knee the limits `anatomy_ok` already enforces, ankle small. One facing does not set a limit. Depth still comes only from the base.
+
+**Mesh.** One vertex set in the rest pose. Each vertex has a bone and a weight. Along a bone the weight is 1. Within a short distance of the shoulder, elbow, hip or knee it blends to the neighbouring bone. Skinning is linear blend. Dual-quaternion skinning is the fallback at a joint that pinches, not the first build. Equipment stays a rigid piece on a joint: helmet on the head, skate on the ankle, glove on the wrist, pads on the leg. Their shapes are still step 6. They are not skinned.
+
+**UV.** u is the angle around the bone and v is the fraction along it, read from `abdul_layout_v4_template.png`, both taken from the rest pose. Skinning moves the vertex and does not move u or v, so a band stays straight on the rest pose and the straight-band check still runs there. A weight that slid with the bent frame would wave the stripes. It does not.
+
+**Fit.** The bones are what the fit moves. The per-frame warp is still at most 2 px on the screen and still does not move along the camera ray. A zone that is past 2 px after that warp changes the bone or the weight. The cap is not raised. New frames use the base with no warp.
+
+**Effort.** Medium, and smaller than the equipment shapes. `tmpl.joints` already has the limb bones. The new pieces are the clavicle, the weight array, and the zone painter and the viewer reading one mesh instead of a list of tubes.
+
+**Risks.** Linear blend skinning collapses a sharp elbow (the volume pinches). The 2 px test shows that, and the fix is dual-quaternion skinning on that joint only. A smooth shoulder moves the sleeve zones, so the arm base is fit again after the skin; that is a base change, and the warp cap stays 2 px. Goalie pads stay out of the skater mesh, parented to the same joints, so a pad cannot move the skater score.
+
 ## 7. Colour expansion, after the model holds
 
 Start this only when the five overlays meet steps 2–5. The source of zone names and of the console map is `colour_zone_map.json` on main (`c93edeca`, pull request 289), which this branch does not have yet. Read it from main. Do not edit it here. Index 0 is stick tape as well as skates and gloves. Indices 144–152 carry blocker and catching glove beside the arm zones. 164 is pads. 184–189 carry the goalie mask beside the sock stripes. 94G index 33 is skate blade, goalie pads and goalie mask. 94G index 34 is skates, gloves, catching glove and blocker.
@@ -149,7 +167,7 @@ Generated sprites are new files under `docs/tilt/expand/`. They are not written 
 
 ## Order
 
-1 first, so every later step is scored with the 2 px boundary test. Then 2 and 4 together (rows first, shade inside a row). 3 as soon as the overlay exists, because the vertical stick is already identified. 5 fits the shared base and only then applies the per-frame warp. 6 after 5. 7 last, from the base alone.
+1 first, so every later step is scored with the 2 px boundary test. Then 2 and 4 together (rows first, shade inside a row). 3 as soon as the overlay exists, because the vertical stick is already identified. 5 fits the shared base and only then applies the per-frame warp. The rig and the skinned mesh come after 5 and before the equipment shapes in 6. 7 last, from the base alone.
 
 ## Out of this plan
 
