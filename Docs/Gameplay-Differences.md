@@ -48,6 +48,8 @@ Short form of the sections below. "-" means not found in the code searched.
 | Controller read | 3-button pad (A, B, C, Start) | SNES pad (B, A, Y, X, L, R, Select, Start) | keyboard, joystick or mouse: B, C and an A chord |
 | Rink (sides x ends) | 136 x 298, blue 88, goal line 264 | same | 160 x 264, blue 78, goal line 232 |
 | Camera dead zone / limits | 10 / 40; y -200..256, x +-60 | same | 10 / 40; y -188..236, x steps capped at 32 |
+| Frame step | vblank, `d7` scaling, `$11` / `$16` step | 60-unit time base, `velstep` = `$10` x `d7` | 100 Hz timer to 60 fixed frames, step `0x10` |
+| Random number | LCG `x $BB40E62D + 1` | two shift registers, `$1D87` | same LCG as 94G |
 | Foul on a breakaway | penalty form of the foul | automatic penalty shot | automatic penalty shot (`QuickShotChk`) |
 
 
@@ -1707,6 +1709,73 @@ port that draws at a different resolution scales it afterwards, not inside the p
 side board and an end board in each style and assert the contact positions are 136 / 298 (GENESIS, SNES) or 160 / 264
 (PC); assert a carrier at the neutral zone moves the camera only after leaving the 10 / 40 unit dead zone.
 
+## Frame timing (`d7`) and random numbers
+
+Scope: how long a logic frame is, what the elapsed-frame count `d7` scales, how the game clock is driven, and which
+random generator each game uses. This decides what a "per call" number elsewhere on this page means in a fixed-step
+port. Files: 94G `src/engine/hockey94.asm` (`DoGameFrame`, `periodicevents`), `src/engine/video94.asm` (`VBlank`
+clock), `src/engine/logic94.asm` (`updateplayers` speed scale), `src/engine/middle94.asm` (`randomd0`), `src/ram94.asm`
+(`jps`, `jiffy`), `src/front/optsetup94.asm` (seeding); 94S `src/routines/hockey/{Gameloop,DoGameFrame}.asm`,
+`src/routines/main/CheckPAL.asm`, `src/routines/video/NMI_SendOAM.asm` (`NMI_Tick`),
+`src/routines/middle/{RandomWord,randoma8}.asm`, `src/routines/middle/math/randomd0A.asm`; 95 PC
+`src/front/main/RunGameFrames.c`, `src/front/main/main.asm` (`SampleInputTick`), `src/lib/ea/ea_timer.asm`
+(`InstallTimer`), `src/engine/hockey/{DoGameFrame,ClockTick,periodicevents}.c`,
+`src/engine/asm_helpers/asm_helpers.asm` (`randomd0`).
+
+### The frame step
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| What starts a logic frame | `DoGameFrame` waits until `Vcount` (a vblank counter, bumped in `VBlank`) has moved; `d7` = vblanks since the last frame | `Gameloop` waits for `Vcount` to move; `d7` = elapsed counts | `RunGameFrames(n)`: the main loop turns timer ticks into `n` whole frames; there is no `d7` |
+| Frames per second | 60 (NTSC) or 50 (PAL), or fewer when a frame overruns | 60 on both: on PAL `NMI_Tick` adds `vcountstep` = `$3333` (0.2) to a fraction each vblank, so `Vcount` gains 1.2 per 50 Hz vblank | 60: a 100 Hz timer (`InstallTimer` loads PIT divisor `$2E9C` = 11932) and `frameaccum += ticks * 6; n = frameaccum / 10` |
+| `d7` | whole vblanks since the last frame (1 when on time, 2 when a frame was dropped) | the same, as the elapsed `Vcount` | always 1 frame; none of the "x d7" terms exist |
+| Pre-scaled steps | none; each routine multiplies by `d7` | `timestep` = `d7`, `impactstep` = 2 `d7`, `velstep` = 16 `d7`, `gravstep` = 96 `d7` (set once in `Gameloop`) | fixed: step 16, gravity 96 (lineage page), no scaling |
+| Position step per frame | `$11` (NTSC) or `$16` (PAL) x `d7` (`updateplayers`; `PalMode` from the VDP status bit at boot) | `velstep` = `$10` x `d7` | `0x10` (lineage page) |
+| Input read | every vblank (`ReadJoyData`) | `ReadPads` in `Gameloop` | one record per 3 frames (`inputframes` = 3) |
+
+Code. In 94G the PAL step of `$16` x 50 = 1100 against `$11` x 60 = 1020 per second, so a PAL 94G skates about 8 %
+faster in game terms (the RAM comment says "faster skating"); 94S and 95 PC are normalised to a 60-step clock instead.
+94G also tests `PalMode` in `onetimer94.asm` with a comment that says the byte is never set, which does not match
+`hockey94.asm` setting it from the VDP; not resolved. `d7` is also used for animation frame time, timers in the
+assignments (see [CPU AI](#cpu-ai-and-difficulty)), crowd decay and friction.
+
+### The game clock
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Driven by | the vblank handler: `gameclock+2` loses `jiffy` ($10000 / `jps` = `$AAA`) each vblank; a borrow takes one game second | `Gameloop`: per elapsed frame (`d7` times), the same `$0AAA` | `ClockTick` once per frame: `clockticks` counts 24 (`0x18`) per game second |
+| Steps per game second | 24 (`jps`) | 24 | 24 |
+| Real time per game second | 0.40 s at 60 Hz, 0.48 s at 50 Hz | 0.40 s on both | 0.40 s |
+| Drops a frame | the clock keeps running (it is in the vblank handler) | the clock ticks `d7` times | `n` frames run, so the clock catches up |
+| Stopped by | `gmclock`, pause (`sfpz`), or shootout mode | `gmclock`, pause, penalty shot timer | `gmode` bit 0, penalty shot (`penshotlive`) |
+| "Once per second" jobs | `lldisp` counts down by `d7` and reloads `jps` (24) (`periodicevents`: goalie pull check, crowd excitement, late-game song, bench energy, injury box, power play) | `periodicevents` | every 24th frame (`lldisp`, toggling `lldispodd`) |
+
+Code. So a 5-minute period is 300 x 24 = 7200 steps, about 2 minutes real. A fixed-step port at 60 steps per second
+with the clock at 24 steps per game second reproduces all three; the PAL variant of 94G needs a 50-step-per-second
+base and the larger step to match. The "24 steps per second" of the 95 PC lineage page means 24 steps per game second.
+
+### Random numbers
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Generator | 32-bit linear congruential: `seed = seed x $BB40E62D + 1` (`randomd0`) | two 16-bit shift-register generators (`seed`, `seed+2`; feedback `$1D87`; seeded `$A5A5` / `$B4B4` when 0), summed (`RandomWord`) | the 94G generator (`seed` x `$BB40E62D` + 1 in `randomd0`) |
+| Range 0..n-1 | bits 8-23 of the seed x n >> 16 | n < 256: low byte of the word x n >> 8 (`randoma8`); n >= 256: 16-bit multiply (`randomd0A`) | bits 8-23 x n >> 16 |
+| Signed range | `randomd0s`: random(2n) - n, values -(n-1)..n-1 | `randomd0s` | not checked |
+| Seeding | from `HVcount` (the beam position) at Start press and demo start (`SetupStart`, `SetupDemo`) | not read | mixed with `VisTeam` and `HomeTeam` at the game intro; the seed is saved and restored in saved games |
+| Advanced per frame | not checked | `Gameloop` calls `RandomWord` once or twice every frame, before the logic | not checked |
+
+Code. A port that wants repeatable replays needs a seed it controls; 94G and 95 PC share the same sequence for the same
+seed. 94S advances its generator every frame whether or not anything asks for a number, so 94S outcomes depend on the
+frame count; the other two were not checked for per-frame calls.
+
+### Option spec: timing and random style
+
+A value `time_style` of GENESIS, SNES or PC selects the step base (60 or 50 steps per second, `d7` scaling or fixed), the
+position step (`$11` / `$16`, `$10`), and the clock steps per game second (24 for all). `rng_style` selects the LCG
+(GENESIS, PC) or the shift-register pair (SNES), and whether the generator advances every frame (SNES). **Test:** run
+7200 steps and assert a 300-second period ends; run a seeded LCG for 10 outputs and compare with the code's recurrence;
+for SNES assert two `RandomWord` calls per frame advance the state.
+
 ## Unverified / open
 
 - **95 PC overtime option naming.** `gameopts` bit 9 is named `fullot` in the decompilation (`vars.h`: "overtime
@@ -1748,6 +1817,7 @@ side board and an end board in each style and assert the contact positions are 1
 - **Phase 2, CPU AI:** whether the larger 0-30 scale of 94G makes a bonus point worth the same in play as in 94S and 95 PC; whether 94S and 95 PC skip human-controlled skaters before the timer; the 95 PC team-data bytes `td[0x2DC..0x2DF]` as the PK / PP / home / away settings (named from use); whether the 94G third-period test really inverts the intended half (the source comment says bug, the effect was read, not run); 94S third-period (`beq .2` on equal) wording of the source is "probably".
 - **Phase 2, controls:** the PC timer tick rate (samples per second); whether any 94G code reads `pflags3` bit 6 through an address form the search missed; 94S pad read and sampling rate; 94S and 95 PC use of Select / hot keys beyond those listed; 94G `doinput_cbut` for goalies (C faces the puck with a lead) was read but not compared with the other games.
 - **Phase 2, rink and camera:** the 95 PC puck lift and the 94S `updatescroll` row logic were not re-read; the 94S `find3d` y flip constant; the 94G `horoff` and 94S `$C5` horizontal-screen offsets; 95 PC `yleader` for the referee case; whether the 95 PC `Yvel` shift of 8 equals the 94 shift of 7 in speed terms (velocity units differ).
+- **Phase 2, timing and random:** the real frame rate of a Genesis or SNES frame that overruns (a measurement); whether 94G `PalMode` is set in every build (the one-timer comment says never); 94S `randomd0s` and 94S `RandomWord` call counts per frame (read: `Gameloop` calls it once unconditionally and once in the song check); whether 94G and 95 PC call `randomd0` every frame; 95 PC `randomd0s`; the PC timer rate is from the PIT divisor in `InstallTimer` (not run).
 
 ## Gap list (phase 2)
 
@@ -1765,7 +1835,7 @@ the top.
 | Rink and camera | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Missing: net geometry per game side by side, 95 PC puck lift re-read, scroll row updates. |
 | Penalty shots and shootout | Shooter pick, approach and shoot test done above. Missing: 94S computer shooter, goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
 | Line changes and energy | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
-| Frame-rate and `d7` | Lineage: 24 steps per second on the PC, `d7` on the consoles, stated per step. Missing: the real `d7` on NTSC / PAL (a measurement), and how it should map to a fixed-step C port, which decides every "per call" number on this page. |
+| Frame-rate and `d7` | Done above: step source, `d7` scaling, clock steps, PAL handling, RNG per game. Missing: measured overrun rate on hardware, per-frame RNG calls in 94G and 95 PC. |
 | Crowd boost | Done above: 94G `sflags8` bit 1 is always set, so the +2 applies always; 94S and 95 PC use the crowd for sound and graphics only. |
 | Puck physics | Boards, glass and net frame done above. Missing: friction, gravity, puck-glue, post rebounds in game (not measured). |
 | Penalties and injuries | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. Missing: 94S `AddPenalty2` effects. |
