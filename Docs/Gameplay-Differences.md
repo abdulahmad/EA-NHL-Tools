@@ -11,10 +11,10 @@ It does not repeat the lineage pages. Which game has which feature, and the olde
 - [NHL95PC `docs/CONSOLE_LINEAGE.md`](https://github.com/abdulahmad/NHL95PC/blob/main/docs/CONSOLE_LINEAGE.md): 95 PC against 94 PC and the consoles.
 - [Feature-Candidates](Feature-Candidates.md): what 94G and 95 PC could take from the other games.
 
-Phase 1 covered one-timer targeting and goalie control. Phase 2 is under way: the sections from
-[Period length and overtime](#period-length-and-overtime) on are new, and the areas not yet written are in the
-[Gap list](#gap-list-phase-2) with a one-line status each. Anything that could not be settled from the code is in
-[Unverified / open](#unverified--open).
+Phase 1 covered one-timer targeting and goalie control. Phase 2 covers every other gameplay area, from
+[Period length and overtime](#period-length-and-overtime) to [Shot lane and shot blocks](#shot-lane-and-shot-blocks).
+The [Gap list](#gap-list-phase-2) says, area by area, what is done and what is still missing. Anything that could not
+be settled from the code is in [Unverified / open](#unverified--open).
 
 ## Summary table
 
@@ -52,7 +52,16 @@ Short form of the sections below. "-" means not found in the code searched.
 | Random number | LCG `x $BB40E62D + 1` | two shift registers, `$1D87` | same LCG as 94G |
 | Goalie poke / dive | no poke; dive when the puck is slow and close | poke 3.9 %, dive 1 / 32, cooldowns 240 / 360 | poke and dive 3.9 %, cooldowns 240 / 360 |
 | Foul on a breakaway | penalty form of the foul | automatic penalty shot | automatic penalty shot (`QuickShotChk`) |
-
+| Game modes | Regular Season, Continue / New Playoffs, 7-game, Shootout | same list | Exhibition, Playoff, League; no shootout |
+| Options storage | `Opt*` words | setup rows | `gameopts` bit field (period, offsides, two-line pass, line change, sound, `fullot`, series length) |
+| Faceoff winner roll | `randomd0($21)` against `$10` +/- stances | `RandomWord` & `$1F` + 1, same odds to one count | as 94G plus both centres' rating byte |
+| Faceoff formation | 7 slots, goalie y -250 | same table | own table, goalie y -220, row shift for a pulled goalie |
+| Computer faceoff draw | 1 in 8 draws at once, else waits | same | wait counter (home 40, visitor 20 + 0-9) |
+| Computer pass roll (no threat) | 13 of (16 + `spodds`) | 9 of (16 + `spodds`) | 10 of (16 + `spodds`) |
+| Pass over the blue line (offsides on) | refused | refused | allowed only as a drop pass |
+| Control hand-off on a goalie pass | `passto` (`setc1player`) | `AssignPadIfFree` | `restorepl` / `changeplayer` |
+| Shot-lane test (`ShotLaneOpen`) | - | - | yes |
+| Skater shot block (dive) | - | - | yes (`CanBlockShot`, `BlockShotDive`) |
 
 ## How to read this page
 
@@ -1160,8 +1169,8 @@ A value `fatigue_style` of GENESIS, SNES or PC selects:
 
 ## Faceoffs
 
-Scope: who wins the draw and where the puck goes. Setup (formations, the referee, the box) and the player-input stance
-are not compared line by line. Files: 94G `src/engine/logic94.asm` (`puckfaceoff2`, `updatefaceoff`, `Endfaceoff`,
+Scope: who wins the draw, where the puck goes, and (in [Stance and formations](#stance-and-formations)) the stance
+input and the player formation. The referee and the box are not compared. Files: 94G `src/engine/logic94.asm` (`puckfaceoff2`, `updatefaceoff`, `Endfaceoff`,
 `.ftab`); 94S `src/routines/logic/puck/Endfaceoff.asm`; 95 PC `src/engine/referee/assrefwhistle.c` (`Endfaceoff`, 4DA7B),
 `src/data/engine/game_saveload.asm` (`Endfaceoff_ftab_m1`) and `src/engine/faceoff/puckfaceoff.c`.
 
@@ -2038,22 +2047,22 @@ a shot frame within 80 and none for a shooter on the defender's own team; with `
 One line per area, with what is already written down and what is missing. "Lineage" means one of the pages linked at
 the top.
 
-| Area | Status |
-|---|---|
-| Checking and collisions | Done above: hit strength, penalty roll, holds, trips, penalty shots. Falls, board and bench checks, fights and `checkint` are done in their own sections. Missing: 94S "harder hitting defenders". |
-| Passing and flip passes | Done above: speed, receiver choice, flight, lift, lane check. Done: computer pass choice, goalie pass hand-off. Missing: auto-pass, flip-pass input, skater hand-off through the receive assignment. |
-| Shooting (non-one-timer) | Done above: wind-up, speed, accuracy, velocity, shot lane and shot-block hooks (95 PC only). Missing: shot sounds, wind-up length in steps. |
-| AI (skaters) | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
-| Goalie saves | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Missing: 94S save-animation tables side by side, whether the save-attribute tables ever decide a save. |
-| Controls | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Missing: 94S pad sampling, PC tick rate, goalie C-button behaviour. |
-| Rink and camera | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Missing: net geometry per game side by side, 95 PC puck lift re-read, scroll row updates. |
-| Game modes and options | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Missing: unknown option bits, 94S mode consumers. |
-| Penalty shots and shootout | Shooter pick, approach and shoot test done above. Missing: 94S computer shooter, goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
-| Line changes and energy | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
-| Frame-rate and `d7` | Done above: step source, `d7` scaling, clock steps, PAL handling, RNG per game. Missing: measured overrun rate on hardware, per-frame RNG calls in 94G and 95 PC. |
-| Crowd boost | Done above: 94G `sflags8` bit 1 is always set, so the +2 applies always; 94S and 95 PC use the crowd for sound and graphics only. |
-| Puck physics | Boards, glass and net frame done above. Missing: friction, gravity, puck-glue, post rebounds in game (not measured). |
-| Penalties and injuries | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. Missing: 94S `AddPenalty2` effects. |
-| Player ratings use | Done above (index of readers per rating). Missing: the 95 PC asm modules, numbers for `aioff` / `aidef` in the assignments. |
-| Faceoffs | Done above: winner odds, direction, speed, stance input, computer draw rule, formation tables. Missing: 94G pulled-goalie formation. |
-| 95S physics | Not traced (Lineage "Limits"). |
+| Area | State | Written / missing |
+|---|---|---|
+| Checking and collisions | Partly done | Done above: hit strength, penalty roll, holds, trips, penalty shots. Falls, board and bench checks, fights and `checkint` are done in their own sections. Missing: 94S "harder hitting defenders". |
+| Passing and flip passes | Partly done | Done: speed, receiver choice, flight, lift, drop-pass test, computer pass choice, goalie pass hand-off. Missing: auto-pass, flip-pass input, skater hand-off through the receive assignment. |
+| Shooting (non-one-timer) | Partly done | Done above: wind-up, speed, accuracy, velocity, shot lane and shot-block hooks (95 PC only). Missing: shot sounds, wind-up length in steps. |
+| AI (skaters) | Partly done | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
+| Goalie saves | Partly done | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Missing: 94S save-animation tables side by side, whether the save-attribute tables ever decide a save. |
+| Controls | Partly done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Missing: 94S pad sampling, PC tick rate, goalie C-button behaviour. |
+| Rink and camera | Partly done | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Missing: net geometry per game side by side, 95 PC puck lift re-read, scroll row updates. |
+| Game modes and options | Partly done | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Missing: unknown option bits, 94S mode consumers. |
+| Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Missing: 94S computer shooter, goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
+| Line changes and energy | Partly done | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
+| Frame-rate and `d7` | Partly done | Done above: step source, `d7` scaling, clock steps, PAL handling, RNG per game. Missing: measured overrun rate on hardware, per-frame RNG calls in 94G and 95 PC. |
+| Crowd boost | Done | Done above: 94G `sflags8` bit 1 is always set, so the +2 applies always; 94S and 95 PC use the crowd for sound and graphics only. |
+| Puck physics | Partly done | Boards, glass and net frame done above. Missing: friction, gravity, puck-glue, post rebounds in game (not measured). |
+| Penalties and injuries | Partly done | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. Missing: 94S `AddPenalty2` effects. |
+| Player ratings use | Partly done | Done above (index of readers per rating). Missing: the 95 PC asm modules, numbers for `aioff` / `aidef` in the assignments. |
+| Faceoffs | Partly done | Done above: winner odds, direction, speed, stance input, computer draw rule, formation tables. Missing: 94G pulled-goalie formation. |
+| 95S physics | Not started | Not traced (Lineage "Limits"). |
