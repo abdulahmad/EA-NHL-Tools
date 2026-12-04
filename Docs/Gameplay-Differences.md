@@ -961,6 +961,83 @@ A value `interference_style` of GENESIS, SNES or PC selects:
    assert the call rate against the table; assert that a goalie outside its crease (GENESIS) or flagged (SNES)
    never draws a call.
 
+## Injuries
+
+Scope: how a hit injures a player, what the injury costs, and how long he is out. The fall animations that start it
+are in [Falls, board checks and fights](#falls-board-checks-and-fights). Files: 94G `src/engine/collide94.asm`
+(`FallDown` tail, `setInjuryType`), `src/ui94.asm` (`getFgtbyte`, `chkFgtBit1`), `src/engine/hockey94.asm`
+(`CheckInjury`), `src/engine/scoreboard94.asm` (`reenergizeteam`), `src/engine/setup94.asm` (`ShowInjuryBox`); 94S
+`src/routines/collide/{FallDown,setInjuryType,ResetBench}.asm`, `src/routines/setup/PeriodOver.asm`; 95 PC
+`src/engine/bodycheck/FallDown.c`, `src/engine/pass/checkob.c` (`setInjuryType`), `src/engine/control/findpc.c`
+(`reenergizeteam`).
+
+### The trigger
+
+The check runs only when the player who falls is the puck carrier, so only a hit on the carrier can injure.
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Option | none (always on) | none (always on) | `gameopts` bit 4 (`optbit4`, the name is not in the code) must be set |
+| Not in | highlights | highlights, shootout (`OptPlayMode` = 4) | highlights, penalty shot (`penshotplayer` >= 0) |
+| Clock | must be running | must be running | must be running (`gmode` bit 0 clear) |
+| Hitter | a goalie can injure | a goalie cannot | a goalie can |
+| Fall | `SPAfallback` | `SPAfallback` | `SPAfallback` |
+| Facing | `facedir` & 3 = 0 | `facedir` & 3 = 0 | `facedir` & 3 = 0 |
+| Already out | not `pf2pen` | not `pf2pen` | `pflags2` bit 4 clear |
+| Roll | `randomd0($A0)` <= `impact` | 2 x `randoma8(150)` < `impact` | `randomd0($A0)` <= `impact`, `$C8` if the faller is human (`pflags` bit 3) |
+| Chance | min(1, (`impact` + 1) / 160) | ceil(`impact` / 2) / 150 | min(1, (`impact` + 1) / 160), / 200 for a human |
+| Extra | none | puck loose, hitter's speed reversed and halved | `CanRemovePlayer` (a replacement must exist) |
+
+Code. The 94S comment calls the roll "random 0-298" and the test is `sbc impact ; bpl` (no injury if the roll is
+at or above `impact`). 95 PC has a second route: the puck object (`h->SCnum == 0Eh`) hits a player from the side
+(directions 3 or 7), the same gates apply, and the roll is `randomd0($C8 or $A0)` <= `$14`, with
+`AddPenalty2(h, 0xA)` on the puck. The decompiled frame test for that route reads
+`h->frame > 0x44F || h->frame > 0x467`, which would make the second clause dead; the header comment says "outside
+its 450h-467h frames". Listed in [Unverified / open](#unverified--open).
+
+### The penalty on the hitter
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Hitter is a goalie, or penalties off | `AddPenalty2($14)`, the `PenNoText` stoppage | `AddPenalty2($16)` (`PenNoText2`) | `AddPenalty2(0xA)` |
+| Penalties on, skater hitter | roughing (`$12`) plus `Stop4Pen` | `PenRoughing2` (`$14`) plus `Stop4Pen` | `0x17` if the hitter faces the faller from behind (both facing within 2 of the hitter's `facedir`), else `9`; both need room in the hitter's box (`PBnum` < 8) and a removable hitter; then `Stop4Pen` for the free slots |
+| Option tested | `OptPen` | `OptPen` | `gameopts` bit 0 (`optbit0`, unnamed in the code; presumably the penalties switch) |
+
+Code. 94G and 94S start `InjCntDown` = 4 (seconds); 94G `CheckInjury` runs once a second and, at zero, shows the
+injury box (`ShowInjuryBox`: "Injury to:" + player + "Out for period" or "Out for game"). 95 PC posts a game-log
+event (`PostInjuryEvent`: side, number, kind, minutes and seconds into the period) and removes the player from the
+lines (`RemoveFromLines`); the on-screen box in 95 PC was not read.
+
+### Severity and return
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Status set | `tmpdst` = `$FFFD` (period) or `$FFFC` (game) | `TMPDOUT` (`$FFFD`) or `TMPDINJGAME` (`$FFFC`) | -3 (period) or -4 (game) |
+| Game injury when | the hitter's `fighting` byte (checking field, even, 0-14) is 6, 10, 12 or 14 | 1 time in 8 (`randoma8(7)` = 0) | `randomd0(roster byte `+0Fh` + 8)` > 6 and `lastimpact` > `$2D` |
+| Sound, crowd | sfx `$0D`, crowd +`$12C`, excite +`$1E`, screen locked on him | stream sound 4, crowd +`$12C` (held 60 frames), excite +30, screen locked | sfx `A1h`, crowd +300 (cap 1000), excite +30, screen locked |
+| Back after the period | `reenergizeteam` turns `$FFFD` into bench (`$FFFE`); `$FFFC` stays out | `PeriodOver` turns `TMPDOUT` into bench; `TMPDINJGAME` stays out | `reenergizeteam`: -3 goes to bench; -4 stays out |
+| Replacement | from the `sublist` (the "replace injured or penalized players" loop in `collide94.asm`) | `TryAddPlayerToList` / `SetPlList` skip `TMPDOUT` and `TMPDINJGAME` | `findpc.c` list builder skips `tmpdst` <= -3 |
+| Reset by | intermission (`SetupTeamForIntermission`) | period change | period change (see Unverified for the caller) |
+
+Code. In 94G the severity depends on the hitter's rating field, the only deterministic rule; in 94S it is a flat
+one in eight; in 95 PC it depends on the injured player's own roster byte and on the force of the last collision.
+The 94G `getFgtbyte` / `chkFgtBit1` test is `fighting / 4` = 0 gives a period injury, 3 gives a game injury and 1 or
+2 gives a game injury only when bit 1 of the byte is set (6 and 10); the source comment lists "2, 6, A" but 2 gives
+0 and exits first.
+
+### Option spec: injury style
+
+A value `injury_style` of GENESIS, SNES or PC selects:
+
+1. **Trigger:** the three rolls above; SNES shootout and goalie-hitter exclusions; PC option bit and
+   `CanRemovePlayer`.
+2. **Hitter's penalty:** per the table (the 95 PC "from behind" rule is PC only).
+3. **Severity:** GENESIS from the hitter's checking field, SNES 1/8, PC from roster byte and `lastimpact`.
+4. **Return:** all three bench a period injury at the next period and keep a game injury out; the port only needs
+   one rule if the status value is a shared enum.
+5. **Test:** seeded RNG, 10,000 carrier falls per style; assert the injury rate at `impact` 20, 40 and 60 against
+   the table, that a goalie hitter injures only in GENESIS and PC, and that a game injury never returns.
+
 ## Penalty table (94G)
 
 `Penaltylist` (`src/tables94.asm`) gives each penalty a slow-down time (half seconds) and a minutes byte; the
