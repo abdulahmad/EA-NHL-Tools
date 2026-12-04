@@ -2141,7 +2141,10 @@ Code. 94G and 94S share a rink. 95 PC's is 24 units wider and 34 shorter, with b
 in; the code has no per-axis scale factor, so x and y are the same unit. The lineage page's conversion to feet
 (3.20 / 2.98 for 94G, 3.76 / 2.64 for 95 PC units per foot) comes from dividing these by a 200 x 85 ft rink and is
 only a description. The 94G constants `goalline` (176) and the `$108` goal-line y give the same 264 as `Blueline` + 176.
-Not compared: the net position and size (the goal-mouth numbers are in [Net frame and goal mouth](#net-frame-and-goal-mouth-checkgoal)).
+Net position: the nets are objects 12 and 13, put back at each faceoff at x 0, y +/-`$10C` (268) in 94G
+(`logic94.asm` lines 6049-6058) and 94S (`puckfaceoff2.asm` lines 134-139) and y +/-`0xEC` (236) in 95 PC (`puckfaceoff.c`
+lines 239-244), 4 units behind the goal line in all three; `checkgoal` measures from that object. Size: see
+[Net frame and goal mouth](#net-frame-and-goal-mouth-checkgoal).
 
 ### Projection to the screen
 
