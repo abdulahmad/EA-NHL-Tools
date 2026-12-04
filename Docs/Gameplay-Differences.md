@@ -2293,6 +2293,26 @@ puck in the neutral zone with the team in possession, draw 1000 winger spots, an
 the rows above for each style.
 
 
+### 94S play mode consumers (`OptPlayMode`)
+
+`OptPlayMode` is 0 for Regular Season, 2 or another non-zero value for the playoff modes, and 4 for Shootout
+(`ram94s.asm`; the code tests `0`, `2`, `4`). Every reader found by `grep OptPlayMode` in `src/`:
+
+| Reader | Effect |
+|---|---|
+| `FallDown.asm` line 266 | no fall-back injury in shootout mode (4) |
+| `ResetClock.asm` line 14 | overtime period (`gsp` 3 or more) is 300 s only in mode 0; in every other mode the normal period length is kept (so playoff and shootout setups do not shorten it) |
+| `puckfaceoff2.asm` line 84 | no period-start song in shootout mode |
+| `InitCrowdExcite.asm` line 9 | crowd excitement stage 0 for mode 0 and 4; stage 1 for the playoffs, stage 2 from round 2 and stage 3 from round 3 (`playoffRoundIdx`) |
+| `clockcont_0.asm` lines 60 and 137 | the cup scene (everyone gets `astanley`) is skipped in mode 0; line 137 treats mode 0 as game over |
+| `updatepwrplay.asm`, `printscores1.asm`, `setsortcords.asm` | mode 4 hides the power-play box and uses the shootout scoreboard and object list |
+| `demoread.asm` | mode 4 with pad teams assigned allows pause from any assigned pad |
+| `DoHiLights.asm`, `NewTicker3.asm`, `StartPer.asm`, `ReplayMode.asm`, `Opening.asm`, `BadPasswordPrompt.asm` | playoff screens, ticker and password flow (not gameplay) |
+
+Code. For play itself the modes differ in three ways: injuries are off in a shootout, overtime is 300 s only in a
+regular-season game, and the crowd excitement stage rises through the playoff rounds. 95 PC keeps per-mode state in
+`gamemode` instead; its own overtime rule is the `fullot` bit.
+
 ### Net geometry (puck against the net)
 
 Files: 94G `src/engine/collide94.asm` (`checkgoal`, line 1090; puck radius from `setup94.asm` `.list`); 94S
@@ -2446,7 +2466,7 @@ routine then takes him back. The 94G and 95 PC equivalents (if any) were not tra
 - **Phase 2, rink and camera:** the 94S `updatescroll` row logic (graphics only) was not re-read; the 95 PC lift is settled (the `find3d` flip constant and horizontal offsets are settled in [Projection to the screen](#projection-to-the-screen)); 95 PC `yleader` for the referee case.
 - **Phase 2, timing and random:** the real frame rate of a Genesis or SNES frame that overruns (a measurement); 94S `randomd0s` and 94S `RandomWord` call counts per frame (read: `Gameloop` calls it once unconditionally and once in the song check); whether 94G and 95 PC call `randomd0` every frame; 95 PC `randomd0s`; the PC timer rate is from the PIT divisor in `InstallTimer` (not run).
 - **Settled, 95 PC `gameopts` bits 0, 4 and 5:** bit 0 has many consumers and is the penalties switch (`AddPenalty.c` line 19 returns when it is clear; `Bcheck.c`, `FallDown.c`, `QuickShotChk.c`, `checkob.c` line 485 and the asm tests at `bodycheck.asm` 733 / 832, `checking.asm` 332, `penalty.asm` 94 / 1965). Bit 4 is read only in `FallDown.c` (lines 130, 171: the injury branch needs it set) and `bodycheck.asm` lines 562 and 700, so it gates injuries (the dialog name is not in the code). Bit 5 is written and read by the three dialogs (`ExhOptsToBits`, `LeagueOptsToBits`, `ModeOptsToBits`) and has no `test` or `bt` in the C or asm (the asm only copies `gameopts` as a dword), so it has no effect in play that could be found.
-- **Phase 2, modes and options:** which boxes the 95 PC mode dialog (as opposed to the exhibition dialog) edits; 94S `OptPlayMode` consumers and the 94S series-length mechanism (not read); 95 PC mode state `exhstate` / `postate` contents.
+- **Phase 2, modes and options:** which boxes the 95 PC mode dialog (as opposed to the exhibition dialog) edits; the 94S series-length mechanism (not read); 95 PC mode state `exhstate` / `postate` contents.
 - **Phase 2, goalie decisions:** whether the 94G `HVcount` test is evenly distributed; the 94S computer goalie's "stack right / left" use.
 - **Phase 2, faceoff stance and formations:** the 94G `.ptab` goalie slot (y -250) versus the 94S table is identical by value; none left for `ReturnGoalies`.
 - **Settled, 95 PC `chk4pass` limits:** the C in `checkob.c` is a same-size draft of the EXE function (`NHL95PC/C_PROGRESS.md`: "881 vs 881, every statement in place; register picks only"), so the constants `0xAC` and `0xEB` come from code that recompiles to the EXE's size with only register differences, which is the cross-check against the asm.
@@ -2471,7 +2491,7 @@ the top.
 | Goalie saves | Done (sprites aside) | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Save start and direction rules side by side (94S, 95 PC). 94G `goaliesave` read line by line. Missing: the save sprites. |
 | Controls | Done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Done: 94S pad sampling, PC tick rate, goalie buttons. |
 | Rink and camera | Done (rendering aside) | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Net geometry done and re-checked against the code (see [Net geometry](#net-geometry-puck-against-the-net)). Missing: the 94S scroll row updates (rendering only). |
-| Game modes and options | Partly done | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Missing: unknown option bits, 94S mode consumers. |
+| Game modes and options | Partly done | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Option bits and 94S mode consumers done. Missing: the 94S series-length mechanism, 95 PC mode-state contents. |
 | Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Computer shot decision done above. Missing: goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
 | Line changes and energy | Partly done | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
 | Frame-rate and `d7` | Partly done | Done above: step source, `d7` scaling, clock steps, PAL handling, RNG per game. Missing: measured overrun rate on hardware, per-frame RNG calls in 94G and 95 PC. |
