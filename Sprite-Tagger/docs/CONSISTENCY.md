@@ -972,7 +972,7 @@ On the 18 fitted sprites the means are:
 | old (fit6r, untouched pose) | 0.290 | 0.794 |
 | new (joint refit) | 0.253 | 0.813 |
 
-Both means improve, so `data/model_old_95pc.json` is the refit. The viewer still has a mesh for those 18 frames only.
+Both means improved. The viewer then held this joint refit, for those 18 frames only. The root-pitch fit below replaces those meshes.
 
 | frame | old wrong | old IoU | new wrong | new IoU |
 |---|---|---|---|---|
@@ -995,7 +995,53 @@ Both means improve, so `data/model_old_95pc.json` is the refit. The viewer still
 | 328 | 0.281 | 0.778 | 0.223 | 0.809 |
 | 369 | 0.182 | 0.896 | 0.150 | 0.920 |
 
-Frame 288 kept the old pose. Frame 289's IoU fell by 0.003 while wrong-colour improved; the acceptance window allows 0.003. Frame 306 keeps both legs and both hands up beside the head (wrists within 1 px of the cuffs). Picture: `docs/joints95/04_model_old_vs_new.png`.
+In that joint refit, frame 288 kept the old pose. Frame 289's IoU fell by 0.003 while wrong-colour improved; the acceptance window allows 0.003. Frame 306 keeps both legs and both hands up beside the head (wrists within 1 px of the cuffs). Picture: `docs/joints95/04_model_old_vs_new.png`.
+
+### Root pitch
+
+`scripts/fit_joints95.py` fits one root pitch per animation step, shared by that step's facings, from −90° (face up) to +90° (face down). Bone lengths and radii stay at the Nov 2026 model. A facing keeps its own limb angles when that still meets the side-view body axis. On a lying frame whose own legs still point at the ice, the legs follow the shared pose, because the leg joints are not parented to `lean`. The stick is the joint-refit stick, in the same 3D place.
+
+The score is the same wrong-colour share and silhouette IoU, plus the side-view body-axis error in degrees (head to the ankles). North and south add no axis term. An upright body on a lying frame fails that term even when the end-on silhouette matches.
+
+On the same 18 sprites, against the joint refit above:
+
+| | wrong-colour | silhouette IoU | side-view axis error |
+|---|---|---|---|
+| old (joint refit) | 0.258 | 0.807 | 25.6° |
+| new (shared root pitch) | 0.338 | 0.765 | 6.1° |
+
+The silhouette means are worse. The axis mean is the point of the change: frame 306 goes from 89.4° to 9.0° (root pitch +90°) and frame 290 from 77.7° to 4.3° (root pitch −90°). `data/model_old_95pc.json` holds these poses. Sheets, each at most 1000 px wide: `docs/tilt/`.
+
+| frame | old wrong | old IoU | old axis | new wrong | new IoU | new axis | root pitch |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.227 | 0.886 | 10.0° | 0.204 | 0.891 | 5.9° | +25° |
+| 5 | 0.219 | 0.868 | 19.9° | 0.293 | 0.813 | 7.9° | +25° |
+| 10 | 0.335 | 0.793 | 14.8° | 0.385 | 0.737 | 10.9° | +25° |
+| 15 | 0.372 | 0.733 | 8.7° | 0.434 | 0.674 | 10.2° | +25° |
+| 20 | 0.378 | 0.750 | 8.4° | 0.502 | 0.768 | 6.2° | +25° |
+| 25 | 0.414 | 0.700 | 6.3° | 0.378 | 0.724 | 6.4° | +25° |
+| 30 | 0.297 | 0.795 | 12.1° | 0.372 | 0.761 | 5.3° | +25° |
+| 35 | 0.254 | 0.814 | 5.9° | 0.269 | 0.822 | 6.0° | +25° |
+| 184 | 0.229 | 0.817 | 14.3° | 0.232 | 0.755 | 6.5° | +5° |
+| 288 | 0.196 | 0.858 | 23.8° | 0.263 | 0.840 | 2.4° | −50° |
+| 289 | 0.165 | 0.828 | 55.3° | 0.200 | 0.829 | 6.7° | −70° |
+| 290 | 0.246 | 0.772 | 77.7° | 0.640 | 0.514 | 4.3° | −90° |
+| 304 | 0.260 | 0.808 | 33.5° | 0.323 | 0.788 | 0.7° | +50° |
+| 305 | 0.296 | 0.790 | 72.9° | 0.416 | 0.745 | 13.0° | +80° |
+| 306 | 0.233 | 0.793 | 89.4° | 0.603 | 0.575 | 9.0° | +90° |
+| 312 | 0.157 | 0.799 | 3.9° | 0.171 | 0.815 | 5.5° | +50° |
+| 328 | 0.223 | 0.809 | 3.4° | 0.241 | 0.798 | 2.0° | +50° |
+| 369 | 0.150 | 0.920 | 0.8° | 0.160 | 0.917 | 0.8° | −19° |
+
+Held out the east facing, fit the other facings of that step, then scored the east sprite. The held-out frame's own pixels are not in the fit.
+
+| step | frame | old wrong | old IoU | old axis | new wrong | new IoU | new axis |
+|---|---|---|---|---|---|---|---|
+| SPAglide step 0 | 10 E | 0.335 | 0.793 | 5.6° | 0.575 | 0.703 | 0.6° |
+| SPAfallfwd step 0 | 312 E | 0.157 | 0.799 | 4.1° | 0.654 | 0.569 | 3.4° |
+| SPAfallfwd step 2 | 314 E | 0.887 | 0.169 | 89.6° | 0.692 | 0.459 | 10.3° |
+
+Frame 314 has no pose of its own. The held-out row turns the pose fit without 314 onto the east sprite. The review sheet `docs/tilt/frame_314_side_of_306.png` turns frame 306's shipped pose onto that same sprite: wrong-colour 0.633, IoU 0.536, axis 9.2°, against the joint-refit pose at 0.887 / 0.169 / 89.6°.
 
 Held-out frames (not in the 18; the old file has no pose for them, so both columns are a fresh pose fit of the same shape, one driven by colour only and one also by the joints): 2, 64, 96, 144, 160, 200, 272. Frame 40 has no direction tag, so it was not used. Means: colour only 0.424 / 0.705, with joints 0.412 / 0.704. The joint term did not move the upright frames; on the fall (272) wrong-colour went from 0.680 to 0.593 and IoU from 0.484 to 0.480.
 

@@ -2,8 +2,9 @@
 """Sprite vs old model vs joint-refit model, and the viewer export.
 
 Renders with the stick, in Abdul's 95 PC palette (one medium shade per part).
-Sheets are at most 1000 px wide. Replaces data/model_old_95pc.json only when
-fit_joints95.json says the refit wins on both wrong-colour and silhouette IoU.
+Sheets are at most 1000 px wide. Replaces data/model_old_95pc.json when
+fit_joints95.json wins on wrong-colour and silhouette IoU, or when the
+side-view body-axis error improves (the root-pitch fit).
 """
 import os, sys, json, math
 import numpy as np
@@ -128,10 +129,10 @@ def export(fit):
                             round(float(b[0]), 1), round(float(b[1]), 1), round(float(b[2]), 1), int(c_)])
         models[str(f0)] = pts
     doc['about'] = (
-        'Viewer mesh for Views > Model. The Nov 2026 shape (fit6r.json bone lengths and radii) '
-        'with poses refit on the joint centres in data/joints95.json. A frame keeps the old pose '
-        'when the new one is not within 0.003 on both scores and better on one. The stick is the '
-        'Nov 2026 stick. 18 sprites, 0-based frame numbers. Means are in docs/CONSISTENCY.md.'
+        'Viewer mesh for Views > Model. The Nov 2026 shape (fit6r.json bone lengths and radii). '
+        'One root pitch per animation step, from -90 to +90 degrees, scored on the side facings '
+        '(data/fit_joints95.json). The stick is the Nov 2026 stick. 18 sprites, 0-based frame '
+        'numbers. Means and the body-axis error are in docs/CONSISTENCY.md. Sheets are in docs/tilt/.'
     )
     json.dump(doc, open(path, 'w'), separators=(',', ':'))
     open(path, 'a').write('\n')
@@ -139,13 +140,14 @@ def export(fit):
 
 def main():
     fit = json.load(open(os.path.join(ROOT, 'data', 'fit_joints95.json')))
-    if not fit['beats']:
+    if fit.get('beats'):
+        im = sheet(fit)
+        path = os.path.join(ROOT, 'docs', 'joints95', '04_model_old_vs_new.png')
+        im.save(path)
+        print(path, im.size)
+    if not (fit.get('beats') or fit.get('axis_beats')):
         print('refit does not beat the old model; viewer file left unchanged')
         return
-    im = sheet(fit)
-    path = os.path.join(ROOT, 'docs', 'joints95', '04_model_old_vs_new.png')
-    im.save(path)
-    print(path, im.size)
     export(fit)
 
 if __name__ == '__main__':

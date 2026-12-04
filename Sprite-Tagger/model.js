@@ -1,6 +1,6 @@
 /* Sprite Tagger: 3D model viewer (Views > Model). 95 PC skater meshes playing every 95 PC SPA.
-   Data: data/model_old_95pc.json. Shape is the Nov 2026 template; poses on the 18 fitted sprites were
-   refit on the joint centres in data/joints95.json (scripts/fit_joints95.py). Goalies still have no mesh.
+   Data: data/model_old_95pc.json. Shape is the Nov 2026 template. The 18 fitted sprites share one
+   root pitch per animation step (scripts/fit_joints95.py). Goalies still have no mesh.
    Read only: nothing here changes tags, pixels or sub-zones. */
 const MV={data:null,spa:0,dir:4,i:0,play:null,yaw:null,drag:null,speed:1,big:true,sprite:true,acc:0,last:0};
 const MV_DIRS=['N','NE','E','SE','S','SW','W','NW'];
@@ -58,7 +58,7 @@ function mvDraw(){const cv=$('#mvcv');if(!cv)return;const D=MV.data,ctx=cv.getCo
   else{const big=MV.big,scale=big?8:1,W=big?cv.width:52,H=big?cv.height:52;
     const img=mvRender(ctx,pts,yaw,D.squash,scale,W/2,H-(big?130:6),W,H);
     if(big)ctx.putImageData(img,0,0);else{const o=document.createElement('canvas');o.width=W;o.height=H;o.getContext('2d').putImageData(img,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(o,(cv.width-W*8)/2,(cv.height-H*8)/2,W*8,H*8)}
-    ctx.fillStyle='#ddd';ctx.font='bold 14px system-ui,sans-serif';ctx.fillText('joint refit, view '+Math.round((yaw%360+360)%360)+'\u00b0',10,20);
+    ctx.fillStyle='#ddd';ctx.font='bold 14px system-ui,sans-serif';ctx.fillText('95 PC, view '+Math.round((yaw%360+360)%360)+'\u00b0',10,20);
     info='<p>Pose fitted to this sprite (facing '+MV_DIRS[D.fit_facing[String(fr)]]+'); turn it to see it from other sides.</p>'}
   $('#mvcap').innerHTML='<b>'+q.name+'</b>'+(q.id!==q.name?' ['+q.id+']':'')+' frame '+(MV.i+1)+' / '+f.length+(fr!=null?' &middot; #'+fr:'')+' &middot; '+(t[MV.i]!=null?Math.abs(t[MV.i])+' ticks':'')+' &middot; facing <b>'+MV_DIRS[MV.dir]+'</b>';
   $('#mvinfo').innerHTML=info;
