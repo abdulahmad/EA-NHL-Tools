@@ -163,6 +163,7 @@ def measure(f, x, stick, d, off, extra=None, drop_stick=False):
     if drop_stick:
         parts = [q for q in parts if 'stick' not in q['name']]
     if extra:
+        tmpl.dress_goalie(parts)
         parts = list(parts) + list(extra)
     shifts = W.apply(parts, d, ax, ay, off, lab.shape, f)
     pts = np.concatenate([q['pts'] for q in parts])
@@ -501,6 +502,7 @@ def goalie_viewer(fit, pal):
     parts, Jn, _p = tmpl.build(x, 0.55, None)
     body = [q for q in parts if 'stick' not in q['name']]
     Z.decorate(body)
+    tmpl.dress_goalie(body)
     parts = body + tmpl.goalie(Jn, _p, 0.55)
     proj = _view_proj(55, 16)
     samp = np.stack([proj(p) for p in np.concatenate([q['pts'] for q in parts])[::5]], 0)
@@ -560,8 +562,11 @@ def main():
     shade_path = os.path.join(REPO, 'sprite-textures', 'templates', 'derived', 'shade_v4.png')
     print('shade occupancy', Z.write_shade(shade_path))
     old_scores = {int(r['frame']): dict(r['new']) for r in fit['frames']}
-    print('goalie stance', flush=True)
-    fit['goalie_x'] = fit_goalie(fit).tolist()
+    if fit.get('goalie_fitted'):
+        print('goalie stance kept', flush=True)
+    else:
+        print('goalie stance', flush=True)
+        fit['goalie_x'] = fit_goalie(fit).tolist()
     wrongs, ious = [], []
     for i, r in enumerate(fit['frames']):
         f, d = int(r['frame']), int(r['dir'])
