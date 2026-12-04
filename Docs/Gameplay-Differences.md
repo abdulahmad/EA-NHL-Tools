@@ -803,12 +803,61 @@ above. `passspeed` below is the wind-up value that `doshot` turns into the shot 
 | `passspeed` grows | by `d7` per call while the counter is under $10 | by `d7` per call while the counter is under $10 | by 1 per call while the counter is under 8 |
 | Release of the shoot button | swings through from the current frame | same | same (mirrored frame, 14 - counter) |
 | Weak shooter | `shotspd` under $14: swings automatically once the counter passes 8 | not found | `shotspd` under 10: swings once the counter passes 4 |
-| Fake shot | none | none | Releasing B or A before counter 10 aborts: no shot, fake animation |
+| Fake shot | none | none | A new press of B or A before counter 10 aborts: no shot, fake animation |
 | In-close top shelf | `prepshot`: a high aim (`passdir` 0, 1 or 7) with the puck at depth $D8 or more sets `sflags5` bit 4; `puckvzadj` then lifts the shot (not for one-timers) | not found | not found |
 
 Code. The counter units differ (94G and 94S step 4 per animation frame, the 95 PC header counts frames), so the
-numbers are not comparable without the animation timing; the wind-up length in game steps is open. The in-close
+numbers are not comparable without the animation timing; [the next subsection](#wind-up-length-in-game-steps-and-shot-sounds) converts them to steps. The in-close
 top-shelf search was by name (`puckvzadj`) in the 94S and 95 PC trees.
+
+
+### Wind-up length in game steps and shot sounds
+
+Files: 94G `src/engine/logic94.asm` (`ShotMode`, `doshot`, `updateanim`), `src/frames94.asm` (`SPAshotf`); 94S
+`src/routines/logic/controls/ShotMode.asm`, `puck/doshot.asm`, `display/updateanim.asm`, `src/data/frames94s.asm`
+(`SPAshotf`), `PuckSfx`; 95 PC `src/engine/puckphys/ShotMode.c`, `src/engine/pass/dopass.c` (`doshot`),
+`src/engine/control/findpc.c` (animation step), `src/data/engine/frames.asm` (`SPAshotf`).
+
+The counters in [Wind-up and release](#wind-up-and-release) are different units for the same animation: one animation
+entry is 4 `SPAnum` bytes in 94G and 94S and 2 in 95 PC. Each entry of the forehand shot animation has a time of 4. The
+animation counter `SPAcnt` loses one per step (94G and 94S: `d7` or `timestep`, which is 1 on a step that is not late; 95 PC:
+`--SPAcnt`) and the entry changes when it goes below zero, so a time of 4 lasts 5 steps. At 60 steps a second:
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Entries before the shot is taken | 7 (`SPAnum` `$1C`) | 6 (`$18`); entries 5 and 6 have time 0 and last one step each | 7 (`SPAnum` 14) |
+| Steps from the press to the shot, button held | 35 (0.58 s) | 22 (0.37 s) | 35 (0.58 s) |
+| Steps in which shot power grows | 20 (first 4 entries; `d7` added per step) | 20 | 20 (+1 per step) |
+| Release after k entries (k = 0 to 3) | the animation jumps to `$1C` - `SPAnum`; the shot is taken after about 10 k steps in all (k = 0 is at once, 1 is 10, 2 is 20, 3 is 30) | the same jump, clamped at `$18`: the shot is taken at once for k = 1 and 2 to 3 steps later for 2 and 3 | `SPAnum` set to 14 - `SPAnum`, but see the fake shot: B or A pressed before entry 5 aborts instead; a C release only jumps while `SPAnum` is under 8 |
+| Weak shooter (swings on its own) | `shotspd` under `$14`: at entry 3, 30 steps in all | none | `shotspd` under 10: at entry 3, 30 steps in all |
+| After the shot is taken | `pfalock`; the follow-through finishes the animation | the same | the same |
+
+Code. In steps the three games have the same wind-up (35 steps, 20 of them counting power) except 94S, whose last two
+entries take one step each, so its shot comes 13 steps (0.22 s) sooner. The 94G and 95 PC numbers match to the step, which
+the different counters ($1C against 14) hid. The 94S comparison is by the data in `frames94s.asm` and `updateanim.asm`;
+it assumes `timestep` is 1 on an on-time step. The fake-shot input in 95 PC is a new press of B or A (the code tests
+`regd1`, the new presses), not a release; the first table row of [Wind-up and release](#wind-up-and-release) is corrected to say so.
+
+Shot sound. Each game picks the shot sound inside `doshot`:
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Shooter has no puck (and not a one-timer) | `SFXshotwiff` (`$05`) | code 7 | `0x99` |
+| Forehand | `SFXshotfh` (`$18`) + variant | code 1; code 2 when the power (`passspeed`, backhand cut included) is 30 or more | `0xAA`, or `0x9A` when slow |
+| Backhand | `SFXshotbh` (`$14`) + variant (power cut by 1/4 first) | code 1 (power cut by 1/4 first), code 2 on 30 or more | `0xAA` (power cut by 1/4 first for backhand and one-timer backhand), `0x9A` when slow |
+| Variant or slow test | variant 0-3 = max(0, 3 - `passspeed` / 16) after the energy and rating scaling; 0 above 47 | none; loudness and pitch come from the puck velocity (`PuckSfx`) | slow = 3 - `passspeed` / 16 above 0, i.e. `passspeed` under 48 after scaling |
+| Pass sound for comparison | `SFXpass` (`$10`) + variant by `puckvz` | `PuckSfx` from `dopass` | `0x9A` when `3 - passspeed / 16` is above 0 (`dopass.c`) |
+
+Code. The variants are real differences only for very weak shots: in 94G a variant above 0 needs `passspeed` under 48
+after the scaling, which only a tap-released shot of a weak shooter reaches. The decompiled 95 PC code sets `snd` to
+`0xAA` in both branches of the backhand test; that is kept as read (DRAFT status in the header).
+
+The start power is 15 (`$F`) in all three (`SetShotMode`), so power before scaling runs 15 to 35. The 94S "hard" sound (30 or
+more) needs 15 growing steps for a forehand and 20 for a backhand (75 % of 35 is 26, so a backhand never reaches it).
+
+Option spec addition: `shot_timing_style` = `94s` shortens the wind-up to 22 steps; `94g` and `95pc` use 35 and the
+weak-shooter swing at 30. The sound IDs follow the same switch. **Test:** hold the shoot button with a shooter of
+`shotspd` 20 and count steps to the shot: 35, 22, 35. With `shotspd` 5 count 30, 22, 30.
 
 ### Shot speed
 
@@ -2074,8 +2123,7 @@ a shot frame within 80 and none for a shooter on the defender's own team; with `
 - **94S `AddPenalty2` effects** (the 94S penalty lengths are read above).
 - **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
 - **`puckdist2` scale in 94S**; (95 PC `pad1dev` = mouse and auto-pass: settled in [Who starts a pass](#who-starts-a-pass-and-automatic-passes); `chk4pass` is written up above).
-- **Wind-up length in game steps** per game (animation timing), and the `passspeed` start value ($F per the lineage page, not re-read here).
-- **Shot sounds and the 94S `ShotMode` weak-shooter rule** (none found).
+- **Wind-up length and shot sounds:** settled in [Wind-up length in game steps and shot sounds](#wind-up-length-in-game-steps-and-shot-sounds); the start power is 15 in all three. The 94S wind-up assumes `timestep` is 1 per step. The weak-shooter rule does not exist in 94S (checked in `ShotMode.asm`).
 - **94S icing wave-off** trigger (the `updateplayers.asm` loop entry).
 - **Icing faceoff spot** in 94S and 95 PC.
 - **Timeout in 95 PC:** only a text and label search of `src/` was done.
