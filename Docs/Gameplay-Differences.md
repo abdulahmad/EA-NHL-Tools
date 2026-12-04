@@ -2713,8 +2713,10 @@ found).
 - **Phase 2, shootout:** (the 94S computer shooter uses `chk4shot` / `assshoot`, see [Computer shot decision](#computer-shot-decision-chk4shot-compshoot)); (settled: `BA_Skater_Offset` does not repeat the shooter, see [Shootout scoring](#shootout-scoring-and-the-shooter-order)); which `gmode2` bit marks a shootout (`SetupStart` sets bit 0, `ShootoutShootCheck` tests bit 1).
 - **Phase 2, saves and faceoffs:** (settled for 94G: the save-attribute sum (`d1` = attribute + 15) and the frame-table value (`d0`) in `puckgoalie` are
   dead; both registers are overwritten before any read on every path, `.bounceoff` and `.chkanim`, `collide94.asm` lines
-  2262-2340; every touch is a save, the outcome set by `shotspd` and the puck speed); (`goaliesave` for 94S and 95 PC is compared in [When the computer goalie starts a save](#when-the-computer-goalie-starts-a-save-side-by-side)); the 95 PC roster byte
-  `+13h` as the faceoff rating (the 95 PC rating list has a Faceoffs entry and the `Endfaceoff` header names it; the record layout is not mapped); how the stance value (0, 8, `$10`)
+  2262-2340; every touch is a save, the outcome set by `shotspd` and the puck speed); (`goaliesave` for 94S and 95 PC is compared in [When the computer goalie starts a save](#when-the-computer-goalie-starts-a-save-side-by-side)); (settled: the 95 PC 14h-byte attribute record, read in order by `setplayer`, `goal.asm` lines 850-1040, is 0 `handed`,
+  1 `legspd`, 2 `legstr`, 3 `weight`, 4 `shotspd`, 5 `checking`, 6 `stickhand`, 7 `shotacc`, 8 skipped, 9 `passacc`, 0Ah `aioff`,
+  0Bh `aidef`, 0Ch `aggress`, 0Dh `endurance`, 0Eh `spodds`; bytes 0Fh-12h are not loaded into the object and 13h is read only
+  by `Endfaceoff`, so it is the Faceoffs rating); how the stance value (0, 8, `$10`)
   is set from input; (settled: 94S `a2touchpuck` after the drop records the touch only, no possession).
 - **Phase 2, fatigue:** settled except a run check of the 94S energy-to-speed index (`Mul16x8U`, read in
   `playeracc.asm` lines 115-138); 94S Auto changes lines for human teams and the `CompLine` tables are compared in
