@@ -733,7 +733,7 @@ starts:
 
 The pass height is not an input. Each game's `dopass` computes the lift from the pass itself (see
 [Pass speed, receiver and flight](#pass-speed-receiver-and-flight)), so there is no flip-pass button or double-tap. The
-puck-flip word `puckflip` is the sprite flip bit of the puck, not a pass type.
+routine `puckflip` (94G `logic94.asm`) starts the puck's spin animation (`SPApflip`, called from `checkgoal` and `wallcoll`), not a pass type.
 
 | Input detail | 94G | 94S | 95 PC |
 |---|---|---|---|
