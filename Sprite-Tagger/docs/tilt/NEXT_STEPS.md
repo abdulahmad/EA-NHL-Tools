@@ -131,7 +131,9 @@ If the bounded warp still leaves a zone over 2 px, the base is wrong and the bas
 
 ## Rig and a skinned mesh, before the equipment shapes
 
-Not built yet. The body is still separate tapered tubes. With the arms out, a tube starts at the shoulder and the chest does not follow it, so the shoulder reads as a pill stuck on the torso. Abdul wants a standard humanoid rig and one skinned mesh. This is the smallest version that keeps the current pipeline: the texture wrap stays non-wavy, and the 1–2 px boundary test stays the number that accepts a frame.
+Built. The body is one rest-pose mesh with a clavicle, linear blend skinning, and dual-quaternion skinning only where a joint pinches. UV is taken from the rest pose, so a stripe stays straight there. The warp cap is still 2 px. Equipment is still rigid on its joint; the shapes below are still step 6.
+
+The notes that follow are the specification of that build. With the arms out, a separate tube used to start at the shoulder and the chest did not follow it. The skin is what closes that join. The texture wrap stays non-wavy, and the 1–2 px boundary test stays the number that accepts a frame.
 
 **Where it goes.** After step 5 (the shared arm base and the 2 px warp) and before the equipment shapes in step 6. The skinned surface is the base those shapes attach to. Doing the shapes first would parent them to the tubes and then move the surface under them. The wrap-seam shift in step 6 stays after the skin, because the seam is measured on the surface that ships.
 

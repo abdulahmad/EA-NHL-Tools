@@ -266,7 +266,7 @@ def _fit_group(poses, views, offs, upright, old_scores):
             if not FJ.anatomy_ok(z):
                 return False
             for a, cap in zip(sleeve_angle(z), sleeves[f]):
-                if a > max(40.0, cap) + 0.05:
+                if a > max(tmpl.SHOULDER_CONE, cap) + 0.05:
                     return False
             ds = _joint_ds(z, f, d, off(f))
             base = joints[(f, d)]
@@ -286,21 +286,23 @@ def _fit_group(poses, views, offs, upright, old_scores):
     if not ok(angles) or new_loss > base_loss - 0.15:
         return poses, 'angles kept  %.1f' % base_loss
     trial = {f: pose_for(angles, f) for f in frames}
-    if upright:
-        def mean(ps):
-            w = i = 0.0
-            for f, d in views:
-                st = FJ.solve_stick(ps[f], f, d)
-                m = metrics(ps[f], st, f, d, off(f))
-                w += m['wrong']
-                i += m['iou']
-            n = max(1, len(views))
-            return w / n, i / n
-        ow = np.mean([old_scores[f]['wrong'] for f in frames if f in old_scores])
-        oi = np.mean([old_scores[f]['iou'] for f in frames if f in old_scores])
-        nw, ni = mean(trial)
-        if nw > ow + 0.02 or ni < oi - 0.02:
-            return poses, 'upright angles kept  colour %.3f/%.3f' % (nw, ni)
+
+    def mean(ps):
+        w = i = 0.0
+        scored = [(f, d) for f, d in views if f in old_scores]
+        for f, d in scored:
+            st = FJ.solve_stick(ps[f], f, d)
+            m = metrics(ps[f], st, f, d, off(f))
+            w += m['wrong']
+            i += m['iou']
+        n = max(1, len(scored))
+        return w / n, i / n
+
+    ow = float(np.mean([old_scores[f]['wrong'] for f in frames if f in old_scores]))
+    oi = float(np.mean([old_scores[f]['iou'] for f in frames if f in old_scores]))
+    nw, ni = mean(trial)
+    if nw > ow + 0.02 or ni < oi - 0.02:
+        return poses, 'angles kept  colour %.3f/%.3f' % (nw, ni)
     return trial, 'arm %.1f -> %.1f' % (base_loss, new_loss)
 
 

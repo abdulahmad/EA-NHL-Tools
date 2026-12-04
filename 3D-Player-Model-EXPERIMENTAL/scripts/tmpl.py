@@ -1,4 +1,9 @@
-"""Parametric skater template (body frame: x = player's right, y = up, z = forward; units = sprite pixels)."""
+"""Parametric skater template (body frame: x = player's right, y = up, z = forward; units = sprite pixels).
+
+The body is one mesh in a rest pose, then skinned. UV stays on that rest pose.
+A clavicle runs from the chest line to the shoulder. Equipment stays rigid.
+"""
+import math
 import numpy as np
 CL=['head','skin','torso','sleeve','glove','pants','sock','skate','stick']
 C={n:i for i,n in enumerate(CL)}
@@ -56,64 +61,407 @@ def ellipsoid(Cn,R,step=0.45):
         la=-np.pi/2+np.pi*i/n;m=MESHSEG or max(1,int(2*np.pi*R.max()*np.cos(la)/step));lo=np.arange(m)*2*np.pi/m
         P.append(np.stack([np.cos(la)*np.sin(lo),np.full(m,np.sin(la)),np.cos(la)*np.cos(lo)],1))
     U=np.concatenate(P);return Cn+U*R,U
-def joints(x,stick=None):
-    p=dict(zip(NAMES,x))
-    for k in ('Lt','rh','ws','wh','rxw','rzw','rxc','rzc','Lua','Lfa','rua','rfa','rg','Lth','Lsh','rth','rsh','sbl'):p[k]=max(p[k],{'s':2.0,'L':2.5}.get(k[0],0.8))
-    p['rua']=max(p['rua'],1.5);p['rfa']=max(p['rfa'],1.35);p['rg']=max(p['rg'],1.6);p['rsh']=max(p['rsh'],1.6);p['rth']=max(p['rth'],2.2);p['rzw']=max(p['rzw'],2.4);p['rzc']=min(max(p['rzc'],p['rzw']),3.2);p['rxw']=max(p['rxw'],0.85*p['rxc']);p['sA']=max(p['sA'],0.5);p['sB']=max(p['sB'],3)
-    J={};le=np.deg2rad(p['lean']);s=np.array([0,np.cos(le),np.sin(le)]);ex=np.array([1.,0,0])
-    O=np.array([p['tx'],p['y0'],0]);J['pelvis']=O+[0,p['hp'],p['zp']];J['neck']=J['pelvis']+p['Lt']*s;J['spine']=s
-    J['head']=head_at(J['neck'], s, p['hy'], p['hz'], p['lean']);J['chest']=J['pelvis']+0.65*p['Lt']*s;J['shline']=J['neck']-1.6*s
-    for sd,sg in (('R',1),('L',-1)):
-        J[sd+' shoulder']=J['neck']-1.4*s+sg*p['ws']*ex
-        J[sd+' elbow']=J[sd+' shoulder']+p['Lua']*limb(sg,p[sd+'a1'],p[sd+'a2'])
-        fd=limb(sg,p[sd+'f1'],p[sd+'f2']);J[sd+' wrist']=J[sd+' elbow']+p['Lfa']*fd;J[sd+' glove']=J[sd+' wrist']+1.3*fd
-        J[sd+' hip']=J['pelvis']+sg*p['wh']*ex
-        J[sd+' knee']=J[sd+' hip']+p['Lth']*limb(sg,p[sd+'b1'],p[sd+'b2'])
-        J[sd+' ankle']=J[sd+' knee']+p['Lsh']*limb(sg,p[sd+'c1'],p[sd+'c2'])
-    a1,a2=np.deg2rad(p['sa1']),np.deg2rad(p['sa2']);sd=np.array([np.cos(a1)*np.sin(a2),np.sin(a1),-np.cos(a1)*np.cos(a2)])
-    J['stick heel']=J['R glove']-p['sB']*sd;J['stick butt']=J['R glove']+p['sA']*sd
-    # The blade lies in the plane of the shaft and the spine, not in the horizontal plane.
-    n=np.cross(s,np.array([1.,0,0]))
-    if np.linalg.norm(n)<0.25: n=np.cross(s,np.array([0.,0,1.]))
-    n=unit(n); side=np.cross(n,sd)
-    if np.linalg.norm(side)<0.25: side=np.cross(np.array([0.,1.,0.]),sd)
-    side=unit(side); b=np.deg2rad(p['sba'])
-    J['stick toe']=J['stick heel']+p['sbl']*(np.cos(b)*side+np.sin(b)*sd)
-    if stick:
-        for k in ('heel','butt','toe'):J['stick '+k]=np.asarray(stick[k],float)
-    return J,p
-def build(x,step=0.45,stick=None):
-    """returns list of parts: dict(name, cls, pts, t, ang)"""
-    J,p=joints(x,stick);ex=np.array([1.,0,0]);ez=np.array([0,0,1.]);s=J['spine'];out=[]
-    def add(name,cls,pts,t,ang): out.append(dict(name=name,cls=np.full(len(pts),cls) if np.isscalar(cls) else cls,pts=pts,t=t,ang=ang))
-    P,T,A=tube(J['pelvis'],J['chest'],(p['rxw'],p['rzw']),(p['rxc'],p['rzc']),None,step,caps=(True,False),ez=ex,sq=0.7,capk=0.25);add('torso',C['torso'],P,T,A)
-    top=(p['ws']+0.3,0.85*p['rzc'])
-    P,T,A=tube(J['chest'],J['shline'],(p['rxc'],p['rzc']),top,None,step,caps=(False,False),ez=ex,sq=0.7);add('chest',C['torso'],P,T,A)
-    P,T,A=tube(J['shline'],J['neck']-0.2*s,top,(0.82*p['ws'],0.75*p['rzc']),None,step,caps=(False,True),ez=ex,sq=0.8,capk=0.3);add('yoke',C['torso'],P,T,A)
-    for sd,sg in (('R',1),('L',-1)):
-        P,U=ellipsoid(J[sd+' shoulder']-0.5*s,(p['rua']+0.45,p['rua']+0.2,p['rua']+0.7),step);add(sd+' shoulder pad',C['torso'],P,U[:,1],np.arctan2(sg*U[:,0],U[:,2]))
-    P,T,A=tube(J['neck']-0.4*s,J['head'],1.25,1.25,None,step,caps=(False,False),ez=ex,nrings=14);add('neck',C['skin'],P,T,A)
-    P,U=ellipsoid(J['head'],(p['rh'],p['rh']*1.3,p['rh']*1.1),step)
-    face=(U[:,2]>0.15)&(U[:,1]<0.15);add('head',np.where(face,C['skin'],C['head']),P,U[:,1],np.arctan2(U[:,0],U[:,2]))
-    P,U=ellipsoid(J['pelvis']-2.2*s,(min(p['wh']+p['rth'],0.95*p['rxw']),p['rth']*1.1,0.9*p['rzw']),step);add('hips',C['pants'],P,U[:,1],np.arctan2(U[:,0],U[:,2]))
-    for sd in 'RL':
-        P,T,A=tube(J[sd+' shoulder'],J[sd+' elbow'],p['rua'],p['rua'],ez,step);add(sd+' upper arm',C['sleeve'],P,T,A)
-        P,T,A=tube(J[sd+' elbow'],J[sd+' wrist'],p['rua'],p['rfa'],ez,step);add(sd+' forearm',C['sleeve'],P,T,A)
-        P,U=ellipsoid(J[sd+' glove'],(p['rg'],)*3,step);add(sd+' glove',C['glove'],P,U[:,1],np.arctan2(U[:,0],U[:,2]))
-        P,T,A=tube(J[sd+' hip'],J[sd+' knee'],p['rth']*1.05,p['rth'],ez,step,sq=0.8);add(sd+' thigh',C['pants'],P,T,A)
-        P,T,A=tube(J[sd+' knee'],J[sd+' ankle'],p['rsh'],p['rsh']*0.85,ez,step);add(sd+' shin',C['sock'],P,T,A)
-        shin=unit(J[sd+' ankle']-J[sd+' knee'])
-        # A flat torso keeps the boot on the leg. Upright keeps the blade on the ice, under the ankle.
-        if abs(p['lean'])>=45:
-            boot=J[sd+' ankle']+1.1*shin
-            b0=J[sd+' ankle']+0.15*shin
-            b1=J[sd+' ankle']+2.6*shin
-            bez=unit(np.cross(b1-b0, np.array([0.,1.,0.]))) if np.linalg.norm(np.cross(b1-b0, np.array([0.,1.,0.])))>1e-6 else ex
+# Joint limits, in degrees. The shoulder cone is the sleeve axis (shoulder to wrist):
+# the arm fit refuses a new angle past 40°, and does not pull a pose that is already past it.
+CLAVICLE_DEG = 20.0
+SHOULDER_CONE = 40.0
+ELBOW_DEG = 150.0
+WRIST_DEG = 30.0
+REACH = 2.6
+SOCKET = 0.9
+PINCHED = []
+_SEG = {
+    'spine': ('pelvis', 'neck'),
+    'clavR': ('sternum', 'R shoulder'), 'clavL': ('sternum', 'L shoulder'),
+    'upR': ('R shoulder', 'R elbow'), 'upL': ('L shoulder', 'L elbow'),
+    'foR': ('R elbow', 'R wrist'), 'foL': ('L elbow', 'L wrist'),
+    'thR': ('R hip', 'R knee'), 'thL': ('L hip', 'L knee'),
+    'shR': ('R knee', 'R ankle'), 'shL': ('L knee', 'L ankle'),
+    'head': ('neck', 'head'),
+}
+_LINKS = {
+    'upR': (('R shoulder', 'clavR'), ('R elbow', 'foR')),
+    'upL': (('L shoulder', 'clavL'), ('L elbow', 'foL')),
+    'foR': (('R elbow', 'upR'),), 'foL': (('L elbow', 'upL'),),
+    'clavR': (('R shoulder', 'upR'), ('sternum', 'spine')),
+    'clavL': (('L shoulder', 'upL'), ('sternum', 'spine')),
+    'thR': (('R hip', 'spine'), ('R knee', 'shR')),
+    'thL': (('L hip', 'spine'), ('L knee', 'shL')),
+    'shR': (('R knee', 'thR'),), 'shL': (('L knee', 'thL'),),
+    'spine': (('R shoulder', 'clavR'), ('L shoulder', 'clavL'), ('R hip', 'thR'), ('L hip', 'thL')),
+    'head': (),
+}
+_PAIRS = (
+    ('R elbow', 'upR', 'foR'), ('L elbow', 'upL', 'foL'),
+    ('R knee', 'thR', 'shR'), ('L knee', 'thL', 'shL'),
+    ('R shoulder', 'clavR', 'upR'), ('L shoulder', 'clavL', 'upL'),
+    ('R hip', 'spine', 'thR'), ('L hip', 'spine', 'thL'),
+)
+
+
+def _ang(a, b):
+    c = float(np.clip(np.dot(unit(a), unit(b)), -1, 1))
+    return math.degrees(math.acos(c))
+
+
+def _limit_dir(v, axis, deg):
+    """Swing `v` toward `axis` until the angle is at most `deg`."""
+    v, axis = unit(v), unit(axis)
+    ang = _ang(v, axis)
+    if ang <= deg or ang < 1e-4:
+        return v
+    # Opposite vectors have no slerp plane. Bend off the axis by the limit.
+    if ang > 175:
+        perp = np.cross(axis, np.array([1., 0., 0.]))
+        if np.linalg.norm(perp) < 0.2:
+            perp = np.cross(axis, np.array([0., 0., 1.]))
+        rad = math.radians(deg)
+        return unit(axis * math.cos(rad) + unit(perp) * math.sin(rad))
+    t = deg / ang
+    rad = math.radians(ang)
+    out = axis * math.sin((1 - t) * rad) + v * math.sin(t * rad)
+    if np.linalg.norm(out) < 1e-6:
+        return axis
+    return unit(out)
+
+
+def _primary(name):
+    if name in ('torso', 'chest', 'yoke', 'hips', 'neck'):
+        return 'spine'
+    sd = 'R' if name.startswith('R') else 'L'
+    if 'shoulder' in name:
+        return 'clav' + sd
+    if 'upper arm' in name:
+        return 'up' + sd
+    if 'forearm' in name:
+        return 'fo' + sd
+    if 'thigh' in name:
+        return 'th' + sd
+    if 'shin' in name:
+        return 'sh' + sd
+    return None
+
+
+def _along(p, A, B):
+    ab = np.asarray(B, float) - np.asarray(A, float)
+    L = float(np.linalg.norm(ab))
+    if L < 1e-8:
+        return 0.0
+    return float(np.dot(np.asarray(p, float) - A, ab) / L)
+
+
+def _weights(p, bone, J):
+    """Weight 1 along a bone. The socket and the far joint blend over a short run."""
+    if bone not in _SEG:
+        return ((bone, 1.0),)
+    Aname, Bname = _SEG[bone]
+    A, B = J[Aname], J[Bname]
+    along = _along(p, A, B)
+    L = float(np.linalg.norm(np.asarray(B, float) - A))
+    best = None
+    for jname, other in _LINKS.get(bone, ()):
+        if jname == Aname:
+            d = along if along > 0 else 0.0
+        elif jname == Bname:
+            d = (L - along) if along < L else 0.0
         else:
-            boot=J[sd+' ankle']+np.array([0,-0.6,0.8])
-            b0=J[sd+' ankle']+np.array([0,-2.3,-1.6]); b1=b0+np.array([0,0,5.2]); bez=ex
-        P,U=ellipsoid(boot,(1.3,1.5,2.3),step);add(sd+' skate',C['skate'],P,U[:,1],np.arctan2(U[:,0],U[:,2]))
-        P,T,A=tube(b0,b1,(.35,.5),(.35,.5),None,step,caps=(False,False),ez=bez);add(sd+' blade',C['skate'],P,T,A)
-    P,T,A=tube(J['stick heel'],J['stick butt'],.2,.2,ez,step,caps=(False,False));add('stick shaft',C['stick'],P,T,A)
-    P,T,A=tube(J['stick heel'],J['stick toe'],(.2,.7),(.2,.7),None,step,caps=(False,False),ez=unit(np.cross(J['stick toe']-J['stick heel'],[0,1.,0])));add('stick blade',C['stick'],P,T,A)
-    return out,J,p
+            d = float(np.linalg.norm(np.asarray(p, float) - J[jname]))
+        if d < REACH and (best is None or d < best[0]):
+            best = (d, other)
+    if best is None:
+        return ((bone, 1.0),)
+    u = 1.0 - best[0] / REACH
+    u = u * u * (3.0 - 2.0 * u)
+    w = SOCKET * u
+    return ((bone, 1.0 - w), (best[1], w))
+
+
+def _frame(axis, limb):
+    """Columns are the bone and the same side axis tube() used, so a weight of 1 lands on the posed tube."""
+    ax = unit(np.asarray(axis, float))
+    if limb:
+        side = np.cross(np.array([0., 0., 1.]), ax)
+        if np.linalg.norm(side) < 0.25:
+            side = np.cross(np.array([1., 0., 0.]), ax)
+        side = unit(side)
+    else:
+        side = np.array([1., 0., 0.])
+        if np.linalg.norm(np.cross(ax, side)) < 0.25:
+            side = np.array([0., 0., 1.])
+    return np.stack([ax, side, np.cross(ax, side)], 1)
+
+
+_LIMB = {'upR', 'upL', 'foR', 'foL', 'thR', 'thL', 'shR', 'shL'}
+
+
+def _affine(A0, B0, A1, B1, limb):
+    A0, B0 = np.asarray(A0, float), np.asarray(B0, float)
+    A1, B1 = np.asarray(A1, float), np.asarray(B1, float)
+    if np.allclose(A0, A1) and np.allclose(B0, B1):
+        return np.eye(3), np.zeros(3)
+    M0, M1 = _frame(B0 - A0, limb), _frame(B1 - A1, limb)
+    X = M1 @ np.linalg.inv(M0)
+    return X, A1 - X @ A0
+
+
+def _ortho(axis):
+    ax = unit(np.asarray(axis, float))
+    ref = np.array([1., 0., 0.])
+    side = ref - ax * float(np.dot(ax, ref))
+    if np.linalg.norm(side) < 0.25:
+        ref = np.array([0., 0., 1.])
+        side = ref - ax * float(np.dot(ax, ref))
+    side = unit(side)
+    return np.stack([ax, side, np.cross(ax, side)], 1)
+
+
+def _rigid(A0, B0, A1, B1):
+    A0, A1 = np.asarray(A0, float), np.asarray(A1, float)
+    R = _ortho(np.asarray(B1, float) - A1) @ _ortho(np.asarray(B0, float) - A0).T
+    return R, A1 - R @ A0
+
+
+def _qmul(a, b):
+    aw, ax, ay, az = a
+    bw, bx, by, bz = b
+    return np.array([
+        aw * bw - ax * bx - ay * by - az * bz,
+        aw * bx + ax * bw + ay * bz - az * by,
+        aw * by - ax * bz + ay * bw + az * bx,
+        aw * bz + ax * by - ay * bx + az * bw,
+    ])
+
+
+def _qconj(q):
+    return np.array([q[0], -q[1], -q[2], -q[3]])
+
+
+def _quat(R):
+    R = np.asarray(R, float)
+    tr = float(np.trace(R))
+    if tr > 0:
+        s = math.sqrt(tr + 1.0) * 2
+        q = np.array([0.25 * s, (R[2, 1] - R[1, 2]) / s, (R[0, 2] - R[2, 0]) / s, (R[1, 0] - R[0, 1]) / s])
+    elif R[0, 0] >= R[1, 1] and R[0, 0] >= R[2, 2]:
+        s = math.sqrt(max(1e-12, 1.0 + R[0, 0] - R[1, 1] - R[2, 2])) * 2
+        q = np.array([(R[2, 1] - R[1, 2]) / s, 0.25 * s, (R[0, 1] + R[1, 0]) / s, (R[0, 2] + R[2, 0]) / s])
+    elif R[1, 1] >= R[2, 2]:
+        s = math.sqrt(max(1e-12, 1.0 + R[1, 1] - R[0, 0] - R[2, 2])) * 2
+        q = np.array([(R[0, 2] - R[2, 0]) / s, (R[0, 1] + R[1, 0]) / s, 0.25 * s, (R[1, 2] + R[2, 1]) / s])
+    else:
+        s = math.sqrt(max(1e-12, 1.0 + R[2, 2] - R[0, 0] - R[1, 1])) * 2
+        q = np.array([(R[1, 0] - R[0, 1]) / s, (R[0, 2] + R[2, 0]) / s, (R[1, 2] + R[2, 1]) / s, 0.25 * s])
+    return q / np.linalg.norm(q)
+
+
+def _dq_from(R, t):
+    q = _quat(R)
+    return q, 0.5 * _qmul(np.array([0.0, t[0], t[1], t[2]]), q)
+
+
+def _dq_point(q, d, p):
+    tt = 2.0 * _qmul(d, _qconj(q))
+    rq = _qmul(_qmul(q, np.array([0.0, p[0], p[1], p[2]])), _qconj(q))
+    return rq[1:] + tt[1:]
+
+
+def _dq_blend(pairs, ws):
+    q0 = pairs[0][0]
+    qr, qd = np.zeros(4), np.zeros(4)
+    for (q, d), w in zip(pairs, ws):
+        if float(np.dot(q, q0)) < 0:
+            q, d = -q, -d
+        qr += w * q
+        qd += w * d
+    n = np.linalg.norm(qr)
+    return qr / n, qd / n
+
+
+def _radius(p, A, B):
+    A, B = np.asarray(A, float), np.asarray(B, float)
+    ab = B - A
+    L2 = float(np.dot(ab, ab))
+    if L2 < 1e-8:
+        return float(np.linalg.norm(p - A))
+    t = float(np.clip(np.dot(p - A, ab) / L2, 0, 1))
+    return float(np.linalg.norm(p - (A + t * ab)))
+
+
+def joints(x, stick=None):
+    p = dict(zip(NAMES, x))
+    for k in ('Lt', 'rh', 'ws', 'wh', 'rxw', 'rzw', 'rxc', 'rzc', 'Lua', 'Lfa', 'rua', 'rfa', 'rg', 'Lth', 'Lsh', 'rth', 'rsh', 'sbl'):
+        p[k] = max(p[k], {'s': 2.0, 'L': 2.5}.get(k[0], 0.8))
+    p['rua'] = max(p['rua'], 1.5); p['rfa'] = max(p['rfa'], 1.35); p['rg'] = max(p['rg'], 1.6)
+    p['rsh'] = max(p['rsh'], 1.6); p['rth'] = max(p['rth'], 2.2); p['rzw'] = max(p['rzw'], 2.4)
+    p['rzc'] = min(max(p['rzc'], p['rzw']), 3.2); p['rxw'] = max(p['rxw'], 0.85 * p['rxc'])
+    p['sA'] = max(p['sA'], 0.5); p['sB'] = max(p['sB'], 3)
+    J = {}; le = np.deg2rad(p['lean']); s = np.array([0, np.cos(le), np.sin(le)]); ex = np.array([1., 0, 0])
+    O = np.array([p['tx'], p['y0'], 0]); J['pelvis'] = O + [0, p['hp'], p['zp']]; J['neck'] = J['pelvis'] + p['Lt'] * s; J['spine'] = s
+    J['head'] = head_at(J['neck'], s, p['hy'], p['hz'], p['lean']); J['chest'] = J['pelvis'] + 0.65 * p['Lt'] * s; J['shline'] = J['neck'] - 1.6 * s
+    # The clavicle starts on the chest line. It follows the arm, at most 20°.
+    J['sternum'] = J['neck'] - 1.4 * s
+    for sd, sg in (('R', 1), ('L', -1)):
+        h = limb(sg, p[sd + 'a1'], p[sd + 'a2'])
+        clav = _swung(np.array([float(sg), 0., 0.]), h)
+        J[sd + ' shoulder'] = J['sternum'] + p['ws'] * clav
+        J[sd + ' elbow'] = J[sd + ' shoulder'] + p['Lua'] * h
+        # Elbow is a hinge: the forearm stays within 150° of the upper arm.
+        fd = _limit_dir(limb(sg, p[sd + 'f1'], p[sd + 'f2']), h, ELBOW_DEG)
+        J[sd + ' wrist'] = J[sd + ' elbow'] + p['Lfa'] * fd
+        # The hand stays within WRIST_DEG of the forearm. It lies on the forearm, so the bend is 0.
+        J[sd + ' glove'] = J[sd + ' wrist'] + 1.3 * fd
+        J[sd + ' hip'] = J['pelvis'] + sg * p['wh'] * ex
+        J[sd + ' knee'] = J[sd + ' hip'] + p['Lth'] * limb(sg, p[sd + 'b1'], p[sd + 'b2'])
+        J[sd + ' ankle'] = J[sd + ' knee'] + p['Lsh'] * limb(sg, p[sd + 'c1'], p[sd + 'c2'])
+    a1, a2 = np.deg2rad(p['sa1']), np.deg2rad(p['sa2']); sd = np.array([np.cos(a1) * np.sin(a2), np.sin(a1), -np.cos(a1) * np.cos(a2)])
+    J['stick heel'] = J['R glove'] - p['sB'] * sd; J['stick butt'] = J['R glove'] + p['sA'] * sd
+    # The blade lies in the plane of the shaft and the spine, not in the horizontal plane.
+    n = np.cross(s, np.array([1., 0, 0]))
+    if np.linalg.norm(n) < 0.25: n = np.cross(s, np.array([0., 0, 1.]))
+    n = unit(n); side = np.cross(n, sd)
+    if np.linalg.norm(side) < 0.25: side = np.cross(np.array([0., 1., 0.]), sd)
+    side = unit(side); b = np.deg2rad(p['sba'])
+    J['stick toe'] = J['stick heel'] + p['sbl'] * (np.cos(b) * side + np.sin(b) * sd)
+    if stick:
+        for k in ('heel', 'butt', 'toe'): J['stick ' + k] = np.asarray(stick[k], float)
+    return J, p
+
+
+def _swung(rest, aim):
+    """Clavicle rest, swung toward the arm by at most CLAVICLE_DEG."""
+    rest, aim = unit(rest), unit(aim)
+    ang = _ang(rest, aim)
+    if ang < 1e-3:
+        return rest
+    t = min(1.0, CLAVICLE_DEG / ang)
+    rad = math.radians(ang)
+    return unit(rest * math.sin((1 - t) * rad) + aim * math.sin(t * rad))
+
+
+def _bind_x(x):
+    """Same body, arms in an A-pose with a straight elbow, legs straight. UV comes from here."""
+    z = np.array(x, float, copy=True)
+    i = {n: k for k, n in enumerate(NAMES)}
+    for sd in 'RL':
+        z[i[sd + 'a1']] = 0.0
+        z[i[sd + 'a2']] = 28.0
+        z[i[sd + 'f1']] = 0.0
+        z[i[sd + 'f2']] = 28.0
+        z[i[sd + 'b1']] = z[i[sd + 'b2']] = 0.0
+        z[i[sd + 'c1']] = z[i[sd + 'c2']] = 0.0
+    return z
+
+
+def _geom(J, p, step, with_stick):
+    ex = np.array([1., 0, 0]); ez = np.array([0., 0, 1.]); s = J['spine']; out = []
+
+    def add(name, cls, pts, t, ang):
+        out.append(dict(name=name, cls=np.full(len(pts), cls) if np.isscalar(cls) else cls, pts=pts, t=t, ang=ang))
+
+    P, T, A = tube(J['pelvis'], J['chest'], (p['rxw'], p['rzw']), (p['rxc'], p['rzc']), None, step, caps=(True, False), ez=ex, sq=0.7, capk=0.25); add('torso', C['torso'], P, T, A)
+    top = (p['ws'] + 0.3, 0.85 * p['rzc'])
+    P, T, A = tube(J['chest'], J['shline'], (p['rxc'], p['rzc']), top, None, step, caps=(False, False), ez=ex, sq=0.7); add('chest', C['torso'], P, T, A)
+    P, T, A = tube(J['shline'], J['neck'] - 0.2 * s, top, (0.82 * p['ws'], 0.75 * p['rzc']), None, step, caps=(False, True), ez=ex, sq=0.8, capk=0.3); add('yoke', C['torso'], P, T, A)
+    for sd, sg in (('R', 1), ('L', -1)):
+        P, U = ellipsoid(J[sd + ' shoulder'] - 0.5 * s, (p['rua'] + 0.45, p['rua'] + 0.2, p['rua'] + 0.7), step); add(sd + ' shoulder pad', C['torso'], P, U[:, 1], np.arctan2(sg * U[:, 0], U[:, 2]))
+    P, T, A = tube(J['neck'] - 0.4 * s, J['head'], 1.25, 1.25, None, step, caps=(False, False), ez=ex, nrings=14); add('neck', C['skin'], P, T, A)
+    P, U = ellipsoid(J['head'], (p['rh'], p['rh'] * 1.3, p['rh'] * 1.1), step)
+    face = (U[:, 2] > 0.15) & (U[:, 1] < 0.15); add('head', np.where(face, C['skin'], C['head']), P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]))
+    P, U = ellipsoid(J['pelvis'] - 2.2 * s, (min(p['wh'] + p['rth'], 0.95 * p['rxw']), p['rth'] * 1.1, 0.9 * p['rzw']), step); add('hips', C['pants'], P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]))
+    for sd in 'RL':
+        P, T, A = tube(J[sd + ' shoulder'], J[sd + ' elbow'], p['rua'], p['rua'], ez, step); add(sd + ' upper arm', C['sleeve'], P, T, A)
+        P, T, A = tube(J[sd + ' elbow'], J[sd + ' wrist'], p['rua'], p['rfa'], ez, step); add(sd + ' forearm', C['sleeve'], P, T, A)
+        P, U = ellipsoid(J[sd + ' glove'], (p['rg'],) * 3, step); add(sd + ' glove', C['glove'], P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]))
+        P, T, A = tube(J[sd + ' hip'], J[sd + ' knee'], p['rth'] * 1.05, p['rth'], ez, step, sq=0.8); add(sd + ' thigh', C['pants'], P, T, A)
+        P, T, A = tube(J[sd + ' knee'], J[sd + ' ankle'], p['rsh'], p['rsh'] * 0.85, ez, step); add(sd + ' shin', C['sock'], P, T, A)
+        shin = unit(J[sd + ' ankle'] - J[sd + ' knee'])
+        # A flat torso keeps the boot on the leg. Upright keeps the blade on the ice, under the ankle.
+        if abs(p['lean']) >= 45:
+            boot = J[sd + ' ankle'] + 1.1 * shin
+            b0 = J[sd + ' ankle'] + 0.15 * shin
+            b1 = J[sd + ' ankle'] + 2.6 * shin
+            bez = unit(np.cross(b1 - b0, np.array([0., 1., 0.]))) if np.linalg.norm(np.cross(b1 - b0, np.array([0., 1., 0.]))) > 1e-6 else ex
+        else:
+            boot = J[sd + ' ankle'] + np.array([0, -0.6, 0.8])
+            b0 = J[sd + ' ankle'] + np.array([0, -2.3, -1.6]); b1 = b0 + np.array([0, 0, 5.2]); bez = ex
+        P, U = ellipsoid(boot, (1.3, 1.5, 2.3), step); add(sd + ' skate', C['skate'], P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]))
+        P, T, A = tube(b0, b1, (.35, .5), (.35, .5), None, step, caps=(False, False), ez=bez); add(sd + ' blade', C['skate'], P, T, A)
+    if with_stick:
+        P, T, A = tube(J['stick heel'], J['stick butt'], .2, .2, ez, step, caps=(False, False)); add('stick shaft', C['stick'], P, T, A)
+        P, T, A = tube(J['stick heel'], J['stick toe'], (.2, .7), (.2, .7), None, step, caps=(False, False), ez=unit(np.cross(J['stick toe'] - J['stick heel'], [0, 1., 0]))); add('stick blade', C['stick'], P, T, A)
+    return out
+
+
+def _skin(parts, bind, J, Jb):
+    """Move the rest-pose body with the bones. UV (t, ang) stays on the rest pose."""
+    global PINCHED
+    aff, rig = {}, {}
+    for bone, (a, b) in _SEG.items():
+        aff[bone] = _affine(Jb[a], Jb[b], J[a], J[b], bone in _LIMB)
+        rig[bone] = _rigid(Jb[a], Jb[b], J[a], J[b])
+    by = {}
+    for q in bind:
+        by.setdefault(q['name'], []).append(q)
+    seen = {}
+    recs = []
+    for q in parts:
+        bone = _primary(q['name'])
+        if bone is None or q['name'] not in by:
+            continue
+        i = seen.get(q['name'], 0)
+        seen[q['name']] = i + 1
+        group = by[q['name']]
+        if i >= len(group) or len(group[i]['pts']) != len(q['pts']):
+            continue
+        bq = group[i]
+        rest = np.asarray(bq['pts'], float)
+        out = np.empty_like(rest)
+        bones, wts = [], []
+        for k, pnt in enumerate(rest):
+            ww = _weights(pnt, bone, Jb)
+            acc = np.zeros(3)
+            bs, ws = [], []
+            for bn, w in ww:
+                X, t = aff[bn]
+                acc += w * (X @ pnt + t)
+                bs.append(bn); ws.append(w)
+            out[k] = acc
+            bones.append(tuple(bs)); wts.append(tuple(ws))
+        recs.append((q, bq, out, bones, wts, rest))
+    use = set()
+    for jname, b0, b1 in _PAIRS:
+        ratios = []
+        ha, ta = _SEG[b0]
+        for q, bq, out, bones, wts, rest in recs:
+            for k, (bs, ws) in enumerate(zip(bones, wts)):
+                if b0 not in bs or b1 not in bs or min(ws) <= 0.05:
+                    continue
+                rr = _radius(rest[k], Jb[ha], Jb[ta])
+                if rr < 0.35:
+                    continue
+                ratios.append(_radius(out[k], J[ha], J[ta]) / rr)
+        if len(ratios) >= 8 and float(np.median(ratios)) < 0.78:
+            use.add((b0, b1))
+    PINCHED = [name for name, a, b in _PAIRS if (a, b) in use]
+    for q, bq, out, bones, wts, rest in recs:
+        for k, (bs, ws) in enumerate(zip(bones, wts)):
+            pair = bs if len(bs) == 2 else None
+            if pair is None or (pair not in use and (pair[1], pair[0]) not in use):
+                continue
+            dqs = [_dq_from(*rig[bn]) for bn in bs]
+            qr, qd = _dq_blend(dqs, ws)
+            out[k] = _dq_point(qr, qd, rest[k])
+        q['rest'] = np.array(rest, copy=True)
+        q['pts'] = out
+        q['t'] = np.array(bq['t'], copy=True)
+        q['ang'] = np.array(bq['ang'], copy=True)
+
+
+def build(x, step=0.45, stick=None):
+    """Parts of one skinned body, plus rigid equipment. t and ang are the rest pose."""
+    x = np.asarray(x, float)
+    J, p = joints(x, stick)
+    parts = _geom(J, p, step, True)
+    Jb, pb = joints(_bind_x(x), None)
+    _skin(parts, _geom(Jb, pb, step, False), J, Jb)
+    return parts, J, p
