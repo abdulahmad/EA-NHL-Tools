@@ -403,8 +403,7 @@ Goalie buttons while a human has the goalie (and not the puck):
 
 Code. 94G is the only game where C starts a goalie save and the lead time depends on the clock count (`gameclock` & 7), so
 the lead factor runs from 160 to 272 (before the velocity scaling). 94S has no C-button goalie action. 95 PC ignores the pad for a goalie
-that has no puck (`doinput.c`: `position` = 0 returns). In 94S `goalieflags` bit 1 (set by `assgoalie` / `assgoalietopuck`) blocks pad input for the goalie (`doinput.asm` `.13`); what
-sets it in play was not traced.
+that has no puck (`doinput.c`: `position` = 0 returns). In 94S `goalieflags` value 2 blocks pad input for the goalie (`doinput.asm` `.13`: value 1 skates, value 2 gives no input); [94S goalie flags](#94s-goalie-flags) gives what sets it.
 
 ### Computer goalie positioning
 
@@ -1087,9 +1086,7 @@ the table follows the code. In 94G the skater's team decides the joystick rule: 
 `cont2team` equals its team) can be called only if it is the joystick-controlled skater (`pfjoycon`); a skater on a
 CPU team can be called whichever it is. That reading is Inferred.
 
-What the goalie flag bit 2 in 94S and the byte at `+6` bit 2 in 95 PC mean was not established: in 94S
-`assgoalie.asm` sets and clears `goalieflags` bits 2 and 4 (value 4 is the bit tested here); 95 PC's header calls
-it only "b's Ypos+2 bit 2". Listed in [Unverified / open](#unverified--open).
+In 94S the flag tested here is `goalieflags` value 4: set while the goalie is outside the crease box, see [94S goalie flags](#94s-goalie-flags). The 95 PC byte at `+6` bit 2 is still named only "b's Ypos+2 bit 2" in its header; its writer was not traced (Listed in [Unverified / open](#unverified--open)).
 
 ### Option spec: interference style
 
@@ -2286,6 +2283,22 @@ puck in the neutral zone with the team in possession, draw 1000 winger spots, an
 the rows above for each style.
 
 
+### 94S goalie flags
+
+`goalieflags` (`ram94s.asm`, per player, three bits used) is written by `assgoalie.asm`, `assgoalietopuck.asm`, `assbench.asm`,
+`asseben.asm`, `AssignPadPlayer.asm` and `FaceoffPads.asm` (all writers; a grep of `goalieflags` finds no others).
+
+| Value | Set | Cleared | Read by |
+|---|---|---|---|
+| 1 | `assgoalie` when the goalie holds the puck (`cpx puckc`, `.t1x`); `assbench` ORs `3` when a goalie is changed (`position` 0, "head for the door") | `FaceoffPads` (all 12), `asseben`, `AssignPadPlayer` when a pad skater takes the position-0 slot | `doinput.asm` `.13`: skate on the pad (`doplayeracc`); `assgoalie` `.12`: pad goalie does nothing more; `updateplayers.asm` (line 401): no crease clamp |
+| 2 | every `assgoalie` / `assgoalietopuck` run (`$0006`) | when his x is within -$30..$30 and his depth (|y|) is at least `$E4` (the wide box) | `doinput.asm` `.13` and `assgoalie` `.12`: when set, a pad goalie gets no pad input and skates back to the crease (`.11`: x +-4, y `$F9` from his goal line); `goalieacc` and `skateto`: the puck-facing and slowdown branch |
+| 4 | every run (`$0006`) | when his x is within -$28..$28 and his depth is `$E4`-`$103` (the crease box) | `playeracc.asm`: a goalie with a pad and value 4 clear (in the crease) gets the quarter-off speed limit; `checkint.asm`: a goalie with value 4 set (out of the crease) cannot be the victim of an interference penalty |
+
+Code. Value 1 marks "holding or changing", so the goalie is always allowed to skate then. Values 2 and 4 are position
+flags that start set each run and are cleared when the goalie is inside the wide and narrow boxes. A human goalie
+therefore loses pad control when he strays beyond the wide box (x past +-$30 or less than `$E4` deep); the computer
+routine then takes him back. The 94G and 95 PC equivalents (if any) were not traced.
+
 ## Unverified / open
 
 - **95 PC overtime option naming.** `gameopts` bit 9 is named `fullot` in the decompilation (`vars.h`: "overtime
@@ -2306,8 +2319,7 @@ the rows above for each style.
 - **94G `tmftimeout` reset** at game start.
 - **Phase 2, falls and injuries:** 94S corner fall (`.27`) read to its entry only; 95 PC puck-injury frame test is
   decompiled as `frame > 0x44F || frame > 0x467` (second clause dead, header says "outside 450h-467h");
-  names of `gameopts` bits 0 and 4 (95 PC penalty switch and injury gate are inferred); goalie flag bit 2 in 94S
-  (`goalieflags` value 4) and the byte at `+6` bit 2 in 95 PC used by `checkint`; whether 94G and 94S board-check
+  names of `gameopts` bits 0 and 4 (95 PC penalty switch and injury gate are inferred); the byte at `+6` bit 2 in 95 PC used by `checkint`; whether 94G and 94S board-check
   zones give the same results in play.
 - **Phase 2, shootout:** (the 94S computer shooter uses `chk4shot` / `assshoot`, see [Computer shot decision](#computer-shot-decision-chk4shot-compshoot)); whether `BA_Skater_Offset` makes 94G repeat the last shooter (it is set to `$7FFF` in the pick); which `gmode2` bit marks a shootout (`SetupStart` sets bit 0, `ShootoutShootCheck` tests bit 1).
 - **Phase 2, saves and faceoffs:** whether the save-attribute sums and frame tables in `puckgoalie` (94G, 94S) ever
