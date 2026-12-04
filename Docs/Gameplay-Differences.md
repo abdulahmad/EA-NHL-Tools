@@ -2306,7 +2306,7 @@ Skeleton shared by all four routines: not while locked (`pfalock`); clock stoppe
 |---|---|---|---|
 | Timer source | `assdefd`, `asswingd`, `asscenterd`: `aidef`; `assdefo`: `aioff` | `assdefd`, `asswingd`, `asscenterd`: `aidef`; `assdefo`: `aioff` | `assdefd`: `aidef`; `asswingd`, `asscenterd`: `aioff`; `assdefo`: `aidef` |
 | Timer detail | reload one lower (not below 0) when the crowd meter is broken (`sflags7` bit 6) | the leftover is added on reload (`assdefd`, `asswingd`, `assdefo`); `asscenterd` reloads `aidef` plain; no crowd rule | the byte at `+$27` counts down and reloads |
-| When the switch is tested | every tick, before the timer is used (`asswingd`, `asscenterd`, `assdefo`); `assdefd` inside the timer block | on every call, before the timer (all four) | inside the timer block (all four) |
+| When the switch is tested | inside the timer block, after the reload (all four) | on every call, before the timer (all four) | inside the timer block (all four) |
 | Own-team puck | `assdefd`: to `assdefo` only if the puck (plus its y velocity / 64) is past the blue line, not offside, `chkpk` and the carrier on his team; `asswingd` to `asswingo`; `asscenterd` to `asscentero` | all three switch to the offence routine as soon as his team has the puck; there is no blue-line or `chkpk` test (the code that computes it in `assdefd` is not used) | `assdefd` to 1 only past `$4E`, not offside, his own team has it (and the `gmode2` bit 5 / 6 side rule); `asswingd` to 4; `asscenterd` to 6 |
 
 `assdefd` (defence on defence):
