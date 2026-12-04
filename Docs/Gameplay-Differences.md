@@ -1311,6 +1311,70 @@ A value `ratings_style` of GENESIS, SNES or PC selects which rows apply: GENESIS
 the PC-only reads by style. **Test:** for each PC-only read, set the rating to 0 and to max and assert the output
 (lane result, block chance, scatter angle, faceoff odds) changes in PC style and does not in the console styles.
 
+## Puck physics: boards, posts and glass
+
+Scope: the puck against the boards (`wallcoll`), over the glass (`wallcollb`), and against the net frame and goal
+mouth (`checkgoal`). Friction, gravity and puck glue are not compared here. Files: 94G `src/engine/collide94.asm`
+(`checkgoal`, `wallcollb`, `wallcoll`); 94S `src/routines/collide/{checkgoal,wallcollb,wallcoll}.asm`; 95 PC
+`src/engine/collide/{checkgoal,wallcollb}.c` and `src/engine/pass/dopass.c` (`wallcoll`, 54DF4 file, with the pass code).
+
+### Bounce off the boards (`wallcoll`)
+
+The speed is split into a normal part `vn` (into the wall) and a tangent part `vt` with the wall's cosine and sine
+(`Wallcos`, `Wallsin`), changed, and rotated back. In all three:
+
+| | Puck | Player |
+|---|---|---|
+| Normal speed | `vn` / 4, reversed (no bounce if moving away) | `vn` / 4, reversed; if the result is above -900 (`$FC7C`) it is set to -1000 (`$FC18`) |
+| Tangent speed | `vt` - `vt` / 64 - `vt` / 128 (about 0.977) | unchanged |
+| Pop-up | hard hit only: `vn` / 4 <= -`$400` gives `Zvel` = random negative below `$800` and `puckflip` | `Zvel` cleared if upward |
+| Collision | `sf2shot` cleared | no bounce when `vn` > `$3E8` (moving away); wall flag `pf3wall` set (94G) |
+| Sound | by `vn`: 94G sfx `$28`-`$2B`, 94S puck sound 10 or 4, 95 PC `0x95` / `0x7B` / `0xAD` low, `0xAF` / `0xA5` / `0xA7` high | board hit when `vn` <= -`$1000` and `impact` >= 10: 94G `SFXplayerwall`, 94S sound `$0D`, 95 PC `0xB1` |
+
+Code. The numbers are the same in the three engines; only the sound ids differ. 95 PC adds two things: a puck that
+rebounds into the net (`nethit`) skips the sound, and a player in the net (`nethit`) is stopped at x = +/-`$18` and
+y = +/-`$EC` (with the `+10` / `-6` margins). 95 PC also clears `shotongoal` and `onetimerflag` on every puck bounce and
+ends a penalty shot if the puck is loose or beyond y `$E8`.
+
+### Over the glass (`wallcollb`)
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Bounce (no out of play) when z is | <= `$12` | < `$16` | <= `$12` |
+| Out of play when z is | > `$1D`, or > `$12` with y < `$118` | >= `$21`, or from `$16` with y < `$112` | > `$1D`, or > `$12` with y < `$F8` |
+| Glass break (end glass) at | x `$0D`-`$0F`, `Yvel` >= `$FA0` | x 13-15, `puckvy` >= `$FA0` | |x| `$28`-`$38`, `Yvel` >= `$FA0`, `lty` >= `$26` |
+| On a glass break | `Yvel` / 2, `SPAbglass`, sfx `$0E`, crowd +`$258`, excitement +15 | same, streamed sound 6, crowd +`$258` held 90 frames | `Yvel` / 2, glass at x `$3F` / -`$40`, y `$10B`, sfx `AEh`, crowd +1200 (cap 1500), excitement +15 |
+| Out of play | whistle `PenOOP` (6) for `ltplayer` while the clock runs | same call (not read in full) | penalty 3 for `lasttouch`, `EndPenaltyShot`, flags cleared |
+
+Code. The 94S glass is about 4 units taller than 94G's (`$16` / `$21` against `$12` / `$1D`). The 95 PC rink is
+larger, so its glass-break x range (`$28`-`$38`) is a different place in the rink (see the rink-size note at the top);
+whether it is the same spot as 94G's `$0D`-`$0F` was not worked out. The 94S out-of-play routine
+(`wallcollb_out`) was read to its entry.
+
+### Net frame and goal mouth (`checkgoal`)
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Over the frame | z > `$0D`: no contact | z >= `$0D`: no contact | z > `$0D`: no contact |
+| Contact box | x +/-(`$10` + puck radius), y +/-(2 + radius) around the goal | x -`$16` to `$16`, y -9 to 9 | as 94G |
+| From above (old z >= `$0D`) | put back on top, z velocity bounced | same, z velocity made positive | same, z velocity halved |
+| Goal | below the bar, enters from the front, |x| <= 16 (`$10`) | same, x from -`$11` to `$11` | as 94G |
+| Post or bar (frame hit) | y speed random 0 to `$FFF` away from the net, x and z random +/-`$1000` | same | same |
+| Frame-hit effects | `ChkShotStat`, sfx `$08` (clock running, else `$25`), crowd +`$12C`, excitement +40 | `ChkShotStat`, breakaway and one-timer cleared, post sound 9, crowd +`$12C` held 60, excitement +40 | shot flag cleared (no `ChkShotStat`), sfx `ACh`, crowd +500 (cap 1200, clock running only), excitement +40, `EndPenaltyShot`, one-timer flags cleared |
+| Back or side entry | `wallcoll` | `wallcoll`, with y speed raised to at least +/-`$800` | `wallcoll` with `nethit` = 1 |
+
+Code. The goal-mouth widths are 33 (94G, 95 PC) and 35 (94S) units, within the unknown puck radius (`wcradiusx`).
+In 94S a shot at the exact bar height (z = `$0D`) is a frame hit, as in the others.
+
+### Option spec: puck-physics style
+
+A value `puck_style` of GENESIS, SNES or PC selects: the bounce constants are shared (one set); the glass heights
+(`$12` / `$1D`, `$16` / `$21`) and the out-of-play rules; the goal-mouth half width (16 or 17); the 94S minimum
+rebound speed off the back of the net; the frame-hit crowd and sound; and the 95 PC `nethit` clamp. **Test:**
+fire the puck at a wall at 20 angles and assert `vn` / 4 and the tangent factor against the formula; fire at the
+post at x = 16 and 17 and assert frame hit or goal per style; lob the puck over the side glass at z = `$13`, `$17`
+and `$22` and assert bounce or out of play per style.
+
 ## Penalty table (94G)
 
 `Penaltylist` (`src/tables94.asm`) gives each penalty a slow-down time (half seconds) and a minutes byte; the
@@ -1421,7 +1485,7 @@ the top.
 | Line changes and energy | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
 | Frame-rate and `d7` | Lineage: 24 steps per second on the PC, `d7` on the consoles, stated per step. Missing: the real `d7` on NTSC / PAL (a measurement), and how it should map to a fixed-step C port, which decides every "per call" number on this page. |
 | Crowd boost | Code seen: 94G adds +2 agility and speed (`sflags8` bit 1 / `sflags7` bit 6) in `playeracc`; 94S has `CwdExciteLvl`. Missing: 94S and PC equivalents, what sets the flags. |
-| Puck physics | Lineage: friction, gravity, puck-glue constants for some games. Missing: puck friction and bounce per game, wall rebounds. |
+| Puck physics | Boards, glass and net frame done above. Missing: friction, gravity, puck-glue, post rebounds in game (not measured). |
 | Penalties and injuries | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. Missing: 94S `AddPenalty2` effects. |
 | Player ratings use | Done above (index of readers per rating). Missing: the 95 PC asm modules, numbers for `aioff` / `aidef` in the assignments. |
 | Faceoffs | Done above: winner odds, direction, speed. Missing: stance input (`faceoffinput`) and formations. |
