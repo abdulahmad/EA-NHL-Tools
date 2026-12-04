@@ -1166,7 +1166,7 @@ centres (`fofdata2`, two records, with the stance in the frame field). The odds 
 |---|---|---|---|
 | `d2` | `$10` - stance(first) + stance(second) | `$10` - stance(first) + stance(second) | `$10` - stance(home) + stance(away) + away centre's rating byte - home centre's rating byte |
 | Roll | `randomd0($21)`, 0-32 | `RandomWord` & `$1F` + 1, 1-32 | `randomd0($21)`, 0-32 |
-| Second record (visitors) wins when | roll < `d2` | roll + 1 < `d2` (roll counted from 1: roll < `d2`) | roll < `d2` |
+| Second record (visitors) wins when | roll < `d2` | roll (1-32) < `d2` | roll < `d2` |
 | Chance for the second | `d2` / 33 | (`d2` - 1) / 32 | `d2` / 33 |
 | Ratings used | none | none | yes: byte `+13h` of each centre's 14h-byte attribute record (`hmplattr_b13` / `awplattr_b13`, the skaters with position 4) |
 
