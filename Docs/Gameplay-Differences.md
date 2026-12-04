@@ -649,8 +649,8 @@ animation odds (`FallDown`), the interference rule (`checkint`) outside 94G, and
 
 Notation: `aggr`, `chk`, `legstr` are the player's aggression, checking and agility bytes. A "human" player is one
 the pad controls (94G `pfjoycon`, 94S `playerpad` >= 0, 95 PC `pflags` bit 3). `randomd0(n)` is 0 to n - 1. 94G
-rating bytes appear to be on a doubled scale compared with 94S (the 94G Bcheck constants are $20 / $18 against
-94S's $10 / $0C); that reading is Inferred, so the tables give the code constants and do not equate them.
+ratings are on a doubled scale compared with 94S and 95 PC (settled from `setplayer`: see the rating scale note below; the 94G Bcheck constants are $20 / $18 against
+94S's $10 / $0C); the tables still give the code constants.
 
 ### The aggression roll (`checkagr`)
 
@@ -937,9 +937,7 @@ weak-shooter swing at 30. The sound IDs follow the same switch. **Test:** hold t
 Code. Confirmed: $5249, $2570 with the doubling, the backhand cut, and the 95 PC boosts. Corrections to the lineage
 tables: the 95 PC "+2 above 12 when closer than 500" is tested on |x| + |y| from centre ice, and since the board
 limits are x $A0 and y $108 (`checkwallcoll`), the sum stays under $1F4 everywhere on the ice, so the +2 always
-applies (Inferred from those limits). The consoles' rating byte appears to be on a doubled scale in 94G (halved before use) against
-94S, which would make 94S's $2570 x 2 the 0.91 x of 94G's $5249 that the lineage page derives (Inferred, as in the
-checking section).
+applies (Inferred from those limits). The 94G rating is on a doubled scale against 94S (0 to 30 against 0 to 15, see the rating scale note), halved before use, which makes 94S's $2570 x 2 the 0.91 x of 94G's $5249 that the lineage page derives.
 
 ### Accuracy, aim error and velocity
 
@@ -2698,7 +2696,7 @@ found).
 - **Goal in overtime (settled):** sudden death in all three. After the goal, the next faceoff routine ends the period when `gsp` = 3 and the scores differ: 94G `logic94.asm` lines 5670-5674 (`HmGoals` / `AwGoals`, `clockcont_0`), 94S `puckfaceoff.asm` lines 36-44 (`tmscore`), 95 PC `puckfaceoff.c` line 55 (also `assrefwhistle.c` line 568, `assgoalie.c` line 555).
 - **95 PC penalty names (settled):** `penaltynames[pen - 9]`, see [Penalty table (95 PC)](#penalty-table-95-pc).
 - **94S `AddPenalty2` effects:** settled, see [Calling a penalty](#calling-a-penalty-addpenalty-and-addpenalty2).
-- **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
+- **Rating scales (settled):** 94G `setplayer` runs every roster rating through `AttributeCalc`: rating x 5 (`asl.w #2` plus the value) + hot/cold / 3, limited to 0 to `$1E` (`crowd94.asm` lines 211-240; `ClampNibble` also clamps to `$1E`, `collide94.asm` end of `setplayer`). 94S `setplayer.asm` takes a 3-bit rating (0-7) x 5 halved (0-17), adds the same kind of bonuses and the hot/cold clamp to 0-15 (`.8`). 95 PC `setplayer` (`goal.asm` lines 850-940) copies the stored byte and clamps sums to 0-15 (`cmp dx, 0Fh`). So 94G values are on a 0-30 scale, exactly twice the 0-15 of 94S and 95 PC for the same roster rating, which is why the 94G code halves or doubles the constants (`aioff` / `aidef` formula `(15 - n/2 + 15) / 2` against `(15 - n + 15) / 2`).
 - **Settled:** 94S `puckdist2` is (dx^2 + dy^2) / 16 (the source comment says / 4; the code shifts each offset by 2 before squaring); 95 PC `pad1dev` = mouse and auto-pass: [Who starts a pass](#who-starts-a-pass-and-automatic-passes).
 - **Wind-up length and shot sounds:** settled in [Wind-up length in game steps and shot sounds](#wind-up-length-in-game-steps-and-shot-sounds); the start power is 15 in all three. Settled: 94S `timestep` is `Vcount - OldVcount` (`Gameloop.asm`), `Gameloop` waits until `Vcount` has advanced, and `NMI_Tick` adds 1 per NMI on NTSC, so an on-time step is exactly 1; on PAL `vcountstep` = `$3333` gives an extra tick every fifth NMI, so about one step in six is 2 (the average is 60 per second). A late frame gives 2 or more. The weak-shooter rule does not exist in 94S (checked in `ShotMode.asm`).
 - **94S icing wave-off (settled):** see the Icing table (`updateplayers.asm` lines 259-286).
