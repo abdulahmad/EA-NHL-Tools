@@ -1,0 +1,10 @@
+{
+ "version": "v04-solid-mesh",
+ "commit": "2e421fa5",
+ "merge": "354879a7",
+ "pr": 294,
+ "branch": "cursor/model-mesh-11fa",
+ "changed": "Draw the player as a solid triangle mesh and keep limb lengths inside hockey-player ratios.",
+ "rerun": null,
+ "reproduce": "Check out commit 2e421fa5. A single command line for this round was not recorded."
+}

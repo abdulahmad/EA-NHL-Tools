@@ -1,0 +1,10 @@
+{
+ "version": "v02-clavicle-rig",
+ "commit": "81b3ddc1",
+ "merge": "f2880c1a",
+ "pr": 292,
+ "branch": "cursor/model-rig-11fa",
+ "changed": "Skin the body on a clavicle rig and refit the arms.",
+ "rerun": null,
+ "reproduce": "Check out commit 81b3ddc1. A single command line for this round was not recorded."
+}

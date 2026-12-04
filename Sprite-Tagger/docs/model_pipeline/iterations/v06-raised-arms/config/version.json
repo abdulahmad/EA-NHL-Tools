@@ -1,0 +1,10 @@
+{
+ "version": "v06-raised-arms",
+ "commit": "29c0783b",
+ "merge": "99acf715",
+ "pr": 296,
+ "branch": "cursor/model-fix-11fa",
+ "changed": "Raise Celebrate arms and seat a skeleton on every fitted sprite.",
+ "rerun": null,
+ "reproduce": "Check out commit 29c0783b. A single command line for this round was not recorded."
+}

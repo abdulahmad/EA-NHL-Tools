@@ -1,0 +1,10 @@
+{
+ "version": "v01-step4-armfit",
+ "commit": "9282e650",
+ "merge": "4cc60a86",
+ "pr": 291,
+ "branch": "cursor/model-arms-warp-11fa",
+ "changed": "Fit shared arm angles, then a 2 px warp, and propose a skinned rig.",
+ "rerun": null,
+ "reproduce": "Check out commit 9282e650. A single command line for this round was not recorded."
+}
