@@ -1943,9 +1943,9 @@ Not compared: the net position and size (the goal-mouth numbers are in [Net fram
 | | 94G (`find3d`) | 94S (`find3d.asm`) | 95 PC |
 |---|---|---|---|
 | Screen x | x - `Hpos` + `$100` (sprite origin), off screen outside -144..144 | x - `Hpos` + `$80`, off screen outside the same range | sprite x = x + `0xC0` minus the scroll (`DrawFrameSprite`) |
-| Screen y | `$F0` - (y - `Vpos` + 1.5 z) | y - `Vpos` plus 1.5 z, then flipped | sprite y = `0x140` - y minus the scroll |
+| Screen y | `$F0` - (y - `Vpos` + 1.5 z) (`$F0` = `$70` + the `$80` sprite origin) | `$70` - (y - `Vpos` + 1.5 z) (the flip constant is `$70` = 112; off screen at `$4E20`) | sprite y = `0x140` - y minus the scroll |
 | Height lift | 1.5 z (z + z / 2) | 1.5 z (z x 3 / 2) | 1.5 z for the puck (lineage; not re-read here) |
-| Horizontal screen (`sfhor`) | x and y swapped, one axis negated, offset `horoff` | swapped, y negated, minus `$C5` | none |
+| Horizontal screen (`sfhor`) | x and y swapped, one axis negated, offset `horoff` | swapped, y negated, minus `$C5` (= 197, the same as 94G's `horoff` in `video94.asm` line 593) | none |
 | Visible area | 256 x 224 | 256 x 224 | 320 x 168 above a 32-line score bar (`SetZoneScreen` width `0x140`, height `0xA8`) |
 | Rink scroll | `Hscroll` = -`$40` - `Hpos`, `Vscroll` = -`Vpos` (`updatescroll`) | `updatescroll.asm` (rows queued as the view moves) | `viewscrollx` = `camx` + `0x20` clamped 0 to `0x40`; `viewscrolly` = `0x140` - `camy` - `0x54` clamped 0 to `0x1A8` |
 
@@ -2443,7 +2443,7 @@ routine then takes him back. The 94G and 95 PC equivalents (if any) were not tra
   for 94S and 95 PC not compared.
 - **Phase 2, CPU AI:** whether the larger 0-30 scale of 94G makes a bonus point worth the same in play as in 94S and 95 PC; whether 94S and 95 PC skip human-controlled skaters before the timer; the 95 PC team-data bytes `td[0x2DC..0x2DF]` as the PK / PP / home / away settings (named from use); whether the 94G third-period test really inverts the intended half (the source comment says bug, the effect was read, not run); 94S third-period (`beq .2` on equal) wording of the source is "probably".
 - **Phase 2, controls:** whether any 94G code reads `pflags3` bit 6 through an address form the search missed; 94S and 95 PC use of Select / hot keys beyond those listed. Settled since: the PC timer tick rate (100 Hz PIT, 20 records a second), 94S pad sampling (once per NMI), and 94G goalie C and A (see [Who can control the goalie](#who-can-control-the-goalie)).
-- **Phase 2, rink and camera:** the 95 PC puck lift and the 94S `updatescroll` row logic were not re-read; the 94S `find3d` y flip constant; the 94G `horoff` and 94S `$C5` horizontal-screen offsets; 95 PC `yleader` for the referee case; .
+- **Phase 2, rink and camera:** the 95 PC puck lift and the 94S `updatescroll` row logic were not re-read (the `find3d` flip constant and horizontal offsets are settled in [Projection to the screen](#projection-to-the-screen)); 95 PC `yleader` for the referee case.
 - **Phase 2, timing and random:** the real frame rate of a Genesis or SNES frame that overruns (a measurement); 94S `randomd0s` and 94S `RandomWord` call counts per frame (read: `Gameloop` calls it once unconditionally and once in the song check); whether 94G and 95 PC call `randomd0` every frame; 95 PC `randomd0s`; the PC timer rate is from the PIT divisor in `InstallTimer` (not run).
 - **Phase 2, modes and options:** the effect of `gameopts` bits 0, 4 and 5 (read in the dialogs, no consumer found); which boxes the 95 PC mode dialog (as opposed to the exhibition dialog) edits; 94S `OptPlayMode` consumers and the 94S series-length mechanism (not read); 95 PC mode state `exhstate` / `postate` contents.
 - **Phase 2, goalie decisions:** whether the 94G `HVcount` test is evenly distributed; the 94S computer goalie's "stack right / left" use.
