@@ -1683,15 +1683,16 @@ in [Shooting](#shooting-other-than-one-timers).
 | Early clinch (team cannot catch up) | none (the comment says "cannot catch up" but the code only compares goals after both teams have shot) | none for the loop (it tests `tmscore` equal only after both turns); the "wins" banner (`ShootoutWonBy`) tests `tmscore` after any shot once `shootoutdecider` is set | |
 | Tie after round 5 | sudden death: the same code, one round at a time, round 6, 7, ... | `PlayShootout` loops again while `tmscore` is equal | |
 | Win | `EndShootout`: the winning side's five skaters celebrate (`assscore`), `shootoutdelay` `$60`, then `ExitToOpening` (`NextShooter` when `gmode2` bit 3 is set) | `ShootoutWonBy`: framed "<team> Wins!" (team 13 and 14 "WIN"), else the penalty text | |
-| Shooter order | `InitShooters` copies the 6 starters (`LineSets`) with a pre-decrement, so they are stored in reverse; `homeshootnum` 0-4 indexes them and wraps at 5 | `InitShooters` copies 8 bytes: byte 0 is the goalie, bytes 1-5 the shooters; round n shoots byte ((n-1) mod 5) + 1, so sudden death repeats the order | |
+| Shooter order | `InitShooters` copies the 6 starters (`LineSets` line 1, G LD RD LW C RW) with a pre-decrement, so they are stored in reverse; `homeshootnum` 0-4 gives RW, C, LW, RD, LD and wraps at 5 | `InitShooters` copies 8 bytes: byte 0 is the goalie, bytes 1-5 the shooters (LD, RD, LW, C, RW); round n shoots byte ((n-1) mod 5) + 1, so sudden death repeats the order | |
 | Shooter pick | `SelectPenaltyShotSkater` skips the rating loop in a shootout (`gmode2` bit 0 branches to `.setskaterscnum`), so `BA_Skater_Offset` set by `NextShooter` is used as it is | `BA_Skater_Offset` = list byte - 1 (`PlayShootout` `.t1x` / `.t1xx`) | |
 
 Code. `BA_Skater_Offset` is the roster index of the shooter. In a shootout 94G never rates skaters: `NextShooter`
 (`shootout94.asm` lines 119-127) writes `BA_Skater_Offset` from the list and the pick routine keeps it. The `$7FFF`
 bonus applies only to a normal penalty shot, where `BA_Skater_Offset` is the player who was fouled (`penalty94.asm`
-line 211-212), so he takes the shot if he is eligible (`pldstick` > 1, on the bench or ice). The list order is the open
-point: 94G stores the 6 starters reversed, 94S forward; the starters' byte order was read in 94S only (goalie first),
-so the 94G shooting order is the reverse of that only if `LineSets` has the same order. `puckstart` in `hockey94.asm`
+line 211-212), so he takes the shot if he is eligible (`pldstick` > 1, on the bench or ice). The list order follows the line set
+byte order (G, LD, RD, LW, C, RW; `teamdata94.asm` line 101): 94S shoots LD, RD, LW, C, RW and repeats; 94G stores the six
+bytes reversed, so index 0-4 are RW, C, LW, RD, LD (the goalie is index 5 and is never used because the index wraps at 5).
+`puckstart` in `hockey94.asm`
 line 137 sets `BA_Skater_Offset` to 8 as a default for the shootout start; `NextShooter` overwrites it before each shot.
 
 **Option spec: shootout style (94G or 94S).** The goal counter, the first shooter, the 5 rounds and the sudden-death
@@ -2536,7 +2537,7 @@ the top.
 | Controls | Done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Done: 94S pad sampling, PC tick rate, goalie buttons. |
 | Rink and camera | Done (rendering aside) | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Net geometry done and re-checked against the code (see [Net geometry](#net-geometry-puck-against-the-net)). Missing: the 94S scroll row updates (rendering only). |
 | Game modes and options | Partly done | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Option bits and 94S mode consumers done. Missing: the 94S series-length mechanism, 95 PC mode-state contents. |
-| Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Computer shot decision done above. Done: defending goalie, shootout scoring, `BA_Skater_Offset`. Missing: nothing found; the 94G shooter order needs the `LineSets` byte order confirmed. |
+| Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Computer shot decision done above. Done: defending goalie, shootout scoring, `BA_Skater_Offset`. Missing: nothing found. |
 | Line changes and energy | Partly done | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
 | Frame-rate and `d7` | Partly done | Done above: step source, `d7` scaling, clock steps, PAL handling, RNG per game. Missing: measured overrun rate on hardware, per-frame RNG calls in 94G and 95 PC. |
 | Crowd boost | Done | Done above: 94G `sflags8` bit 1 is always set, so the +2 applies always; 94S and 95 PC use the crowd for sound and graphics only. |
