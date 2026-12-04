@@ -10,5 +10,5 @@ The latest version is also the live output path. See `../CURRENT`.
 
 ```
 python3 Sprite-Tagger/scripts/pipeline_version.py --list
-python3 Sprite-Tagger/scripts/pipeline_version.py --version v08-landmark-skel
+python3 Sprite-Tagger/scripts/pipeline_version.py --version v09-centred-skel
 ```

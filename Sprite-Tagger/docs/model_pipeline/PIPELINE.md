@@ -15,15 +15,13 @@ The platform line on every sheet is `95 PC`. Sheets stay at most 1000 px wide. T
 
 1. **Read the sprite.** `joints95.sprite` and `joints95.palette`. Body frame: x is the player's right, y is up, z is forward.
 
-2. **Landmarks.** For Celebrate, `celebrate_skel.py` places each joint on a point measured from the pixels. The point is the centre of that joint, not any pixel of the right colour.
+2. **Landmarks.** For Celebrate, `celebrate_skel.py` places each joint in the middle of that limb. North of a step is the pose. The other facings start from it.
    - Head: centre of the helmet. A real face (skin on the helmet, not the two or three collar pixels) pulls the point halfway from the top of the helmet to the chin.
-   - Neck: centre of the collar, the yoke just under the helmet, including the skin in the opening.
-   - Shoulder: centre of the seam where the sleeve meets the yoke.
-   - Elbow: centre of that arm's width at the stripe, and the stripe has to lie on the segment from shoulder to wrist. A one-pixel arm has no separate bend.
-   - Wrist: centre of the edge where the sleeve meets the glove. A black blob is a glove only when it touches a sleeve. Tape on the stick does not.
-   - Hip: centre of the top of that thigh, just under the waist.
-   - Knee: centre of the leg at the pant/sock boundary.
-   - Heel: centre of the skate, just above the back of the blade, on the boot. The blade sits on the inner side, so the width includes the blade. This replaces the ankle. On a side view both heels share the back of that one skate.
+   - Neck: the head's screen x, just below the helmet. The back of the yoke is not the neck.
+   - Shoulder, elbow, wrist: the centre of a sleeve that reaches a glove. The wrist is the middle of the sleeve/glove edge. A sleeve piled down the side of the jersey is not an arm. A missing arm, or a wrist on the helmet, is the north arm projected at this facing.
+   - Hip: inside the pants, not on the side stripes 178 and 179. The north view sets the pelvis width. Every facing uses that width.
+   - Knee: on the line from the hip to the ankle, at the pant/sock boundary, and in the middle of the leg when that middle is already on the line.
+   - Ankle: the middle of the boot, just above the heel. The blade sets the height only. Stick pixels and blade pixels are not part of the boot.
 
    `joints95.py` is the older anatomical placer. It is not the Celebrate landmark test. `skel95.py` is the pixel-first pass from v07. Do not run `skel95.main()`. It refits the mesh and writes GIFs.
 
@@ -50,10 +48,10 @@ python3 Sprite-Tagger/scripts/celebrate_skel.py
 The same command, named as a version:
 
 ```
-python3 Sprite-Tagger/scripts/pipeline_version.py --version v08-landmark-skel --run
+python3 Sprite-Tagger/scripts/pipeline_version.py --version v09-centred-skel --run
 ```
 
-That writes `Sprite-Tagger/docs/tilt/skel_check/celebrate_<dir>.png` and `celebrate_joints.json`. Those paths are the live copy of `iterations/v08-landmark-skel`.
+That writes `Sprite-Tagger/docs/tilt/skel_check/celebrate_<dir>.png` and `celebrate_joints.json`. Those paths are the live copy of `iterations/v09-centred-skel`.
 
 An older version is the commit in `iterations/<version>/config/version.json`. Check that commit out. Those rounds did not leave one command line. The field says `not recorded` when that is so.
 
@@ -61,16 +59,16 @@ An older version is the commit in `iterations/<version>/config/version.json`. Ch
 
 | What | Live path | Archive |
 | --- | --- | --- |
-| Celebrate landmark sheets | `docs/tilt/skel_check/` | `iterations/v08-landmark-skel/renders/` |
+| Celebrate landmark sheets | `docs/tilt/skel_check/` | `iterations/v09-centred-skel/renders/` |
 | Game-speed GIFs and the turntable | `docs/tilt/anim/` | the version that rendered them, currently v05 through v07 |
 | Texture sheet | `docs/tilt/textures_used.png` | `iterations/v07-pixel-first-skel/textures/` and v08, which reused it |
 | 18-frame score | `data/fit_joints95.json` | `iterations/<version>/metrics/` |
-| 2D Celebrate landmarks | `docs/tilt/skel_check/celebrate_joints.json` | `iterations/v08-landmark-skel/models/` |
+| 2D Celebrate landmarks | `docs/tilt/skel_check/celebrate_joints.json` | `iterations/v09-centred-skel/models/` |
 
 ## Metrics and pass targets
 
 - **Boundary.** For each zone, both ways between the sprite outline and the model outline: the 95th percentile and the maximum are at most 2 px. The aim inside that is a 95th percentile of 1 px. Shape, zone index, and shade are three layers of the same test. A zone with fewer than 8 boundary pixels is listed and is not a pass or a fail. This is the number that accepts a frame. Wrong-colour and IoU do not.
-- **Landmarks.** Distance from the joint to the point defined above. Pass is 1 px or less. Missing pixels are a fail, written `no pixels`, not a invented joint.
+- **Landmarks.** `axis` is the distance from the joint to the middle of the part pixels around it. `avg` is the distance to the skeleton taken from the other of the north and south views. A joint on the stick, on the face, or crossed with the other leg is a fail, written as those words. A hidden joint is marked `inferred`. The distance from a joint to itself is not a score.
 - **Silhouette.** Count of model pixels on transparent sprite pixels. The target is 0. It is not met. Do not report a frame as clean on this test.
 - **18-frame mean.** Wrong-colour fraction and silhouette IoU, skater frames only. Run 1 (`old`) is 0.287 and 0.786. It is still ahead. Frame 290 in the v07 file is 0.697 and 0.408, against run 1's 0.246 and 0.772. Say so when those numbers are quoted. Call no frame correct.
 - **Warp.** The stored warp on a control frame is at most 2 px.

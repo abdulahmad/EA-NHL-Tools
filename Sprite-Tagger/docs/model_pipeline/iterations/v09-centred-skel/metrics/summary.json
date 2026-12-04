@@ -1,0 +1,13 @@
+{
+ "joints": 224,
+ "measured_axis_mean": 0.5369346733668341,
+ "avg_mean": 3.0078240740740743,
+ "inferred": 25,
+ "on_stick": 0,
+ "on_face": 0,
+ "crossed_marks": 0,
+ "ok": 224,
+ "fail": 0,
+ "axis_max": 1.55,
+ "avg_max": 12.89
+}
