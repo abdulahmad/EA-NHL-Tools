@@ -1106,7 +1106,7 @@ the three call odds are 5/30 = 17 %, 2/10 = 20 % and 3/10 = 30 % per qualifying 
 check "needs a3 in the crease area", but the code tests `Ypos(a2)` and `(a2)`, the goalie's, not the skater's;
 the table follows the code. In 94G the skater's team decides the joystick rule: a skater on a pad-controlled team (`cont1team` /
 `cont2team` equals its team) can be called only if it is the joystick-controlled skater (`pfjoycon`); a skater on a
-CPU team can be called whichever it is. That reading is Inferred.
+CPU team can be called whichever it is (read from the branch order in the same lines).
 
 In 94S the flag tested here is `goalieflags` value 4: set while the goalie is outside the crease box, see [94S goalie flags](#94s-goalie-flags). In 95 PC the byte tested in `checkint` is not a flag: `Ypos` is a 32-bit field at `+4`, so `+6` is the low byte of the goalie's integer y, and `test byte [ecx+06h], 4` (`checking.asm` line 1214) is `(y & 4) == 0`. Interference is suppressed when that bit of his y is set, which in practice is a position-dependent coin flip over 4-unit bands; there is no crease or x test in 95 PC (only |y| >= `$A0`). 94G tests the crease directly (`collide94.asm` `.checkcrease`: y `$EF`-`$10A`, x within `$14`) and has no flag byte.
 
@@ -1390,7 +1390,7 @@ centres (`fofdata2`, two records, with the stance in the frame field). The odds 
 
 Code. With equal stances `d2` = `$10` and the draw is 16/33 (94G, 95 PC with equal ratings) or 15/32 (94S) for the
 second side. The stance values 0, 8 and `$10` change `d2` by up to 16. The header comment of the 95 PC routine calls
-the byte "faceoff rating"; the byte's name is not in the code (Inferred). The 94G and 94S rolls differ by
+the byte "faceoff rating"; the byte is the Faceoffs rating (`Endfaceoff` reads it, see the faceoff bullet under Unverified / open). The 94G and 94S rolls differ by
 one count, which is below any measurable effect; a port can use one formula unless it wants bit-exact replays.
 
 ### Where the puck goes
@@ -2604,7 +2604,7 @@ Skeleton shared by all four routines: not while locked (`pfalock`); clock stoppe
 | | 94G | 94S | 95 PC |
 |---|---|---|---|
 | Spot x | puck x / 2 | puck x / 2 | puck x / 2 |
-| Spot y | $80 (128) deep in own end while the puck is deeper than -88; otherwise halfway between $80 and the puck y | the same | $71 (113) deep while the puck is deeper than -78; otherwise halfway (as decompiled: `(pucky - 0x71) >> 1`, negated for the other end; the mirror symmetry of that expression was not checked) |
+| Spot y | $80 (128) deep in own end while the puck is deeper than -88; otherwise halfway between $80 and the puck y | the same | $71 (113) deep while the puck is deeper than -78; otherwise halfway (as decompiled: `(pucky - 0x71) >> 1`, negated for the other end, so it is the offset from $71 halved rather than the midpoint; a port should copy the expression as written) |
 | Move | `skateto`, no evade | `skateto`, no evade | `skateto`, no evade |
 
 Code. The 95 PC numbers are the 94 numbers scaled by about 0.88 (232 / 264) for y, with x scaled 1.2 for the winger and
