@@ -415,14 +415,14 @@ Constants read (Code):
 
 | | 94G | 94S | 95 PC |
 |---|---|---|---|
-| Skate-back spot when off the crease | x 4 toward his side, y $E4 (`.nna2`, `skateto`) | not traced (a target y $F4 appears) | x 4 toward his side, y $C4 (the 95 PC goal line is $E8, not $108) |
-| Puck at the other end | y $F4 | not traced | stand at the crease, y $D4 |
-| Behind the goal line | x nudge of +/-$88 when |x| <= $2C, else hold x | not traced | x nudge of +/-$A0 ($88 x 1.176, Inferred) when |x| <= $30, else his own x |
-| Lead on the puck | (`gameclock` & 7) x 16 + $A0, minus $40 when |puck y| > $DB | one `puckvx` step, behind a random gate whose direction was not resolved (the source comment and the branch disagree) | $E0, minus $40 when |puck y| > $BB |
+| Skate-back spot when off the crease | x 4 toward his side, y $E4 (`.nna2`, `skateto`) | x 4 toward his side, y $F4 (`assgoalie.asm` `.7`-`.9`: out of the crease is x outside -$35..$34 or depth $10F+ or under $D3) | x 4 toward his side, y $C4 (the 95 PC goal line is $E8, not $108) |
+| Puck at the other end | y $F4 | x 0, y $F4 (`.1xxx`) | stand at the crease, y $D4 |
+| Behind the goal line | x nudge of +/-$88 when |x| <= $2C, else hold x | past y $105: inside x -$2D..$2C the target x is the sideline on his side, else x 0 (`.4x`; pad goalies keep tracking) | x nudge of +/-$A0 ($88 x 1.176, Inferred) when |x| <= $30, else his own x |
+| Lead on the puck | (`gameclock` & 7) x 16 + $A0, minus $40 when |puck y| > $DB | predicted y = `pucky` + 1.5 x (`puckvy` / 512); inside +/-$E0: `seed` & $380 = 0 (1 in 8) leads by 1.5 x (`puckvx` / 256), else by one `puckvx` / 256 step (the branch is the reverse of the source comment); outside: a pass or loose puck leads by `puckvx` / 512, else `seed` & $180 = 0 (1 in 4) takes the one-step lead, else 1.5 steps (`.25`-`.29`) | $E0, minus $40 when |puck y| > $BB |
 | Vector speed | $12, +8 with a shot being aimed; x factor = speed + 8 | $14, $1C when `sfssdir` is set; x factor = speed + 6 | $14 / $1C with the shot lane open and |puck y| < $74, else $12 / $1A; x factor = speed + 8 |
 | "Far enough to scale" threshold | squared distance > $384 (30 px) | 30 px (`cmp #$001E`) | 30 px (`dist >= 0x1E`) |
-| Save starts | `pcframes` <= $22, crossing x within $18 | `pcframes` < $23, crossing x from -$19 to $18 | not diffed |
-| Puck-hold release | `temp5` = $5A, opponent check within $1C y and $19 x, then `chk4pass` | not diffed | `temp5` = $5A; knee hold (`SPAgokneehold`) when an attacker is within $14, else `chk4pass`; `AddPenalty2` reason 4 when `temp5` runs out |
+| Save starts | `pcframes` <= $22, crossing x within $18 | `pcframes` < $23, crossing x from -$19 to $18 | no frame test (see [the save](#when-the-computer-goalie-starts-a-save-side-by-side)) |
+| Puck-hold release | `temp5` = $5A, opponent check within $1C y and $19 x, then `chk4pass` | after $5A frames held, a 1-in-4 roll per frame (`RandomWord` >= $C000); then an opponent within $23 (`puckdist`) makes him cover (knee hold within $14, `pf2aip` 90), else `chk4pass` with `threat` 1 (`.17`-`.19`) | `temp5` = $5A; knee hold (`SPAgokneehold`) when an attacker is within $14, else `chk4pass`; `AddPenalty2` reason 4 when `temp5` runs out |
 | Reaction timer (`temp1`) | `aidef` / 4, one less with the crowd meter broken | defensive awareness / 2 per the 94 PC lineage page, not re-read | `aidef` / 3 |
 
 What the "vector speed" (`regd4` in 95 PC) is, traced in `assgoalie.c` (`angle:` block) and `ClampYPosition.c`: the
