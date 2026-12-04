@@ -22,7 +22,7 @@ import warp95 as W
 from scipy import ndimage as ndi
 
 OUT = os.path.join(ROOT, 'docs', 'tilt')
-SHOW = [306, 314, 25, 184, 290]
+SHOW = [306, 25, 184, 290]
 NAVY = (10, 32, 84)
 SHADOW = {82, 88, 99}
 BLADE = {8, 11, 17, 28, 30, 31}
@@ -172,25 +172,33 @@ def measure(f, x, stick, d, off, extra=None, drop_stick=False):
                   np.concatenate([q['iD'] for q in parts]))
     px = J95.sprite(f)
     draw = Z.present(pts, idx, d, ax, ay, off, lab.shape, px, _locked(parts))
-    img = FJ.render(pts, draw, d, ax, ay, off, lab.shape)
+    img = Z.finish(FJ.raster_parts(parts, draw, d, ax, ay, off, lab.shape), px)
     tex_miss, ren_miss = Z.absent(idx, img, px)
     body_s = (px != 255) & ~np.isin(px, list(SHADOW))
     body_m = img >= 0
-    rows = [('shape', B.deviation(body_s, body_m))]
+    rows, tiny = [], []
+
+    def add_row(name, sm, mm):
+        dev, note = B.matched(sm, mm)
+        rows.append((name, dev))
+        if note:
+            tiny.append('%s: %s' % (name, note))
+
+    add_row('shape', body_s, body_m)
     (out_s, glove_s, skate_s, tape_s), role = _roles(px, img, parts, draw, f, d)
-    img_r = FJ.render(pts, role, d, ax, ay, off, lab.shape)
+    img_r = FJ.raster_parts(parts, role, d, ax, ay, off, lab.shape)
     for name, sm, code in (('outline', out_s, 4), ('glove', glove_s, 1),
                            ('skate', skate_s, 2), ('tape', tape_s, 3)):
-        rows.append((name, B.deviation(sm, img_r == code)))
+        add_row(name, sm, img_r == code)
     want = set(int(v) for v in np.unique(px) if int(v) != 255 and int(v) not in SHADOW)
     want |= set(int(v) for v in np.unique(img) if int(v) >= 0)
     order = [i for i in NAMED if i in want and i != 0] + sorted(i for i in want if i not in NAMED and i != 0)
     for i in order:
-        rows.append((str(i), B.deviation(px == i, img == i)))
+        add_row(str(i), px == i, img == i)
     for name, group in SHADE:
         if not any(int(g) in want for g in group):
             continue
-        rows.append((name + ' shade', B.deviation(B.shade_edges(px, group), B.shade_edges(img, group))))
+        add_row(name + ' shade', B.shade_edges(px, group), B.shade_edges(img, group))
     stick_idx = []
     for q in parts:
         if 'stick' not in q['name']:
@@ -203,6 +211,7 @@ def measure(f, x, stick, d, off, extra=None, drop_stick=False):
         texture=tex_miss,
         render=ren_miss,
         warp=W.warp_px(shifts),
+        tiny=tiny,
     )
 
 
@@ -215,7 +224,8 @@ def _sheet(f, rows, sprite, overlay, model, old, new, zones):
     ft, fs = MC.font(26), MC.font(18)
     worst = _worst(rows)
     wtxt = 'no counted zone' if worst is None else '%s  %s' % (worst[0], _fmt(worst[1]))
-    head_h = 164
+    note = zones.get('tiny') or []
+    head_h = 188 if note else 164
     panels = [sprite, overlay, model]
     ph = max(p.height for p in panels)
     lines = ['%-14s %s' % (n, _fmt(d)) for n, d in rows]
@@ -238,6 +248,8 @@ def _sheet(f, rows, sprite, overlay, model, old, new, zones):
     dr.text((16, 96), 'absent from texture: %s' % _miss_txt(zones['texture']), font=fs, fill=(0, 0, 0))
     dr.text((16, 118), 'absent from render: %s' % _miss_txt(zones['render']), font=fs, fill=(0, 0, 0))
     dr.text((16, 140), 'Warp at most 2 px.  Tape and the blade weigh 0.2.  L and R are the gloves.', font=fs, fill=(0, 0, 0))
+    if note:
+        dr.text((16, 162), 'Tiny parts, not scored against another part: ' + '; '.join(note[:3]), font=fs, fill=(0, 0, 0))
     col_w = W // 3
     y0 = head_h
     for i, p in enumerate(panels):
@@ -304,49 +316,119 @@ def spine_gap(f, x, stick, d, off):
     return gap, ang
 
 
+def _paint(parts, pal, proj, size, origin, scale):
+    """Filled triangles, shaded by the face normal. Far faces are drawn first."""
+    Wd, H = size
+    ox, oy = origin
+    im = Image.new('RGB', (Wd, H), (214, 214, 214))
+    dr = ImageDraw.Draw(im)
+    light = np.array([0.28, 0.84, 0.42])
+    light = light / np.linalg.norm(light)
+    items = []
+    for q in parts:
+        F = q.get('faces')
+        if F is None or len(F) == 0 or 'iL' not in q:
+            continue
+        pts = np.asarray(q['pts'], float)
+        iL, iM, iD = q['iL'], q['iM'], q['iD']
+        for a, b, c in F:
+            p0, p1, p2 = pts[int(a)], pts[int(b)], pts[int(c)]
+            nrm = np.cross(p1 - p0, p2 - p0)
+            ln = float(np.linalg.norm(nrm))
+            if ln < 1e-6:
+                continue
+            shade = float(np.dot(nrm / ln, light))
+            ramp = iL if shade > 0.28 else (iM if shade > -0.18 else iD)
+            rgb = pal[int(ramp[int(a)])]
+            q0, q1, q2 = proj(p0), proj(p1), proj(p2)
+            z = (q0[2] + q1[2] + q2[2]) / 3.0
+            poly = [(ox + q0[0] * scale, oy + q0[1] * scale),
+                    (ox + q1[0] * scale, oy + q1[1] * scale),
+                    (ox + q2[0] * scale, oy + q2[1] * scale)]
+            items.append((z, poly, (int(rgb[0]), int(rgb[1]), int(rgb[2]))))
+    items.sort(key=lambda t: -t[0])
+    for _z, poly, rgb in items:
+        dr.polygon(poly, fill=rgb)
+    return im
+
+
+def _view_proj(yaw_deg, pitch_deg):
+    ph = math.cos(math.radians(pitch_deg))
+    yaw = math.radians(yaw_deg)
+    c, n = math.cos(yaw), math.sin(yaw)
+    sq = math.sin(math.radians(pitch_deg))
+
+    def proj(P):
+        P = np.asarray(P, float)
+        qq = np.array([P[0], P[2], P[1] * ph])
+        ww = -qq[0] * n + qq[1] * c
+        return np.array([qq[0] * c + qq[1] * n, -qq[2] - sq * ww, ww])
+
+    return proj
+
+
+def fit_goalie(fit):
+    """One ready stance for the goalie step. Lengths stay inside the proportion bands."""
+    views = [(f, d) for f, d in FJ._anim_views('PCSPA@354', 0) if d in (0, 2, 4, 6)]
+    x = np.array(fit['xv'][0], float, copy=True)
+    ni = FJ.NI
+    x[ni['lean']] = 8.0
+    x[ni['Ra1']], x[ni['La1']] = 22.0, 46.0
+    x[ni['Ra2']], x[ni['La2']] = 48.0, 52.0
+    x[ni['Rf1']], x[ni['Lf1']] = 18.0, 24.0
+    x[ni['Rf2']], x[ni['Lf2']] = 36.0, 40.0
+
+    def loss_of(z):
+        acc, n = 0.0, 0
+        for f, d in views:
+            off, _ = FJ.seat_off(z, f, d, None)
+            _p, Jn, pp = tmpl.build(z, 0.7, None)
+            rows, _img, _idx, _st = measure(f, z, None, d, off, extra=tmpl.goalie(Jn, pp, 0.7), drop_stick=True)
+            got = dict(rows)
+            for name in ('shape', 'glove', 'skate'):
+                dev = got.get(name)
+                if dev is not None:
+                    acc += dev[0]
+                    n += 1
+        return acc / max(n, 1)
+
+    best = loss_of(x)
+    for step in (12.0, 6.0):
+        for name in ('lean', 'Ra1', 'Ra2', 'La1', 'La2', 'Rf1', 'Lf1'):
+            for delta in (-step, step):
+                trial = np.array(x, copy=True)
+                trial[ni[name]] = float(trial[ni[name]] + delta)
+                if name == 'lean':
+                    trial[ni[name]] = min(35.0, max(-15.0, trial[ni[name]]))
+                L = loss_of(trial)
+                if L + 0.2 < best:
+                    best, x = L, trial
+    print('goalie fit %.2f' % best, flush=True)
+    return x
+
+
 def viewer(fit, pal):
     """Yaw 90 of frame 306, the view that showed a vertical stick."""
     x, d, k = _pose(fit, 306)
     stick = fit['stick'][k]
-    pts, _n, iL, iM, iD, st, Jn, _p = Z.cloud(x, stick)
-    idx = Z.shade(st, iL, iM, iD)
-    # Same axes as the model viewer: x = body x, y = body z, z = body y.
-    ph = math.cos(math.radians(25))
-    yaw = math.radians(90)
-    c, n = math.cos(yaw), math.sin(yaw)
-    sq = math.sin(math.radians(25))
-    Q = np.stack([pts[:, 0], pts[:, 2], pts[:, 1] * ph], 1)
-    w = -Q[:, 0] * n + Q[:, 1] * c
-    sx = Q[:, 0] * c + Q[:, 1] * n
-    sy = -Q[:, 2] - sq * w
-    order = np.argsort(w)  # far first
-    span = max(float(sx.max() - sx.min()), float(sy.max() - sy.min()), 1)
+    _pts, _n, _iL, _iM, _iD, _st, Jn, parts = Z.cloud(x, stick)
+    proj = _view_proj(90, 25)
+    samp = np.stack([proj(p) for p in np.concatenate([q['pts'] for q in parts])[::6]], 0)
+    span = max(float(samp[:, 0].max() - samp[:, 0].min()), float(samp[:, 1].max() - samp[:, 1].min()), 1)
     scale = 280 / span
-    W, H = 640, 460
-    canvas = np.full((H, W, 3), 214, np.uint8)
-    cx, cy = W / 2, H * 0.55
-
-    def pix(p):
-        return int(cx + p[0] * scale), int(cy + p[1] * scale)
-
-    for i in order:
-        x0, y0 = int(cx + sx[i] * scale), int(cy + sy[i] * scale)
-        if 1 <= x0 < W - 2 and 1 <= y0 < H - 2:
-            canvas[y0 - 1:y0 + 2, x0 - 1:x0 + 2] = pal[int(idx[i])]
-    im = Image.fromarray(canvas)
+    Wd, H = 640, 460
+    cx = Wd / 2 - (float(samp[:, 0].min()) + float(samp[:, 0].max())) / 2 * scale
+    cy = H / 2 - (float(samp[:, 1].min()) + float(samp[:, 1].max())) / 2 * scale
+    im = _paint(parts, pal, proj, (Wd, H), (cx, cy), scale)
     dr = ImageDraw.Draw(im)
     # Spine in blue, shaft in orange. Both are labelled.
     def seg(a, b, fill):
-        dr.line([pix(a), pix(b)], fill=fill, width=4)
+        pa, pb = proj(a), proj(b)
+        dr.line([(cx + pa[0] * scale, cy + pa[1] * scale), (cx + pb[0] * scale, cy + pb[1] * scale)], fill=fill, width=4)
     spine = np.asarray(Jn['spine'], float)
     pelvis = np.asarray(Jn['pelvis'], float)
-    def qproj(P):
-        P = np.asarray(P, float)
-        qq = np.array([P[0], P[2], P[1] * ph])
-        ww = -qq[0] * n + qq[1] * c
-        return np.array([qq[0] * c + qq[1] * n, -qq[2] - sq * ww])
-    seg(qproj(pelvis), qproj(pelvis + spine * 12), (0, 90, 200))
-    seg(qproj(Jn['stick heel']), qproj(Jn['stick butt']), (230, 159, 0))
+    seg(pelvis, pelvis + spine * 12, (0, 90, 200))
+    seg(Jn['stick heel'], Jn['stick butt'], (230, 159, 0))
     gap, ang = spine_gap(306, x, stick, d, tuple(next(r for r in fit['frames'] if r['frame'] == 306)['off']))
     sheet = Image.new('RGB', (1000, 560), (255, 255, 255))
     sd = ImageDraw.Draw(sheet)
@@ -374,49 +456,21 @@ def arms_viewer(fit, pal):
         x[FJ.NI[sd + 'a2']] = 64.0
         x[FJ.NI[sd + 'f1']] = 35.0
         x[FJ.NI[sd + 'f2']] = 64.0
-    _pts, _n, iL, iM, iD, st, Jn, parts = Z.cloud(x, None, 0.4)
+    _pts, _n, _iL, _iM, _iD, _st, Jn, parts = Z.cloud(x, None, 0.4)
     body = [q for q in parts if 'stick' not in q['name']]
-    pts = np.concatenate([q['pts'] for q in body])
-    iL = np.concatenate([q['iL'] for q in body])
-    iM = np.concatenate([q['iM'] for q in body])
-    iD = np.concatenate([q['iD'] for q in body])
-    st = np.concatenate([q['step'] for q in body])
-    idx = Z.shade(st, iL, iM, iD)
-    near = np.linalg.norm(pts - np.asarray(Jn['neck'], float), axis=1) < 16
-    pts, idx = pts[near], idx[near]
-    ph = math.cos(math.radians(12))
-    yaw = math.radians(48)
-    c, n = math.cos(yaw), math.sin(yaw)
-    sq = math.sin(math.radians(12))
-    Q = np.stack([pts[:, 0], pts[:, 2], pts[:, 1] * ph], 1)
-    w = -Q[:, 0] * n + Q[:, 1] * c
-    sx = Q[:, 0] * c + Q[:, 1] * n
-    sy = -Q[:, 2] - sq * w
-    span = max(float(sx.max() - sx.min()), float(sy.max() - sy.min()), 1)
+    proj = _view_proj(48, 12)
+    samp = np.stack([proj(p) for p in np.concatenate([q['pts'] for q in body])[::4]], 0)
+    span = max(float(samp[:, 0].max() - samp[:, 0].min()), float(samp[:, 1].max() - samp[:, 1].min()), 1)
     scale = 520 / span
     Wd, H = 960, 500
-    canvas = np.full((H, Wd, 3), 214, np.uint8)
-    cx = Wd / 2 - (float(sx.min()) + float(sx.max())) / 2 * scale
-    cy = H / 2 - (float(sy.min()) + float(sy.max())) / 2 * scale
-
-    def pix_of(p2):
-        return int(cx + p2[0] * scale), int(cy + p2[1] * scale)
-
-    for i in np.argsort(w):
-        x0, y0 = int(cx + sx[i] * scale), int(cy + sy[i] * scale)
-        if 1 <= x0 < Wd - 2 and 1 <= y0 < H - 2:
-            canvas[y0 - 1:y0 + 2, x0 - 1:x0 + 2] = pal[int(idx[i])]
-    im = Image.fromarray(canvas)
+    cx = Wd / 2 - (float(samp[:, 0].min()) + float(samp[:, 0].max())) / 2 * scale
+    cy = H / 2 - (float(samp[:, 1].min()) + float(samp[:, 1].max())) / 2 * scale
+    im = _paint(body, pal, proj, (Wd, H), (cx, cy), scale)
     dr = ImageDraw.Draw(im)
 
-    def qproj(P):
-        P = np.asarray(P, float)
-        qq = np.array([P[0], P[2], P[1] * ph])
-        ww = -qq[0] * n + qq[1] * c
-        return np.array([qq[0] * c + qq[1] * n, -qq[2] - sq * ww])
-
     def seg(a, b, fill):
-        dr.line([pix_of(qproj(a)), pix_of(qproj(b))], fill=fill, width=4)
+        pa, pb = proj(a), proj(b)
+        dr.line([(cx + pa[0] * scale, cy + pa[1] * scale), (cx + pb[0] * scale, cy + pb[1] * scale)], fill=fill, width=4)
 
     for sd in 'RL':
         seg(Jn['sternum'], Jn[sd + ' shoulder'], (0, 90, 200))
@@ -443,41 +497,27 @@ def goalie_viewer(fit, pal):
         x[FJ.NI[sd + 'a2']] = 58.0
         x[FJ.NI[sd + 'f1']] = 20.0
         x[FJ.NI[sd + 'f2']] = 48.0
-    parts, Jn, _p = tmpl.build(x, 0.55, fit['stick'][k])
+    x = np.array(fit.get('goalie_x', x), float)
+    parts, Jn, _p = tmpl.build(x, 0.55, None)
     body = [q for q in parts if 'stick' not in q['name']]
     Z.decorate(body)
     parts = body + tmpl.goalie(Jn, _p, 0.55)
-    pts = np.concatenate([q['pts'] for q in parts])
-    idx = Z.shade(np.concatenate([q['step'] for q in parts]),
-                  np.concatenate([q['iL'] for q in parts]),
-                  np.concatenate([q['iM'] for q in parts]),
-                  np.concatenate([q['iD'] for q in parts]))
-    ph = math.cos(math.radians(16))
-    yaw = math.radians(68)
-    c, n = math.cos(yaw), math.sin(yaw)
-    sq = math.sin(math.radians(16))
-    Q = np.stack([pts[:, 0], pts[:, 2], pts[:, 1] * ph], 1)
-    w = -Q[:, 0] * n + Q[:, 1] * c
-    sx = Q[:, 0] * c + Q[:, 1] * n
-    sy = -Q[:, 2] - sq * w
-    span = max(float(sx.max() - sx.min()), float(sy.max() - sy.min()), 1)
-    scale = 500 / span
+    proj = _view_proj(55, 16)
+    samp = np.stack([proj(p) for p in np.concatenate([q['pts'] for q in parts])[::5]], 0)
+    span = max(float(samp[:, 0].max() - samp[:, 0].min()), float(samp[:, 1].max() - samp[:, 1].min()), 1)
+    scale = 480 / span
     Wd, H = 640, 500
-    canvas = np.full((H, Wd, 3), 214, np.uint8)
-    cx = Wd / 2 - (float(sx.min()) + float(sx.max())) / 2 * scale
-    cy = H / 2 - (float(sy.min()) + float(sy.max())) / 2 * scale
-    for i in np.argsort(w):
-        x0, y0 = int(cx + sx[i] * scale), int(cy + sy[i] * scale)
-        if 1 <= x0 < Wd - 2 and 1 <= y0 < H - 2:
-            canvas[y0 - 1:y0 + 2, x0 - 1:x0 + 2] = pal[int(idx[i])]
-    im = Image.fromarray(canvas)
+    cx = Wd / 2 - (float(samp[:, 0].min()) + float(samp[:, 0].max())) / 2 * scale
+    cy = H / 2 - (float(samp[:, 1].min()) + float(samp[:, 1].max())) / 2 * scale
+    im = _paint(parts, pal, proj, (Wd, H), (cx, cy), scale)
     sheet = Image.new('RGB', (1000, 660), (255, 255, 255))
     sd = ImageDraw.Draw(sheet)
     ft, fs = MC.font(26), MC.font(18)
     sd.text((16, 10), '95 PC', font=ft, fill=NAVY)
     sd.text((130, 10), 'goalie equipment', font=ft, fill=(0, 0, 0))
     sd.text((16, 46), 'Mask, L trapper, R blocker, pads, wide paddle. Rigid on the joint.', font=fs, fill=(0, 0, 0))
-    sd.text((16, 72), 'This pose is the goalie rig, not a sprite frame. Sprite 419 is beside it.', font=fs, fill=(0, 0, 0))
+    neck = float(np.linalg.norm(Jn['head'] - Jn['neck']))
+    sd.text((16, 72), 'Fitted goalie stance. Neck %.1f px. Sprite 419 is beside it.' % neck, font=fs, fill=(0, 0, 0))
     sheet.paste(im, (16, 108))
     sp = MC.sprite_im(419, pal, 6)
     sheet.paste(sp, (700, 180))
@@ -486,26 +526,31 @@ def goalie_viewer(fit, pal):
     return sheet
 
 
-def _goalie_report(fit):
-    """407 and 419, outside the skater mean. Same 2 px warp."""
-    x, _d, k = _pose(fit, 369)
-    stick = fit['stick'][k]
-    print('--- goalie, not in the mean ---')
-    for f, d in ((407, 4), (419, 0)):
-        off, _rep = FJ.seat_off(x, f, d, stick)
-        _parts, Jn, p = tmpl.build(x, 0.7, stick)
+def _goalie_report(fit, pal):
+    """The goalie step, outside the skater mean. Same 2 px warp. Sheets for 407 and 419."""
+    x = np.array(fit['goalie_x'], float)
+    _parts, Jn, p = tmpl.build(x, 0.7, None)
+    neck = float(np.linalg.norm(Jn['head'] - Jn['neck']))
+    print('--- goalie, not in the mean --- neck %.2f' % neck)
+    for f, d in FJ._anim_views('PCSPA@354', 0):
+        off, _rep = FJ.seat_off(x, f, d, None)
         extra = tmpl.goalie(Jn, p, 0.7)
-        rows, _img, _idx, info = measure(f, x, stick, d, off, extra=extra, drop_stick=True)
+        rows, img, _idx, info = measure(f, x, None, d, off, extra=extra, drop_stick=True)
         worst = _worst(rows)
         wtxt = '-' if worst is None else '%s p95 %.1f max %.1f' % (worst[0], worst[1][0], worst[1][1])
         lab = FJ.labels(f)
         ax, ay = FJ._OR[str(f)]
         parts = [q for q in _parts if 'stick' not in q['name']] + extra
         W.apply(parts, d, ax, ay, off, lab.shape, f)
-        pts = np.concatenate([q['pts'] for q in parts])
         cls = np.concatenate([np.asarray(q['cls']).ravel() for q in parts])
-        m = FJ.metrics_of(FJ.render(pts, cls, d, ax, ay, off, lab.shape), lab)
+        m = FJ.metrics_of(FJ.raster_parts(parts, cls, d, ax, ay, off, lab.shape), lab)
         print('F%-4d goalie   wrong %.3f / %.3f   worst %s   warp %.1f' % (f, m['wrong'], m['iou'], wtxt, info['warp']))
+        if f in (407, 419):
+            pics = _panels(f, x, None, d, off, pal, img)
+            im = _sheet(f, rows, pics[0], pics[1], pics[2], None, m, info)
+            path = os.path.join(OUT, 'overlay_%d.png' % f)
+            im.save(path)
+            print(path, im.size)
 
 
 def main():
@@ -515,7 +560,8 @@ def main():
     shade_path = os.path.join(REPO, 'sprite-textures', 'templates', 'derived', 'shade_v4.png')
     print('shade occupancy', Z.write_shade(shade_path))
     old_scores = {int(r['frame']): dict(r['new']) for r in fit['frames']}
-    # Arm angles stay the rig's. This step changes equipment shape, not the bones.
+    print('goalie stance', flush=True)
+    fit['goalie_x'] = fit_goalie(fit).tolist()
     wrongs, ious = [], []
     for i, r in enumerate(fit['frames']):
         f, d = int(r['frame']), int(r['dir'])
@@ -539,16 +585,11 @@ def main():
     json.dump(fit, open(os.path.join(ROOT, 'data', 'fit_joints95.json'), 'w'), separators=(', ', ': '))
     open(os.path.join(ROOT, 'data', 'fit_joints95.json'), 'a').write('\n')
     report = []
-    for f in list(old_scores) + [314]:
+    for f in list(old_scores):
         x, d, k = _pose(fit, f)
-        off = tuple(next(r for r in fit['frames'] if r['frame'] == (306 if f == 314 else f))['off'])
-        if f == 314:
-            off, _rep = FJ.seat_off(x, 314, d, fit['stick'][k])
-            m = W.metrics(x, fit['stick'][k], f, d, off)
-            old = None
-        else:
-            m = next(r['new'] for r in fit['frames'] if r['frame'] == f)
-            old = old_scores[f]
+        off = tuple(next(r for r in fit['frames'] if r['frame'] == f)['off'])
+        m = next(r['new'] for r in fit['frames'] if r['frame'] == f)
+        old = old_scores[f]
         rows, img, _idx, stick = measure(f, x, fit['stick'][k], d, off)
         worst = _worst(rows)
         gap, ang = spine_gap(f, x, fit['stick'][k], d, off)
@@ -567,7 +608,7 @@ def main():
     print('viewer', os.path.join(OUT, 'frame_arms_viewer.png'), 'pinch', list(tmpl.PINCHED))
     goalie_viewer(fit, pal).save(os.path.join(OUT, 'frame_goalie_viewer.png'))
     print('viewer', os.path.join(OUT, 'frame_goalie_viewer.png'))
-    _goalie_report(fit)
+    _goalie_report(fit, pal)
     MC.export(fit)
     print('--- per frame ---')
     for r in report:

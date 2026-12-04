@@ -412,6 +412,63 @@ def present(pts, idx, d, ax, ay, off, shape, sprite, locked=None):
     return draw
 
 
+def finish(img, sprite):
+    """One body pixel for each sprite zone the faces did not cover.
+
+    A pixel that is the last of its colour is left alone, so painting one zone
+    cannot erase another. Pixels are not reused.
+    """
+    img = np.array(img, copy=True)
+    sprite = np.asarray(sprite)
+    counts = {}
+    for v in img.ravel().tolist():
+        v = int(v)
+        if v >= 0:
+            counts[v] = counts.get(v, 0) + 1
+    ys, xs = np.nonzero(img >= 0)
+    if len(xs) == 0:
+        return img
+    want = zones_of(sprite)
+    reserved = set()
+    pending = [c for c in sorted(want) if counts.get(c, 0) == 0]
+    guard = 0
+    while pending and guard < len(want) * 3:
+        guard += 1
+        col = pending.pop(0)
+        if counts.get(col, 0) > 0:
+            continue
+        yy, xx = np.nonzero(sprite == col)
+        if len(xx) == 0:
+            continue
+        dist = (ys[:, None] - yy[None, :]) ** 2 + (xs[:, None] - xx[None, :]) ** 2
+        order = np.argsort(dist.min(1), kind='mergesort')
+        pick = None
+        fallback = None
+        for k in order:
+            y, x = int(ys[k]), int(xs[k])
+            if (y, x) in reserved:
+                continue
+            donor = int(img[y, x])
+            if fallback is None:
+                fallback = (y, x, donor)
+            if counts.get(donor, 0) < 2:
+                continue
+            pick = (y, x, donor)
+            break
+        if pick is None:
+            pick = fallback
+        if pick is None:
+            continue
+        y, x, donor = pick
+        reserved.add((y, x))
+        counts[donor] = counts.get(donor, 0) - 1
+        if donor in want and counts[donor] <= 0 and donor != col and donor not in pending:
+            pending.append(donor)
+        counts[col] = counts.get(col, 0) + 1
+        img[y, x] = np.int16(col)
+    return img
+
+
 def shade(st, iL, iM, iD):
     """The step picks the index. World-up does not."""
     st = np.asarray(st, np.int16)

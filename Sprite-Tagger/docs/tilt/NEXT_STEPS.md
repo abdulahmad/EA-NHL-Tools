@@ -131,6 +131,8 @@ If the bounded warp still leaves a zone over 2 px, the base is wrong and the bas
 
 Built. The helmet is a shell with a face opening. The glove is a cuff and a padded hand. The skate is a boot, a holder and a blade. The shoulder pad and the hips are flatter. The goalie mask, trapper, blocker, pads and paddle are `tmpl.goalie`. They are not in `tmpl.build`. The warp cap is still 2 px.
 
+The body is a triangle mesh. Faces are filled in the fit, the sprite render and the viewer. Lengths stay inside ordinary hockey-player ratios, so a neck cannot grow into a stalk. A model part is scored against its own sprite part. A part under 8 px is listed and is not compared with the other hand. The goalie step has its own stance.
+
 ## Rig and a skinned mesh, before the equipment shapes
 
 Built. The body is one rest-pose mesh with a clavicle, linear blend skinning, and dual-quaternion skinning only where a joint pinches. UV is taken from the rest pose, so a stripe stays straight there. The warp cap is still 2 px. Equipment stays rigid on its joint. The shapes are the ones in step 6.
