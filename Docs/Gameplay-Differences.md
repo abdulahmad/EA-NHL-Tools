@@ -239,6 +239,11 @@ So a 94S computer one-timer is aimed to the open side but with a random height, 
 95S (Inferred): the 94S family. `NHL95SNES/src/routines/engine/input/` has `Findhittype.asm`, `doshot.asm`, `dopass.asm`
 and `doinput.asm`, and `Goal.asm` counts one-timers. 95S is outside this page's scope (see the gap list), so it is not diffed.
 
+**One-timer statistics** (Code). 94G counts attempts (`tmOneTimers`, `onetimer94.asm` line 461) and one-timer goals
+(`tmOneTimerGoals`, `collide94.asm` line 1309, `sflags8` bit 7). 95 PC counts the attempt on the team struct (word at
+`tmptr+18h`) and adds 100 to `Crowdlevel` when the one-timer is shot (`input.asm` lines 1598-1600). 94S keeps only the
+request counter `onetimerreq` (`doinput.asm` line 214, `asspassrec.asm`), no team statistic. Display only; no play effect.
+
 ### 95 PC
 
 Files: `src/engine/input/input.asm` (`assonetimer`, 50B55), `src/engine/input/OneTimerChk.c` (50E5C),
