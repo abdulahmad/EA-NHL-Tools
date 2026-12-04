@@ -1094,7 +1094,7 @@ the table follows the code. In 94G the skater's team decides the joystick rule: 
 `cont2team` equals its team) can be called only if it is the joystick-controlled skater (`pfjoycon`); a skater on a
 CPU team can be called whichever it is. That reading is Inferred.
 
-In 94S the flag tested here is `goalieflags` value 4: set while the goalie is outside the crease box, see [94S goalie flags](#94s-goalie-flags). The 95 PC byte at `+6` bit 2 is still named only "b's Ypos+2 bit 2" in its header; its writer was not traced (Listed in [Unverified / open](#unverified--open)).
+In 94S the flag tested here is `goalieflags` value 4: set while the goalie is outside the crease box, see [94S goalie flags](#94s-goalie-flags). In 95 PC the byte tested in `checkint` is not a flag: `Ypos` is a 32-bit field at `+4`, so `+6` is the low byte of the goalie's integer y, and `test byte [ecx+06h], 4` (`checking.asm` line 1214) is `(y & 4) == 0`. Interference is suppressed when that bit of his y is set, which in practice is a position-dependent coin flip over 4-unit bands; there is no crease or x test in 95 PC (only |y| >= `$A0`). 94G tests the crease directly (`collide94.asm` `.checkcrease`: y `$EF`-`$10A`, x within `$14`) and has no flag byte.
 
 ### Option spec: interference style
 
@@ -2407,7 +2407,7 @@ routine then takes him back. The 94G and 95 PC equivalents (if any) were not tra
 - **94G `tmftimeout` reset** at game start.
 - **Phase 2, falls and injuries:** 94S corner fall (`.27`) read to its entry only; 95 PC puck-injury frame test is
   decompiled as `frame > 0x44F || frame > 0x467` (second clause dead, header says "outside 450h-467h");
-  names of `gameopts` bits 0 and 4 (95 PC penalty switch and injury gate are inferred); the byte at `+6` bit 2 in 95 PC used by `checkint`; whether 94G and 94S board-check
+  names of `gameopts` bits 0 and 4 (95 PC penalty switch and injury gate are inferred); whether 94G and 94S board-check
   zones give the same results in play.
 - **Phase 2, shootout:** (the 94S computer shooter uses `chk4shot` / `assshoot`, see [Computer shot decision](#computer-shot-decision-chk4shot-compshoot)); whether `BA_Skater_Offset` makes 94G repeat the last shooter (it is set to `$7FFF` in the pick); which `gmode2` bit marks a shootout (`SetupStart` sets bit 0, `ShootoutShootCheck` tests bit 1).
 - **Phase 2, saves and faceoffs:** whether the save-attribute sums and frame tables in `puckgoalie` (94G, 94S) ever
@@ -2428,7 +2428,8 @@ routine then takes him back. The 94G and 95 PC equivalents (if any) were not tra
 - **Settled, 95 PC computer centre's `temp5` countdown** (`assfaceoffpl.c`): `pflags2` bit 1 is `pf2aip`, "animation in progress" (`consts.h`). `updateanim` clears it when `SPA` is 0 or when the animation list ends (`hockey.asm` lines 1538 and 1601, `findpc.c` lines 692 and 714). So the countdown block runs once per finished animation, not once per frame: `temp5` (40 for the home side, 20 + `randomd0(10)` for the visitor) falls by one each time the ready animation finishes, and reaches -1 (the draw) after that many loops, unless the drop timer is over `$10` and the 7-in-8 roll lets him draw at once. The length of one loop in steps was not read, so the wait in seconds is not given.
 - **Phase 2, computer pass choice:** whether the 95 PC `p->passlane` result stored by `chk4pass` is read later (by `dopass` it picks `ScatterPass`; the 94G / 94S drop pass is a separate `dopass` test not compared here); the hand-off after a skater pass was not traced past `passtoa0`; the 94S lane test `puckdist2` units are assumed squared distances like 94G.
 - **Phase 2, shot lane and blocks:** the `ShotLaneOpen` comment says "low confidence" in `penalty.asm`; the dive direction numbers 1-9 are described only by their use as a side in `BlockShotDive`.
-- **Phase 2, computer shot decision:** the 94S `lsr.b d4` in `chk4shot` is read as a 16-bit shift; the meaning of `chkpk` in 94G was taken from the source comment ("killing penalty"); the 94G `assshoot` release button.
+- **Settled, 94S `lsr.b d4` in `chk4shot`:** `chk4shot.asm` has no `sep` / `rep` and loads word immediates (`lda.w #$0005`, `cmp.w #$2711`), so the accumulator and memory width is 16 bits and the four `lsr.b d4` (direct page, the `.b` is the address size) shift a 16-bit value.
+- **Phase 2, computer shot decision:** the meaning of `chkpk` in 94G was taken from the source comment ("killing penalty"); the 94G `assshoot` release button.
 - **Phase 2, offence tables:** whether the 95 PC winger side rule (`position` 5) matches 94G's winger mirroring (the x sign is the same in `asswingd`; `asswingo` was compared above).
 
 ## Gap list (phase 2)
