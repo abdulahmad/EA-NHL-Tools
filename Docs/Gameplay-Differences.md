@@ -237,7 +237,7 @@ So a 94S computer one-timer is aimed to the open side but with a random height, 
 12 for the middle).
 
 95S (Inferred): the 94S family. `NHL95SNES/src/routines/engine/input/` has `Findhittype.asm`, `doshot.asm`, `dopass.asm`
-and `doinput.asm`, and `Goal.asm` counts one-timers. Not diffed against 94S.
+and `doinput.asm`, and `Goal.asm` counts one-timers. 95S is outside this page's scope (see the gap list), so it is not diffed.
 
 ### 95 PC
 
@@ -255,7 +255,7 @@ Files: `src/engine/input/input.asm` (`assonetimer`, 50B55), `src/engine/input/On
 **The swing** (Code). `assonetimer` plays `SPAonetimef` / `SPAonetimeb` (`Findhittype`: facing against the direction
 to the goal line y = +/-$E8, forehand or backhand by the x-flip attribute), steps the frames to meet the puck (blade
 offset table `assonetimer_blade`), and shoots when the blade is within 10 px of the puck (squared distance <= $64),
-or within 12 px (<= $90) under a further animation-byte condition that was not traced. A B or A event (`regd1` bit
+or within 12 px (<= $90) when the high byte of the shooter's `temp1` (signed, `ebx+027h`) is below -10 (`input.asm` lines 1572-1578). A B or A event (`regd1` bit
 $10 or $40) in the first frames (`SPAnum` <= 2) turns it into `SPAfakeonetimef` / `b` and no shot is taken (95 PC
 only, see the 95 PC lineage page).
 
@@ -373,7 +373,11 @@ PC does not. Real acceleration per second therefore depends on `d7`, which has n
 
 **Turning** (Code): 94G `goalieacc` and 95 PC `goalieacc.c` both turn `facedir` one step toward the wanted direction
 per call, show `SPAgskate`, and call `playeracc`. Direction 9 stops him; 8 or above is the ready stance (`SPAgready`).
-94S `goalieacc.asm` was not diffed.
+94S `goalieacc.asm` differs: only the carrier, a goalie going to the bench, or a goalie less than $98 from centre ice
+turns one step per call; a goalie in his own end (|y| >= $98) skates toward the wanted direction in the ready stance
+without turning (`facedir` kept), and a pad goalie in a dive or injury animation only gets friction (`stopna`).
+Direction 8 stops a pad goalie only while he moves; a computer goalie stops only on 9 (`goalieacc.asm` `.t2`-`.2x`).
+So the 94S goalie slides sideways facing the play, where 94G and 95 PC turn him.
 
 ### Who can control the goalie
 
@@ -415,14 +419,14 @@ Constants read (Code):
 
 | | 94G | 94S | 95 PC |
 |---|---|---|---|
-| Skate-back spot when off the crease | x 4 toward his side, y $E4 (`.nna2`, `skateto`) | not traced (a target y $F4 appears) | x 4 toward his side, y $C4 (the 95 PC goal line is $E8, not $108) |
-| Puck at the other end | y $F4 | not traced | stand at the crease, y $D4 |
-| Behind the goal line | x nudge of +/-$88 when |x| <= $2C, else hold x | not traced | x nudge of +/-$A0 ($88 x 1.176, Inferred) when |x| <= $30, else his own x |
-| Lead on the puck | (`gameclock` & 7) x 16 + $A0, minus $40 when |puck y| > $DB | one `puckvx` step, behind a random gate whose direction was not resolved (the source comment and the branch disagree) | $E0, minus $40 when |puck y| > $BB |
+| Skate-back spot when off the crease | x 4 toward his side, y $E4 (`.nna2`, `skateto`) | x 4 toward his side, y $F4 (`assgoalie.asm` `.7`-`.9`: out of the crease is x outside -$35..$34 or depth $10F+ or under $D3) | x 4 toward his side, y $C4 (the 95 PC goal line is $E8, not $108) |
+| Puck at the other end | y $F4 | x 0, y $F4 (`.1xxx`) | stand at the crease, y $D4 |
+| Behind the goal line | x nudge of +/-$88 when |x| <= $2C, else hold x | past y $105: inside x -$2D..$2C the target x is the sideline on his side, else x 0 (`.4x`; pad goalies keep tracking) | x nudge of +/-$A0 ($88 x 1.176, Inferred) when |x| <= $30, else his own x |
+| Lead on the puck | (`gameclock` & 7) x 16 + $A0, minus $40 when |puck y| > $DB | predicted y = `pucky` + 1.5 x (`puckvy` / 512); inside +/-$E0: `seed` & $380 = 0 (1 in 8) leads by 1.5 x (`puckvx` / 256), else by one `puckvx` / 256 step (the branch is the reverse of the source comment); outside: a pass or loose puck leads by `puckvx` / 512, else `seed` & $180 = 0 (1 in 4) takes the one-step lead, else 1.5 steps (`.25`-`.29`) | $E0, minus $40 when |puck y| > $BB |
 | Vector speed | $12, +8 with a shot being aimed; x factor = speed + 8 | $14, $1C when `sfssdir` is set; x factor = speed + 6 | $14 / $1C with the shot lane open and |puck y| < $74, else $12 / $1A; x factor = speed + 8 |
 | "Far enough to scale" threshold | squared distance > $384 (30 px) | 30 px (`cmp #$001E`) | 30 px (`dist >= 0x1E`) |
-| Save starts | `pcframes` <= $22, crossing x within $18 | `pcframes` < $23, crossing x from -$19 to $18 | not diffed |
-| Puck-hold release | `temp5` = $5A, opponent check within $1C y and $19 x, then `chk4pass` | not diffed | `temp5` = $5A; knee hold (`SPAgokneehold`) when an attacker is within $14, else `chk4pass`; `AddPenalty2` reason 4 when `temp5` runs out |
+| Save starts | `pcframes` <= $22, crossing x within $18 | `pcframes` < $23, crossing x from -$19 to $18 | no frame test (see [the save](#when-the-computer-goalie-starts-a-save-side-by-side)) |
+| Puck-hold release | `temp5` = $5A, opponent check within $1C y and $19 x, then `chk4pass` | after $5A frames held, a 1-in-4 roll per frame (`RandomWord` >= $C000); then an opponent within $23 (`puckdist`) makes him cover (knee hold within $14, `pf2aip` 90), else `chk4pass` with `threat` 1 (`.17`-`.19`) | `temp5` = $5A; knee hold (`SPAgokneehold`) when an attacker is within $14, else `chk4pass`; `AddPenalty2` reason 4 when `temp5` runs out |
 | Reaction timer (`temp1`) | `aidef` / 4, one less with the crowd meter broken | defensive awareness / 2 per the 94 PC lineage page, not re-read | `aidef` / 3 |
 
 What the "vector speed" (`regd4` in 95 PC) is, traced in `assgoalie.c` (`angle:` block) and `ClampYPosition.c`: the
@@ -480,7 +484,7 @@ swaps ends with `gmode ^= 2` and, with `fullot`, swaps back when overtime starts
 
 95 PC `fullot` ends a tied overtime in `clockcont_0` (`src/engine/control/findpc.c`): it clears the penalty buffer,
 raises the crowd, sets `gmode |= 0x41` (clock stopped, end of game), removes joystick control from all 12 skaters and
-calls `AddPenalty2(p, 2)` (game over). The `else` branch (the usual period end) was not read.
+calls `AddPenalty2(p, 2)` (game over). If the score is tied otherwise, it calls `AddPenalty2(p, 1)` (the usual period end, `findpc.c` line 791); a decided game goes on to the winner and cup scenes.
 `MenuNewExhibition` (`src/front/desk_main/MainDeskLoop.c`) sets `gameopts.fullot = 1`, and `RunDemoGame`
 (`src/front/title/RunDemoGame.c`) leaves it set (`[gameopts+1] |= 2`, then `&= 3`).
 
@@ -541,7 +545,7 @@ call icing when the loose puck reaches the far goal line and an opposing skater 
 | Goal line | `Blueline + goalline` = $108 | $108 | $E8 |
 | Wide-of-net test | |x| > $2C: icing watch goes on to "crossed" (`ifcgl`). |x| <= $2C: watch cleared (`ifok` cleared) | None in `PuckIChk`: any loose puck past the line is "crossed" | |x| > $2C: icing. |x| <= $2C: watch cleared |
 | Called when | An opposing skater (not a goalie) touches the puck after it crossed; a goalie touch starts a new check | Same (`a2touchpuck.asm`, `PenIcing`) | Same (`a2touchpuck.c`, penalty 6 on `icingPlayer`) |
-| Wave-off | none found | `updateplayers.asm`: clears `ifcgl` and `ifok` when a player reaches the puck with `puckz` < $0D and the y speed under $2400 in magnitude (loop entry condition not read) | none found |
+| Wave-off | none found | `updateplayers.asm`: clears `ifcgl` and `ifok` when a player reaches the puck with `puckz` < $0D and the y speed under $2400 in magnitude ; the test runs inside the per-player distance loop for a skater (object < $18) within 30 of the puck, while icing is pending (`ifok` set, `ifcgl` clear) and the player's `pfgoal` matches the iced side (`ifdir`), so a defender who reaches a slow, low puck before the goal line waves it off (lines 259-286) | none found |
 | Faceoff spot | In the icing team's end: y = +/-$258 clamped to +/-$CE (206), x clamped to +/-$46 (`Stop4Pen`) | same as 94G: y +/-$258 by the icing player's `pfgoal`, then past +/-$A6 the end dot y +/-$CE, x +/-$46 (`Stop4Pen.asm`) | y +/-$258 by the offender's `pflags` bit 7, x clamped to +/-$60, then past +/-$90 the end dot y +/-$B8, x +/-$60 (`Stop4Pen.c`) |
 | Penalty | `PenIcing`, 0 minutes, whistle | `PenIcing` | penalty 6 |
 
@@ -564,9 +568,9 @@ A value `icing_style` of GENESIS, SNES or PC selects:
 | Menu item | "Timeout" in `Pausemode_mlist` (`src/tables94.asm`) | "Timeout" in the in-game pause list (`PauseMenuItems.asm`) | no timeout string or label found by search of `src/` |
 | Uses | One per team: `TimeoutMenu` sets `tmftimeout` in `tmflags` and swaps the list to `PauseText2` (no Timeout) | One per team: `tmtimeouts` = 1 per team at `StartGame`, decremented in `TimeoutMenu` | - |
 | Who rests | **Both teams**: `RestoreTeamEnergy` on both team structs (`src/front/stats94.asm`) | **Only the calling team**: `reenergizeteam` on team `a2` (`src/routines/stats/TimeoutMenu.asm`) | - |
-| Pause after | `waitx` $78 | `WaitFrames_Inc` $96 (units not compared) | - |
+| Pause after | `waitx` $78 | `WaitFrames_Inc` $96 frames (150; 94G `waitx` $78 is 120 vblanks or until a pad press) | - |
 
-Code. Whether 94G clears `tmftimeout` at the start of each game was not traced.
+Code. 94G clears `tmftimeout` at the start of each game: `ClearGameStats` (`period94.asm` lines 84-96, called from `GameSetUp`) clears both team structs, `tmflags` included; nothing else clears the bit.
 
 ### Option spec: timeout style
 
@@ -609,7 +613,7 @@ shown.
 | User Records row | yes | none |
 | Player counts | adds Three and Four (`FourWayPlay` list) | multitap, see the 95 PC lineage page |
 | Pause list (in game) | Resume Game, Instant Replay, Change Goalie, Edit Lines, Game Stats, Player Stats, Scoring Summary, Penalty Summary, Team Roster, Other Scores, Crowd Meter, Timeout, Player Cards, Record Holders, Period Stats, Manual Goalie (`Pausemode_mlist`; `PauseText2` drops Timeout) | Resume Game, Instant Replay, Game Stats, Team Roster, Edit Lines, Timeout, Player Stats, Scoring Summary, Penalty Summary, Period Stats, Goalie, Def. Control, Player Cards, Other Scores, Crowd Level, Exit Game (`PauseMenuItems.asm`) |
-| Only in this game | Change Goalie (`Pausemode_go`: pick the goalie or none), Record Holders, `Crowd Meter` | Def. Control (`PauseDefControl`: L / R take the defencemen, `PadTakeLeftDefense`, `PadTakeRightDefense`), Exit Game |
+| Only in this game | Change Goalie (`Pausemode_go`: pick the goalie or none), Record Holders, `Crowd Meter`; "Exit Game" is only on the end-of-game lists (`ExitGameText`, `ExitGameTextPO`, `tables94.asm` lines 671-701, shown at `gsp` 4), not in play | Def. Control (`PauseDefControl`: L / R take the defencemen, `PadTakeLeftDefense`, `PadTakeRightDefense`), Exit Game in the in-game list and "Exit Shootout" in the shootout lists (`PauseMenuItems.asm` lines 18, 65, 71) |
 
 Code for the strings and handlers. 95 PC has no in-game pause list: `ReadHotKeys` queues the key (byte 2 of a `joyqueue` record) and `HandleHotKey` (`front/main/HandleHotKey.c`) acts on it: F1-F4 / F5-F8 set `lcrequest` / `lcreqchoice` for the home / away line, F9 / F10 show the goalie banners, Tab toggles `shownumbers`, S and M toggle sound effects and music (`gameopts` bits 7 / 6), Esc sets `escrequest`, R (not in a replay or before the game) runs `InstantReplay`. The
 Genesis lists `PauseMenuItems` (short, pre-game) and the other lists in `tables94.asm` are the ones named by the labels;
@@ -682,8 +686,8 @@ $14 if the victim is beyond x $90 or near the end boards, else $1E), the victim 
 and slow or crossing, animation `$ED7` is used; otherwise the facing table. The consoles use the facing table only
 (`checkinglist`). Penalty numbers 0x0B-0x12 in 95 PC follow 94G's
 numbering (`Penaltylist` offset / 2: charging 0x0B, slashing 0x0C, roughing 0x0D, cross check 0x0E, hooking 0x0F,
-tripping 0x10, interference 0x11, holding 0x12); 0x13-0x17, 0x19 and 0x1A are 95 PC additions whose names were not
-mapped (see open items).
+tripping 0x10, interference 0x11, holding 0x12); 0x13-0x1A are named in the [95 PC penalty table](#penalty-table-95-pc) (High Sticking, Boarding, Elbowing, Abuse of Official,
+Checking From Behind, the major Boarding and Elbowing, Penalty Shot).
 
 ### Holds, hooks and trips
 
@@ -761,7 +765,7 @@ sets `passdir` and passes at once (`passmode` falls into `dopass`); a change of 
 |---|---|---|---|
 | Goalie holding the puck behind the net | not special-cased | no default direction when the puck is within x -16..15 and y 264..271 | not special-cased |
 | Extra start | Holding A for $F counts starts a one-timer pass (`sflags5` bit 3 makes `passmode` pass) | - | - |
-| Pass-aim timer during a penalty shot | `BA_PS_flags` timer (`passmodetimer` = $64) | not read | none (`setpassmode.c` says so) |
+| Pass-aim timer during a penalty shot | `BA_PS_flags` timer (`passmodetimer` = $64) | none: `passmode.asm` passes on the button change or the first direction, no timer | none (`setpassmode.c` says so) |
 | Device gate | - | - | a mouse player (`pad1dev` = 1) waits for the button change |
 
 ### Who starts a pass, and automatic passes
@@ -1125,7 +1129,7 @@ The check runs only when the player who falls is the puck carrier, so only a hit
 
 | | 94G | 94S | 95 PC |
 |---|---|---|---|
-| Option | none (always on) | none (always on) | `gameopts` bit 4 (`optbit4`, the name is not in the code) must be set |
+| Option | none (always on) | none (always on) | `gameopts` bit 4 (`optbit4`, the injuries switch; the name is not in the code) must be set |
 | Not in | highlights | highlights, shootout (`OptPlayMode` = 4) | highlights, penalty shot (`penshotplayer` >= 0) |
 | Clock | must be running | must be running | must be running (`gmode` bit 0 clear) |
 | Hitter | a goalie can injure | a goalie cannot | a goalie can |
@@ -1149,12 +1153,12 @@ its 450h-467h frames". Listed in [Unverified / open](#unverified--open).
 |---|---|---|---|
 | Hitter is a goalie, or penalties off | `AddPenalty2($14)`, the `PenNoText` stoppage | `AddPenalty2($16)` (`PenNoText2`) | `AddPenalty2(0xA)` |
 | Penalties on, skater hitter | roughing (`$12`) plus `Stop4Pen` | `PenRoughing2` (`$14`) plus `Stop4Pen` | `0x17` if the hitter faces the faller from behind (both facing within 2 of the hitter's `facedir`), else `9`; both need room in the hitter's box (`PBnum` < 8) and a removable hitter; then `Stop4Pen` for the free slots |
-| Option tested | `OptPen` | `OptPen` | `gameopts` bit 0 (`optbit0`, unnamed in the code; presumably the penalties switch) |
+| Option tested | `OptPen` | `OptPen` | `gameopts` bit 0 (`optbit0`, unnamed in the code; the penalties switch, also tested by `AddPenalty.c`) |
 
 Code. 94G and 94S start `InjCntDown` = 4 (seconds); 94G `CheckInjury` runs once a second and, at zero, shows the
 injury box (`ShowInjuryBox`: "Injury to:" + player + "Out for period" or "Out for game"). 95 PC posts a game-log
 event (`PostInjuryEvent`: side, number, kind, minutes and seconds into the period) and removes the player from the
-lines (`RemoveFromLines`); the on-screen box in 95 PC was not read.
+lines (`RemoveFromLines`); 95 PC shows no separate injury box: `PostInjuryEvent` queues the event and `BuildEventLines` rebuilds the game-log text lines, then `CloseTextOverlay` (`PostInjuryEvent.c`).
 
 ### Severity and return
 
@@ -1394,8 +1398,7 @@ one count, which is below any measurable effect; a port can use one formula unle
 | Sound | `SFXpuckice + 3` | sfx 7 | sfx `ABh` |
 
 Code. Only 95 PC rates the centres. 94S and 95 PC also record the draw winner (94S through `a2touchpuck`,
-95 PC through `lasttouch`), so the winner gets the puck-touch credit; 94G records no touch here. Whether `a2touchpuck`
-in 94S gives possession or only the touch record was not traced.
+95 PC through `lasttouch`), so the winner gets the puck-touch credit; 94G records no touch here. In 94S `a2touchpuck` only records the touch (`ltx`, `lty`, the last-touch list for assists, then the offside and icing checks); it does not set `puckc`, so the draw gives no possession, the puck is loose as in 94G.
 
 ### Option spec: faceoff style
 
@@ -1691,7 +1694,7 @@ ends a penalty shot if the puck is loose or beyond y `$E8`.
 
 Code. The 94S glass is about 4 units taller than 94G's (`$16` / `$21` against `$12` / `$1D`). The 95 PC rink is
 larger, so its glass-break x range (`$28`-`$38`) is a different place in the rink (see the rink-size note at the top);
-whether it is the same spot as 94G's `$0D`-`$0F` was not worked out. The 94S out-of-play routine
+it is a different spot: the console break band x 13-15 is about 10% of the half-width (136) right of centre, the 95 PC band 40-56 is 25-35% of its half-width (160), on both sides. The 94S out-of-play routine
 (`wallcollb_out`) is read in full (row above).
 
 ### Net frame and goal mouth (`checkgoal`)
@@ -1915,7 +1918,7 @@ Penalties are numbered, not offset: `penaltynames` (`data/front/summary.asm`) is
 | `0x17`, `0x18`, `0x19` | Checking From Behind, Boarding, Elbowing (the major versions) | 5 |
 | `0x1A` | Penalty Shot | 0 |
 
-Code. The name-to-number match is Inferred: it agrees with every number already used in this page (`0x11`
+Code. The name-to-number match is read: `InProgress.c` lines 80 and 93 post `pen - 9` to `PostPenaltyEvent`, and `BuildEventLines.c` line 91 prints `penaltynames[pen - 9]` (`data/front/summary.asm` lines 10-27). It agrees with every number already used in this page (`0x11`
 interference, `0x12` holding, `0x14` / `0x18` boarding, `0x16` referee, `0x17` from behind, `0xA` stoppage). The
 95 PC list has three penalties the consoles lack (High Sticking, Elbowing, Checking From Behind) and 5-minute majors.
 
@@ -1983,7 +1986,7 @@ The bonuses reach these ratings (the same set in all three, apart from the notes
 | `passacc` | PP, home | PP, home | PP, home |
 | `spodds` | 2 x third | 2 x third | 2 x third |
 | `legstr`, `legspd`, `shotspd`, `endurance`, `aggress` | none (hot / cold only) | none (hot / cold only) | none (and no hot / cold) |
-| `weight` | none, no hot / cold | not checked | none |
+| `weight` | none, no hot / cold | none, no hot / cold (`setplayer.asm` lines 184-188: high nibble x 8, stored as is) | none |
 
 Code. 95 PC lowers `legspd` and `legstr` by `min(rating, 3)` for every skater and goalie (`changeplayer.c`, the
 `d = p->legspd < 3 ? ...` lines); no such step was found in the console `setplayer` routines. 94G rebuilds the rating on a 0-30 scale and clamps to `$1E`
@@ -2034,8 +2037,8 @@ Files: 94G `src/sound/sound94.asm` (`ReadJoyData`, `ReadPad3Button`, `PadDirTabl
 |---|---|---|---|
 | Controller type read | 3-button pad only (`ReadPad3Button`: TH low gives Start and A, TH high gives C, B and the d-pad). No 6-button (X, Y, Z, Mode) read | SNES pad: Start `$1000`, Select `$2000`, Y `$4000`, B `$8000`, A `$0080`, X `$0040`, L `$0020`, R `$0010` | no pad: mouse, keyboard or joystick, each reduced to a d-pad nibble and the buttons `$10`, `$20`, `$40` |
 | Buttons used in play | B (bit 4), C (bit 5), A (bit 6), Start (bit 7) | B, A, Y, X, L, R, Select, Start | B (`$10`), C (`$20`), A (`$40`); no Start in `doinput`, the pause is a hot key |
-| Players on pads | 2, or 4 through the 4-way adaptor (`FourWayPlay`; pads 3 and 4 read the same way) | not traced | 2 controllers |
-| Opposite d-pad directions | remapped by `PadDirTable` (left + right gives one of them, not neutral) | not traced | the key-direction table `keydirtab` (below) |
+| Players on pads | 2, or 4 through the 4-way adaptor (`FourWayPlay`; pads 3 and 4 read the same way) | up to 5 through the multitap (`Multi5Init`, `Multi5ConnectCheck`; `cont1team`-`cont5team`, `paddir` 5 words) | 2 controllers |
+| Opposite d-pad directions | remapped by `PadDirTable` (left + right gives one of them, not neutral) | `PadDirection` (`data/tables/PadDirection.asm`): left + right or up + down gives 8, no direction | the key-direction table `keydirtab` (below) |
 | Pad sampling | every vblank (`ReadJoyData`) | once per NMI: `NMI_FrameHookReturn` calls `Multi5Bios`, which waits for the auto joypad read (`HVBJOY` bit 0 clear), then reads pads 1 and 2 from `JOY1L` / `JOY2L` and pads 3 to 5 through the multitap serial port (`JOYSER1`); 60 reads a second | a timer callback every 5th tick appends a 3-byte record (pad 1, pad 2, hot key) to a 50-record queue; the game reads `joyrec` from the queue |
 
 ### What each button does in play
@@ -2053,7 +2056,7 @@ Files: 94G `src/sound/sound94.asm` (`ReadJoyData`, `ReadPad3Button`, `PadDirTabl
 | Take a defenceman | - | L left, R right (`PadTakeLeftDefense`, `PadTakeRightDefense`) | - |
 | Receiver one-timer | C when the receiver is a free team-mate (`doinput_onetimer`) | A with a free receiver (`onetimerreq`, `AssignPadPlayer`) | C with the puck loose and a free team-mate receiver |
 | Pause | Start (`startpause1`..`4`) | Start (`startpause_pad`) | hot keys: Esc, Ctrl+S, Ctrl+M, F1-F10, Tab, R (`ReadHotKeys`) |
-| Horizontal screen turn | the d-pad is turned 90 degrees when `sfhor` is set | same | not traced in `doinput` |
+| Horizontal screen turn | the d-pad is turned 90 degrees when `sfhor` is set | same | no turn: `sfhor` is only cleared (`hockey.asm` line 3023) |
 
 Code. The B+C chord in 94G: if B and C are both new presses, the code clears the B press and sets `pflags3` bit 6; the
 next change of B while that bit is set clears it, restarts the `bholdtimer` at `$11` and drops the B change bit, so a
@@ -2111,7 +2114,7 @@ Files: 94G `src/ram94.asm` (`Blueline`, `Sideline`, `goalline`), `src/engine/col
 | Side boards (x, from centre) | `$88` = 136 (`checkwallcoll`; `Sideline`) | `$88` | `0xA0` = 160 |
 | End boards (y, from centre) | `$12A` = 298 | `$12A` | `0x108` = 264 |
 | Corner circle radius | `$40` = 64, centres at (boards - 64) on both axes | same | `0x40` = 64 |
-| Corner test | inside when distance squared <= `$1000` | same (not compared line by line) | pushes back at distance >= `0x40` |
+| Corner test | inside when distance squared <= `$1000` | distance approximated as max(|dx|,|dy|) + min / 4, wall when that is $41 (65) or more (`checkwallcoll.asm` `.t2`-`.5`); on the diagonal the estimate is 0.88 of the true distance, so the 94S corner wall sits about 73 out at 45 degrees against 64 in 94G | pushes back at distance >= `0x40` |
 | Blue line (y, from centre) | `$58` = 88 (`Blueline`) | `$58` (`DumpInTarget`, `assdefo`) | `0x4E` = 78 (`CanBlockShot`, `OneTimerChk`) |
 | Goal line (y, from centre) | `$108` = 264 (the puck / shot code) | `$108` (`assgoalie.asm:417`) | `0xE8` = 232 (`dopass.c`) |
 | Boards behind the goal line | 34 | 34 | 32 |
@@ -2141,7 +2144,7 @@ The camera follows a target: the puck carrier (or the puck when loose), plus a l
 | | 94G | 94S | 95 PC |
 |---|---|---|---|
 | Target y | carrier `Ypos` + `Yvel` / 128 + `yleader` | the same | carrier `Ypos` + `Yvel` / 256 + `yleader` |
-| `yleader` | grows toward the attacked end by 2 x `d7` per call, limit +-`$32` (50) | limit +-50 (a step variable named `impactstep` in the label comments; amount not read) | +-2 per call toward the attacked end, limit +-`0x32`; when the referee carries the puck it is set to -`Yvel` / 256 |
+| `yleader` | grows toward the attacked end by 2 x `d7` per call, limit +-`$32` (50) | limit +-50 by `impactstep` per call, which `Gameloop.asm` sets to 2 x `d7` (lines 27-37), so the same rate as 94G (`checkwindow.asm` lines 14-33) | +-2 per call toward the attacked end, limit +-`0x32`; when the referee carries the puck it is set to -`Yvel` / 256 |
 | Dead zone | y within -10..+10 of `Vpos`; x within -40..+40 of `Hpos` | the same (`$FFF6`, `$000A`, `$FFD8`, `$0028`) | `ym` = 10, `xm` = `0x28` = 40 (0 at a faceoff dot) |
 | Scroll limits | `Vpos` -200 to `$100` (256); `Hpos` +-`$3C` (60) | `Vpos` -199 to `$100`; `Hpos` +-60 | `camy` -188 (`-0xBC`) to 236 (`0xEC`); x target within +-`0x20` (32) of `camx` per step |
 | Step | distance / 16, at least 1 | distance / 16, at least 1 (the comment says 8) | distance / 16 (/ 8 when the carrier skates fast, `Yvel` over 100 toward the goal), at least 1; capped at `0x20` per step in y (play stopped) and x |
@@ -2213,7 +2216,7 @@ base and the larger step to match. The "24 steps per second" of the 95 PC lineag
 |---|---|---|---|
 | Generator | 32-bit linear congruential: `seed = seed x $BB40E62D + 1` (`randomd0`) | two 16-bit shift-register generators (`seed`, `seed+2`; feedback `$1D87`; seeded `$A5A5` / `$B4B4` when 0), summed (`RandomWord`) | the 94G generator (`seed` x `$BB40E62D` + 1 in `randomd0`) |
 | Range 0..n-1 | bits 8-23 of the seed x n >> 16 | n < 256: low byte of the word x n >> 8 (`randoma8`); n >= 256: 16-bit multiply (`randomd0A`) | bits 8-23 x n >> 16 |
-| Signed range | `randomd0s`: random(2n) - n, values -(n-1)..n-1 | `randomd0s` | not checked |
+| Signed range | `randomd0s`: random(2n) - n, values -(n-1)..n-1 | `randomd0s` | no `randomd0s`: written inline as `randomd0(2n) - n`, values -n..n-1 (`checkgoal.c` line 115, `assrefwhistle.c` line 193) |
 | Seeding | from `HVcount` (the beam position) at Start press and demo start (`SetupStart`, `SetupDemo`) | no outside seed: both words start at 0 and become `$A5A5` / `$B4B4` on first use (`RandomWord.asm`); `IntroSequence` calls `RandomWord` every intro frame and `Gameloop` every game frame, so the state depends on how long the intro and menus run | mixed with `VisTeam` and `HomeTeam` at the game intro; the seed is saved and restored in saved games |
 | Advanced per frame | no fixed call; only state-dependent calls (see below) | `Gameloop` calls `RandomWord` once or twice every frame, before the logic | yes: `DecayCrowdLevel` rolls every step while the crowd level is 0, plus state-dependent calls (see below) |
 
@@ -2271,7 +2274,7 @@ Files: 94G `src/front/optsetup94.asm`, `src/ram94.asm` (`OptPlayMode`, `OptLine`
 | Option | 94G | 94S | 95 PC (`gameopts` bit) |
 |---|---|---|---|
 | Period length | `Optperlen` (5, 10, 20 index) | period row | `pertime` bits 10-11 (`PerTimeTab` index); shown only in the exhibition and league dialogs |
-| Penalties | `OptPen` (Off, On, No off-side) | Penalties row | separate bits: offsides (bit 1), two-line pass (bit 3); `optbit0`, `optbit4`, `optbit5` are read in the dialogs but their effects were not found |
+| Penalties | `OptPen` (Off, On, No off-side) | Penalties row | separate bits: offsides (bit 1), two-line pass (bit 3); `optbit0` is the penalties switch (`AddPenalty.c` line 19, `Bcheck.c` line 17, `FallDown.c` line 177, `QuickShotChk.c` line 11, and `checkob.c` line 485, where it adds half again to a value), `optbit4` is injuries (`FallDown.c` lines 130 and 171), `optbit5` is only stored by the dialogs (`MenuExhibitionSettings.c`, `LeagueSettingsDlg.c`; no reader in `src/engine`, C or asm) |
 | Line changes | `OptLine` (On, Off, Auto) | Off, On, Automatic | line changes (bit 2): on or off |
 | Full overtime | no | no | `fullot` (bit 9), see [Period length and overtime](#period-length-and-overtime) |
 | Goalie control | `OptGoalie` setup row | setup row | not a game option (see [Who can control the goalie](#who-can-control-the-goalie)) |
@@ -2611,7 +2614,7 @@ past the blue line; in SNES he becomes `assdefo` on the next call.
 | Counted by `ChkShotStat` | puck hits the goalie (`collide94.asm` 2282, 2125 on a goalie touch), a post or bar deflection (1174), a goal (1255, 1364) | `Goal`, `checkgoal`, `puckglue` (goalie made a save), `puckgoalie` | `findpc` (goal), `puckglue`, `puckgoalie` |
 | Counted once | the call clears `sf2shot` first (`bclr`) | `trb sflags` | `gmode2 &= ~0x10` |
 | Not counted | clock stopped (`gmclock`) or highlight | `gmclock` set | `gmode` bit 0 (nothing counted); a shot going away from the shooter's attacking goal; in a replay (`gmode` bit 4) only the crowd rises |
-| Cleared otherwise | `logic94.asm` line 6646 when a player takes the puck (assist update, `a2touchpuck` path); 94G `wallcoll` was not read | `a2touchpuck.asm` (`trb sflags`) when a skater touches the puck, and `wallcoll.asm` when the puck hits a wall | `a2touchpuck.c` when a player with a position touches the puck, `wallcoll` (`dopass.c`, the puck, `SCnum` 0xE) when it hits a wall, and `checkgoal.c` before the goal-area bookkeeping |
+| Cleared otherwise | `logic94.asm` line 6646 when a player takes the puck (assist update, `a2touchpuck` path), and `wallcoll` (`collide94.asm` line 1603) when the puck hits a wall, as in 94S | `a2touchpuck.asm` (`trb sflags`) when a skater touches the puck, and `wallcoll.asm` when the puck hits a wall | `a2touchpuck.c` when a player with a position touches the puck, `wallcoll` (`dopass.c`, the puck, `SCnum` 0xE) when it hits a wall, and `checkgoal.c` before the goal-area bookkeeping |
 | Also | a second path (`sflags4` bit 0) counts for the last scorer | none found | `ChkOffsides` calls `CountShotOnGoal` when the puck crosses the blue line (AI flag `shotongoal`, not the stat) |
 
 Code. So a shot is a statistic only when the puck reaches the goalie, the net, or (94G and 94S only) a post or the bar before another player touches it;
@@ -2665,10 +2668,11 @@ found).
 - **95 PC overtime option naming.** `gameopts` bit 9 is named `fullot` in the decompilation (`vars.h`: "overtime
   periods are full length"). Its effect is read above (`GetPeriodTime.c`, `PeriodOver.c`, `clockcont_0`), but where
   a player sets it, and what the screen calls it, was not found. `GetPeriodTime.c` tests `curperiod > 3` while
-  `PeriodOver.c` counts `gsp`; whether `curperiod` and `gsp` count alike was not checked.
+  `PeriodOver.c` counts `gsp`; they are one apart: `gsp` starts at 0 (`StartGame.c`, `SetupGame.c`) and `curperiod` at 1
+  (`ResetGameVars.c` line 120), each intermission adds 1 to both (`IntermissionPC.c` line 21), so `curperiod > 3` is overtime, as `gsp >= 3`.
 - **95 PC period menu.** Whether the fourth period length entry (1200 s, same as the third) can be picked.
 - **Goal in overtime (settled):** sudden death in all three. After the goal, the next faceoff routine ends the period when `gsp` = 3 and the scores differ: 94G `logic94.asm` lines 5670-5674 (`HmGoals` / `AwGoals`, `clockcont_0`), 94S `puckfaceoff.asm` lines 36-44 (`tmscore`), 95 PC `puckfaceoff.c` line 55 (also `assrefwhistle.c` line 568, `assgoalie.c` line 555).
-- **95 PC penalty names** are matched to numbers through `penaltynames` (`pen - 9`) and `penmintab`; only the match is Inferred (the minutes and names were read).
+- **95 PC penalty names (settled):** `penaltynames[pen - 9]`, see [Penalty table (95 PC)](#penalty-table-95-pc).
 - **94S `AddPenalty2` effects:** settled, see [Calling a penalty](#calling-a-penalty-addpenalty-and-addpenalty2).
 - **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
 - **Settled:** 94S `puckdist2` is (dx^2 + dy^2) / 16 (the source comment says / 4; the code shifts each offset by 2 before squaring); 95 PC `pad1dev` = mouse and auto-pass: [Who starts a pass](#who-starts-a-pass-and-automatic-passes).
@@ -2692,7 +2696,7 @@ found).
   for 94S and 95 PC not compared.
 - **Phase 2, CPU AI:** whether the larger 0-30 scale of 94G makes a bonus point worth the same in play as in 94S and 95 PC; whether 94S and 95 PC skip human-controlled skaters before the timer; the 95 PC team-data bytes `td[0x2DC..0x2DF]` as the PK / PP / home / away settings (named from use); whether the 94G third-period test really inverts the intended half (the source comment says bug, the effect was read, not run); 94S third-period (`beq .2` on equal) wording of the source is "probably".
 - **Phase 2, controls:** whether any 94G code reads `pflags3` bit 6 through an address form the search missed; 94S and 95 PC use of Select / hot keys beyond those listed. Settled since: the PC timer tick rate (100 Hz PIT, 20 records a second), 94S pad sampling (once per NMI), and 94G goalie C and A (see [Who can control the goalie](#who-can-control-the-goalie)).
-- **Phase 2, rink and camera:** the 94S `updatescroll` row logic (graphics only) was not re-read; the 95 PC lift is settled (the `find3d` flip constant and horizontal offsets are settled in [Projection to the screen](#projection-to-the-screen)); 95 PC `yleader` for the referee case.
+- **Phase 2, rink and camera:** the 94S `updatescroll` row logic is graphics only (tile rows streamed for the camera; it does not touch positions or the camera target) and is outside this page; the 95 PC lift is settled (the `find3d` flip constant and horizontal offsets are settled in [Projection to the screen](#projection-to-the-screen)); 95 PC `yleader` for the referee case.
 - **Phase 2, timing and random:** the real frame rate of a Genesis or SNES frame that overruns (a measurement); 94S `randomd0s` and 94S `RandomWord` call counts per frame (read: `Gameloop` calls it once unconditionally and once in the song check); (settled: 94G calls `randomd0` on no fixed path, 95 PC every step through `DecayCrowdLevel`, see [Random numbers](#random-numbers)); 95 PC `randomd0s`; the PC timer rate is from the PIT divisor in `InstallTimer` (not run).
 - **Settled, 95 PC `gameopts` bits 0, 4 and 5:** bit 0 has many consumers and is the penalties switch (`AddPenalty.c` line 19 returns when it is clear; `Bcheck.c`, `FallDown.c`, `QuickShotChk.c`, `checkob.c` line 485 and the asm tests at `bodycheck.asm` 733 / 832, `checking.asm` 332, `penalty.asm` 94 / 1965). Bit 4 is read only in `FallDown.c` (lines 130, 171: the injury branch needs it set) and `bodycheck.asm` lines 562 and 700, so it gates injuries (the dialog name is not in the code). Bit 5 is written and read by the three dialogs (`ExhOptsToBits`, `LeagueOptsToBits`, `ModeOptsToBits`) and has no `test` or `bt` in the C or asm (the asm only copies `gameopts` as a dword), so it has no effect in play that could be found.
 - **Phase 2, modes and options:** which boxes the 95 PC mode dialog (as opposed to the exhibition dialog) edits; the 94S series length and the 95 PC mode state are settled (`exhstate` is the 75h-byte front-end mode block written by `WriteModeState`, byte 5Ah bit 7 = saved game; `postate` is the playoff block, byte 0 = 1 once seeded, `POSeedRound2.c`; neither is read by the game engine).
@@ -2700,7 +2704,7 @@ found).
 - **Phase 2, faceoff stance and formations:** the 94G `.ptab` goalie slot (y -250) versus the 94S table is identical by value; none left for `ReturnGoalies`.
 - **Settled, 95 PC `chk4pass` limits:** the C in `checkob.c` is a same-size draft of the EXE function (`NHL95PC/C_PROGRESS.md`: "881 vs 881, every statement in place; register picks only"), so the constants `0xAC` and `0xEB` come from code that recompiles to the EXE's size with only register differences, which is the cross-check against the asm.
 - **Settled, 95 PC computer centre's `temp5` countdown** (`assfaceoffpl.c`): `pflags2` bit 1 is `pf2aip`, "animation in progress" (`consts.h`). `updateanim` clears it when `SPA` is 0 or when the animation list ends (`hockey.asm` lines 1538 and 1601, `findpc.c` lines 692 and 714). So the countdown block runs once per finished animation, not once per frame: `temp5` (40 for the home side, 20 + `randomd0(10)` for the visitor) falls by one each time the ready animation finishes, and reaches -1 (the draw) after that many loops, unless the drop timer is over `$10` and the 7-in-8 roll lets him draw at once. The length of one loop in steps was not read, so the wait in seconds is not given.
-- **Phase 2, computer pass choice:** whether the 95 PC `p->passlane` result stored by `chk4pass` is read later (by `dopass` it picks `ScatterPass`; the 94G / 94S drop pass is a separate `dopass` test not compared here); the hand-off after a skater pass was not traced past `passtoa0`; the 94S lane test `puckdist2` units are assumed squared distances like 94G.
+- **Settled, computer pass choice:** 95 PC `p->passlane` (set by `chk4pass`) is read only by `dopass` (`dopass.c` line 61: a computer passer with a lane result uses `ScatterPass`) and cleared by `ScatterPass`, `changeplayer` and `puckfaceoff`. 94G `passtoa0` (`logic94.asm` line 1544) counts the pass, sets `passReceiverPlayerNum`, gives the receiver `apassrec` ($13) and solves the puck velocity to meet him; that is the whole hand-off. 94S `puckdist2` is settled above.
 - **Phase 2, shot lane and blocks:** the `ShotLaneOpen` comment says "low confidence" in `penalty.asm`; the dive direction numbers 1-9 are described only by their use as a side in `BlockShotDive`.
 - **Settled, 94S `lsr.b d4` in `chk4shot`:** `chk4shot.asm` has no `sep` / `rep` and loads word immediates (`lda.w #$0005`, `cmp.w #$2711`), so the accumulator and memory width is 16 bits and the four `lsr.b d4` (direct page, the `.b` is the address size) shift a 16-bit value.
 - **Phase 2, computer shot decision:** the meaning of `chkpk` in 94G was taken from the source comment ("killing penalty"); the 94G `assshoot` release button.
@@ -2716,7 +2720,7 @@ the top.
 | Checking and collisions | Done | Done above: hit strength, penalty roll, holds, trips, penalty shots. Falls, board and bench checks, fights and `checkint` are done in their own sections. The 94S box line "harder hitting defenders" (`Game-Lineage.md`) has no matching constant: 94S uses the base hit strength `$78` for every checker, where 94G doubles it to `$F0` for a human checker (see [The hit](#the-hit-ccstart--checkcheck)), so by the numbers 94S hits a human checker softer than 94G, and the box claim can only refer to the new cross-check and board-check animations. |
 | Passing and flip passes | Done | Done: speed, receiver choice, flight, lift, drop-pass test, computer pass choice, goalie pass hand-off, who starts a pass (no auto-pass or flip-pass routine exists), skater hand-off at pickup. |
 | Shooting (non-one-timer) | Done | Done: wind-up, wind-up length in steps, speed, accuracy, velocity, shot sounds, shot lane and shot-block hooks (95 PC only). |
-| AI (skaters) | Partly done | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Done: assignment numbers, offence spot tables and defence assignment tables. Defence assignment tables done. Missing: "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
+| AI (skaters) | Partly done | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Done: assignment numbers, offence spot tables and defence assignment tables. Missing: "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
 | Goalie saves | Done (sprites aside) | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Save start and direction rules side by side (94S, 95 PC). 94G `goaliesave` read line by line. Missing: the save sprites. |
 | Controls | Done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Done: 94S pad sampling, PC tick rate, goalie buttons. |
 | Rink and camera | Done (rendering aside) | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Net geometry done and re-checked against the code (see [Net geometry](#net-geometry-puck-against-the-net)). Missing: the 94S scroll row updates (rendering only). |
