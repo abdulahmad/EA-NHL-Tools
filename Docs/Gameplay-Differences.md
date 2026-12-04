@@ -1688,15 +1688,15 @@ The camera follows a target: the puck carrier (or the puck when loose), plus a l
 | | 94G | 94S | 95 PC |
 |---|---|---|---|
 | Target y | carrier `Ypos` + `Yvel` / 128 + `yleader` | the same | carrier `Ypos` + `Yvel` / 256 + `yleader` |
-| `yleader` | grows toward the attacked end by 2 x `d7` per call, limit +-`$32` (50) | limit +-50 (grows by `impactstep`) | +-2 per call toward the attacked end, limit +-`0x32`; when the referee carries the puck it is set to -`Yvel` / 256 |
+| `yleader` | grows toward the attacked end by 2 x `d7` per call, limit +-`$32` (50) | limit +-50 (a step variable named `impactstep` in the label comments; amount not read) | +-2 per call toward the attacked end, limit +-`0x32`; when the referee carries the puck it is set to -`Yvel` / 256 |
 | Dead zone | y within -10..+10 of `Vpos`; x within -40..+40 of `Hpos` | the same (`$FFF6`, `$000A`, `$FFD8`, `$0028`) | `ym` = 10, `xm` = `0x28` = 40 (0 at a faceoff dot) |
 | Scroll limits | `Vpos` -200 to `$100` (256); `Hpos` +-`$3C` (60) | `Vpos` -199 to `$100`; `Hpos` +-60 | `camy` -188 (`-0xBC`) to 236 (`0xEC`); x target within +-`0x20` (32) of `camx` per step |
 | Step | distance / 16, at least 1 | distance / 16, at least 1 (the comment says 8) | distance / 16 (/ 8 when the carrier skates fast, `Yvel` over 100 toward the goal), at least 1; capped at `0x20` per step in y (play stopped) and x |
 | Lock | `freezewindow` sets `sfslock`; the old `xc1` / `yc1` are used | `sfslock` keeps the old target | `sflags` bit 6 keeps the old target |
 | Extras | none | none | highlight mode (`gmode` bit 7): fixed point (-100, 15) with a slow pan; penalty count-down and referee steps follow the referee and lock onto the faceoff dot when he skates to it |
 
-Code. `Yvel` is 8.8 fixed in 95 PC (`>> 8`) and 7 fractional bits in the 94 games (`>> 7`), so the 95 PC lead
-is half as long for the same velocity number; the velocity scales also differ, so this was not converted. The 94G lead
+Code. The 95 PC lead divides `Yvel` by 256 where the 94 games divide by 128, so for the same velocity number the
+95 PC lead is half as long; the velocity scales of the games also differ, so this was not converted to rink units. The 94G lead
 grows by `d7` and so depends on the frame time; the 95 PC lead grows by a fixed 2 per step.
 
 ### Option spec: rink and camera style
