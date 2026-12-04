@@ -1206,8 +1206,8 @@ speed, the three line-change modes, and how the computer picks a line. Files: 94
 | Setup choices | On, Off, Auto (`LineChangeValues`) | Off, On, Automatic | on or off (`gameopts` bit 2, `linechanges`); no Auto found |
 | Stored as | `OptLine` 0 = On, 1 = Off, 2 = Auto | `OptLine` 0 = Off, 1 = On, 2 = Auto | `gameopts.linechanges` |
 | Auto | `SetupStart` copies `OptLine` to `TmpOptLine2`, clears `OptLine` to 0 and sets `sflags7` bit 4: fatigue and lines run as On, with the changes below | `OptLine` = 2 tested directly | none |
-| Manual change | `SetLCmode` (carrier presses A) needs `OptLine` = 0 and `sflags7` bit 4 clear, so not in Auto | not read | `SetLCmode` needs `linechanges`, team not already in line-change mode |
-| Computer team | changes at faceoffs (`SetFaceoffComputerLine`) when On and the computer controls it; in Auto the computer changes for both teams | `puckfaceoff.asm` calls `CompLine`; the human-team rule was not read | `puckfaceoff.c` calls `CompLine` at faceoffs |
+| Manual change | `SetLCmode` (carrier holds A, `aholdtimer`) needs `OptLine` = 0 and `sflags7` bit 4 clear, so not in Auto | `SetLCmode` needs `OptLine` = 1 and the team's `tmflags` bit 3 clear (`SetLCmode.asm`); called from `doinput` and `puckfaceoff` | `SetLCmode` needs `linechanges`, team not already in line-change mode |
+| Computer team | changes at faceoffs (`SetFaceoffComputerLine`) when On and the computer controls it; in Auto the computer changes for both teams | `puckfaceoff.asm` calls `CompLine` when `OptLine` is 1 or 2 and no pad owns the team (`cont1team`..`cont5team`); with `OptLine` = 2 it also calls it for a team with pads (`.5` / `.6`), so Auto changes lines for the human teams too | `puckfaceoff.c` calls `CompLine` at faceoffs |
 | Off | no drain, no recovery | no drain, no recovery | no drain, no recovery |
 
 Code. In the 94G line editor (`CopyTeamLines`, `setup94.asm`) Off and Auto use line 1 (the no-line-change line) and
@@ -1217,7 +1217,7 @@ a `btst`. What Auto does in 94G is therefore: no manual line-change box (`SetLCm
 `chk4lc` all check bit 4), the computer changes lines for both teams at faceoffs (`.dochange`), and speed and burst
 use energy `$1000` regardless (`playeracc` and `burst` set `d0` = `$1000` when the bit is set). The drain still runs
 (`OptLine` = 0). 94S Auto: `playeracc` and `burst` use a fixed `$1000` for the speed class, the drain still runs,
-and `burst` still charges `$CC`. Whether 94S Auto switches lines for the human teams was not read (see Unverified).
+and `burst` still charges `$CC`. 94S Auto does switch lines for the human teams (see [Faceoff line-change flow](#faceoff-line-change-flow-and-the-box-input)).
 
 ### Drain, burst cost and recovery
 
@@ -1269,11 +1269,75 @@ Code, with the 94S numbers read from `Mul16x8U` use and not run. The 94G and 95 
 Code. The line is picked by `CompLine`. 94G: with unequal skater counts it takes the pair of lines 3-4 (more
 players) or 5-6 and the one with the higher energy; with equal counts it walks a table of line orders indexed by
 the other team's current line and the score in the third period (rows: tied, leading, trailing), taking the first
-line with energy above `$C00`. 94S: same opening; table walk not read in full. 95 PC: unequal counts use lines 4 or 6
+line with energy above `$C00`. 94S: same opening and the same tables (see [CompLine tables](#faceoff-line-change-flow-and-the-box-input)). 95 PC: unequal counts use lines 4 or 6
 and the next if its energy is higher and the first is under `$F33`; otherwise it walks four candidates in
 `coachlinetab`, chosen by a coach mode, and keeps the freshest one whose energy is within the coach limit
 (`UpdateCoachModes` sets `coachenergy`; `$CCC` appears as its reset value). The 95 PC coach modes are an addition
 the consoles do not have.
+
+### Faceoff line-change flow and the box input
+
+**Faceoff flow (all three).** At each faceoff, once `ReturnGoalies` has run, a team that has a pad gets the line change
+box and a countdown: home 600 steps (`$258`, `temp1`), visitors 360 steps (`$168`, `temp2`), counted down by the step
+count `d7` (94G `UpdateFaceoffLineChangeTimer`, 94S `.t2xxx`, 95 PC `StartFaceoffLineChange.c`). The box owner is the
+pad's player (`c1playernum`, `c2playernum` in 94G). When the timer runs out the box closes with choice 0 (`lcfound`
+with `d2` = 0 in 94G and 94S); in 95 PC the highlighted choice is taken only on a button press, and the box otherwise
+expires through `lctimer` (see below). No box is opened in a penalty shot (94S tests `penshot` / `penshotlive`; 94G
+`check4bench`; 95 PC no line change), at the start of a period (94S `newperiod`) or with line changes Off. In 94G and 94S
+the rink goes back to the vertical view for a human team (`ClrHor`). Computer teams change in two steps: the visitors first (94S `.3`, 94G `SetFaceoffComputerLine` with d0 = 2), the home team
+once both boxes have closed (94S `.9`, 94G `WaitForFaceoffLineChanges` with d0 = 1).
+
+**Box input.**
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Open | carrier holds A until `aholdtimer` ends (`SetLCmode`), or the faceoff flow | `doinput` or the faceoff flow | `doinput` and the faceoff flow, through `RequestLineChange` |
+| Choices | A, B, C (bits 6, 4, 5 of the new presses) = rows 0, 1, 2 (`lineinput`) | Y, B, A = rows 0, 1, 2; Select (`$2000`) leaves with no change (`lineinput.asm`) | one button (bit 6): takes the highlighted choice; `lcsel` steps every 60 frames (`lctimer` `$3C`), mod 4 (mod 2 above line 3), `lcline` steps through `linenext`; blinks every 12 frames |
+| Row to line | `getlchoice`: `.tab` index = choice + 3 x `tmline` (+21 when the counts differ, +42 when own has fewer); `$FF` = no line | the same table (byte for byte) | `lchoicetab`: choice + 4 x `tmline` (+32 bytes = `$20` when counts differ, +64 when own has fewer) |
+| Counts compared | `tmap` of the other team minus own (negative = own has more) | the same | `op->tmap - tm->tmap` (positive = own has fewer) |
+| Skate while boxed | `doplayeracc` | `doplayeracc` (if `pfjoycon`, not locked) | `doplayeracc` |
+
+Choice tables by `tmline` (each cell gives the line for the 3 or 4 choices):
+
+| Counts | 94G and 94S (tmline 0-6, choices 0-2) | 95 PC (tmline 0-7, choices 0-3) |
+|---|---|---|
+| Even | 0: 0 1 2; 1: 1 2 0; 2: 2 0 1; 3-6: 0 1 2 | 0: 0 1 2 3; 1: 1 2 3 0; 2: 2 3 0 1; 3: 3 0 1 2; 4-7: 0 1 2 3 |
+| Own more players | 0-3, 5, 6: 3 4 -; 4: 4 3 - | 0-4, 6, 7: 4 5 - -; 5: 5 4 - - |
+| Own fewer | 0-5: 5 6 -; 6: 6 5 - | 0-6: 6 7 - -; 7: 7 6 - - |
+
+In 95 PC, `lcfound` also steps `tmlcnt` mod 3 for lines below 4 and redraws the panel only when the line changed. The 95 PC
+`linenext` comment names the lines 4-5 pair "PK" and 6-7 "PP", the opposite of `getlchoice` (own more players is the row
+with lines 4-5) and `CompLine` (`diff` > 0 picks line 4); the code is taken as the rule.
+
+**CompLine tables (computer team).** Common to all: the team's own on-ice count `tmap` against the other's decides.
+
+| Case | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Own more | line 3 or 4, whichever has the higher `getlinee` energy (ties 3) | same | line 4, then 5 if its energy is higher and line 4 is under `$F33` |
+| Own fewer | line 5 or 6, same rule | same | line 6, then 7, same rule |
+| Equal, home | row by the opponent's `tmline`, rows (tied / leading / trailing in the 3rd period only): 0 1 2 0 1 0 1; 2 0 1 2 0 2 0; 0 1 0 0 1 0 1; taken if its energy is above `$C00` | same rows, taken if energy >= `$C01`; but a home team with `OptLine` = 2 and pad 1 on it skips this and uses the visitors rule | coach tables by mode (below) |
+| Equal, visitors (and home when the row fails) | try up to 3 lines in order tied 0 1 2, leading 0 2 1, trailing 0 1 0; the first with energy above `$C00`, else the last tried | same lists; the first with energy >= `$F34`, else the last tried | coach tables |
+| Third period | only the 3rd period (`gsp` = 2) uses the leading and trailing rows | same | coach mode only |
+| Unequal teams | no energy floor; fresher of the pair | no energy floor | the pair test above |
+
+95 PC coach tables (`coachlinetab`, rows of 4 bytes indexed by current line; byte `+D5` = coach mode; `FF` ends the
+row; the first candidate with energy above the limit at `+D6` stops the walk, otherwise the freshest candidate wins):
+
+| Mode | Table | Rows (current line 0, 1, 2, 3 ...) |
+|---|---|---|
+| 0 | `CoachRotateFour` | 2 1 0 3 / 0 3 2 1 / 3 2 1 0 / 1 0 3 2 |
+| 1 | `CoachRotateThree` | 1 2 3 - / 2 0 3 - / 0 1 3 - / 0 1 2 - ; second block (used when bit 7 of `+D4` is set, `line` + 4): 1 2 3 - / 2 0 3 - / 3 0 1 - / 0 1 2 - |
+| 2 | `CoachRotateThreeTop` | 2 1 0 - / 0 2 1 - / 1 2 0 - / 1 0 2 - |
+| 3 | `CoachRotateFourEven` | 2 1 0 3 / 0 1 2 3 / 3 2 1 0 / 1 0 3 2 |
+| 4 | `CoachRotateFourMixed` | 2 1 0 3 / 0 1 3 2 / 3 2 1 0 / 1 0 3 2 |
+| 5 | `CoachRotateThreeEven` | 2 1 0 - / 0 1 2 - / 2 1 0 - / 1 0 2 - |
+| 6 | `CoachSpecialUnits` | 5 4 - - / 4 5 - - / 4 5 - - / 4 5 - - (lines 4-5 only) |
+| 7 | `CoachRotateTwo` | 1 0 - - / 0 1 - - / 0 1 - - / 0 1 - - |
+| 8 | `CoachRotateTwoDeep` | 1 2 - - / 2 0 - - / 0 1 - - / 0 1 2 - |
+| 9 | `CoachRotateFourShort` | 1 2 3 - / 2 3 0 - / 3 0 1 - / 0 1 2 - |
+
+`CoachRotateThreeShort` is in the data and no `coachlinetab` entry points at it. When the 95 PC coach rows are not
+needed, the consoles' fixed tables above are the closest port.
 
 ### Option spec: fatigue style
 
@@ -2538,7 +2602,7 @@ the top.
 | Rink and camera | Done (rendering aside) | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Net geometry done and re-checked against the code (see [Net geometry](#net-geometry-puck-against-the-net)). Missing: the 94S scroll row updates (rendering only). |
 | Game modes and options | Partly done | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Option bits and 94S mode consumers done. Missing: the 94S series-length mechanism, 95 PC mode-state contents. |
 | Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Computer shot decision done above. Done: defending goalie, shootout scoring, `BA_Skater_Offset`. Missing: nothing found. |
-| Line changes and energy | Partly done | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
+| Line changes and energy | Partly done | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Done: `CompLine` tables, 94S Auto for human teams, manual change box input. Missing: nothing found. |
 | Frame-rate and `d7` | Partly done | Done above: step source, `d7` scaling, clock steps, PAL handling, RNG per game. Missing: measured overrun rate on hardware, per-frame RNG calls in 94G and 95 PC. |
 | Crowd boost | Done | Done above: 94G `sflags8` bit 1 is always set, so the +2 applies always; 94S and 95 PC use the crowd for sound and graphics only. |
 | Puck physics | Partly done | Boards, glass and net frame done above. Missing: friction, gravity, puck-glue, post rebounds in game (not measured). |
