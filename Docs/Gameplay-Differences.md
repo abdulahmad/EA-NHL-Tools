@@ -1906,6 +1906,49 @@ League), where options are locked (PC League), and the penalty-option representa
 offsides and two-line-pass switches). **Test:** for each style list the modes offered; in PC League assert the rule
 options cannot change; in PC set line changes off and assert every energy word is `0x1000`.
 
+## Computer pass choice (`chk4pass`) and the control hand-off
+
+Files: 94G `src/engine/logic94.asm` (`chk4pass`, `passto`, `passtoa0`, `setc1player`, `restorepl`); 94S
+`src/routines/logic/puck/chk4pass.asm`, `puck/dopass.asm` (`AssignPadIfFree`); 95 PC `src/engine/pass/checkob.c`
+(`chk4pass`), `pass/dopass.c`, `pass/passtoa0.c`, `pass/PassLaneChk.c`. The caller in all three is the puck-carrier
+and goalie assignments (`asspuckc`, `assgoalie`); a pass ends the calling assignment (`assexit`) for a skater.
+
+| Step | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Roll when no opponent is close (`threat` = 0) | `randomd0($10 + spodds)`, pass when 12 or less: 13 of (16 + `spodds`) | `randoma8($10 + spodds)`, pass when under 9: 9 of (16 + `spodds`) | `randomd0(spodds + 0x10)`, pass when 9 or less: 10 of (16 + `spodds`) |
+| With `threat` set | always looks | always looks | always looks |
+| Receiver | `randomd0(6)` (+6 on the visitor team), not himself | the same | the same |
+| Receiver refused when | `position` <= 0 (goalie), `pf2unav` set, `pfalock` set | the same | `position` <= 0, `pflags2` bit 2, `pflags` bit 5 (the same flags) |
+| Skater in own end, puck near the goal line | puck x within +/-40 and puck y beyond +/-204 (`$CC`, `$FF34`): no pass | the same limits to a unit (`$FFD7`, `$29`, `$FF33`, `$CD`: x within -41..+40, y beyond -205..+204) | puck x within +/-50 and y beyond 172: no pass when y is under 235; otherwise the receiver must be 60 or more from the centre, and a receiver on the other side across the far line is refused |
+| Offsides on, receiver across the blue line (y 88 in the shooting direction) | no pass | no pass | `PassLaneChk` decides (a pass over the line is allowed when the lane is clear) and the target is stored in the passer's word `48h` |
+| Receiver within 15 of the passer's y while behind the blue line | no pass if the receiver is more than 15 units farther back (`$FFF1`) | the same | `PassLaneChk` replaces the refusal: a clear lane allows the pass |
+| Two-line pass option | none | none | `twolinepass` on: refuses a receiver with `pflags2` bit 7 set when the passer is behind -78 and the receiver is forward |
+| Lane test | one direction (`vtoa`) is compared for the 6 opponents; an opponent nearer than the receiver in the same direction blocks the pass | direction `puckdir` - 4 compared against the same 6 opponents using `puckdist2` | the same compared directions plus, for a goalie passer, an opponent under 30 away blocks the pass; under 60 within 2 steps of the direction; under 40 at 3 or 7 steps |
+| On a pass | `dopass(passdir)` and the assignment ends (`assexit`) | the same | the same |
+
+Code. The roll is the single biggest number: the computer without pressure passes 81 % of the time at `spodds` 0 in
+94G, 56 % in 94S, 62 % in 95 PC. The 94G constant is `$C` (`cmp #$C; bgt`). The 94S constant is 9. The 95 PC C test
+reads `> 9`. The 94S comparison is `cmp #9; bcs`, so 8 is the highest roll that passes.
+
+Control hand-off when a pass leaves. Only a human goalie's pass moves the pad on the pass itself:
+
+| | 94G `passto` | 94S `dopass` | 95 PC `dopass` |
+|---|---|---|---|
+| Who | passer is `pfjoycon` and `position` = 0 | goalie with a pad | goalie with `pflags` bit 3 |
+| Receiver already under a pad | nothing (bit 3 of the receiver's `pflags`) | `AssignPadIfFree` fails | nothing (`target->pflags & 8`) |
+| Hand-off | `setc1player` / `setc2player` (the pad of the passer), or co-op / head-to-head by team; receiver's `pflags3` bit 6 is set | `AssignPadIfFree`, then `findpc` if the goalie still has a pad | `restorepl` on the passer's pad slot, or `changeplayer` |
+| Goalie stops | via assignment | `Xvel`, `Yvel` = 0 | `pflags2` bit 1 |
+
+A skater's pass changes no pad in `passto` / `dopass`. The pad reaches the receiver later through the receive
+assignment (`$13`, inserted by `passtoa0`) and `findpc`, and that part is covered by the existing "Pass and puck
+pick-up" section. 94G sets `tmpasses` for the passer's team in `passtoa0`; PC does the same except in highlight mode.
+
+Option spec: `cpu_pass_style` = `94g` | `94s` | `95pc` sets the pass roll constant (13, 9 or 10 outcomes), the offsides
+lane behaviour (no pass, or `PassLaneChk`), the goalie-passer lane distances (PC only) and the `twolinepass` rule
+(PC only). **Test:** with `threat` = 0, `spodds` = 0 and 100000 seeded calls count the pass starts: 81 %, 56 % and 62 %
+within 1 %; with offsides on put a receiver across the blue line and assert 94G / 94S refuse and 95 PC decides by the lane.
+
+
 ## Unverified / open
 
 - **95 PC overtime option naming.** `gameopts` bit 9 is named `fullot` in the decompilation (`vars.h`: "overtime
@@ -1951,6 +1994,7 @@ options cannot change; in PC set line changes off and assert every energy word i
 - **Phase 2, modes and options:** the effect of `gameopts` bits 0, 4 and 5 (read in the dialogs, no consumer found); which boxes the 95 PC mode dialog (as opposed to the exhibition dialog) edits; 94S `OptPlayMode` consumers and the 94S series-length mechanism (not read); 95 PC mode state `exhstate` / `postate` contents.
 - **Phase 2, goalie decisions:** the 94S `goaliesave` side and height tables were not compared with 94G / 95 PC (the 94G and 95 PC save-selection code has the same low / high / side structure); whether the 94G `HVcount` test is evenly distributed; the 94S computer goalie's "stack right / left" use.
 - **Phase 2, faceoff stance and formations:** whether the 95 PC computer centre's `temp5` countdown can reach zero (the decompiled C sets `pflags2` bit 1 before the branch); the 94G `.ptab` goalie slot (y -250) versus the 94S table is identical by value; the 94G formation for a pulled goalie was not read.
+- **Phase 2, computer pass choice:** the 95 PC y-limits for the own-end rule were read from the decompiled C (`0xAC`, `0xEB`) and not cross-checked against the EXE bytes; the hand-off after a skater pass was not traced past `passtoa0`; the 94S lane test `puckdist2` units are assumed squared distances like 94G.
 
 ## Gap list (phase 2)
 
@@ -1960,7 +2004,7 @@ the top.
 | Area | Status |
 |---|---|
 | Checking and collisions | Done above: hit strength, penalty roll, holds, trips, penalty shots. Falls, board and bench checks, fights and `checkint` are done in their own sections. Missing: 94S "harder hitting defenders". |
-| Passing and flip passes | Done above: speed, receiver choice, flight, lift, lane check. Missing: computer pass choice (`chk4pass`), auto-pass, flip-pass input, control hand-off in 94S and 95 PC. |
+| Passing and flip passes | Done above: speed, receiver choice, flight, lift, lane check. Done: computer pass choice, goalie pass hand-off. Missing: auto-pass, flip-pass input, skater hand-off through the receive assignment. |
 | Shooting (non-one-timer) | Done above: wind-up, speed, accuracy, velocity. Missing: shot lane and shot-block hooks, shot sounds, wind-up length in steps. |
 | AI (skaters) | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
 | Goalie saves | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Missing: 94S save-animation tables side by side, whether the save-attribute tables ever decide a save. |
