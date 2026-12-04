@@ -913,6 +913,54 @@ A value `fall_style` of GENESIS, SNES or PC selects:
    bench-check id and boarding penalty (PC only); assert stumble frequency over 10,000 hits at `stickhand` just
    below and above the threshold.
 
+## Goalie interference (`checkint`)
+
+Scope: the rule that knocks down a skater who runs into a goalie, and the interference penalty. Files: 94G
+`src/engine/collide94.asm` (`checkint`, `.ci`); 94S `src/routines/collide/checkint.asm`; 95 PC
+`src/engine/checking/checkint.c`. All three call `.ci` / the loop body for both orders of the colliding pair; the
+first player must be a goalie (`position` = 0). 94G and 94S call it from `checkcx` / `checkplcoll`; 95 PC from the
+collision code (header comment in `checkint.c`).
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Exit when the clock is stopped | yes (`gmclock`) | yes (`gmclock`) | yes (`gmode` bit 0) |
+| Skater counts if | carrying the puck, or `impact` > `$19` | carrying the puck, or `impact` >= `$1A` | carrying the puck, or `impact` > 25 |
+| and | `impact` > 2 | `impact` >= 3 | `impact` > 2 |
+| Skater falls (`FallDown`) | yes | yes | yes |
+| Goalie's `impact` for a penalty | > `$1E` | >= `$1F` | > 30 |
+| Skater already penalised | no call (`pf2pen`) | no call (`pf2pen`) | no call (`pflags2` bit 4); also no call for object 16 or a skater off the ice (`tmpdst` <= -3) |
+| Who can be called | a CPU-team skater, or a pad team's joystick-controlled skater (`pfjoycon`) | any skater | any skater |
+| Where | goalie in its crease: y from `$EF` to `$10A` toward its own goal (`pfgoal`), |x| <= `$14` | no position test; goalie flag bit 2 (`goalieflags` & 4) must be clear | goalie at least `$A0` from the centre line in y, and a goalie byte (`+6`, bit 2) clear |
+| Impact floor of the last collision | none | none | `lastimpact` >= 8 (>= 10 if the skater carries the puck) |
+| Roll | `randomd0(40 - aggr)` <= 4 | `randoma8(20 - aggr)` < 2 | `randomd0(20 - aggr)` <= 2 |
+| Not in highlights | yes (`gmhl`) | yes (`gmhl`) | yes (`gmode` bit 4) |
+| Penalty number | `$22` (`PenInterference`) | `$26` (`PenInterference`) | `0x11` |
+
+Code, with the registers of the 94S routine traced (`x` = skater, `y` = goalie after the swaps). At aggression 10
+the three call odds are 5/30 = 17 %, 2/10 = 20 % and 3/10 = 30 % per qualifying contact; at the rating-scale
+equivalent for 94G (aggression 20, doubled scale, Inferred) 5/20 = 25 %. 94G's `.ci` comments call the goalie
+check "needs a3 in the crease area", but the code tests `Ypos(a2)` and `(a2)`, the goalie's, not the skater's;
+the table follows the code. In 94G the whole penalty branch is skipped for a human goalie's opponents unless the
+skater is joystick-controlled, so a CPU skater can be called against a human goalie team but a pad skater only
+when it is on the joystick; that reading of `cont1team` / `cont2team` is Inferred.
+
+What the goalie flag bit 2 in 94S and the byte at `+6` bit 2 in 95 PC mean was not established: in 94S
+`assgoalie.asm` sets and clears `goalieflags` bits 2 and 4 (value 4 is the bit tested here); 95 PC's header calls
+it only "b's Ypos+2 bit 2". Listed in [Unverified / open](#unverified--open).
+
+### Option spec: interference style
+
+A value `interference_style` of GENESIS, SNES or PC selects:
+
+1. **Qualifying contact:** impact floors (the three rows above; the 94S and 95 PC rows differ from 94G only by
+   `>` against `>=`, so one threshold set covers SNES and PC if the compare is written the same way).
+2. **Penalty gate:** GENESIS crease box and joystick rule; SNES goalie-flag rule; PC y-distance rule and
+   `lastimpact` floor.
+3. **Roll:** the three formulas; penalty id per game.
+4. **Test:** with a seeded RNG, replay 10,000 skater-into-goalie contacts per style at aggression 0 and 10 and
+   assert the call rate against the table; assert that a goalie outside its crease (GENESIS) or flagged (SNES)
+   never draws a call.
+
 ## Penalty table (94G)
 
 `Penaltylist` (`src/tables94.asm`) gives each penalty a slow-down time (half seconds) and a minutes byte; the
