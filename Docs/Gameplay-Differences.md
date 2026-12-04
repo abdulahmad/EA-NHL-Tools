@@ -545,7 +545,7 @@ call icing when the loose puck reaches the far goal line and an opposing skater 
 | Goal line | `Blueline + goalline` = $108 | $108 | $E8 |
 | Wide-of-net test | |x| > $2C: icing watch goes on to "crossed" (`ifcgl`). |x| <= $2C: watch cleared (`ifok` cleared) | None in `PuckIChk`: any loose puck past the line is "crossed" | |x| > $2C: icing. |x| <= $2C: watch cleared |
 | Called when | An opposing skater (not a goalie) touches the puck after it crossed; a goalie touch starts a new check | Same (`a2touchpuck.asm`, `PenIcing`) | Same (`a2touchpuck.c`, penalty 6 on `icingPlayer`) |
-| Wave-off | none found | `updateplayers.asm`: clears `ifcgl` and `ifok` when a player reaches the puck with `puckz` < $0D and the y speed under $2400 in magnitude (loop entry condition not read) | none found |
+| Wave-off | none found | `updateplayers.asm`: clears `ifcgl` and `ifok` when a player reaches the puck with `puckz` < $0D and the y speed under $2400 in magnitude ; the test runs inside the per-player distance loop for a skater (object < $18) within 30 of the puck, while icing is pending (`ifok` set, `ifcgl` clear) and the player's `pfgoal` matches the iced side (`ifdir`), so a defender who reaches a slow, low puck before the goal line waves it off (lines 259-286) | none found |
 | Faceoff spot | In the icing team's end: y = +/-$258 clamped to +/-$CE (206), x clamped to +/-$46 (`Stop4Pen`) | same as 94G: y +/-$258 by the icing player's `pfgoal`, then past +/-$A6 the end dot y +/-$CE, x +/-$46 (`Stop4Pen.asm`) | y +/-$258 by the offender's `pflags` bit 7, x clamped to +/-$60, then past +/-$90 the end dot y +/-$B8, x +/-$60 (`Stop4Pen.c`) |
 | Penalty | `PenIcing`, 0 minutes, whistle | `PenIcing` | penalty 6 |
 
@@ -1398,8 +1398,7 @@ one count, which is below any measurable effect; a port can use one formula unle
 | Sound | `SFXpuckice + 3` | sfx 7 | sfx `ABh` |
 
 Code. Only 95 PC rates the centres. 94S and 95 PC also record the draw winner (94S through `a2touchpuck`,
-95 PC through `lasttouch`), so the winner gets the puck-touch credit; 94G records no touch here. Whether `a2touchpuck`
-in 94S gives possession or only the touch record was not traced.
+95 PC through `lasttouch`), so the winner gets the puck-touch credit; 94G records no touch here. In 94S `a2touchpuck` only records the touch (`ltx`, `lty`, the last-touch list for assists, then the offside and icing checks); it does not set `puckc`, so the draw gives no possession, the puck is loose as in 94G.
 
 ### Option spec: faceoff style
 
