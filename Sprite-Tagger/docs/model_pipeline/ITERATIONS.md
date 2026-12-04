@@ -79,7 +79,7 @@ Update this file at the end of every round.
 
 ## v09-centred-skel
 
-- Branch `cursor/centred-skel-11fa`, from `b6f0d9e5` (PR #298, v08). No pull request. Work commit recorded below once it exists.
+- Branch `cursor/centred-skel-11fa`, from `b6f0d9e5` (PR #298, v08). No pull request. Work `8a9fc847`.
 - The review of the v08 sheets: north looks pretty good. HEEL goes back to ANKLE, centred in the boot just above the heel. The heel was only the height. On NE and E the points touched the heel edge. SE 190 has the right knee out of line, and the hips come from the outer pant stripe instead of inside the pelvis at one width. On NE the neck is at the back of the neck, so the head looks jutted. The neck belongs under the head. On S 192 the left ankle catches stick pixels. Stick and blade stay out of the leg landmarks. Averaging should help.
 - The same sheets had a missing left arm on 186, a far wrist on the face on 196, a far arm bunched at the neck on 198, a near arm stacked down the jersey and crossed legs on 188 and 190, and a 0.0 that was the joint scored against itself.
 - Recommendation, carried out in this round: refine the skeleton before the mesh. The glove, the yoke, the pant and sock radii and the stick tip are mesh geometry in `tmpl.py`. They remain with a perfect skeleton. The arm mesh is built from the shoulder, elbow and wrist, so a wrist on the face or a missing arm would be fitted and then undone. North is usable. The side views are the average's job.

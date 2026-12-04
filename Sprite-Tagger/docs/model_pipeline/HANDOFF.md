@@ -4,7 +4,7 @@ Read `PIPELINE.md` and `ITERATIONS.md` before changing the model. `CURRENT` name
 
 ## Where things stand
 
-Branch `cursor/centred-skel-11fa`, from `origin/main` at `b6f0d9e5` (PR #298, v08). No pull request. The owner merges.
+Branch `cursor/centred-skel-11fa`, work `8a9fc847`, from `origin/main` at `b6f0d9e5` (PR #298, v08). No pull request. The owner merges.
 
 v09 is the skeleton refinement that v08's review asked for. It is not a mesh round. `tmpl.py`, the textures, `celebrate.gif` and `turntable.gif` were not edited.
 
