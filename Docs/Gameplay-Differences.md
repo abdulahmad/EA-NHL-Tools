@@ -2293,6 +2293,25 @@ puck in the neutral zone with the team in possession, draw 1000 winger spots, an
 the rows above for each style.
 
 
+### Net geometry (puck against the net)
+
+Files: 94G `src/engine/collide94.asm` (`checkgoal`, line 1090); 94S `src/routines/collide/checkgoal.asm`; 95 PC
+`src/engine/collide/checkgoal.c`. All three test the puck against a box around the goal object, centred on its x and y.
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Height | the puck is over the net at z over 13 (`$D`); no contact | the same: z of 13 or more | the same: z over `$D` |
+| Mouth (x) | half width `$10` (16) + the puck's radius x (`wcradiusx`) | -22 to +22 as fixed numbers (`$FFEA` to `$17`) | `$10` + `wcradiusx` |
+| Depth (y) | half depth 2 + `wcradiusy` | 9 each way as fixed numbers (`$A` / `$FFF7`) | 2 + `wcradiusy` |
+| Came over the top | `OldZpos` of 13 or more: the puck is put back on the bar and deflects | the same (`puckoldz`, "lands on the net") | the same; the z speed is halved when it falls |
+| Goal | crossing point inside the mouth less 1 (|x| under about 16) and z not exactly 13: `Goal` | within the mouth and not exactly 13: goal; post at `$12` / `$FFEF`, sound `9` | by the same crossing test |
+| Post or bar | `ChkShotStat`, sfx `$25` (clock stopped) or 8 with crowd +`$12C` and excite +`$28` | post sound 9, 1 s timer | random rebound velocity: y 0 to `$FFF`, x and z +/-`$1000` |
+
+Code. 94G and 95 PC use the same `$10` and 2 plus the puck's radius; 94S writes a single fixed box (22 half width, 9 half
+depth) instead, which is the same as 94G's only if the puck's radius is 6 in x and 7 in y; the puck radius values
+(`radiusx`, `radiusy` of the puck graphic) were not read, so the equality is not shown. In 94G the frame deflection counts as a
+shot (`ChkShotStat`); that is written up in [Shots on goal counting](#shots-on-goal-counting).
+
 ### Defence assignment tables (`assdefd`, `asswingd`, `asscenterd`, `assdefo`)
 
 Files: 94G `src/engine/logic94.asm` (`assdefo` line 2700, `assdefd` 2768, `asswingd` 2901, `asscenterd` 3093); 94S
@@ -2445,7 +2464,7 @@ the top.
 | AI (skaters) | Partly done | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Done: assignment numbers, offence spot tables and defence assignment tables. Defence assignment tables done. Missing: "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
 | Goalie saves | Done (sprites aside) | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Save start and direction rules side by side (94S, 95 PC). 94G `goaliesave` read line by line. Missing: the save sprites. |
 | Controls | Done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Done: 94S pad sampling, PC tick rate, goalie buttons. |
-| Rink and camera | Partly done | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Missing: net geometry per game side by side, 95 PC puck lift re-read, scroll row updates. |
+| Rink and camera | Partly done | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Net geometry done (see [Net geometry](#net-geometry-puck-against-the-net)). Missing: 95 PC puck lift re-read, scroll row updates. |
 | Game modes and options | Partly done | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Missing: unknown option bits, 94S mode consumers. |
 | Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Computer shot decision done above. Missing: goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
 | Line changes and energy | Partly done | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
