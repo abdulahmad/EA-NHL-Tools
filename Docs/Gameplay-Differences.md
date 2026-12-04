@@ -2134,6 +2134,42 @@ count, the goalie `regd4` choice and the drop-pass test. **Test:** with `95pc`, 
 goal and assert `ShotLaneOpen` returns 0; put him behind and assert 1; for the block assert the dive for a shooter in
 a shot frame within 80 and none for a shooter on the defender's own team; with `off` assert no block animation starts.
 
+## Computer shot decision (`chk4shot`, `CompShoot`)
+
+Files: 94G `src/engine/logic94.asm` (`chk4shot`, `chkpk`, `CompShoot`, `assshoot`); 94S
+`src/routines/logic/puck/chk4shot.asm`, `puck/CompShoot.asm`, `assignments/assshoot.asm`; 95 PC
+`src/engine/pass/checkob.c` (`chk4shot`), `src/engine/shoot/CompShoot.c`. All three are called for a computer puck
+carrier (`asspuckc`) after the pass test. The shooter in a penalty shot or shootout uses the same routine in 94S and
+95 PC (see [Shootout and penalty shot](#shootout-and-penalty-shot-shooter-behaviour)); 94G's penalty-shot shooter also uses
+it, gated by `ShootoutShootCheck` in a shootout.
+
+| Step | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Forced shot | none by the clock | clock running and `gameclock` under 5: shoots whatever the score | under 4 and behind (`tmscore`); or short-handed on the `gmode2` bit 6 side (`gmode2` bit 5) with `threat`, 1 in 4. Not in a penalty shot |
+| Threatened carrier, not killing a penalty | `threat` and `HVcount` & 3 = 0 (1 in 4 on the video counter): beyond his own blue line (y under -88 toward the goal he shoots at) he clears the puck by a straight pass (`sflags5` bit 3, `dopass`); elsewhere `CompShoot` | `threat`, |y| under 237 and `seed` & 3 = 0 (1 in 4): `StartDumpIn` (assignment `$14`) | none |
+| Penalty-killer rule | `chkpk` true: a breakaway roll `randomd0($1E)` + `$82` against the puck y, then `facedir` is jittered by `randomd0s(2)` and he shoots | `chkpk` true skips the dump-in test | none |
+| Odds base `d4` | (`$20` - `spodds` / 2) x 16 | (`$20` - `spodds`) x 16 | `$20` - `spodds` |
+| Distance test | radial: distance squared to the goal-line point over `$2710` (100 squared) keeps x16; inside it the base is divided by 16 | box: |dx| and |dy| under 100 divides by 16 (the radial compare in the source is not branched on) | radial over 10000 shifts the base left by 4; inside it the base stays |
+| Each opposing skater in the shot line | base x 2 (direction `vtoa` to the goal equals his direction) | base x 2 (`puckdir` - 4 and 7 equals the goal direction) | base x 2 (`vtoa` equal) |
+| Goalie busy (`pf2aip`) | base = 1 | base = 1 | base = 1 |
+| Opponent net empty | not tested | not tested | base = 1 (`tmgoalie` < 0) |
+| Roll | `randomd0(base)`: 7 or less shoots with odd `spodds`, 8 or less with even | `randomd0A(base)` under 9: 8 or less shoots | `randomd0(base)` 8 or less shoots |
+| Zone limit | puck y toward his goal at least 0 and not past `$108`; `sf2offsig` blocks | the same, plus in a penalty shot (`PenShotActive`) the puck must be past 132 (`$84`); `sf2offsig` blocks | 0 to `0xE8`; in a penalty shot from 116 (`0x74`); `gmode2` bit 7 blocks |
+| `CompShoot` | swing delay `temp2` = min((`$108` - y) / 8, 20); assignment `$12` | `temp2b` = the same delay; assignment `$13` (`assshoot`), released by the `$0080` button after the delay | `temp2` = min((`0xE8` - y) / 8, 20); assignment `0x12` |
+
+Code. Close in, with no defender in the line and the goalie not busy, a shot rolls 9 of `d4` (8 of `d4` with an odd `spodds` in
+94G). At `spodds` 0 that is 9 of 32 (28 %) in all three. At `spodds` 8, 94G's base is 28 (9 of 28, 32 %), 94S and 95 PC's is 24
+(9 of 24, 38 %): 94G gives `spodds` half the weight. Each defender in the line doubles the base. 94S alone has the
+unconditional clock shot and the dump-in clear; 95 PC alone has the empty-net rule and the score-aware end-of-game shot. 94S
+releases the swing with the shoot button (`$0080`) in `assshoot`, so its swing timing is the one in
+[Wind-up length in game steps](#wind-up-length-in-game-steps-and-shot-sounds). The 94S base shift is `lsr.b d4` in the
+source; `d4` holds up to 512 there, so the disassembly is read as a 16-bit shift (Unverified).
+
+Option spec: `cpu_shot_style` = `94g` | `94s` | `95pc` selects the odds base and distance test, the forced-shot rules,
+the clear-the-puck rule (pass, dump-in, none) and the empty-net rule. **Test:** with `spodds` 0 and 8, a carrier 60 units from
+the goal line with no defenders, count shots in 100000 calls: 28 % and 32 % (94G), 28 % and 38 % (94S, 95 PC), within 1 %.
+Then add a defender in the line and assert the base doubles.
+
 
 ## Unverified / open
 
@@ -2181,6 +2217,7 @@ a shot frame within 80 and none for a shooter on the defender's own team; with `
 - **Phase 2, faceoff stance and formations:** whether the 95 PC computer centre's `temp5` countdown can reach zero (the decompiled C sets `pflags2` bit 1 before the branch); the 94G `.ptab` goalie slot (y -250) versus the 94S table is identical by value; none left for `ReturnGoalies`.
 - **Phase 2, computer pass choice:** whether the 95 PC `p->passlane` result stored by `chk4pass` is read later (by `dopass` it picks `ScatterPass`; the 94G / 94S drop pass is a separate `dopass` test not compared here); the 95 PC y-limits for the own-end rule were read from the decompiled C (`0xAC`, `0xEB`) and not cross-checked against the EXE bytes; the hand-off after a skater pass was not traced past `passtoa0`; the 94S lane test `puckdist2` units are assumed squared distances like 94G.
 - **Phase 2, shot lane and blocks:** what `regd4` (0x12 / 0x14 / 0x1A / 0x1C) means in `assgoalie` (a goalie depth or timing parameter, not traced past the assignment); whether 94G and 94S count shots on goal some other way (no `shotongoal` symbol, not traced); the `ShotLaneOpen` comment says "low confidence" in `penalty.asm`; the dive direction numbers 1-9 are described only by their use as a side in `BlockShotDive`.
+- **Phase 2, computer shot decision:** the 94S `lsr.b d4` in `chk4shot` is read as a 16-bit shift; the meaning of `chkpk` in 94G was taken from the source comment ("killing penalty"); the 94G `assshoot` release button.
 
 ## Gap list (phase 2)
 
@@ -2197,7 +2234,7 @@ the top.
 | Controls | Done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Done: 94S pad sampling, PC tick rate, goalie buttons. |
 | Rink and camera | Partly done | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Missing: net geometry per game side by side, 95 PC puck lift re-read, scroll row updates. |
 | Game modes and options | Partly done | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Missing: unknown option bits, 94S mode consumers. |
-| Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Missing: 94S computer shooter, goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
+| Penalty shots and shootout | Partly done | Shooter pick, approach and shoot test done above. Computer shot decision done above. Missing: goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
 | Line changes and energy | Partly done | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
 | Frame-rate and `d7` | Partly done | Done above: step source, `d7` scaling, clock steps, PAL handling, RNG per game. Missing: measured overrun rate on hardware, per-frame RNG calls in 94G and 95 PC. |
 | Crowd boost | Done | Done above: 94G `sflags8` bit 1 is always set, so the +2 applies always; 94S and 95 PC use the crowd for sound and graphics only. |
