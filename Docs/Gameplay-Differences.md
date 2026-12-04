@@ -2707,7 +2707,7 @@ found).
 - **95 PC setup text** for period length, penalties and offsides (the in-game hot keys are settled: [menu style](#option-spec-menu-style) and the summary table).
 - **94G `tmftimeout` reset (settled):** `ClearGameStats` clears it, see Timeout.
 - **Phase 2, falls and injuries:** 94S corner fall (`.27`, `FallDown.asm` lines 393-480, settled: corner centre (+/-$48, +/-$EA), the same circle as `checkwallcoll`; a faller within 20 of the centre takes the open-ice fall (`.20`), otherwise he is pushed back along the curve by the unit vector from the centre (|dy| < |dx|: x moved by the unit dx + 6 + the corner x for directions 1-3, else the open-ice fall; more in y: the end-boards case `.30`)); 95 PC puck-injury frame test is
-  decompiled as `frame > 0x44F || frame > 0x467` (second clause dead, header says "outside 450h-467h");
+  decompiled as `frame > 0x44F || frame > 0x467` (settled: the EXE has both compares, `bodycheck.asm` lines 551-554, so the second clause is real code but can never decide; the puck-injury branch needs the puck's frame at or below `0x44F`, whatever the header comment says);
   whether 94G and 94S board-check
   zones give the same results in play.
 - **Phase 2, shootout:** (the 94S computer shooter uses `chk4shot` / `assshoot`, see [Computer shot decision](#computer-shot-decision-chk4shot-compshoot)); (settled: `BA_Skater_Offset` does not repeat the shooter, see [Shootout scoring](#shootout-scoring-and-the-shooter-order)); which `gmode2` bit marks a shootout (`SetupStart` sets bit 0, `ShootoutShootCheck` tests bit 1).
