@@ -15,7 +15,9 @@ function mvRender(ctx,pts,yaw,sq,scale,cx,cy,W,H){const t=yaw*Math.PI/180,c=Math
   for(let i=0;i<d.length;i+=4){d[i]=150;d[i+1]=160;d[i+2]=170;d[i+3]=255}
   for(const q of pts){const w=-q[0]*n+q[1]*c,x=q[0]*c+q[1]*n,y=-q[2]-sq*w,dep=w-sq*q[2];
     const px=Math.floor(x*scale+cx),py=Math.floor(y*scale+cy),sp=scale>1?4:1;if(px<0||py<0||px>=W-1||py>=H-1)continue;
-    const sh=.45+.55*Math.max(0,q[3]*L[0]+q[4]*L[1]+q[5]*L[2]),col=MV_COLS[q[6]];
+    let col,sh=1;
+    if(q.length>=9&&MV.data&&MV.data.palette){const up=q[5],idx=up>0.35?q[6]:up<-0.35?q[8]:q[7];col=MV.data.palette[idx]||[0,0,0]}
+    else{sh=.45+.55*Math.max(0,q[3]*L[0]+q[4]*L[1]+q[5]*L[2]);col=MV_COLS[q[6]|0]||[255,0,255]}
     for(let a=0;a<sp;a++)for(let b=0;b<sp;b++){const k=(py+a)*W+px+b;if(dep>=z[k])continue;z[k]=dep;d[k*4]=Math.min(255,col[0]*sh);d[k*4+1]=Math.min(255,col[1]*sh);d[k*4+2]=Math.min(255,col[2]*sh)}}
   return img}
 async function mvOpen(){mvStop();if(!MV.data)MV.data=await getJSON('data/model_old_95pc.json').catch(()=>null);
@@ -38,7 +40,8 @@ async function mvOpen(){mvStop();if(!MV.data)MV.data=await getJSON('data/model_o
   $('#mvbig').onchange=e=>{MV.big=e.target.checked;mvDraw()};$('#mvspr').onchange=e=>{MV.sprite=e.target.checked;mvDraw()};
   const cv=$('#mvcv');cv.onpointerdown=e=>{MV.drag=[e.clientX,MV.yaw==null?MV.dir*45:MV.yaw];cv.setPointerCapture(e.pointerId)};
   cv.onpointermove=e=>{if(!MV.drag)return;MV.yaw=MV.drag[1]-(e.clientX-MV.drag[0])*.8;mvDraw()};cv.onpointerup=()=>MV.drag=null;
-  $('#mvlegend').innerHTML=MV_NAME.map((t,k)=>'<span><i style="background:rgb('+MV_COLS[k]+');border:1px solid #888"></i>'+t+'</span>').join('');
+  const leg=MV.data.legend||MV_NAME.map((t,k)=>({name:t,rgb:MV_COLS[k]}));
+  $('#mvlegend').innerHTML=leg.map(t=>'<span><i style="background:rgb('+t.rgb+');border:1px solid #888"></i>'+t.name+'</span>').join('');
   const obs=new MutationObserver(()=>{if($('#modal').hidden){mvStop();$('#modalbox').classList.remove('skbox');obs.disconnect()}});obs.observe($('#modal'),{attributes:true});
   mvDraw()}
 function mvSeq(){const q=MV.data.spas[MV.spa];const d=q.dirs[MV.dir]||q.dirs[String(MV.dir)]||Object.values(q.dirs)[0];return {q,f:d?d.f:[],t:d?d.t:[]}}

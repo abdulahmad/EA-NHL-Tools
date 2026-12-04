@@ -18,6 +18,8 @@ import fit_joints95 as FJ
 import joints95 as J95
 import tags_final as TF
 import model_compare95 as MC
+import zones95 as ZN
+import wrap_v4
 
 OUT = os.path.join(ROOT, 'docs', 'tilt')
 NAVY = (10, 32, 84)
@@ -42,7 +44,7 @@ def _metrics_line(name, m, axis):
     return '%s   wrong-colour %.3f    IoU %.3f    axis %s' % (
         name, m['wrong'], m['iou'], '-' if axis is None else '%.1f°' % axis)
 
-def _panel(sprite_f, pose_x, stick, d, pal, scale, off=None):
+def _panel(sprite_f, pose_x, stick, d, pal, scale, off=None, zoned=False):
     lab = FJ.labels(sprite_f)
     ax, ay = FJ._OR[str(int(sprite_f))]
     if off is None:
@@ -50,8 +52,13 @@ def _panel(sprite_f, pose_x, stick, d, pal, scale, off=None):
     else:
         m, off, joints = FJ.score(pose_x, stick, sprite_f, d, off, search=0)
     axis = FJ.ang_err(FJ.sprite_vec(sprite_f, 'body'), FJ.model_vec(joints, d, 'body'))
-    pts, cls, _ = FJ.build_pts(pose_x, stick)
-    im = MC.paint(pts, cls, d, ax, ay, off, lab.shape, pal, scale)
+    if zoned:
+        pts, nrm, iL, iM, iD, _, _ = ZN.cloud(pose_x, stick)
+        idx = ZN.shade(nrm[:, 1], iL, iM, iD)
+        im = MC.paint_idx(pts, idx, d, ax, ay, off, lab.shape, pal, scale)
+    else:
+        pts, cls, _ = FJ.build_pts(pose_x, stick)
+        im = MC.paint(pts, cls, d, ax, ay, off, lab.shape, pal, scale)
     return im, m, axis, joints
 
 # Same marker language as the joint sheets. No red, no green.
@@ -152,12 +159,6 @@ def _sheet(title, subtitle, sprite_f, columns, pal, note=None):
     assert im.width <= 1000
     return im
 
-def _viol_text(rep):
-    gloves = sum(1 for m in rep if m['kind'] == 'glove')
-    skates = sum(1 for m in rep if m['kind'] == 'skate')
-    helmet = sum(1 for m in rep if m['kind'] == 'helmet')
-    return 'off pixels   gloves %d   skates %d   helmet %d' % (gloves, skates, helmet)
-
 def own_sheet(fit, f, pal):
     k = _k(f)
     row = _row(fit, f)
@@ -168,15 +169,20 @@ def own_sheet(fit, f, pal):
     old_x = np.array(fit['baseline_xv'][k], float)
     new_x = np.array(fit['xv'][k], float)
     old_im, _, _, _ = _panel(f, old_x, fit['baseline_stick'][k], d, pal, scale)
-    new_im, _, _, _ = _panel(f, new_x, fit['stick'][k], d, pal, scale, off)
+    new_im, _, _, _ = _panel(f, new_x, fit['stick'][k], d, pal, scale, off, zoned=True)
     marked = _joints_on_sprite(sp, new_x, f, d, off, scale)
+    miss, miss9 = wrap_v4.missing_of(f, new_x, fit['stick'][k], d, off)
     orient = TF.orientation('95PC', f) or 'upright'
     facing = TF.direction('95PC', f) or J95.DIRS[d]
     title = 'frame %d    %s    %s' % (f, facing, orient.replace('_', ' '))
     sub = 'old  wrong %.3f   IoU %.3f   axis %.1f°      new  wrong %.3f   IoU %.3f   axis %.1f°' % (
         row['old']['wrong'], row['old']['iou'], row['old']['axis'],
         row['new']['wrong'], row['new']['iou'], row['new']['axis'])
-    note = 'New pose drawn on the sprite.   %s' % _viol_text(row.get('viol') or [])
+    g = sum(1 for m in (row.get('viol') or []) if m['kind'] == 'glove')
+    s = sum(1 for m in (row.get('viol') or []) if m['kind'] == 'skate')
+    h = sum(1 for m in (row.get('viol') or []) if m['kind'] == 'helmet')
+    note = 'Zone colours, same pose.  Missing %d, was %d.  Gloves %d, skates %d, helmet %d.' % (
+        len(miss), len(miss9), g, s, h)
     return _sheet(title, sub, f, [
         ('sprite', marked, None),
         ('old model', old_im, None),
@@ -194,13 +200,18 @@ def side_sheet(fit, pal):
     new_stick = FJ.solve_stick(new_x, SIDE, d) or fit['stick'][k]
     off, rep = FJ.seat_off(new_x, SIDE, d)
     old_im, m_old, a_old, _ = _panel(SIDE, old_x, fit['baseline_stick'][k], d, pal, scale)
-    new_im, m_new, a_new, _ = _panel(SIDE, new_x, new_stick, d, pal, scale, off)
+    new_im, m_new, a_new, _ = _panel(SIDE, new_x, new_stick, d, pal, scale, off, zoned=True)
     marked = _joints_on_sprite(sp, new_x, SIDE, d, off, scale)
+    miss, miss9 = wrap_v4.missing_of(SIDE, new_x, new_stick, d, off)
     title = 'frame 314 east, side view of frame 306'
     sub = 'old  wrong %.3f   IoU %.3f   axis %.1f°      new  wrong %.3f   IoU %.3f   axis %.1f°' % (
         m_old['wrong'], m_old['iou'], a_old if a_old is not None else float('nan'),
         m_new['wrong'], m_new['iou'], a_new if a_new is not None else float('nan'))
-    note = 'Frame 306 turned east.   %s' % _viol_text(rep)
+    g = sum(1 for m in rep if m['kind'] == 'glove')
+    s = sum(1 for m in rep if m['kind'] == 'skate')
+    h = sum(1 for m in rep if m['kind'] == 'helmet')
+    note = 'Frame 306 turned east.  Missing %d, was %d.  Gloves %d, skates %d, helmet %d.' % (
+        len(miss), len(miss9), g, s, h)
     return _sheet(title, sub, SIDE, [
         ('sprite', marked, None),
         ('old model', old_im, None),

@@ -96,6 +96,18 @@ A round that improves a sheet and worsens the 18-frame wrong-colour past run 1's
 
 **Risk.** Chasing one frame's colour will move a shared lying pose off the other seven facings. The accept test is the eight-facing miss count plus the mean, never one sprite.
 
+## 6. Shape the equipment (after round C)
+
+**Goal.** The skater's helmet, skates and gloves read as that equipment. The goalie's stick, mask, trapper, blocker and pads read as that equipment. The pose, the zone ids and the straight wrap stay.
+
+**Method.** Replace the ellipsoid or plain tube for each of those parts. A helmet is a shell with a face opening and a crown, not a ball. A skate is a boot, a holder and a blade, three pieces on the existing ankle. A glove is a cuff plus a padded hand, on the existing wrist. A goalie stick is a wide paddle on the shaft the skater stick already uses. A mask, a trapper, a blocker and a leg pad are new surfaces on the goalie joints `joints95` already places (mask on the head, blocker and catcher at the wrists, pad tops at the hip and knee). Each new piece is a box or a straight extrusion. Its UV is linear, the same rule as step 2, sampled from that part's rectangle in `abdul_layout_v4_template.png`. No new texels. The goalie surfaces live beside the skater template so a skater fit cannot grow pads.
+
+**Check.** The nine-class wrong-colour and IoU on the 18 skater frames stay at the round A numbers, or the change is printed beside them. Blade pixels still land on blade indices, the boot on black skate pixels, the glove on the black hand. A new sheet for one upright frame and for frame 306 shows the helmet opening, the skate holder and the glove cuff. Goalie frames 407 and 419 leave "no model" only when those four parts exist, and their IoU is reported on its own, not inside the skater mean. The straight-band check still passes.
+
+**Effort.** Large. New surfaces in `tmpl.py` for the skater pieces, and a separate goalie build so the skater radii cannot move. The mask uses sock colours on 95 PC; the `mask` sub-zone stays the authority.
+
+**Risk.** A shaped glove that is larger than the ellipsoid covers a different set of pixels and can add a glove miss. Keep the joint on the black hand. A goalie pad that shares the pants class will move the skater score; keep it out of `tmpl.build`.
+
 ## Out of this pass
 
-The goalie mesh, pads, blocker, catcher and mask. Genesis and SNES expansion. Editing any frame, pixel or tag. Treating a generated atlas as the texture. Fitting one facing on its own.
+Genesis and SNES expansion. Editing any frame, pixel or tag. Treating a generated atlas as the texture. Fitting one facing on its own. Rounds B and C (the stick plane, the elbow search, and wrap shifts) are not started.

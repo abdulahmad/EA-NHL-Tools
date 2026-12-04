@@ -1015,6 +1015,8 @@ Means on the 18 frames. Run 1 is the joint refit. Run 3 is the shared pose befor
 
 Run 1 is still ahead on wrong-colour and IoU. This pass is ahead of run 3 on both, and ahead of both on joint misses. Frame 25 is 0.414 / 0.693 against run 1's 0.414 / 0.700, with the same one glove miss. Frame 306 is 0.310 / 0.649 with one glove miss and both ankles on skate pixels; run 1 on that same north sprite is 0.233 / 0.793 with no joint miss. East drawing 314 of that pose still has both ankles off the skate pixels (the 20% cap does not cover both side drawings). Sheets: `docs/tilt/`.
 
+Round A keeps that pose and paints every guide-palette zone on it (yoke, waist, arm stripes, forearm, sock stripes, crest, blade index 28 and the other blade indices, stick tape). Light and dark come from the surface normal. The nine-class wrong-colour and IoU are unchanged, because the class ids did not move. Palette indices present on the sprite and absent from the render average 21.9, against 48.9 when each part had one medium colour. The v4 template is copied byte for byte (`sprite-textures/templates/derived/chicago_home_top.png`, occupancy diff 0). Bands along each tube are equal; the widest gap on the 18 frames is 0.2 px.
+
 This pass, per frame. Joint counts are glove, skate, helmet. Run 1's joint count is at the offset used for its colour score.
 
 | frame | r1 wrong | r1 IoU | r1 axis | r1 miss | wrong | IoU | axis | gloves | skates | helmet |
