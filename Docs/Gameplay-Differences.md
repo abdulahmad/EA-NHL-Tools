@@ -717,7 +717,38 @@ sets `passdir` and passes at once (`passmode` falls into `dopass`); a change of 
 | Goalie holding the puck behind the net | not special-cased | no default direction when the puck is within x -16..15 and y 264..271 | not special-cased |
 | Extra start | Holding A for $F counts starts a one-timer pass (`sflags5` bit 3 makes `passmode` pass) | - | - |
 | Pass-aim timer during a penalty shot | `BA_PS_flags` timer (`passmodetimer` = $64) | not read | none (`setpassmode.c` says so) |
-| Device gate | - | - | a pad player whose `pad1dev` is 1 waits (meaning not traced) |
+| Device gate | - | - | a mouse player (`pad1dev` = 1) waits for the button change |
+
+### Who starts a pass, and automatic passes
+
+Searched in all three trees for an auto-pass, flip-pass, lob-pass or saucer routine by name (`autopass`, `flippass`,
+`lobpass`, `saucer`): none exists. `dopass` has exactly two callers in each game, so these are the only ways a pass
+starts:
+
+| Caller | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Human puck carrier | `passmode` (`logic94.asm`), from `doinput_ispc` | `passmode.asm` from `doinput.asm` | `passmode.c` from `doinput.c` |
+| Computer carrier or goalie | `chk4pass` | `chk4pass` | `chk4pass` |
+| Anything else (timer, referee, scripts) | none | none | none |
+
+The pass height is not an input. Each game's `dopass` computes the lift from the pass itself (see
+[Pass speed, receiver and flight](#pass-speed-receiver-and-flight)), so there is no flip-pass button or double-tap. The
+puck-flip word `puckflip` is the sprite flip bit of the puck, not a pass type.
+
+| Input detail | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Pass-mode direction | `passdir` = facing at `setpassmode`; a d-pad press (`passmode`: bit 3 of `d0` clear) sets it and falls into `dopass` | the same (`passmode.asm`) | the same, except for a mouse player (below) |
+| Pass on the button | a change of B (`d2` bit 4) passes | a change of the pass button (`$8000`) passes | a change of B (`regd2` bit 4) passes |
+| Pass mode entered without B | A released before 15 counts, or held to 15 counts: `sflags5` bit 3 is set, `setpassmode` runs, and the next `passmode` call goes straight to `dopass` (one-timer pass: `OneTimerTarget`, `OneTimerPass`, `onetimerheight` `$12`, or `$3A` when `sflags6` bit 2) | none | none |
+| Mouse | none | none | `pad1dev` = 1 is the mouse device (see [95 PC devices](#95-pc-devices)). The pointer always gives a direction, so a mouse player's direction only sets `passdir` and the pass waits for the button change; the direction follows the pointer until then |
+| Goalie | `passmode` the same; `dopass` uses attribute 8 for a goalie | the same with 7 | the same with 8 |
+
+Code. The 94G A-release pass (`sflags5` bit 3) is the only pass that fires without the pass button. It is tied to the
+one-timer flow: a pass made that way goes to the one-timer target and the pass height is `onetimerheight`, not the
+normal lift. In 94S and 95 PC the one-timer is requested by the receiver (see
+[What each button does in play](#what-each-button-does-in-play)); the passer's input is the same as a normal pass.
+The shot clock `passmodetimer` (`$64`) in 94G belongs to the penalty shot and shootout; it starts at the first
+pass or shot press (`BA_PS_flags` bit 5) and ends the attempt when it runs out, so it is not an auto-pass either.
 
 ### Pass speed, receiver and flight
 
@@ -2010,7 +2041,7 @@ a shot frame within 80 and none for a shooter on the defender's own team; with `
 - **95 PC penalty names** are matched to numbers through `penaltynames` (`pen - 9`) and `penmintab`; only the match is Inferred (the minutes and names were read).
 - **94S `AddPenalty2` effects** (the 94S penalty lengths are read above).
 - **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
-- **Pass control hand-off** after a skater's pass in 94S and 95 PC; `puckdist2` scale in 94S; 95 PC `pad1dev` meaning; computer pass choice (`chk4pass`) and auto-pass in all three.
+- **Pass control hand-off** after a skater's pass in 94S and 95 PC; `puckdist2` scale in 94S; (95 PC `pad1dev` = mouse and auto-pass: settled in [Who starts a pass](#who-starts-a-pass-and-automatic-passes); `chk4pass` is written up above).
 - **Wind-up length in game steps** per game (animation timing), and the `passspeed` start value ($F per the lineage page, not re-read here).
 - **Shot sounds and the 94S `ShotMode` weak-shooter rule** (none found).
 - **94S icing wave-off** trigger (the `updateplayers.asm` loop entry).
