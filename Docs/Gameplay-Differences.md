@@ -1828,7 +1828,7 @@ round 5 and check the winner, the round at which the result shows, and the order
 | Shot timer | `passmodetimer` `$64` (via `setpassmode` / `SetShotMode`, bit 5 of `BA_PS_flags`) | `pstimer` = 1000, counted down by `d7` in `Gameloop`; at 0 `EndPenaltyShotPlay` | `penshottimer`; `EndPenaltyShot` at 0 (`ClockTick.c`) |
 
 Code. In all three games the defending goalie plays with the ordinary goalie code: the penalty shot adds no extra reaction,
-positioning or save rule. A human goalie is still limited by the zone flags (see [94S goalie flags](#94s-goalie-flags)).
+positioning or save rule. A human goalie is still limited by the zone rules in 94G and 94S (see [94S goalie flags](#94s-goalie-flags)); in 95 PC he cannot be skated by the pad at all.
 The differences that matter are who may be controlled (94G only the shooter and goalie), the penalty-shot clock (94S 1000
 steps, 94G `$64` for the aim mode, 95 PC `penshottimer`) and that line changes are off. The 94G `PSandSOpassdir` aim
 direction is the only penalty-shot code in the pass and shot start (`logic94.asm` lines 2169-2178).
@@ -2634,7 +2634,31 @@ save and goal points; no other shots-on-goal counter exists in 94G.
 Code. Value 1 marks "holding or changing", so the goalie is always allowed to skate then. Values 2 and 4 are position
 flags that start set each run and are cleared when the goalie is inside the wide and narrow boxes. A human goalie
 therefore loses pad control when he strays beyond the wide box (x past +-$30 or less than `$E4` deep); the computer
-routine then takes him back. The 94G and 95 PC equivalents (if any) were not traced.
+routine then takes him back.
+
+**94G and 95 PC counterparts (traced).** Neither game has a per-player goalie flag byte; each does the three jobs of the
+94S flags a different way.
+
+| Job | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Keep a human goalie near his net | `doinput_chkanim` (`logic94.asm` lines 902-940): a hard clamp, no hand-over. Moving outward past x +36 or -36 zeroes `Xvel`; with |y| below 231 (`$E7`), moving toward the centre zeroes `Yvel`. Inside the box he skates normally (`doplayeracc`). The scratch bit is bit 1 of `BA_PS_flags` (set and read only in this routine, cleared at its start) | `goalieflags` value 2 (set every run; cleared inside x +/-48 and depth >= 228): no pad input and the computer skates him back (soft limit, wider box) | none: a pad cannot skate a goalie at all (`doinput.c`: a goalie with `position` = 0 returns before the skating code, with or without the puck); he can pass (A, `setpassmode`) and change line, not shoot (`SetShotMode` needs `position` != 0) |
+| Goalie speed limit | `playeracc`: only a goalie carrying the puck, limit halved (the `asr.l #1` above); inside or outside the crease makes no difference | pad goalie with value 4 clear (in the crease): a quarter off the squared limit | none for a goalie (`playeracc` has no `position` test; goalies get double agility `legstr` + `$14` in the acceleration) |
+| Goalie immune to interference | `checkint` `.checkcrease`: y `$EF`-`$10A` and x within `$14` | value 4 set (outside the crease box) cannot be the victim | `(y & 4) == 0` of the goalie's integer y (a position-dependent coin flip), plus |y| >= `$A0` |
+| Holding or changing | no flag: the goalie holding the puck is simply the puck carrier (`puckc`) | value 1 | the carrier test only |
+
+Code. A human goalie can walk 12 units farther sideways in 94S (48 against 36) before losing control, but in 94S he then
+loses the pad entirely until he is back inside, while in 94G he is only stopped and keeps control. In 95 PC the human goalie
+cannot be skated, so the 94S zone logic has no counterpart there. The numeric limits are 36 and 231 in 94G against 48 and 228
+in 94S. The 95 PC interference rule is the only one that is not zone-based. **Test:** with a pad goalie, hold left from x = 0 and
+assert he stops at 36 (94G) or loses control at 48 (94S); hold up from the crease and assert he stops at y 231 (94G); assert
+that 95 PC ignores the stick.
+
+**95 PC `pflags2` bit 6 (settled: nothing sets it).** `playeracc` (`EvadePlayers.c`) cuts the maximum speed to 1/8 and
+`noturn0.c` picks `SPAstumble` when `pflags2` bit 6 is set. Every write to `pflags2` in `src/engine` (C and asm) was checked:
+the sets are bits 1, 2, 3, 4, 5 and 7 (`|= 2`, `4`, `8`, `0x10`, `0x20`, `0x80`), the clears are `0xDB`, `0x7F`, `0xEF`, `0xFB`,
+`setplayer` clears bit 6 (`and ah, 0BFh`, `goal.asm` line 690) and `resetplstuff` zeroes the byte. No instruction sets bit 6,
+so the 1/8 speed and the stumble skate are dead code in 95 PC as decompiled (a set from a data table or a saved game was not
+found).
 
 ## Unverified / open
 
