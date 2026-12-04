@@ -682,8 +682,8 @@ $14 if the victim is beyond x $90 or near the end boards, else $1E), the victim 
 and slow or crossing, animation `$ED7` is used; otherwise the facing table. The consoles use the facing table only
 (`checkinglist`). Penalty numbers 0x0B-0x12 in 95 PC follow 94G's
 numbering (`Penaltylist` offset / 2: charging 0x0B, slashing 0x0C, roughing 0x0D, cross check 0x0E, hooking 0x0F,
-tripping 0x10, interference 0x11, holding 0x12); 0x13-0x17, 0x19 and 0x1A are 95 PC additions whose names were not
-mapped (see open items).
+tripping 0x10, interference 0x11, holding 0x12); 0x13-0x1A are named in the [95 PC penalty table](#penalty-table-95-pc) (High Sticking, Boarding, Elbowing, Abuse of Official,
+Checking From Behind, the major Boarding and Elbowing, Penalty Shot).
 
 ### Holds, hooks and trips
 
@@ -1915,7 +1915,7 @@ Penalties are numbered, not offset: `penaltynames` (`data/front/summary.asm`) is
 | `0x17`, `0x18`, `0x19` | Checking From Behind, Boarding, Elbowing (the major versions) | 5 |
 | `0x1A` | Penalty Shot | 0 |
 
-Code. The name-to-number match is Inferred: it agrees with every number already used in this page (`0x11`
+Code. The name-to-number match is read: `InProgress.c` lines 80 and 93 post `pen - 9` to `PostPenaltyEvent`, and `BuildEventLines.c` line 91 prints `penaltynames[pen - 9]` (`data/front/summary.asm` lines 10-27). It agrees with every number already used in this page (`0x11`
 interference, `0x12` holding, `0x14` / `0x18` boarding, `0x16` referee, `0x17` from behind, `0xA` stoppage). The
 95 PC list has three penalties the consoles lack (High Sticking, Elbowing, Checking From Behind) and 5-minute majors.
 
@@ -2668,7 +2668,7 @@ found).
   `PeriodOver.c` counts `gsp`; whether `curperiod` and `gsp` count alike was not checked.
 - **95 PC period menu.** Whether the fourth period length entry (1200 s, same as the third) can be picked.
 - **Goal in overtime (settled):** sudden death in all three. After the goal, the next faceoff routine ends the period when `gsp` = 3 and the scores differ: 94G `logic94.asm` lines 5670-5674 (`HmGoals` / `AwGoals`, `clockcont_0`), 94S `puckfaceoff.asm` lines 36-44 (`tmscore`), 95 PC `puckfaceoff.c` line 55 (also `assrefwhistle.c` line 568, `assgoalie.c` line 555).
-- **95 PC penalty names** are matched to numbers through `penaltynames` (`pen - 9`) and `penmintab`; only the match is Inferred (the minutes and names were read).
+- **95 PC penalty names (settled):** `penaltynames[pen - 9]`, see [Penalty table (95 PC)](#penalty-table-95-pc).
 - **94S `AddPenalty2` effects:** settled, see [Calling a penalty](#calling-a-penalty-addpenalty-and-addpenalty2).
 - **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
 - **Settled:** 94S `puckdist2` is (dx^2 + dy^2) / 16 (the source comment says / 4; the code shifts each offset by 2 before squaring); 95 PC `pad1dev` = mouse and auto-pass: [Who starts a pass](#who-starts-a-pass-and-automatic-passes).
