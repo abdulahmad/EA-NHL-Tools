@@ -18,6 +18,8 @@ Joints
               mask box (the cage around the head), never the skater helmet oval.
   neck        One pixel under the chin (or under the helmet / mask), on the midline of the
               yoke. It is the base of the neck, where the shoulders hang from.
+              face_down, face_up and in_between do not use screen y for this. The neck is
+              the yoke end nearer the head along the head-to-pants axis.
   shoulder    Inside the top of the upper arm, just out from where that sleeve meets the
               torso. Not the arm stripe and not the outer seam. If the sleeve is hidden,
               the yoke's outer edge on that side, marked estimated.
@@ -27,11 +29,15 @@ Joints
               Blocker and catcher use the same cuff rule (their centre is the hand).
   hip         Centre of the top of that thigh, just under the waist band. Not the pant
               stripe on the outer seam. A goalie pad that covers the thigh uses the top of
-              the pad only when no pants sit above it.
+              the pad only when no pants sit above it. On a frame that is not upright the
+              "top" is the end nearer the head along the body axis, not the top of the screen.
   knee        The pants / sock boundary on that leg (the pant hem is the knee). On a goalie
-              pad, about a third of the way down the pad, where the pad bends.
+              pad, about a third of the way down the pad, where the pad bends. Order is
+              along the body axis when the frame is not upright.
   ankle       The top of the skate, where the sock or the pad meets the boot. Not the
-              middle of the boot and not the blade.
+              middle of the boot and not the blade. On a frame that is not upright that
+              end is the boot edge toward the hip. A skate mask that is a tall thin strip
+              (frame 322's left skate) is ignored.
 
 Tags and frame pixels are only read. Direction, orientation and class come from tags_final.
 """
@@ -278,15 +284,21 @@ def _split_both(comp, stripes, rvec, mid):
             out[s] = m
     return out if len(out) == 2 else None
 
-def _shoulders_from_torso(M, neck, rvec, have):
+def _shoulders_from_torso(M, neck, rvec, have, axis=None):
     """Outer yoke edge when that sleeve is not visible. Estimated."""
     out = {}
     torso = M['torso']
     if neck is None or rvec is None or not torso.any():
         return out
     ys, xs = np.nonzero(torso)
-    # the shoulder line is a couple of pixels under the neck
-    band = np.abs((ys + 0.5) - (neck[1] + 2.0)) <= 2.5
+    if axis is None:
+        # the shoulder line is a couple of pixels under the neck
+        band = np.abs((ys + 0.5) - (neck[1] + 2.0)) <= 2.5
+    else:
+        # the same couple of pixels, along the body toward the feet rather than down the screen
+        ax = np.asarray(axis, float)
+        t = (xs + 0.5 - neck[0]) * ax[0] + (ys + 0.5 - neck[1]) * ax[1]
+        band = np.abs(t - 2.0) <= 2.5
     if band.sum() < 4:
         band = np.ones(len(ys), bool)
     pts = np.stack([xs[band] + 0.5, ys[band] + 0.5], 1)
@@ -304,7 +316,7 @@ def _shoulders_from_torso(M, neck, rvec, have):
         out[s] = _pt(x, y, True, 'yoke-edge')
     return out
 
-def _arms(M, neck, rvec, mid):
+def _arms(M, neck, rvec, mid, axis=None):
     # pad paint and the stick are not a sleeve
     pad = M['pad']
     M['upper'] = M['upper'] & ~pad
@@ -400,7 +412,7 @@ def _arms(M, neck, rvec, mid):
         if sh is not None and sh['how'] == 'sleeve-end' and neck is not None and _dist((sh['x'], sh['y']), neck) > 7:
             joints.pop('shoulder_' + s)
     have = {s for s in 'RL' if 'shoulder_' + s in joints}
-    for s, pt in _shoulders_from_torso(M, neck, rvec, have).items():
+    for s, pt in _shoulders_from_torso(M, neck, rvec, have, axis).items():
         joints['shoulder_' + s] = pt
     return joints
 
@@ -569,6 +581,226 @@ def _farthest(mask, x, y):
     i = np.argmax((xs + 0.5 - x) ** 2 + (ys + 0.5 - y) ** 2)
     return float(xs[i]) + 0.5, float(ys[i]) + 0.5
 
+def _skate_ok(mask, shape):
+    """A skate box taller than about half the sprite and much taller than it is wide is not a boot.
+    Frame 322's left skate is a one-pixel strip from the top of the sprite to the hands."""
+    if mask is None or not mask.any():
+        return False
+    ys, xs = np.nonzero(mask)
+    bh = int(ys.max() - ys.min() + 1)
+    bw = int(xs.max() - xs.min() + 1)
+    if bh > 0.45 * shape[0] and bh > 2.5 * max(bw, 1):
+        return False
+    return int(mask.sum()) >= 4
+
+def _axis_unit(M, klass):
+    """Unit screen vector from the head toward the pants (or the skates). None when it is too short to trust.
+    y is downward. This is the body's own axis, not down the screen."""
+    if klass == 'goalie' and M['mask'].any():
+        head_m = M['mask']
+    elif M['helmet'].any():
+        head_m = M['helmet']
+    elif M['face'].any():
+        head_m = M['face']
+    else:
+        return None
+    hc = _cent(head_m)
+    far = None
+    if M['pants'].any():
+        far = _cent(M['pants'])
+    else:
+        pts = []
+        for s in 'RL':
+            if _skate_ok(M['skates'][s], M['px'].shape):
+                pts.append(_cent(M['skates'][s]))
+        if pts:
+            far = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+        elif M['pad'].any():
+            far = _cent(M['pad'])
+    if far is None or hc is None:
+        return None
+    v = np.array([far[0] - hc[0], far[1] - hc[1]], float)
+    n = float(np.hypot(v[0], v[1]))
+    if n < 3.0:
+        return None
+    return v / n
+
+def _proj_pts(mask, axis):
+    ys, xs = np.nonzero(mask)
+    p = np.stack([xs.astype(float) + 0.5, ys.astype(float) + 0.5], 1)
+    t = p @ np.asarray(axis, float)
+    return p, t
+
+def _end_centroid(mask, axis, toward_head, frac=0.40):
+    """Centroid of the `frac` of the mask nearest the head (low projection) or nearest the feet."""
+    if mask is None or not mask.any():
+        return None
+    p, t = _proj_pts(mask, axis)
+    if toward_head:
+        cut = np.percentile(t, frac * 100.0)
+        keep = p[t <= cut + 1e-6]
+    else:
+        cut = np.percentile(t, (1.0 - frac) * 100.0)
+        keep = p[t >= cut - 1e-6]
+    if len(keep) < 1:
+        keep = p
+    return float(keep[:, 0].mean()), float(keep[:, 1].mean())
+
+def _band_end(mask, axis, toward_head, tol):
+    """Centroid of the pixels within `tol` of the head end or the feet end of the mask."""
+    if mask is None or not mask.any():
+        return None
+    p, t = _proj_pts(mask, axis)
+    if toward_head:
+        band = t <= (t.min() + tol)
+    else:
+        band = t >= (t.max() - tol)
+    if not band.any():
+        band = np.ones(len(t), bool)
+    return float(p[band, 0].mean()), float(p[band, 1].mean())
+
+def _t_of(pt, axis):
+    return float(pt['x']) * float(axis[0]) + float(pt['y']) * float(axis[1])
+
+def _cut_head_side(mask, axis, t_cut):
+    """Drop pixels nearer the head than t_cut. The waist stays; the helmet does not become a thigh."""
+    if t_cut is None or not mask.any():
+        return mask
+    ys, xs = np.nonzero(mask)
+    t = (xs.astype(float) + 0.5) * float(axis[0]) + (ys.astype(float) + 0.5) * float(axis[1])
+    keep = t >= t_cut
+    out = np.zeros(mask.shape, bool)
+    out[ys[keep], xs[keep]] = True
+    return out
+
+def _head_neck_along(M, klass, axis):
+    """Head and neck along the body axis. The chin is the head end toward the body, not the bottom of the screen."""
+    mask = M['mask']
+    helmet = _largest(M['helmet']) if M['helmet'].any() else M['helmet']
+    face = M['face']
+    ax = np.asarray(axis, float)
+    if klass == 'goalie' and mask.any():
+        p, t = _proj_pts(mask, ax)
+        # the cage, not a dangling bib: the 75% of the mask toward the top of the head
+        t1 = float(t.min() + 0.75 * (t.max() - t.min()))
+        band = t <= t1
+        if band.sum() < 2:
+            band = np.ones(len(t), bool)
+        hx, hy = float(p[band, 0].mean()), float(p[band, 1].mean())
+        chin_t = float(t[band].max())
+        chin = p[band][np.argmax(t[band])]
+        head = _pt(hx, hy, False, 'mask')
+    elif helmet.any():
+        p, t = _proj_pts(helmet, ax)
+        top = _end_centroid(helmet, ax, True, 0.25)
+        chin_src = helmet
+        if face.any():
+            near = face & ndi.binary_dilation(helmet, iterations=3)
+            if near.any():
+                chin_src = near
+        chin = _end_centroid(chin_src, ax, False, 0.20)
+        hx = (top[0] + chin[0]) / 2.0
+        hy = (top[1] + chin[1]) / 2.0
+        head = _pt(hx, hy, False, 'helmet' if not face.any() else 'helmet-face')
+        chin_t = chin[0] * ax[0] + chin[1] * ax[1]
+    else:
+        return None, None
+    torso = M['yoke'] if M['yoke'].any() else M['torso']
+    if torso.any():
+        nx, ny = _end_centroid(torso, ax, True, 0.40)
+    else:
+        nx, ny = head['x'] + ax[0], head['y'] + ax[1]
+    # the neck is just past the chin toward the body, not back inside the helmet
+    if (nx - chin[0]) * ax[0] + (ny - chin[1]) * ax[1] < 0.4:
+        nx = float(chin[0]) + float(ax[0]) * 1.0
+        ny = float(chin[1]) + float(ax[1]) * 1.0
+    neck = _pt(nx, ny, False, 'along-axis')
+    return head, neck
+
+def _legs_along(M, rvec, mid, axis):
+    """Same joints as _legs, measured along `axis` (head toward feet) instead of down the screen."""
+    joints = {}
+    shape = M['px'].shape
+    skates = {}
+    for s in 'RL':
+        m = M['skates'][s]
+        skates[s] = m if _skate_ok(m, shape) else np.zeros(shape, bool)
+    saved = M['skates']
+    M['skates'] = skates
+    try:
+        legs = _assign_legs(M, rvec, mid)
+    finally:
+        M['skates'] = saved
+    ax = np.asarray(axis, float)
+    for s, L in legs.items():
+        pants, sock, skate, pad = L['pants'], L['sock'], L['skate'], L['pad']
+        # the copied skate may be the bad strip; do not hang an ankle on it
+        if skate.any() and not _skate_ok(skate, shape):
+            skate = np.zeros(shape, bool)
+        if not (pants.any() or sock.any() or skate.any() or pad.any()):
+            continue
+        hip_m = pants
+        # a pad that reaches closer to the head than the pants do is the thigh
+        if pad.any() and (not pants.any() or _t_of(_pt(*_cent(pad), False, ''), ax) < _t_of(_pt(*_cent(pants), False, ''), ax) - 1):
+            hip_m = pad
+        if hip_m.any():
+            xy = _band_end(hip_m, ax, True, 2.0)
+            how = 'axis-thigh' if hip_m is pants else 'axis-pad'
+            joints['hip_' + s] = _pt(xy[0], xy[1], False, how)
+        if pants.any() and sock.any() and _near(pants, sock, 2).any():
+            boundary = _near(pants, sock, 1) | _near(sock, pants, 1)
+            if not boundary.any():
+                boundary = _near(pants, sock, 2) | _near(sock, pants, 2)
+            joints['knee_' + s] = _pt(*_cent(boundary), False, 'hem')
+        elif pad.any():
+            p, t = _proj_pts(pad, ax)
+            yk = float(t.min() + 0.35 * (t.max() - t.min()))
+            band = np.abs(t - yk) <= 1.2
+            if not band.any():
+                band = np.ones(len(t), bool)
+            joints['knee_' + s] = _pt(float(p[band, 0].mean()), float(p[band, 1].mean()), False, 'pad')
+        elif pants.any() and skate.any():
+            boundary = _near(pants, skate, 2)
+            if boundary.any():
+                joints['knee_' + s] = _pt(*_cent(boundary), True, 'pants-skate')
+        boot = skate & ~_colour(M['px'], BLADE_I)
+        if skate.any() and not boot.any():
+            boot = skate
+        # a skate on the head side of the hip is not this leg's boot (frame 322's compact blob sits by the hands)
+        if boot.any() and 'hip_' + s in joints:
+            bc = _cent(boot)
+            if _t_of(_pt(bc[0], bc[1], False, ''), ax) + 1.0 < _t_of(joints['hip_' + s], ax):
+                boot = np.zeros(shape, bool)
+        if boot.any():
+            xy = _band_end(boot, ax, True, 1.0)
+            joints['ankle_' + s] = _pt(xy[0], xy[1], False, 'axis-skate')
+        elif sock.any():
+            xy = _band_end(sock, ax, False, 1.0)
+            joints['ankle_' + s] = _pt(xy[0], xy[1], True, 'axis-sock')
+        elif pad.any():
+            xy = _band_end(pad, ax, False, 1.0)
+            joints['ankle_' + s] = _pt(xy[0], xy[1], True, 'axis-pad')
+        hip, knee, ankle = joints.get('hip_' + s), joints.get('knee_' + s), joints.get('ankle_' + s)
+        if hip and ankle and knee is None:
+            joints['knee_' + s] = _pt(hip['x'] * 0.55 + ankle['x'] * 0.45, hip['y'] * 0.55 + ankle['y'] * 0.45, True, 'between-hip-ankle')
+        hip, knee, ankle = joints.get('hip_' + s), joints.get('knee_' + s), joints.get('ankle_' + s)
+        # a knee nearer the head than the hip, or an ankle nearer the head than the knee, is the wrong blob
+        if hip and knee and _t_of(knee, ax) + 0.4 < _t_of(hip, ax):
+            joints.pop('knee_' + s, None)
+        hip, knee, ankle = joints.get('hip_' + s), joints.get('knee_' + s), joints.get('ankle_' + s)
+        if knee and ankle and _t_of(ankle, ax) + 0.4 < _t_of(knee, ax):
+            joints.pop('ankle_' + s, None)
+    if rvec is not None:
+        for a, b in (('R', 'L'), ('L', 'R')):
+            if 'hip_' + a in joints and 'hip_' + b not in joints and 'knee_' + a in joints:
+                for name in ('hip', 'knee', 'ankle'):
+                    src = joints.get(name + '_' + a)
+                    if src is None:
+                        continue
+                    sign = 1.0 if b == 'R' else -1.0
+                    joints[name + '_' + b] = _pt(src['x'] + sign * rvec[0] * 1.5, src['y'] + sign * rvec[1] * 1.5, True, 'other-leg')
+    return joints
+
 def _head_neck(M, klass):
     mask = M['mask']
     helmet = _largest(M['helmet']) if M['helmet'].any() else M['helmet']
@@ -625,15 +857,22 @@ def joints_of(f):
     M = body_masks(f)
     if not (M['helmet'].any() or M['mask'].any() or M['pants'].any() or M['upper'].any()):
         return None
-    head, neck = _head_neck(M, klass)
+    # upright keeps the screen-down rules. Anything else is measured along the body.
+    # A missing orientation is not a guess: it stays on the upright path.
+    axis = _axis_unit(M, klass) if orient in ('face_down', 'face_up', 'in_between') else None
+    head, neck = _head_neck_along(M, klass, axis) if axis is not None else _head_neck(M, klass)
     # mask paint uses pants and sock colours. It is not a thigh. Limb colours inside the head box are not limbs.
     head_m = M['mask'] if klass == 'goalie' and M['mask'].any() else (M['helmet'] | M['face'])
     box = _box(head_m, 1)
     for k in ('pants', 'sock', 'upper', 'fore', 'stripe'):
         M[k] = _cut_box(M[k], box)
-    if neck:
+    if neck and axis is None:
         for k in ('pants', 'sock'):
             M[k] = _cut_above(M[k], neck['y'] + 2.0)
+    elif neck and axis is not None:
+        t_cut = _t_of(neck, axis) + 1.0
+        for k in ('pants', 'sock'):
+            M[k] = _cut_head_side(M[k], axis, t_cut)
     mid = _midline(M)
     rvec = right_vector(direction)
     J = {}
@@ -641,12 +880,21 @@ def joints_of(f):
         J['head'] = head
     if neck:
         J['neck'] = neck
-    J.update(_arms(M, (neck['x'], neck['y']) if neck else None, rvec, (mid[0], mid[1]) if mid else None))
-    J.update(_legs(M, rvec, (mid[0], mid[1]) if mid else None))
+    neck_xy = (neck['x'], neck['y']) if neck else None
+    mid_xy = (mid[0], mid[1]) if mid else None
+    J.update(_arms(M, neck_xy, rvec, mid_xy, axis))
+    if axis is None:
+        J.update(_legs(M, rvec, mid_xy))
+    else:
+        J.update(_legs_along(M, rvec, mid_xy, axis))
     if neck:
         for s in 'RL':
             hip = J.get('hip_' + s)
-            if hip and hip['y'] < neck['y'] + 3:
+            if hip is None:
+                continue
+            # upright: a hip above the neck is the wrong blob. Along the axis: a hip on the head side of the neck is.
+            wrong = hip['y'] < neck['y'] + 3 if axis is None else _t_of(hip, axis) + 1.0 < _t_of(neck, axis)
+            if wrong:
                 for name in ('hip', 'knee', 'ankle'):
                     J.pop(name + '_' + s, None)
     return dict(frame=f, direction=direction, orientation=orient, klass=klass,
@@ -670,21 +918,45 @@ def main():
     path = os.path.join(ROOT, 'data', 'joints95.json')
     json.dump(doc, open(path, 'w'), indent=1)
     open(path, 'a').write('\n')
-    # sanity on the review frames: hanging controls keep the chain in order; the face-down frame keeps its legs
+    # upright controls keep hip, knee, ankle in screen order. A frame that is not upright
+    # keeps that order along the body axis (head toward the feet), which is not screen y.
     bad = []
-    for f in (0, 369, 184, 306):
-        J = data[str(f)]['joints']
+    for f in (0, 369, 184, 306, 314, 322):
+        rec = data[str(f)]
+        J = rec['joints']
+        along = rec['orientation'] in ('face_down', 'face_up', 'in_between') and 'head' in J
+        axis = None
+        if along:
+            ends = [J[k] for k in ('ankle_R', 'ankle_L', 'hip_R', 'hip_L') if k in J]
+            if ends:
+                head = J['head']
+                far = max(ends, key=lambda p: (p['x'] - head['x']) ** 2 + (p['y'] - head['y']) ** 2)
+                v = np.array([far['x'] - head['x'], far['y'] - head['y']], float)
+                nrm = float(np.hypot(v[0], v[1]))
+                if nrm >= 2:
+                    axis = v / nrm
         for chain in (('hip_R', 'knee_R', 'ankle_R'), ('hip_L', 'knee_L', 'ankle_L')):
             if all(n in J for n in chain):
-                ys = [J[n]['y'] for n in chain]
-                if ys != sorted(ys):
-                    bad.append((f, chain, [round(y, 1) for y in ys]))
+                if axis is None:
+                    ys = [J[n]['y'] for n in chain]
+                    if ys != sorted(ys):
+                        bad.append((f, chain, [round(y, 1) for y in ys]))
+                else:
+                    ts = [_t_of(J[n], axis) for n in chain]
+                    if any(ts[i] > ts[i + 1] + 0.4 for i in range(len(ts) - 1)):
+                        bad.append((f, chain, [round(t, 1) for t in ts]))
         for s in 'RL':
             sh, el, wr = (J.get(n + '_' + s) for n in ('shoulder', 'elbow', 'wrist'))
             if sh and el and wr:
                 d = lambda a, b: ((a['x'] - b['x']) ** 2 + (a['y'] - b['y']) ** 2) ** 0.5
                 if d(wr, sh) + 0.8 < d(el, sh):
                     bad.append((f, 'wrist-behind-elbow', s))
+        if along:
+            for s in 'RL':
+                an = J.get('ankle_' + s)
+                for w in ('wrist_R', 'wrist_L'):
+                    if an and w in J and _dist((an['x'], an['y']), (J[w]['x'], J[w]['y'])) < 3:
+                        bad.append((f, 'ankle-on-hand', s, w))
     J = data['306']['joints']
     if 'ankle_R' not in J or 'ankle_L' not in J:
         bad.append((306, 'legs', sorted(J)))
