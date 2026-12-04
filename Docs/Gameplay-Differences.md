@@ -811,6 +811,108 @@ A value `shot_style` of GENESIS, SNES or PC selects:
 6. **Test:** fire a shot from 100 and 220 px with `shotacc` 0 and 15, fixed seed, per style; assert `puckvx`,
    `puckvy`, `puckvz` against the formulas, and the perfect-shot rate over 10,000 shots.
 
+## Falls, board checks and fights
+
+Scope: what happens to the player who is hit: the stumble, the fall animation, the board check against the wall or
+bench, the hit counters, and fights. Injuries that start in a fall are in [Injuries](#injuries). Files: 94G
+`src/engine/collide94.asm` (`FallDown`, `checkfight`); 94S `src/routines/collide/FallDown.asm`; 95 PC
+`src/engine/bodycheck/FallDown.c` (header comment, at `HOCKEY.EXE` 562DB). In all three, `FallDown(a2, a3)` makes
+`a2` fall and `a3` is the hitter, and it is called from `checkcheck`/`CCStart`, `Bcheck` and `checkint` (and, in 95
+PC, with the puck as the hitter, object `0Eh`).
+
+### Fights
+
+No game has fights. Code:
+
+- 94G: `checkfight` is a bare `rts` ("there is no fighting"; the call in `checkcx` is kept). `fightinput`
+  (`logic94.asm`) is also a bare `rts`. The `pf2fight` bit is still tested in a few places (`checkcheck` exits when
+  the hitter has it, `logic94.asm` input and pass code), but nothing sets it. The player's `fighting` byte is the
+  checking byte masked with `$E` (`collide94.asm`, player setup) and is only a displayed rating.
+- 94S: no `checkfight` routine exists in `src/routines`; `setplayer.asm` loads `fighting` from the roster byte
+  and `AttribFighting.asm` shows it. `PenFighting`, `PenFighting2` and `PenInst` exist in `ram94s.asm` as penalty
+  numbers but are not referenced anywhere else in `src/`.
+- 95 PC: no fight code. `pflags2` bit 0 is tested as "fighting" (`FallDown.c`, `checkob.c`, `CanBlockShot.c`) and
+  never set in the files read.
+
+Option spec: none, since no style has fights. Keep the `fighting` rating for display only.
+
+### Stumble, fall and the hit counters
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Ignored when a2 is in animation | injury fall, injury 1, stumble, fall fwd, fall back, flip | injury 1, stumble, fall fwd, fall back, flip | the same set as 94G plus fighting (`pflags2` bit 0); 7 animation ids |
+| Same pair as the last call | skipped (`PlayerChked` / `PlayerChking`) | not tested | not tested |
+| One-timer player (either) | no fall | not tested | not tested |
+| Stumble needs | `stickhand` >= `$18`, `nopuckb` = 0, hitter not on a wall | `stickhand` >= `$0C`, `nopuckb` = 0, clock running | `stickhand` >= `$0C` |
+| Stumble roll | stumbles if (frame count & 15) + 16 > `impact` (16-31) | stumbles if (`seed` & 15) + 10 >= `impact` (10-25) | stumbles if `randomd0(16)` + 16 > `impact` (16-31) |
+| After a stumble | `nopuckb` = `$3C`, puck kept | `nopuckb` = `$3C`, puck kept | timer word `$40` = `$3C` |
+| Team check counter | `tmchecks` + player `pchecks` + `ChkCnt` (skater hitter) | `tmchecks` only, clock running, hitter not a goalie | team word `$24`, hitter not a goalie, not highlight, clock running |
+| `nopuck` on the faller | `$78` | `$78` | `$78` |
+| Crowd | +`$12C` level, +15 excite if neither is a goalie | +`$12C` level, +15 excite on every fall | +`$1F4` level (cap `$3E8`), +15 excite |
+
+Code. The 94G roll uses `HVcount & $F` (the frame counter), not the RNG; 94S uses `seed`. The 94G test is
+`cmp impact(a2),d0 ; ble` (no stumble if the roll is at or below `impact`); the 94S test is `sbc impact ; bmi`
+(fall if the roll is below `impact`); so 94S stumbles on a tie and 94G does not. The thresholds are in each game's
+rating scale (see the rating-scale note above); they are not equated here.
+
+The fall animation, when the hit is not against a wall (all three):
+
+- Hit from the front (the direction to the hitter, minus the faller's `facedir`, plus 1, mod 8, is 0-2): fall back
+  (`SPAfallback`). Otherwise fall forward (`SPAfallfwd`).
+- Flip (`SPAflip`) instead of the forward fall: faller `facedir` & 3 = 0 (facing straight along an axis), hitter a
+  skater, and hitter `checking` >= `$14` in 94G, >= `$0A` in 94S, >= `$0A` in 95 PC (the 94G constant is double,
+  which fits the doubled-scale reading). 94G also requires that the faller is not already in a board fall. 95 PC
+  does this only for a hit from behind and also opens the penalty-box door (`SetBoxDoorObject`).
+- Crowd bench cheers: 94S starts a bench cheer (`StartBenchCheer`) for the hitter's bench on an open-ice fall and for
+  the faller's bench on a board fall. 94G and 95 PC have no bench-cheer call in `FallDown`.
+- 95 PC alone: object `10h` (the box door) can be "hit" and swings; the puck can hit a player (`h->SCnum == 0Eh`).
+
+### Board checks and bench checks
+
+A fall that pins the player against the boards plays a board animation (`SPAboardfront`, `SPAboardright`,
+`SPAboardback`, `SPAboardleft`) with the speed across the wall set to 0. How each game decides it is on the wall:
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Wall test | `wallcollduringcheck` sets `pf3wall` on a2 (a real contact with the wall) | position only: |x| >= `$68` (sides), y >= `$112` (front) or y < -`$113` (back) | position only: x >= `$80` or <= -`$80` (sides), y >= `$EE` or <= -`$F2` (ends) |
+| Hitter direction | decided from where a2 and a3 are in x/y (towards or away from centre ice), see below | sides: direction to hitter 5-7 (right wall) or 1-3 (left wall); front (d+2) mod 8 >= 5; back (d+1) mod 8 < 3 | right wall d >= 5; left wall d = 1-3; top (d+2) mod 8 >= 5; bottom (d+1) mod 8 < 3 |
+| Near the net / corner | needs a2 beyond the goal lines (y > `$10C` or < -`$10C`) or |x| > `$68`; inside that box the fall is the open-ice one; goalies (position 0) skip the wall code | corners (y beyond `$F0` / -`$F6` on a side, or |x| > `$50` at an end): a corner fall along a circle of centre (`$48`, `$EA`) (`.27`; read to its entry only) | `NetCollide` near the nets (|x| >= `$60`, |y| >= `$CA`) and in the corners; it may pick the fall |
+| Pins a2 to the wall | no (zeroes Xvel / Yvel) | yes: x set to `$82` / -`$82`, y set to `$128` / -`$128` | yes: from the `FallDown_pin*` tables by `facedir` |
+| Mirrored by sprite flip | `attribute` bit 3 | `attribute` bit `$0800` | `attribute` bit 3 |
+| Bench check (`SPAbenchcheckl/r`) | left wall |y| <= `$59`, right wall |y| <= `$38`; left case also runs arena animation 7 | left wall |y| < `$58`; x set to -`$82` | left wall, y in -`$54`..-`$0A` or `$27`..`$74` (two ranges; `SPAbenchcheckr` `1027h` / `SPAbenchcheckl` `1055h`, by sprite flip) |
+| Crowd | +`$96` level, +10 excite; hitter starts `SPAcrosscheck`, velocity cleared | +10 excite, faller's bench cheers, +300 level | +`$64` level |
+| Penalty from the board check | none | none | boarding: `AddPenalty(h, 0x18)` if the faller's `impact` > `$23`, else `0x14` |
+
+Code. The 95 PC boarding call needs the faller not to be the puck carrier, the referee roll `checkagr(h)` <= 3
+and a board fall. The 95 PC rules also skip a hit between two players of the same team and a hit by a goalie
+(`h->position == 0`) for the wall and boarding logic. In 94G the board-check test is the actual wall bit, so a
+player a few units from the boards is not board-checked; in 94S and 95 PC it is a coordinate band and does not need
+a wall contact.
+
+94G `FallDown` decides "towards or away from centre ice" in three y zones. Between the goal lines (a2 on the ice
+proper) it compares the x difference of a2 and a3 against 0 and +/-3, depending on which side of centre a3 is; behind
+a net (`.bnet1` / `.bnet2`) it compares the y difference. "Toward centre" falls as in open ice (`.7`); "away"
+becomes a board check (`.playerpos`). Whether this gives the same results as 94S's direction table in play was not
+measured (see Unverified).
+
+### Option spec: fall and board-check style
+
+A value `fall_style` of GENESIS, SNES or PC selects:
+
+1. **Stumble:** the `stickhand` threshold, the roll range and its tie rule (the table above), `nopuckb` gating
+   (GENESIS and SNES), and clock gating (SNES).
+2. **Fall choice:** front-fall rule is the same; flip threshold and its extra conditions (GENESIS: not in a board
+   fall; PC: hit from behind and the box door).
+3. **Wall test:** GENESIS contact-based (`wallcollduringcheck`), SNES and PC coordinate bands with the numbers
+   above. Rink-size differences mean PC bands cannot be reused in a console-sized rink.
+4. **Bench check ranges:** per column above (the two PC ranges for left wall).
+5. **Boarding penalty:** PC only (`0x18` / `0x14`, referee roll <= 3).
+6. **Counters and crowd:** the `tmchecks` rule per column (94G also keeps `pchecks`); crowd numbers are cosmetic
+   and can be one table.
+7. **Test:** drive a skater at 20 hits per style against a wall at several y values and assert board animation id,
+   bench-check id and boarding penalty (PC only); assert stumble frequency over 10,000 hits at `stickhand` just
+   below and above the threshold.
+
 ## Penalty table (94G)
 
 `Penaltylist` (`src/tables94.asm`) gives each penalty a slow-down time (half seconds) and a minutes byte; the
