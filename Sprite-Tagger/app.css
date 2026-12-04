@@ -534,7 +534,18 @@ body.cmsidedrag{cursor:ew-resize;user-select:none}
 .cmunc{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#101418;background:var(--amber);border-radius:4px;padding:1px 5px}
 .cmpri{padding:2px 6px;font-size:12px}
 .cmpri.on{background:var(--amber);color:#101418;border-color:#101418;font-weight:700}
-.cmchips{display:flex;flex-wrap:wrap;gap:3px}
+.cmchips{display:flex;flex-wrap:wrap;gap:4px;align-items:center;flex:1 1 100%}
+.cmchip{display:inline-flex;align-items:stretch;border:2px solid var(--line-2);border-radius:6px;background:var(--bg);max-width:100%}
+.cmchip.on{border-color:#fff}
+.cmchip.pri{background:#3a2f1c;border-color:var(--amber)}
+.cmchip.pri.on{border-color:#fff}
+.cmchip button{border:0;border-radius:0;background:transparent;padding:1px 6px;font-size:12px;min-height:0;color:var(--text)}
+.cmchip button.cmchipsel{max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono)}
+.cmchip button.cmchipx{font-weight:800;font-size:15px;line-height:1;border-left:1px solid var(--line-2)}
+.cmchip button:hover{color:var(--amber)}
+.cmaddpc{font-size:12px;min-width:7em;max-width:100%}
+.cmlegend{flex:none;font-size:14px;line-height:1.35;color:var(--text);padding:4px 6px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.cmlegend b{color:var(--amber)}
 .cmtyped{margin:0;font-size:12px;color:var(--muted)}
 #cmmain{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
 #cmstage{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}

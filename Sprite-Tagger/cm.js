@@ -29,7 +29,7 @@ const CM={open:false,map:null,saved:null,zones:{},selPc:144,selCons:null,showExt
   sideW:320,anim:{name:null,dir:4,step:0},
   prev:{pc:0,cons:null},
   pal:{P:{mode:'pcguide',team:'BOS',side:'home'},C:{mode:'abdulgen',team:'BOS',side:'home'}},
-  edgeCache:new Map()};
+  };
 
 function cmEsc(s){return (typeof esc==='function'?esc:function(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))})(s)}
 function cmInk(rgb){if(!rgb)return '#fff';const[r,g,b]=rgb;return (0.299*r+0.587*g+0.114*b)>150?'#101418':'#fff'}
@@ -73,7 +73,7 @@ function cmRgbCons(i){
 function cmPcsFor(cons){return Object.keys(cmPcBlock()).map(Number).filter(p=>{const e=cmEntry(p);return e&&e.console===cons}).sort((a,b)=>a-b)}
 function cmPcList(){
   const used=new Set(CM_PC_GROUPS.flatMap(g=>g[1]));
-  const mapped=Object.keys(cmPcBlock()).map(Number).filter(i=>cmEntry(i)&&cmEntry(i).console!=null);
+  const mapped=Object.keys(cmPcBlock()).map(Number).filter(i=>cmEntry(i)); // keeps a zone listed after it is unmapped, so it can be mapped again
   const extra=mapped.filter(i=>!used.has(i)&&i<=191);
   return {groups:CM_PC_GROUPS,extra:extra.sort((a,b)=>a-b)}}
 function cmConsoles(){
@@ -312,13 +312,32 @@ function cmFocusList(){
   const inp=row.querySelector('.cmname');
   if(inp){try{inp.focus({preventScroll:true})}catch(e){inp.focus()}}
   else{row.tabIndex=0;try{row.focus({preventScroll:true})}catch(e){row.focus()}}}
-function cmAssign(pc,console){
+// Keep a console zone's reverse priority pointing at a PC zone that still maps to it.
+function cmFixPri(cons,prefer){
+  if(cons==null)return;
+  const who=cmPcsFor(cons),rp=CM.map.reverse_priority&&CM.map.reverse_priority[cmConsoleGame()==='94S'?'snes':'genesis'];
+  const cur=rp?+rp[String(cons)]:NaN;
+  if(!who.length){if(rp)delete rp[String(cons)];return}
+  if(!who.includes(cur))cmSetPri(cons,who.includes(+prefer)?+prefer:who[0])}
+// The one place the map changes: PC zone pc now maps to console zone `console` (null = unmapped). Returns the old zone.
+function cmSetMap(pc,console){
   const key=String(pc);let e=cmEntry(pc);
   if(!e){e={console:null,prefill:null,prefill_from:null};(cmConsoleGame()==='94S'?CM.map.pc_to_snes:CM.map.pc_to_genesis)[key]=e}
+  const old=e.console;
   e.console=console==null||console===''?null:+console;
-  const pri=cmPri();
-  if(e.console!=null&&pri[String(e.console)]==null)cmSetPri(e.console,pc);
-  CM.selPc=+pc;CM.selCons=e.console;cmRender()}
+  if(old!==e.console){cmFixPri(old);cmFixPri(e.console,pc)}
+  return old}
+function cmAssign(pc,console){
+  const e=cmEntry(pc);cmSetMap(pc,console);
+  CM.selPc=+pc;CM.selCons=cmEntry(pc).console;cmRender()}
+// Genesis/SNES -> PC editing: add a PC zone to a console zone, or take it off (unassigns that PC zone's mapping).
+function cmAddPc(cons,pc){
+  const old=cmSetMap(pc,cons);cmRender();
+  if(old!=null&&old!==+cons)cmHint('PC #'+pc+' moved from '+cmConsoleLabel()+' #'+old+' to #'+cons+' (a PC zone maps to one console zone)')}
+function cmRemovePc(cons,pc){
+  cmSetMap(pc,null);
+  if(CM.selPc===+pc)CM.selPc=cmPcsFor(cons)[0]!=null?cmPcsFor(cons)[0]:CM.selPc;
+  cmRender();cmHint('PC #'+pc+' no longer maps to '+cmConsoleLabel()+' #'+cons)}
 function cmTogglePri(pc){const e=cmEntry(pc);if(!e||e.console==null)return;cmSetPri(e.console,pc);CM.selPc=+pc;CM.selCons=e.console;cmRender()}
 function cmHint(t){CM.hint=t;cmInfo();clearTimeout(CM.hintT);CM.hintT=setTimeout(()=>{CM.hint='';cmInfo()},4000)}
 function cmCounts(){
@@ -387,17 +406,23 @@ function cmRowCons(cons){
   const unc=who.some(p=>{const e=cmEntry(p);return e&&e.uncertain});
   const opts=who.length?who.map(p=>'<option value="'+p+'"'+(p===pri?' selected':'')+'>#'+p+'  '+cmEsc(zoneDisplayName('95PC',p))+'</option>').join(''):'<option value="">none mapped</option>';
   const shown=who.filter(p=>CM.showExtras||p<=191);
-  const chips=shown.map(p=>cmSwatch(cmRgbPC(p),p,cmPcTip(p),'dest'+(p===CM.selPc?' on':''))).join('');
   const priPc=who.includes(pri)?pri:who[0];
+  // Neutral chips (no zone colours, so no red next to green): number + name, star = priority, x = remove.
+  const chips=shown.map(p=>'<span class="cmchip'+(p===priPc?' pri':'')+(p===CM.selPc?' on':'')+'" data-pc="'+p+'">'+
+    '<button type="button" data-ico-lock class="cmchipsel" data-tip="'+cmEsc(cmPcTip(p))+'">'+(p===priPc?'\u2605 ':'')+'#'+p+' '+cmEsc(zoneDisplayName('95PC',p))+'</button>'+
+    '<button type="button" data-ico-lock class="cmchipx" data-tip="Remove: 95 PC #'+p+' will no longer map to this '+cmEsc(cmConsoleLabel())+' zone">\u00d7</button></span>').join('');
+  const addable=Object.keys(CM.zones.P||{}).map(Number).filter(i=>!who.includes(i)&&(CM.showExtras||i<=191)).sort((a,b)=>a-b);
+  const addOpts='<option value="">+ add PC zone\u2026</option>'+addable.map(i=>{const e=cmEntry(i);const now=e&&e.console!=null?'  (now \u2192 #'+e.console+')':'';return '<option value="'+i+'">#'+i+'  '+cmEsc(zoneDisplayName('95PC',i))+now+'</option>'}).join('');
   return '<div class="cmrow'+(sel?' on':'')+(unc?' uncertain':'')+'" data-z="'+cons+'" data-kind="C" data-tip="'+cmEsc(cmConsTip(cons))+'">'+
     '<div class="cmr1">'+cmSwatch(cmRgbCons(cons),cons,cmConsTip(cons),'src'+(sel?' on':''))+
     '<span class="cmlab"><b>#'+cons+'</b> <input class="cmname" type="text" value="'+cmEsc(zoneDisplayName(cmConsoleGame(),cons))+'" data-game="'+cmConsoleGame()+'" data-i="'+cons+'" data-tip="Rename this '+cmEsc(cmConsoleLabel())+' zone"></span></div>'+
-    '<div class="cmr2"><span class="cmarrow">\u2192</span>'+
+    '<div class="cmr2"><span class="cmarrow" data-tip="Priority: the PC zone this zone recolours to">\u2192</span>'+
     (priPc!=null?cmSwatch(cmRgbPC(priPc),priPc,cmPcTip(priPc),'dest'):'<span class="cmsw dest empty"></span>')+
     '<select class="cmpripick" data-tip="95 PC zone this '+cmEsc(cmConsoleLabel())+' zone recolours to (reverse priority)">'+opts+'</select>'+
     (priPc!=null?'<input class="cmname cmdestname" type="text" value="'+cmEsc(zoneDisplayName('95PC',priPc))+'" data-game="95PC" data-i="'+priPc+'" data-tip="Rename this 95 PC zone">':'')+
-    (who.length?'<span class="cmchips">'+chips+'</span>':'<span class="cmunmap">no PC zones map here</span>')+
-    '</div></div>'}
+    '</div><div class="cmchips">'+(chips||'<span class="cmunmap">no PC zones map here</span>')+
+    '<select class="cmaddpc" data-tip="Add any 95 PC zone to this '+cmEsc(cmConsoleLabel())+' zone. A PC zone maps to one console zone, so it moves here from its current one.">'+addOpts+'</select></div>'+
+    '</div>'}
 
 function cmSpaOptions(){
   const src=cmSrcGame(),anims=(CM.anims[src]&&CM.anims[src].anims)||[];
@@ -438,6 +463,9 @@ function cmRender(){
     '<label class="cmcompact czdimamt" data-tip="How strongly to tint highlighted zones in the Colour Zones highlight colours. 0% = real colours, 100% = full highlight colour (as in Colour Zones).">Highlight <input type="range" id="cmhiamt" min="0" max="100" value="'+Math.round(CM.hiAmt*100)+'" step="1"> <span id="cmhiamtv">'+Math.round(CM.hiAmt*100)+'%</span></label>'+
     '<button type="button" id="cmfit" data-tip="Reset zoom and pan so both sprites fit, origin-aligned.">Fit</button>'+
     '<p id="cminfo"></p>';
+  const legend=cmIsPcSrc()
+    ?'<b>Swatch</b> = 95 PC zone \u2022 <b>\u2192</b> = the one '+cmEsc(cmConsoleLabel())+' zone it maps to'
+    :'<b>Swatch</b> = '+cmEsc(cmConsoleLabel())+' zone \u2022 <b>\u2192</b> = priority PC zone \u2022 <b>Chips</b> = PC zones mapped here (\u2605 priority, \u00d7 removes, + adds)';
   let list='';
   if(cmIsPcSrc()){
     const {groups,extra}=cmPcList();
@@ -458,6 +486,7 @@ function cmRender(){
           '<select id="cmteamC" '+(teamC?'':'hidden')+'>'+cmTeamOpts(CM.pal.C)+'</select>'+
           '<select id="cmsideC" '+(teamC?'':'hidden')+'><option value="home"'+(CM.pal.C.side==='home'?' selected':'')+'>Home</option><option value="away"'+(CM.pal.C.side==='away'?' selected':'')+'>Away</option></select></label>'+
       '</div>'+
+      '<div class="cmlegend">'+legend+'</div>'+
       '<div id="cmlist">'+list+'</div>'+
       '<p class="cmtyped"><label><input type="checkbox" id="cmextras"'+(CM.showExtras?' checked':'')+'> Show other console indices</label></p>'+
     '</aside>'+
@@ -520,8 +549,14 @@ function cmBind(){
     row.querySelectorAll('.cmname').forEach(name=>{
       name.onclick=e=>e.stopPropagation();
       name.onchange=()=>{const v=name.value.trim();if(v){cmSetName(name.dataset.game,+name.dataset.i,v);cmPaintList();cmInfo()}}});
+    const srcSw=row.querySelector('.cmsw.src');if(srcSw)srcSw.onclick=e=>{e.stopPropagation();kind==='P'?cmSelectPc(z):cmSelectCons(z)};
     row.querySelectorAll('.cmsw.dest').forEach(sw=>{
       sw.onclick=e=>{e.stopPropagation();if(kind==='C')cmSelectPc(+sw.textContent);else cmSelectCons(+sw.textContent)}});
+    row.querySelectorAll('.cmchip').forEach(ch=>{
+      const pc=+ch.dataset.pc;
+      ch.querySelector('.cmchipsel').onclick=e=>{e.stopPropagation();CM.selCons=z;CM.selPc=pc;cmPaintList();cmDrawPair();row.querySelectorAll('.cmchip').forEach(c=>c.classList.toggle('on',+c.dataset.pc===pc))};
+      ch.querySelector('.cmchipx').onclick=e=>{e.stopPropagation();cmRemovePc(z,pc)}});
+    const add=row.querySelector('.cmaddpc');if(add)add.onchange=()=>{if(add.value!=='')cmAddPc(z,+add.value)};
   });
   cmBindCanvas($('#cmcvL'));cmBindCanvas($('#cmcvR'));
   if(CM._ro)CM._ro.disconnect();
@@ -582,16 +617,17 @@ function cmHoverFor(side){
   if(CM.hover.kind==='P'&&side==='P')return CM.hover.zone;
   if(CM.hover.kind==='C'&&side==='C')return CM.hover.zone;
   return null}
+// Edges are cached per decoded frame object (WeakMap), never by size: different frames of the same size
+// used to share one cache entry and drew another frame's outline.
+const CM_EDGES=new WeakMap();
 function cmEdges(fr,zone){
-  const key=fr.w+'x'+fr.h+':'+zone+':'+fr.px.length;
-  // include a cheap identity: first/last px
-  const k=key+':'+(fr.px[0]|0)+':'+(fr.px[fr.px.length-1]|0);
-  let a=CM.edgeCache.get(k);if(a)return a;
+  let per=CM_EDGES.get(fr);if(!per){per=new Map();CM_EDGES.set(fr,per)}
+  let a=per.get(zone);if(a)return a;
   const w=fr.w,h=fr.h,px=fr.px;a=[];
   for(let i=0;i<px.length;i++){if(px[i]!==zone)continue;const x=i%w,y=(i/w)|0;
     if(y===0||px[i-w]!==zone)a.push(x,y,x+1,y);if(y===h-1||px[i+w]!==zone)a.push(x,y+1,x+1,y+1);
     if(x===0||px[i-1]!==zone)a.push(x,y,x,y+1);if(x===w-1||px[i+1]!==zone)a.push(x+1,y,x+1,y+1)}
-  CM.edgeCache.set(k,a);return a}
+  per.set(zone,a);return a}
 function cmDimTo(c,a){const y=(c[0]*.3+c[1]*.59+c[2]*.11)*.28+16;return a>=1?[y,y,y]:a<=0?c.slice():c.map(ch=>ch+(y-ch)*a)}
 function cmMix(c,t,a){return a<=0?c.slice():a>=1?t.slice():c.map((q,i)=>Math.round(q+(t[i]-q)*a))}
 function cmDrawPair(){
