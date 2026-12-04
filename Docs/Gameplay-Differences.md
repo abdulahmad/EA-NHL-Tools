@@ -1266,7 +1266,7 @@ be true (the comment says so).
 | Speed class | (`legspd` / 2) x `energy` / `$1000` (0-15 table index) | `legspd` x ((`energy` / 2 + `$800`) / `$1000`), so a drained player keeps at least half ; with line changes on Automatic (`OptLine` 2) the energy is fixed at `$1000` (`playeracc.asm` lines 117-121), so every skater is at his full class | `legspd` x `energy` / `$1000` (the table index) |
 | Lowest class | 0 (energy 0) | half of the full-energy class | 0 (energy 0) |
 | Odd `legspd` | the odd class is rounded halfway to the next (class < 15) | no halving: `legspd` x 16 x (`energy` / 2 + `$800`) >> 16, so every `legspd` value is its own class (`playeracc.asm` lines 115-138) | no halving: `legspd` x `energy` >> 12 (`EvadePlayers.c` line 247) |
-| Max speed table | `MaxSpeed`: ((n + 20) x 275)^2, 16 entries | `MaxSpeed` | `MaxSpeed` |
+| Max speed table | `MaxSpeed`: ((n + 20) x 275)^2, 16 entries: 5500 to 9625 | ((n + 20) x 261)^2 (`data/tables/MaxSpeed.asm`): 5220 to 9135, 5 % below 94G | ((n + 20) x (270 - 2n))^2 (`game_saveload.asm` line 507, decoded): 5400 to 8400, so a flatter curve: the fastest class is 13 % below 94G |
 | Other effects of energy | none found | none found | scales pass speed (`dopass.c`) and the pass-lane checks (`PassLaneChk.c`), by `energy` x `stickhand` >> 12 |
 
 Code, with the 94S numbers read from `Mul16x8U` use and not run. The 94G and 95 PC `legspd` values differ in scale
@@ -1749,8 +1749,8 @@ Friction and gravity are applied to the puck by the same loop as the players (94
 Code. The gravity-to-height ratio is 6 : 1 in all three, so a lift of the same `Zvel` gives the same arc; only the step
 unit differs (17 or 22, 16, 16). The puck's friction is about 1.56 % per step in 94G and 95 PC and about 1.17 % in 94S, so
 the 94S puck slides about a third farther. A port with one friction rule keeps the 94G numbers (`v - max(1, v >> 6)`) or the
-94S table. The step scale of 94G (`$11` against 16) makes the 94G puck about 6 % faster for the same velocity; whether the
-ratings and speeds are scaled to compensate is a ratings matter, not read here.
+94S table. The step scale of 94G (`$11` against 16) makes the 94G puck about 6 % faster for the same velocity; the ratings are not
+scaled to compensate: the 94S `MaxSpeed` table is 5 % lower (factor 261 against 275, see [Fatigue and line changes](#fatigue-and-line-changes)), so a 94G skater's top speed per frame is about 12 % above 94S's (1.0625 x 1.054). 95 PC's curve is flatter ((n + 20) x (270 - 2n)): slow players are about as fast as in 94G and the fastest class is 13 % slower.
 
 ### Puck glue (the stick catch in `puckstick`)
 
