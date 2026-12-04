@@ -1994,8 +1994,10 @@ The bonuses reach these ratings (the same set in all three, apart from the notes
 
 Code. 95 PC lowers `legspd` and `legstr` by `min(rating, 3)` for every skater and goalie (`changeplayer.c`, the
 `d = p->legspd < 3 ? ...` lines); no such step was found in the console `setplayer` routines. 94G rebuilds the rating on a 0-30 scale and clamps to `$1E`
-(`ClampNibble`); 94S and 95 PC use 0-15. Whether the consoles' later halving makes a bonus point worth the same in play in
-each game was not worked out (Unverified).
+(`ClampNibble`); 94S and 95 PC use 0-15. In 94G the bonus nibbles are added to the 0-30 value before the `lsr.b #1` (`collide94.asm`
+lines 2903-2915 for `aioff`: (30 - (OfA + bonuses) / 2) / 2), so one bonus point moves the stored rating by half a step; in
+94S and 95 PC the bonus is added on the 0-15 scale (`setplayer.asm` `.8`), so a bonus point is a full step, about twice
+the 94G effect for the same team data.
 
 ### 94G "crowd boost" (always on)
 
