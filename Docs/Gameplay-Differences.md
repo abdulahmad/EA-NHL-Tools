@@ -620,7 +620,7 @@ strength decides whether the victim falls or the hitter may be penalised.
 | Minimum impact | $14 | $20 | $14 (`force`) |
 | Hit strength | $78, $F0 for a human checker; plus victim weight minus checker weight, halved | $78; same weight terms, halved | $A0 if the checker is human, $64 if not; $78 when the pair differ; same weight terms |
 | Victim's impact subtracted | yes | yes | yes |
-| Strength <= 0 or `pf3wall` | victim falls, then the roughing roll | victim falls, then the roughing roll | the fall branch (below) |
+| Strength <= 0 | victim falls, then the roughing roll (also when `pf3wall` is set) | victim falls, then the roughing roll | the fall branch (below) |
 | Otherwise | `randomd0(strength)` against `chk` / 2: above it, a charging roll and **no fall**; at or below, the fall branch | `randomd0(strength)` against `chk`: at or above it, the charging roll and no fall; below, the fall branch | `randomd0(strength)` above `chk`: charging roll (not on the referee, not highlight) and no fall; else the fall branch |
 | Charging penalty | Charging or Slashing by `HVcount` bit 1, with `PenShotChk` | Same pair by `seed+1` bit 1, **no** `PenShotChk` | 0x0C or 0x0B by `randomd0(2)` |
 | Fall branch penalty | Roughing or Cross Check by `HVcount` bit 1 when the roll is <= 3 | Roughing pair when the roll is 0 | Roll <= 3: by chance Cross-check pair (0x13 / 0x0E when the checker is in the cross-check animation), 0x19 (when `impact` > $23, 1 in 4), or 0x15 / 0x0D |
@@ -628,9 +628,10 @@ strength decides whether the victim falls or the hitter may be penalised.
 | Referee hit | no rule found | no rule found | Every third hit on the referee: penalty 0x16 |
 | Fight chance after whistle | `impact` set to $100 when the clock is stopped | same | same (`gmode` bit 0) |
 
-Code. 95 PC's hit animation is also chosen differently: a random number under $14 (victim near the side boards
-or behind the net) or $1E below the checker's aggression selects animation `$ED7` when the victim is in front and
-nearly still; the consoles use the facing table only (`checkinglist`). Penalty numbers 0x0B-0x12 in 95 PC follow 94G's
+Code. 95 PC's hit animation is also chosen differently: when `randomd0(n)` is below the checker's aggression (n is
+$14 if the victim is beyond x $90 or near the end boards, else $1E), the victim is in front, within $14 in both axes
+and slow or crossing, animation `$ED7` is used; otherwise the facing table. The consoles use the facing table only
+(`checkinglist`). Penalty numbers 0x0B-0x12 in 95 PC follow 94G's
 numbering (`Penaltylist` offset / 2: charging 0x0B, slashing 0x0C, roughing 0x0D, cross check 0x0E, hooking 0x0F,
 tripping 0x10, interference 0x11, holding 0x12); 0x13-0x17, 0x19 and 0x1A are 95 PC additions whose names were not
 mapped (see open items).
@@ -651,7 +652,7 @@ Code. In every game the victim of a sweep check falls first, then the roll is ta
 
 | | 94G | 94S | 95 PC |
 |---|---|---|---|
-| Trigger | A penalty roll succeeds and the victim is on a breakaway (`pf3break`) with no shot pending (`PenShotChk`): the penalty becomes its penalty-shot form (7 forms, minutes $FF) | Any hold, sweep check or fall-branch hit on the **puck carrier on a breakaway** (`breakaway`, `CheckBreakaway`) is a penalty shot (`PenShot`), with **no** penalty roll | Any hold, sweep check or fall-branch hit on a human-side puck carrier who is skating at the goal and facing it, with an open lane and a goalie in net (`QuickShotChk`, within |y| <= $E4) is a penalty shot (penalty 0x1A), with **no** penalty roll, only if penalties are on |
+| Trigger | A penalty roll succeeds and the victim is on a breakaway (`pf3break`) with no shot pending (`PenShotChk`): the penalty becomes its penalty-shot form (7 forms, minutes $FF) | Any hold, sweep check or fall-branch hit on the **puck carrier on a breakaway** (`breakaway`, `CheckBreakaway`) is a penalty shot (`PenShot`), with **no** penalty roll | Any hold, sweep check or fall-branch hit on a puck carrier who is skating at the goal and facing it, with an open lane and a goalie in net (`QuickShotChk`, within |y| <= $E4) is a penalty shot (penalty 0x1A), with **no** penalty roll, only if penalties are on |
 | Limit | one at a time (`BA_PS_flags`) | one at a time (`BA_Sktr_SCnum`) | one at a time (`penshotplayer`) |
 | After a hold | puck stays | puck stays | puck set loose (`puckc` = -1) and the holder's `nopuck` = $20 |
 
