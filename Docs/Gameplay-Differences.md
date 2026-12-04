@@ -1833,6 +1833,29 @@ player); the computer's approach (7 random paths, or the PC distance and hand ru
 shootout mode exists (GENESIS and SNES). **Test:** run 10,000 computer penalty shots per style and assert that PC
 shooters pick the stick-hand side 75 % + 12.5 % of the time, and that GENESIS uses every path.
 
+## Calling a penalty: `AddPenalty` and `AddPenalty2`
+
+Files: 94G `src/engine/penalty94.asm` (`AddPenalty`, `AddPenalty2`); 94S `src/routines/penalty/penalties/{AddPenalty,AddPenalty2,checkfornewpen}.asm`;
+95 PC `src/engine/penalty/{AddPenalty,AddPenalty2}.c`, `src/engine/gamelog/PostPenaltyEvent.c`. `AddPenalty` is the checked
+entry (called from checking, interference, offside, icing, goalie code); `AddPenalty2` is the unchecked one (also used by
+forced stoppages such as the whistle, a goal, the end of the game and the shootout win).
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| `AddPenalty` returns without a penalty when | clock stopped (`gmclock`); penalties off (`OptPen`), except icing (always); the player has `pflags2` bit 2 (set by `releasepl`); offsides with offsides off | clock stopped; `PenShotActive`; penalties off, except icing and the penalty shot (`PenShot`); offsides with offsides off | replay (`gmode` bit 0); the puck object (`SCnum` `$10`); `penshotlive`; penalty 8 (offside) with offsides off; 1Dh (two-line pass) with that option off; any other (not 6) with penalties off, 8 or more players already in that team's box (`PBnum`), or `CanRemovePlayer` false |
+| `AddPenalty2` returns at once when | horizontal view (`sfhor`) | horizontal view (`sfhormode`) | replay (`sflags` bit 7) or `SortPending` |
+| Crowd and sound | penalty `$E` (goal) and up: `Crowdlevel` + `$C8`; home player: boo (song `$C`); visitor: cheer (song `$B`) and `CwdExciteLvl` + 20 | `PenGoal` and up: `Crowdlevel` + `$C8`, `crowdhold` `$2D`; for a visitor the `$C8` is taken off again (net 0, floor 0); no song, no excitement | penalty 7 or more: `Crowdlevel` + 400 up to 800; visitor side (pflags `$40`): `CwdExciteLvl` + 20 and sfx `7Dh`, else sfx `A0h` |
+| Banner | none (the message is printed later by `prefmes` / `SetPA`) | none here | `bannermsg` set from `penbannertab[pen]` if higher than the current one, timer `$50` (not for 6 or -1), skipped at a penalty-shot start |
+| Buffer | `PenBuf`, 32 words; first empty slot gets (SCnum, penalty); full buffer: dropped | `PenBuf`, 32 words; a slot is free when its type byte is 0; type byte `$34` slots are skipped; a word is (SCnum << 8) or type | `PenBuf` 32 slots, first with type 0; type and SCnum in separate arrays |
+| A penalty with time | non-negative minutes: `DelayedPen` bit 1 (home) or 2 (away) set; `pf2pen` set on the player, but if already set the new entry is cleared | minutes byte non-zero: `pf2pen` (`$4000`) set, entry cleared if already set; no `DelayedPen` | `penmintab[pen]` non-zero: `pflags2` bit 4 set, or the entry is cleared if already set |
+| When the call is made | `checkfornewpen` in `PenaltyManager` | `checkfornewpen`: no minutes: call at once (`Stop4Pen`); with minutes: if no carrier, or the carrier is on the opposing team to the offender, the call is delayed (`gmpendel`, `PenDelay`, countdown `PenCntDwn` = delay byte x 32, longest kept); if the offender's own team has the puck, call at once | `checkfornewpen.c` |
+
+Code. The visible difference is what a penalty to a visitor does to the crowd: in 94G it pleases the home crowd (+`$C8` and
++20 excitement), in 94S the `$C8` is cancelled for a visitor (net 0 and no excitement), and in 95 PC the rise is up to
++400 and capped at 800 and goes with a sound. 94S has no per-team "delayed penalty" flag (94G's `DelayedPen` is read by the
+computer goalie-pull test in `ChkGoalies` and by `collide94.asm`); 94S uses `gmpendel` instead. `AddPenalty2` has the same
+buffer and `pf2pen` rule in all three: a player already marked cannot get a second timed penalty from the same call chain.
+
 ## Penalty table (94G)
 
 `Penaltylist` (`src/tables94.asm`) gives each penalty a slow-down time (half seconds) and a minutes byte; the
@@ -2615,7 +2638,7 @@ routine then takes him back. The 94G and 95 PC equivalents (if any) were not tra
 - **95 PC period menu.** Whether the fourth period length entry (1200 s, same as the third) can be picked.
 - **Goal in overtime** ending the game at once (sudden death) was not traced in any of the three.
 - **95 PC penalty names** are matched to numbers through `penaltynames` (`pen - 9`) and `penmintab`; only the match is Inferred (the minutes and names were read).
-- **94S `AddPenalty2` effects** (the 94S penalty lengths are read above).
+- **94S `AddPenalty2` effects:** settled, see [Calling a penalty](#calling-a-penalty-addpenalty-and-addpenalty2).
 - **Rating scales:** whether 94G rating bytes are on a doubled scale against 94S and 95 PC (Inferred from the Bcheck constants).
 - **Settled:** 94S `puckdist2` is (dx^2 + dy^2) / 16 (the source comment says / 4; the code shifts each offset by 2 before squaring); 95 PC `pad1dev` = mouse and auto-pass: [Who starts a pass](#who-starts-a-pass-and-automatic-passes).
 - **Wind-up length and shot sounds:** settled in [Wind-up length in game steps and shot sounds](#wind-up-length-in-game-steps-and-shot-sounds); the start power is 15 in all three. Settled: 94S `timestep` is `Vcount - OldVcount` (`Gameloop.asm`), `Gameloop` waits until `Vcount` has advanced, and `NMI_Tick` adds 1 per NMI on NTSC, so an on-time step is exactly 1; on PAL `vcountstep` = `$3333` gives an extra tick every fifth NMI, so about one step in six is 2 (the average is 60 per second). A late frame gives 2 or more. The weak-shooter rule does not exist in 94S (checked in `ShotMode.asm`).
@@ -2672,7 +2695,7 @@ the top.
 | Frame-rate and `d7` | Partly done | Done above: step source, `d7` scaling, clock steps, PAL handling, RNG per game. Per-frame RNG calls in 94G and 95 PC done above. Missing: measured overrun rate on hardware (run-only). |
 | Crowd boost | Done | Done above: 94G `sflags8` bit 1 is always set, so the +2 applies always; 94S and 95 PC use the crowd for sound and graphics only. |
 | Puck physics | Partly done | Boards, glass, net frame, friction, gravity, the ground bounce, the stick catch and post rebounds done above. Missing: nothing found. |
-| Penalties and injuries | Partly done | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. Missing: 94S `AddPenalty2` effects. |
+| Penalties and injuries | Partly done | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. 94S `AddPenalty2` done above. Missing: nothing found. |
 | Player ratings use | Partly done | Done above (index of readers per rating). Missing: the 95 PC asm modules, numbers for `aioff` / `aidef` in the assignments. |
 | Faceoffs | Done | Done above: winner odds, direction, speed, stance input, computer draw rule, formation tables. 94G pulled-goalie formation, 94S `ReturnGoalies`. |
 | 95S physics | Out of scope | The page covers 94G, 94S and 95 PC (Lineage "Limits"). |
