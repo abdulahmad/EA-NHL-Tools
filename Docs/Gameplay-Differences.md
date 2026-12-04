@@ -895,7 +895,7 @@ Shot sound. Each game picks the shot sound inside `doshot`:
 
 Code. The variants are real differences only for very weak shots: in 94G a variant above 0 needs `passspeed` under 48
 after the scaling, which only a tap-released shot of a weak shooter reaches. The decompiled 95 PC code sets `snd` to
-`0xAA` in both branches of the backhand test; that is kept as read (DRAFT status in the header).
+`0xAA` in both branches of the backhand test; the EXE asm of `doshot` (`puckphys.asm` lines 1437 and 1446) also stores `0AAh` in both branches, so it is the original behaviour and not a decompiler artefact: all shot sounds in 95 PC are `0xAA`, or `0x9A` when `3 - (passspeed >> 4)` is above 0.
 
 The start power is 15 (`$F`) in all three (`SetShotMode`), so power before scaling runs 15 to 35. The 94S "hard" sound (30 or
 more) needs 15 growing steps for a forehand; a backhand never reaches it (75 % of the maximum 35 is 26).
