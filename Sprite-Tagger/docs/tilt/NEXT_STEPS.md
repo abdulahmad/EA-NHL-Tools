@@ -1,113 +1,156 @@
-# Next steps: shape, texture, fit
+# Next steps after round A
 
-Planning note for the pass after `572a73e5` on `cursor/tilt-root-pitch-11fa`. No code in this commit.
+Planning note after `d818bd6e` on `cursor/tilt-root-pitch-11fa`. Round A painted zones on the frozen pose from `572a73e5`. Abdul's review: the tape on 306 is not black, the arms are still off, the waist is missing stripe colours the sprite has, the texture has no shading pass, and the stick is vertical in the 3D view. He accepts rounds B, C and the equipment shapes, and the model is not there yet.
 
-Frame 306 of that commit lies face down. One glove is still off its black pixels (gloves 1, skates 0, helmet 0; wrong-colour 0.310, IoU 0.649, axis 10.1°). Run 1 on that same north sprite has no joint miss and scores 0.233 / 0.793. Frame 25 matches run 1's wrong-colour (0.414) with the same one glove miss; IoU is 0.693 against run 1's 0.700. The mean on the 18 frames is wrong-colour 0.398, IoU 0.692, axis 7.7°, joint misses 1.39. Run 1 remains ahead on colour (0.287 / 0.786).
+The target is a deviation of at most 1–2 px in any area of a control sprite: shape, texture mapping and shading. Pixel-perfect is not the goal. The drawings are hand-made and each one is a little warped, so the fit is a shared base plus a small per-frame warp, capped at 2 px. The existing sprites are the control set. New frames are generated from the base, without that warp.
 
-The mesh paints nine classes with one medium index each (`tmpl.CL`, `model_compare95.CLASS_IDX`: 190, 134, 166, 157, 0, 180, 182, 0, 136). Gloves and skates are both index 0. Yoke, shoulder patch, waist stripes, arm stripes, forearm, sock stripes and the crest are absent. `tmpl.build` already has a blade tube and a stick-blade tube; both wear the parent colour, so they do not read. The viewer shades with `MV_COLS`, not `abdul_palette_complete.act`, and the normal is the direction from the part centroid.
+No code in this commit. Frames, pixels and tags are not written.
 
-## Rules that stay
+## Why it is not converging
 
-Sprite Tagger frames, pixels and tags are not written. `tags_final` is the facing, the orientation and the class. A human tag is final. Sheets stay at most 1000 px wide, sprites centred, labels large, platform line "95 PC", Abdul's ACT palette. Review colours stay colour-blind safe: no red beside green. A diagnostic panel uses blue and orange, or a hatch, with a written label.
+The numbers that accept a pose cannot see a 2 px error, and they cannot separate a wrong base from a hand-drawn warp.
 
-A frame is judged by joints on their own pixels (glove on the black hand of that side, skate on skate pixels, helmet on the helmet) and by wrong-colour and IoU, against run 1 and against this pass. The sheet prints the numbers.
+The nine-class score treats upper arm, the three arm stripes and the forearm as one class, and the whole waist as jersey. A glove within 1 px of a black hand is a hit even when the elbow is somewhere else. Round A lowered the missing-index count from 48.9 to 21.9 and left wrong-colour at 0.398 / 0.692. That is the same pose. The sheets that judged it put the sprite and the model in separate columns, so an arm in the wrong place still looks close.
 
-## Which textures can be wrapped
+The bands are equal slices of each bone, taken from the row count of `abdul_layout_v4_template.png`. They were not measured on the sprite. The straight-band check (worst gap 0.2 px) only says the slices are equal. It does not say a slice sits on the stripe pixels.
 
-**Use, byte for byte.** `sprite-textures/templates/abdul_layout_v4_template.png` is the layout. It is 54×32, 794 drawn texels, background (252,0,252). The templates README already says scripts load that file and do not redraw it. `ref_chicago_sheet.png` and `ref_montreal_sheet.png` are the colour references for those jerseys, not a second layout. The five swatches attached with this note are the picture of a good texture: one colour per row, straight edges, a rectangle you can name (sleeve stripes, waist, sock stripes). The implementation commit copies those five files as sent into `sprite-textures/templates/swatches/` and does not redraw them.
+Waist indices 168 and 169 are two rows (odd and even). 171, 172 and 173 are three rows or three shades of the next stripe, and 174, 175 and 176 are the third. Round A gave the torso three rings and then kept one index per point, chosen by the up-component of the normal. A ring around a limb has a sideways normal, so the up-component is near 0 and the ring stays on the medium index. The other colours of that stripe never get a pixel. That is why the shading pass reads as not done: there is no shade layer on the texture, and the mesh rule does not fire on a stripe.
 
-**History, not a wrap source.** `sprite-textures/textures/v4` through `v7`, `v10`, `v12`, `capacity/` and `jerseys/` are earlier generated atlases. Crests in that set do not match a hand drawing: `textures/v4/tex_wild_home_torso_front_crest.png` is a few red pixels on green and does not read as a mark, and `FINDINGS.md` records crest rows skipped on frames 895, 897 and 898. `playerlayout/v5/textures/chicago_home_top.png` keeps the template's silhouette (0 texels added, 0 removed against the magenta) and then paints skin, gloves, skates and the stick green (0,220,0). Green on magenta is the fringe in the comparison sheet, and it fails the colour-blind rule. The v5 script also moves stripe rows to force column alignment (`check_v5.json`). That file proves the silhouette can be copied. It is not the texture.
+The stick is the same kind of miss. `solve_stick` lifts the whole shaft at the glove's depth. On frame 306 the shaft runs up the sprite. At constant depth that screen line is mostly world-up, because screen y mixes world y and world z through the 25° camera. The north picture can cover the shaft while yaw 90 shows a vertical stick. Tape was painted with index 1 (light grey). On main, `colour_zone_map.json` names index 0 "skates / gloves / stick tape / eyes". The tape is black.
 
-`textures/reference_atlas_{checker,candy,uv,design,labelled}.png` are test patterns for the old 512 atlas. Use a new checker drawn on the 54×32 grid. Do not wrap the old atlas.
+One facing must not own the pose. The fix is to score every facing, not to fit each facing on its own. Upright frames still hold the run-1 arm angles so the nine-class colour stays put, which also freezes the elbows.
 
-`textures/gloves/`, `textures/stick/stick_mcdavid_flat_1x26.png` and `textures/goalie_fuhr/` are other layouts. The goalie mesh stays out of this pass.
+## Rules
 
-`v2_38x32/` is a sprite-to-texel map with a control diff of 0 on 11 frames. Its straight-row rule is the idea to keep. Its 38-wide image is not the mesh texture.
+`tags_final` is the facing, the orientation and the class. A human tag is final. Sheets stay at most 1000 px wide, labels large, platform line "95 PC", palette `abdul_palette_complete.act`. Annotation colours stay colour-blind safe: no red beside green. A diagnostic uses blue and orange, or a hatch, with a written label.
 
-## 1. Zone ids on the mesh, painted from the ACT palette
+The primary number is the boundary deviation in the next section. A control frame passes when every zone's 95th percentile and its maximum are both at most 2 px, on shape, on zone boundaries and on shade boundaries. Joints on their own pixels, wrong-colour and IoU stay in the table for comparison. Run 1 (0.287 / 0.786, axis 25.5°, 1.83 misses) and `572a73e5` (0.398 / 0.692, axis 7.7°, 1.39 misses) stay there. Say when run 1 is ahead. Call no frame correct.
 
-**Goal.** Every 95 PC colour zone that the sprites use has a place on the model: yoke, shoulder patch, jersey, crest, waist stripes, upper arm, three arm stripes, forearm, glove, pants, pants stripes, sock, sock stripes, skate boot, skate blade, stick shaft, stick tape. The boot and the blade are different colours. The shaft and the tape are different colours.
+The wrap source stays `sprite-textures/templates/abdul_layout_v4_template.png`, byte for byte. Generated atlases under `sprite-textures/textures/` stay history.
 
-**Method.** Add a zone id on each surface point in `tmpl.build`. The tubes already return `t` along the bone and `ang` around it, so a band is a range of `t`: forearm is the lower half of the forearm tube, arm stripes are three rings at the elbow, waist is three rings at the bottom of the torso, the blade is the existing blade tube. Paint with the medium index of that zone from `abdul_palette_complete.act` (`joints95` already loads it). Blade indices are 8, 11, 17, 28, 30, 31. Tape is the light pixels on the stick that are not shaft index 136; the band still exists on a frame that has no tape pixels, and those pixels are left out of that frame's colour score. The viewer `MV_COLS` and `model_compare95.CLASS_IDX` read the same table.
+## The 2 px check
 
-Shading is a second number, the ramp step inside the zone (light / medium / dark indices that already belong to that zone). The normal is the tube radial, not the direction from the part centroid. A chest toward the ice takes the dark index. Team recolours pick the ramp in zone space, then the palette. `palettes/locked_stock.json` is what does not change per team.
+This is the acceptance test for every step below. Wrong-colour, IoU, axis and joint misses are printed beside it and do not pass a frame on their own.
 
-**Check.** On the 18 frames, count palette indices present on the sprite and absent from the render. That count sits beside wrong-colour. Keep the old nine-class wrong-colour and IoU so this pass can be compared with run 1 (0.287 / 0.786) and with `572a73e5` (0.398 / 0.692). A blade joint is on when it is within 1 px of a blade-index pixel; the boot stays on the black skate pixels. Sheets: `docs/tilt/`, same frames as now (25, 184, 290, 304, 306, 314), old column is `572a73e5`, new column is this mesh, both in the ACT palette.
+For a frame and a zone (one palette index, or one shade step inside an index):
 
-**Effort.** Medium. `tmpl.build`, `model_compare95.paint`, `model.js` `mvRender`, `model3d_img.py`. The mesh and the palette exist. New data is a zone id and a real normal per point.
+- The sprite boundary is the 4-connected outline of each component of that zone with at least 8 pixels. A one-pixel speck or a gap in the ink is not a boundary.
+- The model boundary is the same outline on the render, at the score offset.
+- Distance is measured both ways: each sprite boundary pixel to the nearest model boundary pixel, and each model boundary pixel to the nearest sprite boundary pixel.
+- Report the 95th percentile and the maximum of those distances, in pixels, per zone, per frame.
 
-**Risk.** Wrong-colour will rise while the score still treats every shade of a part as one class. Publish both scores. A class map that trusts the index alone will call some mask pixels socks (index 185). The `mask` sub-zone stays the authority.
+Three layers, same statistic:
 
-## 2. A wrap that cannot wave
+- Shape: the silhouette, body against empty.
+- Mapping: each zone index (waist 168 and 169 separately, each arm stripe, tape, blade).
+- Shading: the boundary between light, medium and dark inside a zone.
 
-**Goal.** The texture on the player is the template, row for row. A stripe that is straight in the file is a ring of constant thickness on the body.
+A zone passes when both the 95th percentile and the maximum are at most 2 px. The aim inside that is a 95th percentile of 1 px. A zone with fewer than 8 boundary pixels is listed and not a pass or a fail. A frame passes when every counted zone passes on all three layers. The control set is the 18 fitted frames plus 314. The sheet for 306, 314, 25, 184 and 290 is the overlay from step 1, with the worst zone's 95th and max written on it.
 
-**Method.** UV is built from the tube, not from the sprite. `u` is the angle around the bone, linear. `v` is the fraction along the bone, linear. One template row is one `v`. The row is copied around the cylinder. The seam sits on the inner face, toward the midline. The crest is the 5×4 block of the template (rows 10–13, the drawn Indian head), copied onto the front of the chest. No geodesic, no per-pixel assignment, no Hungarian fill. Those are what pushed overflow pixels onto neighbouring rows in the v5.1 mapper and made the stripes wiggle.
+## Shared base, bounded per-frame warp
 
-Derive every team texture from the template with a script. Occupancy is a copy: a texel is drawn exactly where the template is drawn. Chicago home keeps his crest pixels. Another team substitutes a listed role colour and leaves the crest block as that team's crest, still inside the same 5×4. The script prints a per-texel diff and exits non-zero on any added, removed, or unexplained texel.
+The sprites of one step are one player drawn eight times, and each drawing is slightly warped. Fitting a full pose per frame (that was run 2) makes the 3D view fall apart. Freezing one pose for every facing (the current lying steps, and the upright angles held from run 1) leaves a residual the hand drawing will not close.
 
-**Check.** Paint each template row with its own index, render the 18 frames, and measure the band: pixels of one row form one ring, and the ring's thickness along the bone is within 1 px of the other rows of that part. A 2×2 checker on the template is 2×2 on the unwrap. The occupancy diff against `abdul_layout_v4_template.png` is 0. Sheets show the template, the unwrap, and the sprite, at most 1000 px wide.
+The base is one pose per animation step: angles, bone scale, band edges, shade layer. It is what a new frame uses. Depth comes only from the base. One facing does not set a limb's depth.
 
-**Effort.** Medium. New UV on the parts `tmpl.build` already emits, plus one derive script next to `scripts/playerlayout/textures_v5.py`. The v5 role table is the starting dictionary; recompute it from the template file each run.
+On top of the base, each control frame gets a warp of the projected mesh. A vertex may move by at most 2 px on that frame's screen, and it may not move along the camera ray. A UV slide on that frame is at most 2 px on the sprite, and it may not move a pixel into a different zone. The warp is stored beside the base as a per-frame delta. It is not a second pose.
 
-**Risk.** A part whose mesh is an ellipsoid (head, glove, skate boot) has no single axis. Give those a box unwrap: six faces, each a rectangle cut from the template's own rectangle for that part, seams on the hidden faces. A cylinder forced through a glove will shear the cuff.
+If the bounded warp still leaves a zone over 2 px, the base is wrong and the base is what changes. The 2 px cap is not raised. After the control set passes, a new frame is the base projected at that facing, with no warp. The stored warps are the record of how far the hand drawings sit from the base. They are not copied onto generated frames. Blending two control warps to invent a frame would bake the ink error into the model.
 
-## 3. The stick follows the hand and the body
+## 1. Overlay the model on the sprite
 
-**Goal.** The shaft passes through the glove, and it lies along the body when the body lies down. On frame 25 the stick is visible. Tape reads on the blade.
+**Goal.** The arm, the waist and the stick are judged on top of the pixels they claim, on 306, 314, 25, 184 and 290.
 
-**Method.** `solve_stick` lifts the whole shaft at the glove's depth. A shaft that is long on the screen then stands up in world Y, which is the vertical stick on the run-3 306 view. Replace that lift. The 2D shaft still comes from index 136, and the point nearest the glove is still the glove joint. Depth then changes along the shaft so the 3D shaft lies in the plane of the spine (`tmpl.joints` already has `spine`). The blade is the black pixels at one end of the shaft that are not a hand. Its 3D direction follows that plane. The parametric toe in `tmpl.joints` is `(sin sba, 0, cos sba)`, so it stays in the horizontal plane; build the toe along the shaft plane instead.
+**Method.** Project the zoned mesh with the same camera and the same offset the score uses. Draw it at 50% over the sprite. One sheet per frame, three panels: sprite, overlay, model. Gloves marked L and R. The sheet is the review image and the source of the next numbers.
 
-Frame 25 keeps the run-1 stick today so the colour score matches, and that stick does not show. The sprite's own stick sits in a position the body cannot hold. Draw the model stick from the glove in the spine plane anyway, and score shaft coverage (fraction of index 136 the render covers) as its own number. A wild sprite stick cannot delete the model stick to protect wrong-colour.
+**Check.** The sheet prints, per zone, the 95th percentile and the maximum boundary distance. This first sheet is the baseline: round A will fail the 2 px test, and the worst zone is the number the next step has to move. Wrong-colour and IoU stay on the sheet for comparison with run 1 and `572a73e5`. Width at most 1000 px.
 
-Tape is a band on the blade tube, zone from step 1, the light end of the blade rectangle in the template.
+**Effort.** Small. `tilt_sheets.py` already has the projection and the zone paint.
 
-**Check.** Frame 306 yaw 90 in the viewer: the shaft's angle to the spine is under 15°. Shaft coverage on 306 and on 25 is reported next to wrong-colour. Glove misses do not increase (306 is at 1, 25 is at 1). The toe stays off the skate: blade-index pixels within a skate mask are not stick pixels. Sheet `docs/tilt/frame_25.png` and `frame_306.png` show the shaft.
+**Risk.** A 50% blend hides a one-pixel miss. The coverage fraction is the number; the picture is for the eye.
 
-**Effort.** Small. `fit_joints95.solve_stick` and the toe line in `tmpl.joints`. The 2D reader already exists.
+## 2. Put each stripe row where the sprite has it
 
-**Risk.** Index 136 on the neck is not a stick. Keep the existing "off the body" test. A blade solve that takes skate-blade indices plants the toe on the boot.
+**Goal.** Every waist colour the sprite draws is a ring on the model, on the part of the torso where that colour sits. Arm stripes sit on the stripe pixels, not on a fixed fraction of the forearm.
 
-## 4. Elbows and hands
+**Method.** On each facing of a step, project the spine and record where each index falls along it (fraction from hip to neck, or from shoulder to wrist for the arm). The band edge is the median of the facings that show that index. 168 and 169 are two rows. 178 and 179 are the side-rear and side-front pant stripes (names on main), two strips of constant angle, not a light and a dark of one stripe. A ramp is a shade only when its indices share one row and differ around the body. The rings stay equal thickness inside a row. The boundary between rows comes from the sprite. One facing does not move the boundary.
 
-**Goal.** On a lying frame the elbows bend the way the sprite draws them: left arm like `<`, right arm like `>`, gloves on the black hand of that side. Upright frames keep the run-1 arm angles unless a change removes a glove miss and stays inside the colour gate already used for bone scale (mean wrong-colour up by at most 0.02, mean IoU down by at most 0.02).
+**Check.** On the five overlays, waist 168, 169, 171–176 and arm stripes 147–155 each have 95th percentile and maximum at most 2 px where the sprite has 8 or more boundary pixels. The straight-band gap stays within 1 px. Occupancy of the v4 template stays 0. A zone still over 2 px after the median edges is a base error, not a warp.
 
-**Method.** On a lying step, search `Ra1`, `Ra2`, `Rf1`, `Rf2` and the left pair on the one shared pose, scored on all eight facings together. A trial that adds a glove, skate or helmet miss is refused. The upper arm stays within 40° of the sleeve-mask axis measured on those facings, so one view cannot raise the arm. Forearm flexion is what makes the `<` and `>`. The hand is still the black blob that touches the sleeve; a glove tag on the stick blade is the blade; a tag on the wrong side of the midline keeps the side the other facings agree on.
+**Effort.** Medium. `zones95.py` band edges, plus a measurement along the projected spine. The pose stays frozen for this step.
 
-Frame 306 is the first check: the glove miss goes from 1 toward 0, skates stay at 0, the lean stays face down. Frame 25's one glove miss is the upright check, and the colour stays at 0.414 / 0.693 or better.
+**Risk.** A lying sprite foreshortens the waist, so one facing's fraction is noisy. The median across facings is the guard. A facing with no waist pixels is left out of the median.
 
-**Check.** The same 18-frame table as `572a73e5`: axis, glove/skate/helmet misses, wrong-colour, IoU, against run 1 and against that commit. 306's skate misses stay 0. 290 is called out on its own, because run 1 is ahead there on both misses and colour (1 miss, 0.246 / 0.772 against 4 misses, 0.666 / 0.410).
+## 3. Black tape, and a stick that lies with the body
 
-**Effort.** Small. The search is the same shape as `_hold_colour`. The sleeve axis is a new measurement on masks that already exist.
+**Goal.** Tape on 306 is black. In the yaw-90 view the shaft lies along the body, not up in the air.
 
-**Risk.** Eight drawings of one step are not one arm pose. The shared pose will miss a glove on a facing that was drawn differently. Report that facing. Do not fit the facing on its own.
+**Method.** Tape uses index 0, the index main names as stick tape. The white tip on the round A viewer is index 1 and comes off the blade. The shaft still comes from index 136, and the point nearest the glove is still the glove. Depth changes along the shaft so the 3D shaft is the spine direction (`tmpl.joints` spine). The toe follows that plane. The parametric toe `(sin sba, 0, cos sba)` stays in the horizontal plane today; it is rebuilt in the shaft plane. If the sprite's shaft does not lie on the projected spine, report the gap in pixels. Do not go back to one depth to hide that gap.
 
-## 5. The loop
+**Check.** Tape and shaft are zones in the 2 px test: on 306 and 25 their 95th percentile and maximum are at most 2 px, the tape index is 0, and no stick pixel is index 1. Yaw 90: the shaft's angle to the spine is under 15°. The toe does not take skate-blade indices 8, 11, 17, 28, 30, 31. Viewer `docs/tilt/frame_306_viewer.png` replaced. Joint misses stay in the comparison column.
 
-**Goal.** Three rounds of: fit the shape, shift the wrap, compare to the sprite, keep the change only when the checks move the right way.
+**Effort.** Small. `fit_joints95.solve_stick`, the toe in `tmpl.joints`, the tape index in `zones95.py`.
 
-**Method.** Round A is steps 1 and 2 with the pose frozen at `572a73e5`. Round B is steps 3 and 4, then a re-score. Round C shifts only the wrap: seam angle and which template row sits on which band, with the pose frozen, and keeps a shift when the zone-index count falls and the straight-band check still passes. Each round rewrites `docs/tilt/` for frames 25, 184, 290, 304, 306 and 314, plus the yaw-90 viewer of 306, and adds one row to the mean table in `CONSISTENCY.md`.
+**Risk.** Index 136 on the neck is not a stick. Keep the test that the shaft is off the body. A north view of a lie hides the difference between "along the body" and "vertical"; the yaw-90 angle is the check that matters.
 
-A round that improves a sheet and worsens the 18-frame wrong-colour past run 1's gap without cutting joint misses is kept only with both numbers printed. The pose from run 1 stays in the table.
+## 4. A shading pass on the texture
 
-**Check.** After round C the zone-index count is below the round A count, the straight-band check still passes, glove/skate/helmet misses are at or under the `572a73e5` mean of 1.39, and frame 306 still has both ankles on skate pixels. Shaft coverage and the 306 spine angle from step 3 are in the same table.
+**Goal.** Light, medium and dark of a zone are a layer on the texture, taken from the sprite, and they show on the model.
 
-**Effort.** Medium, almost all of it in the sheets and the three re-scores. The fitters from steps 3 and 4 are what the rounds call.
+**Method.** Keep the flat template as the colour. Write a second image, same 54×32 grid, same occupancy: each drawn texel stores the ramp step (light, medium, dark) of its zone. The step comes from the sprite pixels of that zone, counted around the body on the facings that show it. Where the sprite uses only the medium, the layer says medium. The mesh samples colour from the template and the step from this layer. The world-up normal no longer picks the index. `abdul_palette_complete.act` still supplies the RGB. Team recolours swap the ramp in zone space, then the palette.
 
-**Risk.** Chasing one frame's colour will move a shared lying pose off the other seven facings. The accept test is the eight-facing miss count plus the mean, never one sprite.
+**Check.** The shade image has 0 occupancy difference against the template. Shade boundaries are the third layer of the 2 px test: on 25 and 306, each ramp step the sprite actually draws has 95th percentile and maximum at most 2 px. A step the sprite does not use is absent. The nine-class score is printed beside it and is not the accept test.
 
-## 6. Shape the equipment (after round C)
+**Effort.** Medium. One image next to `sprite-textures/templates/derived/`, sampled in the viewer and in `paint_idx`.
 
-**Goal.** The skater's helmet, skates and gloves read as that equipment. The goalie's stick, mask, trapper, blocker and pads read as that equipment. The pose, the zone ids and the straight wrap stay.
+**Risk.** Mixing a shade step with a different stripe row puts 168 and 169 back into one ring. Step 2 decides which indices are rows. This step only shades inside a row.
 
-**Method.** Replace the ellipsoid or plain tube for each of those parts. A helmet is a shell with a face opening and a crown, not a ball. A skate is a boot, a holder and a blade, three pieces on the existing ankle. A glove is a cuff plus a padded hand, on the existing wrist. A goalie stick is a wide paddle on the shaft the skater stick already uses. A mask, a trapper, a blocker and a leg pad are new surfaces on the goalie joints `joints95` already places (mask on the head, blocker and catcher at the wrists, pad tops at the hip and knee). Each new piece is a box or a straight extrusion. Its UV is linear, the same rule as step 2, sampled from that part's rectangle in `abdul_layout_v4_template.png`. No new texels. The goalie surfaces live beside the skater template so a skater fit cannot grow pads.
+## 5. Arms from the overlay, one pose
 
-**Check.** The nine-class wrong-colour and IoU on the 18 skater frames stay at the round A numbers, or the change is printed beside them. Blade pixels still land on blade indices, the boot on black skate pixels, the glove on the black hand. A new sheet for one upright frame and for frame 306 shows the helmet opening, the skate holder and the glove cuff. Goalie frames 407 and 419 leave "no model" only when those four parts exist, and their IoU is reported on its own, not inside the skater mean. The straight-band check still passes.
+**Goal.** The elbow sits on the bend in the sleeve, on every facing of the step. The glove stays on the black hand of that side.
 
-**Effort.** Large. New surfaces in `tmpl.py` for the skater pieces, and a separate goalie build so the skater radii cannot move. The mask uses sock colours on 95 PC; the `mask` sub-zone stays the authority.
+**Method.** Fit the shared base so that a 2 px screen warp can finish the job. The loss is the boundary deviation of upper arm, arm stripes and forearm, summed over all eight facings, after the per-frame warp has done its 2 px. A trial that moves a glove, skate or helmet off its pixels by more than 2 px is refused. The upper arm stays within 40° of the sleeve axis so one view cannot raise it. The warp then takes the last 2 px on each control frame and does not change depth. Upright steps may leave the run-1 angles only when the post-warp deviation falls and the nine-class mean stays inside the old gate (wrong-colour up by at most 0.02, IoU down by at most 0.02).
 
-**Risk.** A shaped glove that is larger than the ellipsoid covers a different set of pixels and can add a glove miss. Keep the joint on the black hand. A goalie pad that shares the pants class will move the skater score; keep it out of `tmpl.build`.
+**Check.** Every control frame passes the 2 px test on the arm zones, shape included. The table lists, per frame, the post-warp 95th and max, the size of the warp (it must be ≤ 2 px), glove/skate/helmet misses, wrong-colour and IoU. Frame 306 stays face down with skates on. 290 is called out when run 1 is still ahead on misses and on colour. A facing that passes only because the warp used the full 2 px is printed, and it does not get its own angles.
 
-## Out of this pass
+**Effort.** Medium. Same search shape as the current arm nudge. The new term is the overlay, which step 1 makes cheap to recompute.
 
-Genesis and SNES expansion. Editing any frame, pixel or tag. Treating a generated atlas as the texture. Fitting one facing on its own. Rounds B and C (the stick plane, the elbow search, and wrap shifts) are not started.
+**Risk.** The eight drawings are not one arm pose. Report the facing that misses. Do not give that facing its own angles.
+
+## 6. Wrap shift, then equipment
+
+**Goal.** After the bands and the shade match the sprite, small seam shifts are allowed. Then the equipment gets a real shape.
+
+**Method.** Round C shifts only the seam angle and which template row sits on a band, pose frozen. Keep a shift when overlay coverage rises and the straight-band check still passes. Then replace the plain shapes. A helmet is a shell with a face opening. A skate is a boot, a holder and a blade on the existing ankle. A glove is a cuff and a padded hand on the existing wrist. A goalie stick is a wide paddle. A mask, a trapper, a blocker and a leg pad are new surfaces on the joints `joints95` already places. Each piece is a box or a straight extrusion, UV linear, sampled from that part's rectangle in the v4 template. No new texels. Goalie surfaces live beside the skater build so a skater fit cannot grow pads.
+
+**Check.** The control set still passes the 2 px test after the new surfaces, including the helmet opening, the skate holder and the glove cuff as their own zones. Nine-class numbers are printed beside that. Goalie frames 407 and 419 are scored on their own, with the same 2 px rule, and stay out of the skater mean. Names for those parts come from main's `colour_zone_map.json` (below), not from the copy on this branch.
+
+**Effort.** The wrap shift is small. The shapes are large.
+
+**Risk.** A bigger glove covers different pixels and can add a glove miss. The overlay coverage, not the nine-class score, decides. A goalie pad that shares the pants class would move the skater score; it stays out of `tmpl.build`.
+
+## 7. Colour expansion, after the model holds
+
+Start this only when the five overlays meet steps 2–5. The source of zone names and of the console map is `colour_zone_map.json` on main (`c93edeca`, pull request 289), which this branch does not have yet. Read it from main. Do not edit it here. Index 0 is stick tape as well as skates and gloves. Indices 144–152 carry blocker and catching glove beside the arm zones. 164 is pads. 184–189 carry the goalie mask beside the sock stripes. 94G index 33 is skate blade, goalie pads and goalie mask. 94G index 34 is skates, gloves, catching glove and blocker.
+
+Generated sprites are new files under `docs/tilt/expand/`. They are not written into `frames/` and they do not change tags.
+
+**94G to 95 PC.** One Genesis index is several PC zones. Project a linked 94G pixel onto the posed mesh and take the zone id. The shade step comes from the shade layer of that zone. Where the frame has no mesh, count the row along the body axis, not up the screen. Check: on the held-out pixels in `data/genesis_stripes_ml.json`, pants-stripe recall above 0.164, arm-stripe recall above 0.287, waist recall above 0.498. Those are the current learned numbers. Print yoke too (inner recall 0.741) so a gain on the limbs is not a loss on the yoke.
+
+**95 PC to Genesis.** This direction is the map `pc_to_genesis`: many PC zones collapse to one console zone. Look up the console field. The mesh is not asked to invent a Genesis index. Check: on linked frames, every PC pixel's Genesis index equals that field, and pixels whose console field is empty are listed, not guessed.
+
+**SNES to 95 PC style.** Use `reverse_priority` so each SNES zone becomes one PC zone, then the shade layer of that zone. Shared frames that have a 95 PC twin are the check: the expanded sprite's zone counts against the twin. Exclusives (the 208-frame 94S set) are a separate table. They need a pose, or a body-axis row count, before a stripe is assigned. A frame with no pose is reported as skipped.
+
+**Check for the phase.** A generated frame has no hand drawing to warp to, so it is accepted by construction from a base that already passes the control set. On a linked pair that does have a target sprite, the same 2 px boundary test is the number, and the old recalls stay beside it: pants-stripe above 0.164, arm-stripe above 0.287, waist above 0.498. A sheet of one linked pair per direction, overlay, at most 1000 px. Human tags on both games stay the facing, the orientation and the class. The control warps are not applied to these frames.
+
+**Effort.** Large, and only after steps 1–6. The map and the mesh exist. The new part is the projection and the three reports.
+
+**Risk.** Expanding before the waist rings sit on the sprite copies the round A bands into 94G. That is why this step is last. A goalie pixel whose PC index is also an arm stripe (144–152) follows the goalie name when the frame is class goalie, and the arm name otherwise. The class tag is the switch.
+
+## Order
+
+1 first, so every later step is scored with the 2 px boundary test. Then 2 and 4 together (rows first, shade inside a row). 3 as soon as the overlay exists, because the vertical stick is already identified. 5 fits the shared base and only then applies the per-frame warp. 6 after 5. 7 last, from the base alone.
+
+## Out of this plan
+
+Editing any frame, pixel or tag. Giving a facing its own pose, or a warp bigger than 2 px. Using a generated atlas as the wrap. Copying control warps onto a generated frame. Treating wrong-colour or IoU as proof that a stripe or an elbow is within 2 px.
