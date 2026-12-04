@@ -1737,7 +1737,7 @@ is slow enough. The test is puck speed squared (`puckvx`^2 + `puckvy`^2) against
 |---|---|---|---|
 | `limit` | 350 x `stickhand` + `$32C8` (13000); no `stickhand` term after a shot (`sf2shot`) | 700 x `stickhand` + `$2710` (10000), + `$0BB8` (3000) for a goalie or the pass receiver; no `stickhand` term after a shot | 700 x `stickhand` + `$32C8` (13000); no `stickhand` term when `gmode2` bit 4 is set (the C name; the same bit as `sf2shot` is assumed, not proved) |
 | Too fast | `nopuck` 8, `SFXstdef`, `deflect` | skater: if the stick distance squared is `$25` or more the puck passes; else `nopuck` 8 and the deflect; goalie: always the deflect | `nopuck` 8, sfx `99h`, `deflect`; but the pass receiver (`passplayer`) still catches on `randomd0(2)` |
-| In an animation that cannot catch | see below | see below | `SPAblockleft` to `SPAblockknee` cannot catch |
+| In an animation that cannot catch | none: `puckstick` tests no `SPA` for the catch (the only animation reads are `SPAnum` >= `$18` for a one-timer and `SPAgdive` for the goalie `temp5`) | none (no `SPA` test in `puckstick.asm`) | `SPAblockleft` to `SPAblockknee` (`$13C5`-`$14AD`, the shot-block dives) cannot catch; the consoles have no `SPAblock*` animations at all |
 | After the catch | `puckc` = the player, pass and shot direction modes cleared, pad given to him (`.setd0player`); a goalie gets `temp5` `$8C` (5 after a dive) | same through `puckglue.asm` | `puckvz` = 0, `puckglue`; a goalie keeps it below z 8 and quarters the velocity |
 
 The 95 PC and 94S `stickhand` factor is 700, 94G's is 350, so the same `stickhand` byte catches a faster puck in 94S and 95 PC
