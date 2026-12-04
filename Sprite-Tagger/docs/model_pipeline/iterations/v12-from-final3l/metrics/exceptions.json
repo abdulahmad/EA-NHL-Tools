@@ -1,0 +1,630 @@
+[
+ {
+  "frame": 381,
+  "why": "crest had 2 pieces; kept the largest"
+ },
+ {
+  "frame": 382,
+  "why": "crest had 2 pieces; kept the largest"
+ },
+ {
+  "frame": 539,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 539,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 540,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 541,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 542,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 543,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 543,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 544,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 545,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 545,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 545,
+  "why": "facing E chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 546,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 546,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 546,
+  "why": "facing E chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 547,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 547,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 547,
+  "why": "facing E chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 548,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 548,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 549,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 549,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 550,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 550,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 551,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 552,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 552,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 553,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 553,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 554,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 555,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 555,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 556,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 557,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 557,
+  "why": "facing W chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 558,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 558,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 559,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 559,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 560,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 561,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 561,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 562,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 658,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 659,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 660,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 661,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 662,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 662,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 662,
+  "why": "facing E crest would be 3 px; left the jersey"
+ },
+ {
+  "frame": 663,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 663,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 663,
+  "why": "facing E chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 664,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 664,
+  "why": "crest had 2 pieces; kept the largest"
+ },
+ {
+  "frame": 665,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 665,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 666,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 666,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 667,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 667,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 668,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 668,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 669,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 670,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 670,
+  "why": "facing W chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 671,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 672,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 673,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 673,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 674,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 675,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 675,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 676,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 677,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 678,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 678,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 679,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 679,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 680,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 680,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 681,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 682,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 682,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 683,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 683,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 683,
+  "why": "facing E chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 684,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 684,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 684,
+  "why": "facing E crest would be 4 px; left the jersey"
+ },
+ {
+  "frame": 685,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 686,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 686,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 687,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 687,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 688,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 688,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 689,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 689,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 690,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 691,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 691,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 692,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 693,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 694,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 694,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 695,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 695,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 696,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 696,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 697,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 698,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 698,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 698,
+  "why": "facing W chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 699,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 699,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 700,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 700,
+  "why": "facing W chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 701,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 701,
+  "why": "facing W chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 702,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 703,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 703,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 704,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 704,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 704,
+  "why": "facing NW chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 705,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 705,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 706,
+  "why": "goalie right arm has no arm_stripe_R part; not invented"
+ },
+ {
+  "frame": 706,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 707,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 708,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 709,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 710,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 711,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 712,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 713,
+  "why": "goalie has no pad_L/pad_R label; pads not invented"
+ },
+ {
+  "frame": 735,
+  "why": "facing W chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 741,
+  "why": "facing N crest would be 5 px; left the jersey"
+ },
+ {
+  "frame": 752,
+  "why": "facing W crest would be 3 px; left the jersey"
+ },
+ {
+  "frame": 761,
+  "why": "facing E chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 768,
+  "why": "facing W crest would be 4 px; left the jersey"
+ },
+ {
+  "frame": 769,
+  "why": "facing W chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 777,
+  "why": "facing E chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 784,
+  "why": "facing W crest would be 3 px; left the jersey"
+ },
+ {
+  "frame": 785,
+  "why": "facing W chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 793,
+  "why": "facing E chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 801,
+  "why": "facing W crest would be 0 px; left the jersey"
+ },
+ {
+  "frame": 806,
+  "why": "facing W chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 807,
+  "why": "facing W chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 808,
+  "why": "facing W chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 809,
+  "why": "crest had 2 pieces; kept the largest"
+ },
+ {
+  "frame": 821,
+  "why": "crest had 2 pieces; kept the largest"
+ },
+ {
+  "frame": 822,
+  "why": "facing E chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 824,
+  "why": "facing E chest under the collar is covered; crest not invented"
+ },
+ {
+  "frame": 836,
+  "why": "facing W crest would be 4 px; left the jersey"
+ }
+]

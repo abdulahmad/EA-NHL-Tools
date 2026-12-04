@@ -1,0 +1,1640 @@
+[
+ {
+  "frame": 381,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.621, final3l vs_pc 0.294; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6206,
+  "final3l_vs_pc": 0.2944,
+  "candidate_vs_pc": 0.2944
+ },
+ {
+  "frame": 382,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.679, final3l vs_pc 0.171; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.679,
+  "final3l_vs_pc": 0.171,
+  "candidate_vs_pc": 0.1762
+ },
+ {
+  "frame": 383,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (n-1 body IoU 0.430, final3l vs_pc 0.192; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.4301,
+  "final3l_vs_pc": 0.1917,
+  "candidate_vs_pc": 0.2333
+ },
+ {
+  "frame": 539,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.4789 < final3l 0.7169",
+  "changed": 0,
+  "iou": 0.867,
+  "final3l_vs_pc": 0.7169,
+  "candidate_vs_pc": 0.4789
+ },
+ {
+  "frame": 540,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.5274 < final3l 0.7464",
+  "changed": 0,
+  "iou": 0.9425,
+  "final3l_vs_pc": 0.7464,
+  "candidate_vs_pc": 0.5274
+ },
+ {
+  "frame": 541,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.5030 < final3l 0.7113",
+  "changed": 0,
+  "iou": 0.8904,
+  "final3l_vs_pc": 0.7113,
+  "candidate_vs_pc": 0.503
+ },
+ {
+  "frame": 542,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.4644 < final3l 0.6687",
+  "changed": 0,
+  "iou": 0.8555,
+  "final3l_vs_pc": 0.6687,
+  "candidate_vs_pc": 0.4644
+ },
+ {
+  "frame": 543,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.5519 < final3l 0.7418",
+  "changed": 0,
+  "iou": 0.9186,
+  "final3l_vs_pc": 0.7418,
+  "candidate_vs_pc": 0.5519
+ },
+ {
+  "frame": 544,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.883, final3l vs_pc 0.460; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.8829,
+  "final3l_vs_pc": 0.4596,
+  "candidate_vs_pc": 0.3571
+ },
+ {
+  "frame": 545,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.5911 < final3l 0.7182",
+  "changed": 0,
+  "iou": 0.9481,
+  "final3l_vs_pc": 0.7182,
+  "candidate_vs_pc": 0.5911
+ },
+ {
+  "frame": 546,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.6207 < final3l 0.7655",
+  "changed": 0,
+  "iou": 0.9349,
+  "final3l_vs_pc": 0.7655,
+  "candidate_vs_pc": 0.6207
+ },
+ {
+  "frame": 547,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.5822 < final3l 0.6918",
+  "changed": 0,
+  "iou": 0.9291,
+  "final3l_vs_pc": 0.6918,
+  "candidate_vs_pc": 0.5822
+ },
+ {
+  "frame": 548,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.5000 < final3l 0.5058",
+  "changed": 0,
+  "iou": 0.9,
+  "final3l_vs_pc": 0.5058,
+  "candidate_vs_pc": 0.5
+ },
+ {
+  "frame": 549,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.5760 < final3l 0.6228",
+  "changed": 0,
+  "iou": 0.9033,
+  "final3l_vs_pc": 0.6228,
+  "candidate_vs_pc": 0.576
+ },
+ {
+  "frame": 550,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.874, final3l vs_pc 0.461; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.8736,
+  "final3l_vs_pc": 0.4613,
+  "candidate_vs_pc": 0.4345
+ },
+ {
+  "frame": 551,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.4896 < final3l 0.5518",
+  "changed": 0,
+  "iou": 0.8899,
+  "final3l_vs_pc": 0.5518,
+  "candidate_vs_pc": 0.4896
+ },
+ {
+  "frame": 552,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.6055 < final3l 0.6948",
+  "changed": 0,
+  "iou": 0.9231,
+  "final3l_vs_pc": 0.6948,
+  "candidate_vs_pc": 0.6055
+ },
+ {
+  "frame": 553,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.5293 < final3l 0.5394",
+  "changed": 0,
+  "iou": 0.9303,
+  "final3l_vs_pc": 0.5394,
+  "candidate_vs_pc": 0.5293
+ },
+ {
+  "frame": 554,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.5556 < final3l 0.7083",
+  "changed": 0,
+  "iou": 0.8689,
+  "final3l_vs_pc": 0.7083,
+  "candidate_vs_pc": 0.5556
+ },
+ {
+  "frame": 555,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.6711 < final3l 0.6950",
+  "changed": 0,
+  "iou": 0.9387,
+  "final3l_vs_pc": 0.695,
+  "candidate_vs_pc": 0.6711
+ },
+ {
+  "frame": 556,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.4931 < final3l 0.6288",
+  "changed": 0,
+  "iou": 0.8737,
+  "final3l_vs_pc": 0.6288,
+  "candidate_vs_pc": 0.4931
+ },
+ {
+  "frame": 557,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.4811 < final3l 0.5086",
+  "changed": 0,
+  "iou": 0.8875,
+  "final3l_vs_pc": 0.5086,
+  "candidate_vs_pc": 0.4811
+ },
+ {
+  "frame": 558,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.4476 < final3l 0.5175",
+  "changed": 0,
+  "iou": 0.8762,
+  "final3l_vs_pc": 0.5175,
+  "candidate_vs_pc": 0.4476
+ },
+ {
+  "frame": 559,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.628, final3l vs_pc 0.211; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.628,
+  "final3l_vs_pc": 0.2111,
+  "candidate_vs_pc": 0.191
+ },
+ {
+  "frame": 560,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.5030 < final3l 0.7651",
+  "changed": 0,
+  "iou": 0.8908,
+  "final3l_vs_pc": 0.7651,
+  "candidate_vs_pc": 0.503
+ },
+ {
+  "frame": 561,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.4587 < final3l 0.7492",
+  "changed": 0,
+  "iou": 0.8789,
+  "final3l_vs_pc": 0.7492,
+  "candidate_vs_pc": 0.4587
+ },
+ {
+  "frame": 562,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.894, final3l vs_pc 0.468; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.8939,
+  "final3l_vs_pc": 0.4681,
+  "candidate_vs_pc": 0.3617
+ },
+ {
+  "frame": 658,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.4121 < final3l 0.5911",
+  "changed": 0,
+  "iou": 0.7849,
+  "final3l_vs_pc": 0.5911,
+  "candidate_vs_pc": 0.4121
+ },
+ {
+  "frame": 659,
+  "source": "genesis_locs",
+  "reason": "kept final3l: map vs_pc 0.3806 < final3l 0.5452",
+  "changed": 0,
+  "iou": 0.7097,
+  "final3l_vs_pc": 0.5452,
+  "candidate_vs_pc": 0.3806
+ },
+ {
+  "frame": 660,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.735, final3l vs_pc 0.358; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7349,
+  "final3l_vs_pc": 0.3577,
+  "candidate_vs_pc": 0.292
+ },
+ {
+  "frame": 661,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.740, final3l vs_pc 0.354; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7397,
+  "final3l_vs_pc": 0.3542,
+  "candidate_vs_pc": 0.2571
+ },
+ {
+  "frame": 662,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.704, final3l vs_pc 0.242; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7039,
+  "final3l_vs_pc": 0.2421,
+  "candidate_vs_pc": 0.2302
+ },
+ {
+  "frame": 663,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.704, final3l vs_pc 0.031; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7045,
+  "final3l_vs_pc": 0.031,
+  "candidate_vs_pc": 0.0265
+ },
+ {
+  "frame": 664,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.687, final3l vs_pc 0.161; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6869,
+  "final3l_vs_pc": 0.1612,
+  "candidate_vs_pc": 0.1546
+ },
+ {
+  "frame": 665,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (n-1 body IoU 0.692, final3l vs_pc 0.000; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6916,
+  "final3l_vs_pc": 0.0,
+  "candidate_vs_pc": 0.0
+ },
+ {
+  "frame": 666,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.656, final3l vs_pc 0.222; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6565,
+  "final3l_vs_pc": 0.2222,
+  "candidate_vs_pc": 0.1961
+ },
+ {
+  "frame": 667,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.577, final3l vs_pc 0.060; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5769,
+  "final3l_vs_pc": 0.0595,
+  "candidate_vs_pc": 0.0595
+ },
+ {
+  "frame": 668,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.811, final3l vs_pc 0.278; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.811,
+  "final3l_vs_pc": 0.2776,
+  "candidate_vs_pc": 0.2713
+ },
+ {
+  "frame": 669,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.701, final3l vs_pc 0.255; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7015,
+  "final3l_vs_pc": 0.2548,
+  "candidate_vs_pc": 0.2357
+ },
+ {
+  "frame": 670,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.749, final3l vs_pc 0.484; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7485,
+  "final3l_vs_pc": 0.4835,
+  "candidate_vs_pc": 0.4176
+ },
+ {
+  "frame": 671,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.676, final3l vs_pc 0.040; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6755,
+  "final3l_vs_pc": 0.0403,
+  "candidate_vs_pc": 0.0403
+ },
+ {
+  "frame": 672,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.4429 < final3l 0.5571",
+  "changed": 0,
+  "iou": 0.7542,
+  "final3l_vs_pc": 0.5571,
+  "candidate_vs_pc": 0.4429
+ },
+ {
+  "frame": 673,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.622, final3l vs_pc 0.267; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6224,
+  "final3l_vs_pc": 0.2674,
+  "candidate_vs_pc": 0.2519
+ },
+ {
+  "frame": 674,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.4413 < final3l 0.6762",
+  "changed": 0,
+  "iou": 0.8191,
+  "final3l_vs_pc": 0.6762,
+  "candidate_vs_pc": 0.4413
+ },
+ {
+  "frame": 675,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.6095 < final3l 0.8580",
+  "changed": 0,
+  "iou": 0.8961,
+  "final3l_vs_pc": 0.858,
+  "candidate_vs_pc": 0.6095
+ },
+ {
+  "frame": 676,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (n-1 body IoU 0.575, final3l vs_pc 0.009; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5753,
+  "final3l_vs_pc": 0.0087,
+  "candidate_vs_pc": 0.0087
+ },
+ {
+  "frame": 677,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.692, final3l vs_pc 0.313; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6921,
+  "final3l_vs_pc": 0.3127,
+  "candidate_vs_pc": 0.2899
+ },
+ {
+  "frame": 678,
+  "source": "genesis_locs",
+  "reason": "kept final3l: map vs_pc 0.3913 < final3l 0.5485",
+  "changed": 0,
+  "iou": 0.7391,
+  "final3l_vs_pc": 0.5485,
+  "candidate_vs_pc": 0.3913
+ },
+ {
+  "frame": 679,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.4230 < final3l 0.5705",
+  "changed": 0,
+  "iou": 0.7971,
+  "final3l_vs_pc": 0.5705,
+  "candidate_vs_pc": 0.423
+ },
+ {
+  "frame": 680,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.696, final3l vs_pc 0.284; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6958,
+  "final3l_vs_pc": 0.2835,
+  "candidate_vs_pc": 0.2031
+ },
+ {
+  "frame": 681,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (n-1 body IoU 0.644, final3l vs_pc 0.029; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6436,
+  "final3l_vs_pc": 0.0287,
+  "candidate_vs_pc": 0.0191
+ },
+ {
+  "frame": 682,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.587, final3l vs_pc 0.093; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5874,
+  "final3l_vs_pc": 0.0933,
+  "candidate_vs_pc": 0.1062
+ },
+ {
+  "frame": 683,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.605, final3l vs_pc 0.274; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6047,
+  "final3l_vs_pc": 0.2736,
+  "candidate_vs_pc": 0.2783
+ },
+ {
+  "frame": 684,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.747, final3l vs_pc 0.151; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7475,
+  "final3l_vs_pc": 0.1509,
+  "candidate_vs_pc": 0.1724
+ },
+ {
+  "frame": 685,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.4177 < final3l 0.6707",
+  "changed": 0,
+  "iou": 0.7732,
+  "final3l_vs_pc": 0.6707,
+  "candidate_vs_pc": 0.4177
+ },
+ {
+  "frame": 686,
+  "source": "genesis_locs",
+  "reason": "kept final3l: map vs_pc 0.5663 < final3l 0.5950",
+  "changed": 0,
+  "iou": 0.7731,
+  "final3l_vs_pc": 0.595,
+  "candidate_vs_pc": 0.5663
+ },
+ {
+  "frame": 687,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.693, final3l vs_pc 0.175; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6933,
+  "final3l_vs_pc": 0.1747,
+  "candidate_vs_pc": 0.1507
+ },
+ {
+  "frame": 688,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.639, final3l vs_pc 0.226; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6394,
+  "final3l_vs_pc": 0.2263,
+  "candidate_vs_pc": 0.219
+ },
+ {
+  "frame": 689,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.673, final3l vs_pc 0.270; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6725,
+  "final3l_vs_pc": 0.2702,
+  "candidate_vs_pc": 0.2742
+ },
+ {
+  "frame": 690,
+  "source": "genesis_locs",
+  "reason": "kept final3l: map vs_pc 0.5976 < final3l 0.6829",
+  "changed": 0,
+  "iou": 0.808,
+  "final3l_vs_pc": 0.6829,
+  "candidate_vs_pc": 0.5976
+ },
+ {
+  "frame": 691,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.625, final3l vs_pc 0.168; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.625,
+  "final3l_vs_pc": 0.1677,
+  "candidate_vs_pc": 0.1516
+ },
+ {
+  "frame": 692,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.647, final3l vs_pc 0.218; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6468,
+  "final3l_vs_pc": 0.2177,
+  "candidate_vs_pc": 0.2114
+ },
+ {
+  "frame": 693,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.588, final3l vs_pc 0.201; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.588,
+  "final3l_vs_pc": 0.2015,
+  "candidate_vs_pc": 0.2234
+ },
+ {
+  "frame": 694,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.641, final3l vs_pc 0.197; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6413,
+  "final3l_vs_pc": 0.1971,
+  "candidate_vs_pc": 0.2007
+ },
+ {
+  "frame": 695,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.627, final3l vs_pc 0.181; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6267,
+  "final3l_vs_pc": 0.1815,
+  "candidate_vs_pc": 0.1895
+ },
+ {
+  "frame": 696,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.618, final3l vs_pc 0.017; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6181,
+  "final3l_vs_pc": 0.0172,
+  "candidate_vs_pc": 0.0172
+ },
+ {
+  "frame": 697,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.786, final3l vs_pc 0.169; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7855,
+  "final3l_vs_pc": 0.1693,
+  "candidate_vs_pc": 0.131
+ },
+ {
+  "frame": 698,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.760, final3l vs_pc 0.164; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7597,
+  "final3l_vs_pc": 0.1643,
+  "candidate_vs_pc": 0.1932
+ },
+ {
+  "frame": 699,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.4194 < final3l 0.5726",
+  "changed": 0,
+  "iou": 0.7657,
+  "final3l_vs_pc": 0.5726,
+  "candidate_vs_pc": 0.4194
+ },
+ {
+  "frame": 700,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.588, final3l vs_pc 0.260; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5882,
+  "final3l_vs_pc": 0.2603,
+  "candidate_vs_pc": 0.2603
+ },
+ {
+  "frame": 701,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.584, final3l vs_pc 0.245; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5836,
+  "final3l_vs_pc": 0.2446,
+  "candidate_vs_pc": 0.2618
+ },
+ {
+  "frame": 702,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.707, final3l vs_pc 0.306; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7074,
+  "final3l_vs_pc": 0.3063,
+  "candidate_vs_pc": 0.2325
+ },
+ {
+  "frame": 703,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.4297 < final3l 0.5742",
+  "changed": 0,
+  "iou": 0.7508,
+  "final3l_vs_pc": 0.5742,
+  "candidate_vs_pc": 0.4297
+ },
+ {
+  "frame": 704,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.5446 < final3l 0.6462",
+  "changed": 0,
+  "iou": 0.7747,
+  "final3l_vs_pc": 0.6462,
+  "candidate_vs_pc": 0.5446
+ },
+ {
+  "frame": 705,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.661, final3l vs_pc 0.087; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6612,
+  "final3l_vs_pc": 0.0868,
+  "candidate_vs_pc": 0.0642
+ },
+ {
+  "frame": 706,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.641, final3l vs_pc 0.486; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6408,
+  "final3l_vs_pc": 0.4859,
+  "candidate_vs_pc": 0.338
+ },
+ {
+  "frame": 707,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.605, final3l vs_pc 0.379; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6046,
+  "final3l_vs_pc": 0.379,
+  "candidate_vs_pc": 0.328
+ },
+ {
+  "frame": 708,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.632, final3l vs_pc 0.407; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6318,
+  "final3l_vs_pc": 0.4073,
+  "candidate_vs_pc": 0.2682
+ },
+ {
+  "frame": 709,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (n-1 body IoU 0.110, final3l vs_pc 0.000; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.1098,
+  "final3l_vs_pc": 0.0,
+  "candidate_vs_pc": 0.0
+ },
+ {
+  "frame": 710,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.751, final3l vs_pc 0.165; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7512,
+  "final3l_vs_pc": 0.1646,
+  "candidate_vs_pc": 0.1646
+ },
+ {
+  "frame": 711,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.483, final3l vs_pc 0.000; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.4833,
+  "final3l_vs_pc": 0.0,
+  "candidate_vs_pc": 0.0
+ },
+ {
+  "frame": 712,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.585, final3l vs_pc 0.077; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5845,
+  "final3l_vs_pc": 0.0769,
+  "candidate_vs_pc": 0.0769
+ },
+ {
+  "frame": 713,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.705, final3l vs_pc 0.024; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7045,
+  "final3l_vs_pc": 0.0239,
+  "candidate_vs_pc": 0.0239
+ },
+ {
+  "frame": 714,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.650, final3l vs_pc 0.466; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6504,
+  "final3l_vs_pc": 0.4661,
+  "candidate_vs_pc": 0.4422
+ },
+ {
+  "frame": 728,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.677, final3l vs_pc 0.317; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6773,
+  "final3l_vs_pc": 0.3173,
+  "candidate_vs_pc": 0.3317
+ },
+ {
+  "frame": 730,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.682, final3l vs_pc 0.350; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6821,
+  "final3l_vs_pc": 0.3498,
+  "candidate_vs_pc": 0.3632
+ },
+ {
+  "frame": 731,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.682, final3l vs_pc 0.224; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6821,
+  "final3l_vs_pc": 0.2244,
+  "candidate_vs_pc": 0.2323
+ },
+ {
+  "frame": 732,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.710, final3l vs_pc 0.254; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7098,
+  "final3l_vs_pc": 0.2537,
+  "candidate_vs_pc": 0.2293
+ },
+ {
+  "frame": 735,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.645, final3l vs_pc 0.265; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6454,
+  "final3l_vs_pc": 0.2655,
+  "candidate_vs_pc": 0.2743
+ },
+ {
+  "frame": 737,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (n-1 body IoU 0.529, final3l vs_pc 0.000; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5292,
+  "final3l_vs_pc": 0.0,
+  "candidate_vs_pc": 0.0
+ },
+ {
+  "frame": 738,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.629, final3l vs_pc 0.326; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6288,
+  "final3l_vs_pc": 0.3262,
+  "candidate_vs_pc": 0.2872
+ },
+ {
+  "frame": 739,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.627, final3l vs_pc 0.308; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6269,
+  "final3l_vs_pc": 0.3083,
+  "candidate_vs_pc": 0.2885
+ },
+ {
+  "frame": 740,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.611, final3l vs_pc 0.271; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6111,
+  "final3l_vs_pc": 0.2713,
+  "candidate_vs_pc": 0.3217
+ },
+ {
+  "frame": 741,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.437, final3l vs_pc 0.077; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.4365,
+  "final3l_vs_pc": 0.0773,
+  "candidate_vs_pc": 0.0676
+ },
+ {
+  "frame": 742,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.593, final3l vs_pc 0.317; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.593,
+  "final3l_vs_pc": 0.317,
+  "candidate_vs_pc": 0.3036
+ },
+ {
+  "frame": 743,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.496, final3l vs_pc 0.236; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.4965,
+  "final3l_vs_pc": 0.2364,
+  "candidate_vs_pc": 0.2409
+ },
+ {
+  "frame": 744,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.565, final3l vs_pc 0.371; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5647,
+  "final3l_vs_pc": 0.371,
+  "candidate_vs_pc": 0.3604
+ },
+ {
+  "frame": 746,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.5657 < final3l 0.6162",
+  "changed": 0,
+  "iou": 0.8353,
+  "final3l_vs_pc": 0.6162,
+  "candidate_vs_pc": 0.5657
+ },
+ {
+  "frame": 747,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.393, final3l vs_pc 0.234; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.3928,
+  "final3l_vs_pc": 0.2335,
+  "candidate_vs_pc": 0.2081
+ },
+ {
+  "frame": 748,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.588, final3l vs_pc 0.327; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5877,
+  "final3l_vs_pc": 0.327,
+  "candidate_vs_pc": 0.3033
+ },
+ {
+  "frame": 749,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.515, final3l vs_pc 0.272; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5152,
+  "final3l_vs_pc": 0.2721,
+  "candidate_vs_pc": 0.2647
+ },
+ {
+  "frame": 750,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.593, final3l vs_pc 0.308; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.593,
+  "final3l_vs_pc": 0.308,
+  "candidate_vs_pc": 0.308
+ },
+ {
+  "frame": 751,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.496, final3l vs_pc 0.191; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.4965,
+  "final3l_vs_pc": 0.1909,
+  "candidate_vs_pc": 0.2
+ },
+ {
+  "frame": 752,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.565, final3l vs_pc 0.382; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5647,
+  "final3l_vs_pc": 0.3816,
+  "candidate_vs_pc": 0.364
+ },
+ {
+  "frame": 754,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.675, final3l vs_pc 0.370; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6747,
+  "final3l_vs_pc": 0.3697,
+  "candidate_vs_pc": 0.3319
+ },
+ {
+  "frame": 755,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.682, final3l vs_pc 0.311; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6815,
+  "final3l_vs_pc": 0.3105,
+  "candidate_vs_pc": 0.3151
+ },
+ {
+  "frame": 756,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.5267 < final3l 0.5556",
+  "changed": 0,
+  "iou": 0.7573,
+  "final3l_vs_pc": 0.5556,
+  "candidate_vs_pc": 0.5267
+ },
+ {
+  "frame": 758,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.549, final3l vs_pc 0.289; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5493,
+  "final3l_vs_pc": 0.2895,
+  "candidate_vs_pc": 0.2895
+ },
+ {
+  "frame": 759,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.703, final3l vs_pc 0.276; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7032,
+  "final3l_vs_pc": 0.276,
+  "candidate_vs_pc": 0.2489
+ },
+ {
+  "frame": 760,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.539, final3l vs_pc 0.333; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5389,
+  "final3l_vs_pc": 0.3333,
+  "candidate_vs_pc": 0.2692
+ },
+ {
+  "frame": 761,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.598, final3l vs_pc 0.029; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5983,
+  "final3l_vs_pc": 0.0289,
+  "candidate_vs_pc": 0.0289
+ },
+ {
+  "frame": 762,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.693, final3l vs_pc 0.186; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6933,
+  "final3l_vs_pc": 0.1857,
+  "candidate_vs_pc": 0.1899
+ },
+ {
+  "frame": 763,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.675, final3l vs_pc 0.197; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6747,
+  "final3l_vs_pc": 0.1972,
+  "candidate_vs_pc": 0.1831
+ },
+ {
+  "frame": 764,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.631, final3l vs_pc 0.345; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6311,
+  "final3l_vs_pc": 0.3448,
+  "candidate_vs_pc": 0.3362
+ },
+ {
+  "frame": 765,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.515, final3l vs_pc 0.272; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5152,
+  "final3l_vs_pc": 0.2721,
+  "candidate_vs_pc": 0.2647
+ },
+ {
+  "frame": 766,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.587, final3l vs_pc 0.390; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5868,
+  "final3l_vs_pc": 0.3899,
+  "candidate_vs_pc": 0.3807
+ },
+ {
+  "frame": 767,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.596, final3l vs_pc 0.239; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5957,
+  "final3l_vs_pc": 0.2386,
+  "candidate_vs_pc": 0.2487
+ },
+ {
+  "frame": 768,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.391, final3l vs_pc 0.065; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.3914,
+  "final3l_vs_pc": 0.0651,
+  "candidate_vs_pc": 0.0769
+ },
+ {
+  "frame": 769,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.604, final3l vs_pc 0.397; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6043,
+  "final3l_vs_pc": 0.3972,
+  "candidate_vs_pc": 0.3693
+ },
+ {
+  "frame": 770,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.611, final3l vs_pc 0.263; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6111,
+  "final3l_vs_pc": 0.2629,
+  "candidate_vs_pc": 0.3319
+ },
+ {
+  "frame": 771,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.692, final3l vs_pc 0.530; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6923,
+  "final3l_vs_pc": 0.5301,
+  "candidate_vs_pc": 0.3655
+ },
+ {
+  "frame": 772,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.5391 < final3l 0.5720",
+  "changed": 0,
+  "iou": 0.7573,
+  "final3l_vs_pc": 0.572,
+  "candidate_vs_pc": 0.5391
+ },
+ {
+  "frame": 773,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.686, final3l vs_pc 0.456; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6855,
+  "final3l_vs_pc": 0.4556,
+  "candidate_vs_pc": 0.4046
+ },
+ {
+  "frame": 774,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.603, final3l vs_pc 0.355; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6029,
+  "final3l_vs_pc": 0.3551,
+  "candidate_vs_pc": 0.3692
+ },
+ {
+  "frame": 775,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (n-1 body IoU 0.544, final3l vs_pc 0.023; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5435,
+  "final3l_vs_pc": 0.0234,
+  "candidate_vs_pc": 0.0234
+ },
+ {
+  "frame": 776,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.565, final3l vs_pc 0.371; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5647,
+  "final3l_vs_pc": 0.371,
+  "candidate_vs_pc": 0.3604
+ },
+ {
+  "frame": 777,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.6189 < final3l 0.6573",
+  "changed": 0,
+  "iou": 0.8306,
+  "final3l_vs_pc": 0.6573,
+  "candidate_vs_pc": 0.6189
+ },
+ {
+  "frame": 778,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (n-1 body IoU 0.587, final3l vs_pc 0.020; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5868,
+  "final3l_vs_pc": 0.0203,
+  "candidate_vs_pc": 0.0203
+ },
+ {
+  "frame": 779,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.420, final3l vs_pc 0.185; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.4203,
+  "final3l_vs_pc": 0.1846,
+  "candidate_vs_pc": 0.1692
+ },
+ {
+  "frame": 780,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.501, final3l vs_pc 0.111; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5013,
+  "final3l_vs_pc": 0.1111,
+  "candidate_vs_pc": 0.0978
+ },
+ {
+  "frame": 781,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.566, final3l vs_pc 0.247; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.566,
+  "final3l_vs_pc": 0.2469,
+  "candidate_vs_pc": 0.2134
+ },
+ {
+  "frame": 782,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.603, final3l vs_pc 0.350; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6029,
+  "final3l_vs_pc": 0.3505,
+  "candidate_vs_pc": 0.3364
+ },
+ {
+  "frame": 783,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.523, final3l vs_pc 0.253; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5228,
+  "final3l_vs_pc": 0.2533,
+  "candidate_vs_pc": 0.2533
+ },
+ {
+  "frame": 784,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.565, final3l vs_pc 0.378; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5647,
+  "final3l_vs_pc": 0.3781,
+  "candidate_vs_pc": 0.3604
+ },
+ {
+  "frame": 785,
+  "source": "gap_npy",
+  "reason": "kept final3l: map vs_pc 0.6195 < final3l 0.6530",
+  "changed": 0,
+  "iou": 0.8253,
+  "final3l_vs_pc": 0.653,
+  "candidate_vs_pc": 0.6195
+ },
+ {
+  "frame": 790,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.587, final3l vs_pc 0.367; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5868,
+  "final3l_vs_pc": 0.367,
+  "candidate_vs_pc": 0.3486
+ },
+ {
+  "frame": 791,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.581, final3l vs_pc 0.242; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.581,
+  "final3l_vs_pc": 0.2423,
+  "candidate_vs_pc": 0.2474
+ },
+ {
+  "frame": 792,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.625, final3l vs_pc 0.385; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.625,
+  "final3l_vs_pc": 0.3849,
+  "candidate_vs_pc": 0.3333
+ },
+ {
+  "frame": 793,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.598, final3l vs_pc 0.029; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5983,
+  "final3l_vs_pc": 0.0289,
+  "candidate_vs_pc": 0.0289
+ },
+ {
+  "frame": 794,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.693, final3l vs_pc 0.190; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6933,
+  "final3l_vs_pc": 0.1899,
+  "candidate_vs_pc": 0.1899
+ },
+ {
+  "frame": 795,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.675, final3l vs_pc 0.207; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6747,
+  "final3l_vs_pc": 0.2066,
+  "candidate_vs_pc": 0.1925
+ },
+ {
+  "frame": 796,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.631, final3l vs_pc 0.345; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6311,
+  "final3l_vs_pc": 0.3448,
+  "candidate_vs_pc": 0.3362
+ },
+ {
+  "frame": 797,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.515, final3l vs_pc 0.268; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5152,
+  "final3l_vs_pc": 0.2684,
+  "candidate_vs_pc": 0.2574
+ },
+ {
+  "frame": 798,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.549, final3l vs_pc 0.305; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5493,
+  "final3l_vs_pc": 0.3053,
+  "candidate_vs_pc": 0.2474
+ },
+ {
+  "frame": 799,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.703, final3l vs_pc 0.281; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7032,
+  "final3l_vs_pc": 0.2805,
+  "candidate_vs_pc": 0.2489
+ },
+ {
+  "frame": 800,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.625, final3l vs_pc 0.393; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.625,
+  "final3l_vs_pc": 0.3929,
+  "candidate_vs_pc": 0.3333
+ },
+ {
+  "frame": 801,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.604, final3l vs_pc 0.397; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6043,
+  "final3l_vs_pc": 0.3972,
+  "candidate_vs_pc": 0.3693
+ },
+ {
+  "frame": 802,
+  "source": "gap_npy",
+  "reason": "not an aligned pair (map body IoU 0.715, final3l vs_pc 0.234; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.7153,
+  "final3l_vs_pc": 0.2341,
+  "candidate_vs_pc": 0.2244
+ },
+ {
+  "frame": 803,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.599, final3l vs_pc 0.400; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5985,
+  "final3l_vs_pc": 0.4,
+  "candidate_vs_pc": 0.3615
+ },
+ {
+  "frame": 804,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (n-1 body IoU 0.503, final3l vs_pc 0.013; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5025,
+  "final3l_vs_pc": 0.0135,
+  "candidate_vs_pc": 0.0135
+ },
+ {
+  "frame": 805,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.565, final3l vs_pc 0.286; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5648,
+  "final3l_vs_pc": 0.2857,
+  "candidate_vs_pc": 0.2703
+ },
+ {
+  "frame": 806,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.512, final3l vs_pc 0.370; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.512,
+  "final3l_vs_pc": 0.3704,
+  "candidate_vs_pc": 0.358
+ },
+ {
+  "frame": 807,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (n-1 body IoU 0.525, final3l vs_pc 0.000; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5253,
+  "final3l_vs_pc": 0.0,
+  "candidate_vs_pc": 0.0
+ },
+ {
+  "frame": 808,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.656, final3l vs_pc 0.284; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6563,
+  "final3l_vs_pc": 0.2836,
+  "candidate_vs_pc": 0.2873
+ },
+ {
+  "frame": 809,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.598, final3l vs_pc 0.463; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5983,
+  "final3l_vs_pc": 0.463,
+  "candidate_vs_pc": 0.4167
+ },
+ {
+  "frame": 810,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.481, final3l vs_pc 0.033; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.4814,
+  "final3l_vs_pc": 0.0326,
+  "candidate_vs_pc": 0.0326
+ },
+ {
+  "frame": 811,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.466, final3l vs_pc 0.060; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.4661,
+  "final3l_vs_pc": 0.0596,
+  "candidate_vs_pc": 0.0681
+ },
+ {
+  "frame": 812,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (n-1 body IoU 0.473, final3l vs_pc 0.021; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.4727,
+  "final3l_vs_pc": 0.0213,
+  "candidate_vs_pc": 0.0213
+ },
+ {
+  "frame": 813,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.549, final3l vs_pc 0.125; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5489,
+  "final3l_vs_pc": 0.125,
+  "candidate_vs_pc": 0.1207
+ },
+ {
+  "frame": 814,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.602, final3l vs_pc 0.371; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6019,
+  "final3l_vs_pc": 0.3707,
+  "candidate_vs_pc": 0.3561
+ },
+ {
+  "frame": 815,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.609, final3l vs_pc 0.469; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6092,
+  "final3l_vs_pc": 0.4688,
+  "candidate_vs_pc": 0.4648
+ },
+ {
+  "frame": 817,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.599, final3l vs_pc 0.350; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5985,
+  "final3l_vs_pc": 0.35,
+  "candidate_vs_pc": 0.3115
+ },
+ {
+  "frame": 818,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (n-1 body IoU 0.461, final3l vs_pc 0.019; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.4607,
+  "final3l_vs_pc": 0.0192,
+  "candidate_vs_pc": 0.0192
+ },
+ {
+  "frame": 819,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.565, final3l vs_pc 0.282; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5648,
+  "final3l_vs_pc": 0.2819,
+  "candidate_vs_pc": 0.2664
+ },
+ {
+  "frame": 820,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.512, final3l vs_pc 0.337; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.512,
+  "final3l_vs_pc": 0.3374,
+  "candidate_vs_pc": 0.321
+ },
+ {
+  "frame": 821,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.454, final3l vs_pc 0.126; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.4543,
+  "final3l_vs_pc": 0.1261,
+  "candidate_vs_pc": 0.1306
+ },
+ {
+  "frame": 822,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.656, final3l vs_pc 0.280; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6563,
+  "final3l_vs_pc": 0.2799,
+  "candidate_vs_pc": 0.2836
+ },
+ {
+  "frame": 823,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.609, final3l vs_pc 0.430; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6092,
+  "final3l_vs_pc": 0.4297,
+  "candidate_vs_pc": 0.4258
+ },
+ {
+  "frame": 824,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.606, final3l vs_pc 0.380; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6062,
+  "final3l_vs_pc": 0.3798,
+  "candidate_vs_pc": 0.3654
+ },
+ {
+  "frame": 825,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.535, final3l vs_pc 0.286; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5351,
+  "final3l_vs_pc": 0.2864,
+  "candidate_vs_pc": 0.2913
+ },
+ {
+  "frame": 826,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.479, final3l vs_pc 0.102; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.4792,
+  "final3l_vs_pc": 0.1024,
+  "candidate_vs_pc": 0.0829
+ },
+ {
+  "frame": 827,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.423, final3l vs_pc 0.281; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.4228,
+  "final3l_vs_pc": 0.2809,
+  "candidate_vs_pc": 0.2584
+ },
+ {
+  "frame": 828,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.569, final3l vs_pc 0.031; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5685,
+  "final3l_vs_pc": 0.0307,
+  "candidate_vs_pc": 0.0351
+ },
+ {
+  "frame": 829,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.319, final3l vs_pc 0.075; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.319,
+  "final3l_vs_pc": 0.0746,
+  "candidate_vs_pc": 0.0821
+ },
+ {
+  "frame": 830,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.604, final3l vs_pc 0.625; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6043,
+  "final3l_vs_pc": 0.625,
+  "candidate_vs_pc": 0.5758
+ },
+ {
+  "frame": 831,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.561, final3l vs_pc 0.335; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5613,
+  "final3l_vs_pc": 0.3349,
+  "candidate_vs_pc": 0.3023
+ },
+ {
+  "frame": 832,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.553, final3l vs_pc 0.291; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5534,
+  "final3l_vs_pc": 0.2907,
+  "candidate_vs_pc": 0.2984
+ },
+ {
+  "frame": 833,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.616, final3l vs_pc 0.253; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.6156,
+  "final3l_vs_pc": 0.2533,
+  "candidate_vs_pc": 0.2576
+ },
+ {
+  "frame": 834,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.461, final3l vs_pc 0.067; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.4611,
+  "final3l_vs_pc": 0.0671,
+  "candidate_vs_pc": 0.0671
+ },
+ {
+  "frame": 835,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.575, final3l vs_pc 0.323; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.575,
+  "final3l_vs_pc": 0.3231,
+  "candidate_vs_pc": 0.3493
+ },
+ {
+  "frame": 836,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.520, final3l vs_pc 0.272; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5197,
+  "final3l_vs_pc": 0.2717,
+  "candidate_vs_pc": 0.2598
+ },
+ {
+  "frame": 837,
+  "source": "genesis_locs",
+  "reason": "not an aligned pair (map body IoU 0.515, final3l vs_pc 0.333; need IoU >= 0.70 and vs_pc >= 0.50)",
+  "changed": 0,
+  "iou": 0.5146,
+  "final3l_vs_pc": 0.3333,
+  "candidate_vs_pc": 0.2947
+ }
+]

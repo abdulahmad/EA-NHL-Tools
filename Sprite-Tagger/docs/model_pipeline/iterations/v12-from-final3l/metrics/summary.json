@@ -1,0 +1,82 @@
+{
+ "base_frames": 182,
+ "accepted": 0,
+ "kept_final3l": 182,
+ "heldout_skaters": 55,
+ "heldout_with_final3l_pixels": 0,
+ "heldout_missing": 55,
+ "align_iou_min": 0.7,
+ "align_vs_pc_min": 0.5,
+ "method": "Family is the zone name with light/medium/dark stripped (palimg ZN), crest as one family, other indices as themselves. Alignment is the translation and mirror that maximises body IoU, shadow 82/88/99 excluded from the body. vs_pc is family equality on overlapping opaque pixels. This is a reconstruction: stripes3d.FL and percolor.aligned_arrays are not in the tree, so this is not a byte-for-byte rerun of the published 0.797.",
+ "published_final3l_vs_pc": 0.797,
+ "published_pixels": 17780,
+ "published_frames": 55,
+ "aligned_frames": 38,
+ "final3l_vs_pc": {
+  "frames": 38,
+  "vs_pc": 0.6449708992540372,
+  "pixels": 12199
+ },
+ "candidate_vs_pc": {
+  "frames": 38,
+  "vs_pc": 0.5192228871218952,
+  "pixels": 12199
+ },
+ "candidate_note": "candidate is the rule edit before the gate. It is not the delivered frame. Delivered v12 is final3l wherever the candidate scored lower.",
+ "v12_vs_pc": {
+  "frames": 38,
+  "vs_pc": 0.6449708992540372,
+  "pixels": 12199
+ },
+ "arm": {
+  "final3l": {
+   "frames": 38,
+   "agree": 0.5641350210970464,
+   "pixels": 2370
+  },
+  "candidate": {
+   "frames": 38,
+   "agree": 0.2970464135021097,
+   "pixels": 2370
+  },
+  "v12": {
+   "frames": 38,
+   "agree": 0.5641350210970464,
+   "pixels": 2370
+  }
+ },
+ "waist": {
+  "final3l": {
+   "frames": 38,
+   "agree": 0.39344262295081966,
+   "pixels": 854
+  },
+  "candidate": {
+   "frames": 38,
+   "agree": 0.3805620608899297,
+   "pixels": 854
+  },
+  "v12": {
+   "frames": 38,
+   "agree": 0.39344262295081966,
+   "pixels": 854
+  }
+ },
+ "sock": {
+  "final3l": {
+   "frames": 38,
+   "agree": 0.5194244604316547,
+   "pixels": 695
+  },
+  "candidate": {
+   "frames": 38,
+   "agree": 0.4762589928057554,
+   "pixels": 695
+  },
+  "v12": {
+   "frames": 38,
+   "agree": 0.5194244604316547,
+   "pixels": 695
+  }
+ }
+}

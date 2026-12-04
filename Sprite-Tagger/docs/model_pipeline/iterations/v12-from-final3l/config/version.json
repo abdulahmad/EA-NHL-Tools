@@ -1,0 +1,11 @@
+{
+ "version": "v12-from-final3l",
+ "commit": "9610187c",
+ "parent": "dc0b16f9",
+ "pr": null,
+ "branch": "cursor/v12-from-final3l-11fa",
+ "changed": "Keep final3l where a rule edit loses the aligned score, and keep bigger socks after scoring the mesh constants.",
+ "rerun": "scripts/v12_expand.py",
+ "live_outputs": "Sprite-Tagger/docs/model_pipeline/iterations/v12-from-final3l/",
+ "reproduce": "python3 Sprite-Tagger/scripts/v12_expand.py && python3 Sprite-Tagger/scripts/v12_mesh.py && python3 Sprite-Tagger/scripts/v12_sheets.py"
+}
