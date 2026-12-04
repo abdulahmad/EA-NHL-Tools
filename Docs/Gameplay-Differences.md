@@ -2676,7 +2676,7 @@ found).
 - **94S icing wave-off** trigger (the `updateplayers.asm` loop entry).
 - **Icing faceoff spot** in 94S and 95 PC.
 - **Timeout in 95 PC:** only a text and label search of `src/` was done.
-- **95 PC pause / hot-key menus** and setup text for period length, penalties and offsides.
+- **95 PC setup text** for period length, penalties and offsides (the in-game hot keys are settled: [menu style](#option-spec-menu-style) and the summary table).
 - **94G `tmftimeout` reset** at game start.
 - **Phase 2, falls and injuries:** 94S corner fall (`.27`) read to its entry only; 95 PC puck-injury frame test is
   decompiled as `frame > 0x44F || frame > 0x467` (second clause dead, header says "outside 450h-467h");
