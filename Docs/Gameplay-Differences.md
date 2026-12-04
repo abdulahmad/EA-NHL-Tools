@@ -1149,6 +1149,61 @@ A value `fatigue_style` of GENESIS, SNES or PC selects:
 7. **Test:** run 60 s of a skater accelerating at `legspd` just below the table step and assert energy after 60 s
    against the drain constants; assert that Off style has no drain, and that Auto never opens the change box.
 
+## Faceoffs
+
+Scope: who wins the draw and where the puck goes. Setup (formations, the referee, the box) and the player-input stance
+are not compared line by line. Files: 94G `src/engine/logic94.asm` (`puckfaceoff2`, `updatefaceoff`, `Endfaceoff`,
+`.ftab`); 94S `src/routines/logic/puck/Endfaceoff.asm`; 95 PC `src/engine/referee/assrefwhistle.c` (`Endfaceoff`, 4DA7B),
+`src/data/engine/game_saveload.asm` (`Endfaceoff_ftab_m1`) and `src/engine/faceoff/puckfaceoff.c`.
+
+### Who wins
+
+In all three, each side's faceoff stance gives a frame index 0, 8 or `$10` through a 3-entry table (`.ftab`,
+`.14`, `Endfaceoff_ftab_m1`: 0, 8, `$10`, repeated for the second side). The two entries are the records of the two
+centres (`fofdata2`, two records, with the stance in the frame field). The odds number `d2` starts at `$10`.
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| `d2` | `$10` - stance(first) + stance(second) | `$10` - stance(first) + stance(second) | `$10` - stance(home) + stance(away) + away centre's rating byte - home centre's rating byte |
+| Roll | `randomd0($21)`, 0-32 | `RandomWord` & `$1F` + 1, 1-32 | `randomd0($21)`, 0-32 |
+| Second record (visitors) wins when | roll < `d2` | roll + 1 < `d2` (roll counted from 1: roll < `d2`) | roll < `d2` |
+| Chance for the second | `d2` / 33 | (`d2` - 1) / 32 | `d2` / 33 |
+| Ratings used | none | none | yes: byte `+13h` of each centre's 14h-byte attribute record (`hmplattr_b13` / `awplattr_b13`, the skaters with position 4) |
+
+Code. With equal stances `d2` = `$10` and the draw is 16/33 (94G, 95 PC with equal ratings) or 15/32 (94S) for the
+second side. The stance values 0, 8 and `$10` change `d2` by up to 16. The header comment of the 95 PC routine calls
+the byte "faceoff rating"; the byte's name is not in the code (Inferred). The 94G and 94S rolls differ by
+one count, which is below any measurable effect; a port can use one formula unless it wants bit-exact replays.
+
+### Where the puck goes
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Winner's direction | joystick direction (`fodir1` home, `fodir2` visitors) if given, used 3 times in 4 | same | same (`randomd0(4)` = 0 replaces it) |
+| Otherwise | random of five directions around the y axis (`randomd0(5)` - 2, mod 8), turned round for the home winner | same (`randoma8(5)`) | same, mirrored by the sign of the y speed |
+| 3-in-4 source | `HVcount` & 3 | `seed` & 3 | `randomd0(4)` |
+| Puck velocity | `dirtab` x 32, y plus or minus `$800` | same | same |
+| Random lift | `randomd0($800)` | `RandomWord` & `$7FF` | `randomd0($800)` |
+| Puck is touched by | nobody | the centre of the team the puck is heading to (`.13`, `a2touchpuck`), if found | `lasttouch` is set to the winning centre |
+| After | `pucknorm` | `pnorm` | `pucknorm`; referee takes assignment `1Fh`, `refXvel` = +/-`$500` |
+| Sound | `SFXpuckice + 3` | sfx 7 | sfx `ABh` |
+
+Code. Only 95 PC rates the centres. 94S and 95 PC also record the draw winner (94S through `a2touchpuck`,
+95 PC through `lasttouch`), so the winner gets the puck-touch credit; 94G records no touch here. Whether `a2touchpuck`
+in 94S gives possession or only the touch record was not traced.
+
+### Option spec: faceoff style
+
+A value `faceoff_style` of GENESIS, SNES or PC selects:
+
+1. **Odds:** `d2` from stances; PC adds the centre rating difference (needs the roster byte `+13h`; without it the
+   term is 0).
+2. **Roll range:** 33 values (GENESIS, PC) or 32 (SNES).
+3. **Direction and speed:** identical in all three; the 3-in-4 source is just a seeded RNG draw.
+4. **Touch credit:** SNES and PC give the winner the touch, GENESIS none.
+5. **Test:** 20,000 draws with equal stances: second side wins 16/33, 15/32 and 16/33; PC with a rating gap of 5
+   shifts the chance by 5/33.
+
 ## Penalty table (94G)
 
 `Penaltylist` (`src/tables94.asm`) gives each penalty a slow-down time (half seconds) and a minutes byte; the
