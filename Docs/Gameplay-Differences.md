@@ -1694,7 +1694,7 @@ ends a penalty shot if the puck is loose or beyond y `$E8`.
 
 Code. The 94S glass is about 4 units taller than 94G's (`$16` / `$21` against `$12` / `$1D`). The 95 PC rink is
 larger, so its glass-break x range (`$28`-`$38`) is a different place in the rink (see the rink-size note at the top);
-whether it is the same spot as 94G's `$0D`-`$0F` was not worked out. The 94S out-of-play routine
+it is a different spot: the console break band x 13-15 is about 10% of the half-width (136) right of centre, the 95 PC band 40-56 is 25-35% of its half-width (160), on both sides. The 94S out-of-play routine
 (`wallcollb_out`) is read in full (row above).
 
 ### Net frame and goal mouth (`checkgoal`)
@@ -2114,7 +2114,7 @@ Files: 94G `src/ram94.asm` (`Blueline`, `Sideline`, `goalline`), `src/engine/col
 | Side boards (x, from centre) | `$88` = 136 (`checkwallcoll`; `Sideline`) | `$88` | `0xA0` = 160 |
 | End boards (y, from centre) | `$12A` = 298 | `$12A` | `0x108` = 264 |
 | Corner circle radius | `$40` = 64, centres at (boards - 64) on both axes | same | `0x40` = 64 |
-| Corner test | inside when distance squared <= `$1000` | same (not compared line by line) | pushes back at distance >= `0x40` |
+| Corner test | inside when distance squared <= `$1000` | distance approximated as max(|dx|,|dy|) + min / 4, wall when that is $41 (65) or more (`checkwallcoll.asm` `.t2`-`.5`); on the diagonal the estimate is 0.88 of the true distance, so the 94S corner wall sits about 73 out at 45 degrees against 64 in 94G | pushes back at distance >= `0x40` |
 | Blue line (y, from centre) | `$58` = 88 (`Blueline`) | `$58` (`DumpInTarget`, `assdefo`) | `0x4E` = 78 (`CanBlockShot`, `OneTimerChk`) |
 | Goal line (y, from centre) | `$108` = 264 (the puck / shot code) | `$108` (`assgoalie.asm:417`) | `0xE8` = 232 (`dopass.c`) |
 | Boards behind the goal line | 34 | 34 | 32 |
@@ -2696,7 +2696,7 @@ found).
   for 94S and 95 PC not compared.
 - **Phase 2, CPU AI:** whether the larger 0-30 scale of 94G makes a bonus point worth the same in play as in 94S and 95 PC; whether 94S and 95 PC skip human-controlled skaters before the timer; the 95 PC team-data bytes `td[0x2DC..0x2DF]` as the PK / PP / home / away settings (named from use); whether the 94G third-period test really inverts the intended half (the source comment says bug, the effect was read, not run); 94S third-period (`beq .2` on equal) wording of the source is "probably".
 - **Phase 2, controls:** whether any 94G code reads `pflags3` bit 6 through an address form the search missed; 94S and 95 PC use of Select / hot keys beyond those listed. Settled since: the PC timer tick rate (100 Hz PIT, 20 records a second), 94S pad sampling (once per NMI), and 94G goalie C and A (see [Who can control the goalie](#who-can-control-the-goalie)).
-- **Phase 2, rink and camera:** the 94S `updatescroll` row logic (graphics only) was not re-read; the 95 PC lift is settled (the `find3d` flip constant and horizontal offsets are settled in [Projection to the screen](#projection-to-the-screen)); 95 PC `yleader` for the referee case.
+- **Phase 2, rink and camera:** the 94S `updatescroll` row logic is graphics only (tile rows streamed for the camera; it does not touch positions or the camera target) and is outside this page; the 95 PC lift is settled (the `find3d` flip constant and horizontal offsets are settled in [Projection to the screen](#projection-to-the-screen)); 95 PC `yleader` for the referee case.
 - **Phase 2, timing and random:** the real frame rate of a Genesis or SNES frame that overruns (a measurement); 94S `randomd0s` and 94S `RandomWord` call counts per frame (read: `Gameloop` calls it once unconditionally and once in the song check); (settled: 94G calls `randomd0` on no fixed path, 95 PC every step through `DecayCrowdLevel`, see [Random numbers](#random-numbers)); 95 PC `randomd0s`; the PC timer rate is from the PIT divisor in `InstallTimer` (not run).
 - **Settled, 95 PC `gameopts` bits 0, 4 and 5:** bit 0 has many consumers and is the penalties switch (`AddPenalty.c` line 19 returns when it is clear; `Bcheck.c`, `FallDown.c`, `QuickShotChk.c`, `checkob.c` line 485 and the asm tests at `bodycheck.asm` 733 / 832, `checking.asm` 332, `penalty.asm` 94 / 1965). Bit 4 is read only in `FallDown.c` (lines 130, 171: the injury branch needs it set) and `bodycheck.asm` lines 562 and 700, so it gates injuries (the dialog name is not in the code). Bit 5 is written and read by the three dialogs (`ExhOptsToBits`, `LeagueOptsToBits`, `ModeOptsToBits`) and has no `test` or `bt` in the C or asm (the asm only copies `gameopts` as a dword), so it has no effect in play that could be found.
 - **Phase 2, modes and options:** which boxes the 95 PC mode dialog (as opposed to the exhibition dialog) edits; the 94S series length and the 95 PC mode state are settled (`exhstate` is the 75h-byte front-end mode block written by `WriteModeState`, byte 5Ah bit 7 = saved game; `postate` is the playoff block, byte 0 = 1 once seeded, `POSeedRound2.c`; neither is read by the game engine).
