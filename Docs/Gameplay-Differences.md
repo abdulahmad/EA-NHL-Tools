@@ -42,6 +42,9 @@ Short form of the sections below. "-" means not found in the code searched.
 | Goalie interference roll | `randomd0(40 - aggr)` <= 4 | `randoma8(20 - aggr)` < 2 | `randomd0(20 - aggr)` <= 2 |
 | Energy drain per event | 33, 1 in 128 | 33, 1 in 64 | 40, 1 in 128 |
 | Line changes | On / Off / Auto | Off / On / Automatic | on / off |
+| Difficulty setting | none | none | none |
+| Rating bonuses (PP, PK, home, third period) | yes, plus hot / cold | yes, plus hot / cold | yes (0-2 from team data), no hot / cold, `legspd` / `legstr` -3 |
+| Crowd boost in play | +2 speed and agility, always on | none | none |
 | Foul on a breakaway | penalty form of the foul | automatic penalty shot | automatic penalty shot (`QuickShotChk`) |
 
 
@@ -1462,6 +1465,105 @@ Code. The name-to-number match is Inferred: it agrees with every number already 
 interference, `0x12` holding, `0x14` / `0x18` boarding, `0x16` referee, `0x17` from behind, `0xA` stoppage). The
 95 PC list has three penalties the consoles lack (High Sticking, Elbowing, Checking From Behind) and 5-minute majors.
 
+## CPU AI and difficulty
+
+Scope: what makes the computer players easier or harder, and which numbers drive the computer's decision rate. The role
+tables themselves (who covers whom) are in the lineage pages; goalie AI is in
+[Computer goalie positioning](#computer-goalie-positioning) and line choice in [Fatigue and line changes](#fatigue-and-line-changes).
+Files: 94G `src/engine/collide94.asm` (`setplayer`, `ClampNibble`), `src/front/crowd94.asm` (`AttributeCalc`,
+`Create_HotCold_Table`), `src/engine/logic94.asm` (`asswingo`, `assdefd` and the other `ass*` routines, `playeracc`),
+`src/helpers94.asm` (`SetSflags8Bit1`); 94S `src/routines/collide/setplayer.asm`, `src/routines/crowd/*HotCold*.asm`,
+`src/routines/logic/assignments/*.asm`; 95 PC `src/engine/chgplayer/changeplayer.c`,
+`src/engine/{logic,referee,goalie,puckcarrier}/*.c`.
+
+### No difficulty setting
+
+None of the three games has a skill or difficulty level for the computer. `gamelevel` in 94G is the playoff round (0 to
+3, 4 for the finals, in `setup94.asm`, `scoreboard94.asm` and `optsetup94.asm`) and is not read by any AI routine. 94S
+has no reference in `src/routines/logic`, and a search for `skill`, `difficulty` and `gamelevel` in `NHL95PC/src/engine`
+finds nothing. The computer's strength comes from the team's own ratings and from the bonuses below, which the human
+team gets as well.
+
+### How a rating becomes a reaction time
+
+Every assignment routine counts a timer down by the frames elapsed (`d7` on the consoles) and, when it runs out, re-decides
+(who to cover, where to stand, whether to switch role). The reload value is a rating converted to frames:
+
+| | 94G (`setplayer`) | 94S (`setplayer.asm`) | 95 PC (`changeplayer.c`) |
+|---|---|---|---|
+| `aioff` (offence delay) | (30 - (OfA + bonuses clamped 0-30) / 2) / 2 (the rating is first scaled by 5 and clamped to `$1E`) | the rating, scaled x 5 / 2 (0-17), plus hot/cold, plus all four bonuses, clamped 0-15, then (15 - n + 15) / 2 | ((n ^ 15) + 15) / 2 with n the rating plus PP, PK, home and third-period bonuses, clamped 0-15 |
+| `aidef` (defence delay) | same formula, home / away bonus only | same, home / away bonus only | same, home / away bonus only |
+| Result | 7 (best rating) to 15 (worst), in frames | same range | same range |
+| Reload on expiry | replaced: `move.b aidef,temp1` | the remainder is kept: `adc.w aidef,x` adds to the (negative) leftover | replaced: `((signed char *)p)[0x27] = p->aidef` |
+| Goalie timer | `assgoaliectrl` and `assgoalietopuck`: `aidef` / 4 (1 lower when `sflags7` bit 6 is set) | `assgoalie.asm` reads `aidef` (line 190) | `assgoalie.c` `temp1 = aidef / 3`; `assgoalietopuck.c` `aidef >> 2` |
+
+Code. A better offence or defence rating gives a shorter timer, so the player reacts more often. In 95 PC `asswingo` (in
+`assrefwhistle.c`) also adds `aioff` to the x of the spot he picks (`temp3 = asswingo_dedata[d] + randomd0(...) + aioff`).
+The 94G and PC routines replace the timer on expiry; the 94S routines add the rating to what is left, so a long frame
+(`d7` > 1) shortens the next period in 94S only. `aioff` is the timer of `assdefo`, `asspuckc` and `assnearest` in 94G
+(`aidef` for the other roles). In 94G a human-controlled skater (`pfjoycon`) leaves the assignment routine before the
+timer; the same test in 94S and 95 PC was not checked.
+
+### Situational bonuses (power play, penalty kill, home, third period) and hot / cold
+
+All three games rebuild a skater's ratings every time he steps on the ice (`setplayer`, `changeplayer`). Goalies get no
+bonus. The bonuses are, in rating points:
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Power play | the low nibble of `srpppk` (the source comment calls reading the low nibble a bug) | the low nibble of byte 1 of the scout report | 0 to 2 from a team-data byte (`td[0x2DD]`): 2 if over 6, 1 if 4 to 6, else 0 |
+| Penalty kill | minus the high nibble of `srpppk` | minus the high nibble of byte 1 | minus (2 - the same 0-2 value from `td[0x2DC]`) |
+| Home / away | home the high nibble of `srhomeaway`, away minus the low nibble | same (byte 2) | home 0 to 2 from `td[0x2DE]`, away minus (2 - the 0-2 value from `td[0x2DF]`) |
+| Third period | 2 when the team is tied or trailing; when the period clock compares as below | same as 94G | 2 when tied or trailing |
+| Third-period clock test | 3rd period only while `gameclock` >= half the period time (the comment says bug); always in overtime. The 94G clock counts down (`subq.w #1,(gameclock)` in `video94.asm`), so this is the first half of the period | same test as 94G | 3rd period only while `gameclock` < half the period time; always in overtime. The count direction of the 95 PC clock is open (see Unverified) |
+| Hot / cold | per-player table, random -9 to 8 per rating slot (`Create_HotCold_Table`), added as value / 3 on the 0-30 scale | one table for both teams, 52 players x 12 bytes, -12 to 12, added as value / 4 on the 0-15 scale; `LowerHotColdTable` drops four bytes per player by 2 while `HotColdRaised` is non-zero | none found |
+
+The bonuses reach these ratings (the same set in all three, apart from the notes):
+
+| Rating | 94G | 94S | 95 PC |
+|---|---|---|---|
+| `aioff` | PP, PK, home, third | PP, PK, home, third | PP, PK, home, third |
+| `aidef` | home | home | home |
+| `checking` | third | third | third |
+| `stickhand`, `shotacc` | PP, PK, home | PP, PK, home | PP, PK, home |
+| `passacc` | PP, home | PP, home | PP, home |
+| `spodds` | 2 x third | 2 x third | 2 x third |
+| `legstr`, `legspd`, `shotspd`, `endurance`, `aggress` | none (hot / cold only) | none (hot / cold only) | none (and no hot / cold) |
+| `weight` | none, no hot / cold | not checked | none |
+
+Code. 95 PC lowers `legspd` and `legstr` by `min(rating, 3)` for every skater and goalie (`changeplayer.c`, the
+`d = p->legspd < 3 ? ...` lines); no such step was found in the console `setplayer` routines. 94G rebuilds the rating on a 0-30 scale and clamps to `$1E`
+(`ClampNibble`); 94S and 95 PC use 0-15. Whether the consoles' later halving makes a bonus point worth the same in play in
+each game was not worked out (Unverified).
+
+### 94G "crowd boost" (always on)
+
+94G carries a flag meant to boost players once the crowd meter passes the record (`sflags7` bit 6, rebuilt each frame in
+`updateplayers` and set when `CurCrowdMeter` >= `CrowdRecord`). A second flag, `sflags8` bit 1, is set unconditionally every
+frame by `SetSflags8Bit1` (the `bclr` before the `.set` label is jumped over, and the source comment says "always"). Every
+test of the boost is `sflags8` bit 1 *or* `sflags7` bit 6, so in the code as shipped it is always applied:
+
+| Where | Effect |
+|---|---|
+| `playeracc` (`logic94.asm` `.incagl`) | +2 to `legstr` in the acceleration term, skaters only |
+| `playeracc` (`.incspd`) | +2 to `legspd`, capped at `$1E` |
+| slot-carrier speed (`.spdboost`) | `legspd` +6 then +2 again |
+| goalie reach (`collide94.asm` `.chkgoalie`) | +2 to `legstr` before the reach index |
+| joystick checker's roll (`Bcheck` in `collide94.asm`, `OptPen` = 0, checker `pfjoycon`) | the range of the random roll is 2 lower (`.sub2`) |
+| CPU timers (`assdefd`, `asswingd`, `asswingo`, `asscenterd`, `asscentero`, `assgoaliectrl`, `assgoalietopuck`) | the reload is 1 lower (not below 0) when `sflags7` bit 6 is set; `assdefo` also does it with the goalie pulled (`ReadGoaliePulled`) |
+
+94S and 95 PC keep the crowd level only for sound, graphics and the crowd-meter screen (`Crowd_Noise.asm`,
+`DecayCrowdLevel.c`); no skating, hit or AI routine reads it there. The CPU-timer row uses the
+`sflags7` bit 6 test only, which depends on the real crowd meter and is not always on.
+
+### Option spec: CPU style
+
+A value `cpu_style` of GENESIS, SNES or PC selects: the rating-to-delay formula and the reload rule (replace or add leftover);
+which bonuses apply and their sizes (per-game tables above); whether hot / cold tables exist; the PC `legspd`/`legstr` -3;
+and, for GENESIS only, `crowd_boost_always` (+2 acceleration and speed for every skater). **Test:** for a skater with
+the top offence rating, assert `aioff` is 7 in all three styles, and 15 for the lowest; assert a GENESIS skater's speed term is 2 higher than a SNES skater's
+with identical ratings, and that a PC skater's `legspd` is 3 lower than the roster value.
+
 ## Unverified / open
 
 - **95 PC overtime option naming.** `gameopts` bit 9 is named `fullot` in the decompilation (`vars.h`: "overtime
@@ -1500,6 +1602,7 @@ interference, `0x12` holding, `0x14` / `0x18` boarding, `0x16` referee, `0x17` f
   changes lines for human teams; direction of `gameclock` in 95 PC `chk4lc` (header says time left,
   `setInjuryType` computes left as `PerTimeTotal - gameclock`); 95 PC callers of `reenergizeteam`; `CompLine` tables
   for 94S and 95 PC not compared.
+- **Phase 2, CPU AI:** whether the larger 0-30 scale of 94G makes a bonus point worth the same in play as in 94S and 95 PC; whether 94S and 95 PC skip human-controlled skaters before the timer; the 95 PC team-data bytes `td[0x2DC..0x2DF]` as the PK / PP / home / away settings (named from use); whether the 94G third-period test really inverts the intended half (the source comment says bug, the effect was read, not run); 94S third-period (`beq .2` on equal) wording of the source is "probably".
 
 ## Gap list (phase 2)
 
@@ -1511,12 +1614,12 @@ the top.
 | Checking and collisions | Done above: hit strength, penalty roll, holds, trips, penalty shots. Falls, board and bench checks, fights and `checkint` are done in their own sections. Missing: 94S "harder hitting defenders". |
 | Passing and flip passes | Done above: speed, receiver choice, flight, lift, lane check. Missing: computer pass choice (`chk4pass`), auto-pass, flip-pass input, control hand-off in 94S and 95 PC. |
 | Shooting (non-one-timer) | Done above: wind-up, speed, accuracy, velocity. Missing: shot lane and shot-block hooks, shot sounds, wind-up length in steps. |
-| AI (skaters) | Lineage: roles table (95 PC). Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
+| AI (skaters) | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
 | Goalie saves (hold / rebound done above) | Done above: hold or rebound limit, dive pass-over, big-save flag. Missing: `goaliesave` in 94S and 95 PC, poke and knee-hold odds, whether the save-attribute tables ever decide a save. |
 | Penalty shots and shootout | Shooter pick, approach and shoot test done above. Missing: 94S computer shooter, goalie behaviour during the shot, shootout scoring, `BA_Skater_Offset` use. |
 | Line changes and energy | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
 | Frame-rate and `d7` | Lineage: 24 steps per second on the PC, `d7` on the consoles, stated per step. Missing: the real `d7` on NTSC / PAL (a measurement), and how it should map to a fixed-step C port, which decides every "per call" number on this page. |
-| Crowd boost | Code seen: 94G adds +2 agility and speed (`sflags8` bit 1 / `sflags7` bit 6) in `playeracc`; 94S has `CwdExciteLvl`. Missing: 94S and PC equivalents, what sets the flags. |
+| Crowd boost | Done above: 94G `sflags8` bit 1 is always set, so the +2 applies always; 94S and 95 PC use the crowd for sound and graphics only. |
 | Puck physics | Boards, glass and net frame done above. Missing: friction, gravity, puck-glue, post rebounds in game (not measured). |
 | Penalties and injuries | Injuries done above (trigger, penalty, severity, return). Penalty names and minutes for 94S and 95 PC are in the penalty tables. Missing: 94S `AddPenalty2` effects. |
 | Player ratings use | Done above (index of readers per rating). Missing: the 95 PC asm modules, numbers for `aioff` / `aidef` in the assignments. |
