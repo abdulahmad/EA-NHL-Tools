@@ -1,0 +1,11 @@
+{
+ "version": "v09-centred-skel",
+ "commit": null,
+ "parent": "b6f0d9e5",
+ "pr": null,
+ "branch": "cursor/centred-skel-11fa",
+ "changed": "Centre each Celebrate joint in the limb, and infer a hidden arm from the north pose of that step.",
+ "rerun": "scripts/celebrate_skel.py",
+ "live_outputs": "Sprite-Tagger/docs/tilt/skel_check/",
+ "reproduce": "python3 Sprite-Tagger/scripts/pipeline_version.py --version v09-centred-skel --run"
+}

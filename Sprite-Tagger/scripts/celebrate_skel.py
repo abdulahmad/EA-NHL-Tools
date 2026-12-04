@@ -1,11 +1,21 @@
-"""Celebrate joints, one landmark each, read off the sprite.
+"""Celebrate joints, centred in the limb, one pose per step.
 
-The landmark is a point, not a zone. A wrist is the middle of the edge where
-the sleeve meets the glove. A heel is the middle of the skate, just above the
-back of the blade. An elbow, a shoulder, a knee, a hip and the neck are the
-centre of that joint across the limb. The sheet reports the distance from the
-joint to that point. A distance of 1 px or less is a pass. This does not move
-the mesh.
+North and south of a Celebrate step are the clear views. Their measured
+joints are one skeleton. Every other facing starts from that skeleton,
+projected at the frame's yaw, then moves at most a couple of pixels onto a
+local landmark that sits on the right part. A sleeve running down the jersey,
+a wrist on the face, or a joint on the stick is not that landmark.
+
+The ankle is the centre of the boot just above the heel. The heel only sets
+the height. Stick pixels and blade pixels are not part of the boot. The hips
+are inside the pants, one pelvis width apart, taken from the north view of
+the same step. The neck is the head's screen x, just below the helmet.
+
+The sheet does not score a joint against itself. `avg` is the distance to the
+skeleton from the other front or back view. `axis` is the distance to the
+midpoint of the limb at that station. A word says when a joint is inferred,
+on the stick, on the face, or crossing the other leg. This does not move the
+mesh.
 """
 import os
 import sys
@@ -25,28 +35,34 @@ OUT = os.path.join(ROOT, 'docs', 'tilt', 'skel_check')
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 EIGHT = np.ones((3, 3), np.uint8)
 SPA = 'PCSPA@3682'
-PASS = 1.0
+CP = math.cos(math.radians(25.0))
+SP = math.sin(math.radians(25.0))
+AXIS_MAX = 1.0
+INTERIOR = {177, 180}
+STRIPE = {178, 179}
 
 ORDER = ['head', 'neck',
          'shoulder_R', 'elbow_R', 'wrist_R',
          'shoulder_L', 'elbow_L', 'wrist_L',
-         'hip_R', 'knee_R', 'heel_R',
-         'hip_L', 'knee_L', 'heel_L']
+         'hip_R', 'knee_R', 'ankle_R',
+         'hip_L', 'knee_L', 'ankle_L']
 NUM = {n: i + 1 for i, n in enumerate(ORDER)}
 SHORT = {
     'head': 'head', 'neck': 'neck',
     'shoulder_R': 'shoulder R', 'elbow_R': 'elbow R', 'wrist_R': 'wrist R',
     'shoulder_L': 'shoulder L', 'elbow_L': 'elbow L', 'wrist_L': 'wrist L',
-    'hip_R': 'hip R', 'knee_R': 'knee R', 'heel_R': 'heel R',
-    'hip_L': 'hip L', 'knee_L': 'knee L', 'heel_L': 'heel L',
+    'hip_R': 'hip R', 'knee_R': 'knee R', 'ankle_R': 'ankle R',
+    'hip_L': 'hip L', 'knee_L': 'knee L', 'ankle_L': 'ankle L',
 }
 BONES = [
     ('head', 'neck'),
     ('neck', 'shoulder_R'), ('shoulder_R', 'elbow_R'), ('elbow_R', 'wrist_R'),
     ('neck', 'shoulder_L'), ('shoulder_L', 'elbow_L'), ('elbow_L', 'wrist_L'),
-    ('neck', 'hip_R'), ('hip_R', 'knee_R'), ('knee_R', 'heel_R'),
-    ('neck', 'hip_L'), ('hip_L', 'knee_L'), ('knee_L', 'heel_L'),
+    ('neck', 'hip_R'), ('hip_R', 'knee_R'), ('knee_R', 'ankle_R'),
+    ('neck', 'hip_L'), ('hip_L', 'knee_L'), ('knee_L', 'ankle_L'),
 ]
+PARENT = {b: a for a, b in BONES}
+ARM = ('shoulder', 'elbow', 'wrist')
 
 
 def font(n):
@@ -96,6 +112,32 @@ def _round_pt(pt):
     return round(float(pt[0]), 2), round(float(pt[1]), 2)
 
 
+def _hypot(a, b):
+    return math.hypot(a[0] - b[0], a[1] - b[1])
+
+
+def _pixel(pt, mask):
+    if pt is None:
+        return False
+    r, c = int(math.floor(pt[1])), int(math.floor(pt[0]))
+    if not (0 <= r < mask.shape[0] and 0 <= c < mask.shape[1]):
+        return False
+    return bool(mask[r, c])
+
+
+def _off(pt, mask, away):
+    """Step from pt along away until the pixel is outside mask."""
+    if pt is None or not _pixel(pt, mask):
+        return pt
+    n = math.hypot(away[0], away[1]) or 1.0
+    ux, uy = away[0] / n, away[1] / n
+    for i in range(1, 14):
+        q = (pt[0] + ux * i * 0.6, pt[1] + uy * i * 0.6)
+        if not _pixel(q, mask):
+            return q
+    return pt
+
+
 def parts_of(f):
     px = J95.sprite(f)
     helmet = np.isin(px, list(J95.HEAD_I))
@@ -108,74 +150,73 @@ def parts_of(f):
     stripe = np.isin(px, list(J95.STRIPE_I))
     sleeve = upper | fore | stripe
     pants = np.isin(px, list(J95.PANTS_I))
+    interior = np.isin(px, list(INTERIOR))
+    side_stripe = np.isin(px, list(STRIPE))
     sock = np.isin(px, list(J95.SOCK_I))
     stick = np.isin(px, list(J95.STICK_I))
     blade = np.isin(px, list(J95.BLADE_I))
     shadow = np.isin(px, list(J95.SHADOW_I))
     return dict(px=px, helmet=helmet, face=face, yoke=yoke, jersey=jersey, waist=waist,
-                upper=upper, fore=fore, stripe=stripe, sleeve=sleeve, pants=pants, sock=sock,
+                upper=upper, fore=fore, stripe=stripe, sleeve=sleeve, pants=pants,
+                interior=interior, side_stripe=side_stripe, sock=sock,
                 stick=stick, blade=blade, shadow=shadow)
 
 
-def _head_neck(M, rvec, facing):
+def _head(M):
     helmet = M['helmet']
     if not helmet.any():
-        return None, None
+        return None
     hy, hx = np.nonzero(helmet)
-    # A real face is a patch of skin on the helmet. The two or three skin pixels
-    # in the collar, under the helmet, are the neck and must not pull the head down.
     face = M['face'] & ndi.binary_dilation(helmet, structure=EIGHT, iterations=1)
     yoke_y = np.nonzero(M['yoke'])[0]
     collar = yoke_y.min() if len(yoke_y) else hy.max() + 5
-    fy, fx = np.nonzero(face) if face.any() else (np.array([], dtype=int), np.array([], dtype=int))
+    fy = np.nonzero(face)[0] if face.any() else np.array([], dtype=int)
     real_face = face.any() and int(face.sum()) >= 4 and float(fy.mean()) <= float(collar) + 0.5
     if real_face:
         p, t = _proj(helmet, (0, 0), (0, 1))
         top = p[t <= np.percentile(t, 30)]
         c = _cent(face)
         top_c = (float(top[:, 0].mean()), float(top[:, 1].mean()))
-        head = ((top_c[0] + c[0]) / 2.0, (top_c[1] + c[1]) / 2.0)
+        return ((top_c[0] + c[0]) / 2.0, (top_c[1] + c[1]) / 2.0)
+    return _cent(helmet)
+
+
+def _neck(M, head):
+    """Directly under the head. The back of the yoke is not the neck."""
+    helmet = M['helmet']
+    hy, hx = np.nonzero(helmet)
+    helm_bottom = float(hy.max()) + 1.0
+    neck_x = head[0]
+    col = M['yoke'] | M['face']
+    ys, xs = np.nonzero(col)
+    below = (ys + 0.5 > head[1] + 0.2) & (np.abs(xs + 0.5 - neck_x) <= 1.6)
+    if below.any():
+        y0 = float(ys[below].min())
+        band = below & (ys <= y0 + 1)
+        neck_y = float(ys[band].mean()) + 0.5
     else:
-        head = _cent(helmet)
-    # the collar is the yoke under the head, not the shoulder tips
-    ys, xs = np.nonzero(M['yoke'])
-    if len(xs) == 0:
-        return head, None
-    # The collar sits under the helmet. A shoulder yoke beside the head is not it.
-    # Every celebrate frame is upright, so under the head means further down the sprite.
-    hy0, hy1 = int(hx.min()), int(hx.max())
-    under = (ys + 0.5 > head[1]) & (xs >= hy0 - 1) & (xs <= hy1 + 1)
-    if under.sum() < 1:
-        under = ys + 0.5 > head[1]
-    d = np.hypot(xs + 0.5 - head[0], ys + 0.5 - head[1])
-    band = under & (d <= d[under].min() + 0.75)
-    # the open collar is the skin sitting between those yoke pixels
-    skin = np.zeros(M['px'].shape, bool)
-    for row in np.unique(ys[band]):
-        x0, x1 = int(xs[band][ys[band] == row].min()), int(xs[band][ys[band] == row].max())
-        skin[row, x0:x1 + 1] |= M['face'][row, x0:x1 + 1]
-    if skin.any():
-        sy, sx = np.nonzero(skin)
-        neck = (float(np.concatenate([xs[band], sx]).mean()) + 0.5,
-                float(np.concatenate([ys[band], sy]).mean()) + 0.5)
-    else:
-        neck = (float(xs[band].mean()) + 0.5, float(ys[band].mean()) + 0.5)
-    # the average of a collar that wraps the helmet can fall inside the helmet
-    nr, nc = int(np.floor(neck[1])), int(np.floor(neck[0]))
-    if 0 <= nr < helmet.shape[0] and 0 <= nc < helmet.shape[1] and helmet[nr, nc]:
-        collar = M['yoke'] | (M['face'] & ndi.binary_dilation(M['yoke'], structure=EIGHT, iterations=1))
-        cy, cx = np.nonzero(collar)
-        if len(cx):
-            d = (cx + 0.5 - neck[0]) ** 2 + (cy + 0.5 - neck[1]) ** 2
-            j = int(np.argmin(d))
-            neck = (float(cx[j]) + 0.5, float(cy[j]) + 0.5)
-    return head, neck
+        neck_y = max(helm_bottom + 0.5, head[1] + 2.0)
+    neck = (neck_x, neck_y)
+    for _ in range(6):
+        if not _pixel(neck, helmet):
+            break
+        neck = (neck_x, neck[1] + 0.8)
+    return neck
+
+
+def _body_height(M, head):
+    src = M['interior'] if M['interior'].any() else M['pants']
+    if not src.any() or head is None:
+        return 12.0
+    top = float(np.nonzero(src)[0].min()) + 0.5
+    return max(8.0, top - head[1])
 
 
 def _gloves(M):
-    """Index 0 that touches a sleeve. Tape on the stick and a boot do not."""
+    """Index 0 that touches a sleeve. A boot, the stick, and the face are not gloves."""
     px = M['px']
     pants_c = _cent(M['pants'])
+    head = M['helmet'] | M['face']
     out = []
     for comp in _comps(px == 0, 3):
         if not (_touch(comp, M['sleeve']).any() or _touch(M['sleeve'], comp).any()):
@@ -185,114 +226,145 @@ def _gloves(M):
             continue
         if _touch(comp, M['blade']).any() and not _touch(comp, M['sleeve']).any():
             continue
-        out.append(comp)
+        on_face = _touch(comp, head).any() or _touch(head, comp).any()
+        out.append((comp, on_face))
     return out
 
 
-def _arms(M, neck, rvec):
+def _vertical_stack(sh, wr, torso_c):
+    """Three joints piled down the silhouette, not an arm reaching out."""
+    if sh is None or wr is None or torso_c is None:
+        return False
+    dx, dy = abs(sh[0] - wr[0]), abs(sh[1] - wr[1])
+    if dy < 3.5 or dx > 2.2:
+        return False
+    return abs((sh[0] + wr[0]) / 2.0 - torso_c[0]) >= 2.0
+
+
+def _arm_shape_bad(comp, torso):
+    ys, xs = np.nonzero(comp)
+    if len(xs) < 3:
+        return True
+    h = int(ys.max() - ys.min())
+    w = int(xs.max() - xs.min())
+    glued = int(_touch(comp, torso).sum()) >= 0.45 * int(comp.sum())
+    return h >= 5 and w <= 4 and glued
+
+
+def _arms(M, neck):
     h, w = M['px'].shape
     gloves = _gloves(M)
     torso = M['yoke'] | M['jersey'] | M['waist']
     seam_all = _touch(M['sleeve'], M['yoke'])
     if int(seam_all.sum()) < 2:
         seam_all = _touch(M['sleeve'], torso)
-    arms = []
+    origin = neck if neck is not None else (0.0, 0.0)
+    rvec = M['rvec']
+    found = []
     for comp in _comps(M['sleeve'], 1):
         gmask = np.zeros((h, w), bool)
-        for g in gloves:
+        face_glove = False
+        for g, on_face in gloves:
             if _touch(comp, g).any() or _touch(g, comp).any():
                 gmask |= g
+                face_glove = face_glove or on_face
         if int(comp.sum()) < 3 and not gmask.any():
             continue
-        seam = seam_all & ndi.binary_dilation(comp, structure=EIGHT, iterations=1)
-        # wrist: the middle of the sleeve/glove edge, not the outer pixel of the forearm
         sleeve_edge = _touch(comp, gmask)
         glove_edge = _touch(gmask, comp)
         contact = sleeve_edge | glove_edge
         wrist = _cent(contact) if contact.any() else None
+        seam = seam_all & ndi.binary_dilation(comp, structure=EIGHT, iterations=1)
         shoulder = _cent(seam) if seam.any() else None
-        if shoulder is None and neck is not None and comp.any():
-            p, t = _proj(comp, neck, (0, 1))
-            # the end of the sleeve nearest the neck, and the middle of that end
+        if shoulder is None and comp.any():
+            p, t = _proj(comp, origin, (0, 1))
             keep = t <= t.min() + 1.5
             shoulder = (float(p[keep, 0].mean()), float(p[keep, 1].mean()))
-        origin = neck if neck is not None else (0.0, 0.0)
         src = wrist or shoulder or _cent(comp)
-        side = _dot(src, origin, rvec) if src is not None and rvec is not None else 0.0
-        arms.append(dict(sleeve=comp, glove=gmask, shoulder=shoulder, wrist=wrist,
-                         stripe=comp & M['stripe'], side=side))
-    arms.sort(key=lambda a: -a['side'])
+        side = _dot(src, origin, rvec) if src is not None else 0.0
+        found.append(dict(sleeve=comp, glove=gmask, shoulder=shoulder, wrist=wrist,
+                          stripe=comp & M['stripe'], side=side, face_glove=face_glove,
+                          column=_arm_shape_bad(comp, torso)))
+    found.sort(key=lambda a: -a['side'])
     named = {}
-    if len(arms) >= 2:
-        named['R'] = arms[0]
-        named['L'] = arms[-1]
-    elif len(arms) == 1:
-        named['R' if arms[0]['side'] >= 0 else 'L'] = arms[0]
-    joints = {}
+    if len(found) >= 2:
+        named['R'] = found[0]
+        named['L'] = found[-1]
+    elif len(found) == 1:
+        named['R' if found[0]['side'] >= 0 else 'L'] = found[0]
+    torso_h = M['torso']
+    out = {}
     for s, a in named.items():
-        if a['shoulder'] is not None:
-            joints['shoulder_' + s] = _round_pt(a['shoulder'])
-        if a['wrist'] is not None:
-            joints['wrist_' + s] = _round_pt(a['wrist'])
-        sh = joints.get('shoulder_' + s)
-        wr = joints.get('wrist_' + s)
-        if sh is None or wr is None:
-            continue
-        # the bend, then the middle of the sleeve across its width at that station
-        axis = (wr[0] - sh[0], wr[1] - sh[1])
-        ln = math.hypot(axis[0], axis[1])
-        if ln < 1.0:
-            # a one-pixel arm has no room for a separate bend
-            joints['elbow_' + s] = _round_pt(((sh[0] + wr[0]) / 2.0, (sh[1] + wr[1]) / 2.0))
-            continue
-        u = (axis[0] / ln, axis[1] / ln)
-        stripe = a['stripe']
-        station = ln * 0.5
-        if stripe.any():
-            p, t = _proj(stripe, sh, u)
-            # a stripe past the wrist or behind the shoulder is not this elbow
-            on_arm = (t >= -1.0) & (t <= ln + 1.0)
-            if on_arm.any():
-                station = float(np.median(t[on_arm]))
-        p, t = _proj(a['sleeve'], sh, u)
-        keep = np.abs(t - station) <= 1.25
-        if keep.sum() < 1:
-            keep = np.abs(t - station) <= 2.5
-        if keep.sum() < 1:
-            joints['elbow_' + s] = _round_pt((sh[0] + u[0] * station, sh[1] + u[1] * station))
-        else:
-            joints['elbow_' + s] = _round_pt((float(p[keep, 0].mean()), float(p[keep, 1].mean())))
-    return joints
+        sh, wr = a['shoulder'], a['wrist']
+        trust = 'good'
+        if a['face_glove'] or (wr is not None and _pixel(wr, M['helmet'] | M['face'])):
+            trust = 'reject'
+        elif sh is None or wr is None:
+            trust = 'reject'
+        elif _hypot(sh, wr) < max(3.0, 0.22 * torso_h):
+            trust = 'restack' if a['glove'].any() and not a['face_glove'] else 'reject'
+        elif a['column'] or _vertical_stack(sh, wr, _cent(torso)):
+            trust = 'restack' if a['glove'].any() and not a['face_glove'] else 'reject'
+        elbow = None
+        if sh is not None and wr is not None and trust == 'good':
+            elbow = _elbow(a, sh, wr)
+        out[s] = dict(shoulder=sh, elbow=elbow, wrist=wr, trust=trust, sleeve=a['sleeve'])
+    return out
 
 
-def _split_side(mask, origin, rvec):
-    R = np.zeros(mask.shape, bool)
-    L = np.zeros(mask.shape, bool)
-    ys, xs = np.nonzero(mask)
-    if len(xs) == 0 or rvec is None:
-        return R, L
-    proj = (xs + 0.5 - origin[0]) * rvec[0] + (ys + 0.5 - origin[1]) * rvec[1]
-    R[ys[proj >= 0], xs[proj >= 0]] = True
-    L[ys[proj < 0], xs[proj < 0]] = True
-    if not R.any():
-        R = L.copy()
-    if not L.any():
-        L = R.copy()
-    # a side view stacks both legs on one side of the neck. Split the blob in half
-    # along the player's right so each joint is the centre of its own half.
-    if abs(float(proj.mean())) > 0.5 * (float(np.max(np.abs(proj))) + 1e-6) and len(xs) >= 4:
-        med = float(np.median(proj))
-        R[:] = False
-        L[:] = False
-        R[ys[proj >= med], xs[proj >= med]] = True
-        L[ys[proj < med], xs[proj < med]] = True
-    return R, L
+def _elbow(a, sh, wr):
+    axis = (wr[0] - sh[0], wr[1] - sh[1])
+    ln = math.hypot(axis[0], axis[1])
+    if ln < 1.0:
+        return ((sh[0] + wr[0]) / 2.0, (sh[1] + wr[1]) / 2.0)
+    u = (axis[0] / ln, axis[1] / ln)
+    station = ln * 0.55
+    stripe = a['stripe']
+    if stripe.any():
+        p, t = _proj(stripe, sh, u)
+        on_arm = (t >= -1.0) & (t <= ln + 1.0)
+        if on_arm.any():
+            station = float(np.median(t[on_arm]))
+    p, t = _proj(a['sleeve'], sh, u)
+    keep = np.abs(t - station) <= 1.25
+    if keep.sum() < 2:
+        return (sh[0] + u[0] * station, sh[1] + u[1] * station)
+    return (float(p[keep, 0].mean()), float(p[keep, 1].mean()))
+
+
+def _pelvis_centre(M):
+    src = M['interior'] if int(M['interior'].sum()) >= 6 else (M['pants'] & ~M['side_stripe'])
+    if not src.any():
+        src = M['pants']
+    if not src.any():
+        return None
+    ys, xs = np.nonzero(src)
+    top = ys <= ys.min() + 2
+    return (float(xs[top].mean()) + 0.5, float(ys[top].mean()) + 0.5)
+
+
+def _pull_inside(pt, centre, interior):
+    if interior is None or not interior.any():
+        return pt
+    if _pixel(pt, interior):
+        return pt
+    for t in (0.2, 0.4, 0.6, 0.8, 1.0):
+        q = (pt[0] * (1 - t) + centre[0] * t, pt[1] * (1 - t) + centre[1] * t)
+        if _pixel(q, interior):
+            return q
+    ys, xs = np.nonzero(interior)
+    d = (xs + 0.5 - pt[0]) ** 2 + (ys + 0.5 - pt[1]) ** 2
+    j = int(np.argmin(d))
+    return (float(xs[j]) + 0.5, float(ys[j]) + 0.5)
 
 
 def _boots(M):
     px = M['px']
     pants_c = _cent(M['pants'])
     black = (px == 0) & ~M['shadow']
+    # the stick and anything sitting on it is not a skate
+    if M['stick'].any():
+        black &= ~ndi.binary_dilation(M['stick'], structure=EIGHT, iterations=1)
     out = []
     for comp in _comps(black, 2):
         c = _cent(comp)
@@ -305,165 +377,637 @@ def _boots(M):
     return out
 
 
-def _along_back(mask, facing):
+def _along_of(mask, facing):
     ys, xs = np.nonzero(mask)
     if len(xs) == 0:
         return None
-    return float(((xs + 0.5) * facing[0] + (ys + 0.5) * facing[1]).min())
+    return (xs + 0.5) * facing[0] + (ys + 0.5) * facing[1]
 
 
-def _heel(boot, blade, facing, rvec, back=None):
-    """Middle of the skate, just above the back of the blade.
+def _ankle(boot, blade, facing, rvec, back=None):
+    """Centre of the boot, just above the heel.
 
-    The blade sits on the inner side of these boots, so the centre is taken
-    across the skate at the heel, then kept on the boot. A stacked side view
-    passes one shared back so neither heel slides up to the toe.
+    The blade sets the height only. Boot pixels next to the blade stay, so the
+    width is the boot and not the heel tip. The point is the midpoint of that
+    width. It is never the blade pixel itself.
     """
-    if not boot.any():
+    if boot is None or not boot.any():
+        return None
+    clean = boot & ~blade if blade is not None and blade.any() else boot
+    if int(clean.sum()) < 2:
         return None
     fx, fy = facing
     rx, ry = rvec
+    cy, cx = np.nonzero(clean)
+    calong = (cx + 0.5) * fx + (cy + 0.5) * fy
+    cacross = (cx + 0.5) * rx + (cy + 0.5) * ry
     if back is None:
-        back = _along_back(blade if blade.any() else boot, facing)
-    skate = boot | blade if blade.any() else boot
-    sy, sx = np.nonzero(skate)
-    sacross = (sx + 0.5) * rx + (sy + 0.5) * ry
-    salong = (sx + 0.5) * fx + (sy + 0.5) * fy
-    # one pixel above the back of the blade, across the whole skate.
-    # The blade is the inner edge, so the boot alone sits on the outer side.
-    near = (salong > back + 0.25) & (salong <= back + 1.6)
-    if int(near.sum()) < 2:
-        order = np.argsort(salong)
-        near = np.zeros(len(sx), bool)
-        near[order[:max(2, len(sx) // 3)]] = True
-    mid = (float(sacross[near].min()) + float(sacross[near].max())) / 2.0
-    a = float(salong[near].mean())
-    ideal = (fx * a + rx * mid, fy * a + ry * mid)
-    by, bx = np.nonzero(boot)
-    bp = np.stack([bx.astype(float) + 0.5, by.astype(float) + 0.5], 1)
-    balong = (bx + 0.5) * fx + (by + 0.5) * fy
-    # the heel sits on the boot, never on the blade
-    col = int(np.floor(ideal[0]))
-    row = int(np.floor(ideal[1]))
-    h, w = boot.shape
-    if 0 <= row < h and 0 <= col < w and boot[row, col]:
-        return ideal
-    heelish = balong <= back + 2.5
-    use = bp[heelish] if int(heelish.sum()) else bp
-    d = np.hypot(use[:, 0] - ideal[0], use[:, 1] - ideal[1])
+        if blade is not None and blade.any():
+            back = float(_along_of(blade, facing).min())
+        else:
+            back = float(calong.min())
+    chosen = None
+    for extra in (0.5, 1.1, 1.7, 2.3):
+        sel = (calong >= back + extra - 0.45) & (calong <= back + extra + 0.9)
+        if int(sel.sum()) < 2:
+            continue
+        width = float(cacross[sel].max() - cacross[sel].min())
+        if width >= 1.0:
+            chosen = sel
+            break
+    if chosen is None:
+        order = np.argsort(calong)
+        chosen = np.zeros(len(cx), bool)
+        chosen[order[:max(2, len(cx) // 2)]] = True
+    mid = (float(cacross[chosen].min()) + float(cacross[chosen].max())) / 2.0
+    along = float(calong[chosen].mean())
+    pt = (fx * along + rx * mid, fy * along + ry * mid)
+    # the midpoint can fall on the blade or in a hole. Then use the boot pixel.
+    d = (cx[chosen] + 0.5 - pt[0]) ** 2 + (cy[chosen] + 0.5 - pt[1]) ** 2
     j = int(np.argmin(d))
-    return float(use[j, 0]), float(use[j, 1])
+    near = (float(cx[chosen][j]) + 0.5, float(cy[chosen][j]) + 0.5)
+    if blade is not None and (_pixel(pt, blade) or not _pixel(pt, clean)):
+        return near
+    return pt
 
 
-def _legs(M, neck, rvec, facing):
-    pants = M['pants']
-    sock = M['sock']
-    origin = _cent(pants) or neck or (0.0, 0.0)
-    # hip line: the end of the pants toward the head. These frames stand upright,
-    # so that end is up the sprite, and it does not follow a neck that has slid.
-    if pants.any():
-        p, t = _proj(pants, (0, 0), (0, 1))
-        top = np.zeros(pants.shape, bool)
-        keep = t <= t.min() + 2.0
-        ys = np.floor(p[keep, 1]).astype(int)
-        xs = np.floor(p[keep, 0]).astype(int)
-        top[ys, xs] = True
-    else:
-        top = pants
-    hipR, hipL = _split_side(top, origin, rvec)
-    hem = _touch(pants, sock) | _touch(sock, pants)
-    kneeR, kneeL = _split_side(hem if hem.any() else pants, origin, rvec)
+def _split_by(mask, origin, axis):
+    R = np.zeros(mask.shape, bool)
+    L = np.zeros(mask.shape, bool)
+    ys, xs = np.nonzero(mask)
+    if len(xs) == 0:
+        return R, L
+    proj = (xs + 0.5 - origin[0]) * axis[0] + (ys + 0.5 - origin[1]) * axis[1]
+    R[ys[proj >= 0], xs[proj >= 0]] = True
+    L[ys[proj < 0], xs[proj < 0]] = True
+    if not R.any() or not L.any():
+        med = float(np.median(proj))
+        R[:] = False
+        L[:] = False
+        R[ys[proj >= med], xs[proj >= med]] = True
+        L[ys[proj < med], xs[proj < med]] = True
+    return R, L
+
+
+def _leg_pixels(M):
     boots = _boots(M)
-    # one boot per side. A single stacked boot is cut in half.
-    boot_px = np.zeros(M['px'].shape, bool)
-    blade_px = np.zeros(M['px'].shape, bool)
+    boot = np.zeros(M['px'].shape, bool)
+    blade = np.zeros(M['px'].shape, bool)
     for b, bl in boots:
-        boot_px |= b
-        blade_px |= bl
-    if not boot_px.any() and M['blade'].any():
-        boot_px = M['blade']
-        blade_px = M['blade']
-    bR, bL = _split_side(boot_px, origin, rvec)
-    blR = blade_px & ndi.binary_dilation(bR, structure=EIGHT, iterations=2)
-    blL = blade_px & ndi.binary_dilation(bL, structure=EIGHT, iterations=2)
-    # one skate cut in half shares the back of the blade. Two separate skates do not,
-    # or the back foot's heel would be dragged onto the front foot.
-    stacked = False
-    if bR.any() and bL.any():
-        # touching halves are one skate. A gap of two pixels is two skates.
-        stacked = bool((ndi.binary_dilation(bR, structure=EIGHT, iterations=1) & bL).any())
-    shared = _along_back(blade_px if blade_px.any() else boot_px, facing) if stacked else None
-    joints = {}
-    for s, hip, knee, boot, blade in (
-            ('R', hipR, kneeR, bR, blR), ('L', hipL, kneeL, bL, blL)):
-        c = _cent(hip)
-        if c is not None:
-            cr, cc = int(np.floor(c[1])), int(np.floor(c[0]))
-            # a glove or a forearm crossing the hip leaves a hole. Stay inside the pants.
-            if not (0 <= cr < pants.shape[0] and 0 <= cc < pants.shape[1] and pants[cr, cc]):
-                py, px_ = np.nonzero(hip)
-                if len(px_):
-                    d = (px_ + 0.5 - c[0]) ** 2 + (py + 0.5 - c[1]) ** 2
-                    j = int(np.argmin(d))
-                    c = (float(px_[j]) + 0.5, float(py[j]) + 0.5)
-            joints['hip_' + s] = _round_pt(c)
-        if knee.any() and hem.any():
-            # the hem says where the knee is. The centre is across the leg there,
-            # not the one contact pixel at a pointed hem.
-            ky = np.nonzero(knee)[0]
-            band = np.zeros(pants.shape, bool)
-            ys, xs = np.nonzero((pants | sock) & (knee | ndi.binary_dilation(knee, structure=EIGHT, iterations=1)))
-            if len(ys):
-                lo, hi = float(ky.mean()) - 1.25, float(ky.mean()) + 1.25
-                keep = (ys >= lo) & (ys <= hi)
-                if keep.sum() >= 2:
-                    c = (float(xs[keep].mean()) + 0.5, float(ys[keep].mean()) + 0.5)
-                else:
-                    c = _cent(knee)
-            else:
-                c = _cent(knee)
-            if c is not None:
-                joints['knee_' + s] = _round_pt(c)
-        own = blade if blade.any() else blade_px
-        h = _heel(boot, own, facing, rvec, back=shared)
-        if h is not None:
-            joints['heel_' + s] = _round_pt(h)
-    return joints
+        boot |= b
+        blade |= bl
+    return boot, blade
 
 
-def place(f):
+def _project(X, Y, Z, d_index):
+    th = math.radians(45 * d_index)
+    c, s = math.cos(th), math.sin(th)
+    sx = X * c + Z * s
+    w = -X * s + Z * c
+    sy = -(Y * CP + w * SP)
+    return sx, sy
+
+
+def _lift_flat(dx, dy, d_index=0):
+    """Inverse of the frontal projection. South flips the player's right."""
+    if d_index == 4:
+        return -dx, -dy / CP, 0.0
+    return dx, -dy / CP, 0.0
+
+
+def _axis_offset(pt, mask, direction):
+    """Distance from pt to the midpoint of mask across the limb, at pt's station."""
+    if pt is None or mask is None or not mask.any():
+        return None
+    ln = math.hypot(direction[0], direction[1]) or 1.0
+    u = (direction[0] / ln, direction[1] / ln)
+    px, py = -u[1], u[0]
+    p, t = _proj(mask, pt, u)
+    keep = np.abs(t) <= 1.5
+    if int(keep.sum()) < 2:
+        keep = np.abs(t) <= 3.0
+    if int(keep.sum()) < 2:
+        return None
+    ac = p[keep, 0] * px + p[keep, 1] * py
+    mid = (float(ac.min()) + float(ac.max())) / 2.0
+    here = pt[0] * px + pt[1] * py
+    return abs(here - mid)
+
+
+def _toward_clear(pt, bad, goal, shape):
+    """Move pt toward goal until it is inside the sprite and off bad pixels."""
+    if pt is None:
+        return goal
+    h, w = shape
+    def clear(q):
+        if q is None:
+            return False
+        if not (0.0 <= q[0] < w and 0.0 <= q[1] < h):
+            return False
+        return not _pixel(q, bad)
+    if clear(pt):
+        return pt
+    if goal is None:
+        return pt
+    for i in range(1, 28):
+        t = i / 27.0
+        q = (pt[0] * (1.0 - t) + goal[0] * t, pt[1] * (1.0 - t) + goal[1] * t)
+        if clear(q):
+            return q
+    return goal
+
+
+def _nearest_on(pt, mask, limit=4.0):
+    if pt is None or mask is None or not mask.any():
+        return None
+    ys, xs = np.nonzero(mask)
+    d = (xs + 0.5 - pt[0]) ** 2 + (ys + 0.5 - pt[1]) ** 2
+    j = int(np.argmin(d))
+    if float(d[j]) > limit * limit:
+        return None
+    return (float(xs[j]) + 0.5, float(ys[j]) + 0.5)
+
+
+def _bad_pixel(name, pt, M):
+    if pt is None:
+        return True
+    h, w = M['px'].shape
+    if not (0.0 <= pt[0] < w and 0.0 <= pt[1] < h):
+        return True
+    if _pixel(pt, M['shadow']) or _pixel(pt, M['stick']):
+        return True
+    if name.startswith('ankle') and (_pixel(pt, M['blade']) or not _pixel(pt, M['px'] == 0)):
+        return True
+    if name.startswith(('wrist', 'elbow', 'shoulder')) and _pixel(pt, M['helmet'] | M['face']):
+        return True
+    if name.startswith('hip') and _pixel(pt, M['side_stripe']):
+        return True
+    if name == 'neck' and _pixel(pt, M['helmet']):
+        return True
+    if _pixel(pt, M['px'] == 255):
+        return True
+    return False
+
+
+def _settle(J, how, M):
+    """Step a joint that landed on the wrong pixel onto the right part, nearby."""
+    h, w = M['px'].shape
+    hip_y = None
+    if 'hip_R' in J and 'hip_L' in J:
+        hip_y = (J['hip_R'][1] + J['hip_L'][1]) / 2.0
+    low = np.zeros((h, w), bool)
+    if hip_y is not None:
+        low[int(min(h, max(0, hip_y))):, :] = True
+    boot = (M['px'] == 0) & ~M['shadow'] & ~M['stick'] & ~M['blade'] & low
+    boot &= ~ndi.binary_dilation(M['stick'], structure=EIGHT, iterations=1)
+    interior = M['interior'] if M['interior'].any() else (M['pants'] & ~M['side_stripe'])
+    sleeve = (M['sleeve'] | M['yoke']) & ~M['stick'] & ~M['helmet'] & ~M['face']
+    hand = ((M['px'] == 0) & ~M['shadow'] & ~M['stick'] & ~low) | sleeve
+    hand &= ~(M['helmet'] | M['face'])
+    targets = {'head': M['helmet'], 'neck': (M['yoke'] | M['jersey'] | M['face']) & ~M['helmet'] & ~M['stick']}
+    for s in ('R', 'L'):
+        targets['ankle_' + s] = boot
+        targets['hip_' + s] = interior
+        targets['knee_' + s] = (M['pants'] | M['sock']) & ~M['stick'] & ~M['blade'] & ~M['shadow']
+        targets['shoulder_' + s] = sleeve
+        targets['elbow_' + s] = sleeve
+        targets['wrist_' + s] = hand
+    for name, mask in targets.items():
+        pt = J.get(name)
+        if pt is None or not _bad_pixel(name, pt, M):
+            continue
+        nxt = _nearest_on(pt, mask, limit=5.0)
+        if nxt is not None and not _bad_pixel(name, nxt, M):
+            J[name] = nxt
+
+
+def _spread_bunched(J, M):
+    """An inferred shoulder and elbow on the same pixel are not an arm.
+
+    The other arm's shoulder says how far below the neck the shoulder sits.
+    The elbow goes halfway from there to the wrist, off the helmet.
+    """
+    sleeve = (M['sleeve'] | M['yoke']) & ~M['stick'] & ~M['helmet'] & ~M['face']
+    neck = J.get('neck')
+    if neck is None or not sleeve.any():
+        return
+    for s in ('R', 'L'):
+        sh = J.get('shoulder_' + s)
+        el = J.get('elbow_' + s)
+        wr = J.get('wrist_' + s)
+        other = J.get('shoulder_' + ('L' if s == 'R' else 'R'))
+        if sh is None or el is None or wr is None or other is None:
+            continue
+        near_head = J.get('head') is not None and _hypot(wr, J['head']) < 7.0 and sh[1] + 2.0 < other[1]
+        if _hypot(sh, el) > 1.6 and not near_head:
+            continue
+        drop = max(3.0, other[1] - neck[1])
+        target = (sh[0], neck[1] + drop)
+        nxt = _nearest_on(target, sleeve, limit=4.0)
+        if nxt is None or _bad_pixel('shoulder_' + s, nxt, M):
+            continue
+        J['shoulder_' + s] = nxt
+        mid = ((nxt[0] + wr[0]) / 2.0, (nxt[1] + wr[1]) / 2.0)
+        mid = _nearest_on(mid, sleeve, limit=3.0) or mid
+        if not _bad_pixel('elbow_' + s, mid, M):
+            J['elbow_' + s] = mid
+
+
+def _snap_medial(pt, mask, a, b, limit=1.5):
+    if pt is None or mask is None or not mask.any():
+        return pt
+    axis = (b[0] - a[0], b[1] - a[1])
+    ln = math.hypot(axis[0], axis[1])
+    if ln < 1.0:
+        return pt
+    u = (axis[0] / ln, axis[1] / ln)
+    p, t = _proj(mask, a, u)
+    station = _dot(pt, a, u)
+    keep = np.abs(t - station) <= 1.25
+    if int(keep.sum()) < 2:
+        return pt
+    centre = (float(p[keep, 0].mean()), float(p[keep, 1].mean()))
+    if _hypot(centre, pt) <= limit:
+        return centre
+    return pt
+
+
+def observe(f, direction, step):
     M = parts_of(f)
-    direction = TF.direction('95PC', f)
     rvec = J95.right_vector(direction)
     facing = _facing(direction)
-    head, neck = _head_neck(M, rvec, facing)
+    M['rvec'] = rvec
+    head = _head(M)
+    neck = _neck(M, head) if head is not None else None
+    M['torso'] = _body_height(M, head)
+    arms = _arms(M, neck)
+    return dict(frame=int(f), direction=direction, step=step, M=M, rvec=rvec,
+                facing=facing, head=head, neck=neck, arms=arms,
+                height=M['torso'], d_index=J95.DIRS.index(direction))
+
+
+def _pose_from(obs, extra=None):
+    """Frontal-plane joints, in pixels, relative to the neck. Z is 0."""
+    if obs['neck'] is None:
+        return {}
+    neck = obs['neck']
+    pose = {}
+    raw = {'head': obs['head'], 'neck': obs['neck']}
+    for s in ('R', 'L'):
+        arm = obs['arms'].get(s)
+        if arm and arm['trust'] == 'good':
+            raw['shoulder_' + s] = arm['shoulder']
+            raw['elbow_' + s] = arm['elbow']
+            raw['wrist_' + s] = arm['wrist']
+    if extra:
+        raw.update(extra)
+    for name, pt in raw.items():
+        if pt is None:
+            continue
+        pose[name] = _lift_flat(pt[0] - neck[0], pt[1] - neck[1], obs['d_index'])
+    return pose
+
+
+def _project_pt(xyz, neck, d_index, scale):
+    sx, sy = _project(xyz[0], xyz[1], xyz[2], d_index)
+    return (neck[0] + sx * scale, neck[1] + sy * scale)
+
+
+def _canon_of(group):
+    """The north pose of this step, in the frontal plane. South is the check."""
+    north = next(o for o in group if o['direction'] == 'N')
+    south = next((o for o in group if o['direction'] == 'S'), None)
+    return dict(pose=_pose_from(north), height=north['height'], south=_pose_from(south) if south else {},
+                south_h=south['height'] if south else north['height'])
+
+
+def _elbow_fraction(pose):
+    fr = []
+    for s in ('R', 'L'):
+        sh, el, wr = pose.get('shoulder_' + s), pose.get('elbow_' + s), pose.get('wrist_' + s)
+        if not (sh and el and wr):
+            continue
+        # compare in the frontal plane, Y up, so screen length is not required
+        upper = math.hypot(el[0] - sh[0], el[1] - sh[1])
+        fore = math.hypot(wr[0] - el[0], wr[1] - el[1])
+        if upper + fore > 1:
+            fr.append(upper / (upper + fore))
+    return float(np.median(fr)) if fr else 0.58
+
+
+def _north_hips(obs):
+    """The two hip joints on the north view, inside each thigh, not on the side stripe."""
+    M = obs['M']
+    centre = _pelvis_centre(M)
+    if centre is None:
+        return None, None, None
+    src = M['interior'] if int(M['interior'].sum()) >= 6 else (M['pants'] & ~M['side_stripe'])
+    if not src.any():
+        src = M['pants']
+    R, L = _split_by(src, centre, obs['rvec'])
+
+    def topcent(mask):
+        ys, xs = np.nonzero(mask)
+        if len(xs) == 0:
+            return None
+        top = ys <= ys.min() + 2
+        if int(top.sum()) < 1:
+            return None
+        return (float(xs[top].mean()) + 0.5, float(ys[top].mean()) + 0.5)
+
+    return topcent(R), topcent(L), centre
+
+
+def finish(obs, canon, pose_s, half, hips=None):
+    M = obs['M']
+    neck = obs['neck']
+    head = obs['head']
+    scale = obs['height'] / canon['height'] if canon['height'] else 1.0
+    scale = min(1.8, max(0.6, scale))
+    pose = canon['pose']
+    frac = _elbow_fraction(pose)
+    d_index = obs['d_index']
     J = {}
+    how = {}
     if head is not None:
-        J['head'] = _round_pt(head)
+        J['head'] = head
+        how['head'] = 'measured'
     if neck is not None:
-        J['neck'] = _round_pt(neck)
-    neck_pt = J.get('neck')
-    J.update(_arms(M, neck_pt, rvec))
-    J.update(_legs(M, neck_pt, rvec, facing))
-    # the landmark is the point just computed. The distance is 0 when the
-    # joint is that point. A missing part has no landmark.
+        J['neck'] = neck
+        how['neck'] = 'measured'
+
+    def projected(name):
+        if name not in pose or neck is None:
+            return None
+        return _project_pt(pose[name], neck, d_index, scale)
+
+    # hips: one pelvis width, inside the pants, the same width on every facing.
+    # North keeps the two thigh centres. That width is what the other facings use.
+    centre = _pelvis_centre(M)
+    if hips is not None and hips[0] is not None and hips[1] is not None:
+        J['hip_R'], J['hip_L'] = hips
+        how['hip_R'] = how['hip_L'] = 'measured'
+    elif centre is not None and neck is not None:
+        sx, sy = _project(half, 0.0, 0.0, d_index)
+        off = (sx * scale, sy * scale)
+        interior = M['interior'] if M['interior'].any() else (M['pants'] & ~M['side_stripe'])
+        J['hip_R'] = _pull_inside((centre[0] + off[0], centre[1] + off[1]), centre, interior)
+        J['hip_L'] = _pull_inside((centre[0] - off[0], centre[1] - off[1]), centre, interior)
+        how['hip_R'] = how['hip_L'] = 'pelvis'
+    # ankles, split by the hip line so a side view is not cut on the outer edge
+    boot, blade = _leg_pixels(M)
+    origin = centre or neck or (0.0, 0.0)
+    axis = (1.0, 0.0)
+    if 'hip_R' in J and 'hip_L' in J:
+        axis = (J['hip_R'][0] - J['hip_L'][0], J['hip_R'][1] - J['hip_L'][1])
+        if math.hypot(axis[0], axis[1]) < 0.5:
+            axis = obs['rvec']
+    bR, bL = _split_by(boot, origin, axis)
+    blR = blade & ndi.binary_dilation(bR, structure=EIGHT, iterations=2) if blade.any() else blade
+    blL = blade & ndi.binary_dilation(bL, structure=EIGHT, iterations=2) if blade.any() else blade
+    stacked = False
+    if bR.any() and bL.any():
+        stacked = bool((ndi.binary_dilation(bR, structure=EIGHT, iterations=1) & bL).any())
+    shared = None
+    if stacked:
+        src = blade if blade.any() else boot
+        along = _along_of(src, obs['facing'])
+        shared = float(along.min()) if along is not None else None
+    for s, bmask, blmask in (('R', bR, blR), ('L', bL, blL)):
+        pt = _ankle(bmask, blmask if blmask.any() else blade, obs['facing'], obs['rvec'], back=shared)
+        if pt is None:
+            pt = projected('ankle_' + s) if 'ankle_' + s in pose else projected('heel_' + s)
+            how['ankle_' + s] = 'inferred'
+        else:
+            how['ankle_' + s] = 'measured'
+        if pt is not None and _pixel(pt, M['stick']):
+            pt = _off(pt, M['stick'] | M['blade'], obs['rvec'] if s == 'R' else (-obs['rvec'][0], -obs['rvec'][1]))
+            how['ankle_' + s] = 'measured'
+        if pt is not None:
+            J['ankle_' + s] = pt
+    # a side view can hand the right boot to the left label. Keep the player's right on the right.
+    if 'ankle_R' in J and 'ankle_L' in J and _dot(J['ankle_R'], J['ankle_L'], obs['rvec']) < -0.6:
+        J['ankle_R'], J['ankle_L'] = J['ankle_L'], J['ankle_R']
+        how['ankle_R'], how['ankle_L'] = how.get('ankle_L'), how.get('ankle_R')
+    # knees on the hip-ankle segment, centred in the leg when that centre is already on the segment
+    leg = (M['pants'] | M['sock']) & ~ndi.binary_dilation(M['stick'], structure=EIGHT, iterations=1)
+    for s in ('R', 'L'):
+        hip, ankle = J.get('hip_' + s), J.get('ankle_' + s)
+        if hip is None or ankle is None:
+            continue
+        other = J.get('hip_' + ('L' if s == 'R' else 'R'))
+        mid = hip if other is None else ((hip[0] + other[0]) / 2.0, (hip[1] + other[1]) / 2.0)
+        side_axis = (hip[0] - mid[0], hip[1] - mid[1])
+        if math.hypot(side_axis[0], side_axis[1]) < 0.3:
+            side_axis = obs['rvec'] if s == 'R' else (-obs['rvec'][0], -obs['rvec'][1])
+        hem = _touch(M['pants'], M['sock']) | _touch(M['sock'], M['pants'])
+        use = hem if hem.any() else leg
+        p, t = _proj(use, mid, side_axis) if use.any() else (np.zeros((0, 2)), np.zeros(0))
+        keep = t >= -0.3
+        if int(keep.sum()) >= 2:
+            hem_c = (float(p[keep, 0].mean()), float(p[keep, 1].mean()))
+        else:
+            hem_c = ((hip[0] + ankle[0]) / 2.0, (hip[1] + ankle[1]) / 2.0)
+        seg = (ankle[0] - hip[0], ankle[1] - hip[1])
+        ln2 = seg[0] ** 2 + seg[1] ** 2
+        if ln2 < 1:
+            knee = hem_c
+        else:
+            t_hem = ((hem_c[0] - hip[0]) * seg[0] + (hem_c[1] - hip[1]) * seg[1]) / ln2
+            t_hem = min(0.7, max(0.3, t_hem))
+            knee = (hip[0] + seg[0] * t_hem, hip[1] + seg[1] * t_hem)
+        own = np.zeros(M['px'].shape, bool)
+        if leg.any():
+            ys, xs = np.nonzero(leg)
+            proj = (xs + 0.5 - mid[0]) * side_axis[0] + (ys + 0.5 - mid[1]) * side_axis[1]
+            own[ys[proj >= -0.3], xs[proj >= -0.3]] = True
+        knee = _snap_medial(knee, own, hip, ankle, limit=1.5)
+        J['knee_' + s] = knee
+        how['knee_' + s] = 'segment'
+
+    # arms
+    for s in ('R', 'L'):
+        arm = obs['arms'].get(s)
+        names = [n + '_' + s for n in ARM]
+        proj = {n: projected(n) for n in names}
+        trust = arm['trust'] if arm else 'reject'
+        if trust == 'good':
+            J['shoulder_' + s] = arm['shoulder']
+            J['elbow_' + s] = arm['elbow']
+            J['wrist_' + s] = arm['wrist']
+            how['shoulder_' + s] = how['elbow_' + s] = how['wrist_' + s] = 'measured'
+        elif trust == 'restack' and arm['wrist'] is not None and proj['shoulder_' + s] is not None:
+            sh = proj['shoulder_' + s]
+            wr = arm['wrist']
+            el = (sh[0] + (wr[0] - sh[0]) * frac, sh[1] + (wr[1] - sh[1]) * frac)
+            el = _snap_medial(el, arm['sleeve'], sh, wr, limit=1.5)
+            J['shoulder_' + s] = sh
+            J['elbow_' + s] = el
+            J['wrist_' + s] = wr
+            how['shoulder_' + s] = 'inferred'
+            how['elbow_' + s] = 'inferred'
+            how['wrist_' + s] = 'measured'
+        else:
+            headmask = M['helmet'] | M['face']
+            home = neck if neck is not None else head
+            for n in names:
+                pt = proj[n]
+                if pt is None:
+                    continue
+                pt = _toward_clear(pt, headmask | M['stick'], home, M['px'].shape)
+                J[n] = pt
+                how[n] = 'inferred'
+    # a wrist or elbow still on the helmet is walked back toward the neck
+    for s in ('R', 'L'):
+        home = neck if neck is not None else head
+        for n in ('elbow_' + s, 'wrist_' + s, 'shoulder_' + s):
+            pt = J.get(n)
+            if pt is None:
+                continue
+            J[n] = _toward_clear(pt, M['helmet'] | M['face'] | M['stick'], home, M['px'].shape)
+    _settle(J, how, M)
+    _spread_bunched(J, M)
+
+    checks = _checks(obs, J, how, pose, pose_s, canon, scale)
+    joints = {n: dict(x=_round_pt(J[n])[0], y=_round_pt(J[n])[1]) for n in ORDER if n in J}
+    return dict(frame=obs['frame'], direction=obs['direction'], step=obs['step'],
+                joints=joints, checks=checks)
+
+
+def _ref_point(name, pose, neck, d_index, scale):
+    if name not in pose or neck is None:
+        return None
+    return _project_pt(pose[name], neck, d_index, scale)
+
+
+def _local_axis(pt, mask):
+    """Distance from the joint to the middle of the part pixels around it.
+
+    The middle is the centre of that neighbourhood's box, not the joint, so a
+    point on the edge of the limb scores about half the limb's width.
+    """
+    if pt is None or mask is None or not mask.any():
+        return None
+    ys, xs = np.nonzero(mask)
+    d = (xs + 0.5 - pt[0]) ** 2 + (ys + 0.5 - pt[1]) ** 2
+    keep = d <= 2.5 ** 2
+    if int(keep.sum()) < 3:
+        keep = d <= 4.0 ** 2
+    if int(keep.sum()) < 2:
+        return None
+    mid = ((float(xs[keep].min()) + float(xs[keep].max())) / 2.0 + 0.5,
+           (float(ys[keep].min()) + float(ys[keep].max())) / 2.0 + 0.5)
+    return _hypot(pt, mid)
+
+
+def _checks(obs, J, how, pose, pose_s, canon, scale):
+    M = obs['M']
+    neck = obs['neck']
+    # the north frame is scored against south, and every other facing against north
+    ref_pose = pose_s if obs['direction'] == 'N' and pose_s else pose
+    ref_scale = (obs['height'] / canon['south_h']) if obs['direction'] == 'N' and pose_s else scale
+    if obs['direction'] == 'S':
+        ref_scale = scale
+    rvec = obs['rvec']
+    boot, blade = _leg_pixels(M)
+    pants_i = M['interior'] if M['interior'].any() else M['pants']
+    masks = {
+        'head': M['helmet'],
+        'neck': M['yoke'] | M['face'],
+        'shoulder_R': M['sleeve'], 'elbow_R': M['sleeve'], 'wrist_R': M['sleeve'] | (M['px'] == 0),
+        'shoulder_L': M['sleeve'], 'elbow_L': M['sleeve'], 'wrist_L': M['sleeve'] | (M['px'] == 0),
+        'hip_R': pants_i, 'hip_L': pants_i,
+        'knee_R': M['pants'] | M['sock'], 'knee_L': M['pants'] | M['sock'],
+        'ankle_R': boot & ~blade, 'ankle_L': boot & ~blade,
+    }
+    # cross: player's right must stay on the right of player's left
+    cross = set()
+    for a, b in (('hip_R', 'hip_L'), ('knee_R', 'knee_L'), ('ankle_R', 'ankle_L')):
+        if a in J and b in J and _dot(J[a], J[b], rvec) < -0.6:
+            cross.add(a)
+            cross.add(b)
     checks = {}
     for name in ORDER:
         if name not in J:
-            checks[name] = dict(present=False, dist=None, pass_=False, why='no pixels', x=None, y=None)
-        else:
-            checks[name] = dict(present=True, dist=0.0, pass_=True, why='landmark',
-                                x=J[name][0], y=J[name][1])
-    joints = {n: dict(x=J[n][0], y=J[n][1]) for n in J}
-    return dict(frame=int(f), direction=direction, joints=joints, checks=checks)
+            checks[name] = dict(present=False, avg=None, axis=None, inferred=False,
+                                on_stick=False, on_face=False, cross=False, under=None,
+                                why='missing', x=None, y=None)
+            continue
+        pt = J[name]
+        axis = _local_axis(pt, masks.get(name))
+        ref = _ref_point(name, ref_pose, neck, obs['d_index'], ref_scale)
+        avg = _hypot(pt, ref) if ref is not None else None
+        on_stick = _pixel(pt, M['stick']) or (name.startswith('ankle') and _pixel(pt, M['blade']))
+        on_face = name.startswith('wrist') and _pixel(pt, M['helmet'] | M['face'])
+        under = abs(pt[0] - J['head'][0]) if name == 'neck' and 'head' in J else None
+        inferred = how.get(name) == 'inferred'
+        why = how.get(name, 'measured')
+        outside = pt[0] < 0 or pt[1] < 0 or pt[1] >= M['px'].shape[0] or pt[0] >= M['px'].shape[1]
+        wrong = _bad_pixel(name, pt, M)
+        ok = not on_stick and not on_face and name not in cross and not outside and not wrong
+        if not ok and wrong and not on_stick and not on_face:
+            why = why + ' wrong pixel'
+        checks[name] = dict(present=True, avg=None if avg is None else round(avg, 2),
+                            axis=None if axis is None else round(axis, 2),
+                            inferred=inferred, on_stick=on_stick, on_face=on_face,
+                            cross=name in cross, under=None if under is None else round(under, 2),
+                            why=why, ok=ok, x=round(pt[0], 2), y=round(pt[1], 2))
+    for name in ORDER:
+        if name in checks and 'ok' not in checks[name]:
+            checks[name]['ok'] = False
+    return checks
+
+
+def _add_legs(pose, obs, joints):
+    neck = obs['neck']
+    if neck is None:
+        return
+    for name, pt in joints.items():
+        if pt is not None:
+            pose[name] = _lift_flat(pt[0] - neck[0], pt[1] - neck[1], obs['d_index'])
+
+
+def assemble(group):
+    canon = _canon_of(group)
+    north = next(o for o in group if o['direction'] == 'N')
+    hR, hL, _c = _north_hips(north)
+    half = _hypot(hR, hL) / 2.0 if hR is not None and hL is not None else 2.7
+    _add_legs(canon['pose'], north, {'hip_R': hR, 'hip_L': hL})
+    south = next((o for o in group if o['direction'] == 'S'), None)
+    if south is not None:
+        sR, sL, _sc = _north_hips(south)
+        _add_legs(canon['south'], south, {'hip_R': sR, 'hip_L': sL})
+    # north ankles, measured with the north hips, so a hidden foot can be projected
+    tmp = finish(north, canon, canon['south'], half, hips=(hR, hL))
+    ankles = {}
+    for name in ('ankle_R', 'ankle_L', 'knee_R', 'knee_L'):
+        c = tmp['checks'][name]
+        if c['present']:
+            ankles[name] = (c['x'], c['y'])
+    _add_legs(canon['pose'], north, ankles)
+    placed = []
+    for obs in group:
+        hips = (hR, hL) if obs['direction'] == 'N' else None
+        placed.append(finish(obs, canon, canon['south'], half, hips=hips))
+    return placed
 
 
 def celebrate_frames():
     rows = []
-    for step in A.steps_of(SPA)[:2]:
+    for si, step in enumerate(A.steps_of(SPA)[:2]):
         for f, slot in step:
-            rows.append((int(f), TF.direction('95PC', f) or J95.DIRS[int(slot)]))
+            rows.append((si, int(f), TF.direction('95PC', f) or J95.DIRS[int(slot)]))
     return rows
+
+
+def run():
+    by_step = {}
+    for si, f, direction in celebrate_frames():
+        by_step.setdefault(si, []).append(observe(f, direction, si))
+    frames = []
+    for si in sorted(by_step):
+        frames.extend(assemble(by_step[si]))
+    return frames
 
 
 def _sprite_im(px, pal, scale):
@@ -509,33 +1053,55 @@ def _px(f):
     return _PX[f]
 
 
+def _joint_line(name, c):
+    n = NUM[name]
+    if not c['present']:
+        return '%2d %-10s FAIL missing' % (n, SHORT[name])
+    bits = []
+    if c['inferred']:
+        bits.append('inferred')
+    if c['avg'] is not None:
+        bits.append('avg %4.1f' % c['avg'])
+    if name == 'neck' and c['under'] is not None:
+        bits.append('under %3.1f' % c['under'])
+    if c['axis'] is not None:
+        bits.append('axis %4.1f' % c['axis'])
+    if c['on_stick']:
+        bits.append('FAIL stick')
+    elif c['on_face']:
+        bits.append('FAIL face')
+    elif c['cross']:
+        bits.append('FAIL cross')
+    elif not c['ok']:
+        bits.append('FAIL')
+    return '%2d %-10s %s' % (n, SHORT[name], ' '.join(bits))
+
+
 def sheet(direction, recs, pal):
     scale = 6
     title_f = font(22)
-    head_f = font(18)
-    body_f = font(15)
+    head_f = font(16)
+    body_f = font(13)
     gap = 16
     sample = ImageDraw.Draw(Image.new('RGB', (8, 8)))
     blocks = []
     text_w = 0
     text_h = 0
     for rec in recs:
-        lines = ['frame %d' % rec['frame'], 'px from the landmark']
+        lines = ['frame %d' % rec['frame'], 'avg  pose     axis  centre']
         for name in ORDER:
-            c = rec['checks'][name]
-            n = NUM[name]
-            if not c['present']:
-                lines.append('%2d  %-11s  FAIL  no pixels' % (n, SHORT[name]))
-            elif not c['pass_']:
-                lines.append('%2d  %-11s  FAIL  %4.1f' % (n, SHORT[name], c['dist']))
-            else:
-                lines.append('%2d  %-11s  %4.1f' % (n, SHORT[name], c['dist']))
+            lines.append(_joint_line(name, rec['checks'][name]))
+        n_cross = sum(1 for n in ORDER if rec['checks'][n].get('cross'))
+        n_stick = sum(1 for n in ORDER if rec['checks'][n].get('on_stick'))
+        n_face = sum(1 for n in ORDER if rec['checks'][n].get('on_face'))
+        lines.append('cross %s   stick %s   face %s' % (
+            'FAIL' if n_cross else 'ok', 'FAIL' if n_stick else 'ok', 'FAIL' if n_face else 'ok'))
         blocks.append(lines)
         for ln in lines:
             box = sample.textbbox((0, 0), ln, font=body_f)
             text_w = max(text_w, box[2] - box[0])
             text_h = max(text_h, box[3] - box[1])
-    line_h = text_h + 3
+    line_h = text_h + 2
     block_h = line_h * len(blocks[0]) + 8
     spr_w = max(_px(r['frame']).shape[1] for r in recs) * scale
     spr_h = max(_px(r['frame']).shape[0] for r in recs) * scale
@@ -543,6 +1109,19 @@ def sheet(direction, recs, pal):
     col_w = spr_w + gap
     width = 1000
     text_x = gap + col_w + col_w
+    if text_x + text_w + gap > width:
+        body_f = font(11)
+        text_h = 0
+        text_w = 0
+        sample = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+        for lines in blocks:
+            for ln in lines:
+                box = sample.textbbox((0, 0), ln, font=body_f)
+                text_w = max(text_w, box[2] - box[0])
+                text_h = max(text_h, box[3] - box[1])
+        line_h = text_h + 2
+        block_h = line_h * len(blocks[0]) + 8
+        row_h = max(spr_h, block_h) + gap
     height = 56 + 28 + len(recs) * row_h + gap
     img = Image.new('RGB', (width, height), (255, 255, 255))
     dr = ImageDraw.Draw(img)
@@ -569,8 +1148,39 @@ def sheet(direction, recs, pal):
     return img
 
 
-def run():
-    return [place(f) for f, _d in celebrate_frames()]
+def _summary(frames):
+    axis = []
+    avg = []
+    n_inf = n_stick = n_face = n_cross = n_fail = n_ok = 0
+    for rec in frames:
+        for name in ORDER:
+            c = rec['checks'][name]
+            if not c['present']:
+                n_fail += 1
+                continue
+            if c['inferred']:
+                n_inf += 1
+            if c['on_stick']:
+                n_stick += 1
+            if c['on_face']:
+                n_face += 1
+            if c['cross']:
+                n_cross += 1
+            if c['axis'] is not None and not c['inferred']:
+                axis.append(c['axis'])
+            if c['avg'] is not None:
+                avg.append(c['avg'])
+            if c['ok']:
+                n_ok += 1
+            else:
+                n_fail += 1
+    def mean(xs):
+        return None if not xs else float(sum(xs) / len(xs))
+    return dict(joints=len(frames) * len(ORDER), measured_axis_mean=mean(axis),
+                avg_mean=mean(avg), inferred=n_inf, on_stick=n_stick, on_face=n_face,
+                crossed_marks=n_cross, ok=n_ok, fail=n_fail,
+                axis_max=None if not axis else float(max(axis)),
+                avg_max=None if not avg else float(max(avg)))
 
 
 def main():
@@ -589,16 +1199,25 @@ def main():
         print(d, img.size)
     data = []
     for rec in frames:
-        row = dict(frame=rec['frame'], direction=rec['direction'], joints={})
+        row = dict(frame=rec['frame'], direction=rec['direction'], step=rec['step'], joints={})
         for name in ORDER:
             c = rec['checks'][name]
-            row['joints'][name] = dict(x=c['x'], y=c['y'], dist=c['dist'], ok=c['pass_'], why=c['why'])
+            row['joints'][name] = dict(x=c['x'], y=c['y'], avg=c['avg'], axis=c['axis'],
+                                       inferred=c['inferred'], on_stick=c['on_stick'],
+                                       on_face=c['on_face'], cross=c['cross'],
+                                       under=c['under'], ok=c['ok'], why=c['why'])
         data.append(row)
-        bad = [n for n in ORDER if not rec['checks'][n]['pass_']]
-        print(rec['frame'], rec['direction'], 'fail', bad or '-',
-              ' '.join('%s %s,%s' % (n, rec['joints'][n]['x'], rec['joints'][n]['y'])
-                       for n in ORDER if n in rec['joints']))
+        bad = [n for n in ORDER if not rec['checks'][n]['ok']]
+        print(rec['frame'], rec['direction'], 'fail', bad or '-')
+        for n in ORDER:
+            c = rec['checks'][n]
+            if c['present']:
+                print('   %-12s %6.2f %6.2f  %-9s avg %s axis %s' % (
+                    n, c['x'], c['y'], c['why'], c['avg'], c['axis']))
     json.dump(data, open(os.path.join(OUT, 'celebrate_joints.json'), 'w'), indent=1)
+    summary = _summary(frames)
+    json.dump(summary, open(os.path.join(OUT, 'celebrate_metrics.json'), 'w'), indent=1)
+    print('SUMMARY', json.dumps(summary))
     note = os.path.join(OUT, 'next_round.txt')
     if not os.path.exists(note):
         open(note, 'w').write(

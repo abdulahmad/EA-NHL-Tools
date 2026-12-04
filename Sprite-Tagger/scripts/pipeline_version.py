@@ -1,8 +1,8 @@
 """Show one archived 95 PC model version, and rerun the latest sheets.
 
     python3 Sprite-Tagger/scripts/pipeline_version.py --list
-    python3 Sprite-Tagger/scripts/pipeline_version.py --version v08-landmark-skel
-    python3 Sprite-Tagger/scripts/pipeline_version.py --version v08-landmark-skel --run
+    python3 Sprite-Tagger/scripts/pipeline_version.py --version v09-centred-skel
+    python3 Sprite-Tagger/scripts/pipeline_version.py --version v09-centred-skel --run
 
 Older versions do not rerun from this worktree. Their scripts were replaced by
 later rounds. The config names the commit to check out. A mesh file that was
