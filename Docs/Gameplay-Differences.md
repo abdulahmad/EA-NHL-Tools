@@ -1425,7 +1425,38 @@ show. Listed in [Unverified / open](#unverified--open).
 high shoulder or stick save by the puck's direction relative to the goalie's facing, its height (`puckz` > 8 or
 `puckvz` > `$800` is high) and the frames until the crossing (`pcframes`); a glove save becomes a reach-out glove
 save (`SPAgglovel2`) if `GGSleft` >= `$0B`. It also adds crowd +`$96` and excitement +10. The 94S and 95 PC
-`goaliesave` were not read.
+equivalents are in [When the computer goalie starts a save](#when-the-computer-goalie-starts-a-save-side-by-side).
+
+### When the computer goalie starts a save, side by side
+
+Files: 94G `src/engine/logic94.asm` (`assgoalie` save test, `goaliesave`); 94S `src/routines/logic/assignments/assgoalie.asm` (there
+is no `goaliesave` routine in 94S: the choice is inline at `.t1x2` to `.42`, with the table `assgoalie_list` in
+`src/data/tables/assgoalie_list.asm`); 95 PC `src/engine/goalie/assgoalie.c` (`goaliesave_saveanim_m2` table).
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Time test (`pcframes`, frames until the puck crosses) | 34 or fewer, and 12 or fewer to save at once | fewer than 35, and fewer than 19 to save | no frame test; the save runs when the puck is not carried, |`puckx`| < 100 and `puckz` < 20, and the goalie is not skating to a crossing point (`puckdist` over 25 or |`pucky`| over 232 means skate instead) |
+| Crossing x test | within +/-24 (`$18`, `$FFE8`) | within -25..24 (`$FFE7`, `$19`) | in the "skate or save" test, via the `pc` entry |
+| Puck y | within +/-264 (`$108`, `$FEF8`) | within -265..264 | no y test beyond the 232 skate test |
+| Shortcut save | not in a shootout, shot direction mode, puck beyond +/-208 in y toward the net, goalie x within +/-20, `gameclock` bit 1 clear | none | none |
+| Human goalie | C or A (see [Who can control the goalie](#who-can-control-the-goalie)) | A press | none |
+| Once per shot | `pf2aip` blocks a second save | not traced | `pflags2` bit 1 (`pf2aip`) set at the save |
+| On the save | not read | Xvel and Yvel halved | Xvel and Yvel halved |
+| Direction rule | puck direction against facing (`goaliesave`; not compared line by line) | `vtoa` of the puck plus 1/1024 of its velocity from the goalie, minus `facedir` (`.t1x2`) | the same as 94S (`regd3` from `vtoa`, or `puckdir` for a deflection) |
+| Facing 0 or 4 | not compared | side by the sign of dx | the same |
+| Facing 1 / 5, 3 / 7 | not compared | side by |dx| against |dy| | the same |
+| Other facings | not compared | `seed` & 1 | `randomd0(2)` |
+| Stand-up (centre) save | not read | puck coming straight at him, |`puckvy`| under `$800` | puck straight at him and |`puckvx`| + |`puckvy`| at most `$1200` |
+| High or low | `puckz` over 8 or `puckvz` over `$800` is high | turn of 3 steps or more is a wide save; otherwise low | `puckz` under 10 and `puckvz` under `$800` with a turn of 2 or more is the wide row (+6); `puckz` under 8 is low (+4, -2 for a carried puck in close) |
+| Crowd | +`$96`, excitement +10 | not read | `CROWDUP` |
+
+Code. 94S and 95 PC share the direction rule and the facing table; 94G's `goaliesave` was not compared line by line. The
+differences that change play are the timing and the stand-up rule: 94S starts the save 6 frames earlier than 94G (18
+against 12 frames from the line), 95 PC has no frame window and starts the save whenever the puck is near, and the stand-up
+test differs (94G not read, 94S y speed only, 95 PC the sum of both speeds). The animation tables themselves (`SPAgglover`,
+`SPAgstackr` and the rest) were listed by name only: `assgoalie_list` in 94S holds glove, stack, stick and fall saves to each side,
+and `goaliesave_saveanim_m2` in 95 PC is indexed by `regd0` (0 to 8 plus the side). A frame-by-frame comparison of the save
+sprites is graphics work and is not attempted here.
 
 ### Option spec: goalie save style
 
@@ -2230,7 +2261,7 @@ the top.
 | Passing and flip passes | Done | Done: speed, receiver choice, flight, lift, drop-pass test, computer pass choice, goalie pass hand-off, who starts a pass (no auto-pass or flip-pass routine exists), skater hand-off at pickup. |
 | Shooting (non-one-timer) | Done | Done: wind-up, wind-up length in steps, speed, accuracy, velocity, shot sounds, shot lane and shot-block hooks (95 PC only). |
 | AI (skaters) | Partly done | Done above: no difficulty setting, rating-to-timer formulas, bonuses, hot / cold, 94G crowd boost. Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
-| Goalie saves | Partly done | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Missing: 94S save-animation tables side by side, whether the save-attribute tables ever decide a save. |
+| Goalie saves | Done | Done above: hold or rebound limit, dive pass-over, big-save flag, poke / dive / knee-hold odds per game. Save start and direction rules side by side. Not attempted: the save sprites themselves. |
 | Controls | Done | Done above: button maps per situation, pad reading, 95 PC keyboard, joystick and mouse, the 94G B + C chord. Done: 94S pad sampling, PC tick rate, goalie buttons. |
 | Rink and camera | Partly done | Done above: wall, blue-line and goal-line numbers re-verified, projection, camera follow. Missing: net geometry per game side by side, 95 PC puck lift re-read, scroll row updates. |
 | Game modes and options | Partly done | Done above: mode lists, option storage per game, 95 PC `gameopts` bits and dialogs, League lock. Missing: unknown option bits, 94S mode consumers. |
