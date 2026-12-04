@@ -2305,7 +2305,7 @@ the rows above for each style.
 | `puckfaceoff2.asm` line 84 | no period-start song in shootout mode |
 | `InitCrowdExcite.asm` line 9 | crowd excitement stage 0 for mode 0 and 4; stage 1 for the playoffs, stage 2 from round 2 and stage 3 from round 3 (`playoffRoundIdx`) |
 | `clockcont_0.asm` lines 60 and 137 | the cup scene (everyone gets `astanley`) is skipped in mode 0; line 137 treats mode 0 as game over |
-| `updatepwrplay.asm`, `printscores1.asm`, `setsortcords.asm` | mode 4 hides the power-play box and uses the shootout scoreboard and object list |
+| `updatepwrplay.asm`, `printscores1.asm`, `setsortcords.asm` | `updatepwrplay` returns in mode 4 (power-play box off); `printscores1` and `setsortcords` also branch on mode 4 (display only, not read in detail) |
 | `demoread.asm` | mode 4 with pad teams assigned allows pause from any assigned pad |
 | `DoHiLights.asm`, `NewTicker3.asm`, `StartPer.asm`, `ReplayMode.asm`, `Opening.asm`, `BadPasswordPrompt.asm` | playoff screens, ticker and password flow (not gameplay) |
 
