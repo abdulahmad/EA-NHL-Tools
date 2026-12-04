@@ -1232,7 +1232,7 @@ random limit built from the goalie's `shotspd` byte.
 | "Big save" flag | none | none | byte `+63h` = 1 for a hard shot (|vx| + |vy| > `$4268`, or > `$1770` in a fall animation) from over `$58` out, by the other team's last shooter |
 
 Code. At `shotspd` 10 the mean limits are `$3000` (94G: 2 x (3072 + 3072)), `$2C00` (94S: 3072 + 8192) and `$2E00`
-(95 PC: 14 x 512 / 2 + 8192 = 11776). 94G's range is the widest (`$1800` to about `$5800`), 94S's is `$2000` to `$3800`
+(95 PC: 14 x 512 / 2 + 8192 = 11776). 94G's range is the widest (`$1800` to about `$4800`), 94S's is `$2000` to `$3800`
 and 95 PC's `$2000` to `$3C00`. The goalie's `shotspd` is the byte the 94G code calls "puck control".
 
 ### The side and frame tables (unused odds)
@@ -1310,6 +1310,10 @@ once when the guilty team has it. 94S and 95 PC penalty lengths were not read.
   names of `gameopts` bits 0 and 4 (95 PC penalty switch and injury gate are inferred); goalie flag bit 2 in 94S
   (`goalieflags` value 4) and the byte at `+6` bit 2 in 95 PC used by `checkint`; whether 94G and 94S board-check
   zones give the same results in play.
+- **Phase 2, saves and faceoffs:** whether the save-attribute sums and frame tables in `puckgoalie` (94G, 94S) ever
+  decide a save (they look dead in the code read); `goaliesave` for 94S and 95 PC; the meaning of roster byte
+  `+13h` in 95 PC (taken from the `Endfaceoff` header as the faceoff rating); how the stance value (0, 8, `$10`)
+  is set from input; whether 94S `a2touchpuck` after the drop gives possession or only the touch record.
 - **Phase 2, fatigue:** the 94S energy-to-speed index (`Mul16x8U` use) was read, not run; whether 94S Auto
   changes lines for human teams; direction of `gameclock` in 95 PC `chk4lc` (header says time left,
   `setInjuryType` computes left as `PerTimeTotal - gameclock`); 95 PC callers of `reenergizeteam`; `CompLine` tables
@@ -1326,12 +1330,12 @@ the top.
 | Passing and flip passes | Done above: speed, receiver choice, flight, lift, lane check. Missing: computer pass choice (`chk4pass`), auto-pass, flip-pass input, control hand-off in 94S and 95 PC. |
 | Shooting (non-one-timer) | Done above: wind-up, speed, accuracy, velocity. Missing: shot lane and shot-block hooks, shot sounds, wind-up length in steps. |
 | AI (skaters) | Lineage: roles table (95 PC). Missing: defence and offence assignment tables, "tougher defence and goalies, computer shooter scoring moves" (94G manual), penalty-kill and covering AI. |
-| Goalie saves (not started) | Lineage: roll tables for 93G through 94 PC. Missing: 94S positioning and save list in full, 94G vs 95 PC save-frame values, poke and knee-hold odds (not measured). |
+| Goalie saves (hold / rebound done above) | Done above: hold or rebound limit, dive pass-over, big-save flag. Missing: `goaliesave` in 94S and 95 PC, poke and knee-hold odds, whether the save-attribute tables ever decide a save. |
 | Penalty shots and shootout | Lineage: 94G / 94S have `PenShotChk`; 95 PC uses 94G path code with a different trigger. Missing: trigger conditions side by side, shot-speed floor, goalie behaviour. |
 | Line changes and energy | Done above: modes, drain, burst cost, recovery, speed from energy, computer `chk4lc`. Missing: `CompLine` tables line by line, 94S Auto for human teams, manual change box input. |
 | Frame-rate and `d7` | Lineage: 24 steps per second on the PC, `d7` on the consoles, stated per step. Missing: the real `d7` on NTSC / PAL (a measurement), and how it should map to a fixed-step C port, which decides every "per call" number on this page. |
 | Crowd boost | Code seen: 94G adds +2 agility and speed (`sflags8` bit 1 / `sflags7` bit 6) in `playeracc`; 94S has `CwdExciteLvl`. Missing: 94S and PC equivalents, what sets the flags. |
 | Puck physics | Lineage: friction, gravity, puck-glue constants for some games. Missing: puck friction and bounce per game, wall rebounds. |
 | Penalties and injuries | Injuries done above (trigger, penalty, severity, return). Missing: 95 PC penalty numbers and minutes, 94S penalty lengths. |
-| Faceoffs | Not documented per game. Not started. |
+| Faceoffs | Done above: winner odds, direction, speed. Missing: stance input (`faceoffinput`) and formations. |
 | 95S physics | Not traced (Lineage "Limits"). |
