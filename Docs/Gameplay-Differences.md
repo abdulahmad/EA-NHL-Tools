@@ -2291,6 +2291,23 @@ puck in the neutral zone with the team in possession, draw 1000 winger spots, an
 the rows above for each style.
 
 
+### Shots on goal counting
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Flag set | `doshot` (`logic94.asm` line 1922): `sf2shot` when the shooter has the puck or is shooting a one-timer | `doshot.asm` (`sf2shot`) | `gmode2` bit 4 (93G `sf2shot`), set at the shot start |
+| Counted by `ChkShotStat` | puck hits the goalie (`collide94.asm` 2282, 2125 on a goalie touch), a post or bar deflection (1174), a goal (1255, 1364) | `Goal`, `checkgoal`, `puckglue` (goalie made a save), `puckgoalie` | `findpc` (goal), `puckglue`, `puckgoalie` |
+| Counted once | the call clears `sf2shot` first (`bclr`) | `trb sflags` | `gmode2 &= ~0x10` |
+| Not counted | clock stopped (`gmclock`) or highlight | `gmclock` set | replay (`gmode` bit 0 or 4); a shot going away from the shooter's attacking goal |
+| Cleared otherwise | `logic94.asm` line 6646 when another player takes the puck (assist update) | not read | not read |
+| Also | a second path (`sflags4` bit 0) counts for the last scorer | none found | `ChkOffsides` calls `CountShotOnGoal` when the puck crosses the blue line (AI flag `shotongoal`, not the stat) |
+
+Code. So a shot is a statistic only when the puck reaches the goalie, a post or the net before another player touches it;
+a shot blocked by a skater, or one that goes wide, is not counted. In all three the stat adds `tmshots`, the shooter's
+shot count, the goalie's shots against, and raises the crowd (94G `Crowdlevel` +$64 and `CwdExciteLvl` +$A; 95 PC +100
+and +10). The 95 PC `ChkShotStat` is in `checkob.c`. 94G and 94S therefore both use a shot flag plus call sites at
+save and goal points; no other shots-on-goal counter exists in 94G.
+
 ### 94S goalie flags
 
 `goalieflags` (`ram94s.asm`, per player, three bits used) is written by `assgoalie.asm`, `assgoalietopuck.asm`, `assbench.asm`,
@@ -2345,7 +2362,7 @@ routine then takes him back. The 94G and 95 PC equivalents (if any) were not tra
 - **Phase 2, goalie decisions:** whether the 94G `HVcount` test is evenly distributed; the 94S computer goalie's "stack right / left" use; 94G `goaliesave` direction rows against 94S and 95 PC (compared by the trigger and 94S / 95 PC direction rule only, see [When the computer goalie starts a save](#when-the-computer-goalie-starts-a-save-side-by-side)).
 - **Phase 2, faceoff stance and formations:** whether the 95 PC computer centre's `temp5` countdown can reach zero (the decompiled C sets `pflags2` bit 1 before the branch); the 94G `.ptab` goalie slot (y -250) versus the 94S table is identical by value; none left for `ReturnGoalies`.
 - **Phase 2, computer pass choice:** whether the 95 PC `p->passlane` result stored by `chk4pass` is read later (by `dopass` it picks `ScatterPass`; the 94G / 94S drop pass is a separate `dopass` test not compared here); the 95 PC y-limits for the own-end rule were read from the decompiled C (`0xAC`, `0xEB`) and not cross-checked against the EXE bytes; the hand-off after a skater pass was not traced past `passtoa0`; the 94S lane test `puckdist2` units are assumed squared distances like 94G.
-- **Phase 2, shot lane and blocks:** whether 94G and 94S count shots on goal some other way (no `shotongoal` symbol, not traced); the `ShotLaneOpen` comment says "low confidence" in `penalty.asm`; the dive direction numbers 1-9 are described only by their use as a side in `BlockShotDive`.
+- **Phase 2, shot lane and blocks:** the `ShotLaneOpen` comment says "low confidence" in `penalty.asm`; the dive direction numbers 1-9 are described only by their use as a side in `BlockShotDive`.
 - **Phase 2, computer shot decision:** the 94S `lsr.b d4` in `chk4shot` is read as a 16-bit shift; the meaning of `chkpk` in 94G was taken from the source comment ("killing penalty"); the 94G `assshoot` release button.
 - **Phase 2, offence tables:** the 95 PC `Setplass_alist` bytes were not decoded; the defence routines (`assdefd`, `asswingd`, `asscenterd`, `assdefo`) were not tabulated; whether the 95 PC winger side rule (`position` 5) matches 94G's winger mirroring.
 
