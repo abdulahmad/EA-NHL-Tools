@@ -1792,20 +1792,20 @@ Files: 94G `src/front/optsetup94.asm`, `src/ram94.asm` (`OptPlayMode`, `OptLine`
 | Modes | Regular Season, Continue Playoffs, New Playoffs, New Playoffs / 7 game, Shootout (`OptPlayMode`) | Regular Season, Cont. Playoffs, New Playoffs, Best of 7, Shootout | `gamemode` 0 Exhibition, 1 Playoff, 2 League (`DrawSettingsHeading`); no shootout |
 | Where the mode is stored | `OptPlayMode` (word); `gamelevel` is the playoff round | same idea | `gamemode`; each mode keeps its own saved state (`SaveModeState` / `LoadModeState`: `exhstate`, `postate`) |
 | Rules editable during the mode | all rows on the setup screen | all rows | Exhibition: all; Playoff: the mode dialog; League: the mode dialog is view only (`ModeSetViewLoop`), so rules are fixed for the season |
-| Playoff series length | New Playoffs (best of 3 / 5 / 7 by the `bosgames` value); the 7-game entry is a separate mode | Best of 7 entry | `optbits12` = 1, 3, 5 or 7 games (`LeagueOptsToBits`), used by `IsCupClinched`; the league dialog greys out shorter lengths once games have been played (`LeagueSetHitTest`) |
+| Playoff series length | playoffs use the round (`gamelevel`); `bosgames` is the game number 0-6 inside a best-of-seven series, 7 when not in one; the 7-game entry is a separate mode | Best of 7 entry | `optbits12` = 1, 3, 5 or 7 games (`LeagueOptsToBits`), used by `IsCupClinched`; the league dialog greys out shorter lengths once games have been played (`LeagueSetHitTest`) |
 | Players | 1 to 4 (4-way adaptor) | multitap (lineage page) | two controllers, device per side (mouse, joystick 1 or 2, keyboard) |
 
 ### Option storage
 
 | Option | 94G | 94S | 95 PC (`gameopts` bit) |
 |---|---|---|---|
-| Period length | `OptPeriod` (5, 10, 20) | period row | `pertime` bits 10-11 (`PerTimeTab` index); shown only in the exhibition and league dialogs |
+| Period length | `Optperlen` (5, 10, 20 index) | period row | `pertime` bits 10-11 (`PerTimeTab` index); shown only in the exhibition and league dialogs |
 | Penalties | `OptPen` (Off, On, No off-side) | Penalties row | separate bits: offsides (bit 1), two-line pass (bit 3); `optbit0`, `optbit4`, `optbit5` are read in the dialogs but their effects were not found |
 | Line changes | `OptLine` (On, Off, Auto) | Off, On, Automatic | line changes (bit 2): on or off |
 | Full overtime | no | no | `fullot` (bit 9), see [Period length and overtime](#period-length-and-overtime) |
-| Goalie control | setup row | setup row | not a game option (see [Who can control the goalie](#who-can-control-the-goalie)) |
+| Goalie control | `OptGoalie` setup row | setup row | not a game option (see [Who can control the goalie](#who-can-control-the-goalie)) |
 | Music and sound | `MusicOn` and menu | menu | music (bit 6), sound effects (bit 7), announcer speech (bit 8); greyed out by the sound device (`sounddev`), speech needs music on |
-| Series length | `bosgames` | mode choice | `optbits12` (bits 12-14: 1, 3, 5 or 7) |
+| Series length | none (round and `bosgames` game number) | mode choice | `optbits12` (bits 12-14: 1, 3, 5 or 7) |
 
 Code. Switching 95 PC line changes off in the mode dialog (`MenuModeSettings`) clears the line-change box and every
 player's `pflags2` bit 3, and resets all energy words (`hmtmpde`, `awtmpde`) to `0x1000`, so energy is full at once; 94G
@@ -1860,7 +1860,7 @@ options cannot change; in PC set line changes off and assert every energy word i
 - **Phase 2, controls:** the PC timer tick rate (samples per second); whether any 94G code reads `pflags3` bit 6 through an address form the search missed; 94S pad read and sampling rate; 94S and 95 PC use of Select / hot keys beyond those listed; 94G `doinput_cbut` for goalies (C faces the puck with a lead) was read but not compared with the other games.
 - **Phase 2, rink and camera:** the 95 PC puck lift and the 94S `updatescroll` row logic were not re-read; the 94S `find3d` y flip constant; the 94G `horoff` and 94S `$C5` horizontal-screen offsets; 95 PC `yleader` for the referee case; whether the 95 PC `Yvel` shift of 8 equals the 94 shift of 7 in speed terms (velocity units differ).
 - **Phase 2, timing and random:** the real frame rate of a Genesis or SNES frame that overruns (a measurement); whether 94G `PalMode` is set in every build (the one-timer comment says never); 94S `randomd0s` and 94S `RandomWord` call counts per frame (read: `Gameloop` calls it once unconditionally and once in the song check); whether 94G and 95 PC call `randomd0` every frame; 95 PC `randomd0s`; the PC timer rate is from the PIT divisor in `InstallTimer` (not run).
-- **Phase 2, modes and options:** the effect of `gameopts` bits 0, 4 and 5 (read in the dialogs, no consumer found); which boxes the 95 PC mode dialog (as opposed to the exhibition dialog) edits; 94S `OptPlayMode` consumers and `bosgames` values; the 94G "series length" row is inferred from the mode names; 95 PC mode state `exhstate` / `postate` contents.
+- **Phase 2, modes and options:** the effect of `gameopts` bits 0, 4 and 5 (read in the dialogs, no consumer found); which boxes the 95 PC mode dialog (as opposed to the exhibition dialog) edits; 94S `OptPlayMode` consumers and the 94S series-length mechanism (not read); 95 PC mode state `exhstate` / `postate` contents.
 
 ## Gap list (phase 2)
 
