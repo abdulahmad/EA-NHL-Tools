@@ -536,8 +536,11 @@ def _bad_pixel(name, pt, M):
         return True
     if _pixel(pt, M['shadow']) or _pixel(pt, M['stick']):
         return True
-    if name.startswith('ankle') and (_pixel(pt, M['blade']) or not _pixel(pt, M['px'] == 0)):
-        return True
+    if name.startswith('ankle'):
+        # boot (index 0) or sock. The blade and the stick are not a boot.
+        v = int(M['px'][int(pt[1]), int(pt[0])])
+        if v in J95.BLADE_I or v not in (set(J95.SOCK_I) | {0}):
+            return True
     if name.startswith(('wrist', 'elbow', 'shoulder')) and _pixel(pt, M['helmet'] | M['face']):
         return True
     if name.startswith('hip') and _pixel(pt, M['side_stripe']):
@@ -718,6 +721,420 @@ def _north_hips(obs):
     return topcent(R), topcent(L), centre
 
 
+_AUTO = None
+SOCK_I = set(range(181, 190))
+PANTS_I = {177, 178, 179, 180}
+INTERIOR_I = {177, 180}
+# printed into the report. Stick shaft is only 136. Tape on the shaft is index 0
+# and is not a boot unless the tagger marked it as a skate.
+INDEX_ROLES = {
+    'stick_shaft': [136],
+    'skate_blade': [8, 11, 17, 28, 30, 31],
+    'boot': [0],
+    'sock': list(range(181, 190)),
+    'pants': [177, 178, 179, 180],
+    'pants_interior': [177, 180],
+}
+
+
+def _auto_px():
+    global _AUTO
+    if _AUTO is None:
+        doc = json.load(open(os.path.join(ROOT, 'data', 'subzones_95pc.auto.json')))
+        _AUTO = doc['frames']
+    return _AUTO
+
+
+def _runs(shape, runs):
+    m = np.zeros(shape, bool)
+    h, w = shape
+    for pair in runs or []:
+        start, length = int(pair[0]), int(pair[1])
+        for i in range(start, start + length):
+            y, x = divmod(i, w)
+            if 0 <= y < h and 0 <= x < w:
+                m[y, x] = True
+    return m
+
+
+def _cent_of(mask):
+    ys, xs = np.nonzero(mask)
+    if len(xs) == 0:
+        return None
+    return (float(xs.mean()) + 0.5, float(ys.mean()) + 0.5)
+
+
+def _nearest_centre(pt, mask, limit=0.5):
+    """Keep the centroid when it already sits on the mask. Otherwise the nearest mask centre, within limit."""
+    if pt is None or mask is None or not mask.any():
+        return pt
+    h, w = mask.shape
+    x, y = int(pt[0]), int(pt[1])
+    if 0 <= y < h and 0 <= x < w and mask[y, x]:
+        return pt
+    ys, xs = np.nonzero(mask)
+    d = (xs + 0.5 - pt[0]) ** 2 + (ys + 0.5 - pt[1]) ** 2
+    i = int(d.argmin())
+    if d[i] <= limit ** 2 + 1e-9:
+        return (float(xs[i]) + 0.5, float(ys[i]) + 0.5)
+    return pt
+
+
+def leg_parts(px, frame):
+    """One mask per leg. Tagger skate and sock labels, else a connected component.
+
+    The stick (136) and the blade are never part of a leg. Index 0 is a boot
+    only where the tagger marked a skate, or where that pixel is in the same
+    component as that skate. A blob of index 0 on the stick stays the stick.
+    """
+    h, w = px.shape
+    parts = _auto_px().get(str(int(frame)), {}).get('px', {})
+    stick = np.isin(px, [136])
+    blade = np.isin(px, list(J95.BLADE_I))
+    sock_all = np.isin(px, list(SOCK_I)) & ~stick & ~blade
+    boot = {'R': np.zeros((h, w), bool), 'L': np.zeros((h, w), bool)}
+    sock = {'R': np.zeros((h, w), bool), 'L': np.zeros((h, w), bool)}
+    glove = _runs((h, w), parts.get('glove_L')) | _runs((h, w), parts.get('glove_R'))
+    for s, skate, stripe in (('R', 'skate_R', 'sock_stripe_R'), ('L', 'skate_L', 'sock_stripe_L')):
+        boot[s] = _runs((h, w), parts.get(skate)) & (px == 0) & ~stick & ~blade & ~glove
+        sock[s] = _runs((h, w), parts.get(stripe)) & sock_all
+    # a skate tag that sits above the socks is a hand the tagger mislabelled
+    if sock_all.any():
+        sock_top = int(np.nonzero(sock_all)[0].min())
+        for s in ('R', 'L'):
+            if boot[s].any() and int(np.nonzero(boot[s])[0].min()) + 4 < sock_top:
+                boot[s][:] = False
+    # index 0 under the socks, not a glove and not the stick, can complete a boot
+    cand = (px == 0) & ~stick & ~blade & ~glove
+    if sock_all.any():
+        cand &= np.arange(h)[:, None] >= sock_top - 2
+    union = sock_all | boot['R'] | boot['L'] | cand
+    lab, n = ndi.label(union, structure=EIGHT)
+    for i in range(1, n + 1):
+        comp = lab == i
+        has = {}
+        for s in ('R', 'L'):
+            has[s] = bool((comp & (boot[s] | sock[s])).any())
+        if has['R'] and has['L']:
+            # both labels in one component: each tagged pixel keeps its label,
+            # and an untagged sock pixel goes to the nearer labelled boot.
+            seeds = {}
+            for s in ('R', 'L'):
+                seeds[s] = _cent_of(comp & (boot[s] | sock[s]))
+            ys, xs = np.nonzero(comp & sock_all & ~(sock['R'] | sock['L']))
+            for y, x in zip(ys, xs):
+                best, bd = None, 1e9
+                for s in ('R', 'L'):
+                    if seeds[s] is None:
+                        continue
+                    d = (x + 0.5 - seeds[s][0]) ** 2 + (y + 0.5 - seeds[s][1]) ** 2
+                    if d < bd:
+                        best, bd = s, d
+                if best:
+                    sock[best][y, x] = True
+            continue
+        side = 'R' if has['R'] else 'L' if has['L'] else None
+        if side is None:
+            # no label on this component, so it is not assigned to a leg
+            continue
+        sock[side] |= comp & sock_all
+        boot[side] |= comp & (px == 0) & ~stick & ~blade
+    return boot, sock, stick, blade
+
+
+def _share_one_boot(boot, sock):
+    """A side view with one visible boot: both legs use that cross-section."""
+    shared = False
+    for a, b in (('R', 'L'), ('L', 'R')):
+        if not (boot[a] | sock[a]).any() and (boot[b] | sock[b]).any():
+            boot[a] = boot[b].copy()
+            sock[a] = sock[b].copy()
+            shared = True
+    return shared
+
+
+def _band_centroid(mask, y0, y1):
+    if mask is None or not mask.any():
+        return None, mask
+    h = mask.shape[0]
+    y0 = max(0, int(y0))
+    y1 = min(h - 1, int(y1))
+    band = np.zeros(mask.shape, bool)
+    if y1 >= y0:
+        band[y0:y1 + 1] = mask[y0:y1 + 1]
+    if not band.any():
+        return None, band
+    return _cent_of(band), band
+
+
+def _ankle_point(boot, sock, stick=None):
+    """Centre of the boot-plus-sock cross-section on the boot-top rows.
+
+    When the stick cuts the boot in two, the mean of both pieces falls in the
+    gap. The ankle is then the centre of the larger solid piece, which is the
+    limb, not the hole and not the edge against the shaft.
+    """
+    body = boot | sock
+    if boot.any():
+        brows = [int(y) for y in np.unique(np.nonzero(boot)[0])]
+        # a one-pixel cap above a wider boot is a corner, not the cross-section
+        if len(brows) >= 2 and int(boot[brows[0]].sum()) <= 1 and int(boot[brows[1]].sum()) >= 2:
+            brows = brows[1:]
+        top = brows[0]
+    elif sock.any():
+        top = int(np.nonzero(sock)[0].max())
+    else:
+        return None, body
+    centre, band = _band_centroid(body, top - 1, top + 1)
+    if centre is None or stick is None or not stick.any() or not band.any():
+        return centre, band
+    lab, n = ndi.label(band, structure=EIGHT)
+    best, best_n = None, 0
+    for i in range(1, n + 1):
+        comp = lab == i
+        cc = _cent_of(comp)
+        if _near_stick(cc, stick, 1.0):
+            continue
+        if int(comp.sum()) > best_n:
+            best, best_n = cc, int(comp.sum())
+    if best is not None:
+        return best, band
+    return centre, band
+
+
+def _knee_point(boot, sock, pants):
+    """Centre of this leg at the pant/sock boundary rows."""
+    if not sock.any() and not boot.any():
+        return None
+    contact = _touch(pants, sock) | _touch(sock, pants)
+    # keep the contact that belongs to this sock
+    if sock.any():
+        contact &= ndi.binary_dilation(sock, structure=EIGHT, iterations=1) | sock
+    if contact.any():
+        rows = np.nonzero(contact)[0]
+        y0, y1 = int(rows.min()), int(rows.min()) + 1
+        body = (pants | sock)
+        # this leg's column, so the other thigh is not in the centroid
+        xs = np.nonzero(sock)[1]
+        col = np.zeros(pants.shape, bool)
+        col[:, int(xs.min()):int(xs.max()) + 1] = True
+        col = ndi.binary_dilation(col, structure=EIGHT, iterations=1)
+        return _band_centroid(body & col, y0, y1)[0]
+    return None
+
+
+def _hip_point(sock, interior):
+    """Centre of this leg's interior pants at the top of that column."""
+    if not sock.any() or not interior.any():
+        return None
+    xs = np.nonzero(sock)[1]
+    col = np.zeros(interior.shape, bool)
+    col[:, int(xs.min()):int(xs.max()) + 1] = True
+    own = interior & col
+    if int(own.sum()) < 3:
+        own = interior & ndi.binary_dilation(col, structure=EIGHT, iterations=1)
+    if int(own.sum()) < 3:
+        return None
+    ys = np.nonzero(own)[0]
+    return _band_centroid(own, int(ys.min()), int(ys.min()) + 1)[0]
+
+
+def place_legs(obs, J, how):
+    """Replace hip, knee and ankle. Arms and the spine are not touched."""
+    px = obs['M']['px']
+    boot, sock, stick, blade = leg_parts(px, obs['frame'])
+    # one visible boot (a side view): both joints use that cross-section.
+    # There is nothing to split, so this is not a guess about two blobs.
+    shared = _share_one_boot(boot, sock)
+    pants = np.isin(px, list(PANTS_I)) & ~stick & ~blade
+    interior = np.isin(px, list(INTERIOR_I)) & ~stick
+    obs['leg'] = dict(boot=boot, sock=sock, stick=stick, pants=pants, shared=shared)
+    for s in ('R', 'L'):
+        body = boot[s] | sock[s]
+        ank, _band = _ankle_point(boot[s], sock[s], stick)
+        if ank is not None:
+            ank = _nearest_centre(ank, body, 0.5)
+            J['ankle_' + s] = ank
+            how['ankle_' + s] = 'boundary'
+        knee = _knee_point(boot[s], sock[s], pants)
+        if knee is not None:
+            knee = _nearest_centre(knee, (pants | sock[s]) & ~stick, 0.5)
+            J['knee_' + s] = knee
+            how['knee_' + s] = 'boundary'
+        # a shared side-view boot keeps the pelvis hips. Two columns get a hip each.
+        if not shared:
+            hip = _hip_point(sock[s], interior)
+            if hip is not None:
+                # the column centre can fall on a side stripe between interior pixels
+                hip = _nearest_centre(hip, interior, 2.0)
+                J['hip_' + s] = hip
+                how['hip_' + s] = 'boundary'
+    # player's right stays on the right. Equal points (one stacked boot) are not a swap.
+    if 'ankle_R' in J and 'ankle_L' in J and _dot(J['ankle_R'], J['ankle_L'], obs['rvec']) < -0.6:
+        J['ankle_R'], J['ankle_L'] = J['ankle_L'], J['ankle_R']
+        how['ankle_R'], how['ankle_L'] = how.get('ankle_L'), how.get('ankle_R')
+        if 'knee_R' in J and 'knee_L' in J:
+            J['knee_R'], J['knee_L'] = J['knee_L'], J['knee_R']
+            how['knee_R'], how['knee_L'] = how.get('knee_L'), how.get('knee_R')
+        if 'hip_R' in J and 'hip_L' in J and how.get('hip_R') == 'boundary':
+            J['hip_R'], J['hip_L'] = J['hip_L'], J['hip_R']
+
+
+def _pix_at(px, pt):
+    if pt is None:
+        return None
+    h, w = px.shape
+    x, y = int(pt[0]), int(pt[1])
+    if not (0 <= y < h and 0 <= x < w):
+        return None
+    return int(px[y, x])
+
+
+def _near_stick(pt, stick, limit=1.0):
+    if pt is None or not stick.any():
+        return False
+    ys, xs = np.nonzero(stick)
+    d = np.sqrt((xs + 0.5 - pt[0]) ** 2 + (ys + 0.5 - pt[1]) ** 2)
+    return bool(d.min() <= limit + 1e-6)
+
+
+def _line_dev(h, k, a):
+    if h is None or k is None or a is None:
+        return None
+    vx, vy = a[0] - h[0], a[1] - h[1]
+    ln = math.hypot(vx, vy)
+    if ln < 1.0:
+        return 0.0
+    return abs((k[0] - h[0]) * vy - (k[1] - h[1]) * vx) / ln
+
+
+def leg_report(frames):
+    """Hard tests for the 16 Celebrate frames. Returns the row list."""
+    rows = []
+    for rec in frames:
+        px = J95.sprite(rec['frame'])
+        boot, sock, stick, blade = leg_parts(px, rec['frame'])
+        _share_one_boot(boot, sock)
+        pants = np.isin(px, list(PANTS_I))
+        for s in ('R', 'L'):
+            ankle = rec['joints'].get('ankle_' + s)
+            knee = rec['joints'].get('knee_' + s)
+            hip = rec['joints'].get('hip_' + s)
+            apt = (ankle['x'], ankle['y']) if ankle else None
+            kpt = (knee['x'], knee['y']) if knee else None
+            hpt = (hip['x'], hip['y']) if hip else None
+            measured, _b = _ankle_point(boot[s], sock[s], stick)
+            dist = None if measured is None or apt is None else math.hypot(apt[0] - measured[0], apt[1] - measured[1])
+            av, kv, hv = _pix_at(px, apt), _pix_at(px, kpt), _pix_at(px, hpt)
+            ankle_ok = av in SOCK_I or (av == 0 and apt is not None and boot[s][int(apt[1]), int(apt[0])])
+            knee_ok = kv in PANTS_I or kv in SOCK_I
+            hip_ok = hv in INTERIOR_I
+            stick_hit = any(_near_stick(p, stick, 1.0) for p in (apt, kpt, hpt))
+            rows.append(dict(
+                frame=rec['frame'], direction=rec['direction'], side=s,
+                ankle_i=av, knee_i=kv, hip_i=hv,
+                ankle_ok=bool(ankle_ok), knee_ok=bool(knee_ok), hip_ok=bool(hip_ok),
+                centroid_dx=None if dist is None else round(dist, 3),
+                centroid_ok=dist is not None and dist <= 0.5 + 1e-6,
+                stick=bool(stick_hit),
+                ankle=None if apt is None else [round(apt[0], 2), round(apt[1], 2)],
+                knee=None if kpt is None else [round(kpt[0], 2), round(kpt[1], 2)],
+                hip=None if hpt is None else [round(hpt[0], 2), round(hpt[1], 2)],
+                straight=None if rec['frame'] not in (184, 185, 192, 193) else (
+                    None if _line_dev(hpt, kpt, apt) is None else round(_line_dev(hpt, kpt, apt), 3)),
+            ))
+        if 'ankle_R' in rec['joints'] and 'ankle_L' in rec['joints']:
+            ar, al = rec['joints']['ankle_R'], rec['joints']['ankle_L']
+            crossed = _dot((ar['x'], ar['y']), (al['x'], al['y']), J95.right_vector(rec['direction'])) < -0.6
+        else:
+            crossed = True
+        for row in rows:
+            if row['frame'] == rec['frame']:
+                row['crossed'] = bool(crossed)
+    return rows
+
+
+def _leg_fail(row):
+    bad = []
+    if not row['ankle_ok']:
+        bad.append('ankle-index')
+    if not row['knee_ok']:
+        bad.append('knee-index')
+    if not row['hip_ok']:
+        bad.append('hip-index')
+    if not row['centroid_ok']:
+        bad.append('centroid')
+    if row['stick']:
+        bad.append('stick')
+    if row['crossed']:
+        bad.append('cross')
+    if row['straight'] is not None and row['straight'] > 1.0:
+        bad.append('kink')
+    return bad
+
+
+def ankle_check_images(frames, pal):
+    """10x lower body. Cyan outlines the stick. The leg mask is outlined. Dots mark the ankle and the knee."""
+    scale = 10
+    font = ImageFont.truetype(FONT, 14)
+    tiles = []
+    for rec in frames:
+        px = J95.sprite(rec['frame'])
+        boot, sock, stick, blade = leg_parts(px, rec['frame'])
+        _share_one_boot(boot, sock)
+        pants = np.isin(px, list(PANTS_I))
+        body = pants | sock['R'] | sock['L'] | boot['R'] | boot['L'] | stick
+        ys, xs = np.nonzero(body)
+        if len(xs) == 0:
+            y0, y1, x0, x1 = 0, px.shape[0] - 1, 0, px.shape[1] - 1
+        else:
+            y0, y1 = int(ys.min()), px.shape[0] - 1
+            x0, x1 = 0, px.shape[1] - 1
+        crop = px[y0:y1 + 1, x0:x1 + 1]
+        im = _sprite_im(crop, pal, scale)
+        dr = ImageDraw.Draw(im)
+        ch, cw = crop.shape
+        def box(y, x, colour, width=2):
+            X, Y = (x - x0) * scale, (y - y0) * scale
+            dr.rectangle([X, Y, X + scale - 1, Y + scale - 1], outline=colour, width=width)
+        for y, x in zip(*np.nonzero(stick)):
+            box(int(y), int(x), (0, 190, 210), 2)
+        leg = sock['R'] | sock['L'] | boot['R'] | boot['L']
+        edge = leg & ~ndi.binary_erosion(leg, structure=EIGHT)
+        for y, x in zip(*np.nonzero(edge)):
+            box(int(y), int(x), (250, 250, 250), 1)
+        for s, colour in (('R', (255, 220, 0)), ('L', (255, 220, 0))):
+            a = rec['joints'].get('ankle_' + s)
+            k = rec['joints'].get('knee_' + s)
+            if a:
+                dr.ellipse([(a['x'] - x0) * scale - 5, (a['y'] - y0) * scale - 5,
+                            (a['x'] - x0) * scale + 5, (a['y'] - y0) * scale + 5], fill=colour, outline=(0, 0, 0))
+            if k:
+                dr.rectangle([(k['x'] - x0) * scale - 4, (k['y'] - y0) * scale - 4,
+                              (k['x'] - x0) * scale + 4, (k['y'] - y0) * scale + 4], outline=(0, 0, 0), width=2)
+        label = Image.new('RGB', (150, im.size[1]), (20, 20, 24))
+        ld = ImageDraw.Draw(label)
+        ld.text((6, 6), '%d %s' % (rec['frame'], rec['direction']), fill=(230, 230, 230), font=font)
+        ld.text((6, 26), 'yellow = ankle', fill=(230, 210, 80), font=font)
+        ld.text((6, 44), 'square = knee', fill=(230, 230, 230), font=font)
+        ld.text((6, 62), 'cyan = stick', fill=(80, 200, 210), font=font)
+        row = Image.new('RGB', (label.size[0] + im.size[0], im.size[1]), (20, 20, 24))
+        row.paste(label, (0, 0))
+        row.paste(im, (label.size[0], 0))
+        tiles.append(row)
+    def stack(group):
+        w = max(t.size[0] for t in group)
+        h = sum(t.size[1] + 6 for t in group)
+        canvas = Image.new('RGB', (w, h), (20, 20, 24))
+        y = 0
+        for t in group:
+            canvas.paste(t, (0, y))
+            y += t.size[1] + 6
+        return canvas
+    # one column stays under 1000 wide. Two files so each is short enough to read.
+    return [stack(tiles[:8]), stack(tiles[8:])]
+
+
 def finish(obs, canon, pose_s, half, hips=None):
     M = obs['M']
     neck = obs['neck']
@@ -867,6 +1284,8 @@ def finish(obs, canon, pose_s, half, hips=None):
             J[n] = _toward_clear(pt, M['helmet'] | M['face'] | M['stick'], home, M['px'].shape)
     _settle(J, how, M)
     _spread_bunched(J, M)
+    # legs only. Arms, the neck and the head stay as they were.
+    place_legs(obs, J, how)
 
     checks = _checks(obs, J, how, pose, pose_s, canon, scale)
     joints = {n: dict(x=_round_pt(J[n])[0], y=_round_pt(J[n])[1]) for n in ORDER if n in J}
@@ -1218,6 +1637,25 @@ def main():
     summary = _summary(frames)
     json.dump(summary, open(os.path.join(OUT, 'celebrate_metrics.json'), 'w'), indent=1)
     print('SUMMARY', json.dumps(summary))
+    rows = leg_report(frames)
+    print('INDEX', json.dumps(INDEX_ROLES))
+    print('frame dir side ankle knee hip  cent stick cross straight fail')
+    fails = 0
+    for row in rows:
+        bad = _leg_fail(row)
+        fails += int(bool(bad))
+        print('%4d %-3s %s  a=%s k=%s h=%s  cent=%s stick=%s cross=%s straight=%s %s' % (
+            row['frame'], row['direction'], row['side'], row['ankle_i'], row['knee_i'], row['hip_i'],
+            row['centroid_dx'], int(row['stick']), int(row['crossed']), row['straight'],
+            ','.join(bad) or 'ok'))
+    json.dump(dict(indices=INDEX_ROLES, rows=rows, fails=fails),
+              open(os.path.join(OUT, 'leg_tests.json'), 'w'), indent=1)
+    print('LEG_FAILS', fails)
+    sheets = ankle_check_images(frames, pal)
+    for i, im in enumerate(sheets, 1):
+        path = os.path.join(OUT, 'ankle_check_%d.png' % i)
+        im.save(path)
+        print('ankle', path, im.size)
     note = os.path.join(OUT, 'next_round.txt')
     if not os.path.exists(note):
         open(note, 'w').write(

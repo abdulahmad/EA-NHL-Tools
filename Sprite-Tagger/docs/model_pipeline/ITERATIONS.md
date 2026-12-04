@@ -88,3 +88,17 @@ Update this file at the end of every round.
 - Still off: 186's left arm is inferred on the yoke behind the head (shoulder `axis` 3.5). 196's far wrist is on the glove beside the cheek, not on skin, and still close to the face. 198's far shoulder `axis` is 3.2. 190's near arm still reaches the side glove, with the shoulder lifted off the jersey stack and the right knee back on the hip line.
 - The mesh, the textures and the GIFs were not changed. The 18-frame score was not rerun. It is still v07: 0.570 wrong-colour, 0.563 IoU. Run 1 is 0.287 and 0.786 and is still ahead. Frame 290 is still 0.697 and 0.408 against run 1's 0.246 and 0.772.
 - Live sheets: `docs/tilt/skel_check/celebrate_<dir>.png`. The same files are in `renders/`.
+
+## v10-leg-fix
+
+- Branch `cursor/leg-fix-11fa`, from `origin/main` at `1bdb80ee` (PR #299, v09). No pull request.
+- Legs only. Arms, the neck, the spine, `tmpl.py`, the textures and the GIFs were not changed.
+- Abdul's review of v09: 185's legs kinked again (v08 was straight). On 186/187 and 188/189 the ankle sits on the heel or the back of the leg. On 190 the left ankle is on the toe tip, on 191 it is on the heel. On 192 the left ankle is still on the stick. The v09 "stick 0" line was false: the joint sat on index 0, which is tape as well as the boot, and the check only treated index 136 as the stick.
+- The stick shaft on these frames is only index 136. The blade is 8, 28 and 31 (the index set also includes 11, 17, 30). Tagged skates and gloves are index 0. Sock stripes are 184–189. Sock cloth is 181–183. Pants are 177–180, and the hip uses the interior 177 and 180.
+- Each leg is the tagger's skate and sock-stripe label, plus the sock and boot pixels in that component. A skate label that sits above the socks is a hand and is dropped. Index 0 on the stick is not a boot. One visible boot (a side view) is shared by both joints, because there is no second component to split.
+- The ankle is the centroid of that leg's boot and sock on the boot-top rows. A one-pixel cap above a wider boot is skipped. When the stick cuts the boot, the ankle is the centre of the larger solid piece, not the hole. The knee is the centroid at the pant/sock boundary of that column. The hip is the top of the interior pants in that column.
+- Hard tests, 16 frames, 32 legs: the index under the ankle is boot or sock, under the knee is pants or sock, under the hip is interior pants; the ankle is within 0.5 px of that centroid; no leg joint is within 1 px of index 136; the legs do not cross; on 184, 185, 192 and 193 the hip-knee-ankle bend is under 1 px. All 32 passed. The table is `metrics/leg_tests.json`.
+- 185 is straight again (bend 0.21 and 0.28 px) and the dots sit in the boot at the top, not on the blade. 190 and 191 are on the boot top, not the toe or the heel. 192's left ankle is on the sock beside the shaft, not on index 136.
+- Still off: on 196 the far boot is two pixels wide, so the centre falls on the inner pixel and reads as the edge. On 192 the stick still splits the left boot, and the ankle is the centre of the piece that joins the sock.
+- The 18-frame colour score was not rerun. It is still v07: 0.570 wrong-colour, 0.563 IoU. Run 1 is 0.287 and 0.786 and is still ahead. Frame 290 is still 0.697 and 0.408 against run 1's 0.246 and 0.772.
+- Sheets: `docs/tilt/skel_check/celebrate_<dir>.png` and `ankle_check_1.png`, `ankle_check_2.png`. Both check sheets are under 1000 px wide.

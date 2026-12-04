@@ -21,7 +21,7 @@ The platform line on every sheet is `95 PC`. Sheets stay at most 1000 px wide. T
    - Shoulder, elbow, wrist: the centre of a sleeve that reaches a glove. The wrist is the middle of the sleeve/glove edge. A sleeve piled down the side of the jersey is not an arm. A missing arm, or a wrist on the helmet, is the north arm projected at this facing.
    - Hip: inside the pants, not on the side stripes 178 and 179. The north view sets the pelvis width. Every facing uses that width.
    - Knee: on the line from the hip to the ankle, at the pant/sock boundary, and in the middle of the leg when that middle is already on the line.
-   - Ankle: the middle of the boot, just above the heel. The blade sets the height only. Stick pixels and blade pixels are not part of the boot.
+   - Ankle: the centroid of that leg's boot and sock on the boot-top rows. A one-pixel cap is not the cross-section. The stick (index 136) and the blade are never part of the leg. When the stick splits the boot, the ankle is the centre of the larger piece that joins the sock.
 
    `joints95.py` is the older anatomical placer. It is not the Celebrate landmark test. `skel95.py` is the pixel-first pass from v07. Do not run `skel95.main()`. It refits the mesh and writes GIFs.
 
