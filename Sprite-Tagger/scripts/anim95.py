@@ -25,7 +25,8 @@ import model_compare95 as MC
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, 'docs', 'tilt', 'anim')
 SHADOW = {82, 88, 99}
-ANGLES = ('lean', 'Ra1', 'Rf1', 'La1', 'Lf1', 'Rb1', 'Lb1', 'Rc1', 'Lc1')
+ANGLES = ('lean', 'Ra1', 'Ra2', 'Rf1', 'Rf2', 'La1', 'La2', 'Lf1', 'Lf2', 'Rb1', 'Lb1', 'Rc1', 'Lc1', 'sa1', 'sa2')
+ARM_NAMES = ('Ra1', 'Ra2', 'Rf1', 'Rf2', 'La1', 'La2', 'Lf1', 'Lf2', 'sa1', 'sa2')
 
 
 def facing(f, slot):
@@ -50,7 +51,7 @@ def steps_of(spa):
     return out
 
 
-def shape_of(x, stick, f, d, off, goalie=False):
+def _render(x, stick, f, d, off, goalie=False):
     parts, Jn, p = tmpl.build(np.asarray(x, float), 0.7, None if goalie else stick)
     lab = FJ.labels(f)
     ax, ay = FJ._OR[str(int(f))]
@@ -61,31 +62,72 @@ def shape_of(x, stick, f, d, off, goalie=False):
     W.apply(parts, d, ax, ay, off, lab.shape, f)
     cls = np.concatenate([np.asarray(q['cls']).ravel() for q in parts])
     img = FJ.raster_parts(parts, cls, d, ax, ay, off, lab.shape)
-    px = J95.sprite(f)
+    return img, lab, J95.sprite(f)
+
+
+def shape_of(x, stick, f, d, off, goalie=False):
+    img, _lab, px = _render(x, stick, f, d, off, goalie)
     dev, _n = B.matched((px != 255) & ~np.isin(px, list(SHADOW)), img >= 0)
     return 40.0 if dev is None else float(dev[0])
 
 
-def _ok(x, base):
+def cost_of(x, stick, f, d, off, goalie=False):
+    """Shape, nine-class, and pixels that fall on transparent. One raster."""
+    img, lab, px = _render(x, stick, f, d, off, goalie)
+    dev, _n = B.matched((px != 255) & ~np.isin(px, list(SHADOW)), img >= 0)
+    shape = 40.0 if dev is None else float(dev[0])
+    m = FJ.metrics_of(img, lab)
+    trans = int(((img >= 0) & (px == 255)).sum())
+    return shape + 28.0 * float(m['wrong']) + 0.35 * trans
+
+
+def _ok(x, base, arm_span, overhead=False):
     if not FJ.anatomy_ok(x):
         return False
+    if overhead and not arms_overhead(x):
+        return False
     for n in ANGLES:
-        if abs(float(x[FJ.NI[n]] - base[FJ.NI[n]])) > 36:
+        span = arm_span if n in ARM_NAMES else 40.0
+        if abs(float(x[FJ.NI[n]] - base[FJ.NI[n]])) > span:
             return False
     return True
 
 
-def descend(x0, frames, goalie=False):
-    """frames are (f, d, off, stick, w). One pose for every facing of the step."""
+def raise_arms(x):
+    """Both arms overhead. f1 is an absolute direction, so it stays near a1.
+
+    A small f1 folds the forearm back down and the hand never clears the head.
+    """
+    z = np.array(x, float, copy=True)
+    for sd, side in (('R', 8.0), ('L', -8.0)):
+        z[FJ.NI[sd + 'a1']] = 165.0
+        z[FJ.NI[sd + 'a2']] = side
+        z[FJ.NI[sd + 'f1']] = 150.0
+        z[FJ.NI[sd + 'f2']] = side
+    z[FJ.NI['sa1']] = 100.0
+    z[FJ.NI['sa2']] = 0.0
+    return z
+
+
+def arms_overhead(x):
+    """Hands stay at least as high as the head. Celebrate does not fold them down."""
+    Jn, _p = tmpl.joints(np.asarray(x, float))
+    return all(float(Jn[sd + ' wrist'][1]) >= float(Jn['head'][1]) - 1.5 for sd in 'RL')
+
+
+def descend(x0, frames, goalie=False, arm_span=80.0, overhead=False):
+    """frames are (f, d, off, stick, w). One pose for every facing of the step.
+
+    Arm angles may travel `arm_span` degrees from the seed, up to the 170° raise.
+    """
     x = np.array(x0, float)
     base = np.array(x0, float)
 
     def loss(z):
-        return sum(w * shape_of(z, st, f, d, off, goalie) for f, d, off, st, w in frames)
+        return sum(w * cost_of(z, st, f, d, off, goalie) for f, d, off, st, w in frames)
 
     cur = loss(x)
-    for step in (10.0, 5.0):
-        moved = False
+    for step in (28.0, 14.0, 7.0):
         for n in ANGLES:
             best, bx = cur, x
             for delta in (-step, step):
@@ -93,14 +135,12 @@ def descend(x0, frames, goalie=False):
                 trial[FJ.NI[n]] = float(x[FJ.NI[n]] + delta)
                 if n == 'lean':
                     trial[FJ.NI[n]] = min(80.0, max(-80.0, float(trial[FJ.NI[n]])))
-                if not _ok(trial, base):
+                if not _ok(trial, base, arm_span, overhead):
                     continue
                 L = loss(trial)
-                if L < best - 0.2:
-                    best, bx, moved = L, trial, True
+                if L < best - 0.15:
+                    best, bx = L, trial
             x, cur = bx, best
-        if not moved and step == 10.0:
-            continue
     return x, cur / max(1, sum(w for *_, w in frames))
 
 
@@ -114,15 +154,19 @@ def start_from(frames, fit, goalie=False):
     return np.array(fit['xv'][0], float)
 
 
-def fit_step(fit, frames, goalie=False):
+def fit_step(fit, frames, goalie=False, raise_arms_first=False):
     x0 = start_from(frames, fit, goalie)
+    if raise_arms_first and not goalie:
+        x0 = raise_arms(x0)
     packed = []
     for f, d in frames:
         st = None if goalie else FJ.solve_stick(x0, f, d)
         off, _ = FJ.seat_off(x0, f, d, st)
         w = 2.0 if f == 304 else 1.0
-        packed.append((f, d, off, st, w))
-    x, mean = descend(x0, packed, goalie)
+        # The stick follows the hands during the search. It is solved onto the sprite at the end.
+        packed.append((f, d, off, None, w))
+    x, mean = descend(x0, packed, goalie, arm_span=40.0 if raise_arms_first else 70.0,
+                      overhead=raise_arms_first)
     scored = []
     for f, d, _off, _st, _w in packed:
         st = None if goalie else (FJ.solve_stick(x, f, d) or _st)
@@ -214,7 +258,7 @@ def grids(name, step_frames, pal, goalie=False, scale=4):
             a, b = cell(np.array(rec['xv'], float), rec['stick'], rec['frame'], rec['dir'],
                         tuple(rec['off']), pal, scale, goalie)
             tiles.append((rec, a, b))
-        gap, lab_w, head = 8, 36, 32
+        gap, lab_w, head = 8, 36, 52
         row_h = max(t[1].height for t in tiles)
         width = lab_w + tiles[0][1].width + gap + tiles[0][2].width + 16
         scale_used = scale
@@ -229,7 +273,10 @@ def grids(name, step_frames, pal, goalie=False, scale=4):
             width = lab_w + tiles[0][1].width + gap + tiles[0][2].width + 16
         im = Image.new('RGB', (min(1000, width), head + row_h * len(tiles)), (255, 255, 255))
         dr = ImageDraw.Draw(im)
-        dr.text((8, 4), '95 PC   %s   step %d   model | sprite' % (name, si), font=font, fill=(0, 0, 80))
+        dr.text((8, 2), '95 PC   %s   step %d' % (name, si), font=font, fill=(0, 0, 80))
+        mw, sw = tiles[0][1].width, tiles[0][2].width
+        dr.text((lab_w + mw // 2 - 28, 26), 'model', font=small, fill=(0, 0, 0))
+        dr.text((lab_w + mw + gap + sw // 2 - 28, 26), 'sprite', font=small, fill=(0, 0, 0))
         y = head
         for rec, a, b in tiles:
             dr.text((4, y + 4), J95.DIRS[rec['dir']], font=small, fill=(0, 0, 0))
@@ -258,13 +305,16 @@ def main():
         ('goalie', 'PCSPA@354', True),
         ('skate', 'PCSPA@1490', False),
     ]
+    want = [a for a in sys.argv[1:] if not a.startswith('-')]
+    if want:
+        jobs = [j for j in jobs if j[0] in want]
     summary = []
     for name, spa, goalie in jobs:
         print('=== %s ===' % name, flush=True)
         all_rows = []
         step_scored = []
         for si, frames in enumerate(steps_of(spa)):
-            _x, mean, scored = fit_step(fit, frames, goalie)
+            _x, mean, scored = fit_step(fit, frames, goalie, raise_arms_first=(name == 'celebrate'))
             print(' step %d  mean shape %.2f  frames %s' % (si, mean, [f for f, _d in frames]), flush=True)
             rows = report(scored, goalie)
             all_rows.extend(rows)
@@ -287,6 +337,7 @@ def main():
                     rec['stick'] = FJ.solve_stick(np.array(rec['xv'], float), rec['frame'], rec['dir'])
         grids(name, step_scored, pal, goalie)
         fit[name + '_rows'] = all_rows
+        fit[name + '_poses'] = [{k: rec[k] for k in ('frame', 'dir', 'off', 'xv')} for scored in step_scored for rec in scored]
         json.dump(fit, open(os.path.join(ROOT, 'data', 'fit_joints95.json'), 'w'), separators=(', ', ': '))
         open(os.path.join(ROOT, 'data', 'fit_joints95.json'), 'a').write('\n')
     print('SUMMARY', summary, flush=True)

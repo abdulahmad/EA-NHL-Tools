@@ -19,6 +19,7 @@ import zones95 as Z
 import model_compare95 as MC
 import boundary95 as B
 import warp95 as W
+import tags_final as TF
 from scipy import ndimage as ndi
 
 OUT = os.path.join(ROOT, 'docs', 'tilt')
@@ -226,7 +227,7 @@ def _sheet(f, rows, sprite, overlay, model, old, new, zones):
     worst = _worst(rows)
     wtxt = 'no counted zone' if worst is None else '%s  %s' % (worst[0], _fmt(worst[1]))
     note = zones.get('tiny') or []
-    head_h = 188 if note else 164
+    head_h = 214 if note else 190
     panels = [sprite, overlay, model]
     ph = max(p.height for p in panels)
     lines = ['%-14s %s' % (n, _fmt(d)) for n, d in rows]
@@ -253,9 +254,10 @@ def _sheet(f, rows, sprite, overlay, model, old, new, zones):
         dr.text((16, 162), 'Tiny parts, not scored against another part: ' + '; '.join(note[:3]), font=fs, fill=(0, 0, 0))
     col_w = W // 3
     y0 = head_h
-    for i, p in enumerate(panels):
+    for i, (p, title) in enumerate(zip(panels, ('sprite', 'overlay', 'model'))):
         x = i * col_w + (col_w - p.width) // 2
         y = y0 + (ph - p.height) // 2
+        dr.text((x, y - 22), title, font=fs, fill=(0, 0, 0))
         dr.rectangle([x - 2, y - 2, x + p.width + 1, y + p.height + 1], outline=(0, 0, 0), width=2)
         im.paste(p, (x, y))
     y = y0 + ph + 10
@@ -489,41 +491,30 @@ def arms_viewer(fit, pal):
 
 
 def goalie_viewer(fit, pal):
-    """Mask, trapper, blocker, pads and a wide paddle. Not a sprite frame."""
-    x, _d, k = _pose(fit, 369)
-    x = np.array(x, float, copy=True)
-    x[FJ.NI['lean']] = 6.0
-    for sd, a1 in (('R', 28.0), ('L', 42.0)):
-        x[FJ.NI[sd + 'a1']] = a1
-        x[FJ.NI[sd + 'a2']] = 58.0
-        x[FJ.NI[sd + 'f1']] = 20.0
-        x[FJ.NI[sd + 'f2']] = 48.0
-    x = np.array(fit.get('goalie_x', x), float)
-    parts, Jn, _p = tmpl.build(x, 0.55, None)
-    body = [q for q in parts if 'stick' not in q['name']]
-    Z.decorate(body)
-    tmpl.dress_goalie(body)
-    parts = body + tmpl.goalie(Jn, _p, 0.55)
-    proj = _view_proj(55, 16)
-    samp = np.stack([proj(p) for p in np.concatenate([q['pts'] for q in parts])[::5]], 0)
-    span = max(float(samp[:, 0].max() - samp[:, 0].min()), float(samp[:, 1].max() - samp[:, 1].min()), 1)
-    scale = 480 / span
-    Wd, H = 640, 500
-    cx = Wd / 2 - (float(samp[:, 0].min()) + float(samp[:, 0].max())) / 2 * scale
-    cy = H / 2 - (float(samp[:, 1].min()) + float(samp[:, 1].max())) / 2 * scale
-    im = _paint(parts, pal, proj, (Wd, H), (cx, cy), scale)
-    sheet = Image.new('RGB', (1000, 660), (255, 255, 255))
+    """Sprite 419 beside the model at the same facing, in the Fuhr colours."""
+    x = np.array(fit.get('goalie_x', fit['xv'][0]), float)
+    f = 419
+    tag = TF.direction('95PC', f)
+    d = J95.DIRS.index(tag) if tag in J95.DIRS else 4
+    off, _rep = FJ.seat_off(x, f, d, None)
+    _parts, Jn, p = tmpl.build(x, 0.7, None)
+    extra = tmpl.goalie(Jn, p, 0.7)
+    _rows, img, _idx, _info = measure(f, x, None, d, off, extra=extra, drop_stick=True)
+    pics = _panels(f, x, None, d, off, pal, img)
+    sprite, model = pics[0], pics[2]
+    sheet = Image.new('RGB', (1000, 280 + max(sprite.height, model.height)), (255, 255, 255))
     sd = ImageDraw.Draw(sheet)
     ft, fs = MC.font(26), MC.font(18)
     sd.text((16, 10), '95 PC', font=ft, fill=NAVY)
-    sd.text((130, 10), 'goalie equipment', font=ft, fill=(0, 0, 0))
-    sd.text((16, 46), 'Mask, L trapper, R blocker, pads, wide paddle. Rigid on the joint.', font=fs, fill=(0, 0, 0))
+    sd.text((130, 10), 'goalie, frame 419', font=ft, fill=(0, 0, 0))
     neck = float(np.linalg.norm(Jn['head'] - Jn['neck']))
-    sd.text((16, 72), 'Fitted goalie stance. Neck %.1f px. Sprite 419 is beside it.' % neck, font=fs, fill=(0, 0, 0))
-    sheet.paste(im, (16, 108))
-    sp = MC.sprite_im(419, pal, 6)
-    sheet.paste(sp, (700, 180))
-    sd.text((700, 150), 'sprite 419', font=fs, fill=(0, 0, 0))
+    sd.text((16, 46), 'Grant Fuhr mask, chest, pads, blocker and trapper. Neck %.1f px.' % neck, font=fs, fill=(0, 0, 0))
+    sd.text((16, 74), 'Same facing as the sprite. Columns are sprite and model.', font=fs, fill=(0, 0, 0))
+    y = 120
+    sd.text((40, y), 'sprite', font=ft, fill=(0, 0, 0))
+    sd.text((480, y), 'model', font=ft, fill=(0, 0, 0))
+    sheet.paste(sprite, (40, y + 36))
+    sheet.paste(model, (480, y + 36))
     assert sheet.width <= 1000
     return sheet
 
