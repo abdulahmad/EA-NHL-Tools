@@ -23,8 +23,9 @@ Short form of the sections below. "-" means not found in the code searched.
 | Area | 94G | 94S | 95 PC |
 |---|---|---|---|
 | Period lengths | 5 / 10 / 20 min, 30 s | same | 5 / 10 / 20 / 20 min |
-| Overtime (regular season) | 10:00, one period | 5:00, one period | period length (or 5:00 with `fullot`) |
-| Tied after overtime | game ends | game ends | another overtime, unless `fullot` |
+| Overtime (regular season) | 10:00, one period | 5:00, one period | regular season (`fullot`): 5:00; playoffs: the period length |
+| Tied after overtime | regular season: game ends; playoffs: another overtime | same | same (`fullot` is the regular-season flag) |
+| Goal in overtime | sudden death | sudden death | sudden death |
 | Penalty options | Off / On / No off-side | same | separate switches |
 | Two-line pass | - | - | yes |
 | Icing wide-of-net test | yes | no | yes |
@@ -61,6 +62,8 @@ Short form of the sections below. "-" means not found in the code searched.
 | Pass over the blue line (offsides on) | refused | refused | allowed only as a drop pass |
 | Control hand-off on a goalie pass | `passto` (`setc1player`) | `AssignPadIfFree` | `restorepl` / `changeplayer` |
 | Shot-lane test (`ShotLaneOpen`) | - | - | yes |
+| Puck friction per step | v - max(1, v >> 6), about 1.56 % | table by `timestep`, about 1.17 % (slides about a third farther) | as 94G |
+| Human goalie movement | hard clamp at x +/-36, y 231 | pad lost outside x +/-48 / depth 228 | pad cannot skate the goalie |
 | Skater shot block (dive) | - | - | yes (`CanBlockShot`, `BlockShotDive`) |
 
 ## How to read this page
