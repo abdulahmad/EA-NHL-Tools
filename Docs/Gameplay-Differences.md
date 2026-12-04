@@ -1204,6 +1204,64 @@ A value `faceoff_style` of GENESIS, SNES or PC selects:
 5. **Test:** 20,000 draws with equal stances: second side wins 16/33, 15/32 and 16/33; PC with a rating gap of 5
    shifts the chance by 5/33.
 
+## Goalie saves (puck hits goalie)
+
+Scope: what happens when the puck touches a goalie's body: hold, rebound, or pass over a diving goalie. The goalie's
+positioning and reaction are in [Goalie control and movement](#goalie-control-and-movement). Files: 94G
+`src/engine/collide94.asm` (`puckgoalie`, `.list`, `.list2`, `.bounceoff`) and `src/engine/logic94.asm`
+(`goaliesave`, the animation pick); 94S `src/routines/collide/puckgoalie.asm`; 95 PC
+`src/engine/puckphys/puckgoalie.c` (57096).
+
+### Hold or rebound
+
+A puck that touches the goalie is always counted as a save (`ChkShotStat`, `a2touchpuck`): none of the three has a
+"goal through the goalie" roll in this routine. What the roll decides is whether the goalie holds the puck
+(`puckglue`) or it rebounds. A hold needs a loose puck, an available goalie, and both puck speed components under a
+random limit built from the goalie's `shotspd` byte.
+
+| | 94G | 94S | 95 PC |
+|---|---|---|---|
+| Limit | 2 x (`randomd0((2 + shotspd) x 512)` + `$C00`) = `$1800` to `$1800` + 2 x n | `randomd0((2 + shotspd) x 512)` + `$2000` | `randomd0(((shotspd x 5) / 4 + 2) x 512)` + `$2000` |
+| Near the net | limit / 4 when the puck is inside |x| <= `$2C`, |y| <= `$10E` and |y| > `$D2`, and the goalie is not mid-animation (`pf2aip`) | none | none |
+| Hold when | |`puckvx`| and |`puckvy`| are both under the limit, goalie not `pf2unav` | same | same, goalie `pflags2` bit 2 clear |
+| Hold effect | puck velocity z = 0, `puckglue` | `puckvz` = 0, `puckglue` | puck z capped at 8, x and y velocity / 4, `puckglue` |
+| Puck carried when hit | the carrier loses it, `nopuck` = 20 | same | same |
+| Goalie in a dive (loose puck) | always a rebound (`SPAgdive`) | no such rule found | no such rule found |
+| Passes over a diving goalie | no rule found | dive frames `SPFgdive`..+15 and `puckz` >= 5: no save | frames `206h`-`215h` and `puckz` >= 5: no save |
+| Rebound | puck velocity high bytes from the puck-goalie gap, `nopuck` 10 on the goalie | same, y flipped against the goalie's y speed | gap / 2, y flipped against the goalie's y speed, z capped at `$A` |
+| "Big save" flag | none | none | byte `+63h` = 1 for a hard shot (|vx| + |vy| > `$4268`, or > `$1770` in a fall animation) from over `$58` out, by the other team's last shooter |
+
+Code. At `shotspd` 10 the mean limits are `$3000` (94G: 2 x (3072 + 3072)), `$2C00` (94S: 3072 + 8192) and `$2E00`
+(95 PC: 14 x 512 / 2 + 8192 = 11776). 94G's range is the widest (`$1800` to about `$5800`), 94S's is `$2000` to `$3800`
+and 95 PC's `$2000` to `$3C00`. The goalie's `shotspd` is the byte the 94G code calls "puck control".
+
+### The side and frame tables (unused odds)
+
+All three build a "save side" value (low or high puck by `Zpos` <= 8, left or right by the facing and the sprite
+flip). 94G and 94S also build `d1` = goalie save attribute + 15 from `GGSleft`, `passacc`, `spodds` or `endurance`
+(`.list`), and 94G indexes the frame tables `.list2` and `.list3` (2 bits per quadrant per goalie frame, values 0-3)
+with it. In the code read, neither the attribute sum nor the table value is compared with a random number, so they
+do not decide anything in `puckgoalie`; 95 PC has the side value only. That reading is Inferred (the values are
+overwritten before any test), and the lineage pages describe save rolls for 93G to 94 PC that these routines do not
+show. Listed in [Unverified / open](#unverified--open).
+
+`goaliesave` in 94G (`logic94.asm`) picks the animation for a puck about to cross the goal line: glove, stack, kick,
+high shoulder or stick save by the puck's direction relative to the goalie's facing, its height (`puckz` > 8 or
+`puckvz` > `$800` is high) and the frames until the crossing (`pcframes`); a glove save becomes a reach-out glove
+save (`SPAgglovel2`) if `GGSleft` >= `$0B`. It also adds crowd +`$96` and excitement +10. The 94S and 95 PC
+`goaliesave` were not read.
+
+### Option spec: goalie save style
+
+A value `save_style` of GENESIS, SNES or PC selects:
+
+1. **Limit formula** (the first row), with the `shotspd` byte as input.
+2. **Near-net divisor** (GENESIS only).
+3. **Dive rules:** GENESIS no pass-over, SNES and PC pass over a diving goalie when the puck is at height 5 or more.
+4. **Hold and rebound effects** as in the table; the PC "big save" flag only in PC style (it drives speech and replays).
+5. **Test:** 10,000 shots at fixed speeds against `shotspd` 5, 10 and 15; assert the hold rate against the limit
+   distributions, and that a puck at height 6 passes a diving goalie in SNES and PC but not GENESIS.
+
 ## Penalty table (94G)
 
 `Penaltylist` (`src/tables94.asm`) gives each penalty a slow-down time (half seconds) and a minutes byte; the
