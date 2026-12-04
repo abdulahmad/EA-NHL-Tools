@@ -16,6 +16,23 @@ PAR=[('hp',11,1.5),('zp',-1.5,1.5),('lean',35,12),('Lt',9,1.2),('y0',0,1.5),('tx
 NAMES=[p[0] for p in PAR];X0=np.array([p[1] for p in PAR],float);SIG=np.array([p[2] for p in PAR],float)
 MESHSEG=0     # >0: fixed number of points per ring (mesh export)
 def unit(v): return v/max(1e-9,np.linalg.norm(v))
+def _rot_map(src, dst):
+    """Rotation taking unit vector src to unit vector dst."""
+    v=np.cross(src, dst); c=float(np.dot(src, dst))
+    if np.linalg.norm(v)<1e-8:
+        return np.eye(3) if c>0 else np.diag([1.,-1.,-1.])
+    vx=np.array([[0,-v[2],v[1]],[v[2],0,-v[0]],[-v[1],v[0],0]])
+    return np.eye(3)+vx+vx@vx*(1.0/(1.0+c))
+def head_at(neck, spine, hy, hz, lean):
+    """Helmet continues the spine once the torso leaves upright. Upright keeps the old offset."""
+    if abs(lean)<40:
+        return neck+np.array([0., hy, hz])
+    up=np.array([0., 1., 0.])
+    perp=up-spine*float(np.dot(spine, up))
+    if np.linalg.norm(perp)<0.25:
+        perp=np.array([0., 0., 1.])-spine*float(np.dot(spine, np.array([0., 0., 1.])))
+    perp=unit(perp)
+    return neck+hy*spine+hz*perp
 def limb(sgn,a1,a2):
     a1,a2=np.deg2rad(a1),np.deg2rad(a2);return np.array([sgn*np.sin(a2),-np.cos(a2)*np.cos(a1),np.cos(a2)*np.sin(a1)])
 def tube(A,B,ra,rb,ref,step=0.45,caps=(True,True),ez=None,sq=1.0,capk=1.0,nrings=0):
@@ -45,7 +62,7 @@ def joints(x,stick=None):
     p['rua']=max(p['rua'],1.5);p['rfa']=max(p['rfa'],1.35);p['rg']=max(p['rg'],1.6);p['rsh']=max(p['rsh'],1.6);p['rth']=max(p['rth'],2.2);p['rzw']=max(p['rzw'],2.4);p['rzc']=min(max(p['rzc'],p['rzw']),3.2);p['rxw']=max(p['rxw'],0.85*p['rxc']);p['sA']=max(p['sA'],0.5);p['sB']=max(p['sB'],3)
     J={};le=np.deg2rad(p['lean']);s=np.array([0,np.cos(le),np.sin(le)]);ex=np.array([1.,0,0])
     O=np.array([p['tx'],p['y0'],0]);J['pelvis']=O+[0,p['hp'],p['zp']];J['neck']=J['pelvis']+p['Lt']*s;J['spine']=s
-    J['head']=J['neck']+[0,p['hy'],p['hz']];J['chest']=J['pelvis']+0.65*p['Lt']*s;J['shline']=J['neck']-1.6*s
+    J['head']=head_at(J['neck'], s, p['hy'], p['hz'], p['lean']);J['chest']=J['pelvis']+0.65*p['Lt']*s;J['shline']=J['neck']-1.6*s
     for sd,sg in (('R',1),('L',-1)):
         J[sd+' shoulder']=J['neck']-1.4*s+sg*p['ws']*ex
         J[sd+' elbow']=J[sd+' shoulder']+p['Lua']*limb(sg,p[sd+'a1'],p[sd+'a2'])
@@ -55,7 +72,13 @@ def joints(x,stick=None):
         J[sd+' ankle']=J[sd+' knee']+p['Lsh']*limb(sg,p[sd+'c1'],p[sd+'c2'])
     a1,a2=np.deg2rad(p['sa1']),np.deg2rad(p['sa2']);sd=np.array([np.cos(a1)*np.sin(a2),np.sin(a1),-np.cos(a1)*np.cos(a2)])
     J['stick heel']=J['R glove']-p['sB']*sd;J['stick butt']=J['R glove']+p['sA']*sd
-    b=np.deg2rad(p['sba']);J['stick toe']=J['stick heel']+p['sbl']*np.array([np.sin(b),0,np.cos(b)])
+    # The blade lies in the plane of the shaft and the spine, not in the horizontal plane.
+    n=np.cross(s,np.array([1.,0,0]))
+    if np.linalg.norm(n)<0.25: n=np.cross(s,np.array([0.,0,1.]))
+    n=unit(n); side=np.cross(n,sd)
+    if np.linalg.norm(side)<0.25: side=np.cross(np.array([0.,1.,0.]),sd)
+    side=unit(side); b=np.deg2rad(p['sba'])
+    J['stick toe']=J['stick heel']+p['sbl']*(np.cos(b)*side+np.sin(b)*sd)
     if stick:
         for k in ('heel','butt','toe'):J['stick '+k]=np.asarray(stick[k],float)
     return J,p
@@ -79,8 +102,18 @@ def build(x,step=0.45,stick=None):
         P,U=ellipsoid(J[sd+' glove'],(p['rg'],)*3,step);add(sd+' glove',C['glove'],P,U[:,1],np.arctan2(U[:,0],U[:,2]))
         P,T,A=tube(J[sd+' hip'],J[sd+' knee'],p['rth']*1.05,p['rth'],ez,step,sq=0.8);add(sd+' thigh',C['pants'],P,T,A)
         P,T,A=tube(J[sd+' knee'],J[sd+' ankle'],p['rsh'],p['rsh']*0.85,ez,step);add(sd+' shin',C['sock'],P,T,A)
-        P,U=ellipsoid(J[sd+' ankle']+[0,-0.6,0.8],(1.3,1.5,2.3),step);add(sd+' skate',C['skate'],P,U[:,1],np.arctan2(U[:,0],U[:,2]))
-        B0=J[sd+' ankle']+[0,-2.3,-1.6];P,T,A=tube(B0,B0+[0,0,5.2],(.35,.5),(.35,.5),None,step,caps=(False,False),ez=ex);add(sd+' blade',C['skate'],P,T,A)
+        shin=unit(J[sd+' ankle']-J[sd+' knee'])
+        # A flat torso keeps the boot on the leg. Upright keeps the blade on the ice, under the ankle.
+        if abs(p['lean'])>=45:
+            boot=J[sd+' ankle']+1.1*shin
+            b0=J[sd+' ankle']+0.15*shin
+            b1=J[sd+' ankle']+2.6*shin
+            bez=unit(np.cross(b1-b0, np.array([0.,1.,0.]))) if np.linalg.norm(np.cross(b1-b0, np.array([0.,1.,0.])))>1e-6 else ex
+        else:
+            boot=J[sd+' ankle']+np.array([0,-0.6,0.8])
+            b0=J[sd+' ankle']+np.array([0,-2.3,-1.6]); b1=b0+np.array([0,0,5.2]); bez=ex
+        P,U=ellipsoid(boot,(1.3,1.5,2.3),step);add(sd+' skate',C['skate'],P,U[:,1],np.arctan2(U[:,0],U[:,2]))
+        P,T,A=tube(b0,b1,(.35,.5),(.35,.5),None,step,caps=(False,False),ez=bez);add(sd+' blade',C['skate'],P,T,A)
     P,T,A=tube(J['stick heel'],J['stick butt'],.2,.2,ez,step,caps=(False,False));add('stick shaft',C['stick'],P,T,A)
     P,T,A=tube(J['stick heel'],J['stick toe'],(.2,.7),(.2,.7),None,step,caps=(False,False),ez=unit(np.cross(J['stick toe']-J['stick heel'],[0,1.,0])));add('stick blade',C['stick'],P,T,A)
     return out,J,p

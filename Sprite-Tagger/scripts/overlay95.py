@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+"""Overlay sheets and the boundary-distance table. Pose stays frozen.
+
+Rewrites each fitted stick so its depth lies in the plane of the spine, then
+draws the model at 50% over the sprite. Does not write frame pixels or tags.
+"""
+import os, sys, json, math
+import numpy as np
+from PIL import Image, ImageDraw
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+REPO = os.path.dirname(ROOT)
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(REPO, '3D-Player-Model-EXPERIMENTAL', 'scripts'))
+import fit_joints95 as FJ
+import joints95 as J95
+import tmpl
+import zones95 as Z
+import model_compare95 as MC
+import boundary95 as B
+
+OUT = os.path.join(ROOT, 'docs', 'tilt')
+SHOW = [306, 314, 25, 184, 290]
+NAVY = (10, 32, 84)
+SHADOW = {82, 88, 99}
+BLADE = {8, 11, 17, 28, 30, 31}
+# Named zones, then any other index the frame actually draws.
+NAMED = [0, 136, 168, 169, 170, 171, 172, 173, 174, 175, 176,
+         144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158,
+         165, 166, 167, 178, 179]
+SHADE = [
+    ('jersey', (165, 166, 167)),
+    ('waist 171', (171, 172, 173)),
+    ('waist 174', (174, 175, 176)),
+    ('upper', (156, 157, 158)),
+    ('arm 153', (153, 154, 155)),
+    ('arm 150', (150, 151, 152)),
+    ('arm 147', (147, 148, 149)),
+    ('forearm', (144, 145, 146)),
+]
+
+
+def _k(f):
+    return next(i for i, n in enumerate(FJ._FIT['frames']) if n - 1 == f)
+
+
+def _fmt(dev):
+    if dev is None:
+        return 'listed'
+    p95, mx, _n = dev
+    return 'p95 %.1f  max %.1f' % (p95, mx)
+
+
+def _worst(rows):
+    scored = [(n, d) for n, d in rows if d is not None]
+    if not scored:
+        return None
+    return max(scored, key=lambda nd: (nd[1][1], nd[1][0]))
+
+
+def _pose(fit, f):
+    src = 306 if f == 314 else f
+    k = _k(src)
+    x = np.array(fit['xv'][k], float)
+    d = 2 if f == 314 else int(next(r for r in fit['frames'] if r['frame'] == f)['dir'])
+    return x, d, k
+
+
+def _rgb(px, pal, shape):
+    h, w = shape
+    canvas = np.full((h, w, 3), 214, np.uint8)
+    for y in range(h):
+        for x in range(w):
+            v = int(px[y, x])
+            if v == 255 or v in SHADOW:
+                continue
+            canvas[y, x] = pal[v]
+    return canvas
+
+
+def _blow(arr, scale):
+    h, w = arr.shape[:2]
+    out = np.empty((h * scale, w * scale, 3), np.uint8)
+    for y in range(h):
+        for x in range(w):
+            out[y * scale:(y + 1) * scale, x * scale:(x + 1) * scale] = arr[y, x]
+    return out
+
+
+def _gloves(im, pose, f, d, off, scale):
+    dr = ImageDraw.Draw(im)
+    Jn, _ = tmpl.joints(np.asarray(pose, float))
+    ax, ay = FJ._OR[str(int(f))]
+    fl = MC.font(max(16, scale * 2))
+    for name, tag, dx in (('R glove', 'R', 14), ('L glove', 'L', -14)):
+        sx, sy, _ = FJ.project(np.asarray(Jn[name], float).reshape(1, 3), d)
+        x = (float(sx[0]) + ax + off[0]) * scale
+        y = (float(sy[0]) + ay + off[1]) * scale
+        r = 7
+        dr.ellipse([x - r, y - r, x + r, y + r], fill=(0, 0, 0), outline=(255, 255, 255), width=2)
+        lx, ly = x + dx, y - 12
+        for ox in (-2, 0, 2):
+            for oy in (-2, 0, 2):
+                if ox or oy:
+                    dr.text((lx + ox, ly + oy), tag, font=fl, fill=(255, 255, 255), anchor='mm')
+        dr.text((lx, ly), tag, font=fl, fill=(0, 0, 0), anchor='mm')
+    return im
+
+
+def _locked(parts):
+    return np.concatenate([np.full(len(q['pts']), 'stick' in q['name']) for q in parts])
+
+
+def measure(f, x, stick, d, off):
+    lab = FJ.labels(f)
+    ax, ay = FJ._OR[str(int(f))]
+    pts, _nrm, iL, iM, iD, st, _j, parts = Z.cloud(x, stick)
+    idx = Z.shade(st, iL, iM, iD)
+    px = J95.sprite(f)
+    draw = Z.present(pts, idx, d, ax, ay, off, lab.shape, px, _locked(parts))
+    img = FJ.render(pts, draw, d, ax, ay, off, lab.shape)
+    tex_miss, ren_miss = Z.absent(idx, img, px)
+    body_s = (px != 255) & ~np.isin(px, list(SHADOW))
+    body_m = img >= 0
+    rows = [('shape', B.deviation(body_s, body_m))]
+    want = set(int(v) for v in np.unique(px) if int(v) != 255 and int(v) not in SHADOW)
+    want |= set(int(v) for v in np.unique(img) if int(v) >= 0)
+    order = [i for i in NAMED if i in want] + sorted(i for i in want if i not in NAMED)
+    for i in order:
+        rows.append((str(i), B.deviation(px == i, img == i)))
+    for name, group in SHADE:
+        if not any(int(g) in want for g in group):
+            continue
+        rows.append((name + ' shade', B.deviation(B.shade_edges(px, group), B.shade_edges(img, group))))
+    stick_idx = []
+    for q in parts:
+        if 'stick' not in q['name']:
+            continue
+        stick_idx.append(Z.shade(q['step'], q['iL'], q['iM'], q['iD']))
+    stick_idx = np.concatenate(stick_idx) if stick_idx else np.zeros(0, int)
+    return rows, img, idx, dict(
+        index1=int(np.sum(stick_idx == 1)),
+        blade=int(np.sum(np.isin(stick_idx, list(BLADE)))),
+        texture=tex_miss,
+        render=ren_miss,
+    )
+
+
+def _miss_txt(xs):
+    return 'none' if not xs else ' '.join(str(i) for i in xs)
+
+
+def _sheet(f, rows, sprite, overlay, model, old, new, zones):
+    W = 1000
+    ft, fs = MC.font(26), MC.font(18)
+    worst = _worst(rows)
+    wtxt = 'no counted zone' if worst is None else '%s  %s' % (worst[0], _fmt(worst[1]))
+    head_h = 164
+    panels = [sprite, overlay, model]
+    ph = max(p.height for p in panels)
+    lines = ['%-14s %s' % (n, _fmt(d)) for n, d in rows]
+    # two columns
+    mid = (len(lines) + 1) // 2
+    cols = [lines[:mid], lines[mid:]]
+    line_h = 22
+    table_h = max(len(c) for c in cols) * line_h + 16
+    im = Image.new('RGB', (W, head_h + ph + 16 + table_h), (255, 255, 255))
+    dr = ImageDraw.Draw(im)
+    dr.text((16, 8), '95 PC', font=ft, fill=NAVY)
+    dr.text((130, 8), 'frame %d    overlay' % f, font=ft, fill=(0, 0, 0))
+    if old is None:
+        sub = 'new  wrong %.3f   IoU %.3f' % (new['wrong'], new['iou'])
+    else:
+        sub = 'was  wrong %.3f   IoU %.3f     now  wrong %.3f   IoU %.3f' % (
+            old['wrong'], old['iou'], new['wrong'], new['iou'])
+    dr.text((16, 44), sub, font=fs, fill=(0, 0, 0))
+    dr.text((16, 72), 'worst  ' + wtxt, font=fs, fill=(0, 0, 0))
+    dr.text((16, 96), 'absent from texture: %s' % _miss_txt(zones['texture']), font=fs, fill=(0, 0, 0))
+    dr.text((16, 118), 'absent from render: %s' % _miss_txt(zones['render']), font=fs, fill=(0, 0, 0))
+    dr.text((16, 140), '50% model on the sprite.  L and R are the gloves.  listed = under 8 boundary px.', font=fs, fill=(0, 0, 0))
+    col_w = W // 3
+    y0 = head_h
+    for i, p in enumerate(panels):
+        x = i * col_w + (col_w - p.width) // 2
+        y = y0 + (ph - p.height) // 2
+        dr.rectangle([x - 2, y - 2, x + p.width + 1, y + p.height + 1], outline=(0, 0, 0), width=2)
+        im.paste(p, (x, y))
+    y = y0 + ph + 10
+    for c, chunk in enumerate(cols):
+        for i, line in enumerate(chunk):
+            dr.text((16 + c * 490, y + i * line_h), line, font=fs, fill=(0, 0, 0))
+    assert im.width <= 1000
+    return im
+
+
+def _panels(f, x, stick, d, off, pal, rows_img):
+    lab = FJ.labels(f)
+    scale = max(3, min(8, (1000 // 3 - 24) // max(1, lab.shape[1])))
+    px = J95.sprite(f)
+    base = _rgb(px, pal, lab.shape)
+    model = np.full_like(base, 214)
+    img = rows_img
+    sel = img >= 0
+    model[sel] = pal[img[sel]]
+    over = base.copy()
+    over[sel] = (0.5 * base[sel].astype(np.float32) + 0.5 * model[sel].astype(np.float32)).astype(np.uint8)
+    pics = []
+    for arr, gloves in ((base, False), (over, True), (model, False)):
+        im = Image.fromarray(_blow(arr, scale))
+        if gloves:
+            im = _gloves(im, x, f, d, off, scale)
+        pics.append(im)
+    return pics
+
+
+def spine_gap(f, x, stick, d, off):
+    """Median distance, in px, from shaft pixels to the projected spine through the hand."""
+    if stick is None:
+        return None, None
+    Jn, _ = tmpl.joints(np.asarray(x, float), stick)
+    ax, ay = FJ._OR[str(int(f))]
+    G = np.asarray(Jn[stick['hand']], float)
+    spine = np.asarray(Jn['spine'], float)
+
+    def pr(P):
+        sx, sy, _ = FJ.project(np.asarray(P, float).reshape(1, 3), d)
+        return np.array([float(sx[0] + ax + off[0]), float(sy[0] + ay + off[1])])
+
+    p0, p1 = pr(G), pr(G + spine * 30)
+    v = p1 - p0
+    L = float(np.linalg.norm(v))
+    px = J95.sprite(f)
+    ys, xs = np.nonzero(px == 136)
+    gap = None
+    if L >= 1 and len(xs):
+        u = v / L
+        pix = np.stack([xs + 0.5, ys + 0.5], 1)
+        dist = np.abs((pix - p0) @ np.array([-u[1], u[0]]))
+        gap = float(np.median(dist))
+    shaft = np.asarray(Jn['stick butt'], float) - np.asarray(Jn['stick heel'], float)
+    a = shaft / max(np.linalg.norm(shaft), 1e-9)
+    b = spine / max(np.linalg.norm(spine), 1e-9)
+    ang = math.degrees(math.acos(float(np.clip(abs(np.dot(a, b)), -1, 1))))
+    return gap, ang
+
+
+def viewer(fit, pal):
+    """Yaw 90 of frame 306, the view that showed a vertical stick."""
+    x, d, k = _pose(fit, 306)
+    stick = fit['stick'][k]
+    pts, _n, iL, iM, iD, st, Jn, _p = Z.cloud(x, stick)
+    idx = Z.shade(st, iL, iM, iD)
+    # Same axes as the model viewer: x = body x, y = body z, z = body y.
+    ph = math.cos(math.radians(25))
+    yaw = math.radians(90)
+    c, n = math.cos(yaw), math.sin(yaw)
+    sq = math.sin(math.radians(25))
+    Q = np.stack([pts[:, 0], pts[:, 2], pts[:, 1] * ph], 1)
+    w = -Q[:, 0] * n + Q[:, 1] * c
+    sx = Q[:, 0] * c + Q[:, 1] * n
+    sy = -Q[:, 2] - sq * w
+    order = np.argsort(w)  # far first
+    span = max(float(sx.max() - sx.min()), float(sy.max() - sy.min()), 1)
+    scale = 280 / span
+    W, H = 640, 460
+    canvas = np.full((H, W, 3), 214, np.uint8)
+    cx, cy = W / 2, H * 0.55
+
+    def pix(p):
+        return int(cx + p[0] * scale), int(cy + p[1] * scale)
+
+    for i in order:
+        x0, y0 = int(cx + sx[i] * scale), int(cy + sy[i] * scale)
+        if 1 <= x0 < W - 2 and 1 <= y0 < H - 2:
+            canvas[y0 - 1:y0 + 2, x0 - 1:x0 + 2] = pal[int(idx[i])]
+    im = Image.fromarray(canvas)
+    dr = ImageDraw.Draw(im)
+    # Spine in blue, shaft in orange. Both are labelled.
+    def seg(a, b, fill):
+        dr.line([pix(a), pix(b)], fill=fill, width=4)
+    spine = np.asarray(Jn['spine'], float)
+    pelvis = np.asarray(Jn['pelvis'], float)
+    def qproj(P):
+        P = np.asarray(P, float)
+        qq = np.array([P[0], P[2], P[1] * ph])
+        ww = -qq[0] * n + qq[1] * c
+        return np.array([qq[0] * c + qq[1] * n, -qq[2] - sq * ww])
+    seg(qproj(pelvis), qproj(pelvis + spine * 12), (0, 90, 200))
+    seg(qproj(Jn['stick heel']), qproj(Jn['stick butt']), (230, 159, 0))
+    gap, ang = spine_gap(306, x, stick, d, tuple(next(r for r in fit['frames'] if r['frame'] == 306)['off']))
+    sheet = Image.new('RGB', (1000, 560), (255, 255, 255))
+    sd = ImageDraw.Draw(sheet)
+    ft, fs = MC.font(26), MC.font(20)
+    sd.text((16, 10), '95 PC', font=ft, fill=NAVY)
+    sd.text((130, 10), 'frame 306, view 90°', font=ft, fill=(0, 0, 0))
+    sd.text((16, 48), 'shaft to spine  %.1f°     sprite shaft off the spine  %s' % (
+        ang, '-' if gap is None else '%.1f px' % gap), font=fs, fill=(0, 0, 0))
+    sd.text((16, 78), 'Blue line: spine.  Orange line: shaft.  Tape is black.', font=fs, fill=(0, 0, 0))
+    sheet.paste(im, (16, 110))
+    sp = MC.sprite_im(306, pal, 8)
+    sheet.paste(sp, (700, 180))
+    sd.text((700, 150), 'sprite, facing N', font=fs, fill=(0, 0, 0))
+    assert sheet.width <= 1000
+    return sheet
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    fit = json.load(open(os.path.join(ROOT, 'data', 'fit_joints95.json')))
+    pal = J95.palette()
+    shade_path = os.path.join(REPO, 'sprite-textures', 'templates', 'derived', 'shade_v4.png')
+    print('shade occupancy', Z.write_shade(shade_path))
+    old_scores = {int(r['frame']): dict(r['new']) for r in fit['frames']}
+    wrongs, ious = [], []
+    for i, r in enumerate(fit['frames']):
+        f, d = int(r['frame']), int(r['dir'])
+        x = np.array(fit['xv'][i], float)
+        st = FJ.solve_stick(x, f, d)
+        if st is not None:
+            fit['stick'][i] = st
+        off = tuple(r['off'])
+        m, _, _ = FJ.score(x, fit['stick'][i], f, d, off, search=0)
+        r['new']['wrong'] = m['wrong']
+        r['new']['iou'] = m['iou']
+        wrongs.append(m['wrong'])
+        ious.append(m['iou'])
+    fit['new']['wrong'] = float(np.mean(wrongs))
+    fit['new']['iou'] = float(np.mean(ious))
+    json.dump(fit, open(os.path.join(ROOT, 'data', 'fit_joints95.json'), 'w'), separators=(', ', ': '))
+    open(os.path.join(ROOT, 'data', 'fit_joints95.json'), 'a').write('\n')
+    report = []
+    for f in list(old_scores) + [314]:
+        x, d, k = _pose(fit, f)
+        off = tuple(next(r for r in fit['frames'] if r['frame'] == (306 if f == 314 else f))['off'])
+        if f == 314:
+            off, _rep = FJ.seat_off(x, 314, d, fit['stick'][k])
+            m, _, _ = FJ.score(x, fit['stick'][k], f, d, off, search=0)
+            old = None
+        else:
+            m = next(r['new'] for r in fit['frames'] if r['frame'] == f)
+            old = old_scores[f]
+        rows, img, _idx, stick = measure(f, x, fit['stick'][k], d, off)
+        worst = _worst(rows)
+        gap, ang = spine_gap(f, x, fit['stick'][k], d, off)
+        report.append(dict(frame=f, old=old, new=dict(wrong=m['wrong'], iou=m['iou']),
+                           worst=None if worst is None else (worst[0], worst[1][0], worst[1][1]),
+                           gap=gap, ang=ang, stick=stick, rows=rows))
+        if f in SHOW:
+            pics = _panels(f, x, fit['stick'][k], d, off, pal, img)
+            im = _sheet(f, rows, pics[0], pics[1], pics[2], old, m, stick)
+            path = os.path.join(OUT, 'overlay_%d.png' % f)
+            im.save(path)
+            print(path, im.size)
+    viewer(fit, pal).save(os.path.join(OUT, 'frame_306_viewer.png'))
+    print('viewer', os.path.join(OUT, 'frame_306_viewer.png'))
+    MC.export(fit)
+    print('--- per frame ---')
+    for r in report:
+        o = r['old']
+        was = 'no stored row' if o is None else 'was %.3f / %.3f' % (o['wrong'], o['iou'])
+        w = r['worst']
+        wtxt = '-' if w is None else '%s p95 %.1f max %.1f' % w
+        print('F%-4d %s   now %.3f / %.3f   worst %s   spine-gap %s   angle %s   stick-idx1 %d blade %d' % (
+            r['frame'], was, r['new']['wrong'], r['new']['iou'], wtxt,
+            '-' if r['gap'] is None else '%.1f' % r['gap'],
+            '-' if r['ang'] is None else '%.1f' % r['ang'],
+            r['stick']['index1'], r['stick']['blade']))
+        print('       texture %s' % _miss_txt(r['stick']['texture']))
+        print('       render  %s' % _miss_txt(r['stick']['render']))
+    print('mean now %.3f / %.3f   was %.3f / %.3f' % (
+        fit['new']['wrong'], fit['new']['iou'],
+        float(np.mean([r['old']['wrong'] for r in report if r['old']])),
+        float(np.mean([r['old']['iou'] for r in report if r['old']]))))
+
+
+if __name__ == '__main__':
+    main()
