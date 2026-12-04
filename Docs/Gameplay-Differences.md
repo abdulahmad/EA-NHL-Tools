@@ -480,7 +480,7 @@ swaps ends with `gmode ^= 2` and, with `fullot`, swaps back when overtime starts
 
 95 PC `fullot` ends a tied overtime in `clockcont_0` (`src/engine/control/findpc.c`): it clears the penalty buffer,
 raises the crowd, sets `gmode |= 0x41` (clock stopped, end of game), removes joystick control from all 12 skaters and
-calls `AddPenalty2(p, 2)` (game over). The `else` branch (the usual period end) was not read.
+calls `AddPenalty2(p, 2)` (game over). If the score is tied otherwise, it calls `AddPenalty2(p, 1)` (the usual period end, `findpc.c` line 791); a decided game goes on to the winner and cup scenes.
 `MenuNewExhibition` (`src/front/desk_main/MainDeskLoop.c`) sets `gameopts.fullot = 1`, and `RunDemoGame`
 (`src/front/title/RunDemoGame.c`) leaves it set (`[gameopts+1] |= 2`, then `&= 3`).
 
@@ -564,9 +564,9 @@ A value `icing_style` of GENESIS, SNES or PC selects:
 | Menu item | "Timeout" in `Pausemode_mlist` (`src/tables94.asm`) | "Timeout" in the in-game pause list (`PauseMenuItems.asm`) | no timeout string or label found by search of `src/` |
 | Uses | One per team: `TimeoutMenu` sets `tmftimeout` in `tmflags` and swaps the list to `PauseText2` (no Timeout) | One per team: `tmtimeouts` = 1 per team at `StartGame`, decremented in `TimeoutMenu` | - |
 | Who rests | **Both teams**: `RestoreTeamEnergy` on both team structs (`src/front/stats94.asm`) | **Only the calling team**: `reenergizeteam` on team `a2` (`src/routines/stats/TimeoutMenu.asm`) | - |
-| Pause after | `waitx` $78 | `WaitFrames_Inc` $96 (units not compared) | - |
+| Pause after | `waitx` $78 | `WaitFrames_Inc` $96 frames (150; 94G `waitx` $78 is 120 vblanks or until a pad press) | - |
 
-Code. Whether 94G clears `tmftimeout` at the start of each game was not traced.
+Code. 94G clears `tmftimeout` at the start of each game: `ClearGameStats` (`period94.asm` lines 84-96, called from `GameSetUp`) clears both team structs, `tmflags` included; nothing else clears the bit.
 
 ### Option spec: timeout style
 
