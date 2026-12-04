@@ -40,27 +40,118 @@ def head_at(neck, spine, hy, hz, lean):
     return neck+hy*spine+hz*perp
 def limb(sgn,a1,a2):
     a1,a2=np.deg2rad(a1),np.deg2rad(a2);return np.array([sgn*np.sin(a2),-np.cos(a2)*np.cos(a1),np.cos(a2)*np.sin(a1)])
-def tube(A,B,ra,rb,ref,step=0.45,caps=(True,True),ez=None,sq=1.0,capk=1.0,nrings=0):
-    """points on a tapered tube A->B. ra/rb = (rx,rz) half-axes at each end (rx along 'side', rz along 'front').
-    returns pts, t (0..1 along the bone, <0 / >1 in caps), ang (0 = front, +90 = side)"""
-    ax=B-A;L=np.linalg.norm(ax);ax=ax/max(L,1e-9);L=round(float(L),2);side=unit(np.cross(ref,ax)) if ez is None else ez;front=np.cross(ax,side)
-    ra=np.atleast_1d(ra)*np.ones(2);rb=np.atleast_1d(rb)*np.ones(2)
-    c0=max(ra)*capk if caps[0] else 0;c1=max(rb)*capk if caps[1] else 0
-    ss=-c0+step/2+np.arange(max(1,int(round((c0+L+c1)/step-1e-6))))*step;P=[];T=[];AN=[]
-    if nrings:ss=np.linspace(0,L,nrings)
+def _quads(nr, n, base=0):
+    """Triangles for a stack of rings. Each ring has n vertices. Outward when the ring
+    runs with the right-handed frame and the stack runs along the axis."""
+    f = []
+    for i in range(nr - 1):
+        b0, b1 = base + i * n, base + (i + 1) * n
+        for k in range(n):
+            k2 = (k + 1) % n
+            f.append((b0 + k, b1 + k, b1 + k2))
+            f.append((b0 + k, b1 + k2, b0 + k2))
+    return f
+
+
+def _fan(center, ring, n, outward_along):
+    """Close one end. outward_along > 0 means the tip is past the ring, toward +index."""
+    f = []
+    for k in range(n):
+        k2 = (k + 1) % n
+        if outward_along > 0:
+            f.append((center, ring + k2, ring + k))
+        else:
+            f.append((center, ring + k, ring + k2))
+    return f
+
+
+def tube(A, B, ra, rb, ref, step=0.45, caps=(True, True), ez=None, sq=1.0, capk=1.0, nrings=0):
+    """A capped tube of quads. Returns points, t, angle, and triangle indices.
+
+    t is 0..1 along the bone and outside that in the caps. ang 0 is the front.
+    Every ring has the same number of vertices, so the quads are a real mesh.
+    """
+    ax = B - A
+    L = np.linalg.norm(ax)
+    ax = ax / max(L, 1e-9)
+    L = round(float(L), 2)
+    side = unit(np.cross(ref, ax)) if ez is None else unit(np.asarray(ez, float))
+    front = np.cross(ax, side)
+    ra = np.atleast_1d(ra) * np.ones(2)
+    rb = np.atleast_1d(rb) * np.ones(2)
+    c0 = max(ra) * capk if caps[0] else 0
+    c1 = max(rb) * capk if caps[1] else 0
+    ss = -c0 + step / 2 + np.arange(max(1, int(round((c0 + L + c1) / step - 1e-6)))) * step
+    if nrings:
+        ss = np.linspace(0, L, nrings)
+    n = MESHSEG or max(8, int(2 * np.pi * max(float(np.max(ra)), float(np.max(rb)), 0.4) / step))
+    P, T, AN = [], [], []
     for s in ss:
-        t=np.clip(s/max(L,1e-9),0,1);r=ra+(rb-ra)*t;k=1.0
-        if s<0:k=np.sqrt(max(0,1-(s/c0)**2))
-        elif s>L:k=np.sqrt(max(0,1-((s-L)/c1)**2))
-        rx,rz=r*k;n=MESHSEG or max(6,int(2*np.pi*max(rx,rz)/step));a=np.arange(n)*2*np.pi/n
-        P.append(A+ax*s+np.outer(np.sign(np.sin(a))*np.abs(np.sin(a))**sq*rx,side)+np.outer(np.sign(np.cos(a))*np.abs(np.cos(a))**sq*rz,front));T.append(np.full(n,s/max(L,1e-9)));AN.append(a)
-    return np.concatenate(P),np.concatenate(T),np.concatenate(AN)
-def ellipsoid(Cn,R,step=0.45):
-    R=np.asarray(R,float);n=int(np.pi*R.max()/step);P=[];
-    for i in range(n+1):
-        la=-np.pi/2+np.pi*i/n;m=MESHSEG or max(1,int(2*np.pi*R.max()*np.cos(la)/step));lo=np.arange(m)*2*np.pi/m
-        P.append(np.stack([np.cos(la)*np.sin(lo),np.full(m,np.sin(la)),np.cos(la)*np.cos(lo)],1))
-    U=np.concatenate(P);return Cn+U*R,U
+        t = np.clip(s / max(L, 1e-9), 0, 1)
+        r = ra + (rb - ra) * t
+        k = 1.0
+        if s < 0:
+            k = np.sqrt(max(0, 1 - (s / max(c0, 1e-9)) ** 2))
+        elif s > L:
+            k = np.sqrt(max(0, 1 - ((s - L) / max(c1, 1e-9)) ** 2))
+        rx, rz = r * k
+        a = np.arange(n) * 2 * np.pi / n
+        P.append(A + ax * s + np.outer(np.sign(np.sin(a)) * np.abs(np.sin(a)) ** sq * rx, side) + np.outer(np.sign(np.cos(a)) * np.abs(np.cos(a)) ** sq * rz, front))
+        T.append(np.full(n, s / max(L, 1e-9)))
+        AN.append(a)
+    pts = np.concatenate(P)
+    faces = _quads(len(ss), n)
+    extra_p, extra_t, extra_a = [], [], []
+    if caps[0] and c0 > 0:
+        tip = len(pts) + len(extra_p)
+        extra_p.append(A - ax * c0)
+        extra_t.append(-c0 / max(L, 1e-9))
+        extra_a.append(0.0)
+        faces += _fan(tip, 0, n, -1)
+    if caps[1] and c1 > 0:
+        tip = len(pts) + len(extra_p)
+        extra_p.append(B + ax * c1)
+        extra_t.append(1.0 + c1 / max(L, 1e-9))
+        extra_a.append(0.0)
+        faces += _fan(tip, (len(ss) - 1) * n, n, 1)
+    if extra_p:
+        pts = np.vstack([pts, extra_p])
+        tt = np.concatenate([np.concatenate(T), extra_t])
+        aa = np.concatenate([np.concatenate(AN), extra_a])
+    else:
+        tt, aa = np.concatenate(T), np.concatenate(AN)
+    return pts, tt, aa, np.asarray(faces, np.int32)
+
+
+def ellipsoid(Cn, R, step=0.45):
+    """A closed ellipsoid of quads, poles fanned. U is the unit-sphere coordinate."""
+    R = np.asarray(R, float)
+    nlat = max(4, int(np.pi * R.max() / step))
+    nlon = MESHSEG or max(8, int(2 * np.pi * R.max() / step))
+    lats = np.linspace(-np.pi / 2, np.pi / 2, nlat + 1)
+    P = []
+    # South pole, then one ring per latitude between the poles, then the north pole.
+    P.append(np.array([[0.0, -1.0, 0.0]]))
+    for la in lats[1:-1]:
+        lo = np.arange(nlon) * 2 * np.pi / nlon
+        P.append(np.stack([np.cos(la) * np.sin(lo), np.full(nlon, np.sin(la)), np.cos(la) * np.cos(lo)], 1))
+    P.append(np.array([[0.0, 1.0, 0.0]]))
+    U = np.concatenate(P)
+    faces = _fan(0, 1, nlon, -1)
+    faces += _quads(nlat - 1, nlon, base=1)
+    north = 1 + (nlat - 1) * nlon
+    faces += _fan(north, north - nlon, nlon, 1)
+    return Cn + U * R, U, np.asarray(faces, np.int32)
+
+
+def _remap(faces, keep):
+    """Drop triangles that used a deleted vertex and renumber the rest."""
+    keep = np.asarray(keep, bool)
+    idx = np.full(len(keep), -1, np.int32)
+    idx[keep] = np.arange(int(keep.sum()), dtype=np.int32)
+    F = np.asarray(faces, np.int32)
+    ok = keep[F[:, 0]] & keep[F[:, 1]] & keep[F[:, 2]]
+    return idx[F[ok]]
 # Joint limits, in degrees. The shoulder cone is the sleeve axis (shoulder to wrist):
 # the arm fit refuses a new angle past 40°, and does not pull a pose that is already past it.
 CLAVICLE_DEG = 20.0
@@ -295,6 +386,21 @@ def joints(x, stick=None):
     p['rsh'] = max(p['rsh'], 1.6); p['rth'] = max(p['rth'], 2.2); p['rzw'] = max(p['rzw'], 2.4)
     p['rzc'] = min(max(p['rzc'], p['rzw']), 3.2); p['rxw'] = max(p['rxw'], 0.85 * p['rxc'])
     p['sA'] = max(p['sA'], 0.5); p['sB'] = max(p['sB'], 3)
+    # Ordinary hockey-player ratios, in head heights. The fit may move a length only inside the band.
+    H = max(2.0 * p['rh'], 3.0)
+
+    def band(k, lo, hi):
+        p[k] = float(min(hi * H, max(lo * H, p[k])))
+
+    band('hy', 0.42, 0.72)
+    p['hz'] = float(min(0.28 * H, max(-0.22 * H, p['hz'])))
+    band('Lt', 1.85, 2.55)
+    band('Lua', 1.15, 1.45)
+    band('Lfa', 1.00, 1.28)
+    band('Lth', 1.40, 1.85)
+    band('Lsh', 1.35, 1.80)
+    band('ws', 0.62, 1.00)
+    band('wh', 0.38, 0.72)
     J = {}; le = np.deg2rad(p['lean']); s = np.array([0, np.cos(le), np.sin(le)]); ex = np.array([1., 0, 0])
     O = np.array([p['tx'], p['y0'], 0]); J['pelvis'] = O + [0, p['hp'], p['zp']]; J['neck'] = J['pelvis'] + p['Lt'] * s; J['spine'] = s
     J['head'] = head_at(J['neck'], s, p['hy'], p['hz'], p['lean']); J['chest'] = J['pelvis'] + 0.65 * p['Lt'] * s; J['shline'] = J['neck'] - 1.6 * s
@@ -355,18 +461,18 @@ def _bind_x(x):
 def _geom(J, p, step, with_stick):
     ex = np.array([1., 0, 0]); ez = np.array([0., 0, 1.]); s = J['spine']; out = []
 
-    def add(name, cls, pts, t, ang):
-        out.append(dict(name=name, cls=np.full(len(pts), cls) if np.isscalar(cls) else cls, pts=pts, t=t, ang=ang))
+    def add(name, cls, pts, t, ang, faces):
+        out.append(dict(name=name, cls=np.full(len(pts), cls) if np.isscalar(cls) else cls, pts=pts, t=t, ang=ang, faces=np.asarray(faces, np.int32)))
 
-    P, T, A = tube(J['pelvis'], J['chest'], (p['rxw'], p['rzw']), (p['rxc'], p['rzc']), None, step, caps=(True, False), ez=ex, sq=0.7, capk=0.25); add('torso', C['torso'], P, T, A)
+    P, T, A, F = tube(J['pelvis'], J['chest'], (p['rxw'], p['rzw']), (p['rxc'], p['rzc']), None, step, caps=(True, False), ez=ex, sq=0.7, capk=0.25); add('torso', C['torso'], P, T, A, F)
     top = (p['ws'] + 0.3, 0.85 * p['rzc'])
-    P, T, A = tube(J['chest'], J['shline'], (p['rxc'], p['rzc']), top, None, step, caps=(False, False), ez=ex, sq=0.7); add('chest', C['torso'], P, T, A)
-    P, T, A = tube(J['shline'], J['neck'] - 0.2 * s, top, (0.82 * p['ws'], 0.75 * p['rzc']), None, step, caps=(False, True), ez=ex, sq=0.8, capk=0.3); add('yoke', C['torso'], P, T, A)
+    P, T, A, F = tube(J['chest'], J['shline'], (p['rxc'], p['rzc']), top, None, step, caps=(False, False), ez=ex, sq=0.7); add('chest', C['torso'], P, T, A, F)
+    P, T, A, F = tube(J['shline'], J['neck'] - 0.2 * s, top, (0.82 * p['ws'], 0.75 * p['rzc']), None, step, caps=(False, True), ez=ex, sq=0.8, capk=0.3); add('yoke', C['torso'], P, T, A, F)
     for sd, sg in (('R', 1), ('L', -1)):
         # A flat pad, not a ball: wide across the shoulder, thin along the spine.
-        P, U = ellipsoid(J[sd + ' shoulder'] - 0.35 * s, (p['rua'] + 1.05, 0.48, p['rua'] + 0.35), step); add(sd + ' shoulder pad', C['torso'], P, U[:, 1], np.arctan2(sg * U[:, 0], U[:, 2]))
-    P, T, A = tube(J['neck'] - 0.4 * s, J['head'], 1.25, 1.25, None, step, caps=(False, False), ez=ex, nrings=14); add('neck', C['skin'], P, T, A)
-    P, U = ellipsoid(J['head'], (p['rh'] * 1.15, p['rh'] * 1.08, p['rh'] * 0.72), step)
+        P, U, F = ellipsoid(J[sd + ' shoulder'] - 0.35 * s, (p['rua'] + 1.05, 0.48, p['rua'] + 0.35), step); add(sd + ' shoulder pad', C['torso'], P, U[:, 1], np.arctan2(sg * U[:, 0], U[:, 2]), F)
+    P, T, A, F = tube(J['neck'] - 0.4 * s, J['head'], 1.25, 1.25, None, step, caps=(False, False), ez=ex, nrings=8); add('neck', C['skin'], P, T, A, F)
+    P, U, F = ellipsoid(J['head'], (p['rh'] * 1.15, p['rh'] * 1.08, p['rh'] * 0.72), step)
     face = (U[:, 2] > 0.15) & (U[:, 1] < 0.15)
     # The face opening is the lower front of the shell. A few points stay so the face colours remain.
     opening = (U[:, 2] > 0.42) & (U[:, 1] < -0.02)
@@ -374,23 +480,24 @@ def _geom(J, p, step, with_stick):
     hole = np.flatnonzero(opening & face)
     if len(hole):
         keep[hole[::4]] = True
+    F = _remap(F, keep)
     P, U = P[keep], U[keep]
     face = face[keep]
-    add('head', np.where(face, C['skin'], C['head']), P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]))
-    P, U = ellipsoid(J['pelvis'] - 1.6 * s, (min(p['wh'] + p['rth'], 0.95 * p['rxw']), p['rth'] * 0.5, 0.82 * p['rzw']), step); add('hips', C['pants'], P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]))
+    add('head', np.where(face, C['skin'], C['head']), P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]), F)
+    P, U, F = ellipsoid(J['pelvis'] - 1.6 * s, (min(p['wh'] + p['rth'], 0.95 * p['rxw']), p['rth'] * 0.5, 0.82 * p['rzw']), step); add('hips', C['pants'], P, U[:, 1], np.arctan2(U[:, 0], U[:, 2]), F)
     for sd in 'RL':
-        P, T, A = tube(J[sd + ' shoulder'], J[sd + ' elbow'], p['rua'], p['rua'], ez, step); add(sd + ' upper arm', C['sleeve'], P, T, A)
-        P, T, A = tube(J[sd + ' elbow'], J[sd + ' wrist'], p['rua'], p['rfa'], ez, step); add(sd + ' forearm', C['sleeve'], P, T, A)
+        P, T, A, F = tube(J[sd + ' shoulder'], J[sd + ' elbow'], p['rua'], p['rua'], ez, step); add(sd + ' upper arm', C['sleeve'], P, T, A, F)
+        P, T, A, F = tube(J[sd + ' elbow'], J[sd + ' wrist'], p['rua'], p['rfa'], ez, step); add(sd + ' forearm', C['sleeve'], P, T, A, F)
         fd = unit(J[sd + ' glove'] - J[sd + ' wrist'])
         palm = np.cross(fd, np.array([0., 1., 0.]))
         if np.linalg.norm(palm) < 0.3:
             palm = np.cross(fd, ex)
         palm = unit(palm)
         # Cuff behind the wrist, padded hand in front. One rigid piece on the wrist.
-        P, T, A = tube(J[sd + ' wrist'] - 0.7 * fd, J[sd + ' wrist'] + 2.0 * fd, (1.85, 1.05), (1.25, 0.7), None, step, caps=(True, True), ez=palm, sq=0.42, capk=0.5)
-        add(sd + ' glove', C['glove'], P, T, A)
-        P, T, A = tube(J[sd + ' hip'], J[sd + ' knee'], p['rth'] * 1.05, p['rth'], ez, step, sq=0.8); add(sd + ' thigh', C['pants'], P, T, A)
-        P, T, A = tube(J[sd + ' knee'], J[sd + ' ankle'], p['rsh'], p['rsh'] * 0.85, ez, step); add(sd + ' shin', C['sock'], P, T, A)
+        P, T, A, F = tube(J[sd + ' wrist'] - 0.7 * fd, J[sd + ' wrist'] + 2.0 * fd, (1.85, 1.05), (1.25, 0.7), None, step, caps=(True, True), ez=palm, sq=0.42, capk=0.5)
+        add(sd + ' glove', C['glove'], P, T, A, F)
+        P, T, A, F = tube(J[sd + ' hip'], J[sd + ' knee'], p['rth'] * 1.05, p['rth'], ez, step, sq=0.8); add(sd + ' thigh', C['pants'], P, T, A, F)
+        P, T, A, F = tube(J[sd + ' knee'], J[sd + ' ankle'], p['rsh'], p['rsh'] * 0.85, ez, step); add(sd + ' shin', C['sock'], P, T, A, F)
         shin = unit(J[sd + ' ankle'] - J[sd + ' knee'])
         # The boot hangs off the ankle, not inside the shin. Upright keeps the blade on the ice.
         if abs(p['lean']) >= 45:
@@ -406,19 +513,19 @@ def _geom(J, p, step, with_stick):
             toe = J[sd + ' ankle'] + np.array([0, -0.9, 3.2])
             b0 = J[sd + ' ankle'] + np.array([0, -2.6, -1.5]); b1 = b0 + np.array([0, 0, 5.4]); bez = ex
         # Boot, then a short holder down to the blade.
-        Pb, Tb, Ab = tube(heel, toe, (1.45, 1.2), (1.05, 0.9), None, step, caps=(True, True), ez=bez, sq=0.4, capk=0.5)
+        Pb, Tb, Ab, Fb = tube(heel, toe, (1.45, 1.2), (1.05, 0.9), None, step, caps=(True, True), ez=bez, sq=0.4, capk=0.5)
         # A ring on the sole carries the six blade colours. The boot stays the size the sprite sees.
         if len(Tb):
             Tb = np.array(Tb, copy=True)
             Tb[np.argsort(Tb)[:8]] = -0.2
         hold = unit(b0 - (heel + toe) * 0.5) if np.linalg.norm(b0 - (heel + toe) * 0.5) > 1e-6 else np.array([0., -1., 0.])
         mid = (heel + toe) * 0.5
-        Ph, Th, Ah = tube(mid, mid + 1.15 * hold, (0.35, 0.45), (0.28, 0.3), None, step, caps=(False, False), ez=bez)
-        add(sd + ' skate', C['skate'], np.concatenate([Pb, Ph]), np.concatenate([Tb, Th]), np.concatenate([Ab, Ah]))
-        P, T, A = tube(b0, b1, (.22, .28), (.18, .22), None, step, caps=(False, False), ez=bez); add(sd + ' blade', C['skate'], P, T, A)
+        Ph, Th, Ah, Fh = tube(mid, mid + 1.15 * hold, (0.35, 0.45), (0.28, 0.3), None, step, caps=(False, False), ez=bez)
+        add(sd + ' skate', C['skate'], np.concatenate([Pb, Ph]), np.concatenate([Tb, Th]), np.concatenate([Ab, Ah]), np.vstack([Fb, Fh + len(Pb)]))
+        P, T, A, F = tube(b0, b1, (.22, .28), (.18, .22), None, step, caps=(False, False), ez=bez); add(sd + ' blade', C['skate'], P, T, A, F)
     if with_stick:
-        P, T, A = tube(J['stick heel'], J['stick butt'], .2, .2, ez, step, caps=(False, False)); add('stick shaft', C['stick'], P, T, A)
-        P, T, A = tube(J['stick heel'], J['stick toe'], (.2, .7), (.2, .7), None, step, caps=(False, False), ez=unit(np.cross(J['stick toe'] - J['stick heel'], [0, 1., 0]))); add('stick blade', C['stick'], P, T, A)
+        P, T, A, F = tube(J['stick heel'], J['stick butt'], .2, .2, ez, step, caps=(False, False)); add('stick shaft', C['stick'], P, T, A, F)
+        P, T, A, F = tube(J['stick heel'], J['stick toe'], (.2, .7), (.2, .7), None, step, caps=(False, False), ez=unit(np.cross(J['stick toe'] - J['stick heel'], [0, 1., 0]))); add('stick blade', C['stick'], P, T, A, F)
     return out
 
 
@@ -504,11 +611,11 @@ def _cycle(ang, colors):
     return colors[slot]
 
 
-def _coloured(name, cls, pts, t, ang, colors):
+def _coloured(name, cls, pts, t, ang, colors, faces):
     """A rigid piece with its own colours. Not run through the skater band painter."""
     cols = _cycle(ang, colors)
     n = len(pts)
-    return dict(name=name, cls=np.full(n, cls), pts=pts, t=t, ang=ang,
+    return dict(name=name, cls=np.full(n, cls), pts=pts, t=t, ang=ang, faces=np.asarray(faces, np.int32),
                 iL=cols, iM=cols, iD=cols, step=np.ones(n, np.int16),
                 row=np.zeros(n, np.int16), u=np.mod(ang, 2 * math.pi) / (2 * math.pi),
                 v=np.clip(t, 0, 1), ellipsoid=False, nbands=1,
@@ -528,16 +635,17 @@ def goalie(J, p, step=0.45):
     up = unit(J['head'] - J['neck'])
     fwd = np.array([0., 0., 1.]) - up * float(np.dot(np.array([0., 0., 1.]), up))
     fwd = unit(fwd) if np.linalg.norm(fwd) > 0.3 else np.array([0., 0., 1.])
-    P, U = ellipsoid(J['head'] + 0.4 * fwd, (p['rh'] * 1.05, p['rh'] * 1.15, p['rh'] * 0.7), step)
+    P, U, F = ellipsoid(J['head'] + 0.4 * fwd, (p['rh'] * 1.05, p['rh'] * 1.15, p['rh'] * 0.7), step)
     # Shell with a cage. A few bars stay so the mask colours, including index 0, remain.
     opening = (U[:, 2] > 0.25) & (U[:, 1] < 0.1)
     keep = ~opening
     hole = np.flatnonzero(opening)
     if len(hole):
         keep[hole[::3]] = True
+    F = _remap(F, keep)
     P, U = P[keep], U[keep]
     ang = np.arctan2(U[:, 0], U[:, 2])
-    out.append(_coloured('goalie mask', C['head'], P, U[:, 1], ang, (189, 185, 186, 184, 187, 164, 0, 188)))
+    out.append(_coloured('goalie mask', C['head'], P, U[:, 1], ang, (189, 185, 186, 184, 187, 164, 0, 188), F))
     for sd, colors, name in (
         ('L', (144, 145, 146, 147, 148, 149, 150, 151, 152), 'L trapper'),
         ('R', (147, 144, 146), 'R blocker'),
@@ -547,24 +655,24 @@ def goalie(J, p, step=0.45):
         if np.linalg.norm(palm) < 0.3:
             palm = np.cross(fd, ex)
         wide = (2.8, 1.45) if sd == 'L' else (2.7, 0.8)
-        P, T, A = tube(J[sd + ' wrist'] - 0.4 * fd, J[sd + ' wrist'] + 3.6 * fd, wide, (wide[0] * 0.7, wide[1] * 0.7), None, step, caps=(True, True), ez=unit(palm), sq=0.35, capk=0.4)
-        out.append(_coloured(name, C['glove'], P, T, A, colors))
+        P, T, A, F = tube(J[sd + ' wrist'] - 0.4 * fd, J[sd + ' wrist'] + 3.6 * fd, wide, (wide[0] * 0.7, wide[1] * 0.7), None, step, caps=(True, True), ez=unit(palm), sq=0.35, capk=0.4)
+        out.append(_coloured(name, C['glove'], P, T, A, colors, F))
     for sd in 'RL':
         shin = unit(J[sd + ' ankle'] - J[sd + ' knee'])
         top = J[sd + ' knee'] - 0.4 * shin
         bot = J[sd + ' ankle'] + 0.8 * shin
         side = unit(np.cross(shin, np.array([0., 0., 1.]))) if np.linalg.norm(np.cross(shin, np.array([0., 0., 1.]))) > 0.2 else ex
-        P, T, A = tube(top, bot, (2.4, 1.3), (2.2, 1.2), None, step, caps=(True, True), ez=side, sq=0.35, capk=0.25)
-        out.append(_coloured(sd + ' pad', C['pants'], P, T, A, (164,)))
+        P, T, A, F = tube(top, bot, (2.4, 1.3), (2.2, 1.2), None, step, caps=(True, True), ez=side, sq=0.35, capk=0.25)
+        out.append(_coloured(sd + ' pad', C['pants'], P, T, A, (164,), F))
     # Wide paddle. The heel and the toe stay the stick joints; the shaft is a board.
     shaft = unit(J['stick butt'] - J['stick heel'])
     wide = unit(np.cross(shaft, np.array([0., 1., 0.]))) if np.linalg.norm(np.cross(shaft, np.array([0., 1., 0.]))) > 0.2 else ex
-    P, T, A = tube(J['stick heel'], J['stick butt'], (0.5, 2.3), (0.4, 2.0), None, step, caps=(False, False), ez=wide, sq=0.3)
-    shaft = _coloured('goalie paddle', C['stick'], P, T, A, (136,))
+    P, T, A, F = tube(J['stick heel'], J['stick butt'], (0.5, 2.3), (0.4, 2.0), None, step, caps=(False, False), ez=wide, sq=0.3)
+    shaft = _coloured('goalie paddle', C['stick'], P, T, A, (136,), F)
     _tape(shaft)
     out.append(shaft)
-    P, T, A = tube(J['stick heel'], J['stick toe'], (0.35, 1.8), (0.3, 1.2), None, step, caps=(False, False), ez=wide, sq=0.35)
-    blade = _coloured('goalie paddle blade', C['stick'], P, T, A, (136,))
+    P, T, A, F = tube(J['stick heel'], J['stick toe'], (0.35, 1.8), (0.3, 1.2), None, step, caps=(False, False), ez=wide, sq=0.35)
+    blade = _coloured('goalie paddle blade', C['stick'], P, T, A, (136,), F)
     _tape(blade)
     out.append(blade)
     return out

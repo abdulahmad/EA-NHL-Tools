@@ -129,9 +129,8 @@ def metrics(x, stick, f, d, off):
     ax, ay = FJ._OR[str(int(f))]
     lab = FJ.labels(f)
     apply(parts, d, ax, ay, off, lab.shape, f)
-    pts = np.concatenate([q['pts'] for q in parts])
     cls = np.concatenate([np.asarray(q['cls']).ravel() for q in parts])
-    img = FJ.render(pts, cls, d, ax, ay, off, lab.shape)
+    img = FJ.raster_parts(parts, cls, d, ax, ay, off, lab.shape)
     return FJ.metrics_of(img, lab)
 
 

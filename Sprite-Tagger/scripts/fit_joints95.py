@@ -146,6 +146,68 @@ def project(pts, d):
     dep = w * cp - Y * sp
     return sx, sy, dep
 
+def raster(pts, faces, col, d, ax, ay, off, shape):
+    """Fill triangles. The near depth wins. A colour that no face carried is one pixel."""
+    sx, sy, dep = project(np.asarray(pts, float), d)
+    x = sx + float(ax) + float(off[0])
+    y = sy + float(ay) + float(off[1])
+    h, w = shape
+    img = np.full((h, w), -9, np.int16)
+    zb = np.full((h, w), 1e9, np.float64)
+    F = np.asarray(faces, np.int32)
+    col = np.asarray(col)
+    for tri in F:
+        i0, i1, i2 = int(tri[0]), int(tri[1]), int(tri[2])
+        x0, y0, z0 = x[i0], y[i0], dep[i0]
+        x1, y1, z1 = x[i1], y[i1], dep[i1]
+        x2, y2, z2 = x[i2], y[i2], dep[i2]
+        minx = int(math.floor(min(x0, x1, x2)))
+        maxx = int(math.ceil(max(x0, x1, x2)))
+        miny = int(math.floor(min(y0, y1, y2)))
+        maxy = int(math.ceil(max(y0, y1, y2)))
+        if maxx < 0 or maxy < 0 or minx >= w or miny >= h:
+            continue
+        minx = 0 if minx < 0 else minx
+        miny = 0 if miny < 0 else miny
+        maxx = w - 1 if maxx >= w else maxx
+        maxy = h - 1 if maxy >= h else maxy
+        den = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
+        if abs(den) < 1e-8:
+            continue
+        c = int(col[i0])
+        for py in range(miny, maxy + 1):
+            for px in range(minx, maxx + 1):
+                pxc, pyc = px + 0.5, py + 0.5
+                w0 = ((y1 - y2) * (pxc - x2) + (x2 - x1) * (pyc - y2)) / den
+                w1 = ((y2 - y0) * (pxc - x2) + (x0 - x2) * (pyc - y2)) / den
+                if w0 < -0.001 or w1 < -0.001 or (w0 + w1) > 1.001:
+                    continue
+                zz = w0 * z0 + w1 * z1 + (1.0 - w0 - w1) * z2
+                if zz < zb[py, px]:
+                    zb[py, px] = zz
+                    img[py, px] = c
+    return img
+
+
+def raster_parts(parts, col, d, ax, ay, off, shape):
+    """col lines up with the parts' vertices, in part order."""
+    pts, faces, cols = [], [], []
+    base, o = 0, 0
+    col = np.asarray(col)
+    for q in parts:
+        n = len(q['pts'])
+        F = q.get('faces')
+        if F is not None and len(F):
+            pts.append(np.asarray(q['pts'], float))
+            faces.append(np.asarray(F, np.int32) + base)
+            cols.append(col[o:o + n])
+            base += n
+        o += n
+    if not faces:
+        return render(np.concatenate([q['pts'] for q in parts]), col, d, ax, ay, off, shape)
+    return raster(np.concatenate(pts), np.concatenate(faces), np.concatenate(cols), d, ax, ay, off, shape)
+
+
 def render(pts, cls, d, ax, ay, off, shape):
     sx, sy, dep = project(pts, d)
     h, w = shape
@@ -182,11 +244,12 @@ def build_pts(x, stick):
 def score(x, stick, f0, d, off, search=0):
     lab = labels(f0)
     ax, ay = _OR[str(int(f0))]
-    pts, cls, joints = build_pts(x, stick)
+    parts, joints, _p = tmpl.build(np.asarray(x, float), 0.7, stick)
+    cls = np.concatenate([np.asarray(q['cls']).ravel() for q in parts])
     best = None
     for dy in range(-search, search + 1):
         for dx in range(-search, search + 1):
-            img = render(pts, cls, d, ax, ay, (off[0] + dx, off[1] + dy), lab.shape)
+            img = raster_parts(parts, cls, d, ax, ay, (off[0] + dx, off[1] + dy), lab.shape)
             m = metrics_of(img, lab)
             if best is None or (m['iou'], -m['wrong']) > (best[0]['iou'], -best[0]['wrong']):
                 best = (m, (off[0] + dx, off[1] + dy))

@@ -172,10 +172,11 @@ def missing_of(f, x, stick, d, off):
     px = J95.sprite(f)
     locked = np.concatenate([np.full(len(q['pts']), 'stick' in q['name']) for q in parts])
     draw = Z.present(pts, idx, d, ax, ay, off, lab.shape, px, locked)
-    img = FJ.render(pts, draw, d, ax, ay, off, lab.shape)
+    img = Z.finish(FJ.raster_parts(parts, draw, d, ax, ay, off, lab.shape), px)
     tex_miss, ren_miss = Z.absent(idx, img, px)
-    pts9, cls, _ = FJ.build_pts(x, stick)
-    img9 = FJ.render(pts9, np.array(MC.CLASS_IDX, np.int16)[cls], d, ax, ay, off, lab.shape)
+    parts9, _, _ = tmpl.build(np.asarray(x, float), 0.7, stick)
+    cls = np.concatenate([np.asarray(q['cls']).ravel() for q in parts9])
+    img9 = FJ.raster_parts(parts9, np.array(MC.CLASS_IDX, np.int16)[cls], d, ax, ay, off, lab.shape)
     got9 = {int(v) for v in np.unique(img9) if int(v) >= 0}
     want9 = {int(v) for v in np.unique(px) if int(v) != 255 and int(v) not in SHADOW}
     return tex_miss, ren_miss, sorted(want9 - got9)
