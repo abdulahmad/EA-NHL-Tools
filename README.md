@@ -48,6 +48,8 @@ Note that this suite of tools have only been tested on a windows machine. Some o
 
 `QFS-To-BMP` - Convert NHL95 PC `.QFS` files to `.BMP` using defined mapping to ensure correct palette is used
 
+`Realistic-Organ-FM-Music` - NHL 94 Genesis arena organ as a Hammond-style FM patch with echo that works on real hardware: renders the game's own sound driver through a cycle-accurate YM2612, the patches, and notes on the driver and Sega CD music
+
 `Roster-Generator` - Pulls Teams, Players & Stats from public NHL APIs & scrapes `nhlratings.net` for NHL23 ratings to create a base for a modern roster for NHL 94/95
 
 `SPIT-To-BMP` - Converts NHL95 PC SPIT format files to `.RAW` & `.BMP`, with ability to pass in .ACT palette
