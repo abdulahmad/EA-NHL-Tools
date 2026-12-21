@@ -178,3 +178,7 @@ cartridge colour on line 2, the slot the cartridge's own sprites paint that zone
 pants 37/36; crest 44). Only pixels already on line 2 change (one palette line per tile kept); skin, eyes, sticks, skates,
 shadow and line 0/1 objects stay. 297 frames, 21,152 pixels changed; `pack/` tiles and `preview_bos_h/` redone; every frame
 still round-trips. The PC frames come from your own disc (a JSON; see the script).
+
+Same day, Abdul: the pants side stripe was wrong (both PC pants stripe colours went to 41, a wide stripe in one colour). The
+cartridge draws it as its band colour beside stripe 1's dark (celebrate arms up facing east: `5 4 a 8 4`), so PC pants stripe 2
+(B2) -> 42 and stripe 1 (B3) -> 40. 201 frames, 1,833 pixels changed.
