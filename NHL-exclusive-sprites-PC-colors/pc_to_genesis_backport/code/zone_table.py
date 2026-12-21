@@ -13,7 +13,9 @@ NHL 94 Genesis and NHL 95 PC share; NHL9XStudio lib/roster-jerseys.js pcToGen fi
   outer stripes (sleeve A/C, waist C, sock A)  light -> 41, medium / dark -> 40
   top waist stripe (waist A) -> 41, one solid shade (Abdul 2026-11-30: no alternating shades on it)
   middle stripes (sleeve B, waist B, sock B)   -> 42 (the cartridge draws them with the band's colour)
-  pants / pants shade        -> 37 / 36; pants stripes -> 41
+  pants / pants shade        -> 37 / 36
+  pants side stripe 2 / 1    -> 42 / 40 (the cartridge's pants stripe is its band colour beside stripe 1's dark,
+                                         e.g. celebrate arms up facing east: 5 4 a 8 4)
   crest                      -> 44 (the cartridge's sprites have no crest)
 
 Only pixels the backport already has on line 2 (33-47) change, so every tile keeps its one palette line, and skin, eyes,
@@ -51,7 +53,7 @@ _set([0xA1, 0x9F, 0xA0], 9)                                 # yoke line 3, corne
 _set([0x99, 0x93, 0xAE, 0xB8, 0xA8, 0xA9, 0xAA], 9)         # outer stripes light; waist A solid
 _set([0x9A, 0x9B, 0x94, 0x95, 0xAF, 0xB0, 0xB9, 0xBA], 8)   # outer stripes medium / dark
 _set([0x96, 0x97, 0x98, 0xAB, 0xAC, 0xAD, 0xBB, 0xBC, 0xBD], 10)   # middle stripes
-_set([0xB4], 5); _set([0xB1], 4); _set([0xB2, 0xB3], 9)     # pants, pants stripes
+_set([0xB4], 5); _set([0xB1], 4); _set([0xB2], 10); _set([0xB3], 8)   # pants; pants side stripe 2 / 1
 _set(range(0xC0, 0xFF), 12)                                 # crest
 BG = (168, 196, 214)
 
