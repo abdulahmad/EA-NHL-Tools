@@ -16,8 +16,8 @@ P=pc_pics(); ANTH=[369,370,371,380,381]
 def big(g,pal,z): im=Image.fromarray(rgb(g,pal)); return im.resize((im.width*z,im.height*z),Image.NEAREST)
 def palette(d,x,y,pal,title):
   d.text((x,y),title,font=FB(16),fill=(0,0,0)); y+=24
-  names={33:'skate blade',34:'black',35:'pants dark',36:'pants',37:'pants light',38:'skin light',39:'skin dark / eyes',40:'ramp B dark',
-         41:'ramp B light',42:'colour C',43:'jersey medium',44:'jersey light',45:'jersey dark / eyes',46:'stick',47:'shadow'}
+  names={33:'skate blade',34:'black / eyes',35:'pants dark',36:'pants',37:'pants light',38:'skin light',39:'skin dark',40:'ramp B dark',
+         41:'ramp B light',42:'colour C',43:'jersey medium',44:'jersey light',45:'jersey dark',46:'stick',47:'shadow'}
   names[39]='skin dark'
   for k in range(33,48):
     d.rectangle([x,y,x+26,y+18],fill=pal[k],outline=(0,0,0)); d.text((x+32,y+1),f'{k} {names[k]}',font=FB(14),fill=(0,0,0)); y+=21

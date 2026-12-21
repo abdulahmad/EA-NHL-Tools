@@ -21,7 +21,8 @@ Rules applied on top of direct_map.py (which picks the ramp from the PC zone):
            Option B (renders only): fixed rules instead of proportions (PC light/medium -> 44, dark -> 43, dark on the
            outline -> 45; helmet 190 -> 44, 191 -> 43, bottom rim -> 45; pants 36 with 37 on the 2nd/3rd pixel of each leg
            run and 35 on dark pixels at the leg gap).
-  eyes     PC 140 within 3 px of the helmet -> 45
+  eyes     PC 140 within 3 px of the helmet -> 34 black (was 45, the cartridge's helmet-shade eyes, until Abdul 2026-12-21: black on
+           console; eyes_black.py made the idx/ PNGs match and also blackens any 45 left in the face, as the ROM's eyefix mod)
   neck     PC 136 (stick colour) blobs touching skin -> 39 skin dark
   waist    the TOP waist stripe (PC waist 1, 168-170; ramp D here) is one solid shade: the alternating shades collapse to
            the medium shade of the ramp it already uses, 43 (light grey on a white jersey), across the whole stripe; no
@@ -116,7 +117,7 @@ def reshade(a,base,n,option='A'):
   eyes,neck,tape=fixes(a,new)
   ok=new>=33   # only pixels already on palette line 2
   new[np.isin(a,WAIST1)&ok]=TOPSHADE
-  new[eyes&ok]=45; new[neck&ok]=39; new[tape&ok]=46
+  new[eyes&ok]=34; new[neck&ok]=39; new[tape&ok]=46
   return new
 
 def main(apply=True,tag='g94_shade'):
