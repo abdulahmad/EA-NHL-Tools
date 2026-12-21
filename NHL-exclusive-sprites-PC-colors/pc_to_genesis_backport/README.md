@@ -161,3 +161,12 @@ Against option A: 279 frames (167 skater, 112 goalie), 953 px (780 were 44, 173 
 - `palette.png`: the palette used. Line 2 is the Genesis unique-colour guide (`tools/zones.py`; one colour per index,
   no greens), not the Chicago home cartridge palette used on earlier before/after shading sheets. Line 0/1 (referee/item
   frames) uses the stock Genesis colours stored in the idx PNGs; a blank cell keeps red off green.
+
+## Black eyes (added 21 Dec 2026)
+Abdul: the eyes should be black on console. The re-shade (`code/g94_shade.py`) had copied the cartridge's eyes, painted in 45
+(the helmet ramp's dark shade: grey on a white team). The cartridge now has the NHL 94 Genesis ROM's `eyefix` mod (and the
+native port's Black eyes row) for its own frames, and the backports follow: `code/eyes_black.py` changed every 45 pixel with skin
+(38/39) on its left and right, or on 3 of its 4 sides, to 34 (black): 181 pixels (eyes, and a mouth pixel on some front views)
+on 103 frames, in `idx/`, `pack/pc_<n>_tiles.bin` (made again by `pack.py`; the pieces are unchanged) and `preview_bos_h/`.
+`g94_shade.py` now paints the eyes 34, so a rebuild gives the same. The contact sheets in `sheets/` and `samples_round2/` are older
+pictures and still show the old eyes.
