@@ -170,3 +170,11 @@ native port's Black eyes row) for its own frames, and the backports follow: `cod
 on 103 frames, in `idx/`, `pack/pc_<n>_tiles.bin` (made again by `pack.py`; the pieces are unchanged) and `preview_bos_h/`.
 `g94_shade.py` now paints the eyes 34, so a rebuild gives the same. The contact sheets in `sheets/` and `samples_round2/` are older
 pictures and still show the old eyes.
+
+## Team colours by a fixed zone table (21 Dec 2026)
+`code/zone_table.py` (Abdul: "mapped down using colour zones, not a quantization"): every PC team colour number now goes to one
+cartridge colour on line 2, the slot the cartridge's own sprites paint that zone with (sleeve/body/socks light, medium, dark ->
+44/43/45; yoke band 42, the line under it and the corners 41; outer stripes 41/40, top waist stripe solid 41; middle stripes 42;
+pants 37/36; crest 44). Only pixels already on line 2 change (one palette line per tile kept); skin, eyes, sticks, skates,
+shadow and line 0/1 objects stay. 297 frames, 21,152 pixels changed; `pack/` tiles and `preview_bos_h/` redone; every frame
+still round-trips. The PC frames come from your own disc (a JSON; see the script).
