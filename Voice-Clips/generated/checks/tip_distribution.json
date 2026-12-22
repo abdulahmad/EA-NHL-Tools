@@ -1,0 +1,68 @@
+{
+ "before": {
+  "tips": 1138,
+  "distinct_text": 11,
+  "templates": 11,
+  "top": [
+   [
+    "X him lots of power play time.",
+    300
+   ],
+   [
+    "X him on the point on the power play and let him shoot.",
+    147
+   ],
+   [
+    "X him with a stay-at-home partner and let him join the rush.",
+    139
+   ],
+   [
+    "X him on the ice when you need a goal late in the game.",
+    109
+   ],
+   [
+    "X him on your second line, where he can chip in.",
+    95
+   ],
+   [
+    "X him to clear the front of your net and move the puck up quickly.",
+    92
+   ]
+  ],
+  "pp": 39,
+  "maxshare": 26.4
+ },
+ "after": {
+  "tips": 1136,
+  "distinct_text": 804,
+  "templates": 97,
+  "top": [
+   [
+    "X X carry the puck and look for the late man; he had X assists.",
+    73
+   ],
+   [
+    "X of his X points came on the power play, so put X on your first unit.",
+    71
+   ],
+   [
+    "X X the trigger on your power play; X power play points last season say why.",
+    70
+   ],
+   [
+    "X X on your second line, where he can chip in.",
+    47
+   ],
+   [
+    "X the play in front of X simple: clear the rebounds and block the point shots.",
+    42
+   ],
+   [
+    "X X regular shifts and keep it simple.",
+    41
+   ]
+  ],
+  "pp": 16,
+  "maxshare": 6.4
+ }
+}

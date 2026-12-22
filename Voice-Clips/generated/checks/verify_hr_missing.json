@@ -1,0 +1,503 @@
+{
+"OPE/ANAX3.PCM": [
+"ok"
+],
+"OPE/BOSX2.PCM": [
+"ok"
+],
+"OPE/BUFX1.PCM": [
+"ok"
+],
+"OPE/BUFX2.PCM": [
+"ok"
+],
+"OPE/CARX1.PCM": [
+"ok"
+],
+"OPE/CBJX1.PCM": [
+"ok"
+],
+"OPE/CBJX2.PCM": [
+"not found on hockey-reference"
+],
+"OPE/CHIX1.PCM": [
+"ok"
+],
+"OPE/CHIX2.PCM": [
+"ok"
+],
+"OPE/CHIX3.PCM": [
+"ok"
+],
+"OPE/DALX2.PCM": [
+"ok"
+],
+"OPE/DALX3.PCM": [
+"ok"
+],
+"OPE/DETX2.PCM": [
+"ok"
+],
+"OPE/EDMX1.PCM": [
+"ok"
+],
+"OPE/EDMX2.PCM": [
+"ok"
+],
+"OPE/FLAX2.PCM": [
+"ok"
+],
+"OPE/LAKX1.PCM": [
+"ok"
+],
+"OPE/LAKX2.PCM": [
+"ok"
+],
+"OPE/MINX1.PCM": [
+"ok"
+],
+"OPE/MINX2.PCM": [
+"ok"
+],
+"OPE/MTLX2.PCM": [
+"ok"
+],
+"OPE/NJDX1.PCM": [
+"ok"
+],
+"OPE/NSHX1.PCM": [
+"ok"
+],
+"OPE/NSHX2.PCM": [
+"ok"
+],
+"OPE/NSHX3.PCM": [
+"not found on hockey-reference"
+],
+"OPE/NSHX4.PCM": [
+"ok"
+],
+"OPE/NYIX1.PCM": [
+"ok"
+],
+"OPE/NYIX2.PCM": [
+"ok"
+],
+"OPE/NYRX1.PCM": [
+"ok"
+],
+"OPE/OTTX1.PCM": [
+"ok"
+],
+"OPE/OTTX2.PCM": [
+"ok"
+],
+"OPE/OTTX3.PCM": [
+"ok"
+],
+"OPE/PHIX1.PCM": [
+"ok"
+],
+"OPE/PHIX2.PCM": [
+"ok"
+],
+"OPE/PITX1.PCM": [
+"ok"
+],
+"OPE/PITX2.PCM": [
+"ok"
+],
+"OPE/PITX3.PCM": [
+"ok"
+],
+"OPE/SEAX1.PCM": [
+"ok"
+],
+"OPE/SEAX3.PCM": [
+"ok"
+],
+"OPE/STLX1.PCM": [
+"ok"
+],
+"OPE/STLX2.PCM": [
+"ok"
+],
+"OPE/TBLX2.PCM": [
+"not found on hockey-reference"
+],
+"OPE/TBLX3.PCM": [
+"ok"
+],
+"OPE/TORX1.PCM": [
+"ok"
+],
+"OPE/TORX2.PCM": [
+"ok"
+],
+"OPE/UTAX1.PCM": [
+"ok"
+],
+"OPE/UTAX2.PCM": [
+"ok"
+],
+"OPE/VANX1.PCM": [
+"ok"
+],
+"OPE/VGKX2.PCM": [
+"ok"
+],
+"OPE/WSHX1.PCM": [
+"ok"
+],
+"DEA/BOSX1.PCM": [
+"ok"
+],
+"DEA/BOSX2.PCM": [
+"ok"
+],
+"DEA/BUFX1.PCM": [
+"ok"
+],
+"DEA/BUFX3.PCM": [
+"ok"
+],
+"DEA/CARX1.PCM": [
+"ok"
+],
+"DEA/CARX2.PCM": [
+"ok"
+],
+"DEA/CARX3.PCM": [
+"ok"
+],
+"DEA/CBJX1.PCM": [
+"ok"
+],
+"DEA/CGYX1.PCM": [
+"ok"
+],
+"DEA/CGYX2.PCM": [
+"ok"
+],
+"DEA/CHIX2.PCM": [
+"ok"
+],
+"DEA/DETX1.PCM": [
+"not found on hockey-reference"
+],
+"DEA/EDMX2.PCM": [
+"ok"
+],
+"DEA/EDMX3.PCM": [
+"ok"
+],
+"DEA/FLAX1.PCM": [
+"ok"
+],
+"DEA/FLAX2.PCM": [
+"ok"
+],
+"DEA/FLAX4.PCM": [
+"ok"
+],
+"DEA/LAKX1.PCM": [
+"ok"
+],
+"DEA/MINX1.PCM": [
+"ok"
+],
+"DEA/MINX2.PCM": [
+"ok"
+],
+"DEA/NJDX1.PCM": [
+"ok"
+],
+"DEA/NJDX2.PCM": [
+"ok"
+],
+"DEA/NJDX3.PCM": [
+"ok"
+],
+"DEA/NSHX2.PCM": [
+"ok"
+],
+"DEA/NYIX1.PCM": [
+"ok"
+],
+"DEA/NYRX1.PCM": [
+"ok"
+],
+"DEA/OTTX1.PCM": [
+"ok"
+],
+"DEA/OTTX2.PCM": [
+"ok"
+],
+"DEA/PHIX1.PCM": [
+"ok"
+],
+"DEA/PITX1.PCM": [
+"ok"
+],
+"DEA/SEAX2.PCM": [
+"ok"
+],
+"DEA/SEAX3.PCM": [
+"ok"
+],
+"DEA/SJSX1.PCM": [
+"ok"
+],
+"DEA/SJSX2.PCM": [
+"ok"
+],
+"DEA/TBLX1.PCM": [
+"ok"
+],
+"DEA/TBLX3.PCM": [
+"ok"
+],
+"DEA/VANX1.PCM": [
+"ok"
+],
+"DEA/VANX2.PCM": [
+"ok"
+],
+"DEA/WPGX1.PCM": [
+"ok"
+],
+"DEA/WSHX1.PCM": [
+"not found on hockey-reference"
+],
+"CUR/ANAX1.PCM": [
+"ok"
+],
+"CUR/ANAX2.PCM": [
+"ok"
+],
+"CUR/ANAX3.PCM": [
+"ok"
+],
+"CUR/BOSX1.PCM": [
+"ok"
+],
+"CUR/BOSX2.PCM": [
+"ok"
+],
+"CUR/BUFX1.PCM": [
+"ok"
+],
+"CUR/BUFX2.PCM": [
+"ok"
+],
+"CUR/BUFX3.PCM": [
+"ok"
+],
+"CUR/CARX1.PCM": [
+"ok"
+],
+"CUR/CARX2.PCM": [
+"ok"
+],
+"CUR/CARX3.PCM": [
+"ok"
+],
+"CUR/CARX4.PCM": [
+"ok"
+],
+"CUR/CBJX1.PCM": [
+"ok"
+],
+"CUR/CBJX2.PCM": [
+"ok"
+],
+"CUR/CBJX3.PCM": [
+"ok"
+],
+"CUR/CGYX1.PCM": [
+"ok"
+],
+"CUR/CHIX1.PCM": [
+"ok"
+],
+"CUR/CHIX2.PCM": [
+"ok"
+],
+"CUR/CHIX3.PCM": [
+"ok"
+],
+"CUR/COLX1.PCM": [
+"ok"
+],
+"CUR/COLX2.PCM": [
+"ok"
+],
+"CUR/DALX1.PCM": [
+"ok"
+],
+"CUR/DALX2.PCM": [
+"ok"
+],
+"CUR/DETX1.PCM": [
+"ok"
+],
+"CUR/DETX2.PCM": [
+"ok"
+],
+"CUR/EDMX1.PCM": [
+"ok"
+],
+"CUR/EDMX2.PCM": [
+"ok"
+],
+"CUR/EDMX3.PCM": [
+"ok"
+],
+"CUR/FLAX1.PCM": [
+"ok"
+],
+"CUR/LAKX1.PCM": [
+"ok"
+],
+"CUR/LAKX2.PCM": [
+"ok"
+],
+"CUR/MTLX1.PCM": [
+"ok"
+],
+"CUR/MTLX2.PCM": [
+"ok"
+],
+"CUR/MTLX3.PCM": [
+"ok"
+],
+"CUR/MTLX4.PCM": [
+"ok"
+],
+"CUR/NSHX1.PCM": [
+"ok"
+],
+"CUR/NSHX2.PCM": [
+"ok"
+],
+"CUR/NSHX3.PCM": [
+"ok"
+],
+"CUR/NYIX1.PCM": [
+"ok"
+],
+"CUR/NYIX2.PCM": [
+"ok"
+],
+"CUR/NYRX1.PCM": [
+"ok"
+],
+"CUR/NYRX2.PCM": [
+"ok"
+],
+"CUR/NYRX3.PCM": [
+"ok"
+],
+"CUR/OTTX1.PCM": [
+"ok"
+],
+"CUR/OTTX2.PCM": [
+"ok"
+],
+"CUR/OTTX3.PCM": [
+"ok"
+],
+"CUR/PHIX1.PCM": [
+"ok"
+],
+"CUR/PITX1.PCM": [
+"ok"
+],
+"CUR/PITX2.PCM": [
+"ok"
+],
+"CUR/PITX3.PCM": [
+"not found on hockey-reference"
+],
+"CUR/SEAX1.PCM": [
+"ok"
+],
+"CUR/SEAX2.PCM": [
+"ok"
+],
+"CUR/SEAX3.PCM": [
+"ok"
+],
+"CUR/SEAX4.PCM": [
+"ok"
+],
+"CUR/SJSX1.PCM": [
+"ok"
+],
+"CUR/SJSX2.PCM": [
+"ok"
+],
+"CUR/SJSX3.PCM": [
+"ok"
+],
+"CUR/STLX1.PCM": [
+"ok"
+],
+"CUR/STLX2.PCM": [
+"ok"
+],
+"CUR/STLX3.PCM": [
+"ok"
+],
+"CUR/TBLX1.PCM": [
+"ok"
+],
+"CUR/TBLX2.PCM": [
+"ok"
+],
+"CUR/TBLX3.PCM": [
+"ok"
+],
+"CUR/TORX1.PCM": [
+"ok"
+],
+"CUR/TORX2.PCM": [
+"ok"
+],
+"CUR/UTAX1.PCM": [
+"ok"
+],
+"CUR/UTAX2.PCM": [
+"ok"
+],
+"CUR/UTAX3.PCM": [
+"ok"
+],
+"CUR/VANX1.PCM": [
+"ok"
+],
+"CUR/VANX2.PCM": [
+"ok"
+],
+"CUR/VANX3.PCM": [
+"ok"
+],
+"CUR/VGKX1.PCM": [
+"ok"
+],
+"CUR/VGKX2.PCM": [
+"ok"
+],
+"CUR/VGKX3.PCM": [
+"ok"
+],
+"CUR/WPGX1.PCM": [
+"ok"
+],
+"CUR/WPGX2.PCM": [
+"ok"
+],
+"CUR/WSHX1.PCM": [
+"ok"
+]
+}

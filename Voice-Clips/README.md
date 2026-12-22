@@ -16,6 +16,8 @@ computer.
 | `missing/ron_barr_95pc_highlights.csv` | Ron Barr's 95 PC highlight intro: rink, away team and home team clips |
 | `missing/ron_barr_segacd_teams.csv` | Ron Barr's Sega CD scouting report: the welcome and each team's write-up |
 | `missing/ron_barr_segacd_players.csv` | Ron Barr's Sega CD scouting report: each starter's write-up |
+| `missing/ron_barr_segacd_coaches_optional.csv` | The 12 Olympic coaches, kept out of the player list (a coach never starts a matchup) |
+| `generated/` | The new voices' clip list, scouting texts, style sheets, tools and checks (no audio): see `generated/README.md` |
 | `make_list.py` | Makes the four lists from the roster sets (and, for 1993-94, your Sega CD disc) |
 | `export_reference.py` | Your own NHL 95 PC and Sega CD clips as WAVs, a folder per voice, for the voice prompt |
 | `GROK_PROMPT.md` | A prompt for a voice generator to make the missing clips in a sound-alike original voice |
@@ -28,7 +30,7 @@ computer.
 | Ron Barr, 95 PC highlights | 0 | 50 (32 rinks, 18 team names) | 25 | |
 | Ron Barr, Sega CD welcome | 0 | 32 | 12 | |
 | Ron Barr, Sega CD team write-ups | 0 | 96 (32 a set) | 12 | |
-| Ron Barr, Sega CD player write-ups | 185 slots (128 new, 57 the disc has elsewhere) | 576 slots (333 different players) | 72 once the lines are set (312 listed) | |
+| Ron Barr, Sega CD player write-ups | 185 slots (128 new, 57 the disc has elsewhere) | 576 slots (333 different players) | 72 once the lines are set (300 listed) | |
 
 ## The voices
 
@@ -52,7 +54,8 @@ cartridge's 28 art slots, and today the voice says that slot's team. Carolina is
 Quebec, Seattle is called San Jose, and Utah is called Winnipeg. The new clips:
 
 - **Modern sets:** `.TEA` and `.FRM` for Carolina, Columbus, Colorado, Minnesota, Nashville, Seattle, Utah and Vegas.
-  Anaheim is listed so it can be checked by ear: 95 PC's clips may say "Mighty Ducks". The other 23 teams have the same city
+  Anaheim is listed so it can be checked by ear: the old `.TEA` and `.FRM` clips say just "Anaheim", so they
+  already work (a new take is listed anyway); the highlights `.AWA` and `.HOM` clips say "The Mighty Ducks of Anaheim". The other 23 teams have the same city
   and name as in 1995, so their old clips work.
 - **Olympics:** `.TEA` and `.FRM` for the 12 nations.
 - **Every set:** `FIGHTING.PEN` and `INSTIGAT.PEN`. The cartridge calls fighting and instigator penalties, but 95 PC has
@@ -122,6 +125,17 @@ Format: 16276 Hz mono (the RF5C164 at frequency `$0400`). Each byte is sign-magn
 - The Sega CD team video card (`PLAYER.BIN` `PlRecordTable`): it is game footage, not a voice. New teams get a plain page.
 - NHL 94 PC's announcer (`XBRUCE2.VIV` with `NUMBER.MSC`, `MTL.CTY`): the port skips it and uses 95 PC's.
 - The 95, 96 and 97 PC ports and NHL9X Studio: they play or decode the original rosters only, so they need no new clips.
+
+## Clip names
+
+- Every row of `ron_barr_segacd_players.csv` has its own clip name. In the two 1993-94 sets the folder and the slot names are
+  the same (`1993-94/BOSC.PCM`), and a Trade Deadline starter can be a different player from the Opening Night one, so every
+  1993-94 Trade Deadline row ends in `_TD` (`1993-94/BOSC_TD.PCM`). Opening Night keeps the plain name.
+- The coaches' old names (`OLY/CAN.PCM` and so on) were the same as the Olympic welcome clips. Coaches now live in
+  `ron_barr_segacd_coaches_optional.csv` as `OLY/CANCOACH.PCM`.
+- The `say` column of `rink_announcer_95pc.csv` is the words exactly as said: `.FRM` is "from Boston" (Anaheim: "from
+  Anaheim", the same as the old clips: no "Ducks"), `.PEN` is "for roughing". The Olympic welcome names the United States as
+  "the United States' game", not "Team United States's game".
 
 ## Making the lists again
 

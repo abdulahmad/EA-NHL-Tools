@@ -1,0 +1,2255 @@
+{
+"OPE/ANAC.PCM": [
+"ok"
+],
+"OPE/ANALW.PCM": [
+"ok"
+],
+"OPE/ANARW.PCM": [
+"ok"
+],
+"OPE/ANALD.PCM": [
+"ok"
+],
+"OPE/ANARD.PCM": [
+"ok"
+],
+"OPE/ANAG.PCM": [
+"ok"
+],
+"OPE/BOSC.PCM": [
+"ok"
+],
+"OPE/BOSLW.PCM": [
+"ok"
+],
+"OPE/BOSRW.PCM": [
+"ok"
+],
+"OPE/BOSLD.PCM": [
+"ok"
+],
+"OPE/BOSRD.PCM": [
+"ok"
+],
+"OPE/BOSG.PCM": [
+"ok"
+],
+"OPE/BUFC.PCM": [
+"ok"
+],
+"OPE/BUFLW.PCM": [
+"ok"
+],
+"OPE/BUFRW.PCM": [
+"ok"
+],
+"OPE/BUFLD.PCM": [
+"ok"
+],
+"OPE/BUFRD.PCM": [
+"ok"
+],
+"OPE/BUFG.PCM": [
+"ok"
+],
+"OPE/CGYC.PCM": [
+"ok"
+],
+"OPE/CGYLW.PCM": [
+"ok"
+],
+"OPE/CGYRW.PCM": [
+"ok"
+],
+"OPE/CGYLD.PCM": [
+"ok"
+],
+"OPE/CGYRD.PCM": [
+"ok"
+],
+"OPE/CGYG.PCM": [
+"ok"
+],
+"OPE/CARC.PCM": [
+"ok"
+],
+"OPE/CARLW.PCM": [
+"ok"
+],
+"OPE/CARRW.PCM": [
+"ok"
+],
+"OPE/CARLD.PCM": [
+"ok"
+],
+"OPE/CARRD.PCM": [
+"ok"
+],
+"OPE/CARG.PCM": [
+"ok"
+],
+"OPE/CHIC.PCM": [
+"ok"
+],
+"OPE/CHILW.PCM": [
+"ok"
+],
+"OPE/CHIRW.PCM": [
+"ok"
+],
+"OPE/CHILD.PCM": [
+"ok"
+],
+"OPE/CHIRD.PCM": [
+"ok"
+],
+"OPE/CHIG.PCM": [
+"ok"
+],
+"OPE/COLC.PCM": [
+"ok"
+],
+"OPE/COLLW.PCM": [
+"ok"
+],
+"OPE/COLRW.PCM": [
+"ok"
+],
+"OPE/COLLD.PCM": [
+"ok"
+],
+"OPE/COLRD.PCM": [
+"ok"
+],
+"OPE/COLG.PCM": [
+"ok"
+],
+"OPE/CBJC.PCM": [
+"ok"
+],
+"OPE/CBJLW.PCM": [
+"ok"
+],
+"OPE/CBJRW.PCM": [
+"ok"
+],
+"OPE/CBJLD.PCM": [
+"ok"
+],
+"OPE/CBJRD.PCM": [
+"ok"
+],
+"OPE/CBJG.PCM": [
+"ok"
+],
+"OPE/DALC.PCM": [
+"ok"
+],
+"OPE/DALLW.PCM": [
+"ok"
+],
+"OPE/DALRW.PCM": [
+"ok"
+],
+"OPE/DALLD.PCM": [
+"ok"
+],
+"OPE/DALRD.PCM": [
+"ok"
+],
+"OPE/DALG.PCM": [
+"ok"
+],
+"OPE/DETC.PCM": [
+"ok"
+],
+"OPE/DETLW.PCM": [
+"ok"
+],
+"OPE/DETRW.PCM": [
+"ok"
+],
+"OPE/DETLD.PCM": [
+"ok"
+],
+"OPE/DETRD.PCM": [
+"ok"
+],
+"OPE/DETG.PCM": [
+"ok"
+],
+"OPE/EDMC.PCM": [
+"ok"
+],
+"OPE/EDMLW.PCM": [
+"ok"
+],
+"OPE/EDMRW.PCM": [
+"ok"
+],
+"OPE/EDMLD.PCM": [
+"ok"
+],
+"OPE/EDMRD.PCM": [
+"ok"
+],
+"OPE/EDMG.PCM": [
+"ok"
+],
+"OPE/FLAC.PCM": [
+"ok"
+],
+"OPE/FLALW.PCM": [
+"ok"
+],
+"OPE/FLARW.PCM": [
+"ok"
+],
+"OPE/FLALD.PCM": [
+"ok"
+],
+"OPE/FLARD.PCM": [
+"ok"
+],
+"OPE/FLAG.PCM": [
+"ok"
+],
+"OPE/LAKC.PCM": [
+"ok"
+],
+"OPE/LAKLW.PCM": [
+"ok"
+],
+"OPE/LAKRW.PCM": [
+"ok"
+],
+"OPE/LAKLD.PCM": [
+"ok"
+],
+"OPE/LAKRD.PCM": [
+"ok"
+],
+"OPE/LAKG.PCM": [
+"ok"
+],
+"OPE/MINC.PCM": [
+"ok"
+],
+"OPE/MINLW.PCM": [
+"ok"
+],
+"OPE/MINRW.PCM": [
+"ok"
+],
+"OPE/MINRD.PCM": [
+"ok"
+],
+"OPE/MING.PCM": [
+"ok"
+],
+"OPE/MTLC.PCM": [
+"ok"
+],
+"OPE/MTLLW.PCM": [
+"ok"
+],
+"OPE/MTLRW.PCM": [
+"ok"
+],
+"OPE/MTLLD.PCM": [
+"ok"
+],
+"OPE/MTLRD.PCM": [
+"ok"
+],
+"OPE/MTLG.PCM": [
+"ok"
+],
+"OPE/NYIC.PCM": [
+"ok"
+],
+"OPE/NYILW.PCM": [
+"ok"
+],
+"OPE/NYIRW.PCM": [
+"ok"
+],
+"OPE/NYIRD.PCM": [
+"ok"
+],
+"OPE/NYIG.PCM": [
+"ok"
+],
+"OPE/NYRC.PCM": [
+"ok"
+],
+"OPE/NYRLW.PCM": [
+"ok"
+],
+"OPE/NYRRW.PCM": [
+"ok"
+],
+"OPE/NYRLD.PCM": [
+"ok"
+],
+"OPE/NYRRD.PCM": [
+"ok"
+],
+"OPE/NYRG.PCM": [
+"ok"
+],
+"OPE/NSHC.PCM": [
+"ok"
+],
+"OPE/NSHLW.PCM": [
+"ok"
+],
+"OPE/NSHRW.PCM": [
+"ok"
+],
+"OPE/NSHLD.PCM": [
+"ok"
+],
+"OPE/NSHRD.PCM": [
+"ok"
+],
+"OPE/NSHG.PCM": [
+"ok"
+],
+"OPE/NJDC.PCM": [
+"ok"
+],
+"OPE/NJDLW.PCM": [
+"ok"
+],
+"OPE/NJDRW.PCM": [
+"ok"
+],
+"OPE/NJDLD.PCM": [
+"ok"
+],
+"OPE/NJDRD.PCM": [
+"ok"
+],
+"OPE/NJDG.PCM": [
+"ok"
+],
+"OPE/OTTC.PCM": [
+"not found on hockey-reference"
+],
+"OPE/OTTLW.PCM": [
+"ok"
+],
+"OPE/OTTRW.PCM": [
+"ok"
+],
+"OPE/OTTLD.PCM": [
+"ok"
+],
+"OPE/OTTRD.PCM": [
+"ok"
+],
+"OPE/OTTG.PCM": [
+"ok"
+],
+"OPE/PHIC.PCM": [
+"ok"
+],
+"OPE/PHILW.PCM": [
+"ok"
+],
+"OPE/PHIRW.PCM": [
+"ok"
+],
+"OPE/PHILD.PCM": [
+"ok"
+],
+"OPE/PHIRD.PCM": [
+"ok"
+],
+"OPE/PHIG.PCM": [
+"ok"
+],
+"OPE/PITC.PCM": [
+"ok"
+],
+"OPE/PITLW.PCM": [
+"ok"
+],
+"OPE/PITRW.PCM": [
+"ok"
+],
+"OPE/PITLD.PCM": [
+"ok"
+],
+"OPE/PITRD.PCM": [
+"ok"
+],
+"OPE/PITG.PCM": [
+"ok"
+],
+"OPE/SJSC.PCM": [
+"ok"
+],
+"OPE/SJSLW.PCM": [
+"ok"
+],
+"OPE/SJSRW.PCM": [
+"ok"
+],
+"OPE/SJSLD.PCM": [
+"ok"
+],
+"OPE/SJSRD.PCM": [
+"ok"
+],
+"OPE/SJSG.PCM": [
+"ok"
+],
+"OPE/SEAC.PCM": [
+"ok"
+],
+"OPE/SEALW.PCM": [
+"ok"
+],
+"OPE/SEARW.PCM": [
+"ok"
+],
+"OPE/SEALD.PCM": [
+"ok"
+],
+"OPE/SEARD.PCM": [
+"ok"
+],
+"OPE/SEAG.PCM": [
+"ok"
+],
+"OPE/STLC.PCM": [
+"ok"
+],
+"OPE/STLLW.PCM": [
+"ok"
+],
+"OPE/STLRW.PCM": [
+"ok"
+],
+"OPE/STLLD.PCM": [
+"ok"
+],
+"OPE/STLRD.PCM": [
+"ok"
+],
+"OPE/STLG.PCM": [
+"ok"
+],
+"OPE/TBLC.PCM": [
+"ok"
+],
+"OPE/TBLLW.PCM": [
+"ok"
+],
+"OPE/TBLRW.PCM": [
+"ok"
+],
+"OPE/TBLLD.PCM": [
+"ok"
+],
+"OPE/TBLRD.PCM": [
+"ok"
+],
+"OPE/TBLG.PCM": [
+"ok"
+],
+"OPE/TORC.PCM": [
+"ok"
+],
+"OPE/TORLW.PCM": [
+"ok"
+],
+"OPE/TORRW.PCM": [
+"ok"
+],
+"OPE/TORLD.PCM": [
+"ok"
+],
+"OPE/TORRD.PCM": [
+"ok"
+],
+"OPE/TORG.PCM": [
+"ok"
+],
+"OPE/UTAC.PCM": [
+"ok"
+],
+"OPE/UTALW.PCM": [
+"ok"
+],
+"OPE/UTARW.PCM": [
+"ok"
+],
+"OPE/UTALD.PCM": [
+"ok"
+],
+"OPE/UTARD.PCM": [
+"ok"
+],
+"OPE/UTAG.PCM": [
+"ok"
+],
+"OPE/VANC.PCM": [
+"ok"
+],
+"OPE/VANLW.PCM": [
+"ok"
+],
+"OPE/VANRW.PCM": [
+"ok"
+],
+"OPE/VANLD.PCM": [
+"ok"
+],
+"OPE/VANRD.PCM": [
+"ok"
+],
+"OPE/VANG.PCM": [
+"ok"
+],
+"OPE/VGKC.PCM": [
+"ok"
+],
+"OPE/VGKLW.PCM": [
+"ok"
+],
+"OPE/VGKRW.PCM": [
+"ok"
+],
+"OPE/VGKLD.PCM": [
+"ok"
+],
+"OPE/VGKRD.PCM": [
+"ok"
+],
+"OPE/VGKG.PCM": [
+"ok"
+],
+"OPE/WSHC.PCM": [
+"ok"
+],
+"OPE/WSHLW.PCM": [
+"ok"
+],
+"OPE/WSHRW.PCM": [
+"ok"
+],
+"OPE/WSHLD.PCM": [
+"ok"
+],
+"OPE/WSHRD.PCM": [
+"ok"
+],
+"OPE/WSHG.PCM": [
+"ok"
+],
+"OPE/WPGC.PCM": [
+"ok"
+],
+"OPE/WPGLW.PCM": [
+"ok"
+],
+"OPE/WPGRW.PCM": [
+"ok"
+],
+"OPE/WPGLD.PCM": [
+"ok"
+],
+"OPE/WPGRD.PCM": [
+"ok"
+],
+"OPE/WPGG.PCM": [
+"ok"
+],
+"DEA/ANAC.PCM": [
+"ok"
+],
+"DEA/ANARW.PCM": [
+"ok"
+],
+"DEA/ANALD.PCM": [
+"ok"
+],
+"DEA/ANARD.PCM": [
+"ok"
+],
+"DEA/ANAG.PCM": [
+"ok"
+],
+"DEA/BOSC.PCM": [
+"ok"
+],
+"DEA/BOSLW.PCM": [
+"ok"
+],
+"DEA/BOSRW.PCM": [
+"ok"
+],
+"DEA/BOSLD.PCM": [
+"ok"
+],
+"DEA/BOSRD.PCM": [
+"ok"
+],
+"DEA/BOSG.PCM": [
+"ok"
+],
+"DEA/BUFC.PCM": [
+"ok"
+],
+"DEA/BUFLW.PCM": [
+"ok"
+],
+"DEA/BUFRW.PCM": [
+"ok"
+],
+"DEA/BUFLD.PCM": [
+"ok"
+],
+"DEA/BUFRD.PCM": [
+"ok"
+],
+"DEA/BUFG.PCM": [
+"ok"
+],
+"DEA/CGYC.PCM": [
+"ok"
+],
+"DEA/CGYLW.PCM": [
+"ok"
+],
+"DEA/CGYRW.PCM": [
+"ok"
+],
+"DEA/CGYLD.PCM": [
+"ok"
+],
+"DEA/CGYRD.PCM": [
+"ok"
+],
+"DEA/CGYG.PCM": [
+"ok"
+],
+"DEA/CARC.PCM": [
+"ok"
+],
+"DEA/CARLW.PCM": [
+"ok"
+],
+"DEA/CARRW.PCM": [
+"ok"
+],
+"DEA/CARLD.PCM": [
+"ok"
+],
+"DEA/CARRD.PCM": [
+"ok"
+],
+"DEA/CHIC.PCM": [
+"ok"
+],
+"DEA/CHILW.PCM": [
+"ok"
+],
+"DEA/CHIRW.PCM": [
+"ok"
+],
+"DEA/CHILD.PCM": [
+"ok"
+],
+"DEA/CHIRD.PCM": [
+"ok"
+],
+"DEA/CHIG.PCM": [
+"ok"
+],
+"DEA/COLC.PCM": [
+"ok"
+],
+"DEA/COLLW.PCM": [
+"ok"
+],
+"DEA/COLRW.PCM": [
+"ok"
+],
+"DEA/COLLD.PCM": [
+"ok"
+],
+"DEA/COLRD.PCM": [
+"ok"
+],
+"DEA/COLG.PCM": [
+"ok"
+],
+"DEA/CBJC.PCM": [
+"ok"
+],
+"DEA/CBJLW.PCM": [
+"ok"
+],
+"DEA/CBJRW.PCM": [
+"ok"
+],
+"DEA/CBJLD.PCM": [
+"ok"
+],
+"DEA/CBJRD.PCM": [
+"ok"
+],
+"DEA/CBJG.PCM": [
+"ok"
+],
+"DEA/DALC.PCM": [
+"ok"
+],
+"DEA/DALLW.PCM": [
+"ok"
+],
+"DEA/DALRW.PCM": [
+"ok"
+],
+"DEA/DALLD.PCM": [
+"ok"
+],
+"DEA/DALRD.PCM": [
+"ok"
+],
+"DEA/DALG.PCM": [
+"ok"
+],
+"DEA/DETC.PCM": [
+"ok"
+],
+"DEA/DETLW.PCM": [
+"ok"
+],
+"DEA/DETRW.PCM": [
+"ok"
+],
+"DEA/DETLD.PCM": [
+"ok"
+],
+"DEA/DETRD.PCM": [
+"ok"
+],
+"DEA/DETG.PCM": [
+"ok"
+],
+"DEA/EDMC.PCM": [
+"ok"
+],
+"DEA/EDMLW.PCM": [
+"ok"
+],
+"DEA/EDMRW.PCM": [
+"ok"
+],
+"DEA/EDMLD.PCM": [
+"ok"
+],
+"DEA/EDMRD.PCM": [
+"ok"
+],
+"DEA/EDMG.PCM": [
+"ok"
+],
+"DEA/FLAC.PCM": [
+"ok"
+],
+"DEA/FLALW.PCM": [
+"ok"
+],
+"DEA/FLARW.PCM": [
+"ok"
+],
+"DEA/FLALD.PCM": [
+"ok"
+],
+"DEA/FLARD.PCM": [
+"ok"
+],
+"DEA/FLAG.PCM": [
+"ok"
+],
+"DEA/LAKC.PCM": [
+"ok"
+],
+"DEA/LAKLW.PCM": [
+"ok"
+],
+"DEA/LAKRW.PCM": [
+"ok"
+],
+"DEA/LAKLD.PCM": [
+"ok"
+],
+"DEA/LAKRD.PCM": [
+"ok"
+],
+"DEA/LAKG.PCM": [
+"ok"
+],
+"DEA/MINC.PCM": [
+"ok"
+],
+"DEA/MINLW.PCM": [
+"ok"
+],
+"DEA/MINRW.PCM": [
+"ok"
+],
+"DEA/MINLD.PCM": [
+"ok"
+],
+"DEA/MINRD.PCM": [
+"ok"
+],
+"DEA/MING.PCM": [
+"ok"
+],
+"DEA/MTLC.PCM": [
+"ok"
+],
+"DEA/MTLLW.PCM": [
+"ok"
+],
+"DEA/MTLRW.PCM": [
+"ok"
+],
+"DEA/MTLLD.PCM": [
+"ok"
+],
+"DEA/MTLRD.PCM": [
+"ok"
+],
+"DEA/MTLG.PCM": [
+"ok"
+],
+"DEA/NYIC.PCM": [
+"ok"
+],
+"DEA/NYILW.PCM": [
+"ok"
+],
+"DEA/NYIRW.PCM": [
+"ok"
+],
+"DEA/NYIRD.PCM": [
+"ok"
+],
+"DEA/NYIG.PCM": [
+"ok"
+],
+"DEA/NYRC.PCM": [
+"ok"
+],
+"DEA/NYRLW.PCM": [
+"ok"
+],
+"DEA/NYRRW.PCM": [
+"ok"
+],
+"DEA/NYRLD.PCM": [
+"ok"
+],
+"DEA/NYRRD.PCM": [
+"ok"
+],
+"DEA/NYRG.PCM": [
+"ok"
+],
+"DEA/NSHC.PCM": [
+"ok"
+],
+"DEA/NSHLW.PCM": [
+"ok"
+],
+"DEA/NSHRW.PCM": [
+"ok"
+],
+"DEA/NSHLD.PCM": [
+"ok"
+],
+"DEA/NSHRD.PCM": [
+"ok"
+],
+"DEA/NSHG.PCM": [
+"ok"
+],
+"DEA/NJDC.PCM": [
+"ok"
+],
+"DEA/NJDLW.PCM": [
+"ok"
+],
+"DEA/NJDRW.PCM": [
+"ok"
+],
+"DEA/NJDLD.PCM": [
+"ok"
+],
+"DEA/NJDRD.PCM": [
+"ok"
+],
+"DEA/NJDG.PCM": [
+"ok"
+],
+"DEA/OTTC.PCM": [
+"not found on hockey-reference"
+],
+"DEA/OTTLW.PCM": [
+"ok"
+],
+"DEA/OTTRW.PCM": [
+"ok"
+],
+"DEA/OTTLD.PCM": [
+"ok"
+],
+"DEA/OTTRD.PCM": [
+"ok"
+],
+"DEA/OTTG.PCM": [
+"ok"
+],
+"DEA/PHIC.PCM": [
+"ok"
+],
+"DEA/PHILW.PCM": [
+"ok"
+],
+"DEA/PHIRW.PCM": [
+"ok"
+],
+"DEA/PHILD.PCM": [
+"ok"
+],
+"DEA/PHIRD.PCM": [
+"ok"
+],
+"DEA/PHIG.PCM": [
+"ok"
+],
+"DEA/PITC.PCM": [
+"ok"
+],
+"DEA/PITLW.PCM": [
+"not found on hockey-reference"
+],
+"DEA/PITRW.PCM": [
+"ok"
+],
+"DEA/PITLD.PCM": [
+"ok"
+],
+"DEA/PITRD.PCM": [
+"ok"
+],
+"DEA/PITG.PCM": [
+"ok"
+],
+"DEA/SJSC.PCM": [
+"ok"
+],
+"DEA/SJSLW.PCM": [
+"ok"
+],
+"DEA/SJSRW.PCM": [
+"ok"
+],
+"DEA/SJSLD.PCM": [
+"ok"
+],
+"DEA/SJSRD.PCM": [
+"ok"
+],
+"DEA/SJSG.PCM": [
+"ok"
+],
+"DEA/SEAC.PCM": [
+"ok"
+],
+"DEA/SEALW.PCM": [
+"ok"
+],
+"DEA/SEARW.PCM": [
+"ok"
+],
+"DEA/SEALD.PCM": [
+"ok"
+],
+"DEA/SEARD.PCM": [
+"ok"
+],
+"DEA/SEAG.PCM": [
+"ok"
+],
+"DEA/STLC.PCM": [
+"ok"
+],
+"DEA/STLLW.PCM": [
+"ok"
+],
+"DEA/STLRW.PCM": [
+"ok"
+],
+"DEA/STLLD.PCM": [
+"ok"
+],
+"DEA/STLRD.PCM": [
+"ok"
+],
+"DEA/STLG.PCM": [
+"ok"
+],
+"DEA/TBLC.PCM": [
+"ok"
+],
+"DEA/TBLLW.PCM": [
+"ok"
+],
+"DEA/TBLRW.PCM": [
+"ok"
+],
+"DEA/TBLLD.PCM": [
+"ok"
+],
+"DEA/TBLRD.PCM": [
+"ok"
+],
+"DEA/TBLG.PCM": [
+"ok"
+],
+"DEA/TORC.PCM": [
+"ok"
+],
+"DEA/TORLW.PCM": [
+"ok"
+],
+"DEA/TORRW.PCM": [
+"ok"
+],
+"DEA/TORLD.PCM": [
+"ok"
+],
+"DEA/TORRD.PCM": [
+"ok"
+],
+"DEA/TORG.PCM": [
+"ok"
+],
+"DEA/UTAC.PCM": [
+"ok"
+],
+"DEA/UTALW.PCM": [
+"ok"
+],
+"DEA/UTARW.PCM": [
+"ok"
+],
+"DEA/UTALD.PCM": [
+"ok"
+],
+"DEA/UTARD.PCM": [
+"ok"
+],
+"DEA/UTAG.PCM": [
+"ok"
+],
+"DEA/VANC.PCM": [
+"ok"
+],
+"DEA/VANLW.PCM": [
+"ok"
+],
+"DEA/VANRW.PCM": [
+"ok"
+],
+"DEA/VANLD.PCM": [
+"ok"
+],
+"DEA/VANRD.PCM": [
+"ok"
+],
+"DEA/VANG.PCM": [
+"ok"
+],
+"DEA/VGKC.PCM": [
+"ok"
+],
+"DEA/VGKLW.PCM": [
+"ok"
+],
+"DEA/VGKRW.PCM": [
+"ok"
+],
+"DEA/VGKLD.PCM": [
+"ok"
+],
+"DEA/VGKRD.PCM": [
+"ok"
+],
+"DEA/VGKG.PCM": [
+"ok"
+],
+"DEA/WSHC.PCM": [
+"ok"
+],
+"DEA/WSHLW.PCM": [
+"ok"
+],
+"DEA/WSHRW.PCM": [
+"ok"
+],
+"DEA/WSHLD.PCM": [
+"ok"
+],
+"DEA/WSHRD.PCM": [
+"ok"
+],
+"DEA/WSHG.PCM": [
+"ok"
+],
+"DEA/WPGC.PCM": [
+"ok"
+],
+"DEA/WPGLW.PCM": [
+"ok"
+],
+"DEA/WPGRW.PCM": [
+"ok"
+],
+"DEA/WPGLD.PCM": [
+"ok"
+],
+"DEA/WPGRD.PCM": [
+"ok"
+],
+"DEA/WPGG.PCM": [
+"ok"
+],
+"CUR/ANAC.PCM": [
+"ok"
+],
+"CUR/ANALW.PCM": [
+"ok"
+],
+"CUR/ANARW.PCM": [
+"ok"
+],
+"CUR/ANALD.PCM": [
+"ok"
+],
+"CUR/ANARD.PCM": [
+"ok"
+],
+"CUR/ANAG.PCM": [
+"ok"
+],
+"CUR/BOSC.PCM": [
+"ok"
+],
+"CUR/BOSLW.PCM": [
+"ok"
+],
+"CUR/BOSRW.PCM": [
+"ok"
+],
+"CUR/BOSLD.PCM": [
+"ok"
+],
+"CUR/BOSRD.PCM": [
+"ok"
+],
+"CUR/BOSG.PCM": [
+"ok"
+],
+"CUR/BUFC.PCM": [
+"ok"
+],
+"CUR/BUFLW.PCM": [
+"ok"
+],
+"CUR/BUFRW.PCM": [
+"ok"
+],
+"CUR/BUFLD.PCM": [
+"ok"
+],
+"CUR/BUFRD.PCM": [
+"ok"
+],
+"CUR/BUFG.PCM": [
+"ok"
+],
+"CUR/CGYC.PCM": [
+"ok"
+],
+"CUR/CGYLW.PCM": [
+"ok"
+],
+"CUR/CGYRW.PCM": [
+"ok"
+],
+"CUR/CGYLD.PCM": [
+"ok"
+],
+"CUR/CGYRD.PCM": [
+"ok"
+],
+"CUR/CGYG.PCM": [
+"ok"
+],
+"CUR/CARC.PCM": [
+"ok"
+],
+"CUR/CARLW.PCM": [
+"ok"
+],
+"CUR/CARRW.PCM": [
+"ok"
+],
+"CUR/CARLD.PCM": [
+"ok"
+],
+"CUR/CARRD.PCM": [
+"ok"
+],
+"CUR/CARG.PCM": [
+"ok"
+],
+"CUR/CHIC.PCM": [
+"ok"
+],
+"CUR/CHILW.PCM": [
+"ok"
+],
+"CUR/CHILD.PCM": [
+"ok"
+],
+"CUR/CHIRD.PCM": [
+"ok"
+],
+"CUR/CHIG.PCM": [
+"ok"
+],
+"CUR/COLC.PCM": [
+"ok"
+],
+"CUR/COLLW.PCM": [
+"ok"
+],
+"CUR/COLRW.PCM": [
+"ok"
+],
+"CUR/COLLD.PCM": [
+"ok"
+],
+"CUR/COLRD.PCM": [
+"ok"
+],
+"CUR/COLG.PCM": [
+"ok"
+],
+"CUR/CBJC.PCM": [
+"ok"
+],
+"CUR/CBJLW.PCM": [
+"ok"
+],
+"CUR/CBJRW.PCM": [
+"ok"
+],
+"CUR/CBJLD.PCM": [
+"ok"
+],
+"CUR/CBJRD.PCM": [
+"ok"
+],
+"CUR/CBJG.PCM": [
+"ok"
+],
+"CUR/DALC.PCM": [
+"ok"
+],
+"CUR/DALLW.PCM": [
+"ok"
+],
+"CUR/DALRW.PCM": [
+"ok"
+],
+"CUR/DALLD.PCM": [
+"ok"
+],
+"CUR/DALRD.PCM": [
+"ok"
+],
+"CUR/DALG.PCM": [
+"ok"
+],
+"CUR/DETC.PCM": [
+"ok"
+],
+"CUR/DETLW.PCM": [
+"ok"
+],
+"CUR/DETRW.PCM": [
+"ok"
+],
+"CUR/DETLD.PCM": [
+"ok"
+],
+"CUR/DETRD.PCM": [
+"ok"
+],
+"CUR/DETG.PCM": [
+"ok"
+],
+"CUR/EDMC.PCM": [
+"ok"
+],
+"CUR/EDMLW.PCM": [
+"ok"
+],
+"CUR/EDMRW.PCM": [
+"ok"
+],
+"CUR/EDMLD.PCM": [
+"ok"
+],
+"CUR/EDMRD.PCM": [
+"ok"
+],
+"CUR/EDMG.PCM": [
+"ok"
+],
+"CUR/FLAC.PCM": [
+"ok"
+],
+"CUR/FLALW.PCM": [
+"ok"
+],
+"CUR/FLARW.PCM": [
+"ok"
+],
+"CUR/FLALD.PCM": [
+"ok"
+],
+"CUR/FLARD.PCM": [
+"ok"
+],
+"CUR/FLAG.PCM": [
+"ok"
+],
+"CUR/LAKC.PCM": [
+"ok"
+],
+"CUR/LAKLW.PCM": [
+"ok"
+],
+"CUR/LAKRW.PCM": [
+"ok"
+],
+"CUR/LAKLD.PCM": [
+"ok"
+],
+"CUR/LAKRD.PCM": [
+"ok"
+],
+"CUR/LAKG.PCM": [
+"ok"
+],
+"CUR/MINC.PCM": [
+"ok"
+],
+"CUR/MINLW.PCM": [
+"ok"
+],
+"CUR/MINRW.PCM": [
+"ok"
+],
+"CUR/MINLD.PCM": [
+"ok"
+],
+"CUR/MINRD.PCM": [
+"ok"
+],
+"CUR/MING.PCM": [
+"ok"
+],
+"CUR/MTLC.PCM": [
+"ok"
+],
+"CUR/MTLLW.PCM": [
+"ok"
+],
+"CUR/MTLRW.PCM": [
+"ok"
+],
+"CUR/MTLLD.PCM": [
+"ok"
+],
+"CUR/MTLRD.PCM": [
+"ok"
+],
+"CUR/MTLG.PCM": [
+"ok"
+],
+"CUR/NYIC.PCM": [
+"ok"
+],
+"CUR/NYILW.PCM": [
+"ok"
+],
+"CUR/NYIRW.PCM": [
+"ok"
+],
+"CUR/NYILD.PCM": [
+"ok"
+],
+"CUR/NYIRD.PCM": [
+"ok"
+],
+"CUR/NYIG.PCM": [
+"ok"
+],
+"CUR/NYRC.PCM": [
+"ok"
+],
+"CUR/NYRLW.PCM": [
+"ok"
+],
+"CUR/NYRRW.PCM": [
+"ok"
+],
+"CUR/NYRLD.PCM": [
+"ok"
+],
+"CUR/NYRRD.PCM": [
+"ok"
+],
+"CUR/NYRG.PCM": [
+"ok"
+],
+"CUR/NSHC.PCM": [
+"ok"
+],
+"CUR/NSHLW.PCM": [
+"ok"
+],
+"CUR/NSHRW.PCM": [
+"ok"
+],
+"CUR/NSHLD.PCM": [
+"ok"
+],
+"CUR/NSHRD.PCM": [
+"ok"
+],
+"CUR/NSHG.PCM": [
+"ok"
+],
+"CUR/NJDC.PCM": [
+"ok"
+],
+"CUR/NJDLW.PCM": [
+"ok"
+],
+"CUR/NJDRW.PCM": [
+"ok"
+],
+"CUR/NJDLD.PCM": [
+"ok"
+],
+"CUR/NJDRD.PCM": [
+"ok"
+],
+"CUR/NJDG.PCM": [
+"ok"
+],
+"CUR/OTTC.PCM": [
+"ok"
+],
+"CUR/OTTLW.PCM": [
+"not found on hockey-reference"
+],
+"CUR/OTTRW.PCM": [
+"ok"
+],
+"CUR/OTTLD.PCM": [
+"ok"
+],
+"CUR/OTTRD.PCM": [
+"ok"
+],
+"CUR/OTTG.PCM": [
+"ok"
+],
+"CUR/PHIC.PCM": [
+"ok"
+],
+"CUR/PHILW.PCM": [
+"ok"
+],
+"CUR/PHIRW.PCM": [
+"ok"
+],
+"CUR/PHILD.PCM": [
+"ok"
+],
+"CUR/PHIRD.PCM": [
+"ok"
+],
+"CUR/PHIG.PCM": [
+"ok"
+],
+"CUR/PITC.PCM": [
+"ok"
+],
+"CUR/PITLW.PCM": [
+"ok"
+],
+"CUR/PITRW.PCM": [
+"ok"
+],
+"CUR/PITLD.PCM": [
+"ok"
+],
+"CUR/PITRD.PCM": [
+"ok"
+],
+"CUR/PITG.PCM": [
+"ok"
+],
+"CUR/SJSC.PCM": [
+"ok"
+],
+"CUR/SJSRW.PCM": [
+"ok"
+],
+"CUR/SJSLD.PCM": [
+"ok"
+],
+"CUR/SJSG.PCM": [
+"ok"
+],
+"CUR/SEAC.PCM": [
+"ok"
+],
+"CUR/SEALW.PCM": [
+"ok"
+],
+"CUR/SEARW.PCM": [
+"ok"
+],
+"CUR/SEALD.PCM": [
+"ok"
+],
+"CUR/SEARD.PCM": [
+"ok"
+],
+"CUR/SEAG.PCM": [
+"ok"
+],
+"CUR/STLC.PCM": [
+"ok"
+],
+"CUR/STLLW.PCM": [
+"ok"
+],
+"CUR/STLRW.PCM": [
+"ok"
+],
+"CUR/STLLD.PCM": [
+"ok"
+],
+"CUR/STLRD.PCM": [
+"ok"
+],
+"CUR/STLG.PCM": [
+"ok"
+],
+"CUR/TBLC.PCM": [
+"ok"
+],
+"CUR/TBLLW.PCM": [
+"ok"
+],
+"CUR/TBLRW.PCM": [
+"ok"
+],
+"CUR/TBLLD.PCM": [
+"ok"
+],
+"CUR/TBLRD.PCM": [
+"ok"
+],
+"CUR/TBLG.PCM": [
+"ok"
+],
+"CUR/TORC.PCM": [
+"ok"
+],
+"CUR/TORLW.PCM": [
+"ok"
+],
+"CUR/TORRW.PCM": [
+"ok"
+],
+"CUR/TORLD.PCM": [
+"ok"
+],
+"CUR/TORRD.PCM": [
+"ok"
+],
+"CUR/TORG.PCM": [
+"ok"
+],
+"CUR/UTAC.PCM": [
+"ok"
+],
+"CUR/UTALW.PCM": [
+"ok"
+],
+"CUR/UTARW.PCM": [
+"ok"
+],
+"CUR/UTALD.PCM": [
+"ok"
+],
+"CUR/UTARD.PCM": [
+"ok"
+],
+"CUR/UTAG.PCM": [
+"ok"
+],
+"CUR/VANC.PCM": [
+"ok"
+],
+"CUR/VANLW.PCM": [
+"ok"
+],
+"CUR/VANRW.PCM": [
+"ok"
+],
+"CUR/VANLD.PCM": [
+"ok"
+],
+"CUR/VANRD.PCM": [
+"ok"
+],
+"CUR/VANG.PCM": [
+"ok"
+],
+"CUR/VGKC.PCM": [
+"ok"
+],
+"CUR/VGKLW.PCM": [
+"ok"
+],
+"CUR/VGKRW.PCM": [
+"ok"
+],
+"CUR/VGKLD.PCM": [
+"ok"
+],
+"CUR/VGKRD.PCM": [
+"ok"
+],
+"CUR/VGKG.PCM": [
+"ok"
+],
+"CUR/WSHC.PCM": [
+"ok"
+],
+"CUR/WSHLW.PCM": [
+"ok"
+],
+"CUR/WSHRW.PCM": [
+"ok"
+],
+"CUR/WSHLD.PCM": [
+"ok"
+],
+"CUR/WSHRD.PCM": [
+"ok"
+],
+"CUR/WSHG.PCM": [
+"ok"
+],
+"CUR/WPGC.PCM": [
+"ok"
+],
+"CUR/WPGLW.PCM": [
+"ok"
+],
+"CUR/WPGRW.PCM": [
+"ok"
+],
+"CUR/WPGLD.PCM": [
+"ok"
+],
+"CUR/WPGRD.PCM": [
+"ok"
+],
+"CUR/WPGG.PCM": [
+"ok"
+],
+"OLY/CAN6.PCM": [
+"ok"
+],
+"OLY/CAN7.PCM": [
+"ok"
+],
+"OLY/CAN8.PCM": [
+"ok"
+],
+"OLY/CAN9.PCM": [
+"ok"
+],
+"OLY/CAN10.PCM": [
+"ok"
+],
+"OLY/CAN13.PCM": [
+"ok"
+],
+"OLY/CAN14.PCM": [
+"ok"
+],
+"OLY/CAN17.PCM": [
+"ok"
+],
+"OLY/CAN20.PCM": [
+"ok"
+],
+"OLY/CAN24.PCM": [
+"ok"
+],
+"OLY/CAN27.PCM": [
+"ok"
+],
+"OLY/CAN29.PCM": [
+"ok"
+],
+"OLY/CAN35.PCM": [
+"ok"
+],
+"OLY/CAN38.PCM": [
+"ok"
+],
+"OLY/CAN43.PCM": [
+"ok"
+],
+"OLY/CAN44.PCM": [
+"ok"
+],
+"OLY/CAN48.PCM": [
+"ok"
+],
+"OLY/CAN50.PCM": [
+"ok"
+],
+"OLY/CAN55.PCM": [
+"ok"
+],
+"OLY/CAN61.PCM": [
+"ok"
+],
+"OLY/CAN63.PCM": [
+"ok"
+],
+"OLY/CAN87.PCM": [
+"ok"
+],
+"OLY/CAN89.PCM": [
+"ok"
+],
+"OLY/CAN93.PCM": [
+"ok"
+],
+"OLY/CAN97.PCM": [
+"ok"
+],
+"OLY/USA1.PCM": [
+"ok"
+],
+"OLY/USA2.PCM": [
+"ok"
+],
+"OLY/USA7.PCM": [
+"ok"
+],
+"OLY/USA8.PCM": [
+"ok"
+],
+"OLY/USA9.PCM": [
+"ok"
+],
+"OLY/USA10.PCM": [
+"ok"
+],
+"OLY/USA12.PCM": [
+"ok"
+],
+"OLY/USA14.PCM": [
+"ok"
+],
+"OLY/USA15.PCM": [
+"ok"
+],
+"OLY/USA16.PCM": [
+"ok"
+],
+"OLY/USA19.PCM": [
+"ok"
+],
+"OLY/USA21.PCM": [
+"ok"
+],
+"OLY/USA25.PCM": [
+"ok"
+],
+"OLY/USA29.PCM": [
+"ok"
+],
+"OLY/USA30.PCM": [
+"ok"
+],
+"OLY/USA34.PCM": [
+"ok"
+],
+"OLY/USA37.PCM": [
+"ok"
+],
+"OLY/USA43.PCM": [
+"ok"
+],
+"OLY/USA59.PCM": [
+"ok"
+],
+"OLY/USA72.PCM": [
+"ok"
+],
+"OLY/USA74.PCM": [
+"ok"
+],
+"OLY/USA81.PCM": [
+"ok"
+],
+"OLY/USA85.PCM": [
+"ok"
+],
+"OLY/USA86.PCM": [
+"ok"
+],
+"OLY/USA91.PCM": [
+"ok"
+],
+"OLY/SWE3.PCM": [
+"ok"
+],
+"OLY/SWE4.PCM": [
+"ok"
+],
+"OLY/SWE6.PCM": [
+"ok"
+],
+"OLY/SWE9.PCM": [
+"ok"
+],
+"OLY/SWE10.PCM": [
+"ok"
+],
+"OLY/SWE14.PCM": [
+"ok"
+],
+"OLY/SWE19.PCM": [
+"ok"
+],
+"OLY/SWE23.PCM": [
+"ok"
+],
+"OLY/SWE25.PCM": [
+"ok"
+],
+"OLY/SWE26.PCM": [
+"ok"
+],
+"OLY/SWE27.PCM": [
+"ok"
+],
+"OLY/SWE28.PCM": [
+"ok"
+],
+"OLY/SWE29.PCM": [
+"ok"
+],
+"OLY/SWE30.PCM": [
+"ok"
+],
+"OLY/SWE32.PCM": [
+"ok"
+],
+"OLY/SWE40.PCM": [
+"ok"
+],
+"OLY/SWE42.PCM": [
+"ok"
+],
+"OLY/SWE63.PCM": [
+"ok"
+],
+"OLY/SWE65.PCM": [
+"ok"
+],
+"OLY/SWE67.PCM": [
+"ok"
+],
+"OLY/SWE77.PCM": [
+"ok"
+],
+"OLY/SWE88.PCM": [
+"ok"
+],
+"OLY/SWE90.PCM": [
+"ok"
+],
+"OLY/SWE92.PCM": [
+"ok"
+],
+"OLY/SWE93.PCM": [
+"ok"
+],
+"OLY/FIN3.PCM": [
+"ok"
+],
+"OLY/FIN4.PCM": [
+"ok"
+],
+"OLY/FIN10.PCM": [
+"ok"
+],
+"OLY/FIN15.PCM": [
+"ok"
+],
+"OLY/FIN20.PCM": [
+"ok"
+],
+"OLY/FIN23.PCM": [
+"ok"
+],
+"OLY/FIN24.PCM": [
+"ok"
+],
+"OLY/FIN27.PCM": [
+"ok"
+],
+"OLY/FIN28.PCM": [
+"ok"
+],
+"OLY/FIN32.PCM": [
+"ok"
+],
+"OLY/FIN33.PCM": [
+"ok"
+],
+"OLY/FIN40.PCM": [
+"ok"
+],
+"OLY/FIN41.PCM": [
+"ok"
+],
+"OLY/FIN55.PCM": [
+"ok"
+],
+"OLY/FIN56.PCM": [
+"ok"
+],
+"OLY/FIN62.PCM": [
+"ok"
+],
+"OLY/FIN64.PCM": [
+"ok"
+],
+"OLY/FIN70.PCM": [
+"ok"
+],
+"OLY/FIN74.PCM": [
+"ok"
+],
+"OLY/FIN77.PCM": [
+"ok"
+],
+"OLY/FIN84.PCM": [
+"ok"
+],
+"OLY/FIN86.PCM": [
+"ok"
+],
+"OLY/FIN91.PCM": [
+"ok"
+],
+"OLY/FIN94.PCM": [
+"ok"
+],
+"OLY/FIN96.PCM": [
+"ok"
+],
+"OLY/CZE1.PCM": [
+"ok"
+],
+"OLY/CZE3.PCM": [
+"ok"
+],
+"OLY/CZE6.PCM": [
+"ok"
+],
+"OLY/CZE10.PCM": [
+"ok"
+],
+"OLY/CZE12.PCM": [
+"ok"
+],
+"OLY/CZE14.PCM": [
+"ok"
+],
+"OLY/CZE17.PCM": [
+"ok"
+],
+"OLY/CZE18.PCM": [
+"ok"
+],
+"OLY/CZE23.PCM": [
+"ok"
+],
+"OLY/CZE44.PCM": [
+"ok"
+],
+"OLY/CZE48.PCM": [
+"ok"
+],
+"OLY/CZE50.PCM": [
+"ok"
+],
+"OLY/CZE51.PCM": [
+"ok"
+],
+"OLY/CZE64.PCM": [
+"ok"
+],
+"OLY/CZE80.PCM": [
+"ok"
+],
+"OLY/CZE73.PCM": [
+"ok"
+],
+"OLY/CZE81.PCM": [
+"ok"
+],
+"OLY/CZE84.PCM": [
+"ok"
+],
+"OLY/CZE88.PCM": [
+"ok"
+],
+"OLY/CZE98.PCM": [
+"ok"
+],
+"OLY/SUI13.PCM": [
+"ok"
+],
+"OLY/SUI14.PCM": [
+"ok"
+],
+"OLY/SUI20.PCM": [
+"ok"
+],
+"OLY/SUI21.PCM": [
+"ok"
+],
+"OLY/SUI22.PCM": [
+"ok"
+],
+"OLY/SUI23.PCM": [
+"ok"
+],
+"OLY/SUI28.PCM": [
+"ok"
+],
+"OLY/SUI40.PCM": [
+"ok"
+],
+"OLY/SUI44.PCM": [
+"ok"
+],
+"OLY/SUI56.PCM": [
+"ok"
+],
+"OLY/SUI62.PCM": [
+"ok"
+],
+"OLY/SUI71.PCM": [
+"ok"
+],
+"OLY/SUI79.PCM": [
+"ok"
+],
+"OLY/SUI85.PCM": [
+"ok"
+],
+"OLY/SUI86.PCM": [
+"ok"
+],
+"OLY/SUI88.PCM": [
+"not found on hockey-reference"
+],
+"OLY/SUI90.PCM": [
+"ok"
+],
+"OLY/GER8.PCM": [
+"ok"
+],
+"OLY/GER18.PCM": [
+"not found on hockey-reference"
+],
+"OLY/GER29.PCM": [
+"ok"
+],
+"OLY/GER30.PCM": [
+"ok"
+],
+"OLY/GER53.PCM": [
+"ok"
+],
+"OLY/GER65.PCM": [
+"ok"
+],
+"OLY/GER72.PCM": [
+"ok"
+],
+"OLY/GER73.PCM": [
+"ok"
+],
+"OLY/GER77.PCM": [
+"ok"
+],
+"OLY/GER78.PCM": [
+"ok"
+],
+"OLY/SVK11.PCM": [
+"ok"
+],
+"OLY/SVK15.PCM": [
+"ok"
+],
+"OLY/SVK17.PCM": [
+"ok"
+],
+"OLY/SVK20.PCM": [
+"ok"
+],
+"OLY/SVK21.PCM": [
+"ok"
+],
+"OLY/SVK34.PCM": [
+"ok"
+],
+"OLY/SVK42.PCM": [
+"ok"
+],
+"OLY/SVK52.PCM": [
+"ok"
+],
+"OLY/SVK64.PCM": [
+"ok"
+],
+"OLY/SVK76.PCM": [
+"ok"
+],
+"OLY/SVK81.PCM": [
+"ok"
+],
+"OLY/SVK84.PCM": [
+"ok"
+],
+"OLY/SVK90.PCM": [
+"ok"
+],
+"OLY/LAT16.PCM": [
+"ok"
+],
+"OLY/LAT21.PCM": [
+"ok"
+],
+"OLY/LAT23.PCM": [
+"ok"
+],
+"OLY/LAT26.PCM": [
+"ok"
+],
+"OLY/LAT28.PCM": [
+"ok"
+],
+"OLY/LAT30.PCM": [
+"ok"
+],
+"OLY/LAT31.PCM": [
+"ok"
+],
+"OLY/LAT50.PCM": [
+"ok"
+],
+"OLY/LAT94.PCM": [
+"ok"
+],
+"OLY/DEN11.PCM": [
+"ok"
+],
+"OLY/DEN17.PCM": [
+"ok"
+],
+"OLY/DEN20.PCM": [
+"ok"
+],
+"OLY/DEN24.PCM": [
+"ok"
+],
+"OLY/DEN25.PCM": [
+"ok"
+],
+"OLY/DEN27.PCM": [
+"ok"
+],
+"OLY/DEN30.PCM": [
+"ok"
+],
+"OLY/DEN31.PCM": [
+"ok"
+],
+"OLY/DEN63.PCM": [
+"ok"
+],
+"OLY/DEN86.PCM": [
+"ok"
+],
+"OLY/FRA14.PCM": [
+"ok"
+],
+"OLY/FRA18.PCM": [
+"ok"
+],
+"OLY/FRA41.PCM": [
+"ok"
+],
+"OLY/FRA85.PCM": [
+"ok"
+]
+}

@@ -41,6 +41,15 @@ def rnk(abbr, t):
 
 OLYMPIC = {"CAN": "Canada", "CZE": "Czechia", "DEN": "Denmark", "FIN": "Finland", "FRA": "France", "GER": "Germany",
            "ITA": "Italy", "LAT": "Latvia", "SUI": "Switzerland", "SVK": "Slovakia", "SWE": "Sweden", "USA": "United States"}
+def team_label(c, nm):
+    """How the voices name an Olympic side: 'Team Canada', but 'the United States' (never 'Team United States')."""
+    return "the United States" if c == "USA" else f"Team {nm}"
+
+
+def poss(label):
+    return label + ("'" if label.endswith("s") else "'s")
+
+
 OLYMPIC_ARENA = "Milano Santagiulia Ice Hockey Arena"   # (the 2026 men's tournament's main rink; some games were at Milano Rho)
 
 SETS = [("opening", "2025-26 Opening Night"), ("deadline", "2025-26 Trade Deadline"), ("current", "Current")]
@@ -145,16 +154,17 @@ def main():
         note = CHECK_BY_EAR.get(abbr, f"new team (plays as the {t['art']} art slot, so today the voice says that team)")
         place, name = t["city"].replace("NY ", "New York "), t["nickname"]
         rink.append(["modern sets", abbr, f"{abbr}.TEA", f"{place}", "goal / penalty / penalty shot opener", note])
-        rink.append(["modern sets", abbr, f"{abbr}.FRM", f"{place} {name}" if abbr in CHECK_BY_EAR else f"{place}",
-                     "three stars: 'first star, ___, number 9'", note + "; say it the way the old .FRM clips do (listen first)"])
+        rink.append(["modern sets", abbr, f"{abbr}.FRM", f"from {place}",
+                     "three stars: 'first star, ___, number 9'",
+                     note + "; the old .FRM clips say 'from Boston' (no team nickname, even for Anaheim)"])
     for c, nm in OLYMPIC.items():
         rink.append(["2026 Olympics", c, f"{c}.TEA", nm, "goal / penalty / penalty shot opener", "new team"])
-        rink.append(["2026 Olympics", c, f"{c}.FRM", nm, "three stars", "new team"])
-    rink.append(["all sets", "-", "FIGHTING.PEN", "fighting", "penalty type after '5 minutes'",
+        rink.append(["2026 Olympics", c, f"{c}.FRM", f"from {'the ' if c == 'USA' else ''}{nm}", "three stars", "new team"])
+    rink.append(["all sets", "-", "FIGHTING.PEN", "for fighting", "penalty type after '5 minutes'",
                  "cartridge penalty 95 PC has no clip for (mods/pascript.c pen_clip says nothing today)"])
-    rink.append(["all sets", "-", "INSTIGAT.PEN", "instigator", "penalty type",
+    rink.append(["all sets", "-", "INSTIGAT.PEN", "for instigating", "penalty type",
                  "the cartridge's 'Fight Instigator' penalty; 95 PC has no clip"])
-    rink.append(["all sets", "-", "4MIN.COR", "4 minutes", "double minor (RULE_PENALTIES)",
+    rink.append(["all sets", "-", "4MIN.COR", "four minutes", "double minor (RULE_PENALTIES)",
                  "optional: today it is said as '4' + 'minutes', which works"])
     with open(os.path.join(a.out, "rink_announcer_95pc.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -176,8 +186,8 @@ def main():
             barr.append(["modern sets", abbr, f"{abbr}.HOM", full, "the home team, ends the sentence (falling)", note])
     barr.append(["2026 Olympics", "-", "OLY.RNK", f"{OLYMPIC_ARENA} in Milan", "where the game is", "neutral site: one clip for every game"])
     for c, nm in OLYMPIC.items():
-        barr.append(["2026 Olympics", c, f"{c}.AWA", f"Team {nm}" if c != "USA" else "the United States", "the away team, mid sentence", "new team"])
-        barr.append(["2026 Olympics", c, f"{c}.HOM", f"Team {nm}" if c != "USA" else "the United States", "the home team, ends the sentence", "new team"])
+        barr.append(["2026 Olympics", c, f"{c}.AWA", team_label(c, nm), "the away team, mid sentence", "new team"])
+        barr.append(["2026 Olympics", c, f"{c}.HOM", team_label(c, nm), "the home team, ends the sentence", "new team"])
     with open(os.path.join(a.out, "ron_barr_95pc_highlights.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["sets", "team", "clip", "say", "used in", "why"])
@@ -193,8 +203,8 @@ def main():
             welcome.append([label, t["team"], f"{key.upper()[:3]}/{t['team']}T.PCM",
                             f"(write it) {t['city']} {t['nickname']}: a 5 to 7 line team write-up for {label}", "team write-up (art x 7 + 26h)"])
     for c, nm in OLYMPIC.items():
-        welcome.append(["2026 Olympics", c, f"OLY/{c}.PCM", f"Welcome to a sold out {OLYMPIC_ARENA}, for Team {nm}'s game in the Olympic tournament.", "welcome"])
-        welcome.append(["2026 Olympics", c, f"OLY/{c}T.PCM", f"(write it) Team {nm}: a 5 to 7 line write-up of the 2026 Olympic team", "team write-up"])
+        welcome.append(["2026 Olympics", c, f"OLY/{c}.PCM", f"Welcome to a sold out {OLYMPIC_ARENA}, for {poss(team_label(c, nm))} game in the Olympic tournament.", "welcome"])
+        welcome.append(["2026 Olympics", c, f"OLY/{c}T.PCM", f"(write it) {team_label(c, nm)[0].upper() + team_label(c, nm)[1:]}: a 5 to 7 line write-up of the 2026 Olympic team", "team write-up"])
     with open(os.path.join(a.out, "ron_barr_segacd_teams.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["set", "team", "clip", "say", "paragraph"])
@@ -222,7 +232,9 @@ def main():
                 else: status = "unknown (no --graph2)"
                 if status.startswith("has one (same"): have += 1
                 else: need += 1
-                out.append([label, abbr, slot, num, name, status, f"{label[:7]}/{abbr}{slot}.PCM"])
+                # both 1993-94 sets share the folder and the slot names, so the Trade Deadline clip gets its own name
+                out.append([label, abbr, slot, num, name, status,
+                            f"{label[:7]}/{abbr}{slot}{'_TD' if label.endswith('Trade Deadline') else ''}.PCM"])
     for key, (label, teams, pl, gl, lines) in modern.items():
         for t in teams:
             L = lines.get(t["team"])
@@ -231,9 +243,18 @@ def main():
                 n = L[slot]
                 r = gl.get((t["team"], n)) if slot == "G" else pl.get((t["team"], n))
                 out.append([label, t["team"], slot, n, r["name"] if r else "?", "needs a write-up", f"{key.upper()[:3]}/{t['team']}{slot}.PCM"])
+    coaches = []
     for r in oly:
+        if r["pos"] == "COACH":     # a coach is not one of the six starters; his old clip name (OLY/CAN.PCM) clashed with the welcome
+            coaches.append(["2026 Olympics", r["country_code"], r["name"], f"OLY/{r['country_code']}COACH.PCM",
+                            "optional: a coach never starts a matchup, so the scouting report has no use for this clip today"])
+            continue
         out.append(["2026 Olympics", r["country_code"], r["pos"], r["number"], r["name"],
                     "needs a write-up if he starts (the Olympic set's lines pick 6 of the team's players)", f"OLY/{r['country_code']}{r['number']}.PCM"])
+    with open(os.path.join(a.out, "ron_barr_segacd_coaches_optional.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["set", "team", "coach", "clip", "note"])
+        w.writerows(coaches)
     with open(os.path.join(a.out, "ron_barr_segacd_players.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["set", "team", "slot", "number", "player", "status", "clip"])
