@@ -270,9 +270,8 @@ Faces by abdulahmad (https://github.com/abdulahmad/EA-NHL-Tools).
 
 These faces are my work (abdulahmad). If you build anything from them, including mods, ROM or EXE hacks, ports, released forks, tools, or any other derivative work, you must credit me:
 
-- Put the credit in your repo's README, near the top and not buried in a footer, and in the notes of every release you publish, including any text file shipped inside a release archive.
+- Put the credit in your repo's README and in the notes of every release you publish, including any text file shipped inside a release archive.
 - Name me (abdulahmad) and link to this repository.
 - If you only use part of this folder (some faces, a sheet, faces.csv, the method), the credit still applies.
-- If you are unsure, over-credit.
 
 Credit is the condition for using this work. Please do not release a derivative without it.
