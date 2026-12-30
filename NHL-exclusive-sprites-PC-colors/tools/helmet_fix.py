@@ -15,6 +15,8 @@ a jersey-zone pixel above the face's top row, within one column of the helmet's 
 helmet is not above the face (players lying on the ice) are left for hand work.
 
 Writes each bank in place (same RLE as apply_lock_review.py) and helmet_fix_changes.csv beside the banks;
+Abdul refined its output in the sprite editor (2026-12-29 21:43, 778 px over the same 59 pictures): that export, in
+decisions/sprite-editor-20261229-2143-helmets.json, is what the banks hold, applied with NHL94Genesis apply_edits.py.
 --check only reports.
 """
 import sys, os, csv
